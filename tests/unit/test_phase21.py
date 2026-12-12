@@ -12,6 +12,7 @@ import v6klib as L  # noqa: E402
 
 PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
 CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
+RREV = ROOT / 'content' / 'review' / 'phase2-1' / 'rationale_revision_record.json'
 
 
 def run(*cmd, cwd=ROOT):
@@ -34,6 +35,7 @@ class AuthoredRevisionTests(unittest.TestCase):
         cls.patch = L.load_json(PATCH)
         cls.chg = {c['questionId']: c for c in cls.patch['changes']}
         cls.qs = authored()
+        cls.rat = {c['questionId']: c for c in L.load_json(RREV)['changes']}
         cls.depfix = {(u['questionId'], u['dependsOnId']): u['revisionFrom'] for u in L.load_json(CREV)['authoredDependsOnUpdates']}
 
     def test_single_bank_per_level(self):
@@ -48,7 +50,17 @@ class AuthoredRevisionTests(unittest.TestCase):
         self.assertEqual(len(self.chg), 40)
         for q in self.qs:
             c = self.chg.get(q['questionId'])
-            if c:
+            rc = self.rat.get(q['questionId'])
+            if rc:
+                # 誘答解析修訂：只改誘答 rationaleZh，revision +1，source revised
+                self.assertNotIn(q['questionId'], self.chg)
+                self.assertEqual(q['review']['revision'], rc['revisionFrom'] + 1)
+                self.assertEqual(q['source'], 'revised')
+                o = {x['key']: x for x in q['options']}
+                for e in rc['edits']:
+                    self.assertNotEqual(e['key'], q['correctOptionKey'])
+                    self.assertEqual(o[e['key']]['rationaleZh'], e['after'])
+            elif c:
                 # 教材修訂只更新 dependsOn 修訂號；還原後必須與修訂提案完全相同
                 undo = json.loads(json.dumps(q))
                 for d in undo['dependsOn']:
@@ -88,6 +100,33 @@ class AuthoredRevisionTests(unittest.TestCase):
         self.assertNotIn('cropped', [o['text'] for o in q['Q-CEEC108-L6-0033-S002-GM01']['options']])
         self.assertNotIn('minor', [o['text'] for o in q['Q-CEEC108-L5-0608-S002-GM01']['options']])
         self.assertNotIn('under', [o['text'] for o in q['Q-CEEC108-L1-0117-S006-PR01']['options']])
+
+
+class RationaleRevisionTests(unittest.TestCase):
+    def test_counts_and_holds(self):
+        rr = L.load_json(RREV)
+        self.assertEqual(rr['applied'], 251)
+        self.assertEqual(rr['conflicts'], [])
+        held = L.load_json(ROOT / 'content' / 'authored-holds.json')['holds']
+        self.assertEqual([h['questionId'] for h in held], ['Q-CEEC108-L4-0051-S002-GM01'])
+        self.assertEqual(rr['skippedHeld'], ['Q-CEEC108-L4-0051-S002-GM01'])
+        q = next(x for x in authored() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
+        self.assertEqual(q['review']['revision'], 0, '暫緩題目內容維持原樣')
+        self.assertIn('display', [o['text'] for o in q['options']])
+        revs = collections.Counter((x['source'], x['review']['revision']) for x in authored())
+        self.assertEqual(revs, {('revised', 1): 291, ('authored', 0): 9})
+
+    def test_held_question_cannot_be_approved(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p21h-'))
+        try:
+            shutil.copytree(ROOT / 'content', tmp / 'content')
+            p = tmp / 'content' / 'questions' / 'L4' / 'QB-L4-000.json'
+            r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--ids', 'Q-CEEC108-L4-0051-S002-GM01', '--dry-run')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('核准 0 題', r.stdout)
+            self.assertIn('審查暫緩', r.stdout)
+        finally:
+            shutil.rmtree(tmp)
 
 
 class ContentRevisionTests(unittest.TestCase):
@@ -160,7 +199,7 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
     def test_holds_not_generated(self):
-        self.assertEqual(len(self.holds), 7)
+        self.assertEqual(len(self.holds), 16)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 
     def test_participle_boundary(self):

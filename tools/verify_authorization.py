@@ -16,6 +16,8 @@
   若同時給 --original-dir，另核對「原始檔＋40 個 replacement」與目前檔案逐題完全相同。
 - --content-revisions：Howard 同意的教材修訂紀錄 (content-revision-record)。列出的字義先核對「目前內容＝提案值、原始內容＝紀錄的 before」
   且已重新核准，再從比對中排除；題目 dependsOn 依紀錄的 authoredDependsOnUpdates 還原修訂號後再比對。
+- --rationale-revisions：誘答解析修訂紀錄 (rationale-revision-record)。核對目前解析＝紀錄 after、雜湊一致、只改誘答 rationaleZh，
+  再把解析、revision、source 還原後比對 (修訂鏈：原始檔 → 40 題修訂 → 教材修訂 dependsOn → 誘答解析)。
 本工具只讀取，不修改任何檔案。
 """
 import argparse
@@ -68,6 +70,7 @@ def main():
     ap.add_argument('--print-ids')
     ap.add_argument('--question-patch', help='Authored 題修訂提案 JSON (phase2-authored-review-proposal)')
     ap.add_argument('--content-revisions', help='Howard 同意的教材修訂紀錄 JSON (content-revision-record)')
+    ap.add_argument('--rationale-revisions', help='誘答解析修訂紀錄 JSON (rationale-revision-record)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
     if rec.get('documentType') != 'teacher-authorization-record':
@@ -117,7 +120,39 @@ def main():
             e['senses'] = [x for x in e.get('senses') or [] if x['senseId'] not in crev]
         return d
 
+    rat = {}
+    if a.rationale_revisions:
+        rr = L.load_json(a.rationale_revisions)
+        if rr.get('documentType') != 'rationale-revision-record':
+            sys.exit('不是誘答解析修訂紀錄 (documentType 不符)。')
+        rat = {c['questionId']: c for c in rr.get('changes') or []}
+
+    def qhash(q):
+        return hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+    def undo_rationale(q):
+        c = rat.get(q['questionId'])
+        if not c:
+            return q
+        if qhash(q) != c['sha256After']:
+            errs.append(f'{q["questionId"]}：與誘答解析修訂紀錄的雜湊不同 (修訂後被改動)')
+        q = copy.deepcopy(q)
+        o = {x['key']: x for x in q['options']}
+        for e in c['edits']:
+            if e['key'] == q.get('correctOptionKey'):
+                errs.append(f'{q["questionId"]}：不得修改正解選項的解析')
+            if o[e['key']].get('rationaleZh') != e['after']:
+                errs.append(f'{q["questionId"]} {e["key"]}：解析與修訂紀錄不符')
+            o[e['key']]['rationaleZh'] = e['before']
+        q['review']['revision'] = c['revisionFrom']
+        q['review'].pop('changeNote', None)
+        q['source'] = c['sourceFrom']
+        if qhash(q) != c['sha256Before']:
+            errs.append(f'{q["questionId"]}：還原後與修訂前雜湊不同 (解析以外的欄位被改動)')
+        return q
+
     def undo_deps(q):
+        q = undo_rationale(q)
         q = copy.deepcopy(q)
         for dep in q.get('dependsOn') or []:
             k = (q['questionId'], dep['id'])

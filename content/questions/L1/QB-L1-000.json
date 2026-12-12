@@ -12,7 +12,8 @@
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
     "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
-    "Phase 2.1：依 Authored_question_patch.json 修訂 8 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
+    "Phase 2.1：依 Authored_question_patch.json 修訂 8 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。",
+    "Phase 2.1：依 authored_252_rationale_patch.json 補寫 55 題誘答個別化解析 (revision +1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -36,19 +37,19 @@
           "key": "B",
           "text": "permission",
           "partOfSpeech": "n.",
-          "rationaleZh": "permission (許可)不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "permission 是許可，記憶力不會授予許可。"
         },
         {
           "key": "C",
           "text": "refusal",
           "partOfSpeech": "n.",
-          "rationaleZh": "refusal (拒絕)不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "refusal 是拒絕，與快速學習的能力無關。"
         },
         {
           "key": "D",
           "text": "excuse",
           "partOfSpeech": "n.",
-          "rationaleZh": "excuse不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "excuse 是藉口或理由，不表示記憶力帶來的能力。"
         }
       ],
       "correctAnswer": "ability",
@@ -60,13 +61,14 @@
       "explanation": "excellent memory及learn new words quickly指記憶與學習能力，而非許可。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0002-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -100,7 +102,7 @@
           "key": "A",
           "text": "afraid",
           "partOfSpeech": "adj.",
-          "rationaleZh": "afraid不符合本句「能夠的」所需的語意或搭配。"
+          "rationaleZh": "afraid 表害怕，骨折造成的是身體能力限制。"
         },
         {
           "key": "B",
@@ -113,13 +115,13 @@
           "key": "C",
           "text": "eager",
           "partOfSpeech": "adj.",
-          "rationaleZh": "eager不符合本句「能夠的」所需的語意或搭配。"
+          "rationaleZh": "eager 表渴望，physically 指身體狀況而非熱切程度。"
         },
         {
           "key": "D",
           "text": "unwilling",
           "partOfSpeech": "adj.",
-          "rationaleZh": "unwilling不符合本句「能夠的」所需的語意或搭配。"
+          "rationaleZh": "unwilling 表不願意，骨折不能證明她不願寫字。"
         }
       ],
       "correctAnswer": "able",
@@ -131,13 +133,14 @@
       "explanation": "physically及手骨折的語境指身體能力，而不是意願。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L1-0003-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -243,19 +246,19 @@
           "key": "A",
           "text": "wait",
           "partOfSpeech": "vi.",
-          "rationaleZh": "wait不符合本句「採取行動」所需的語意或搭配。"
+          "rationaleZh": "wait 是等待，題幹要求不要只談論而要採取行動。"
         },
         {
           "key": "B",
           "text": "hide",
           "partOfSpeech": "vi.",
-          "rationaleZh": "hide不符合本句「採取行動」所需的語意或搭配。"
+          "rationaleZh": "hide 是躲藏，無法回應解決問題的要求。"
         },
         {
           "key": "C",
           "text": "quit",
           "partOfSpeech": "vi.",
-          "rationaleZh": "quit不符合本句「採取行動」所需的語意或搭配。"
+          "rationaleZh": "quit 是放棄，與著手處理問題的語意不同。"
         },
         {
           "key": "D",
@@ -274,13 +277,14 @@
       "explanation": "act在此表示「採取行動」。完整句意：我們不能只談論問題，必須採取行動。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -321,19 +325,19 @@
           "key": "B",
           "text": "disagree",
           "partOfSpeech": "vi.",
-          "rationaleZh": "disagree不符合本句「同意；意見一致」所需的語意或搭配。"
+          "rationaleZh": "disagree 是不同意，與 exactly the same opinion 矛盾。"
         },
         {
           "key": "C",
           "text": "argue",
           "partOfSpeech": "vi.",
-          "rationaleZh": "argue不符合本句「同意；意見一致」所需的語意或搭配。"
+          "rationaleZh": "argue 是爭論，意見一致並非此處的爭論原因。"
         },
         {
           "key": "D",
           "text": "compete",
           "partOfSpeech": "vi.",
-          "rationaleZh": "compete不符合本句「同意；意見一致」所需的語意或搭配。"
+          "rationaleZh": "compete 是競爭，並非表達認同對方的觀點。"
         }
       ],
       "correctAnswer": "agree",
@@ -345,13 +349,14 @@
       "explanation": "agree在此表示「同意；意見一致」。完整句意：我的看法完全相同，所以我同意你。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0018-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -456,13 +461,13 @@
           "key": "A",
           "text": "melted",
           "partOfSpeech": "vi.",
-          "rationaleZh": "melted不符合本句「出現；現身」所需的語意或搭配。"
+          "rationaleZh": "melted 是融化，彩虹不是受熱融化的物體。"
         },
         {
           "key": "B",
           "text": "escaped",
           "partOfSpeech": "vi.",
-          "rationaleZh": "escaped不符合本句「出現；現身」所需的語意或搭配。"
+          "rationaleZh": "escaped 是逃離，雨後彩虹不是逃走的生物。"
         },
         {
           "key": "C",
@@ -475,7 +480,7 @@
           "key": "D",
           "text": "collapsed",
           "partOfSpeech": "vi.",
-          "rationaleZh": "collapsed不符合本句「出現；現身」所需的語意或搭配。"
+          "rationaleZh": "collapsed 是倒塌，彩虹不是倒塌的結構。"
         }
       ],
       "correctAnswer": "appeared",
@@ -487,13 +492,14 @@
       "explanation": "appeared在此表示「出現；現身」。完整句意：雨停後，天空出現一道彩虹。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0041-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0041-S001-EX01",
       "dependsOn": [
@@ -611,19 +617,19 @@
           "key": "B",
           "text": "museum",
           "partOfSpeech": "n.",
-          "rationaleZh": "museum (博物館)不符合本句「銀行」所需的語意或搭配。"
+          "rationaleZh": "museum 是博物館，通常不辦理銀行開戶。"
         },
         {
           "key": "C",
           "text": "station",
           "partOfSpeech": "n.",
-          "rationaleZh": "station (車站)不符合本句「銀行」所需的語意或搭配。"
+          "rationaleZh": "station 是車站或站所，不是一般銀行開戶場所。"
         },
         {
           "key": "D",
           "text": "bakery",
           "partOfSpeech": "n.",
-          "rationaleZh": "bakery (麵包店)不符合本句「銀行」所需的語意或搭配。"
+          "rationaleZh": "bakery 是麵包店，不提供銀行帳戶開立服務。"
         }
       ],
       "correctAnswer": "bank",
@@ -635,13 +641,14 @@
       "explanation": "bank在此表示「銀行」。完整句意：他去銀行開立新帳戶。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0061-S001-EX01",
       "dependsOn": [
@@ -753,13 +760,13 @@
           "key": "A",
           "text": "suitcase",
           "partOfSpeech": "n.",
-          "rationaleZh": "suitcase不符合本句「腳踏車」所需的語意或搭配。"
+          "rationaleZh": "suitcase 是行李箱，不是騎乘上學的交通工具。"
         },
         {
           "key": "B",
           "text": "umbrella",
           "partOfSpeech": "n.",
-          "rationaleZh": "umbrella不符合本句「腳踏車」所需的語意或搭配。"
+          "rationaleZh": "umbrella 是雨傘，不能作為 ride 的交通工具。"
         },
         {
           "key": "C",
@@ -772,7 +779,7 @@
           "key": "D",
           "text": "helmet",
           "partOfSpeech": "n.",
-          "rationaleZh": "helmet不符合本句「腳踏車」所需的語意或搭配。"
+          "rationaleZh": "helmet 是安全帽，應戴在頭上而非騎乘。"
         }
       ],
       "correctAnswer": "bicycle",
@@ -784,13 +791,14 @@
       "explanation": "bicycle在此表示「腳踏車」。完整句意：她每天早上騎腳踏車上學。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0091-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0091-S001-EX01",
       "dependsOn": [
@@ -830,19 +838,19 @@
           "key": "A",
           "text": "receipt",
           "partOfSpeech": "n.",
-          "rationaleZh": "receipt不符合本句「書；書籍」所需的語意或搭配。"
+          "rationaleZh": "receipt 是收據，記錄交易而非敘述女孩的故事。"
         },
         {
           "key": "B",
           "text": "ticket",
           "partOfSpeech": "n.",
-          "rationaleZh": "ticket不符合本句「書；書籍」所需的語意或搭配。"
+          "rationaleZh": "ticket 是票券，用於入場或搭車。"
         },
         {
           "key": "C",
           "text": "menu",
           "partOfSpeech": "n.",
-          "rationaleZh": "menu不符合本句「書；書籍」所需的語意或搭配。"
+          "rationaleZh": "menu 是菜單，列出餐點而非敘事作品。"
         },
         {
           "key": "D",
@@ -861,13 +869,14 @@
       "explanation": "book在此表示「書；書籍」。完整句意：這本書講述一位勇敢女孩的故事。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0102-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0102-S001-EX01",
       "dependsOn": [
@@ -914,19 +923,19 @@
           "key": "B",
           "text": "fill",
           "partOfSpeech": "vt.",
-          "rationaleZh": "fill不符合本句「打破；弄壞」所需的語意或搭配。"
+          "rationaleZh": "fill 是裝滿，掉落玻璃杯不會使它裝滿。"
         },
         {
           "key": "C",
           "text": "empty",
           "partOfSpeech": "vt.",
-          "rationaleZh": "empty不符合本句「打破；弄壞」所需的語意或搭配。"
+          "rationaleZh": "empty 是倒空，題幹防止的是杯子損壞，不是倒掉內容物。"
         },
         {
           "key": "D",
           "text": "wash",
           "partOfSpeech": "vt.",
-          "rationaleZh": "wash不符合本句「打破；弄壞」所需的語意或搭配。"
+          "rationaleZh": "wash 是清洗，不是掉落玻璃杯的通常結果。"
         }
       ],
       "correctAnswer": "break",
@@ -938,13 +947,14 @@
       "explanation": "break在此表示「打破；弄壞」。完整句意：用雙手拿玻璃杯，才不會掉落並打破它。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0117-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -978,7 +988,7 @@
           "key": "A",
           "text": "complain",
           "partOfSpeech": "vi.",
-          "rationaleZh": "complain不符合本句「關心；在意」所需的語意或搭配。"
+          "rationaleZh": "complain about 是抱怨，與關心朋友並提供幫助不同。"
         },
         {
           "key": "B",
@@ -991,13 +1001,13 @@
           "key": "C",
           "text": "lie",
           "partOfSpeech": "vi.",
-          "rationaleZh": "lie不符合本句「關心；在意」所需的語意或搭配。"
+          "rationaleZh": "lie about 是說謊，非朋友體貼感受的表現。"
         },
         {
           "key": "D",
           "text": "joke",
           "partOfSpeech": "vi.",
-          "rationaleZh": "joke不符合本句「關心；在意」所需的語意或搭配。"
+          "rationaleZh": "joke about 是開玩笑，不表示關懷對方。"
         }
       ],
       "correctAnswer": "care",
@@ -1009,13 +1019,14 @@
       "explanation": "care在此表示「關心；在意」。完整句意：好朋友關心你的感受，並在需要時提供幫助。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0143-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -1049,13 +1060,13 @@
           "key": "A",
           "text": "keep",
           "partOfSpeech": "vt.",
-          "rationaleZh": "keep不符合本句「改變；更改」所需的語意或搭配。"
+          "rationaleZh": "keep 是保留，計畫已失效，題幹要求更動。"
         },
         {
           "key": "B",
           "text": "follow",
           "partOfSpeech": "vt.",
-          "rationaleZh": "follow不符合本句「改變；更改」所需的語意或搭配。"
+          "rationaleZh": "follow 是遵循，不解決計畫本身不再有效的問題。"
         },
         {
           "key": "C",
@@ -1068,7 +1079,7 @@
           "key": "D",
           "text": "preserve",
           "partOfSpeech": "vt.",
-          "rationaleZh": "preserve不符合本句「改變；更改」所需的語意或搭配。"
+          "rationaleZh": "preserve 是維持原狀，與需要調整相反。"
         }
       ],
       "correctAnswer": "change",
@@ -1080,13 +1091,14 @@
       "explanation": "change在此表示「改變；更改」。完整句意：計畫已不管用，因此必須更改。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0157-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -1120,19 +1132,19 @@
           "key": "A",
           "text": "space",
           "partOfSpeech": "n.",
-          "rationaleZh": "space不符合本句「光；光線」所需的語意或搭配。"
+          "rationaleZh": "space 是空間，房間太暗不是空間不足。"
         },
         {
           "key": "B",
           "text": "heat",
           "partOfSpeech": "n.",
-          "rationaleZh": "heat不符合本句「光；光線」所需的語意或搭配。"
+          "rationaleZh": "heat 是熱量，不能解決閱讀時光線不足。"
         },
         {
           "key": "C",
           "text": "water",
           "partOfSpeech": "n.",
-          "rationaleZh": "water不符合本句「光；光線」所需的語意或搭配。"
+          "rationaleZh": "water 是水，與暗處閱讀無關。"
         },
         {
           "key": "D",
@@ -1151,13 +1163,14 @@
       "explanation": "light在此表示「光；光線」。完整句意：房間很暗，因此我們需要更多光線才能閱讀。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0492-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -1198,19 +1211,19 @@
           "key": "B",
           "text": "autumn",
           "partOfSpeech": "n.",
-          "rationaleZh": "autumn不符合本句「春天」所需的語意或搭配。"
+          "rationaleZh": "autumn 是秋季，並非冬季之後的季節。"
         },
         {
           "key": "C",
           "text": "summer",
           "partOfSpeech": "n.",
-          "rationaleZh": "summer不符合本句「春天」所需的語意或搭配。"
+          "rationaleZh": "summer 是夏季，在春季之後。"
         },
         {
           "key": "D",
           "text": "midnight",
           "partOfSpeech": "n.",
-          "rationaleZh": "midnight不符合本句「春天」所需的語意或搭配。"
+          "rationaleZh": "midnight 是午夜，不是季節。"
         }
       ],
       "correctAnswer": "spring",
@@ -1222,13 +1235,14 @@
       "explanation": "spring在此表示「春天」。完整句意：冬天過後是春天，許多花開始綻放。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0819-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -1267,17 +1281,17 @@
         {
           "key": "B",
           "text": "舉動",
-          "rationaleZh": "「舉動」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "舉動是行為，the first act of the play 指戲劇的結構單位。"
         },
         {
           "key": "C",
           "text": "表演者",
-          "rationaleZh": "「表演者」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "表演者是人，act 在此不是演員。"
         },
         {
           "key": "D",
           "text": "舞台",
-          "rationaleZh": "「舞台」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "舞台是演出場所，並非以歌曲結尾的一幕。"
         }
       ],
       "correctAnswer": "(戲劇的)一幕",
@@ -1289,13 +1303,14 @@
       "explanation": "此處act意為「(戲劇的)一幕」，與常見用法「採取行動」不同；整句語意為：這齣戲的第一幕以一首歌結束。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0008-S005-EX01",
       "highlight": {
@@ -1338,7 +1353,7 @@
         {
           "key": "A",
           "text": "行為",
-          "rationaleZh": "「行為」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "行為指個人舉動，lawmakers passed 指立法通過。"
         },
         {
           "key": "B",
@@ -1349,12 +1364,12 @@
         {
           "key": "C",
           "text": "一幕戲",
-          "rationaleZh": "「一幕戲」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "一幕戲屬劇場語境，不是保護河川的法規。"
         },
         {
           "key": "D",
           "text": "演員",
-          "rationaleZh": "「演員」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "演員是表演者，不能作為立法通過的對象。"
         }
       ],
       "correctAnswer": "法令；法律",
@@ -1366,13 +1381,14 @@
       "explanation": "此處act意為「法令；法律」，與常見用法「採取行動」不同；整句語意為：立法者通過一項新法令，以保護河流與森林。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S006-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0008-S006-EX01",
       "highlight": {
@@ -1493,19 +1509,19 @@
         {
           "key": "A",
           "text": "銀行",
-          "rationaleZh": "「銀行」不是本句目標詞在此語境中的意思。",
+          "rationaleZh": "銀行是金融機構，river 指河流旁的陸地。",
           "senseId": "CEEC108-L1-0061-S001",
           "formId": "CEEC108-L1-0061-F01"
         },
         {
           "key": "B",
           "text": "資源庫",
-          "rationaleZh": "「資源庫」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "資源庫如 food bank，並非河邊。"
         },
         {
           "key": "C",
           "text": "船艙",
-          "rationaleZh": "「船艙」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "船艙位於船內，題中坐在岸邊觀看船隻。"
         },
         {
           "key": "D",
@@ -1523,13 +1539,14 @@
       "explanation": "此處bank意為「河岸」，與常見用法「銀行」不同；整句語意為：我們坐在河岸上看船隻。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0061-S002-EX01",
       "highlight": {
@@ -1583,17 +1600,17 @@
         {
           "key": "B",
           "text": "存款",
-          "rationaleZh": "「存款」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "存款通常是把錢存入銀行，此處 bank on 接人。"
         },
         {
           "key": "C",
           "text": "報名",
-          "rationaleZh": "「報名」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "報名通常用 sign up，不能表示信賴某人守約。"
         },
         {
           "key": "D",
           "text": "反對",
-          "rationaleZh": "「反對」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "反對與信賴她守約不同。"
         }
       ],
       "correctAnswer": "指望；依賴",
@@ -1605,13 +1622,14 @@
       "explanation": "此處bank意為「指望；依賴」，與常見用法「銀行」不同；整句語意為：你可以相信她會遵守承諾。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0061-S003-EX01",
       "highlight": {
@@ -1654,7 +1672,7 @@
         {
           "key": "A",
           "text": "忍受",
-          "rationaleZh": "「忍受」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "忍受通常接 pain 或 noise，name 是印在袋上的標記。"
         },
         {
           "key": "B",
@@ -1665,12 +1683,12 @@
         {
           "key": "C",
           "text": "生育",
-          "rationaleZh": "「生育」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "生育通常接 child 或 young，袋子不會生育。"
         },
         {
           "key": "D",
           "text": "負擔費用",
-          "rationaleZh": "「負擔費用」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "負擔費用通常接 cost，句中並無付款。"
         }
       ],
       "correctAnswer": "帶有；具有(標記、名稱等)",
@@ -1682,13 +1700,14 @@
       "explanation": "此處bears意為「帶有；具有(標記、名稱等)」，與常見用法「熊；忍受」不同；整句語意為：每個袋子都印有製作它的學生姓名。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0071-S004-EX01",
       "highlight": {
@@ -1731,12 +1750,12 @@
         {
           "key": "A",
           "text": "承擔",
-          "rationaleZh": "「承擔」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "承擔通常接 cost 或 responsibility，fruit 是植物產物。"
         },
         {
           "key": "B",
           "text": "忍耐",
-          "rationaleZh": "「忍耐」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "忍耐通常接 pain 或 difficulty，蘋果樹在秋天結果。"
         },
         {
           "key": "C",
@@ -1747,7 +1766,7 @@
         {
           "key": "D",
           "text": "搬運",
-          "rationaleZh": "「搬運」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "搬運涉及把物品移至別處，非植物結實。"
         }
       ],
       "correctAnswer": "結出(果實)",
@@ -1759,13 +1778,14 @@
       "explanation": "此處bears意為「結出(果實)」，與常見用法「熊；忍受」不同；整句語意為：我們花園裡的蘋果樹每年秋天都結果。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S006-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0071-S006-EX01",
       "highlight": {
@@ -1808,17 +1828,17 @@
         {
           "key": "A",
           "text": "負擔費用",
-          "rationaleZh": "「負擔費用」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "負擔費用接 cost，calf 指小牛。"
         },
         {
           "key": "B",
           "text": "刻上標記",
-          "rationaleZh": "「刻上標記」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "刻上標記通常接 name 或 mark，句中是母牛生產。"
         },
         {
           "key": "C",
           "text": "支撐重量",
-          "rationaleZh": "「支撐重量」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "支撐重量通常接 weight 或 load，healthy calf 是產下的幼獸。"
         },
         {
           "key": "D",
@@ -1836,13 +1856,14 @@
       "explanation": "此處bore意為「生育；產下」，與常見用法「熊；忍受」不同；整句語意為：那頭母牛一大早產下了一頭健康的小牛。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S007-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0071-S007-EX01",
       "highlight": {
@@ -1891,17 +1912,17 @@
         {
           "key": "B",
           "text": "照料",
-          "rationaleZh": "「照料」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "照料常用 care for，Would you care to join 是禮貌邀請。"
         },
         {
           "key": "C",
           "text": "擔心",
-          "rationaleZh": "「擔心」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "擔心常用 care about，句中詢問是否願意共進晚餐。"
         },
         {
           "key": "D",
           "text": "拒絕",
-          "rationaleZh": "「拒絕」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "拒絕與詢問意願的句型不同。"
         }
       ],
       "correctAnswer": "想要；願意",
@@ -1913,13 +1934,14 @@
       "explanation": "此處care意為「想要；願意」，與常見用法「關心；在意」不同；整句語意為：你願意今晚和我們一起吃晚餐嗎？",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0143-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0143-S005-EX01",
       "highlight": {
@@ -1962,7 +1984,7 @@
         {
           "key": "A",
           "text": "在白天",
-          "rationaleZh": "「在白天」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "在白天應為 during the day，light 修飾旅行方式。"
         },
         {
           "key": "B",
@@ -1973,12 +1995,12 @@
         {
           "key": "C",
           "text": "快速地",
-          "rationaleZh": "「快速地」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "快速地描述速度，travel light 強調行李少。"
         },
         {
           "key": "D",
           "text": "獨自地",
-          "rationaleZh": "「獨自地」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "獨自地描述同行人數，不表示輕裝。"
         }
       ],
       "correctAnswer": "輕裝地；少帶行李地",
@@ -1990,13 +2012,14 @@
       "explanation": "此處light意為「輕裝地；少帶行李地」，與常見用法「光；光線」不同；整句語意為：我們決定在三天的校外旅行中輕裝出行。",
       "partOfSpeech": "adv.",
       "dedupeGroup": "DG-CEEC108-L1-0492-S009-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0492-S009-EX01",
       "highlight": {
@@ -2039,14 +2062,14 @@
         {
           "key": "A",
           "text": "春天",
-          "rationaleZh": "「春天」不是本句目標詞在此語境中的意思。",
+          "rationaleZh": "春天是季節，筆內的機械零件不是季節。",
           "senseId": "CEEC108-L1-0819-S001",
           "formId": "CEEC108-L1-0819-F01"
         },
         {
           "key": "B",
           "text": "泉水",
-          "rationaleZh": "「泉水」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "泉水是地下水源，不是筆內零件。"
         },
         {
           "key": "C",
@@ -2057,7 +2080,7 @@
         {
           "key": "D",
           "text": "齒輪",
-          "rationaleZh": "「齒輪」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "齒輪是有齒輪狀零件，spring 指彈簧。"
         }
       ],
       "correctAnswer": "彈簧",
@@ -2069,13 +2092,14 @@
       "explanation": "此處spring意為「彈簧」，與常見用法「春天」不同；整句語意為：我最喜歡的筆裡的小彈簧壞了。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0819-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0819-S002-EX01",
       "highlight": {
@@ -2123,21 +2147,21 @@
         {
           "key": "A",
           "text": "彈簧",
-          "rationaleZh": "「彈簧」不是本句目標詞在此語境中的意思。",
+          "rationaleZh": "彈簧是機械零件，fresh water flows from 指天然水源。",
           "senseId": "CEEC108-L1-0819-S002",
           "formId": "CEEC108-L1-0819-F01"
         },
         {
           "key": "B",
           "text": "春天",
-          "rationaleZh": "「春天」不是本句目標詞在此語境中的意思。",
+          "rationaleZh": "春天是季節，不是山徑旁流出水的地點。",
           "senseId": "CEEC108-L1-0819-S001",
           "formId": "CEEC108-L1-0819-F01"
         },
         {
           "key": "C",
           "text": "冰川",
-          "rationaleZh": "「冰川」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "冰川是冰體，spring 指泉水而非冰川。"
         },
         {
           "key": "D",
@@ -2155,13 +2179,14 @@
       "explanation": "此處spring意為「泉；泉水」，與常見用法「春天」不同；整句語意為：清澈的水從山徑附近的一處泉眼流出。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0819-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0819-S003-EX01",
       "highlight": {
@@ -2220,17 +2245,17 @@
         {
           "key": "B",
           "text": "從高處落下",
-          "rationaleZh": "「從高處落下」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "從高處落下與新店在車站旁出現不同。"
         },
         {
           "key": "C",
           "text": "逐漸消失",
-          "rationaleZh": "「逐漸消失」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "逐漸消失與新店興起相反。"
         },
         {
           "key": "D",
           "text": "保持原狀",
-          "rationaleZh": "「保持原狀」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "保持原狀與開站後新店出現的變化相反。"
         }
       ],
       "correctAnswer": "突然出現；迅速興起",
@@ -2242,13 +2267,14 @@
       "explanation": "此處sprang意為「突然出現；迅速興起」，與常見用法「春天」不同；整句語意為：車站啟用後，附近迅速開了許多新店。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0819-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0819-S005-EX01",
       "highlight": {
@@ -2297,17 +2323,17 @@
         {
           "key": "B",
           "text": "無法做到的",
-          "rationaleZh": "「無法做到的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "無法做到與 able 相反；此處形容有能力的領導者。"
         },
         {
           "key": "C",
           "text": "懶散的",
-          "rationaleZh": "「懶散的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "懶散形容缺乏勤勉，並非能力。"
         },
         {
           "key": "D",
           "text": "無經驗的",
-          "rationaleZh": "「無經驗的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "無經驗表示缺乏歷練，句中沒有這項描述。"
         }
       ],
       "correctAnswer": "有能力的；能幹的",
@@ -2319,13 +2345,14 @@
       "explanation": "在此語境中，able意為「有能力的；能幹的」；整句語意為：我們的新組長是一位能幹又友善的人。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L1-0003-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0003-S002-EX01",
       "highlight": {
@@ -2368,7 +2395,7 @@
         {
           "key": "A",
           "text": "一幕戲",
-          "rationaleZh": "「一幕戲」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "戲劇的一幕須有劇本或演出語境。"
         },
         {
           "key": "B",
@@ -2379,12 +2406,12 @@
         {
           "key": "C",
           "text": "法律",
-          "rationaleZh": "「法律」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "法律通常由立法機關通過，此處指善意行動。"
         },
         {
           "key": "D",
           "text": "服裝",
-          "rationaleZh": "「服裝」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "服裝不是 act 的此處含義。"
         }
       ],
       "correctAnswer": "行為；舉動",
@@ -2396,13 +2423,14 @@
       "explanation": "在此語境中，act意為「行為；舉動」；整句語意為：他小小的善舉讓每個人都感到受歡迎。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0008-S002-EX01",
       "highlight": {
@@ -2523,17 +2551,17 @@
         {
           "key": "A",
           "text": "爭吵",
-          "rationaleZh": "「爭吵」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "爭吵表示意見衝突，reached an agreement 指達成共識。"
         },
         {
           "key": "B",
           "text": "邀請",
-          "rationaleZh": "「邀請」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "邀請是請人參與，不能表示兩校達成共識。"
         },
         {
           "key": "C",
           "text": "命令",
-          "rationaleZh": "「命令」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "命令是單方面指示，不是共同約定。"
         },
         {
           "key": "D",
@@ -2551,13 +2579,14 @@
       "explanation": "在此語境中，agreement意為「協議；約定」；整句語意為：兩所學校就交流計畫達成協議。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0018-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0018-S002-EX01",
       "highlight": {
@@ -2606,17 +2635,17 @@
         {
           "key": "B",
           "text": "禁止",
-          "rationaleZh": "「禁止」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "禁止與橋讓人安全過河的功能相反。"
         },
         {
           "key": "C",
           "text": "延後",
-          "rationaleZh": "「延後」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "延後表示推遲時間，橋提供的是通行可能。"
         },
         {
           "key": "D",
           "text": "懲罰",
-          "rationaleZh": "「懲罰」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "懲罰涉及處罰行為，與橋的功能無關。"
         }
       ],
       "correctAnswer": "使……成為可能；讓……能夠",
@@ -2628,13 +2657,14 @@
       "explanation": "在此語境中，allows意為「使……成為可能；讓……能夠」；整句語意為：這座新橋讓人們能夠安全步行過河。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0023-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0023-S002-EX01",
       "highlight": {
@@ -2677,7 +2707,7 @@
         {
           "key": "A",
           "text": "消失",
-          "rationaleZh": "「消失」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "消失通常不接 happy 作主詞補語。"
         },
         {
           "key": "B",
@@ -2688,12 +2718,12 @@
         {
           "key": "C",
           "text": "同意",
-          "rationaleZh": "「同意」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "同意須有意見或提案，happy 描述外在狀態。"
         },
         {
           "key": "D",
           "text": "離開",
-          "rationaleZh": "「離開」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "離開指移動，句中描述孩子看起來開心。"
         }
       ],
       "correctAnswer": "似乎；看起來",
@@ -2705,13 +2735,14 @@
       "explanation": "在此語境中，appear意為「似乎；看起來」；整句語意為：孩子們似乎對新教室很滿意。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0041-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0041-S002-EX01",
       "highlight": {
@@ -2832,19 +2863,19 @@
         {
           "key": "A",
           "text": "河岸",
-          "rationaleZh": "「河岸」不是本句目標詞在此語境中的意思。",
+          "rationaleZh": "河岸不會接收學校捐贈食物作為供應機構。",
           "senseId": "CEEC108-L1-0061-S002",
           "formId": "CEEC108-L1-0061-F01"
         },
         {
           "key": "B",
           "text": "船舶",
-          "rationaleZh": "「船舶」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "船舶是交通工具，food bank 指食物援助機構。"
         },
         {
           "key": "C",
           "text": "農場",
-          "rationaleZh": "「農場」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "農場主要生產農作物，不是此處的食物收集與分配機構。"
         },
         {
           "key": "D",
@@ -2862,13 +2893,14 @@
       "explanation": "在此語境中，bank意為「庫；儲存或供應資源的機構」；整句語意為：我們學校上週為當地的食物銀行募集食物。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0061-S005-EX01",
       "highlight": {
@@ -2922,17 +2954,17 @@
         {
           "key": "B",
           "text": "生育",
-          "rationaleZh": "「生育」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "生育的受詞通常是孩子或幼獸。"
         },
         {
           "key": "C",
           "text": "帶有標記",
-          "rationaleZh": "「帶有標記」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "帶有標記通常接 name 或 mark，cost 是費用。"
         },
         {
           "key": "D",
           "text": "結出果實",
-          "rationaleZh": "「結出果實」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "結果實通常以植物作主詞；社團承擔車資。"
         }
       ],
       "correctAnswer": "負擔；承擔",
@@ -2944,13 +2976,14 @@
       "explanation": "在此語境中，bear意為「負擔；承擔」；整句語意為：社團將負擔這次巴士旅行的費用。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0071-S003-EX01",
       "highlight": {
@@ -3065,12 +3098,12 @@
         {
           "key": "A",
           "text": "預約",
-          "rationaleZh": "「預約」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "預約是 book 的動詞義；a small book 是名詞。"
         },
         {
           "key": "B",
           "text": "小說",
-          "rationaleZh": "「小說」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "小說是敘事作品；of stamps 指收存郵票的冊子。"
         },
         {
           "key": "C",
@@ -3081,7 +3114,7 @@
         {
           "key": "D",
           "text": "報紙",
-          "rationaleZh": "「報紙」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "報紙通常刊登新聞，不是郵票冊。"
         }
       ],
       "correctAnswer": "(供記錄或收存物品的)冊；簿",
@@ -3093,13 +3126,14 @@
       "explanation": "在此語境中，book意為「(供記錄或收存物品的)冊；簿」；整句語意為：我在書桌裡放著一本小小的郵票冊。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0102-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0102-S003-EX01",
       "highlight": {
@@ -3142,17 +3176,17 @@
         {
           "key": "A",
           "text": "裂縫",
-          "rationaleZh": "「裂縫」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "裂縫通常出現在實體物品上，take a break 指暫停活動。"
         },
         {
           "key": "B",
           "text": "規則",
-          "rationaleZh": "「規則」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "規則不能解釋課程之間短暫休息。"
         },
         {
           "key": "C",
           "text": "紀錄",
-          "rationaleZh": "「紀錄」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "紀錄通常搭配 set 或 break a record，此處為 take a break。"
         },
         {
           "key": "D",
@@ -3170,13 +3204,14 @@
       "explanation": "在此語境中，break意為「休息；暫停」；整句語意為：我們在下一堂課前稍微休息一下吧。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0117-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0117-S002-EX01",
       "highlight": {
@@ -3225,17 +3260,17 @@
         {
           "key": "B",
           "text": "修理",
-          "rationaleZh": "「修理」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "修理接損壞物品，promise 並非物品。"
         },
         {
           "key": "C",
           "text": "遵守",
-          "rationaleZh": "「遵守」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "遵守承諾應用 keep a promise，與 break 相反。"
         },
         {
           "key": "D",
           "text": "記錄",
-          "rationaleZh": "「記錄」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "記錄承諾是將內容寫下，非違背承諾。"
         }
       ],
       "correctAnswer": "違反(規則、承諾等)",
@@ -3247,13 +3282,14 @@
       "explanation": "在此語境中，break意為「違反(規則、承諾等)」；整句語意為：你不應該違背對最好朋友的承諾。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0117-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0117-S004-EX01",
       "highlight": {
@@ -3296,7 +3332,7 @@
         {
           "key": "A",
           "text": "休息",
-          "rationaleZh": "「休息」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "休息不是處理脆弱相片的方式。"
         },
         {
           "key": "B",
@@ -3307,12 +3343,12 @@
         {
           "key": "C",
           "text": "悲傷",
-          "rationaleZh": "「悲傷」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "悲傷是情緒，不能說明避免撕破相片的方法。"
         },
         {
           "key": "D",
           "text": "照護",
-          "rationaleZh": "「照護」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "照護通常指照顧人或事物；with care 在此修飾 handle，指謹慎。"
         }
       ],
       "correctAnswer": "小心；謹慎",
@@ -3324,13 +3360,14 @@
       "explanation": "在此語境中，care意為「小心；謹慎」；整句語意為：這些舊照片很容易撕破，請小心拿取。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0143-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0143-S003-EX01",
       "highlight": {
@@ -3373,12 +3410,12 @@
         {
           "key": "A",
           "text": "變化",
-          "rationaleZh": "「變化」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "變化是情況改變；收銀員給回的是錢。"
         },
         {
           "key": "B",
           "text": "衣物",
-          "rationaleZh": "「衣物」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "衣物並非購物後收銀員找回的金額。"
         },
         {
           "key": "C",
@@ -3389,7 +3426,7 @@
         {
           "key": "D",
           "text": "帳單",
-          "rationaleZh": "「帳單」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "帳單是應付金額的明細，而非付款後找回的零錢。"
         }
       ],
       "correctAnswer": "找回的零錢；找零",
@@ -3401,13 +3438,14 @@
       "explanation": "在此語境中，change意為「找回的零錢；找零」；整句語意為：收銀員把找零給我，並對我微笑。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0157-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0157-S004-EX01",
       "highlight": {
@@ -3541,17 +3579,17 @@
         {
           "key": "B",
           "text": "熄滅",
-          "rationaleZh": "「熄滅」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "熄滅與房間變暗後點蠟燭的目的相反。"
         },
         {
           "key": "C",
           "text": "搬運",
-          "rationaleZh": "「搬運」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "搬運只表示移動物品，不會照亮房間。"
         },
         {
           "key": "D",
           "text": "清洗",
-          "rationaleZh": "「清洗」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "清洗不會使蠟燭發光。"
         }
       ],
       "correctAnswer": "點燃；點亮",
@@ -3563,13 +3601,14 @@
       "explanation": "在此語境中，lit意為「點燃；點亮」；整句語意為：房間突然變暗時，我們點燃了蠟燭。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0492-S007-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L1-0492-S007-EX01",
       "highlight": {
@@ -3618,19 +3657,19 @@
           "key": "B",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為act on advice；at不適用於此語境。"
+          "rationaleZh": "act at 可指在某處行動，不表示依照建議。"
         },
         {
           "key": "C",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為act on advice；into不適用於此語境。"
+          "rationaleZh": "act into 不是表示遵從建議的搭配。"
         },
         {
           "key": "D",
           "text": "off",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為act on advice；off不適用於此語境。"
+          "rationaleZh": "off 可表離開，不能連接作為行動依據的 advice。"
         }
       ],
       "correctAnswer": "on",
@@ -3642,13 +3681,14 @@
       "explanation": "act on advice表示「依照建議採取行動」，此語境使用on。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0008-S001-C02",
       "dependsOn": [
@@ -3688,7 +3728,7 @@
           "key": "A",
           "text": "to",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為an act of kindness；to不適用於此語境。"
+          "rationaleZh": "to 通常指方向或對象，此處 kindness 是舉動的性質。"
         },
         {
           "key": "B",
@@ -3699,13 +3739,13 @@
           "key": "C",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為an act of kindness；at不適用於此語境。"
+          "rationaleZh": "at 表地點或時間，不用於說明善行的性質。"
         },
         {
           "key": "D",
           "text": "by",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為an act of kindness；by不適用於此語境。"
+          "rationaleZh": "by 可引出行為者，kindness 不是行為者。"
         }
       ],
       "correctAnswer": "of",
@@ -3717,13 +3757,14 @@
       "explanation": "an act of kindness表示「善舉」，此語境使用of。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S002-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0008-S002-C01",
       "dependsOn": [
@@ -3763,13 +3804,13 @@
           "key": "A",
           "text": "to",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree with sb；to不適用於此語境。"
+          "rationaleZh": "agree to 接提案或條件，you 是同意的對象。"
         },
         {
           "key": "B",
           "text": "on",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree with sb；on不適用於此語境。"
+          "rationaleZh": "agree on 接雙方達成共識的議題，不直接接人。"
         },
         {
           "key": "C",
@@ -3780,7 +3821,7 @@
           "key": "D",
           "text": "from",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree with sb；from不適用於此語境。"
+          "rationaleZh": "from 表來源，不能表示與某人意見一致。"
         }
       ],
       "correctAnswer": "with",
@@ -3792,13 +3833,14 @@
       "explanation": "agree with sb表示「同意某人的看法」，此語境使用with。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0018-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0018-S001-C01",
       "dependsOn": [
@@ -3838,19 +3880,19 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree to a plan；at不適用於此語境。"
+          "rationaleZh": "at 不與 agree 搭配表示接受計畫。"
         },
         {
           "key": "B",
           "text": "by",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree to a plan；by不適用於此語境。"
+          "rationaleZh": "by 可表方式，不能引出同意接受的計畫。"
         },
         {
           "key": "C",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為agree to a plan；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不是 agree 接提案的介系詞。"
         },
         {
           "key": "D",
@@ -3867,13 +3909,14 @@
       "explanation": "agree to a plan表示「同意一項計畫」，此語境使用to。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0018-S003-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0018-S003-C02",
       "dependsOn": [
@@ -3918,19 +3961,19 @@
           "key": "B",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為appear on TV；at不適用於此語境。"
+          "rationaleZh": "at 可指所在位置，但 TV 在此指播出媒介。"
         },
         {
           "key": "C",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為appear on TV；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不能表示在電視節目露面。"
         },
         {
           "key": "D",
           "text": "from",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為appear on TV；from不適用於此語境。"
+          "rationaleZh": "from 表來源，不表示透過電視播出。"
         }
       ],
       "correctAnswer": "on",
@@ -3942,13 +3985,14 @@
       "explanation": "appear on TV表示「在電視上露面」，此語境使用on。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0041-S003-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0041-S003-C01",
       "dependsOn": [
@@ -3988,7 +4032,7 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bank on sb；at不適用於此語境。"
+          "rationaleZh": "at 表位置或目標，bank 在此是依賴而非銀行地點。"
         },
         {
           "key": "B",
@@ -3999,13 +4043,13 @@
           "key": "C",
           "text": "by",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bank on sb；by不適用於此語境。"
+          "rationaleZh": "by 不構成 bank 表示指望的片語。"
         },
         {
           "key": "D",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bank on sb；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不表示信賴 Mia。"
         }
       ],
       "correctAnswer": "on",
@@ -4017,13 +4061,14 @@
       "explanation": "bank on sb表示「指望某人」，此語境使用on。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S003-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0061-S003-C01",
       "dependsOn": [
@@ -4139,19 +4184,19 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care about the environment；at不適用於此語境。"
+          "rationaleZh": "at 不用於引出關心的議題。"
         },
         {
           "key": "B",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care about the environment；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不能表示對環境的關懷。"
         },
         {
           "key": "C",
           "text": "by",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care about the environment；by不適用於此語境。"
+          "rationaleZh": "by 表手段或行為者，environment 在此是關心的對象。"
         },
         {
           "key": "D",
@@ -4168,13 +4213,14 @@
       "explanation": "care about the environment表示「關心環境」，此語境使用about。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0143-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0143-S001-C02",
       "dependsOn": [
@@ -4219,19 +4265,19 @@
           "key": "B",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care for sb；at不適用於此語境。"
+          "rationaleZh": "at 表地點，the elderly man 是照護對象。"
         },
         {
           "key": "C",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care for sb；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不表示照料某人。"
         },
         {
           "key": "D",
           "text": "against",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為care for sb；against不適用於此語境。"
+          "rationaleZh": "against 表反對，與照護病人的語境不符。"
         }
       ],
       "correctAnswer": "for",
@@ -4243,13 +4289,14 @@
       "explanation": "care for sb表示「照顧某人」，此語境使用for。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0143-S004-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0143-S004-C01",
       "dependsOn": [
@@ -4289,7 +4336,7 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為change into sth；at不適用於此語境。"
+          "rationaleZh": "at 不表示換上衣物。"
         },
         {
           "key": "B",
@@ -4300,13 +4347,13 @@
           "key": "C",
           "text": "by",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為change into sth；by不適用於此語境。"
+          "rationaleZh": "by 可表示方式，但乾衣服是換上的衣物。"
         },
         {
           "key": "D",
           "text": "against",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為change into sth；against不適用於此語境。"
+          "rationaleZh": "against 表對抗，不表示更換衣物。"
         }
       ],
       "correctAnswer": "into",
@@ -4318,13 +4365,14 @@
       "explanation": "change into sth表示「換穿某物」，此語境使用into。",
       "partOfSpeech": "v.",
       "dedupeGroup": "DG-CEEC108-L1-0157-S006-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L1-0157-S006-C02",
       "dependsOn": [
@@ -4364,13 +4412,13 @@
           "key": "A",
           "text": "permission",
           "partOfSpeech": "n.",
-          "rationaleZh": "permission (許可)不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "permission 是許可，面試評估的是表達能力，不是是否獲准。"
         },
         {
           "key": "B",
           "text": "obligation",
           "partOfSpeech": "n.",
-          "rationaleZh": "obligation (義務)不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "obligation 是義務，題幹並未評估申請人的責任。"
         },
         {
           "key": "C",
@@ -4383,7 +4431,7 @@
           "key": "D",
           "text": "refusal",
           "partOfSpeech": "n.",
-          "rationaleZh": "refusal (拒絕)不符合本句「能力；本領」所需的語意或搭配。"
+          "rationaleZh": "refusal 是拒絕，與面試評量解釋概念的能力不同。"
         }
       ],
       "correctAnswer": "ability",
@@ -4395,13 +4443,14 @@
       "explanation": "ability在此表示「能力；本領」。完整句意：面試的設計旨在評估每位申請人清楚解釋複雜概念的能力，而非單純回想課本知識。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0002-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4435,19 +4484,19 @@
           "key": "A",
           "text": "edition",
           "partOfSpeech": "n.",
-          "rationaleZh": "edition不符合本句「法令；法律」所需的語意或搭配。"
+          "rationaleZh": "edition 是版本或版次，不是立法者通過的法律。"
         },
         {
           "key": "B",
           "text": "receipt",
           "partOfSpeech": "n.",
-          "rationaleZh": "receipt不符合本句「法令；法律」所需的語意或搭配。"
+          "rationaleZh": "receipt 是收據，不能規定公司資訊揭露義務。"
         },
         {
           "key": "C",
           "text": "profile",
           "partOfSpeech": "n.",
-          "rationaleZh": "profile不符合本句「法令；法律」所需的語意或搭配。"
+          "rationaleZh": "profile 是簡介或輪廓，不是具有法律效力的規範。"
         },
         {
           "key": "D",
@@ -4466,13 +4515,14 @@
       "explanation": "act在此表示「法令；法律」。完整句意：為保護消費者免受誤導性廣告影響，立法者通過一項新法令，要求公司提供所售產品的正確資訊。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S006-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4513,19 +4563,19 @@
           "key": "B",
           "text": "Charged",
           "partOfSpeech": "vt.",
-          "rationaleZh": "Charged不符合本句「提供(知識、資訊等)作為準備」所需的語意或搭配。"
+          "rationaleZh": "charged with 常指受指控或肩負任務，不表示備妥地圖和建議。"
         },
         {
           "key": "C",
           "text": "Replaced",
           "partOfSpeech": "vt.",
-          "rationaleZh": "Replaced不符合本句「提供(知識、資訊等)作為準備」所需的語意或搭配。"
+          "rationaleZh": "replaced with 表由其他東西取代，登山者並未被地圖取代。"
         },
         {
           "key": "D",
           "text": "Separated",
           "partOfSpeech": "vt.",
-          "rationaleZh": "Separated不符合本句「提供(知識、資訊等)作為準備」所需的語意或搭配。"
+          "rationaleZh": "separated 通常接 from，題幹指得到資訊後更有信心。"
         }
       ],
       "correctAnswer": "Armed",
@@ -4537,13 +4587,14 @@
       "explanation": "Armed在此表示「提供(知識、資訊等)作為準備」。完整句意：備妥詳細地圖和當地嚮導的實用建議後，年輕健行者對探索陌生山徑更有信心。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0044-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4577,7 +4628,7 @@
           "key": "A",
           "text": "surface",
           "partOfSpeech": "n.",
-          "rationaleZh": "surface不符合本句「河岸」所需的語意或搭配。"
+          "rationaleZh": "surface 是表面，步道沿河的東側岸邊而非水面。"
         },
         {
           "key": "B",
@@ -4590,13 +4641,13 @@
           "key": "C",
           "text": "source",
           "partOfSpeech": "n.",
-          "rationaleZh": "source不符合本句「河岸」所需的語意或搭配。"
+          "rationaleZh": "source 是源頭，不能描述河流東側的沿岸步道。"
         },
         {
           "key": "D",
           "text": "depth",
           "partOfSpeech": "n.",
-          "rationaleZh": "depth不符合本句「河岸」所需的語意或搭配。"
+          "rationaleZh": "depth 是深度，與沿著河岸行走的地理位置不符。"
         }
       ],
       "correctAnswer": "bank",
@@ -4608,13 +4659,14 @@
       "explanation": "bank在此表示「河岸」。完整句意：村莊沿著河流東岸修建步道，讓居民在不干擾野生動物的情況下欣賞風景。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0061-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4648,13 +4700,13 @@
           "key": "A",
           "text": "calculate",
           "partOfSpeech": "vt.",
-          "rationaleZh": "calculate不符合本句「負擔；承擔」所需的語意或搭配。"
+          "rationaleZh": "calculate 是計算費用，不表示由製造商付款承擔。"
         },
         {
           "key": "B",
           "text": "estimate",
           "partOfSpeech": "vt.",
-          "rationaleZh": "estimate不符合本句「負擔；承擔」所需的語意或搭配。"
+          "rationaleZh": "estimate 是估算金額，不表示保固責任。"
         },
         {
           "key": "C",
@@ -4667,7 +4719,7 @@
           "key": "D",
           "text": "report",
           "partOfSpeech": "vt.",
-          "rationaleZh": "report不符合本句「負擔；承擔」所需的語意或搭配。"
+          "rationaleZh": "report 是報告費用，未表達負擔修理費的約定。"
         }
       ],
       "correctAnswer": "bear",
@@ -4679,13 +4731,14 @@
       "explanation": "bear在此表示「負擔；承擔」。完整句意：依新協議，若產品在購買後兩年內故障，製造商將負擔所有維修費用。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4719,19 +4772,19 @@
           "key": "A",
           "text": "cancel",
           "partOfSpeech": "vt.",
-          "rationaleZh": "cancel不符合本句「預訂；預約」所需的語意或搭配。"
+          "rationaleZh": "cancel 是取消，房間供不應求時應提前預訂。"
         },
         {
           "key": "B",
           "text": "inspect",
           "partOfSpeech": "vt.",
-          "rationaleZh": "inspect不符合本句「預訂；預約」所需的語意或搭配。"
+          "rationaleZh": "inspect 是檢查住宿品質，不會保留房間名額。"
         },
         {
           "key": "C",
           "text": "decorate",
           "partOfSpeech": "vt.",
-          "rationaleZh": "decorate不符合本句「預訂；預約」所需的語意或搭配。"
+          "rationaleZh": "decorate 是裝飾，旅客訂房前無須裝修住宿。"
         },
         {
           "key": "D",
@@ -4750,13 +4803,14 @@
       "explanation": "book在此表示「預訂；預約」。完整句意：由於活動場地附近的房間通常提前數月售罄，建議遊客在出發前提早預訂住宿。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0102-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4797,19 +4851,19 @@
           "key": "B",
           "text": "fees",
           "partOfSpeech": "n.",
-          "rationaleZh": "fees不符合本句「找回的零錢；找零」所需的語意或搭配。"
+          "rationaleZh": "fees 是費用，不是支付十元後找回的兩元。"
         },
         {
           "key": "C",
           "text": "credit",
           "partOfSpeech": "n.",
-          "rationaleZh": "credit不符合本句「找回的零錢；找零」所需的語意或搭配。"
+          "rationaleZh": "credit 是信用或帳戶額度，不是收銀員交還的零錢。"
         },
         {
           "key": "D",
           "text": "interest",
           "partOfSpeech": "n.",
-          "rationaleZh": "interest不符合本句「找回的零錢；找零」所需的語意或搭配。"
+          "rationaleZh": "interest 是利息，與八元票價的找零無關。"
         }
       ],
       "correctAnswer": "change",
@@ -4821,13 +4875,14 @@
       "explanation": "change在此表示「找回的零錢；找零」。完整句意：音樂會門票八美元，所以收銀員收到顧客的十美元鈔票後，找給她兩美元。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0157-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -4861,7 +4916,7 @@
           "key": "A",
           "text": "broke",
           "partOfSpeech": "vi.",
-          "rationaleZh": "broke不符合本句「突然出現；迅速興起」所需的語意或搭配。"
+          "rationaleZh": "broke up 是分裂或結束，與藝廊陸續出現相反。"
         },
         {
           "key": "B",
@@ -4874,13 +4929,13 @@
           "key": "C",
           "text": "stood",
           "partOfSpeech": "vi.",
-          "rationaleZh": "stood不符合本句「突然出現；迅速興起」所需的語意或搭配。"
+          "rationaleZh": "stood up 是站起來，不表示新店迅速出現。"
         },
         {
           "key": "D",
           "text": "held",
           "partOfSpeech": "vi.",
-          "rationaleZh": "held不符合本句「突然出現；迅速興起」所需的語意或搭配。"
+          "rationaleZh": "held up 可指延誤或支撐，不表示新藝廊興起。"
         }
       ],
       "correctAnswer": "sprang",
@@ -4892,13 +4947,14 @@
       "explanation": "sprang在此表示「突然出現；迅速興起」。完整句意：隨著該社區越來越受年輕藝術家喜愛，短短幾年內，獨立藝廊便在原本安靜的街道上紛紛出現。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0819-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {

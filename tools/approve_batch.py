@@ -13,6 +13,7 @@ Howard 正式核准工具：把「AI 審查完成 (ai-reviewed)」且驗證無�
 - 只核准 status 為 ai-reviewed 的項目；draft、pending、revision-needed、rejected 一律略過並列出。
 - 核准詞條時，同時核准其 ai-reviewed 的詞形與字義；--ids 指定字義時，所屬詞條及詞形也必須已核准或一併為 ai-reviewed。
 - 寫入 approvedBy、approvedAt；其他欄位不變。工具不會建立或修改英文內容。
+- content/authored-holds.json 列出的題目 (審查暫緩) 一律略過，需先移出暫緩清單。
 """
 import argparse, json, sys
 from datetime import datetime, timezone, timedelta
@@ -95,9 +96,14 @@ def approve_questions(p, doc, a):
     missing = sorted(want - ids)
     if missing:
         sys.exit(f'拒絕：批次中沒有這些題目：{missing[:10]}')
+    hp = content_root / 'authored-holds.json'
+    held = {h['questionId']: h for h in (L.load_json(hp).get('holds') or [])} if hp.exists() else {}
     done, skipped = [], []
     for q in doc['questions']:
         if not (a.all or q['questionId'] in want):
+            continue
+        if q['questionId'] in held:
+            skipped.append(f'{q["questionId"]} (審查暫緩：{held[q["questionId"]].get("reasonZh", "")})')
             continue
         r = q.setdefault('review', {'status': 'pending'})
         if r.get('status') == 'approved':

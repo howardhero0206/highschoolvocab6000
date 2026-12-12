@@ -12,7 +12,8 @@
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
     "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
-    "Phase 2.1：依 Authored_question_patch.json 修訂 3 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
+    "Phase 2.1：依 Authored_question_patch.json 修訂 3 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。",
+    "Phase 2.1：依 authored_252_rationale_patch.json 補寫 32 題誘答個別化解析 (revision +1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -29,19 +30,19 @@
           "key": "A",
           "text": "gradual",
           "partOfSpeech": "adj.",
-          "rationaleZh": "gradual不符合本句「突然的；出乎意料的」所需的語意或搭配。"
+          "rationaleZh": "gradual 是逐漸的，與 almost no warning 的突然變化不合。"
         },
         {
           "key": "B",
           "text": "predictable",
           "partOfSpeech": "adj.",
-          "rationaleZh": "predictable不符合本句「突然的；出乎意料的」所需的語意或搭配。"
+          "rationaleZh": "predictable 是可預測的，與 caught everyone off guard 相反。"
         },
         {
           "key": "C",
           "text": "expected",
           "partOfSpeech": "adj.",
-          "rationaleZh": "expected不符合本句「突然的；出乎意料的」所需的語意或搭配。"
+          "rationaleZh": "expected 是預期中的，與措手不及矛盾。"
         },
         {
           "key": "D",
@@ -60,13 +61,14 @@
       "explanation": "abrupt在此表示「突然的；出乎意料的」。完整句意：天氣突然轉變，大家措手不及，主辦者幾乎毫無預警地被迫將戶外音樂會移至室內。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0004-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -107,19 +109,19 @@
           "key": "B",
           "text": "scarce",
           "partOfSpeech": "adj.",
-          "rationaleZh": "scarce不符合本句「豐富的；充裕的」所需的語意或搭配。"
+          "rationaleZh": "scarce 是稀少的，不利於利用日照發電。"
         },
         {
           "key": "C",
           "text": "limited",
           "partOfSpeech": "adj.",
-          "rationaleZh": "limited不符合本句「豐富的；充裕的」所需的語意或搭配。"
+          "rationaleZh": "limited 是有限的，不能清楚支持 considerable potential。"
         },
         {
           "key": "D",
           "text": "insufficient",
           "partOfSpeech": "adj.",
-          "rationaleZh": "insufficient不符合本句「豐富的；充裕的」所需的語意或搭配。"
+          "rationaleZh": "insufficient 是不足的，與充足的太陽能發展潛力相反。"
         }
       ],
       "correctAnswer": "abundant",
@@ -131,13 +133,14 @@
       "explanation": "abundant在此表示「豐富的；充裕的」。完整句意：由於全年陽光充足，該地區具有生產潔淨能源並減少對化石燃料依賴的相當大潛力。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0006-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0006-S001-EX01",
       "dependsOn": [
@@ -177,7 +180,7 @@
           "key": "A",
           "text": "protection",
           "partOfSpeech": "n.",
-          "rationaleZh": "protection不符合本句「濫用；不當使用」所需的語意或搭配。"
+          "rationaleZh": "protection 是保護，指規範想達到的結果，不是防止的傷害。"
         },
         {
           "key": "B",
@@ -190,13 +193,13 @@
           "key": "C",
           "text": "security",
           "partOfSpeech": "n.",
-          "rationaleZh": "security不符合本句「濫用；不當使用」所需的語意或搭配。"
+          "rationaleZh": "security 是安全保障，與 unauthorized use 相反。"
         },
         {
           "key": "D",
           "text": "preservation",
           "partOfSpeech": "n.",
-          "rationaleZh": "preservation不符合本句「濫用；不當使用」所需的語意或搭配。"
+          "rationaleZh": "preservation 是保存，並非個資遭不當使用。"
         }
       ],
       "correctAnswer": "abuse",
@@ -208,13 +211,14 @@
       "explanation": "abuse在此表示「濫用；不當使用」。完整句意：新規定禁止未經許可使用個資，保護成員免於已與組織分享的資訊遭濫用。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0007-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -248,13 +252,13 @@
           "key": "A",
           "text": "exclude",
           "partOfSpeech": "vt.",
-          "rationaleZh": "exclude不符合本句「容納；提供住宿」所需的語意或搭配。"
+          "rationaleZh": "exclude 是排除，與容納數百名訪客的設計目的相反。"
         },
         {
           "key": "B",
           "text": "employ",
           "partOfSpeech": "vt.",
-          "rationaleZh": "employ不符合本句「容納；提供住宿」所需的語意或搭配。"
+          "rationaleZh": "employ 是僱用，大廳不是僱用訪客的機構。"
         },
         {
           "key": "C",
@@ -267,7 +271,7 @@
           "key": "D",
           "text": "examine",
           "partOfSpeech": "vt.",
-          "rationaleZh": "examine不符合本句「容納；提供住宿」所需的語意或搭配。"
+          "rationaleZh": "examine 是檢查，座位配置並非用來檢查訪客。"
         }
       ],
       "correctAnswer": "accommodate",
@@ -279,13 +283,14 @@
       "explanation": "accommodate在此表示「容納；提供住宿」。完整句意：新整修的大廳採彈性座位配置，可容納數百名訪客，且不會讓空間顯得擁擠或不舒適。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0010-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0010-S001-EX01",
       "dependsOn": [
@@ -325,19 +330,19 @@
           "key": "A",
           "text": "conceal",
           "partOfSpeech": "vt.",
-          "rationaleZh": "conceal不符合本句「承認；認可」所需的語意或搭配。"
+          "rationaleZh": "conceal 是隱藏缺點，與不再假裝成功及學習經驗相反。"
         },
         {
           "key": "B",
           "text": "deny",
           "partOfSpeech": "vt.",
-          "rationaleZh": "deny不符合本句「承認；認可」所需的語意或搭配。"
+          "rationaleZh": "deny 是否認，會妨礙正視缺點。"
         },
         {
           "key": "C",
           "text": "exaggerate",
           "partOfSpeech": "vt.",
-          "rationaleZh": "exaggerate不符合本句「承認；認可」所需的語意或搭配。"
+          "rationaleZh": "exaggerate 是誇大，學習需要如實承認問題而非放大缺點。"
         },
         {
           "key": "D",
@@ -356,13 +361,14 @@
       "explanation": "acknowledge在此表示「承認；認可」。完整句意：團隊決定承認計畫的不足並從經驗中學習，而不假裝計畫完全成功。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0014-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0014-S001-EX01",
       "dependsOn": [
@@ -409,19 +415,19 @@
           "key": "B",
           "text": "oppose",
           "partOfSpeech": "vt.",
-          "rationaleZh": "oppose不符合本句「提倡；主張」所需的語意或搭配。"
+          "rationaleZh": "oppose 是反對，because 子句提供支持自主學習的正面理由。"
         },
         {
           "key": "C",
           "text": "regret",
           "partOfSpeech": "vt.",
-          "rationaleZh": "regret不符合本句「提倡；主張」所需的語意或搭配。"
+          "rationaleZh": "regret 是後悔，題幹沒有後悔讓學生自主的情境。"
         },
         {
           "key": "D",
           "text": "avoid",
           "partOfSpeech": "vt.",
-          "rationaleZh": "avoid不符合本句「提倡；主張」所需的語意或搭配。"
+          "rationaleZh": "avoid 是避免，與強化動機及解題能力的支持理由不符。"
         }
       ],
       "correctAnswer": "advocate",
@@ -433,13 +439,14 @@
       "explanation": "advocate在此表示「提倡；主張」。完整句意：許多教育工作者主張讓學生更能掌控自己的學習，因為自主性可增強動機及解決問題的能力。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0025-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0025-S001-EX01",
       "dependsOn": [
@@ -479,7 +486,7 @@
           "key": "A",
           "text": "waste",
           "partOfSpeech": "vt.",
-          "rationaleZh": "waste不符合本句「分配；撥給(資源、時間等)」所需的語意或搭配。"
+          "rationaleZh": "waste 是浪費，與公平分配發表時間的目的相反。"
         },
         {
           "key": "B",
@@ -492,13 +499,13 @@
           "key": "C",
           "text": "withdraw",
           "partOfSpeech": "vt.",
-          "rationaleZh": "withdraw不符合本句「分配；撥給(資源、時間等)」所需的語意或搭配。"
+          "rationaleZh": "withdraw 是撤回，不能表示將時間分派給各組。"
         },
         {
           "key": "D",
           "text": "reduce",
           "partOfSpeech": "vt.",
-          "rationaleZh": "reduce不符合本句「分配；撥給(資源、時間等)」所需的語意或搭配。"
+          "rationaleZh": "reduce 是減少，不能表達每組獲得等量時間。"
         }
       ],
       "correctAnswer": "allocate",
@@ -510,13 +517,14 @@
       "explanation": "allocate在此表示「分配；撥給(資源、時間等)」。完整句意：為確保每組都有公平機會提出想法，老師決定分配給每隊相同的時間。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0037-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0037-S001-EX01",
       "dependsOn": [
@@ -556,13 +564,13 @@
           "key": "A",
           "text": "ignore",
           "partOfSpeech": "vt.",
-          "rationaleZh": "ignore不符合本句「預期；預料」所需的語意或搭配。"
+          "rationaleZh": "ignore 是忽視延誤，與事先準備替代方案相反。"
         },
         {
           "key": "B",
           "text": "deny",
           "partOfSpeech": "vt.",
-          "rationaleZh": "deny不符合本句「預期；預料」所需的語意或搭配。"
+          "rationaleZh": "deny 是否認，不能解釋預先規劃。"
         },
         {
           "key": "C",
@@ -575,7 +583,7 @@
           "key": "D",
           "text": "prolong",
           "partOfSpeech": "vt.",
-          "rationaleZh": "prolong不符合本句「預期；預料」所需的語意或搭配。"
+          "rationaleZh": "prolong 是延長，與防止行程受阻的目的相反。"
         }
       ],
       "correctAnswer": "anticipate",
@@ -587,13 +595,14 @@
       "explanation": "anticipate在此表示「預期；預料」。完整句意：有經驗的活動規劃者會預料可能的延誤，並準備替代安排，以免突發問題妨礙整個活動順利進行。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0046-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0046-S001-EX01",
       "dependsOn": [
@@ -633,19 +642,19 @@
           "key": "A",
           "text": "conceal",
           "partOfSpeech": "vt.",
-          "rationaleZh": "conceal不符合本句「清楚表達(思想、感受)」所需的語意或搭配。"
+          "rationaleZh": "conceal 是隱藏疑問，與主動求助相反。"
         },
         {
           "key": "B",
           "text": "deny",
           "partOfSpeech": "vt.",
-          "rationaleZh": "deny不符合本句「清楚表達(思想、感受)」所需的語意或搭配。"
+          "rationaleZh": "deny 是否認疑問，並非清楚表達自己的困惑。"
         },
         {
           "key": "C",
           "text": "forget",
           "partOfSpeech": "vt.",
-          "rationaleZh": "forget不符合本句「清楚表達(思想、感受)」所需的語意或搭配。"
+          "rationaleZh": "forget 是忘記，不能讓學生說明問題以獲得協助。"
         },
         {
           "key": "D",
@@ -664,13 +673,14 @@
       "explanation": "articulate在此表示「清楚表達(思想、感受)」。完整句意：當學生學會不覺得尷尬地清楚表達疑問，他們就更能尋求協助並對自己的學習負責。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0057-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0057-S001-EX01",
       "dependsOn": [
@@ -717,19 +727,19 @@
           "key": "B",
           "text": "denied",
           "partOfSpeech": "vt.",
-          "rationaleZh": "denied不符合本句「斷言；堅稱」所需的語意或搭配。"
+          "rationaleZh": "denied 是否認原理論獲支持，與不撤回主張相反。"
         },
         {
           "key": "C",
           "text": "doubted",
           "partOfSpeech": "vt.",
-          "rationaleZh": "doubted不符合本句「斷言；堅稱」所需的語意或搭配。"
+          "rationaleZh": "doubted 是懷疑，與堅持原主張的態度不符。"
         },
         {
           "key": "D",
           "text": "questioned",
           "partOfSpeech": "vt.",
-          "rationaleZh": "questioned不符合本句「斷言；堅稱」所需的語意或搭配。"
+          "rationaleZh": "questioned 是質疑，與 firmly 及 refused to withdraw her claim 不合。"
         }
       ],
       "correctAnswer": "asserted",
@@ -741,13 +751,14 @@
       "explanation": "asserted在此表示「斷言；堅稱」。完整句意：儘管其他研究人員質疑其結論，她仍堅稱結果支持原理論，拒絕撤回主張。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0060-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -852,13 +863,13 @@
           "key": "A",
           "text": "harmful",
           "partOfSpeech": "adj.",
-          "rationaleZh": "harmful不符合本句「有益的；有利的」所需的語意或搭配。"
+          "rationaleZh": "harmful 是有害的，與維持專注及避免疲勞相反。"
         },
         {
           "key": "B",
           "text": "irrelevant",
           "partOfSpeech": "adj.",
-          "rationaleZh": "irrelevant不符合本句「有益的；有利的」所需的語意或搭配。"
+          "rationaleZh": "irrelevant 是不相關的，休息與長時間學習的專注度明顯相關。"
         },
         {
           "key": "C",
@@ -871,7 +882,7 @@
           "key": "D",
           "text": "unfamiliar",
           "partOfSpeech": "adj.",
-          "rationaleZh": "unfamiliar不符合本句「有益的；有利的」所需的語意或搭配。"
+          "rationaleZh": "unfamiliar 是不熟悉的，不能表示休息帶來的好處。"
         }
       ],
       "correctAnswer": "beneficial",
@@ -883,13 +894,14 @@
       "explanation": "beneficial在此表示「有益的；有利的」。完整句意：定期休息對長時間讀書的學生有益，因為它有助於維持專注並避免不必要的疲勞。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0083-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0083-S001-EX01",
       "dependsOn": [
@@ -929,19 +941,19 @@
           "key": "A",
           "text": "generosity",
           "partOfSpeech": "n.",
-          "rationaleZh": "generosity不符合本句「偏見；偏向」所需的語意或搭配。"
+          "rationaleZh": "generosity 是慷慨，不表示只挑選支持原信念的資訊。"
         },
         {
           "key": "B",
           "text": "curiosity",
           "partOfSpeech": "n.",
-          "rationaleZh": "curiosity不符合本句「偏見；偏向」所需的語意或搭配。"
+          "rationaleZh": "curiosity 是好奇心，通常促進探索不同資訊。"
         },
         {
           "key": "C",
           "text": "patience",
           "partOfSpeech": "n.",
-          "rationaleZh": "patience不符合本句「偏見；偏向」所需的語意或搭配。"
+          "rationaleZh": "patience 是耐心，與選擇性接受證據的偏見不同。"
         },
         {
           "key": "D",
@@ -960,13 +972,14 @@
       "explanation": "bias在此表示「偏見；偏向」。完整句意：即使出於善意，讀者若總選擇支持既有信念的資訊，也可能未察覺自己的偏見。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0086-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0086-S001-EX01",
       "dependsOn": [
@@ -1013,19 +1026,19 @@
           "key": "B",
           "text": "obstacle",
           "partOfSpeech": "n.",
-          "rationaleZh": "obstacle不符合本句「標準；準則(單數)」所需的語意或搭配。"
+          "rationaleZh": "obstacle 是障礙，不是評選代表的衡量標準。"
         },
         {
           "key": "C",
           "text": "consequence",
           "partOfSpeech": "n.",
-          "rationaleZh": "consequence不符合本句「標準；準則(單數)」所需的語意或搭配。"
+          "rationaleZh": "consequence 是結果，題幹在說選人前的判準。"
         },
         {
           "key": "D",
           "text": "expense",
           "partOfSpeech": "n.",
-          "rationaleZh": "expense不符合本句「標準；準則(單數)」所需的語意或搭配。"
+          "rationaleZh": "expense 是費用，傾聽與溝通能力不是成本。"
         }
       ],
       "correctAnswer": "criterion",
@@ -1037,13 +1050,14 @@
       "explanation": "criterion在此表示「標準；準則(單數)」。完整句意：選出學生代表最重要的標準，是候選人能否傾聽他人並尊重地傳達他們的疑慮。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0244-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0244-S001-EX01",
       "dependsOn": [
@@ -1083,7 +1097,7 @@
           "key": "A",
           "text": "suppress",
           "partOfSpeech": "vt.",
-          "rationaleZh": "suppress不符合本句「顯示；表現出」所需的語意或搭配。"
+          "rationaleZh": "suppress 是壓抑，主動提問是展現好奇心。"
         },
         {
           "key": "B",
@@ -1096,13 +1110,13 @@
           "key": "C",
           "text": "conceal",
           "partOfSpeech": "vt.",
-          "rationaleZh": "conceal不符合本句「顯示；表現出」所需的語意或搭配。"
+          "rationaleZh": "conceal 是隱藏，探索課外主題不是隱藏興趣。"
         },
         {
           "key": "D",
           "text": "abandon",
           "partOfSpeech": "vt.",
-          "rationaleZh": "abandon (放棄；遺棄)不符合本句「顯示；表現出」所需的語意或搭配。"
+          "rationaleZh": "abandon 是放棄，與持續探索相反。"
         }
       ],
       "correctAnswer": "manifest",
@@ -1114,13 +1128,14 @@
       "explanation": "manifest在此表示「顯示；表現出」。完整句意：學生可能以不同方式表現好奇心，例如提出意想不到的問題，或探索一般課程未涵蓋的主題。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0520-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0520-S001-EX01",
       "dependsOn": [
@@ -1160,13 +1175,13 @@
           "key": "A",
           "text": "receipt",
           "partOfSpeech": "n.",
-          "rationaleZh": "receipt不符合本句「專利；專利權」所需的語意或搭配。"
+          "rationaleZh": "receipt 是收據，不授予發明的法律保護。"
         },
         {
           "key": "B",
           "text": "refund",
           "partOfSpeech": "n.",
-          "rationaleZh": "refund不符合本句「專利；專利權」所需的語意或搭配。"
+          "rationaleZh": "refund 是退款，不能阻止他人複製設計。"
         },
         {
           "key": "C",
@@ -1179,7 +1194,7 @@
           "key": "D",
           "text": "loan",
           "partOfSpeech": "n.",
-          "rationaleZh": "loan不符合本句「專利；專利權」所需的語意或搭配。"
+          "rationaleZh": "loan 是貸款，提供資金而非智慧財產權保障。"
         }
       ],
       "correctAnswer": "patent",
@@ -1191,13 +1206,14 @@
       "explanation": "patent在此表示「專利；專利權」。完整句意：經過多年研發，發明者申請專利以保護原創設計，並防止其他公司未經許可便仿製。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0608-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0608-S001-EX01",
       "dependsOn": [
@@ -1242,17 +1258,17 @@
         {
           "key": "B",
           "text": "成因",
-          "rationaleZh": "「成因」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "成因指造成結果的原因，patience 是教師具有的特質。"
         },
         {
           "key": "C",
           "text": "署名",
-          "rationaleZh": "「署名」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "署名涉及作者歸屬，與耐心的個人特徵無關。"
         },
         {
           "key": "D",
           "text": "責任",
-          "rationaleZh": "「責任」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "責任是應履行的義務，而耐心是一種特質。"
         }
       ],
       "correctAnswer": "特質；屬性",
@@ -1264,13 +1280,14 @@
       "explanation": "此處attribute意為「特質；屬性」，與常見用法「歸因」不同；整句語意為：耐心是任何教師都珍貴的特質，尤其當學生需要不同時間和支持才能理解相同觀念時。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0069-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0069-S003-EX01",
       "highlight": {
@@ -1313,7 +1330,7 @@
         {
           "key": "A",
           "text": "隱藏的",
-          "rationaleZh": "「隱藏的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "隱藏的與 manifest 的顯而易見相反。"
         },
         {
           "key": "B",
@@ -1324,12 +1341,12 @@
         {
           "key": "C",
           "text": "模糊的",
-          "rationaleZh": "「模糊的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "模糊的表示不清楚，manifest 強調差異明顯。"
         },
         {
           "key": "D",
           "text": "暫時的",
-          "rationaleZh": "「暫時的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "暫時的描述持續時間，不表示差異是否明顯。"
         }
       ],
       "correctAnswer": "明顯的；顯而易見的",
@@ -1341,13 +1358,14 @@
       "explanation": "此處manifest意為「明顯的；顯而易見的」，與常見用法「顯示；表現」不同；整句語意為：儘管兩種方法有明顯差異，兩組都得出相似結論，認為讓學習者有更多決策機會很重要。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0520-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0520-S002-EX01",
       "highlight": {
@@ -1468,17 +1486,17 @@
         {
           "key": "A",
           "text": "提供住宿",
-          "rationaleZh": "「提供住宿」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "提供住宿通常涉及房間；此處調整的是上課時間。"
         },
         {
           "key": "B",
           "text": "拒絕",
-          "rationaleZh": "「拒絕」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "拒絕與為學習較慢者提供更多時間相反。"
         },
         {
           "key": "C",
           "text": "阻礙",
-          "rationaleZh": "「阻礙」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "阻礙與調整課程以協助學生的目的相反。"
         },
         {
           "key": "D",
@@ -1496,13 +1514,14 @@
       "explanation": "在此語境中，accommodate意為「配合；滿足(需求)」；整句語意為：老師了解學生學習速度各異，因此調整課程進度，以配合需要更多時間完成作業的學生。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0010-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0010-S002-EX01",
       "highlight": {
@@ -1623,7 +1642,7 @@
         {
           "key": "A",
           "text": "受專利保護的",
-          "rationaleZh": "「受專利保護的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "受專利保護通常指發明；flaw 是提案缺陷。"
         },
         {
           "key": "B",
@@ -1634,12 +1653,12 @@
         {
           "key": "C",
           "text": "隱藏的",
-          "rationaleZh": "「隱藏的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "隱藏的與容易辨認的線索相反。"
         },
         {
           "key": "D",
           "text": "難以辨認的",
-          "rationaleZh": "「難以辨認的」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "難以辨認與 even someone with little experience could easily identify 矛盾。"
         }
       ],
       "correctAnswer": "顯而易見的；公然的",
@@ -1651,13 +1670,14 @@
       "explanation": "在此語境中，patent意為「顯而易見的；公然的」；整句語意為：委員會否決該提案，因為預算有明顯缺失，即使缺乏財務經驗的人也很容易看出。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0608-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "exampleId": "CEEC108-L5-0608-S002-EX01",
       "highlight": {
@@ -1706,19 +1726,19 @@
           "key": "B",
           "text": "to",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為abuse of power；to不適用於此語境。"
+          "rationaleZh": "to 不引出被濫用的事物。"
         },
         {
           "key": "C",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為abuse of power；at不適用於此語境。"
+          "rationaleZh": "at 表位置或目標，不表示權力遭濫用。"
         },
         {
           "key": "D",
           "text": "with",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為abuse of power；with不適用於此語境。"
+          "rationaleZh": "with 表伴隨，不是 abuse of power 的搭配。"
         }
       ],
       "correctAnswer": "of",
@@ -1730,13 +1750,14 @@
       "explanation": "abuse of power表示「濫用權力」，此語境使用of。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0007-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0007-S001-C01",
       "dependsOn": [
@@ -1776,7 +1797,7 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為allocate resources to sth；at不適用於此語境。"
+          "rationaleZh": "at 可表示地點，但 library 是資源分配的接收對象。"
         },
         {
           "key": "B",
@@ -1787,13 +1808,13 @@
           "key": "C",
           "text": "from",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為allocate resources to sth；from不適用於此語境。"
+          "rationaleZh": "from 表資源來源，與將更多資源分配給圖書館的方向相反。"
         },
         {
           "key": "D",
           "text": "against",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為allocate resources to sth；against不適用於此語境。"
+          "rationaleZh": "against 表反對，不能引出資源分配對象。"
         }
       ],
       "correctAnswer": "to",
@@ -1805,13 +1826,14 @@
       "explanation": "allocate resources to sth表示「將資源分配給某事」，此語境使用to。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0037-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0037-S001-C01",
       "dependsOn": [
@@ -1851,13 +1873,13 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為attribute A to B；at不適用於此語境。"
+          "rationaleZh": "at 不引出被認為造成改善的原因。"
         },
         {
           "key": "B",
           "text": "with",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為attribute A to B；with不適用於此語境。"
+          "rationaleZh": "with 表伴隨，不能替代 attribute A to B。"
         },
         {
           "key": "C",
@@ -1868,7 +1890,7 @@
           "key": "D",
           "text": "from",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為attribute A to B；from不適用於此語境。"
+          "rationaleZh": "from 表來源，但 attribute 的原因補語用 to。"
         }
       ],
       "correctAnswer": "to",
@@ -1880,13 +1902,14 @@
       "explanation": "attribute A to B表示「將A歸因於B」，此語境使用to。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0069-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0069-S001-C01",
       "dependsOn": [
@@ -1926,19 +1949,19 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為beneficial to sb；at不適用於此語境。"
+          "rationaleZh": "at 表位置，learners 是受益對象。"
         },
         {
           "key": "B",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為beneficial to sb；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不表示對某人有益。"
         },
         {
           "key": "C",
           "text": "against",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為beneficial to sb；against不適用於此語境。"
+          "rationaleZh": "against 表反對，與受益語意不符。"
         },
         {
           "key": "D",
@@ -1955,13 +1978,14 @@
       "explanation": "beneficial to sb表示「對某人有益」，此語境使用to。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0083-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0083-S001-C01",
       "dependsOn": [
@@ -2006,19 +2030,19 @@
           "key": "B",
           "text": "into",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bias against sb；into不適用於此語境。"
+          "rationaleZh": "into 表進入，不能表示對某類申請者的偏見。"
         },
         {
           "key": "C",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bias against sb；at不適用於此語境。"
+          "rationaleZh": "at 不構成 bias against 的搭配。"
         },
         {
           "key": "D",
           "text": "under",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為bias against sb；under不適用於此語境。"
+          "rationaleZh": "under 表在某情況下，不引出受偏見影響的對象。"
         }
       ],
       "correctAnswer": "against",
@@ -2030,13 +2054,14 @@
       "explanation": "bias against sb表示「對某人的偏見」，此語境使用against。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0086-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0086-S001-C01",
       "dependsOn": [
@@ -2076,7 +2101,7 @@
           "key": "A",
           "text": "at",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為manifest itself in sth；at不適用於此語境。"
+          "rationaleZh": "at 表位置或時點，changes 是信心展現的形式。"
         },
         {
           "key": "B",
@@ -2087,13 +2112,13 @@
           "key": "C",
           "text": "from",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為manifest itself in sth；from不適用於此語境。"
+          "rationaleZh": "from 表來源，不能表示信心表現在何處。"
         },
         {
           "key": "D",
           "text": "against",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為manifest itself in sth；against不適用於此語境。"
+          "rationaleZh": "against 表反對，與信心的外在表現無關。"
         }
       ],
       "correctAnswer": "in",
@@ -2105,13 +2130,14 @@
       "explanation": "manifest itself in sth表示「以某種形式表現出來」，此語境使用in。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0520-S001-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "collocationId": "CEEC108-L5-0520-S001-C02",
       "dependsOn": [
@@ -2151,19 +2177,19 @@
           "key": "A",
           "text": "courteous",
           "partOfSpeech": "adj.",
-          "rationaleZh": "courteous不符合本句「唐突的；生硬無禮的」所需的語意或搭配。"
+          "rationaleZh": "courteous 是有禮貌的，與 sharp words without greeting 相反。"
         },
         {
           "key": "B",
           "text": "considerate",
           "partOfSpeech": "adj.",
-          "rationaleZh": "considerate不符合本句「唐突的；生硬無禮的」所需的語意或搭配。"
+          "rationaleZh": "considerate 是體貼的，與使新員工驚訝的尖銳回覆不符。"
         },
         {
           "key": "C",
           "text": "welcoming",
           "partOfSpeech": "adj.",
-          "rationaleZh": "welcoming不符合本句「唐突的；生硬無禮的」所需的語意或搭配。"
+          "rationaleZh": "welcoming 是熱情接待的，與不打招呼的簡短尖銳回覆不同。"
         },
         {
           "key": "D",
@@ -2182,13 +2208,14 @@
       "explanation": "abrupt在此表示「唐突的；生硬無禮的」。完整句意：主管唐突的回答讓新員工驚訝；他原以為會得到禮貌解釋，而非未打招呼便說出的幾句尖銳話語。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0004-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2229,19 +2256,19 @@
           "key": "B",
           "text": "dismiss",
           "partOfSpeech": "vt.",
-          "rationaleZh": "dismiss不符合本句「配合；滿足(需求)」所需的語意或搭配。"
+          "rationaleZh": "dismiss 是不予理會，與延長開放時間以配合需求相反。"
         },
         {
           "key": "C",
           "text": "ignore",
           "partOfSpeech": "vt.",
-          "rationaleZh": "ignore不符合本句「配合；滿足(需求)」所需的語意或搭配。"
+          "rationaleZh": "ignore 是忽略，與新增晚間課程回應需求相反。"
         },
         {
           "key": "D",
           "text": "overlook",
           "partOfSpeech": "vt.",
-          "rationaleZh": "overlook不符合本句「配合；滿足(需求)」所需的語意或搭配。"
+          "rationaleZh": "overlook 是未注意到需求，題幹描述主動調整服務。"
         }
       ],
       "correctAnswer": "accommodate",
@@ -2253,13 +2280,14 @@
       "explanation": "accommodate在此表示「配合；滿足(需求)」。完整句意：為配合職業父母的需求，社區中心延長開放時間，並開設能配合忙碌行程的晚間課程。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0010-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2293,7 +2321,7 @@
           "key": "A",
           "text": "refuse",
           "partOfSpeech": "vt.",
-          "rationaleZh": "refuse不符合本句「確認收到；以動作表示注意到」所需的語意或搭配。"
+          "rationaleZh": "refuse 是拒絕，回覆郵件的目的是確認收到。"
         },
         {
           "key": "B",
@@ -2306,13 +2334,13 @@
           "key": "C",
           "text": "deny",
           "partOfSpeech": "vt.",
-          "rationaleZh": "deny不符合本句「確認收到；以動作表示注意到」所需的語意或搭配。"
+          "rationaleZh": "deny 是否認，與確認已收到更新指示相反。"
         },
         {
           "key": "D",
           "text": "conceal",
           "partOfSpeech": "vt.",
-          "rationaleZh": "conceal不符合本句「確認收到；以動作表示注意到」所需的語意或搭配。"
+          "rationaleZh": "conceal 是隱藏，與讓主辦方確認收件相反。"
         }
       ],
       "correctAnswer": "acknowledge",
@@ -2324,13 +2352,14 @@
       "explanation": "replying to the sender及confirm ... received指出確認收件，搭配acknowledge receipt。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0014-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2364,13 +2393,13 @@
           "key": "A",
           "text": "opponent",
           "partOfSpeech": "n.",
-          "rationaleZh": "opponent不符合本句「倡議者；支持者」所需的語意或搭配。"
+          "rationaleZh": "opponent 是反對者，與協助缺乏教育資源的孩子相反。"
         },
         {
           "key": "B",
           "text": "critic",
           "partOfSpeech": "n.",
-          "rationaleZh": "critic不符合本句「倡議者；支持者」所需的語意或搭配。"
+          "rationaleZh": "critic 是批評者，不等於長期倡議平等教育的人。"
         },
         {
           "key": "C",
@@ -2383,7 +2412,7 @@
           "key": "D",
           "text": "observer",
           "partOfSpeech": "n.",
-          "rationaleZh": "observer不符合本句「倡議者；支持者」所需的語意或搭配。"
+          "rationaleZh": "observer 是觀察者，題中人物投入行動而非旁觀。"
         }
       ],
       "correctAnswer": "advocate",
@@ -2395,13 +2424,14 @@
       "explanation": "advocate在此表示「倡議者；支持者」。完整句意：身為長期倡議平等教育機會的人，退休教師投入時間協助缺乏充足學習資源的孩子。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0025-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2435,19 +2465,19 @@
           "key": "A",
           "text": "omit",
           "partOfSpeech": "vt.",
-          "rationaleZh": "omit不符合本句「清楚發音；吐字」所需的語意或搭配。"
+          "rationaleZh": "omit 是省略，與清楚發出每個音節相反。"
         },
         {
           "key": "B",
           "text": "swallow",
           "partOfSpeech": "vt.",
-          "rationaleZh": "swallow不符合本句「清楚發音；吐字」所需的語意或搭配。"
+          "rationaleZh": "swallow a syllable 是把音節含糊帶過，與清晰發音相反。"
         },
         {
           "key": "C",
           "text": "mispronounce",
           "partOfSpeech": "vt.",
-          "rationaleZh": "mispronounce不符合本句「清楚發音；吐字」所需的語意或搭配。"
+          "rationaleZh": "mispronounce 是發錯音，與讓聽眾理解的目的相反。"
         },
         {
           "key": "D",
@@ -2466,13 +2496,14 @@
       "explanation": "articulate在此表示「清楚發音；吐字」。完整句意：講師請學生仔細清楚地發出每個音節，讓不熟悉其口音的聽眾也能理解。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0057-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2513,19 +2544,19 @@
           "key": "B",
           "text": "surrender",
           "partOfSpeech": "vt.",
-          "rationaleZh": "surrender不符合本句「維護；行使(權利、權威)」所需的語意或搭配。"
+          "rationaleZh": "surrender 是放棄權利，與自由表達意見相反。"
         },
         {
           "key": "C",
           "text": "waive",
           "partOfSpeech": "vt.",
-          "rationaleZh": "waive不符合本句「維護；行使(權利、權威)」所需的語意或搭配。"
+          "rationaleZh": "waive 是自願放棄權利，而非主張權利。"
         },
         {
           "key": "D",
           "text": "forfeit",
           "partOfSpeech": "vt.",
-          "rationaleZh": "forfeit不符合本句「維護；行使(權利、權威)」所需的語意或搭配。"
+          "rationaleZh": "forfeit 是喪失或被剝奪權利，與題幹鼓勵表達相反。"
         }
       ],
       "correctAnswer": "assert",
@@ -2537,13 +2568,14 @@
       "explanation": "assert在此表示「維護；行使(權利、權威)」。完整句意：在尊重彼此的討論中，學生應能自由維護表達不同意見的權利，而不試圖讓反對者噤聲。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0060-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
@@ -2577,7 +2609,7 @@
           "key": "A",
           "text": "delivered",
           "partOfSpeech": "vt.",
-          "rationaleZh": "delivered不符合本句「認為(作品、言論等)出自某人」所需的語意或搭配。"
+          "rationaleZh": "delivered 表遞送，不能表示鑑定某畫家的作品。"
         },
         {
           "key": "B",
@@ -2590,13 +2622,13 @@
           "key": "C",
           "text": "returned",
           "partOfSpeech": "vt.",
-          "rationaleZh": "returned不符合本句「認為(作品、言論等)出自某人」所需的語意或搭配。"
+          "rationaleZh": "returned 表歸還物品，後文的年代分析關乎作者歸屬。"
         },
         {
           "key": "D",
           "text": "donated",
           "partOfSpeech": "vt.",
-          "rationaleZh": "donated不符合本句「認為(作品、言論等)出自某人」所需的語意或搭配。"
+          "rationaleZh": "donated 表捐贈，不表示判定畫作由誰創作。"
         }
       ],
       "correctAnswer": "attributed",
@@ -2608,13 +2640,14 @@
       "explanation": "unsigned painting及a famous artist表示判定作品出自誰，使用attribute A to B的被動形式。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L5-0069-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
       },
       "dependsOn": [
         {
