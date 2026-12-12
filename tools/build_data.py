@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""建置學生字庫執行期資料 (Vocabulary 6000 Lab Phase 1)
+
+用法 (repo 根目錄)：
+  python3 tools/build_data.py                    依 content/ 重新產生 data/ (正式網站)
+  python3 tools/build_data.py --check            只檢查 data/ 是否與 content/ 一致 (不一致結束碼 1)
+  python3 tools/build_data.py --content DIR --out DIR   測試用：以其他教材資料夾 (例 tests/fixtures/…) 建置到其他輸出位置
+之後執行 node tools/build_offline.mjs 更新 sw.js 離線清單。
+
+規則：
+- 官方 6,012 詞條一律輸出 (data/official.json)，只含詞頭、官方詞性、級別、搜尋形式及 PDF 頁碼。
+- 教材只輸出「Howard 正式核准」且通過驗證的字義 (v6klib.validate_content)；任何批次有錯誤即停止建置。
+- content/drafts/ (例 pilot100) 永遠不會被讀取。tests/fixtures/ 的模擬教材只能用 --content 建置到暫存位置，
+  不得輸出到 data/ (--out 指向 data/ 時拒絕非 content/ 的來源)。
+- 題庫：authored 題取 content/questions/L{n}/*.json 中已核准、相依教材仍為最新修訂的題目；
+  derived 題由 tools/build_derived.mjs 依 content/quiz-rules.json 的授權產生 (Phase 1 尚無授權)。
+- 所有統計由資料計算後寫入 data/manifest.json，不寫死。
+"""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import v6klib as L  # noqa: E402
+
+DETAIL_CHUNK = 100
+DATA_VERSION = '0.1.0'
+
+
+def dumps(o):
+    return json.dumps(o, ensure_ascii=False, separators=(',', ':'), sort_keys=False)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def summary_sense(s, rev):
+    exs = s.get('examples') or []
+    ex = exs[0] if exs else None
+    out = {'senseId': s['senseId'], 'formId': s['formId'], 'pos': s['pos'], 'meaningZh': s['meaningZh']}
+    if s.get('senseGroupId'):
+        out['groupId'] = s['senseGroupId']
+    if s.get('isRareSense') and s.get('rareSenseStatus') == 'confirmed':
+        out['rare'] = True
+    if s.get('usageLabels'):
+        out['labels'] = s['usageLabels']
+    if s.get('grammar'):
+        out['grammar'] = s['grammar']
+    if ex:
+        out['ex'] = {'id': ex['exampleId'], 'en': ex['en'], 'zh': ex['zh'], 'target': (ex.get('target') or {}).get('text')}
+    out['exCount'] = len(exs)
+    cols = [c['text'] for c in s.get('collocations') or []]
+    if cols:
+        out['col'] = cols
+    if rev:
+        out['rev'] = rev
+    return out
+
+
+def detail_sense(s):
+    keep = ['definitionEn', 'examples', 'collocations', 'synonyms', 'antonyms', 'grammarNotes', 'cefr']
+    return {k: s[k] for k in keep if s.get(k)}
+
+
+TYPE_ORDER = list(L.TYPE_CODE.keys())
+
+
+def runtime_question(q):
+    """交付格式 → 題庫引擎執行期格式 (欄位名稱沿用 GSAT Vocabulary Lab 題庫)。"""
+    out = {k: q[k] for k in ('questionId', 'entryId', 'formId', 'senseId', 'questionType', 'questionText', 'correctAnswer',
+                             'acceptedAnswers', 'explanation', 'translation', 'partOfSpeech', 'hint', 'pairs', 'ruleId', 'ruleVersion',
+                             'dedupeGroup', 'collocationId', 'exampleId') if q.get(k) is not None}
+    out['options'] = [{k: o[k] for k in ('text', 'senseId', 'formId', 'rationaleZh') if o.get(k)} for o in q.get('options') or []]
+    out['difficulty'] = q.get('cefr')
+    out['source'] = 'lexicon-auto' if q.get('source') == 'derived' else 'curated'
+    out['validationStatus'] = 'passed'
+    out['reviewStatus'] = 'approved'
+    out['revision'] = L.revision_of(q)
+    if q.get('highlight'):
+        out['highlight'] = q['highlight']
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--content', default=str(L.ROOT / 'content'))
+    ap.add_argument('--out', default=str(L.ROOT / 'data'))
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--quiet', action='store_true')
+    a = ap.parse_args()
+    content_dir = Path(a.content).resolve()
+    out_dir = Path(a.out).resolve()
+    official_data_dir = (L.ROOT / 'data').resolve()
+    if out_dir == official_data_dir and content_dir != (L.ROOT / 'content').resolve():
+        sys.exit('拒絕：只有 content/ 可以建置到正式的 data/ (模擬教材不得進入學生字庫)。')
+
+    official = L.load_official(content_dir / 'official' / 'Vocabulary6000_CEEC108_official.json'
+                               if (content_dir / 'official').exists() else L.OFFICIAL_PATH)
+    off = L.official_index(official)
+    ents = official['entries']
+    # ---- 官方詞表檢查 ----
+    assert len(ents) == official['officialEntryCount'], '官方詞條數不符'
+    for n in range(1, 7):
+        cnt = sum(1 for e in ents if e['level'] == n)
+        assert cnt == official['levelCounts'][str(n)], f'Level {n} 詞條數不符'
+    for e in ents:
+        m = L.ENTRY_RE.match(e['entryId'])
+        assert m and int(m.group(1)) == e['level'], f'ID 與級別不符 {e["entryId"]}'
+    files = {}   # 相對路徑 → bytes
+
+    fields = ['entryId', 'headword', 'pos', 'level', 'forms', 'levelPage', 'alphaPage']
+    files['official.json'] = dumps({
+        'format': 'vocab6000-lab/official', 'formatVersion': 1,
+        'datasetId': official['datasetId'], 'sourceTitle': official['sourceTitle'], 'sourceDate': official['sourceDate'],
+        'sourceSha256': official['sourceSha256'], 'licenseNotice': official['licenseNotice'],
+        'fields': fields,
+        'entries': [[e['entryId'], e['officialHeadword'], e['officialPos'], e['level'], e['searchForms'],
+                     e['source']['levelPdfPage'], e['source']['alphabeticalPdfPage']] for e in ents],
+    }).encode()
+
+    # ---- 教材批次 ----
+    batch_docs = []
+    for p in sorted((content_dir / 'batches').glob('L*/*.json')):
+        batch_docs.append((p, L.load_json(p)))
+    superseded = {b for _, d in batch_docs for b in d.get('supersedes') or []}
+    active = [(p, d) for p, d in batch_docs if d.get('batchId') not in superseded]
+    if out_dir == official_data_dir:
+        mock = [p for p, d in batch_docs if str(d.get('createdBy', '')).upper().startswith('MOCK')]
+        if mock:
+            sys.exit(f'拒絕：{len(mock)} 個模擬批次 (createdBy 以 MOCK 開頭) 不得建置到正式 data/。')
+    owners = {}
+    failed = []
+    for p, d in active:
+        issues = L.Issues()
+        others = {k: v for k, v in owners.items()}
+        L.validate_content(d, off, issues, other_batches=others)
+        for e in d.get('entries') or []:
+            owners.setdefault(e.get('entryId'), d.get('batchId'))
+        if issues.errors:
+            failed.append((p, issues.errors[:5]))
+    if failed:
+        for p, errs in failed:
+            print(f'✗ {p}：', *[f'  {x["code"]} {x["id"]} {x["message"]}' for x in errs], sep='\n')
+        sys.exit('教材驗證有錯誤，停止建置。請先修正 (python3 tools/validate_content.py content <檔案>)。')
+
+    levels = {n: {'level': n, 'official': sum(1 for e in ents if e['level'] == n), 'contentEntries': 0, 'completeEntries': 0,
+                  'approvedSenses': 0, 'approvedQuestions': 0, 'derivedQuestions': 0, 'contentVersion': None, 'questionBankVersion': None,
+                  'summary': None, 'detail': [], 'quiz': [], 'batches': []} for n in range(1, 7)}
+    by_level = {n: [] for n in range(1, 7)}
+    approved_docs = []
+    for p, d in active:
+        lv = d.get('level')
+        levels[lv]['batches'].append(d.get('batchId'))
+        approved_docs.append(d)
+        for e in d['entries']:
+            if not L.is_approved(e):
+                continue
+            forms_ok = {f['formId']: f for f in e.get('forms') or [] if L.is_approved(f)}
+            senses = []
+            all_ok = True
+            for s in e.get('senses') or []:
+                ok = L.is_approved(s) and s.get('formId') in forms_ok
+                if ok and not L.pos_in_official(s.get('pos'), e.get('officialPos')):
+                    exc = s.get('officialPosException') or {}
+                    ok = exc.get('decision') == 'include' and exc.get('decidedBy') in L.APPROVERS
+                if ok:
+                    senses.append(s)
+                elif L.status_of(s) not in ('retired', 'rejected'):
+                    all_ok = False
+            if not senses:
+                continue
+            used_forms = [f for f in e.get('forms') or [] if f['formId'] in forms_ok]
+            by_level[lv].append((e, used_forms, senses, all_ok))
+
+    detail_files = {}
+    for n in range(1, 7):
+        lst = sorted(by_level[n], key=lambda x: x[0]['entryId'])
+        if not lst:
+            continue
+        sum_entries = []
+        chunks = {}
+        for e, forms, senses, complete in lst:
+            se = {'entryId': e['entryId'],
+                  'forms': [{'formId': f['formId'], 'text': f['text'], 'formType': f['formType'],
+                             'ipa': [p['ipa'] for p in f.get('pronunciations') or []], 'kk': [p['kk'] for p in f.get('pronunciations') or []]}
+                            for f in forms],
+                  'senses': [summary_sense(s, L.revision_of(s)) for s in senses],
+                  'complete': complete, 'detail': True}
+            sum_entries.append(se)
+            chunk = (int(e['entryId'][-4:]) + DETAIL_CHUNK - 1) // DETAIL_CHUNK
+            chunks.setdefault(chunk, {})[e['entryId']] = {
+                'forms': [{k: f[k] for k in ('formId', 'text', 'formType', 'pronunciations', 'inflections', 'spellingVariants', 'noteZh') if f.get(k)} for f in forms],
+                'senses': {s['senseId']: detail_sense(s) for s in senses},
+                **{k: e[k] for k in ('derivatives', 'confusables', 'usageNotes') if e.get(k)},
+                'examLinks': [x for x in e.get('examLinks') or [] if x.get('matchLevel') != 'sense' or x.get('verifiedBy') in L.APPROVERS],
+            }
+        files[f'levels/L{n}/summary.json'] = dumps({'format': 'vocab6000-lab/level-summary', 'formatVersion': 1, 'level': n, 'entries': sum_entries}).encode()
+        for c, obj in sorted(chunks.items()):
+            rel = f'levels/L{n}/detail-{c:02d}.json'
+            files[rel] = dumps({'format': 'vocab6000-lab/level-detail', 'formatVersion': 1, 'level': n, 'chunk': c, 'entries': obj}).encode()
+            levels[n]['detail'].append(rel)
+        st = levels[n]
+        st['summary'] = f'levels/L{n}/summary.json'
+        st['contentEntries'] = len(lst)
+        st['completeEntries'] = sum(1 for x in lst if x[3])
+        st['approvedSenses'] = sum(len(x[2]) for x in lst)
+        st['contentVersion'] = sha(files[st['summary']] + b''.join(files[r] for r in st['detail']))[:12]
+
+    # ---- 題庫 (authored；derived 依授權) ----
+    rules = L.load_json(content_dir / 'quiz-rules.json') if (content_dir / 'quiz-rules.json').exists() else {'rules': [], 'authorized': []}
+    cix = L.content_index(approved_docs)
+    quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}}
+    from collections import defaultdict
+    per_level_type = defaultdict(list)
+    for p in sorted((content_dir / 'questions').glob('L*/*.json')):
+        d = L.load_json(p)
+        issues = L.Issues()
+        L.validate_questions(d, cix, rules, issues)
+        if issues.errors:
+            print(f'✗ {p}：', *[f'  {x["code"]} {x["id"]} {x["message"]}' for x in issues.errors[:5]], sep='\n')
+            sys.exit('題庫驗證有錯誤，停止建置。')
+        for q in d['questions']:
+            if L.is_approved(q):
+                per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q))
+    if rules.get('authorized'):
+        # Derived 題產生器 (沿用 js/quiz/generate.js，加上 1.0.1 答案唯一性限制) 於 Phase 2 以 pilot 教材完整檢查後才實作及啟用。
+        sys.exit('content/quiz-rules.json 已有授權，但 derived 題產生器尚未啟用 (Phase 2 工作項目)。Phase 1 不產生 derived 題。')
+    for (n, t), qs in sorted(per_level_type.items()):
+        rel = f'quiz/L{n}/{t}.json'
+        files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 1, 'level': n, 'type': t, 'questions': qs}).encode()
+        levels[n]['quiz'].append(rel)
+        levels[n]['approvedQuestions'] += sum(1 for q in qs if q.get('source') != 'derived')
+        levels[n]['derivedQuestions'] += sum(1 for q in qs if q.get('source') == 'derived')
+        quiz_index['levels'].setdefault(str(n), []).append(t)
+        quiz_index['counts'][f'L{n}/{t}'] = len(qs)
+        bit = 1 << TYPE_ORDER.index(t)
+        for q in qs:
+            quiz_index['senses'][q['senseId']] = quiz_index['senses'].get(q['senseId'], 0) | bit
+    for n in range(1, 7):
+        if levels[n]['quiz']:
+            levels[n]['questionBankVersion'] = sha(b''.join(files[r] for r in levels[n]['quiz']))[:12]
+    files['quiz/index.json'] = dumps(quiz_index).encode()
+
+    # ---- manifest ----
+    counts = {
+        'official': len(ents),
+        'contentEntries': sum(levels[n]['contentEntries'] for n in levels),
+        'completeEntries': sum(levels[n]['completeEntries'] for n in levels),
+        'approvedSenses': sum(levels[n]['approvedSenses'] for n in levels),
+        'approvedQuestions': sum(levels[n]['approvedQuestions'] for n in levels),
+        'derivedQuestions': sum(levels[n]['derivedQuestions'] for n in levels),
+    }
+    manifest = {
+        'format': 'vocab6000-lab/data-manifest', 'formatVersion': 1, 'schemaVersion': L.SPEC_VERSION, 'dataVersion': DATA_VERSION,
+        'dataset': official['datasetId'], 'sourceSha256': official['sourceSha256'], 'generator': 'tools/build_data.py',
+        'counts': counts,
+        'levels': {str(n): levels[n] for n in levels},
+        'files': [{'path': k, 'bytes': len(v), 'sha256': sha(v)} for k, v in sorted(files.items())],
+    }
+    files['manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=1).encode()
+
+    if a.check:
+        bad = []
+        for rel, b in files.items():
+            p = out_dir / rel
+            if not p.exists() or p.read_bytes() != b:
+                bad.append(rel)
+        extra = [str(p.relative_to(out_dir)) for p in out_dir.rglob('*.json') if str(p.relative_to(out_dir)) not in files and p.name != 'changelog.json']
+        if bad or extra:
+            print('✗ data/ 與 content/ 不一致：', bad[:10], extra[:10])
+            sys.exit(1)
+        print(f'✓ data/ 與 content/ 一致：官方 {counts["official"]} 詞條、可學習 {counts["contentEntries"]} 詞條、核准字義 {counts["approvedSenses"]}')
+        return
+    # 清除舊的級別及題庫檔 (只在輸出資料夾內)
+    for sub in ('levels', 'quiz'):
+        d = out_dir / sub
+        if d.exists():
+            for p in sorted(d.rglob('*'), reverse=True):
+                if p.is_file():
+                    p.unlink()
+                else:
+                    p.rmdir()
+    for rel, b in files.items():
+        p = out_dir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b)
+    if not a.quiet:
+        total = sum(len(b) for b in files.values())
+        print(f'已建置 {out_dir}：官方 {counts["official"]} 詞條、可學習 {counts["contentEntries"]} 詞條、'
+              f'完整核准 {counts["completeEntries"]}、核准字義 {counts["approvedSenses"]}、題目 {counts["approvedQuestions"]}+{counts["derivedQuestions"]} (derived)；'
+              f'{len(files)} 個檔案 {total / 1048576:.2f} MB')
+
+
+if __name__ == '__main__':
+    main()
