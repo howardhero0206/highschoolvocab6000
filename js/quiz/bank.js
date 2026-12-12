@@ -132,6 +132,9 @@ export function matchingIndex(ids = null) {
   const mi = (index && index.matching) || {};
   return Object.entries(mi).filter(([, sids]) => !ids || sids.every(s => ids.has(s))).map(([qid]) => qid);
 }
+/* 題型是否已開放：公開題庫任一級別有已核准 (或依已授權規則產生) 的題目，或本機教師題庫有可用題目。
+   未開放的題型仍顯示在測驗設定，但標示「暫未開放」且不能選取，不會組出無效測驗。 */
+export function isTypeOpen(t) { return levelsOf(t).length > 0 || teacherPool(t).length > 0; }
 export function hasMatchingIndex() { return !!(index && index.matching && Object.keys(index.matching).length); }
 /* 配對題 (Phase 2)：每題是建置工具依已授權規則組好的固定 4 組 (pairs 皆記錄 senseId、formId)；
    ids 為可用字義範圍時，只回傳 4 組字義都在範圍內的題目 */

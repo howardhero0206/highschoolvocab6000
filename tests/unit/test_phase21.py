@@ -29,12 +29,33 @@ def authored():
     return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
 
 
+FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
+
+
+def before_final():
+    """Pilot 100 最終核准前的狀態：去除核准欄位 (approved → ai-reviewed)，並依 final_patch_record 還原 28 題最終修訂。
+    Phase 2.1 各輪修訂的測試以這個狀態核對；最終修訂及核准另見 test_pilot100.py。"""
+    fin = {c['questionId']: c for c in L.load_json(FINAL)['changes']}
+    out = []
+    for q in authored():
+        q = json.loads(json.dumps(q))
+        r = q['review']
+        if r.get('status') == 'approved':
+            r['status'] = 'ai-reviewed'; r.pop('approvedBy', None); r.pop('approvedAt', None)
+        c = fin.get(q['questionId'])
+        if c:
+            assert L.question_hash(q) == c['sha256After'], q['questionId']
+            q = c['before']
+        out.append(q)
+    return out
+
+
 class AuthoredRevisionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.patch = L.load_json(PATCH)
         cls.chg = {c['questionId']: c for c in cls.patch['changes']}
-        cls.qs = authored()
+        cls.qs = before_final()
         cls.rat = {c['questionId']: c for c in L.load_json(RREV)['changes']}
         cls.depfix = {(u['questionId'], u['dependsOnId']): u['revisionFrom'] for u in L.load_json(CREV)['authoredDependsOnUpdates']}
 
@@ -111,13 +132,13 @@ class RationaleRevisionTests(unittest.TestCase):
         self.assertEqual(sum(len(c['edits']) for c in rr['changes']), 753)
         self.assertEqual(rr['conflicts'], [])
         self.assertEqual(L.load_json(ROOT / 'content' / 'authored-holds.json')['holds'], [])
-        revs = collections.Counter((x['source'], x['review']['revision']) for x in authored())
+        revs = collections.Counter((x['source'], x['review']['revision']) for x in before_final())
         self.assertEqual(revs, {('revised', 1): 292, ('authored', 0): 8})
 
     def test_gm01_revision(self):
         qr = L.load_json(ROOT / 'content' / 'review' / 'phase2-1' / 'question_revision_record.json')
         self.assertEqual(qr['decidedBy'], 'Howard Chang')
-        q = next(x for x in authored() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
+        q = next(x for x in before_final() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
         self.assertEqual(L.question_hash(q), qr['changes'][0]['sha256After'])
         self.assertEqual([o['text'] for o in q['options']], ['credit', 'license', 'protect', 'appropriate'])
         self.assertEqual((q['correctOptionKey'], q['correctAnswer']), ('D', 'appropriate'))
@@ -295,10 +316,11 @@ class DerivedPolicyTests(unittest.TestCase):
 class OfficialDataIsolationTests(unittest.TestCase):
     def test_no_unapproved_questions_in_data_or_offline(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
-        self.assertEqual(m['counts']['approvedQuestions'], 0)
+        self.assertEqual(m['counts']['approvedQuestions'], 300)   # Pilot 100：300 題經 Howard 以核准工具正式核准
         self.assertEqual(m['counts']['derivedQuestions'], 4)
         got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
-        self.assertEqual(got, ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'])
+        appr = sorted(q['questionId'] for q in authored() if L.is_approved(q))
+        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         self.assertFalse(holds & set(got))
         sw = (ROOT / 'sw.js').read_text(encoding='utf-8')

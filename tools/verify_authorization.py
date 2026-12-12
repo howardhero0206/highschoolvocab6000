@@ -19,6 +19,9 @@
 - --rationale-revisions：誘答解析修訂紀錄 (rationale-revision-record)。核對目前解析＝紀錄 after、雜湊一致、只改誘答 rationaleZh，
   再把解析、revision、source 還原後比對 (修訂鏈：原始檔 → 40 題修訂 → 教材修訂 dependsOn → 誘答解析 → 整題修訂)。
 - --question-revisions：Howard 核定的整題修訂紀錄 (question-revision-record)。目前題目雜湊＝紀錄 after，還原為 before 後再比對。
+  可重複指定，依時間先後列出；還原時由最後一份開始。紀錄若附 patchFile 及逐欄 edits，另核對只改了 edits 列出的誘答欄位及 revision/source/changeNote。
+- --approval-record：Howard 的 Authored 題正式核准紀錄 (teacher-question-approval-record)。核對題庫中 approved 的題目＝紀錄列出的題目、
+  皆由核准者以工具寫入，再去除核准欄位後走上述修訂鏈比對。
 本工具只讀取，不修改任何檔案。
 """
 import argparse
@@ -72,7 +75,8 @@ def main():
     ap.add_argument('--question-patch', help='Authored 題修訂提案 JSON (phase2-authored-review-proposal)')
     ap.add_argument('--content-revisions', help='Howard 同意的教材修訂紀錄 JSON (content-revision-record)')
     ap.add_argument('--rationale-revisions', help='誘答解析修訂紀錄 JSON (rationale-revision-record)')
-    ap.add_argument('--question-revisions', help='Howard 核定的整題修訂紀錄 JSON (question-revision-record)')
+    ap.add_argument('--question-revisions', action='append', default=[], help='Howard 核定的整題修訂紀錄 JSON (question-revision-record)，可重複，依時間先後')
+    ap.add_argument('--approval-record', help='Howard 的 Authored 題正式核准紀錄 JSON (teacher-question-approval-record)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
     if rec.get('documentType') != 'teacher-authorization-record':
@@ -132,22 +136,46 @@ def main():
     def qhash(q):
         return hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
-    qrev = {}
-    if a.question_revisions:
-        qr = L.load_json(a.question_revisions)
+    qrevs = []
+    for path in a.question_revisions:
+        qr = L.load_json(path)
         if qr.get('documentType') != 'question-revision-record' or qr.get('decidedBy') not in L.APPROVERS:
             sys.exit('整題修訂紀錄格式不符或不是 Howard 的決定。')
-        qrev = {c['questionId']: c for c in qr.get('changes') or []}
+        if qr.get('patchFile') and qr.get('patchSha256') != sha256(L.ROOT / qr['patchFile']):
+            errs.append(f'{path}：patchFile 雜湊與紀錄不符')
+        qrevs.append({c['questionId']: c for c in qr.get('changes') or []})
+
+    def check_field_edits(qid, before, after, edits):
+        # 只允許 edits 列出的誘答 text / rationaleZh 改變，另加 revision+1、source、changeNote
+        b, t = copy.deepcopy(before), copy.deepcopy(after)
+        bo = {x['key']: x for x in b['options']}
+        for e in edits:
+            if e['key'] == b.get('correctOptionKey'):
+                errs.append(f'{qid}：不得修改正解選項'); continue
+            if bo[e['key']].get(e['field']) != e['before']:
+                errs.append(f'{qid} {e["key"]}.{e["field"]}：修訂前內容與紀錄不符')
+            bo[e['key']][e['field']] = e['after']
+        if t['review'].get('revision') != b['review'].get('revision', 0) + 1:
+            errs.append(f'{qid}：revision 不是 +1')
+        for k in ('revision', 'changeNote'):
+            b['review'].pop(k, None); t['review'].pop(k, None)
+        b.pop('source', None); t.pop('source', None)
+        if b != t:
+            errs.append(f'{qid}：修訂後有 edits 以外的欄位改變')
 
     def undo_question(q):
-        c = qrev.get(q['questionId'])
-        if not c:
-            return q
-        if qhash(q) != c['sha256After'] or qhash(c['before']) != c['sha256Before']:
-            errs.append(f'{q["questionId"]}：與整題修訂紀錄的雜湊不同')
-        if q.get('questionId') != c['before'].get('questionId') or q.get('correctOptionKey') != c['before'].get('correctOptionKey'):
-            errs.append(f'{q["questionId"]}：整題修訂不得改變 questionId 或正解位置')
-        return copy.deepcopy(c['before'])
+        for qrev in reversed(qrevs):
+            c = qrev.get(q['questionId'])
+            if not c:
+                continue
+            if qhash(q) != c['sha256After'] or qhash(c['before']) != c['sha256Before']:
+                errs.append(f'{q["questionId"]}：與整題修訂紀錄的雜湊不同')
+            if q.get('questionId') != c['before'].get('questionId') or q.get('correctOptionKey') != c['before'].get('correctOptionKey'):
+                errs.append(f'{q["questionId"]}：整題修訂不得改變 questionId 或正解位置')
+            if c.get('edits') is not None:
+                check_field_edits(q['questionId'], c['before'], q, c['edits'])
+            q = copy.deepcopy(c['before'])
+        return q
 
     def undo_rationale(q):
         q = undo_question(q)
@@ -235,6 +263,13 @@ def main():
         chg = {c['questionId']: c for c in patch.get('changes') or []}
         if len(chg) != len(patch.get('changes') or []):
             errs.append('修訂提案有重複 questionId')
+    appr_rec = None
+    if a.approval_record:
+        appr_rec = L.load_json(a.approval_record)
+        if appr_rec.get('documentType') != 'teacher-question-approval-record' or appr_rec.get('authorizedBy') not in L.APPROVERS:
+            sys.exit('Authored 題核准紀錄格式不符或不是 Howard 的決定。')
+        appr_want = set(appr_rec.get('approvedAsIsQuestionIds') or []) | set(appr_rec.get('approvedAfterPatchQuestionIds') or [])
+        appr_seen = set()
     for b in rec.get('questionBatches') or []:
         p = find_batch(b['batchId'], 'questions')
         if not p:
@@ -258,6 +293,8 @@ def main():
             for q in doc['questions']:
                 qid = q['questionId']
                 c = chg.get(qid)
+                if appr_rec is not None:
+                    q = strip_approval({'questions': [q]})['questions'][0]
                 q = undo_deps(q)
                 if c:
                     used.add(qid)
@@ -274,10 +311,25 @@ def main():
         if set(ids) != set(want) or len(ids) != len(want):
             errs.append(f'{b["batchId"]}：題目 ID 與紀錄不一致')
         appr = [q['questionId'] for q in doc['questions'] if L.status_of(q) == 'approved']
-        if appr:
-            errs.append(f'{b["batchId"]}：{len(appr)} 題已是 approved，但紀錄註明尚未逐題核准')
+        if appr_rec is None:
+            if appr:
+                errs.append(f'{b["batchId"]}：{len(appr)} 題已是 approved，但紀錄註明尚未逐題核准')
+            lines.append(f'{b["batchId"]}：題目 {len(ids)} (待教師逐題核准)')
+        else:
+            bad = [q['questionId'] for q in doc['questions'] if L.status_of(q) == 'approved' and not L.is_approved(q)]
+            if bad:
+                errs.append(f'{b["batchId"]}：{len(bad)} 題 approved 但缺核准者或核准時間：{bad[:3]}')
+            extra = sorted(set(appr) - appr_want)
+            if extra:
+                errs.append(f'{b["batchId"]}：{len(extra)} 題 approved 但不在核准紀錄：{extra[:3]}')
+            appr_seen |= set(appr)
+            lines.append(f'{b["batchId"]}：題目 {len(ids)}，教師核准 {len(appr)}')
         tot['questions'] += len(ids)
-        lines.append(f'{b["batchId"]}：題目 {len(ids)} (待教師逐題核准)')
+    if appr_rec is not None:
+        miss = sorted(appr_want - appr_seen)
+        if miss:
+            errs.append(f'核准紀錄有 {len(miss)} 題在題庫中不是 approved：{miss[:5]}')
+        lines.append(f'Authored 正式核准：{len(appr_seen)} 題 (紀錄 {len(appr_want)} 題)')
     if patch is not None:
         missing = sorted(set(chg) - used)
         if missing:

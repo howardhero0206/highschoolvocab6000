@@ -92,10 +92,12 @@ class PilotContentTests(unittest.TestCase):
     def test_authorization_record(self):
         # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
         r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV), '--rationale-revisions', str(CREV.parent / 'rationale_revision_record.json'),
-                '--question-revisions', str(CREV.parent / 'question_revision_record.json'))
+                '--question-revisions', str(CREV.parent / 'question_revision_record.json'), '--question-revisions', str(CREV.parent / 'final_patch_record.json'),
+            '--approval-record', str(CREV.parent / 'teacher_final_approval_record.json'))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)
         self.assertIn('40 題已套用', r.stdout)
+        self.assertIn('Authored 正式核准：300 題', r.stdout)
         # 沒有修訂提案時，題庫雜湊與授權紀錄不同，必須失敗 (不可默默接受修改)
         r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD))
         self.assertNotEqual(r.returncode, 0)
@@ -104,11 +106,12 @@ class PilotContentTests(unittest.TestCase):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         self.assertEqual(m['counts']['contentEntries'], 100)
         self.assertEqual(m['counts']['approvedSenses'], 321)
-        self.assertEqual(m['counts']['approvedQuestions'], 0, '300 題尚未逐題核准，不得出現在學生題庫')
+        self.assertEqual(m['counts']['approvedQuestions'], 300, 'Pilot 100：300 題已由 Howard 正式核准')
         self.assertEqual(m['counts']['derivedQuestions'], 4, '只授權 4 組配對題')
         self.assertEqual({k: v['approvedSenses'] for k, v in m['levels'].items()}, {'1': 75, '2': 89, '3': 51, '4': 39, '5': 37, '6': 30})
         got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
-        self.assertEqual(got, MATCH4)
+        appr = [q['questionId'] for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions'] if L.is_approved(q)]
+        self.assertEqual(got, sorted(appr + MATCH4))
 
 
 class AuthoredQuestionTests(unittest.TestCase):
@@ -125,8 +128,10 @@ class AuthoredQuestionTests(unittest.TestCase):
                          {'cloze-choice': 100, 'polysemy': 60, 'rare-sense': 40, 'preposition': 50, 'gsat-mock': 50})
         self.assertEqual(collections.Counter(q['correctOptionKey'] for q in self.qs), {'A': 75, 'B': 75, 'C': 75, 'D': 75})
 
-    def test_still_ai_reviewed(self):
-        self.assertEqual({L.status_of(q) for q in self.qs}, {'ai-reviewed'})
+    def test_teacher_approved_with_tool(self):
+        # Pilot 100：300 題由 Howard 以 approve_batch.py 正式核准 (approvedBy、approvedAt 由工具寫入)
+        self.assertEqual({L.status_of(q) for q in self.qs}, {'approved'})
+        self.assertTrue(all(L.is_approved(q) for q in self.qs))
 
     def test_gsat_mock_length(self):
         for q in self.qs:
@@ -294,6 +299,12 @@ class BuildAuthorizationTests(unittest.TestCase):
     def test_partial_question_approval(self):
         tmp = tmp_content()
         try:
+            # 暫存題庫先還原為未核准 (ai-reviewed)，再只核准 3 題
+            for qp in (tmp / 'content' / 'questions').glob('L*/*.json'):
+                qd = L.load_json(qp)
+                for q in qd['questions']:
+                    q['review']['status'] = 'ai-reviewed'; q['review'].pop('approvedBy', None); q['review'].pop('approvedAt', None)
+                qp.write_text(json.dumps(qd, ensure_ascii=False), encoding='utf-8')
             p = tmp / 'content' / 'questions' / 'L2' / 'QB-L2-000.json'
             ids = [q['questionId'] for q in L.load_json(p)['questions']][:3]
             r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--ids', *ids)

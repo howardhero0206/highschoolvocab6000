@@ -134,7 +134,8 @@ export function availability(scope, opts = {}) {
       questions = t.key === 'matching' ? Math.floor(senses / 4) : senses;
       if (!questions) reason = bank.pendingAuto().some(x => x.type === t.key) ? 'auto-not-reviewed' : 'none';
     }
-    if (t.speech && !speech) { reason = 'no-speech'; questions = 0; }
+    if (!questions && !bank.isTypeOpen(t.key)) reason = 'not-open';
+    else if (t.speech && !speech) { reason = 'no-speech'; questions = 0; }
     byType[t.key] = { senses, questions, reason };
   });
   return { byType, scopeSenses: scope.length };
@@ -146,6 +147,7 @@ export const UNAVAILABLE_REASON = {
   'not-reviewed': '學測模擬題尚未通過教師審查，暫不開放',
   'auto-not-reviewed': '熟字與僻義的判定需教師審查，通過審查的題目才會開放',
   'matching-scope': '配對題每題固定 4 組，目前範圍內沒有 4 組字義都在範圍中的題目',
+  'not-open': '暫未開放：題目及出題規則尚待教師審查',
 };
 
 /* 依測驗模式決定實際使用的題型 */
