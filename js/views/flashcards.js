@@ -113,7 +113,7 @@ export function createFlashcardsView(root) {
   function preview(config) {
     const base = baseFor(config.source, config.wlistKey);
     const scope = selectScope(data, config, { level: store.getSenseLevel, entryFav: store.isEntryFav, senseFav: store.isSenseFav, base: base.map });
-    const deck = buildDeck(data, config, scope, { speech: speechOK, seed: 1 });
+    const deck = buildDeck(data, config, scope, { speech: speechOK, seed: 1, mergeGroups: fc.mergeGroups });
     return { scope, deck };
   }
 
@@ -375,7 +375,7 @@ export function createFlashcardsView(root) {
     } else {
       const base = baseFor(config.source, config.wlistKey);
       const scope = selectScope(data, config, { level: store.getSenseLevel, entryFav: store.isEntryFav, senseFav: store.isSenseFav, base: base.map });
-      cards = buildDeck(data, config, scope, { speech: speechOK, seed }).cards;
+      cards = buildDeck(data, config, scope, { speech: speechOK, seed, mergeGroups: fc.mergeGroups }).cards;
     }
     if (!cards.length) { toast('沒有符合條件的卡片'); return; }
     session = sess.create({ ...config }, cards, { label: extra.label || describeConfig({ ...config, wlistTitle: config.source === 'wlist' && config.wlistKey ? ((resolveList(config.wlistKey) || {}).title || '') : '' }, data), origin: extra.origin || null });
@@ -404,7 +404,7 @@ export function createFlashcardsView(root) {
     });
     const items = [...byEntry.entries()].map(([eid, senses]) => ({ e: data.byId.get(eid), senses })).filter(it => it.e);
     const config = sanitizeConfig({ ...defaultConfig(), mode, unit, size: 0, order: 'original' });
-    const deck = buildDeck(data, config, { items, entryCount: items.length, senseCount: ids.length }, { speech: speechOK, seed: 1 });
+    const deck = buildDeck(data, config, { items, entryCount: items.length, senseCount: ids.length }, { speech: speechOK, seed: 1, mergeGroups: fc.mergeGroups });
     const cards = deck.cards.slice().sort((a, b) => Math.min(...a.s.map(x => rank.get(x) ?? 1e9)) - Math.min(...b.s.map(x => rank.get(x) ?? 1e9)));
     if (!cards.length) { toast('這個任務目前沒有可練習的卡片'); return; }
     await startNew(config, cards, { label: String(h.label || '學習計畫').slice(0, 60), origin: { planId: h.planId || null, task: h.task || null } });
@@ -1055,6 +1055,8 @@ export function createFlashcardsView(root) {
         ${FC_DISPLAY.filter(o => o.side === 'front').map(o => sw(o.key, '顯示' + o.label, o.desc)).join('')}</div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">卡片背面</h3></div>
         ${FC_DISPLAY.filter(o => o.side === 'back').map(o => sw(o.key, '顯示' + o.label, o.desc)).join('')}</div>
+      <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">卡片單位</h3></div>
+        ${sw('mergeGroups', '同義不同詞形合併成一張卡', '例如 bicycle／bike 這類意思相同的不同詞形，預設合併成一張卡一起學；關閉後每個詞形各自一張卡。拼字、例句挖空等需要唯一答案的模式一律分開。')}</div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">翻卡</h3></div>
         ${sw('autoFlip', '自動翻卡', '停留在正面一段時間後自動翻到背面(不會自動評價)。聽音拼字模式不會自動翻卡。')}
         <div class="fc-set-row"><span class="fc-set-label">翻卡間隔</span>${tg('autoFlipSec', FLIP_SECONDS.map(s => [s, `${s} 秒`]), '翻卡間隔')}</div></div>
@@ -1249,6 +1251,7 @@ export function createFlashcardsView(root) {
       if (sel) { const el = settingsDrawer.el.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
     }
     if (key === 'lastConfig' || key === 'gestureHintSeen') return;
+    if (key === 'mergeGroups' && screen === 'setup') { renderSetup(); return; }
     if (screen === 'study') {
       const study = $('#fc-study');
       if (study) {

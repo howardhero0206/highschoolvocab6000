@@ -29,7 +29,7 @@ export function cardModel(card, data) {
   const single = card.u === 's';
   return {
     e, senses, single,
-    target: single ? targetOf(e, senses[0]) : e.headword,
+    target: single ? [...new Set(senses.map(s => targetOf(e, s)))].join(' / ') : e.headword,
     clozeSense: card.x ? data.senseById.get(card.x) || null : null,
   };
 }

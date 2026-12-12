@@ -18,6 +18,7 @@ export const MODES = [
   { key: 'mixed', label: '混合模式', desc: '依設定混合不同學習方式', icon: 'shuffle' },
 ];
 export const BASE_MODES = MODES.filter(m => m.key !== 'mixed').map(m => m.key);
+const MERGE_MODES = new Set(['en-zh', 'zh-en', 'original', 'listen-meaning']);
 export const MODE_LABEL = Object.fromEntries(MODES.map(m => [m.key, m.label]));
 export const SIZES = [10, 20, 30, 50, 100, 0]; // 0＝全部符合條件
 export const ORDERS = [
@@ -168,9 +169,19 @@ export function buildDeck(data, cfg, scope, ctx) {
   const unit = effectiveUnit(cfg);
   const rnd = mulberry32(ctx.seed || 1);
   let units = [];
+  /* 同義不同詞形 (同一 senseGroupId，例 bicycle／bike) 預設合併成一張卡 (Howard 2026-12-12 決定)；
+     拼字、挖空等需要唯一答案的模式及「分開學習」設定時，每個字義各自一張。 */
+  const merge = ctx.mergeGroups !== false && MERGE_MODES.has(cfg.mode);
   scope.items.forEach(it => {
-    if (unit === 'entry') units.push({ e: it.e, senses: it.senses });
-    else it.senses.forEach(s => units.push({ e: it.e, senses: [s] }));
+    if (unit === 'entry') { units.push({ e: it.e, senses: it.senses }); return; }
+    const groups = new Map();
+    it.senses.forEach(s => {
+      const g = merge && s.senseGroupId ? s.senseGroupId : null;
+      if (g && groups.has(g)) { groups.get(g).senses.push(s); return; }
+      const u = { e: it.e, senses: [s] };
+      if (g) groups.set(g, u);
+      units.push(u);
+    });
   });
   const skipped = { cloze: 0, speech: 0, mode: 0, original: 0 };
   const cards = [];

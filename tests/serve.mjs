@@ -24,7 +24,7 @@ function mapPath(url) {
   const p = decodeURIComponent(new URL(url, 'http://x').pathname);
   if (p.startsWith('/highschoolvocab6000/')) {
     const rel = p.slice('/highschoolvocab6000/'.length) || 'index.html';
-    if (DATA && rel.startsWith('data/')) return join(DATA, normalize(rel.slice(5)));
+    if (DATA && rel.startsWith('data/') && rel !== 'data/changelog.json') return join(DATA, normalize(rel.slice(5)));   // 版本紀錄沿用網站本身
     return join(ROOT, normalize(rel));
   }
   if (GSAT && p.startsWith('/gsatvocabulary/lab/')) return join(GSAT, normalize(p.slice('/gsatvocabulary/lab/'.length) || 'index.html'));

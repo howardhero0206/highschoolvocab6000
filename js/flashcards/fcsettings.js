@@ -43,8 +43,9 @@ const DEFAULTS = {
   autoSpeak: false, autoSpeakExample: false,
   lastConfig: null,
   gestureHintSeen: false,
+  mergeGroups: true,      // 同義不同詞形合併成一張卡 (預設)
 };
-const BOOL = ['frontPos', 'frontSource', 'showPos', 'showExEn', 'showExZh', 'showSource', 'showExtended', 'autoFlip', 'reduceMotion', 'autoSpeak', 'autoSpeakExample', 'gestureHintSeen'];
+const BOOL = ['mergeGroups', 'frontPos', 'frontSource', 'showPos', 'showExEn', 'showExZh', 'showSource', 'showExtended', 'autoFlip', 'reduceMotion', 'autoSpeak', 'autoSpeakExample', 'gestureHintSeen'];
 
 function sanitize(s) {
   const out = {};

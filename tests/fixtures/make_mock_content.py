@@ -67,10 +67,23 @@ def make_entry(e, n_senses):
                           'target': {'text': form_text}, 'source': 'original-draft', 'wordCount': L.word_count(en)}],
             'isRareSense': False, 'rareSenseStatus': 'unreviewed', 'review': approved(),
         })
+    forms = [{'formId': f'{eid}-F01', 'text': form_text, 'formType': 'headword',
+              'pronunciations': [{'ipa': '/mɑk/', 'kk': '[mɑk]', 'variety': 'US'}], 'review': approved()}]
+    sf = e.get('searchForms') or []
+    if n_senses == 2 and len(sf) >= 2 and re.fullmatch(r'[A-Za-z]+', sf[1]):
+        # 同義不同詞形 (例 a/an、bicycle/bike)：第二個字義指向第二個詞形，兩者同一 senseGroupId，測試單字卡合併
+        forms.append({'formId': f'{eid}-F02', 'text': sf[1], 'formType': 'alternate',
+                      'pronunciations': [{'ipa': '/mɑk/', 'kk': '[mɑk]', 'variety': 'US'}], 'review': approved()})
+        s2 = senses[1]
+        s2['formId'] = f'{eid}-F02'
+        en = sentence(sf[1], lo + 1, 2)
+        s2['examples'][0].update(en=en, target={'text': sf[1]}, wordCount=L.word_count(en))
+        s2['meaningZh'] = senses[0]['meaningZh']
+        for x in senses:
+            x['senseGroupId'] = f'{eid}-G01'
     return {
         'entryId': eid, 'officialHeadword': e['officialHeadword'], 'level': lv, 'officialPos': e['officialPos'],
-        'forms': [{'formId': f'{eid}-F01', 'text': form_text, 'formType': 'headword',
-                   'pronunciations': [{'ipa': '/mɑk/', 'kk': '[mɑk]', 'variety': 'US'}], 'review': approved()}],
+        'forms': forms,
         'senses': senses, 'review': approved(),
     }
 
