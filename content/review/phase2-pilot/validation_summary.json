@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.1",
+  "contentBatches": 6,
+  "questionBatches": 6,
+  "officialEntries": 100,
+  "forms": 111,
+  "senses": 321,
+  "examples": 390,
+  "collocations": 743,
+  "allExistingIdsPreserved": true,
+  "officialSourceSha256Matches": true,
+  "rareCandidatesReviewed": 120,
+  "rareConfirmed": 90,
+  "rareReclassifiedGeneral": 30,
+  "posExceptionIncluded": 7,
+  "questions": 300,
+  "byType": {
+    "cloze-choice": 100,
+    "rare-sense": 40,
+    "polysemy": 60,
+    "preposition": 50,
+    "gsat-mock": 50
+  },
+  "byAnswerKey": {
+    "A": 75,
+    "B": 75,
+    "C": 75,
+    "D": 75
+  },
+  "byLevel": {
+    "1": {
+      "cloze-choice": 17,
+      "rare-sense": 13,
+      "polysemy": 17,
+      "preposition": 10,
+      "gsat-mock": 8
+    },
+    "2": {
+      "cloze-choice": 17,
+      "rare-sense": 13,
+      "polysemy": 19,
+      "preposition": 10,
+      "gsat-mock": 8
+    },
+    "3": {
+      "cloze-choice": 17,
+      "rare-sense": 6,
+      "polysemy": 12,
+      "preposition": 8,
+      "gsat-mock": 8
+    },
+    "4": {
+      "cloze-choice": 16,
+      "rare-sense": 4,
+      "polysemy": 6,
+      "preposition": 8,
+      "gsat-mock": 9
+    },
+    "5": {
+      "cloze-choice": 16,
+      "rare-sense": 2,
+      "polysemy": 4,
+      "preposition": 6,
+      "gsat-mock": 8
+    },
+    "6": {
+      "cloze-choice": 17,
+      "rare-sense": 2,
+      "polysemy": 2,
+      "preposition": 8,
+      "gsat-mock": 9
+    }
+  },
+  "localErrors": [],
+  "localWarnings": [
+    [
+      "CEEC108-L3-0105-S004",
+      "official-pos",
+      "官方詞性例外已獲教師收錄授權，需專用驗證器確認"
+    ],
+    [
+      "CEEC108-L4-0001-S003",
+      "official-pos",
+      "官方詞性例外已獲教師收錄授權，需專用驗證器確認"
+    ],
+    [
+      "CEEC108-L4-0051-S002",
+      "official-pos",
+      "官方詞性例外已獲教師收錄授權，需專用驗證器確認"
+    ],
+    [
+      "CEEC108-L5-0069-S003",
+      "official-pos",
+      "官方詞性例外已獲教師收錄授權，需專用驗證器確認"
+    ]
+  ],
+  "repositoryValidatorExecuted": false,
+  "notes": [
+    "以本次上傳的1.0.1 Schema及官方基礎字庫進行本地檢查；比照公開v6klib.py的ID、字數、相依修訂等規則。未執行repo專用驗證器。",
+    "本次未重新逐句查核390句既有例句及111詞形音標，不宣稱外部字典逐筆核對。",
+    "題庫由教材例句選編及新寫語境組成；難度與誘答性仍須教師核准及學生試用。",
+    "英文誘答若無法唯一對應本次詞條的某一字義，保留自由文字，不虛構senseId。"
+  ]
+}

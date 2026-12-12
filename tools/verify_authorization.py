@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""教師授權紀錄核對工具 (Vocabulary 6000 Lab Phase 2)
+
+用法 (repo 根目錄)：
+  python3 tools/verify_authorization.py content/review/phase2-pilot/teacher_authorization_record.json [--pre-approval]
+  python3 tools/verify_authorization.py <紀錄> --print-ids B-L1-000-R01      列出該批授權核准的字義 ID (給 approve_batch.py --ids)
+
+檢查：
+- 紀錄是獨立授權文件 (documentType=teacher-authorization-record)，不是教材 Schema，不會被匯入 content/batches。
+- --pre-approval：教材及題庫檔案的 SHA-256 必須與紀錄完全相同 (核准前；核准工具寫入 approvedBy 後雜湊會改變)。
+- 核准後：比對「去除 review 核准欄位後」的內容是否仍與紀錄雜湊所指的原始檔一致 (需 --original-dir 指向未核准原檔)。
+- 紀錄列出的 entryIds、formIds、senseIdsForApproval 與檔案中的 ID 完全一致 (不多不少)。
+- 題庫紀錄的 questionIdsPendingTeacherApproval 與題庫檔案完全一致，且全部仍不是 approved。
+本工具只讀取，不修改任何檔案。
+"""
+import argparse
+import copy
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import v6klib as L  # noqa: E402
+
+
+def sha256(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def find_batch(batch_id, kind):
+    sub = 'batches' if kind == 'content' else 'questions'
+    hits = list((L.ROOT / 'content' / sub).glob(f'L*/{batch_id}.json'))
+    return hits[0] if hits else None
+
+
+def strip_approval(doc):
+    """去除核准工具寫入的欄位 (approvedBy、approvedAt，status approved → ai-reviewed)，用於核准後比對內容未變。"""
+    d = copy.deepcopy(doc)
+
+    def fix(o):
+        r = o.get('review') if isinstance(o, dict) else None
+        if r and r.get('status') == 'approved':
+            r['status'] = 'ai-reviewed'
+            r.pop('approvedBy', None)
+            r.pop('approvedAt', None)
+    for e in d.get('entries') or []:
+        fix(e)
+        for f in e.get('forms') or []:
+            fix(f)
+        for s in e.get('senses') or []:
+            fix(s)
+    for q in d.get('questions') or []:
+        fix(q)
+    return d
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('record')
+    ap.add_argument('--pre-approval', action='store_true')
+    ap.add_argument('--original-dir', help='核准後比對：未核准原始檔所在資料夾 (檔名 {batchId}.json)')
+    ap.add_argument('--print-ids')
+    a = ap.parse_args()
+    rec = L.load_json(a.record)
+    if rec.get('documentType') != 'teacher-authorization-record':
+        sys.exit('不是教師授權紀錄 (documentType 不符)。')
+    if a.print_ids:
+        b = next((x for x in rec['batches'] if x['batchId'] == a.print_ids), None)
+        if not b:
+            sys.exit(f'紀錄中沒有 {a.print_ids}')
+        print(' '.join(b['senseIdsForApproval']))
+        return
+    errs, lines = [], []
+    tot = {'entries': 0, 'forms': 0, 'senses': 0, 'questions': 0}
+    for b in rec.get('batches') or []:
+        p = find_batch(b['batchId'], 'content')
+        if not p:
+            errs.append(f'{b["batchId"]}：content/batches 找不到檔案'); continue
+        doc = L.load_json(p)
+        h = sha256(p)
+        if a.pre_approval:
+            if h != b['sha256']:
+                errs.append(f'{b["batchId"]}：SHA-256 不符 ({h} ≠ 紀錄 {b["sha256"]})')
+        elif a.original_dir:
+            op = Path(a.original_dir) / f'{b["batchId"]}.json'
+            if sha256(op) != b['sha256']:
+                errs.append(f'{b["batchId"]}：原始檔 SHA-256 與紀錄不符')
+            elif strip_approval(doc) != L.load_json(op):
+                errs.append(f'{b["batchId"]}：去除核准欄位後內容與授權原始檔不同 (核准過程不得修改教材)')
+        ents = [e['entryId'] for e in doc['entries']]
+        forms = [f['formId'] for e in doc['entries'] for f in e.get('forms') or []]
+        senses = [s['senseId'] for e in doc['entries'] for s in e.get('senses') or []]
+        for name, have, want in (('entryIds', ents, b['entryIds']), ('formIds', forms, b['formIds']), ('senseIdsForApproval', senses, b['senseIdsForApproval'])):
+            if set(have) != set(want) or len(have) != len(want):
+                errs.append(f'{b["batchId"]}：{name} 不一致；檔案多 {sorted(set(have) - set(want))[:5]}，紀錄多 {sorted(set(want) - set(have))[:5]}')
+        exc = [s['senseId'] for e in doc['entries'] for s in e.get('senses') or [] if (s.get('officialPosException') or {}).get('decision') == 'include']
+        rare = [s['senseId'] for e in doc['entries'] for s in e.get('senses') or [] if s.get('isRareSense') and s.get('rareSenseStatus') == 'confirmed']
+        for name, have in (('posExceptionIncluded', exc), ('rareSenseConfirmed', rare)):
+            want = b.get(name)
+            if want is None:
+                continue
+            if isinstance(want, list):
+                if set(want) != set(have):
+                    errs.append(f'{b["batchId"]}：{name} 不一致；檔案多 {sorted(set(have) - set(want))}，紀錄多 {sorted(set(want) - set(have))}')
+            elif len(have) != want:
+                errs.append(f'{b["batchId"]}：{name} {len(have)} ≠ 紀錄 {want}')
+        tot['entries'] += len(ents); tot['forms'] += len(forms); tot['senses'] += len(senses)
+        lines.append(f'{b["batchId"]}：詞條 {len(ents)}、詞形 {len(forms)}、字義 {len(senses)}、詞性例外 {len(exc)}、熟字僻義 {len(rare)}')
+    for b in rec.get('questionBatches') or []:
+        p = find_batch(b['batchId'], 'questions')
+        if not p:
+            errs.append(f'{b["batchId"]}：content/questions 找不到檔案'); continue
+        h = sha256(p)
+        if b.get('sha256') and h != b['sha256']:
+            errs.append(f'{b["batchId"]}：SHA-256 不符 (題庫不經核准工具修改，雜湊應維持不變)')
+        doc = L.load_json(p)
+        ids = [q['questionId'] for q in doc['questions']]
+        want = b.get('questionIdsPendingTeacherApproval') or []
+        if set(ids) != set(want) or len(ids) != len(want):
+            errs.append(f'{b["batchId"]}：題目 ID 與紀錄不一致')
+        appr = [q['questionId'] for q in doc['questions'] if L.status_of(q) == 'approved']
+        if appr:
+            errs.append(f'{b["batchId"]}：{len(appr)} 題已是 approved，但紀錄註明尚未逐題核准')
+        tot['questions'] += len(ids)
+        lines.append(f'{b["batchId"]}：題目 {len(ids)} (待教師逐題核准)')
+    print('\n'.join(lines))
+    print(f'合計：詞條 {tot["entries"]}、詞形 {tot["forms"]}、字義 {tot["senses"]}、題目 {tot["questions"]}')
+    if errs:
+        print('✗ 授權紀錄核對失敗：', *errs, sep='\n  ')
+        sys.exit(1)
+    print('✓ 授權紀錄核對通過' + ('(核准前雜湊)' if a.pre_approval else ''))
+
+
+if __name__ == '__main__':
+    main()
