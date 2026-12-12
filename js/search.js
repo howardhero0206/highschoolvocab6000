@@ -158,6 +158,7 @@ export function filterAndSort(data, state, opts = {}) {
     if (state.letter && e._.letter !== state.letter) continue;
     if (fav === 'fav' && !isFavAny(e)) continue;
     if (fav === 'unfav' && isFavAny(e)) continue;
+    if ((fav || state.learned) && !(e.senses || []).length) continue;   // 學習狀態、收藏篩選只針對可學習詞條 (教材建置中不列入)
     if (state.learned === 'learned' && !isLearned(e)) continue;
     if (state.learned === 'unlearned' && isLearned(e)) continue;
 

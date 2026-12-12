@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.1.0';
-const BUILD = '83a1ac19923d';
+const BUILD = 'f0d16de51381';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -94,7 +94,7 @@ const CORE = [
   ["js/quiz/types.js","166ec19cc98e4fbd9fa1b6f8d0cfc33a3e0dac77162d9728eb76eb6f45042442",7682],
   ["js/quiz/validate.js","b43e40e7645b7d94dd66789e2e6f1f37efe2714bfd51587d10769745fc12c906",10615],
   ["js/reviewlog.js","5ecf39c2933949a7b6f35814e2fbdc7b1e05ef5f18e16fe3e32a0434614a90a8",8085],
-  ["js/search.js","fd1c699d5f0f164b64ca9524fd5a9c7c424e3e8bc56b37074ee42a6cad18791b",10873],
+  ["js/search.js","94dc3e248f5857eab8202b778e6656947437da7b9ff9186d9f19cc3514322103",11027],
   ["js/settings.js","8b689b70f2d74446c4aa3e175000d13842b5f3f1b697a5bfaa9164a8dd337c4a",6543],
   ["js/site.js","fbc2ed45e673535519e9579e33c370ec0b7e2df5e93aefe9222ca7ce8644a820",3123],
   ["js/srs/engine.js","f95d39d31cf6bad7a0cb262ef93ad76d94ee2e207f992c22ab6a05100a5aa340",26654],
@@ -113,7 +113,7 @@ const CORE = [
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
   ["js/views/gsat.js","1a569191ce413dda9161c6ab9674c32f22d49c74e8e7fa8717ca954d16b14d8f",14573],
   ["js/views/home.js","79424e63a7dfeda79b021311a24418538362c18522cbdd3c387af7b4fdf1c22c",27689],
-  ["js/views/library.js","e7f512def3bacbbb9195469ca5eba00733a970351008926123a8198f764bb926",76313],
+  ["js/views/library.js","e5fd348daea3067be763e8f75ec54782a9c25210a5ecaf3f69f92c2e2720c3fd",76459],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","df0ef25c55aa57493fba0fe89ae4437768697dbfe9c8df5a48bd6615f7bece59",10747],
   ["js/views/planner-wizard.js","b201db13435b051e37bd42f9f5af9970774518e988a27c0e7475c060c6fadfab",47806],

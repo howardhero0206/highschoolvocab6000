@@ -94,6 +94,8 @@ const num = s => Number(String(s).replace(/[^\d]/g, '')) || 0;
     ok('[partial] 單字卡只計核准字義', /開始練習/.test(startN) && num(startN) > 0 && num(startN) <= 201, startN.replace(/\s+/g, ' '));
     const srsPending = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const ready = new Set(D.entries.flatMap(e => e.senses.map(s => s.senseId))); const S = await import('/highschoolvocab6000/js/store.js'); return S.allSenseRecs().filter(r => !ready.has(r.senseId || r.id)).length; });
     ok('[partial] 沒有未核准字義的學習紀錄', srsPending === 0);
+    const unl = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const S = await import('/highschoolvocab6000/js/search.js'); const st = { ...S.defaultState(), learned: 'unlearned' }; return S.filterAndSort(D, st, { all: true }).items.length; });
+    ok('[partial] 「尚未學習」篩選不含教材建置中詞條', unl === 149, unl);
     const merge = await p.evaluate(async () => {
       const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const { buildDeck } = await import('/highschoolvocab6000/js/flashcards/deck.js');
       const e = D.entries.find(x => x.senses.length > 1 && x.senses.every(s => s.senseGroupId && s.senseGroupId === x.senses[0].senseGroupId));

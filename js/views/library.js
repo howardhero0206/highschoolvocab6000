@@ -174,7 +174,8 @@ export function createLibraryView(root, { mode, listKey }) {
     const base = baseEntries();
     const lc = [0, 0, 0, 0, 0];
     let learned = 0, favN = 0;
-    base.forEach(e => {
+    const learnable = base.filter(e => (e.senses || []).length);   // 教材建置中的詞條不列入學習狀態及收藏統計
+    learnable.forEach(e => {
       (e.senses || []).forEach(s => lc[store.getSenseLevel(s.senseId)]++);
       if (isLearned(e)) learned++;
       if (isFavAny(e)) favN++;
@@ -186,11 +187,11 @@ export function createLibraryView(root, { mode, listKey }) {
       </div>
       <div class="fgroup">
         ${groupHead('學習狀態', 'learned')}
-        <div class="chips">${chip('learned', 'learned', '已學習', learned)}${chip('learned', 'unlearned', '尚未學習', base.length - learned)}</div>
+        <div class="chips">${chip('learned', 'learned', '已學習', learned)}${chip('learned', 'unlearned', '尚未學習', learnable.length - learned)}</div>
       </div>
       ${isMy ? '' : `<div class="fgroup">
         ${groupHead('收藏', 'fav')}
-        <div class="chips">${chip('fav', 'fav', '已收藏', favN)}${chip('fav', 'unfav', '未收藏', base.length - favN)}</div>
+        <div class="chips">${chip('fav', 'fav', '已收藏', favN)}${chip('fav', 'unfav', '未收藏', learnable.length - favN)}</div>
       </div>`}
       <div class="fgroup">
         ${groupHead('官方級別', 'ceecLevels')}
