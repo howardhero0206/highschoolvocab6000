@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 8 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -164,19 +165,19 @@
       "senseId": "CEEC108-L1-0006-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "My sister hopes to study _____ in Canada after high school.",
+      "questionText": "My sister has never left her country but hopes to study _____ someday.",
       "options": [
         {
           "key": "A",
-          "text": "aloud",
+          "text": "apart",
           "partOfSpeech": "adv.",
-          "rationaleZh": "aloud (大聲地)不符合本句「在國外；到國外」所需的語意或搭配。"
+          "rationaleZh": "apart指分開，並非前往其他國家。"
         },
         {
           "key": "B",
-          "text": "apart",
+          "text": "backward",
           "partOfSpeech": "adv.",
-          "rationaleZh": "apart (分開地)不符合本句「在國外；到國外」所需的語意或搭配。"
+          "rationaleZh": "backward指向後，不能表達留學。"
         },
         {
           "key": "C",
@@ -187,9 +188,9 @@
         },
         {
           "key": "D",
-          "text": "indoors",
+          "text": "upstairs",
           "partOfSpeech": "adv.",
-          "rationaleZh": "indoors不符合本句「在國外；到國外」所需的語意或搭配。"
+          "rationaleZh": "upstairs指樓上，與離開國家無關。"
         }
       ],
       "correctAnswer": "abroad",
@@ -197,17 +198,18 @@
       "acceptedAnswers": [
         "abroad"
       ],
-      "translation": "我妹妹希望高中畢業後到加拿大留學。",
-      "explanation": "abroad在此表示「在國外；到國外」。完整句意：我妹妹希望高中畢業後到加拿大留學。",
+      "translation": "我妹妹從未離開自己的國家，但希望有一天到國外留學。",
+      "explanation": "never left her country與but形成對比，study abroad指到國外留學。",
       "partOfSpeech": "adv.",
       "dedupeGroup": "DG-CEEC108-L1-0006-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：indoors in Canada亦可成立；改為明示出國，並避免其他方式副詞成為合理答案。"
       },
       "dependsOn": [
         {
@@ -673,13 +675,13 @@
       "senseId": "CEEC108-L1-0071-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "The noise was so loud that I could hardly _____ it.",
+      "questionText": "The noise was so painful that I could no longer _____ it.",
       "options": [
         {
           "key": "A",
           "text": "produce",
           "partOfSpeech": "vt.",
-          "rationaleZh": "produce (產生)不符合本句「忍受；承受」所需的語意或搭配。"
+          "rationaleZh": "produce指製造；說話者正在承受噪音。"
         },
         {
           "key": "B",
@@ -690,15 +692,15 @@
         },
         {
           "key": "C",
-          "text": "record",
+          "text": "imitate",
           "partOfSpeech": "vt.",
-          "rationaleZh": "record (記錄)不符合本句「忍受；承受」所需的語意或搭配。"
+          "rationaleZh": "imitate指模仿，與痛苦到無法忍受無關。"
         },
         {
           "key": "D",
-          "text": "describe",
+          "text": "measure",
           "partOfSpeech": "vt.",
-          "rationaleZh": "describe不符合本句「忍受；承受」所需的語意或搭配。"
+          "rationaleZh": "measure指測量，痛苦不表示不能測量。"
         }
       ],
       "correctAnswer": "bear",
@@ -706,17 +708,18 @@
       "acceptedAnswers": [
         "bear"
       ],
-      "translation": "噪音太大，我幾乎無法忍受。",
-      "explanation": "bear在此表示「忍受；承受」。完整句意：噪音太大，我幾乎無法忍受。",
+      "translation": "噪音令人難受，我再也無法忍受了。",
+      "explanation": "so painful與no longer表示已達忍耐極限；bear意為忍受。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0071-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：record it在噪音語境仍可能合理，改為不可能忍受並替換相關誘答。"
       },
       "dependsOn": [
         {
@@ -1412,41 +1415,42 @@
         {
           "key": "A",
           "text": "武裝軍隊",
-          "rationaleZh": "「武裝軍隊」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "地圖不是武器，也沒有軍隊。"
         },
         {
           "key": "B",
           "text": "擁抱",
-          "rationaleZh": "「擁抱」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "擁抱是hug或embrace，with a map不表示擁抱。"
         },
         {
           "key": "C",
-          "text": "提供(知識、資訊等)作為準備",
+          "text": "備有(所需資訊或工具)",
           "senseId": "CEEC108-L1-0044-S004",
           "formId": "CEEC108-L1-0044-F01"
         },
         {
           "key": "D",
           "text": "舉手",
-          "rationaleZh": "「舉手」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "句中沒有舉手的動作。"
         }
       ],
-      "correctAnswer": "提供(知識、資訊等)作為準備",
+      "correctAnswer": "備有(所需資訊或工具)",
       "correctOptionKey": "C",
       "acceptedAnswers": [
-        "提供(知識、資訊等)作為準備"
+        "備有(所需資訊或工具)"
       ],
       "translation": "有了地圖，我們準備好探索這座城鎮。",
-      "explanation": "此處armed意為「提供(知識、資訊等)作為準備」，與常見用法「手臂」不同；整句語意為：有了地圖，我們準備好探索這座城鎮。",
+      "explanation": "armed with a map在此是備有地圖、做好準備，並非持有武器。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0044-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "中文釋義依被動分詞語境調整，避免把Armed解讀為主動提供。"
       },
       "exampleId": "CEEC108-L1-0044-S004-EX01",
       "highlight": {
@@ -2466,16 +2470,17 @@
         "表現；行事"
       ],
       "translation": "你為什麼在會議上表現得像個小孩？",
-      "explanation": "在此語境中，act意為「表現；行事」；整句語意為：你為什麼在會議上表現得像個小孩？",
+      "explanation": "act like a child指舉止表現；發表演說及法律行動不符。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0008-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L1-0008-S003-EX01",
       "highlight": {
@@ -2774,16 +2779,17 @@
         "扶手；(物體伸出的)臂"
       ],
       "translation": "我把手放在椅子的扶手上。",
-      "explanation": "在此語境中，arm意為「扶手；(物體伸出的)臂」；整句語意為：我把手放在椅子的扶手上。",
+      "explanation": "arm of the chair是扶手；手指是身體部位。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0044-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L1-0044-S003-EX01",
       "highlight": {
@@ -2982,12 +2988,12 @@
       "senseId": "CEEC108-L1-0091-S003",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "He parked his bike and took off his motorcycle helmet.",
+      "questionText": "He parked his bike, turned off its engine, and took off his helmet.",
       "options": [
         {
           "key": "A",
           "text": "腳踏車",
-          "rationaleZh": "「腳踏車」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "一般腳踏車沒有需要關閉的引擎。"
         },
         {
           "key": "B",
@@ -2998,12 +3004,12 @@
         {
           "key": "C",
           "text": "汽車",
-          "rationaleZh": "「汽車」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "bike不表示汽車。"
         },
         {
           "key": "D",
           "text": "公車",
-          "rationaleZh": "「公車」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "bike不表示公車。"
         }
       ],
       "correctAnswer": "機車",
@@ -3011,19 +3017,19 @@
       "acceptedAnswers": [
         "機車"
       ],
-      "translation": "他停好機車，脫下了安全帽。",
-      "explanation": "在此語境中，bike意為「機車」；整句語意為：他停好機車，脫下了安全帽。",
+      "translation": "他停好機車、關掉引擎，然後脫下安全帽。",
+      "explanation": "turned off its engine指出bike在這裡是有引擎的機車；不是一般腳踏車。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0091-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：戴機車安全帽不必然表示騎機車；增加引擎語境。"
       },
-      "exampleId": "CEEC108-L1-0091-S003-EX01",
       "highlight": {
         "text": "bike",
         "occurrence": 1
@@ -3043,11 +3049,6 @@
           "id": "CEEC108-L1-0091",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0091-S003-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -3476,16 +3477,17 @@
         "輕的；重量小的"
       ],
       "translation": "這個袋子很輕，小孩也提得動。",
-      "explanation": "在此語境中，light意為「輕的；重量小的」；整句語意為：這個袋子很輕，小孩也提得動。",
+      "explanation": "for a child to carry指重量輕，沉重為相反義。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L1-0492-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L1-0492-S002-EX01",
       "highlight": {
@@ -4055,19 +4057,19 @@
       "senseId": "CEEC108-L1-0117-S006",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The sheep escaped through a break _____ the fence.",
+      "questionText": "The sheep escaped through a break _____ the fence where two boards were missing.",
       "options": [
         {
           "key": "A",
           "text": "for",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為a break in the fence；for不適用於此語境。"
+          "rationaleZh": "for通常表示目的或受益對象，不表示圍籬本身的缺口。"
         },
         {
           "key": "B",
           "text": "to",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為a break in the fence；to不適用於此語境。"
+          "rationaleZh": "to通常表示方向或關聯，不能表示缺口位於圍籬內。"
         },
         {
           "key": "C",
@@ -4076,9 +4078,9 @@
         },
         {
           "key": "D",
-          "text": "under",
+          "text": "with",
           "partOfSpeech": "prep.",
-          "rationaleZh": "本句的固定搭配為a break in the fence；under不適用於此語境。"
+          "rationaleZh": "with表示伴隨或工具，無法指出缺口所在。"
         }
       ],
       "correctAnswer": "in",
@@ -4086,17 +4088,18 @@
       "acceptedAnswers": [
         "in"
       ],
-      "translation": "羊群從圍欄的破洞逃走了。",
-      "explanation": "a break in the fence表示「圍籬上的缺口」，此語境使用in。",
+      "translation": "圍籬少了兩塊木板，羊群從其中的缺口逃走了。",
+      "explanation": "兩塊木板缺失形成圍籬本身的缺口，a break in the fence用in。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0117-S006-PREP",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Claude：under可能描述圍籬下方缺口；移除該誘答並明示缺口在圍籬中。"
       },
       "collocationId": "CEEC108-L1-0117-S006-C01",
       "dependsOn": [

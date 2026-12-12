@@ -100,6 +100,11 @@ def runtime_question(q, cix=None):
         out['highlight'] = h.get('text')
         if sp:
             out['spans'] = sp
+        if q.get('questionType') == 'meaning-choice' and sp:
+            # Phase 2.1：多義詞形的英翻中附語境句 (執行期沿用 GSAT 引擎的 context 欄位；題幹顯示詞形，例句標示目標字)
+            out['context'] = {'sentence': q.get('questionText'), 'spans': sp}
+            f = cix['forms'].get(q.get('formId')) if cix is not None else None
+            out['questionText'] = f[1].get('text') if f else h.get('text')
     hint = q.get('hint')
     if hint:
         rh = {}

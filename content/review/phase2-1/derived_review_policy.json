@@ -1,0 +1,4306 @@
+{
+  "kind": "review-proposal-not-authorization",
+  "candidateCount": 1936,
+  "priorityHoldCount": 424,
+  "rules": [
+    {
+      "level": 1,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 53,
+      "priorityHoldCount": 51,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 72,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 73,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 74,
+      "priorityHoldCount": 6,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 45,
+      "priorityHoldCount": 43,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 73,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 67,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 1,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 12,
+      "priorityHoldCount": 12,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 52,
+      "priorityHoldCount": 52,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 86,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 87,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 87,
+      "priorityHoldCount": 1,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 44,
+      "priorityHoldCount": 44,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 71,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 79,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 2,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 13,
+      "priorityHoldCount": 13,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 37,
+      "priorityHoldCount": 32,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 50,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 45,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 47,
+      "priorityHoldCount": 1,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 37,
+      "priorityHoldCount": 32,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 45,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 49,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 3,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 6,
+      "priorityHoldCount": 6,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 28,
+      "priorityHoldCount": 23,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 39,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 33,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 36,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 25,
+      "priorityHoldCount": 20,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 27,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 34,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 4,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 6,
+      "priorityHoldCount": 6,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 30,
+      "priorityHoldCount": 25,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 36,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 36,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 36,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 18,
+      "priorityHoldCount": 13,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 21,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 33,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 5,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 7,
+      "priorityHoldCount": 7,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-meaning-choice",
+      "version": "1.0.0",
+      "questionType": "meaning-choice",
+      "candidates": 25,
+      "priorityHoldCount": 15,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "僅測詞頭辨識時可保留單一有效選項；若記入特定字義熟悉度，增加語境或以詞頭層級統計。排除其他已知義項的有效誘答。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-word-choice",
+      "version": "1.0.0",
+      "questionType": "word-choice",
+      "candidates": 28,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "檢查所有選項詞形的全部字義、詞性、同義及拼字變體；若中文釋義不能唯一區別，不出題。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-spelling",
+      "version": "1.0.0",
+      "questionType": "spelling",
+      "candidates": 23,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "首字母+字母數+中文+詞性須足以排除同義及拼字變體；用更完整詞庫查候選，必要時增加提示。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-cloze-typing",
+      "version": "1.0.0",
+      "questionType": "cloze-typing",
+      "candidates": 27,
+      "priorityHoldCount": 1,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "作答前呈現中文及必要提示，保留正確詞形；句子可填其他合理同長詞時增加語境、接受經審核變體或停用。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-listening",
+      "version": "1.0.0",
+      "questionType": "listening",
+      "candidates": 25,
+      "priorityHoldCount": 15,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "同一發音多義不可直接記入特定sense；同音與詞性異讀須排除或提供語境，實機確認TTS。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-listen-spell",
+      "version": "1.0.0",
+      "questionType": "listen-spell",
+      "candidates": 23,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "實機確認TTS讀音、詞形及提示；同音拼字與變體須唯一可判，不能只依資料庫內詞形檢查。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-pos-choice",
+      "version": "1.0.0",
+      "questionType": "pos-choice",
+      "candidates": 30,
+      "priorityHoldCount": 0,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "人工確認動名詞、過去分詞/形容詞、名詞前位修飾及詞性例外；必要時停用。"
+    },
+    {
+      "level": 6,
+      "ruleId": "R-matching",
+      "version": "1.0.0",
+      "questionType": "matching",
+      "candidates": 6,
+      "priorityHoldCount": 6,
+      "authorizationRecommendation": "hold-pending-review",
+      "requiredChecksZh": "每組四個詞頭的所有可能字義均需互斥；只考詞頭則不要直接用作指定字義掌握證據。"
+    }
+  ],
+  "priorityHoldCandidates": [
+    {
+      "questionId": "Q-CEEC108-L1-0003-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "able有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0003-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "able有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agree有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agreement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agree有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agreement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0061-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bank有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0071-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bear有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0071-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bear有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0091-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bike有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0091-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bike有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0117-S007-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "break有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S007-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S007-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S008-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "spring有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0001-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absence有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0001-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absence有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0005-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "account有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0010-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "address有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0010-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "address有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "argue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "argument有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0056-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "available有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0056-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "available有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0100-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "board有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0100-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "board有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "claim有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "claim有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "contract有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "contract有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "contract有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0575-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "neither有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "statement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advantage有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advantage有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0014-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "afford有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0014-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "afford有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0023-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "ambition有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0023-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "ambition有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0040-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assume有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0043-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "attract有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0043-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "attract有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0100-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "broadcast有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0100-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "broadcast有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S005-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S006-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "casual有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "casual有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "charm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "charm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0175-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "compete有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abandon有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abandon有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absorb有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0017-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acquire有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0017-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acquire有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0018-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "adapt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0018-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "adapt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0051-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appropriate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0066-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "associate有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0066-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "associate有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assure有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assure有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0077-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "authentic有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0077-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "authentic有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0087-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "barrier有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0087-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "barrier有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0568-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "issue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0568-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "issue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "secure有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "secure有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0004-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abrupt有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0004-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abrupt有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abuse有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abuse有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abuse有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abuse有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0010-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accommodate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0010-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accommodate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledge有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledgement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S004-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledge有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0025-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advocate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0025-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advocate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0046-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "anticipate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0046-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "anticipate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0057-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "articulate有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0057-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "articulate有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0057-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "articulate有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0060-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assert有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0069-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "attribute有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0086-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bias有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0086-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bias有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0520-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "manifest有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0608-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "patent有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0608-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "patent有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0013-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accumulate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0013-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accumulate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0040-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "amplify有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0040-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "amplify有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0069-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "avert有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S003-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0732-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "reconcile有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0732-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "reconcile有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S001-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "versatile有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S002-MCD01",
+      "ruleId": "R-meaning-choice",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "versatile有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S001-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "aid：亦可表示提供協助以保護動物；中文及目標詞資訊須在作答前呈現。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0091-S003-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "bike：原motorcycle helmet並不足以排除腳踏車義；教材語境建議增加engine。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S004-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "cheque：收銀員給支票雖少見但可能；須提供明確交易與找零語境。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S006-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "large：a large meal before a walk亦可成立；中文譯文需顯示或增添餐量線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S001-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "summer：flowers可在夏季開花；中文提示或季節線索必要。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S003-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 1,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "stream：fresh water flows from a stream near the path亦合理；須保留泉水中文提示。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S001-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 2,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "apply / agree：must agree by Friday在特定情境亦可成立；加入填寫申請表線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S004-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 3,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "charm：原magic charm可能指護身符；明確改為recited a magic charm。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S001-CTD01",
+      "ruleId": "R-cloze-typing",
+      "level": 6,
+      "flags": [
+        "填空語境/目標義待加強"
+      ],
+      "reasonZh": "brief：brief與blunt皆5字、b開頭，原feedback語境可成立；需明示措辭直率甚至令人不舒服。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0003-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "able有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0003-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "able有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "act有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agree有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agreement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agree有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "agreement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "allow有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appear有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0061-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bank有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0091-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bike有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0091-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bike有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0102-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "book有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "care有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S007-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "change有7個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S007-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S008-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "light有9個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 1,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "spring有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0001-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absence有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0001-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absence有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0005-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "account有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "admit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "affect有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "apply有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "approach有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "argue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "argument有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrange有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "arrangement有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0056-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "available有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0056-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "available有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "calm有5個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "claim有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "claim有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "concern有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "statement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 2,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "state有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advantage有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "advantage有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0014-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "afford有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0014-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "afford有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0023-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "ambition有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0023-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "ambition有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "appeal有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0040-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assume有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0043-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "attract有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0043-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "attract有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0075-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "benefit有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0100-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "broadcast有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0100-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "broadcast有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0105-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "budget有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S005-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S006-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "capture有6個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "casual有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "casual有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "charm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "charm有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0175-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 3,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "compete有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abandon有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abandon有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "absorb有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "access有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0017-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acquire有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0017-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acquire有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0018-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "adapt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0018-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "adapt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assure有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assure有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0077-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "authentic有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0077-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "authentic有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0087-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "barrier有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0087-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "barrier有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0568-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "issue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0568-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "issue有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "secure有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 4,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "secure有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0004-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abrupt有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0004-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "abrupt有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0010-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accommodate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0010-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accommodate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledge有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledgement有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S004-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "acknowledge有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0046-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "anticipate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0046-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "anticipate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0060-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "assert有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0086-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bias有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0086-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "bias有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0520-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 5,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "manifest有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0013-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accumulate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0013-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "accumulate有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "align有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0040-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "amplify有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0040-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "amplify有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0069-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "avert有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S003-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "blunt有3個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0732-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "reconcile有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0732-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "reconcile有4個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S001-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "versatile有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S002-LID01",
+      "ruleId": "R-listening",
+      "level": 6,
+      "flags": [
+        "孤立詞頭/聽音多義"
+      ],
+      "reasonZh": "versatile有2個已收錄義群，無例句不宜作為特定senseId掌握度依據。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0041-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0071-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0018-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0143-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S006-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S005-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 1,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0056-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S006-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S006-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S005-MAD01",
+      "ruleId": "R-matching",
+      "level": 2,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0124-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0043-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0052-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0031-S003-MAD01",
+      "ruleId": "R-matching",
+      "level": 3,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0087-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0018-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0008-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S004-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0878-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 4,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0025-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0060-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0025-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0037-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0520-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0069-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 5,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0025-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0065-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S001-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0961-S002-MAD01",
+      "ruleId": "R-matching",
+      "level": 6,
+      "flags": [
+        "配對包含多義裸詞頭"
+      ],
+      "reasonZh": "若只考詞頭配對可保留；不可直接當成指定義項的掌握證據，應加入語境或改詞頭層級計分。"
+    }
+  ],
+  "note": "不是authorize_rules.py可直接讀取的授權檔；48個級別與規則組合皆維持未授權。優先暫緩清單不能視為完整排除清單。其餘亦待語意審查。"
+}

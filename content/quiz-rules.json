@@ -4,35 +4,114 @@
   "schemaVersion": "1.0.1",
   "description": "Derived 題型的組題規則及出題授權。教材核准不代表組題規則及誘答自動核准：tools/build_derived.mjs 依下列規則由已核准教材產生候選題 (content/derived/，review.status=pending)；只有 authorized 列出的 (級別、ruleId、版本) 經 Howard 授權後，tools/build_data.py 才會把該級別、該題型的候選題輸出到學生題庫。exclusions 列出的題目 (Howard 審查後退回) 永遠不輸出。規則改版須重新產生、重新審查並重新授權；題目 ID 由 (題型、字義、詞形/例句) 決定，不因重新產生而改變 (配對題以該組第一個字義命名)。授權請用 tools/authorize_rules.py，不要手動編輯。",
   "rules": [
-    { "ruleId": "R-meaning-choice", "questionType": "meaning-choice", "version": "1.0.0",
-      "summaryZh": "英翻中四選一：題幹為已核准詞形，正解為該字義的中文字義；誘答取同級別或相鄰級別、同詞性群組 (名詞/動詞/形容詞/副詞) 的其他已核准字義。",
-      "checksZh": ["誘答不同詞條、不同拼字、不同同義群 (senseGroupId)、不同詞族", "誘答中文不與正解同拼字的任何已核准字義、正解的同義字及易混淆字 (含其教材字義) 重疊 (共用任一實義字即排除)", "三個誘答彼此中文不重疊", "正解字長不過度突出", "熟字僻義 (rareSenseStatus=confirmed) 沒有語境，不出此題型，由熟字僻義題負責", "只出名詞、動詞、形容詞、副詞；不足 3 個誘答時不出題"] },
-    { "ruleId": "R-word-choice", "questionType": "word-choice", "version": "1.0.0",
+    {
+      "ruleId": "R-meaning-choice",
+      "questionType": "meaning-choice",
+      "version": "1.1.0",
+      "summaryZh": "英翻中四選一：題幹為已核准詞形，正解為該字義的中文字義；誘答取同級別或相鄰級別、同詞性群組 (名詞/動詞/形容詞/副詞) 的其他已核准字義。多義詞形 (同一拼字有 2 個以上已核准義群) 一律附已核准例句作語境並標示目標字。",
+      "checksZh": [
+        "誘答不同詞條、不同拼字、不同同義群 (senseGroupId)、不同詞族",
+        "誘答中文不與正解同拼字的任何已核准字義、正解的同義字及易混淆字 (含其教材字義) 重疊 (共用任一實義字即排除)",
+        "三個誘答彼此中文不重疊",
+        "正解字長不過度突出",
+        "熟字僻義 (rareSenseStatus=confirmed) 沒有語境，不出此題型，由熟字僻義題負責",
+        "只出名詞、動詞、形容詞、副詞；不足 3 個誘答時不出題",
+        "1.1.0：多義詞形沒有語境不能證明掌握指定字義，改用該字義第一個可用的已核准例句 (目標字恰好出現一次、有翻譯)；沒有可用例句不出題。單義詞形維持只顯示詞形",
+        "1.1.0：作答前不顯示例句翻譯 (避免洩漏答案)；作答後顯示"
+      ]
+    },
+    {
+      "ruleId": "R-word-choice",
+      "questionType": "word-choice",
+      "version": "1.0.0",
       "summaryZh": "中翻英四選一：題幹為詞性＋中文字義，正解為已核准詞形；誘答取同級別或相鄰級別、同詞性群組的其他已核准單字。",
-      "checksZh": ["誘答不同詞條、不同拼字、不同同義群、不同詞族，且不是正解的同義字或易混淆字", "誘答英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊即排除 (避免第二個正解)", "只用單字；不足 3 個誘答時不出題"] },
-    { "ruleId": "R-spelling", "questionType": "spelling", "version": "1.0.0",
+      "checksZh": [
+        "誘答不同詞條、不同拼字、不同同義群、不同詞族，且不是正解的同義字或易混淆字",
+        "誘答英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊即排除 (避免第二個正解)",
+        "只用單字；不足 3 個誘答時不出題"
+      ]
+    },
+    {
+      "ruleId": "R-spelling",
+      "questionType": "spelling",
+      "version": "1.0.0",
       "summaryZh": "英文拼字：題幹為詞性＋中文字義，一律提供首字母及字母數；acceptedAnswers 只列目標詞形，英美拼法變體列在 answerVariants 並以字母數判定不接受。",
-      "checksZh": ["教材中有其他已核准字義與正解同首字母、同字母數且字義相近 (字義項目相同或包含、或共用兩個連續實義字) 時不出題", "正解的同義字或同義群其他詞形同首字母、同字母數時不出題", "只出 3 個字母以上、不含大寫的單字"] },
-    { "ruleId": "R-cloze-typing", "questionType": "cloze-typing", "version": "1.0.0",
+      "checksZh": [
+        "教材中有其他已核准字義與正解同首字母、同字母數且字義相近 (字義項目相同或包含、或共用兩個連續實義字) 時不出題",
+        "正解的同義字或同義群其他詞形同首字母、同字母數時不出題",
+        "只出 3 個字母以上、不含大寫的單字"
+      ]
+    },
+    {
+      "ruleId": "R-cloze-typing",
+      "questionType": "cloze-typing",
+      "version": "1.0.0",
       "summaryZh": "英文例句填空：以已核准例句及其 target 挖空 (每個字義取第一個通過檢查的例句)，附中文翻譯、首字母及字母數；正解為例句中的實際詞形。",
-      "checksZh": ["target 在例句中恰好出現一次且為單字", "例句其他位置不可出現正解的同詞族字 (洩漏答案)", "同義字或意思相近的已核准字義同首字母、且變化後字母數相同 (無法判斷時從嚴) 時不出題", "題目 ID 的流水號等於所用例句的 EX 編號"] },
-    { "ruleId": "R-listening", "questionType": "listening", "version": "1.0.0",
+      "checksZh": [
+        "target 在例句中恰好出現一次且為單字",
+        "例句其他位置不可出現正解的同詞族字 (洩漏答案)",
+        "同義字或意思相近的已核准字義同首字母、且變化後字母數相同 (無法判斷時從嚴) 時不出題",
+        "題目 ID 的流水號等於所用例句的 EX 編號"
+      ]
+    },
+    {
+      "ruleId": "R-listening",
+      "questionType": "listening",
+      "version": "1.1.0",
       "summaryZh": "聽音辨義：同英翻中規則，題幹改為播放已核准詞形的英文語音 (裝置語音合成)。",
-      "checksZh": ["同英翻中全部檢查", "同音異義字 (教材音標相同的其他已核准詞形或常見同音字表) 不出題", "同一詞形有多種音標 (依詞性改變重音，如 abuse、attribute) 時語音合成無法確定讀音，不出題", "誘答英文字不可與正解同音"] },
-    { "ruleId": "R-listen-spell", "questionType": "listen-spell", "version": "1.0.0",
+      "checksZh": [
+        "同英翻中全部檢查",
+        "同音異義字 (教材音標相同的其他已核准詞形或常見同音字表) 不出題",
+        "同一詞形有多種音標 (依詞性改變重音，如 abuse、attribute) 時語音合成無法確定讀音，不出題",
+        "誘答英文字不可與正解同音",
+        "1.1.0：多義詞形 (2 個以上已核准義群) 只聽發音無法判斷指定字義，不出題",
+        "語音合成實際讀音須在 iOS／Android 實機確認後才建議授權"
+      ]
+    },
+    {
+      "ruleId": "R-listen-spell",
+      "questionType": "listen-spell",
+      "version": "1.0.0",
       "summaryZh": "聽音拼字：播放已核准詞形的英文語音，附詞性＋中文字義、首字母及字母數；同英文拼字的唯一答案檢查。",
-      "checksZh": ["同英文拼字全部檢查", "同音異義字必須附 hint.disambiguationZh (指明本題字義)", "同一詞形有多種音標時不出題"] },
-    { "ruleId": "R-pos-choice", "questionType": "pos-choice", "version": "1.0.0",
+      "checksZh": [
+        "同英文拼字全部檢查",
+        "同音異義字必須附 hint.disambiguationZh (指明本題字義)",
+        "同一詞形有多種音標時不出題"
+      ]
+    },
+    {
+      "ruleId": "R-pos-choice",
+      "questionType": "pos-choice",
+      "version": "1.1.0",
       "summaryZh": "詞性辨識：在已核准例句中標示 target，四個固定選項 (名詞、動詞、形容詞、副詞)；只在例句能唯一判定詞性時出題。",
-      "checksZh": ["只出名詞、動詞、形容詞、副詞字義；官方詞性例外 (officialPosException) 不出題", "同一拼字在教材中同時有名詞及形容詞字義時不出題 (名詞修飾名詞與形容詞難以區分)", "動詞的 -ing 形式一律不出 (動名詞/分詞)；-ed/過去分詞前面是冠詞、介系詞或 be/連綴動詞時不出", "名詞前面是 to 或助動詞時不出；形容詞、副詞只出原形", "target 在例句中恰好出現一次"] },
-    { "ruleId": "R-matching", "questionType": "matching", "version": "1.0.0",
+      "checksZh": [
+        "只出名詞、動詞、形容詞、副詞字義；官方詞性例外 (officialPosException) 不出題",
+        "同一拼字在教材中同時有名詞及形容詞字義時不出題 (名詞修飾名詞與形容詞難以區分)",
+        "動詞的 -ing 形式一律不出 (動名詞/分詞)；-ed/過去分詞前面是冠詞、介系詞或 be/連綴動詞時不出",
+        "名詞前面是 to 或助動詞時不出；形容詞、副詞只出原形",
+        "target 在例句中恰好出現一次",
+        "1.1.0：名詞、形容詞字義的 -ing、-ed 詞形 (如 interested、building) 與分詞／動名詞邊界不清，不出題"
+      ]
+    },
+    {
+      "ruleId": "R-matching",
+      "questionType": "matching",
+      "version": "1.1.0",
       "summaryZh": "英中配對：同一級別的已核准字義每 4 組一題 (固定組合，pairs 記錄 entryId、formId、senseId)；每個字義最多出現在一組。",
-      "checksZh": ["4 組彼此不同詞條、不同拼字、不同詞族、不同同義群，且不是彼此的同義字或易混淆字", "4 組中文彼此不重疊，且任一英文字的已核准字義 (含同義字中文) 都不與其他組的中文重疊", "熟字僻義沒有語境，不出配對題", "測驗時 4 組字義都在選定範圍內才會出題"] }
+      "checksZh": [
+        "4 組彼此不同詞條、不同拼字、不同詞族、不同同義群，且不是彼此的同義字或易混淆字",
+        "4 組中文彼此不重疊，且任一英文字的已核准字義 (含同義字中文) 都不與其他組的中文重疊",
+        "熟字僻義沒有語境，不出配對題",
+        "測驗時 4 組字義都在選定範圍內才會出題",
+        "1.1.0：4 組都必須是單義詞形 (同一拼字只有 1 個已核准義群)，配對結果才可記為該字義的掌握紀錄；多義詞形不出配對題"
+      ]
+    }
   ],
   "authorized": [],
   "exclusions": [],
   "authorizationFormat": {
     "authorized": "{ level: 1～6, ruleId, version, authorizedBy: \"Howard Chang\", authorizedAt: ISO 8601, noteZh? }",
     "exclusions": "{ questionId, reasonZh, decidedBy: \"Howard Chang\", decidedAt: ISO 8601 }"
-  }
+  },
+  "reviewHolds": "content/derived-holds.json 列出的候選題 (審查暫緩) 不產生；只能少出題，不代表授權。"
 }

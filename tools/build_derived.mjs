@@ -19,6 +19,9 @@
      配對題以該組第一個字義的 senseId 命名 (同一字義只會出現在一組配對中)。
    - 隨機性以 (題型、字義 ID) 為種子，相同教材每次產生相同結果。
    - 不足以構成四選一時不出題 (略過並記錄原因)，不使用假資料、未核准資料或任意誘答補足。
+   - 1.1.0 (Phase 2.1)：多義詞形 (同一拼字有 2 個以上已核准義群) 沒有語境時不能證明學生掌握「指定字義」：
+     英翻中改用已核准例句作語境 (標示目標字)，聽音辨義及配對不使用多義詞形；詞性辨識排除名詞／形容詞的 -ing、-ed 詞形；
+     content/derived-holds.json 列出的候選題 (審查暫緩) 不產生。
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
@@ -32,7 +35,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (
 const CONTENT = resolve(args.content || join(ROOT, 'content'));
 const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
-export const ENGINE_VERSION = '1.0.0';
+export const ENGINE_VERSION = '1.1.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
@@ -117,12 +120,22 @@ export function loadApproved(contentDir) {
   const glossesOf = new Map();
   const ipaWords = new Map();
   const groupsOfWord = new Map();
+  const groupKeysOfWord = new Map();
   for (const x of infos) {
+    groupKeysOfWord.set(x.tnorm, (groupKeysOfWord.get(x.tnorm) || new Set()).add(x.groupId || x.senseId));
     glossesOf.set(x.tnorm, (glossesOf.get(x.tnorm) || []).concat(x.gloss));
     x.ipas.forEach(ip => { const set = ipaWords.get(ip) || new Set(); set.add(x.tnorm); ipaWords.set(ip, set); });
     groupsOfWord.set(x.tnorm, (groupsOfWord.get(x.tnorm) || new Set()).add(x.group));
   }
-  const ix = { infos, glossesOf, ipaWords, groupsOfWord, revs, batchOfLevel };
+  // 官方詞表中詞性含動詞的字 (只用於詞性辨識的分詞邊界判斷)
+  const officialVerbs = new Set();
+  const odir = join(contentDir, 'official');
+  if (existsSync(odir)) for (const f of readdirSync(odir).filter(x => x.endsWith('.json'))) {
+    for (const e of loadJSON(join(odir, f)).entries || []) {
+      if (officialTokens(e.officialPos).some(t => ['v', 'vt', 'vi'].includes(t))) (e.searchForms || []).forEach(w => officialVerbs.add(normEn(w)));
+    }
+  }
+  const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs };
   infos.forEach(x => {
     // 正解「已知字義」集合：同拼字的所有已核准字義＋本字義的同義字及詞條易混淆字的中文 (含這些字在教材中的已核准字義)
     const list = (glossesOf.get(x.tnorm) || []).slice();
@@ -131,6 +144,8 @@ export function loadApproved(contentDir) {
     x.nearWords = new Set(x.syn.map(w => w.word).concat(x.conf.map(w => w.word)));
     x.synWords = new Set(x.syn.map(w => w.word));
     x.heteronym = x.ipas.size > 1;
+    // 多義詞形：同一拼字有 2 個以上已核准義群 (不同 senseGroupId；未分群的字義各自一群)
+    x.polyForm = (ix.groupKeysOfWord.get(x.tnorm) || new Set()).size > 1;
   });
   return ix;
 }
@@ -252,6 +267,17 @@ function genMeaning(ix, info, rules, listening) {
   if (info.rare) return { skip: 'rare-sense-needs-context' };
   if (!['n', 'v', 'adj', 'adv'].includes(info.group)) return { skip: 'pos-not-applicable' };
   if (!info.clean) return { skip: 'gloss-not-clean' };
+  if (listening && info.polyForm) return { skip: 'polysemous-form-no-context' };
+  let ctx = null;
+  if (!listening && info.polyForm) {
+    // 多義詞形：以已核准例句為語境 (目標字恰好出現一次、為單字)，沒有合適例句則不出題
+    for (const x of info.examples) {
+      const surface = (x.target || {}).text;
+      if (!surface || !SINGLE.test(surface) || spansOf(x.en, surface).length !== 1 || !x.zh) continue;
+      ctx = { x, surface }; break;
+    }
+    if (!ctx) return { skip: 'polysemous-form-no-usable-example' };
+  }
   if (listening) {
     if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
     if (info.heteronym) return { skip: 'heteronym-multiple-pronunciations' };
@@ -264,12 +290,14 @@ function genMeaning(ix, info, rules, listening) {
   if (!picked) return { skip: 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.gloss), picked.map(c => optOf(c, c.gloss)), rnd);
   const others = picked.map(c => `${c.target}(${c.pos})`).join('、');
+  const ctxFields = ctx ? { questionText: ctx.x.en, highlight: { text: ctx.surface, occurrence: 1 }, translation: ctx.x.zh, exampleId: ctx.x.exampleId } : { questionText: info.target };
   const q = base(ix, info, type, rules, {
-    questionText: info.target, options, correctAnswer: info.gloss, correctOptionKey,
-    explanation: listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
+    ...ctxFields, options, correctAnswer: info.gloss, correctOptionKey,
+    explanation: ctx ? `例句中的 ${ctx.surface} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
+      : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
       : `${info.target}(${info.pos})的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`,
     dedupeGroup: `DG-${info.senseId}-${listening ? 'LISTEN' : 'MEAN'}`,
-    dependsOn: deps(ix, info, picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']])),
+    dependsOn: deps(ix, info, (ctx ? [[ctx.x.exampleId, 'stem']] : []).concat(picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']]))),
   });
   return { q, pool, excl, picked };
 }
@@ -423,6 +451,8 @@ function genPos(ix, info, rules) {
       if (tag !== 'base' && tag !== 'plural') { last = 'form-unknown'; continue; }
       if (prev && MODALS.has(prev)) { last = 'context-ambiguous'; continue; }
     } else if (tag !== 'base') { last = 'form-unknown'; continue; }
+    // 分詞／形容詞、動名詞／名詞邊界：名詞或形容詞的 -ing、-ed 詞形 (如 interested、building) 不出
+    if ((info.group === 'n' || info.group === 'adj') && participleOfVerb(ix, surface)) { last = 'participle-boundary'; continue; }
     if (!x.zh) { last = 'no-translation'; continue; }
     const rnd = rngFor(type + info.senseId);
     const correct = POS_OPTIONS.find(o => o.g === info.group);
@@ -440,6 +470,18 @@ function genPos(ix, info, rules) {
   return { skip: last };
 }
 
+/* 名詞／形容詞詞形是否為官方詞表中某個動詞的 -ing／-ed 形式 (如 interested ← interest、building ← build；spring、bed 不算) */
+export function participleOfVerb(ix, surface) {
+  const w = normEn(surface);
+  const m = w.match(/^(.+?)(ing|ied|ed)$/);
+  if (!m) return false;
+  const st = m[1];
+  const cands = m[2] === 'ied' ? [st + 'y'] : [st, st + 'e'];
+  if (/([b-df-hj-np-tv-z])\1$/.test(st)) cands.push(st.slice(0, -1));
+  // 從嚴只會少出題；短字 (bed、seed) 不視為分詞
+  return w.length >= 5 && cands.some(c => c.length >= 3 && ix.officialVerbs.has(c));
+}
+
 /* ------------------------------ 8. 英中配對 (每級固定 4 組一題) ------------------------------ */
 function matchOk(ix, a, b) {
   return a.entryId !== b.entryId && a.tnorm !== b.tnorm && !sameFamily(a.target, b.target)
@@ -455,6 +497,7 @@ function genMatching(ix, level, rules) {
     if (x.rare) skips.push([x, 'rare-sense-needs-context']);
     else if (!x.clean) skips.push([x, 'gloss-not-clean']);
     else if (!SINGLE.test(x.target)) skips.push([x, 'not-single-word']);
+    else if (x.polyForm) skips.push([x, 'polysemous-form-no-context']);
     else elig.push(x);
   });
   const rnd = rngFor('matching:L' + level);
@@ -490,6 +533,9 @@ export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
   const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
   const ix = loadApproved(contentDir);
+  // 審查暫緩 (content/derived-holds.json)：只能「少出題」，列出的候選題不產生；移除暫緩須 Howard 確認
+  const holdsPath = join(contentDir, 'derived-holds.json');
+  const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
   const byLevel = {};
   const review = [];      // 候選題審查資料
   const skipped = [];     // 略過紀錄
@@ -512,6 +558,10 @@ export function generate(contentDir) {
         const r = fn();
         if (r.pool) poolStats.push({ level: n, type: t, senseId: info.senseId, target: info.target, eligible: r.pool.length, excluded: r.excl,
           eligibleWords: r.pool.map(c => `${c.target}:${c.senseId.slice(8)}`) });
+        if (r.q && holds.has(r.q.questionId)) {
+          skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: 'review-hold', note: holds.get(r.q.questionId).reasonZh || '' });
+          continue;
+        }
         if (r.q) {
           const extra = { next: r.q._next }; delete r.q._next;
           byLevel[n][t].push(r.q);
@@ -520,6 +570,11 @@ export function generate(contentDir) {
       }
     }
     const m = genMatching(ix, n, rules);
+    m.qs = m.qs.filter(q => {
+      if (!holds.has(q.questionId)) return true;
+      skipped.push({ level: n, type: 'matching', senseId: q.senseId, target: q.pairs[0].en, gloss: q.pairs[0].zh, pos: '', reason: 'review-hold', note: holds.get(q.questionId).reasonZh || '' });
+      return false;
+    });
     byLevel[n].matching = m.qs;
     m.qs.forEach(q => review.push(reviewRow(q, ix.infos.find(x => x.senseId === q.senseId), {}, {})));
     m.skips.forEach(([x, reason]) => skipped.push({ level: n, type: 'matching', senseId: x.senseId, target: x.target, gloss: x.gloss, pos: x.pos, reason, note: '' }));

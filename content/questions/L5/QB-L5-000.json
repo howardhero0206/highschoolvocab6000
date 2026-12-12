@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 3 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -1414,16 +1415,17 @@
         "唐突的；生硬無禮的"
       ],
       "translation": "雖然接待員在電話中語氣生硬，她的同事解釋，她當時正忙著應付排長隊而不耐煩的顧客。",
-      "explanation": "在此語境中，abrupt意為「唐突的；生硬無禮的」；整句語意為：雖然接待員在電話中語氣生硬，她的同事解釋，她當時正忙著應付排長隊而不耐煩的顧客。",
+      "explanation": "sounded abrupt on the phone與impatient customers指說話唐突，不是事情突然發生。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0004-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L5-0004-S002-EX01",
       "highlight": {
@@ -1568,16 +1570,17 @@
         "善於表達的；口齒清晰的"
       ],
       "translation": "雖然缺乏公開演說經驗，這位善於表達的年輕志工仍以每個人都能理解的方式解釋計畫目的。",
-      "explanation": "在此語境中，articulate意為「善於表達的；口齒清晰的」；整句語意為：雖然缺乏公開演說經驗，這位善於表達的年輕志工仍以每個人都能理解的方式解釋計畫目的。",
+      "explanation": "explained ... everyone understood指清楚表達，含糊不清相反。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0057-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L5-0057-S002-EX01",
       "highlight": {
@@ -2639,19 +2642,19 @@
       "senseId": "CEEC108-L5-0608-S002",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The investigator noticed a _____ contradiction between the two statements, since one witness claimed that the lights were on while the other insisted otherwise.",
+      "questionText": "The two witnesses gave opposite answers to the same question, creating a _____ contradiction that even an inexperienced investigator could immediately identify.",
       "options": [
         {
           "key": "A",
           "text": "hidden",
           "partOfSpeech": "adj.",
-          "rationaleZh": "hidden不符合本句「顯而易見的；公然的」所需的語意或搭配。"
+          "rationaleZh": "hidden指隱藏的，與立即辨認相反。"
         },
         {
           "key": "B",
           "text": "subtle",
           "partOfSpeech": "adj.",
-          "rationaleZh": "subtle不符合本句「顯而易見的；公然的」所需的語意或搭配。"
+          "rationaleZh": "subtle指不易察覺的，與even an inexperienced investigator相反。"
         },
         {
           "key": "C",
@@ -2662,9 +2665,9 @@
         },
         {
           "key": "D",
-          "text": "minor",
+          "text": "imaginary",
           "partOfSpeech": "adj.",
-          "rationaleZh": "minor不符合本句「顯而易見的；公然的」所需的語意或搭配。"
+          "rationaleZh": "imaginary指想像的，但兩人確實給出相反答案。"
         }
       ],
       "correctAnswer": "patent",
@@ -2672,17 +2675,18 @@
       "acceptedAnswers": [
         "patent"
       ],
-      "translation": "調查者發現兩份陳述有明顯矛盾，因一位證人聲稱燈亮著，另一位卻堅稱不是。",
-      "explanation": "patent在此表示「顯而易見的；公然的」。完整句意：調查者發現兩份陳述有明顯矛盾，因一位證人聲稱燈亮著，另一位卻堅稱不是。",
+      "translation": "兩位證人對同一問題給出相反答案，形成連缺乏經驗的調查者也能立即辨認的明顯矛盾。",
+      "explanation": "opposite answers及immediately identify明示矛盾顯而易見；patent在此為形容詞。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0608-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Claude：minor與明顯矛盾可同時成立；以觀察者及反義誘答消除歧義。"
       },
       "dependsOn": [
         {

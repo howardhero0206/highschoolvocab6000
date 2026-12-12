@@ -10,10 +10,10 @@
   "B-L4-000-R01"
  ],
  "level": 3,
- "createdBy": "tools/build_derived.mjs 1.0.0",
+ "createdBy": "tools/build_derived.mjs 1.1.0",
  "createdAt": "2026-12-13T00:57:12+08:00",
  "notes": [
-  "Derived 候選題：meaning-choice (R-meaning-choice 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+  "Derived 候選題：meaning-choice (R-meaning-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
   {
@@ -61,7 +61,7 @@
    "dedupeGroup": "DG-CEEC108-L3-0003-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -160,7 +160,7 @@
    "dedupeGroup": "DG-CEEC108-L3-0005-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -259,7 +259,7 @@
    "dedupeGroup": "DG-CEEC108-L3-0005-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -321,7 +321,11 @@
    "senseId": "CEEC108-L3-0009-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "advantage",
+   "questionText": "One advantage of public transportation is that people can travel without the expense of owning a car.",
+   "highlight": {
+    "text": "advantage",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -353,12 +357,14 @@
    "acceptedAnswers": [
     "優勢；有利條件；好處"
    ],
-   "explanation": "advantage(n.)的意思是「優勢；有利條件；好處」。其他選項依序是 arrangement(n.)、issue(n.)、budget(n.) 的字義。",
+   "translation": "大眾運輸的一項好處是，人們不必負擔擁有汽車的費用，就能四處移動。",
+   "explanation": "例句中的 advantage 是 advantage(n.)，在本句的意思是「優勢；有利條件；好處」。其他選項依序是 arrangement(n.)、issue(n.)、budget(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0009-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0009-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -379,6 +385,11 @@
      "id": "CEEC108-L3-0009",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0009-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0046-S008",
@@ -420,7 +431,11 @@
    "senseId": "CEEC108-L3-0009-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "advantage",
+   "questionText": "Some people take advantage of others who are too kind to say no when asked for help.",
+   "highlight": {
+    "text": "advantage",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -452,12 +467,14 @@
    "acceptedAnswers": [
     "利用；占便宜(固定用法)"
    ],
-   "explanation": "advantage(n.)的意思是「利用；占便宜(固定用法)」。其他選項依序是 statement(n.)、barrier(n.)、absence(n.) 的字義。",
+   "translation": "有些人會利用那些太善良、在被請求幫忙時不忍拒絕的人。",
+   "explanation": "例句中的 advantage 是 advantage(n.)，在本句的意思是「利用；占便宜(固定用法)」。其他選項依序是 statement(n.)、barrier(n.)、absence(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0009-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0009-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -478,6 +495,11 @@
      "id": "CEEC108-L3-0009",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0009-S002-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0842-S003",
@@ -519,7 +541,11 @@
    "senseId": "CEEC108-L3-0014-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "afford",
+   "questionText": "Some families cannot afford to buy new computers, even though their children need them for schoolwork.",
+   "highlight": {
+    "text": "afford",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -551,12 +577,14 @@
    "acceptedAnswers": [
     "負擔得起(金錢或時間)"
    ],
-   "explanation": "afford(vt.)的意思是「負擔得起(金錢或時間)」。其他選項依序是 secure(vt.)、contract(vi.)、state(vt.) 的字義。",
+   "translation": "有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+   "explanation": "例句中的 afford 是 afford(vt.)，在本句的意思是「負擔得起(金錢或時間)」。其他選項依序是 secure(vt.)、contract(vi.)、state(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0014-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0014-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -577,6 +605,11 @@
      "id": "CEEC108-L3-0014",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0014-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0878-S002",
@@ -618,7 +651,11 @@
    "senseId": "CEEC108-L3-0014-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "afford",
+   "questionText": "With only two days left before the contest, our team cannot afford to make another careless mistake.",
+   "highlight": {
+    "text": "afford",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -650,12 +687,14 @@
    "acceptedAnswers": [
     "承受得起(後果、風險)"
    ],
-   "explanation": "afford(vt.)的意思是「承受得起(後果、風險)」。其他選項依序是 secure(vt.)、contract(vt.)、abandon(vt.) 的字義。",
+   "translation": "距離比賽只剩兩天，我們的隊伍無法承受再犯一次粗心的錯誤。",
+   "explanation": "例句中的 afford 是 afford(vt.)，在本句的意思是「承受得起(後果、風險)」。其他選項依序是 secure(vt.)、contract(vt.)、abandon(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0014-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0014-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -676,6 +715,11 @@
      "id": "CEEC108-L3-0014",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0014-S002-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0878-S002",
@@ -717,7 +761,11 @@
    "senseId": "CEEC108-L3-0023-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "ambition",
+   "questionText": "Her ambition is to become a doctor who can provide medical care to people in remote areas.",
+   "highlight": {
+    "text": "ambition",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -749,12 +797,14 @@
    "acceptedAnswers": [
     "志向；抱負"
    ],
-   "explanation": "ambition(n.)的意思是「志向；抱負」。其他選項依序是 approach(n.)、arrangement(n.)、board(n.) 的字義。",
+   "translation": "她的志向是成為一位能為偏遠地區居民提供醫療照護的醫師。",
+   "explanation": "例句中的 ambition 是 ambition(n.)，在本句的意思是「志向；抱負」。其他選項依序是 approach(n.)、arrangement(n.)、board(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0023-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0023-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -775,6 +825,11 @@
      "id": "CEEC108-L3-0023",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0023-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0043-S006",
@@ -816,7 +871,11 @@
    "senseId": "CEEC108-L3-0023-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "ambition",
+   "questionText": "Though he is full of ambition, he never forgets to thank the people who have helped him.",
+   "highlight": {
+    "text": "ambition",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -848,12 +907,14 @@
    "acceptedAnswers": [
     "企圖心；追求成功的強烈意願"
    ],
-   "explanation": "ambition(n.)的意思是「企圖心；追求成功的強烈意願」。其他選項依序是 charm(n.)、advantage(n.)、concern(n.) 的字義。",
+   "translation": "儘管他充滿企圖心，他從未忘記感謝曾幫助他的人。",
+   "explanation": "例句中的 ambition 是 ambition(n.)，在本句的意思是「企圖心；追求成功的強烈意願」。其他選項依序是 charm(n.)、advantage(n.)、concern(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0023-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0023-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -874,6 +935,11 @@
      "id": "CEEC108-L3-0023",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0023-S002-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0135-S003",
@@ -915,7 +981,11 @@
    "senseId": "CEEC108-L3-0031-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "appeal",
+   "questionText": "The program appeals to students who enjoy solving problems and working with people from different backgrounds.",
+   "highlight": {
+    "text": "appeals",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -947,12 +1017,14 @@
    "acceptedAnswers": [
     "吸引；引起興趣"
    ],
-   "explanation": "appeal(vi.)的意思是「吸引；引起興趣」。其他選項依序是 benefit(vt.)、issue(vt.)、compete(vi.) 的字義。",
+   "translation": "這項計畫吸引喜歡解決問題並與不同背景的人合作的學生。",
+   "explanation": "例句中的 appeals 是 appeal(vi.)，在本句的意思是「吸引；引起興趣」。其他選項依序是 benefit(vt.)、issue(vt.)、compete(vi.) 的字義。",
    "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0031-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0031-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -973,6 +1045,11 @@
      "id": "CEEC108-L3-0031",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0031-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0075-S003",
@@ -1014,7 +1091,11 @@
    "senseId": "CEEC108-L3-0031-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "appeal",
+   "questionText": "The charity made an appeal for donations after floods destroyed hundreds of homes in the region.",
+   "highlight": {
+    "text": "appeal",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1046,12 +1127,14 @@
    "acceptedAnswers": [
     "呼籲；懇求"
    ],
-   "explanation": "appeal(n.)的意思是「呼籲；懇求」。其他選項依序是 ambition(n.)、board(n.)、approach(n.) 的字義。",
+   "translation": "洪水摧毀當地數百戶住宅後，慈善機構呼籲各界捐款。",
+   "explanation": "例句中的 appeal 是 appeal(n.)，在本句的意思是「呼籲；懇求」。其他選項依序是 ambition(n.)、board(n.)、approach(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0031-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0031-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1072,6 +1155,11 @@
      "id": "CEEC108-L3-0031",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0031-S002-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0023-S001",
@@ -1113,7 +1201,11 @@
    "senseId": "CEEC108-L3-0031-S003",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "appeal",
+   "questionText": "After finding several injured birds, the volunteers appealed to local people for help in caring for them.",
+   "highlight": {
+    "text": "appealed",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1145,12 +1237,14 @@
    "acceptedAnswers": [
     "呼籲；懇求"
    ],
-   "explanation": "appeal(vi.)的意思是「呼籲；懇求」。其他選項依序是 arrange(vt.)、associate(vi.)、argue(vi.) 的字義。",
+   "translation": "志工發現幾隻受傷的鳥後，呼籲當地居民協助照顧牠們。",
+   "explanation": "例句中的 appealed 是 appeal(vi.)，在本句的意思是「呼籲；懇求」。其他選項依序是 arrange(vt.)、associate(vi.)、argue(vi.) 的字義。",
    "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0031-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0031-S003-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1171,6 +1265,11 @@
      "id": "CEEC108-L3-0031",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0031-S003-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0046-S003",
@@ -1212,7 +1311,11 @@
    "senseId": "CEEC108-L3-0031-S004",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "appeal",
+   "questionText": "Although the building is quite old, its unusual design gives it a special appeal for art lovers.",
+   "highlight": {
+    "text": "appeal",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1244,12 +1347,14 @@
    "acceptedAnswers": [
     "吸引力；魅力"
    ],
-   "explanation": "appeal(n.)的意思是「吸引力；魅力」。其他選項依序是 absence(n.)、argument(n.)、benefit(n.) 的字義。",
+   "translation": "雖然這棟建築相當老舊，不尋常的設計卻對藝術愛好者有特殊的吸引力。",
+   "explanation": "例句中的 appeal 是 appeal(n.)，在本句的意思是「吸引力；魅力」。其他選項依序是 absence(n.)、argument(n.)、benefit(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0031-S004-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0031-S004-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1270,6 +1375,11 @@
      "id": "CEEC108-L3-0031",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0031-S004-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0001-S002",
@@ -1311,7 +1421,11 @@
    "senseId": "CEEC108-L3-0040-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "assume",
+   "questionText": "We should not assume that everyone has the same opportunities to succeed in school or at work.",
+   "highlight": {
+    "text": "assume",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1343,12 +1457,14 @@
    "acceptedAnswers": [
     "假定；以為"
    ],
-   "explanation": "assume(vt.)的意思是「假定；以為」。其他選項依序是 acquire(vt.)、state(vt.)、appeal(vi.) 的字義。",
+   "translation": "我們不應假定每個人在學校或職場都有同等的成功機會。",
+   "explanation": "例句中的 assume 是 assume(vt.)，在本句的意思是「假定；以為」。其他選項依序是 acquire(vt.)、state(vt.)、appeal(vi.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0040-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0040-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1369,6 +1485,11 @@
      "id": "CEEC108-L3-0040",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0040-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0017-S001",
@@ -1410,7 +1531,11 @@
    "senseId": "CEEC108-L3-0043-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "attract",
+   "questionText": "The museum hopes to attract younger visitors by offering activities that combine science with creative storytelling.",
+   "highlight": {
+    "text": "attract",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1442,12 +1567,14 @@
    "acceptedAnswers": [
     "吸引；引起興趣或注意"
    ],
-   "explanation": "attract(vt.)的意思是「吸引；引起興趣或注意」。其他選項依序是 affect(vt.)、broadcast(vt.)、budget(vi.) 的字義。",
+   "translation": "博物館希望藉由提供結合科學與創意說故事的活動吸引年輕訪客。",
+   "explanation": "例句中的 attract 是 attract(vt.)，在本句的意思是「吸引；引起興趣或注意」。其他選項依序是 affect(vt.)、broadcast(vt.)、budget(vi.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0043-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0043-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1468,6 +1595,11 @@
      "id": "CEEC108-L3-0043",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0043-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0016-S003",
@@ -1509,7 +1641,11 @@
    "senseId": "CEEC108-L3-0043-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "attract",
+   "questionText": "The magnet attracts small pieces of iron, but it has no effect on the wooden blocks nearby.",
+   "highlight": {
+    "text": "attracts",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1541,12 +1677,14 @@
    "acceptedAnswers": [
     "吸引(物理作用)"
    ],
-   "explanation": "attract(vt.)的意思是「吸引(物理作用)」。其他選項依序是 adapt(vi.)、admit(vi.)、affect(vt.) 的字義。",
+   "translation": "磁鐵吸引小鐵片，但對旁邊的木塊沒有作用。",
+   "explanation": "例句中的 attracts 是 attract(vt.)，在本句的意思是「吸引(物理作用)」。其他選項依序是 adapt(vi.)、admit(vi.)、affect(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0043-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0043-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1567,6 +1705,11 @@
      "id": "CEEC108-L3-0043",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0043-S002-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0018-S001",
@@ -1645,7 +1788,7 @@
    "dedupeGroup": "DG-CEEC108-L3-0052-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1707,7 +1850,11 @@
    "senseId": "CEEC108-L3-0075-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "benefit",
+   "questionText": "Regular exercise offers many health benefits and can also help people deal with the stress of daily life.",
+   "highlight": {
+    "text": "benefits",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1739,12 +1886,14 @@
    "acceptedAnswers": [
     "益處；好處"
    ],
-   "explanation": "benefit(n.)的意思是「益處；好處」。其他選項依序是 board(n.)、arrangement(n.)、accomplishment(n.) 的字義。",
+   "translation": "規律運動有許多健康益處，也能幫助人們應付日常生活的壓力。",
+   "explanation": "例句中的 benefits 是 benefit(n.)，在本句的意思是「益處；好處」。其他選項依序是 board(n.)、arrangement(n.)、accomplishment(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0075-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0075-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1765,6 +1914,11 @@
      "id": "CEEC108-L3-0075",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0075-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0100-S005",
@@ -1806,7 +1960,11 @@
    "senseId": "CEEC108-L3-0075-S003",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "benefit",
+   "questionText": "The new reading room will benefit students who need a quiet place to study after school hours.",
+   "highlight": {
+    "text": "benefit",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1838,12 +1996,14 @@
    "acceptedAnswers": [
     "使受益；對……有益"
    ],
-   "explanation": "benefit(vt.)的意思是「使受益；對……有益」。其他選項依序是 compete(vi.)、content(vt.)、admit(vt.) 的字義。",
+   "translation": "新的閱覽室將讓放學後需要安靜讀書場所的學生受益。",
+   "explanation": "例句中的 benefit 是 benefit(vt.)，在本句的意思是「使受益；對……有益」。其他選項依序是 compete(vi.)、content(vt.)、admit(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0075-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0075-S003-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1864,6 +2024,11 @@
      "id": "CEEC108-L3-0075",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0075-S003-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0175-S001",
@@ -1905,7 +2070,11 @@
    "senseId": "CEEC108-L3-0075-S004",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "benefit",
+   "questionText": "Students who find it difficult to speak English may benefit from practicing with a partner every day.",
+   "highlight": {
+    "text": "benefit",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -1937,12 +2106,14 @@
    "acceptedAnswers": [
     "受益；獲益"
    ],
-   "explanation": "benefit(vi.)的意思是「受益；獲益」。其他選項依序是 capture(vt.)、contract(vt.)、secure(vt.) 的字義。",
+   "translation": "覺得開口說英文很困難的學生，可能會因每天與夥伴練習而受益。",
+   "explanation": "例句中的 benefit 是 benefit(vi.)，在本句的意思是「受益；獲益」。其他選項依序是 capture(vt.)、contract(vt.)、secure(vt.) 的字義。",
    "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0075-S004-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0075-S004-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1963,6 +2134,11 @@
      "id": "CEEC108-L3-0075",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0075-S004-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0124-S003",
@@ -2004,7 +2180,11 @@
    "senseId": "CEEC108-L3-0100-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "broadcast",
+   "questionText": "The radio station will broadcast the interview so that listeners can hear the author's views on education.",
+   "highlight": {
+    "text": "broadcast",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2036,12 +2216,14 @@
    "acceptedAnswers": [
     "播送；轉播"
    ],
-   "explanation": "broadcast(vt.)的意思是「播送；轉播」。其他選項依序是 acquire(vt.)、contract(vt.)、afford(vt.) 的字義。",
+   "translation": "電台將播出這場訪談，讓聽眾了解作者對教育的看法。",
+   "explanation": "例句中的 broadcast 是 broadcast(vt.)，在本句的意思是「播送；轉播」。其他選項依序是 acquire(vt.)、contract(vt.)、afford(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0100-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0100-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2062,6 +2244,11 @@
      "id": "CEEC108-L3-0100",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0100-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0017-S002",
@@ -2103,7 +2290,11 @@
    "senseId": "CEEC108-L3-0100-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "broadcast",
+   "questionText": "We listened to a live broadcast of the football match while preparing dinner together in the kitchen.",
+   "highlight": {
+    "text": "broadcast",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2135,12 +2326,14 @@
    "acceptedAnswers": [
     "廣播；播送的節目"
    ],
-   "explanation": "broadcast(n.)的意思是「廣播；播送的節目」。其他選項依序是 associate(n.)、budget(n.)、claim(n.) 的字義。",
+   "translation": "我們一起在廚房準備晚餐時，收聽了足球賽的現場轉播。",
+   "explanation": "例句中的 broadcast 是 broadcast(n.)，在本句的意思是「廣播；播送的節目」。其他選項依序是 associate(n.)、budget(n.)、claim(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0100-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0100-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2161,6 +2354,11 @@
      "id": "CEEC108-L3-0100",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0100-S002-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0066-S003",
@@ -2202,7 +2400,11 @@
    "senseId": "CEEC108-L3-0105-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "budget",
+   "questionText": "The students planned a class trip that would remain within the budget set by their school.",
+   "highlight": {
+    "text": "budget",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2234,12 +2436,14 @@
    "acceptedAnswers": [
     "預算；可支配的金額"
    ],
-   "explanation": "budget(n.)的意思是「預算；可支配的金額」。其他選項依序是 concern(n.)、advantage(n.)、issue(n.) 的字義。",
+   "translation": "學生規劃了一趟符合校方所訂預算的班級旅行。",
+   "explanation": "例句中的 budget 是 budget(n.)，在本句的意思是「預算；可支配的金額」。其他選項依序是 concern(n.)、advantage(n.)、issue(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0105-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0105-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2260,6 +2464,11 @@
      "id": "CEEC108-L3-0105",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0105-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0184-S003",
@@ -2301,7 +2510,11 @@
    "senseId": "CEEC108-L3-0105-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "budget",
+   "questionText": "We budgeted enough money for food and transport before deciding how much to spend on other activities.",
+   "highlight": {
+    "text": "budgeted",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2333,12 +2546,14 @@
    "acceptedAnswers": [
     "編列；安排(金錢、時間)"
    ],
-   "explanation": "budget(vt.)的意思是「編列；安排(金錢、時間)」。其他選項依序是 approach(vt.)、acquire(vt.)、appeal(vi.) 的字義。",
+   "translation": "在決定其他活動要花多少錢之前，我們先編列了足夠的餐飲及交通費用。",
+   "explanation": "例句中的 budgeted 是 budget(vt.)，在本句的意思是「編列；安排(金錢、時間)」。其他選項依序是 approach(vt.)、acquire(vt.)、appeal(vi.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0105-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0105-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2359,6 +2574,11 @@
      "id": "CEEC108-L3-0105",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0105-S002-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0043-S002",
@@ -2400,7 +2620,11 @@
    "senseId": "CEEC108-L3-0105-S003",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "budget",
+   "questionText": "If you budget carefully for your trip, you will have enough money left to buy some gifts.",
+   "highlight": {
+    "text": "budget",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2432,12 +2656,14 @@
    "acceptedAnswers": [
     "規劃預算；預先安排開支"
    ],
-   "explanation": "budget(vi.)的意思是「規劃預算；預先安排開支」。其他選項依序是 attract(vt.)、affect(vt.)、address(vt.) 的字義。",
+   "translation": "如果你仔細規劃旅行預算，就會有足夠的錢剩下來買一些禮物。",
+   "explanation": "例句中的 budget 是 budget(vi.)，在本句的意思是「規劃預算；預先安排開支」。其他選項依序是 attract(vt.)、affect(vt.)、address(vt.) 的字義。",
    "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0105-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0105-S003-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2458,6 +2684,11 @@
      "id": "CEEC108-L3-0105",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0105-S003-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0043-S001",
@@ -2499,7 +2730,11 @@
    "senseId": "CEEC108-L3-0105-S004",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "budget",
+   "questionText": "A budget hotel near the station may be a good choice for travelers who simply need somewhere to sleep.",
+   "highlight": {
+    "text": "budget",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2531,12 +2766,14 @@
    "acceptedAnswers": [
     "平價的；低成本的"
    ],
-   "explanation": "budget(adj.)的意思是「平價的；低成本的」。其他選項依序是 appropriate(adj.)、authentic(adj.)、calm(adj.) 的字義。",
+   "translation": "對只需要找地方睡覺的旅客而言，車站附近的平價旅館可能是不錯的選擇。",
+   "explanation": "例句中的 budget 是 budget(adj.)，在本句的意思是「平價的；低成本的」。其他選項依序是 appropriate(adj.)、authentic(adj.)、calm(adj.) 的字義。",
    "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0105-S004-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0105-S004-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2557,6 +2794,11 @@
      "id": "CEEC108-L3-0105",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0105-S004-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0051-S001",
@@ -2598,7 +2840,11 @@
    "senseId": "CEEC108-L3-0124-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "capture",
+   "questionText": "The photograph captures the joy of the children as they celebrate their victory with their classmates.",
+   "highlight": {
+    "text": "captures",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2630,12 +2876,14 @@
    "acceptedAnswers": [
     "生動呈現；捕捉(畫面、情感)"
    ],
-   "explanation": "capture(vt.)的意思是「生動呈現；捕捉(畫面、情感)」。其他選項依序是 appeal(vi.)、assure(vt.)、approach(vt.) 的字義。",
+   "translation": "這張照片生動呈現孩子們與同學慶祝勝利時的喜悅。",
+   "explanation": "例句中的 captures 是 capture(vt.)，在本句的意思是「生動呈現；捕捉(畫面、情感)」。其他選項依序是 appeal(vi.)、assure(vt.)、approach(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0124-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0124-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2656,6 +2904,11 @@
      "id": "CEEC108-L3-0124",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0124-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0031-S005",
@@ -2697,7 +2950,11 @@
    "senseId": "CEEC108-L3-0124-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "capture",
+   "questionText": "The animal rescue team managed to capture the lost dog without frightening it or causing any harm.",
+   "highlight": {
+    "text": "capture",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2729,12 +2986,14 @@
    "acceptedAnswers": [
     "捕獲；捉住"
    ],
-   "explanation": "capture(vt.)的意思是「捕獲；捉住」。其他選項依序是 associate(vi.)、claim(vt.)、apply(vt.) 的字義。",
+   "translation": "動物救援隊成功捉住走失的狗，沒有嚇到牠或造成任何傷害。",
+   "explanation": "例句中的 capture 是 capture(vt.)，在本句的意思是「捕獲；捉住」。其他選項依序是 associate(vi.)、claim(vt.)、apply(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0124-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0124-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2755,6 +3014,11 @@
      "id": "CEEC108-L3-0124",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0124-S002-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0066-S002",
@@ -2796,7 +3060,11 @@
    "senseId": "CEEC108-L3-0124-S003",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "capture",
+   "questionText": "Her opening question captured the audience's attention, and everyone listened carefully to the rest of her speech.",
+   "highlight": {
+    "text": "captured",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2828,12 +3096,14 @@
    "acceptedAnswers": [
     "吸引；抓住(注意力、想像力)"
    ],
-   "explanation": "capture(vt.)的意思是「吸引；抓住(注意力、想像力)」。其他選項依序是 apply(vt.)、afford(vt.)、contract(vt.) 的字義。",
+   "translation": "她開場的提問吸引了聽眾的注意力，大家都認真聆聽她接下來的演說。",
+   "explanation": "例句中的 captured 是 capture(vt.)，在本句的意思是「吸引；抓住(注意力、想像力)」。其他選項依序是 apply(vt.)、afford(vt.)、contract(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0124-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0124-S003-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2854,6 +3124,11 @@
      "id": "CEEC108-L3-0124",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0124-S003-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0041-S002",
@@ -2895,7 +3170,11 @@
    "senseId": "CEEC108-L3-0124-S005",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "capture",
+   "questionText": "The tiny camera captures images of the garden every hour, allowing us to observe changes over time.",
+   "highlight": {
+    "text": "captures",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -2927,12 +3206,14 @@
    "acceptedAnswers": [
     "擷取；記錄(資料、訊號)"
    ],
-   "explanation": "capture(vt.)的意思是「擷取；記錄(資料、訊號)」。其他選項依序是 secure(vt.)、afford(vt.)、approach(vt.) 的字義。",
+   "translation": "小型攝影機每小時擷取花園的影像，讓我們能觀察長時間的變化。",
+   "explanation": "例句中的 captures 是 capture(vt.)，在本句的意思是「擷取；記錄(資料、訊號)」。其他選項依序是 secure(vt.)、afford(vt.)、approach(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0124-S005-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0124-S005-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2953,6 +3234,11 @@
      "id": "CEEC108-L3-0124",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0124-S005-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L4-0878-S003",
@@ -2994,7 +3280,11 @@
    "senseId": "CEEC108-L3-0124-S006",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "capture",
+   "questionText": "After the successful capture of the escaped rabbit, the children thanked everyone who had helped search for it.",
+   "highlight": {
+    "text": "capture",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3026,12 +3316,14 @@
    "acceptedAnswers": [
     "捕獲；捉拿；擷取"
    ],
-   "explanation": "capture(n.)的意思是「捕獲；捉拿；擷取」。其他選項依序是 arrangement(n.)、board(n.)、issue(n.) 的字義。",
+   "translation": "成功捉回逃跑的兔子後，孩子們感謝所有協助搜尋牠的人。",
+   "explanation": "例句中的 capture 是 capture(n.)，在本句的意思是「捕獲；捉拿；擷取」。其他選項依序是 arrangement(n.)、board(n.)、issue(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0124-S006-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0124-S006-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3052,6 +3344,11 @@
      "id": "CEEC108-L3-0124",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0124-S006-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0046-S008",
@@ -3093,7 +3390,11 @@
    "senseId": "CEEC108-L3-0131-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "casual",
+   "questionText": "The students had a casual conversation with their exchange partners before the official opening ceremony began.",
+   "highlight": {
+    "text": "casual",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3125,12 +3426,14 @@
    "acceptedAnswers": [
     "非正式的；輕鬆隨意的"
    ],
-   "explanation": "casual(adj.)的意思是「非正式的；輕鬆隨意的」。其他選項依序是 available(adj.)、considerable(adj.)、calm(adj.) 的字義。",
+   "translation": "正式開幕典禮開始前，學生與交流夥伴進行了輕鬆的交談。",
+   "explanation": "例句中的 casual 是 casual(adj.)，在本句的意思是「非正式的；輕鬆隨意的」。其他選項依序是 available(adj.)、considerable(adj.)、calm(adj.) 的字義。",
    "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0131-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0131-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3151,6 +3454,11 @@
      "id": "CEEC108-L3-0131",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0131-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0056-S002",
@@ -3192,7 +3500,11 @@
    "senseId": "CEEC108-L3-0131-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "casual",
+   "questionText": "As a casual reader of history books, he rarely spends much time studying any single historical period.",
+   "highlight": {
+    "text": "casual",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3224,12 +3536,14 @@
    "acceptedAnswers": [
     "偶爾的；非定期的"
    ],
-   "explanation": "casual(adj.)的意思是「偶爾的；非定期的」。其他選項依序是 budget(adj.)、appropriate(adj.)、available(adj.) 的字義。",
+   "translation": "身為偶爾閱讀歷史書的人，他很少花很多時間研究某一個歷史時期。",
+   "explanation": "例句中的 casual 是 casual(adj.)，在本句的意思是「偶爾的；非定期的」。其他選項依序是 budget(adj.)、appropriate(adj.)、available(adj.) 的字義。",
    "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0131-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0131-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3250,6 +3564,11 @@
      "id": "CEEC108-L3-0131",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0131-S002-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0105-S004",
@@ -3291,7 +3610,11 @@
    "senseId": "CEEC108-L3-0135-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "charm",
+   "questionText": "The small town has a special charm that attracts visitors who prefer quiet places to crowded cities.",
+   "highlight": {
+    "text": "charm",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3323,12 +3646,14 @@
    "acceptedAnswers": [
     "魅力；迷人之處"
    ],
-   "explanation": "charm(n.)的意思是「魅力；迷人之處」。其他選項依序是 capture(n.)、access(n.)、arrangement(n.) 的字義。",
+   "translation": "這座小鎮有一種獨特的魅力，吸引偏好寧靜場所而非擁擠城市的旅客。",
+   "explanation": "例句中的 charm 是 charm(n.)，在本句的意思是「魅力；迷人之處」。其他選項依序是 capture(n.)、access(n.)、arrangement(n.) 的字義。",
    "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0135-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0135-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3349,6 +3674,11 @@
      "id": "CEEC108-L3-0135",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0135-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0124-S006",
@@ -3390,7 +3720,11 @@
    "senseId": "CEEC108-L3-0135-S002",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "charm",
+   "questionText": "The young guide charmed the visitors with her warm smile and the funny stories she told about the town.",
+   "highlight": {
+    "text": "charmed",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3422,12 +3756,14 @@
    "acceptedAnswers": [
     "使著迷；吸引；贏得好感"
    ],
-   "explanation": "charm(vt.)的意思是「使著迷；吸引；贏得好感」。其他選項依序是 budget(vi.)、concern(vt.)、address(vt.) 的字義。",
+   "translation": "年輕的導覽員以溫暖的笑容及有關小鎮的趣聞，贏得訪客的好感。",
+   "explanation": "例句中的 charmed 是 charm(vt.)，在本句的意思是「使著迷；吸引；贏得好感」。其他選項依序是 budget(vi.)、concern(vt.)、address(vt.) 的字義。",
    "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0135-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0135-S002-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3448,6 +3784,11 @@
      "id": "CEEC108-L3-0135",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0135-S002-EX01",
+     "revision": 0,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L3-0105-S003",
@@ -3489,7 +3830,11 @@
    "senseId": "CEEC108-L3-0175-S001",
    "officialLevel": 3,
    "cefr": "B1",
-   "questionText": "compete",
+   "questionText": "Students from different schools will compete for a chance to represent their city at the national contest.",
+   "highlight": {
+    "text": "compete",
+    "occurrence": 1
+   },
    "options": [
     {
      "key": "A",
@@ -3521,12 +3866,14 @@
    "acceptedAnswers": [
     "競爭；競賽；參賽"
    ],
-   "explanation": "compete(vi.)的意思是「競爭；競賽；參賽」。其他選項依序是 admit(vt.)、calm(vt.)、issue(vt.) 的字義。",
+   "translation": "來自不同學校的學生將競爭代表城市參加全國比賽的機會。",
+   "explanation": "例句中的 compete 是 compete(vi.)，在本句的意思是「競爭；競賽；參賽」。其他選項依序是 admit(vt.)、calm(vt.)、issue(vt.) 的字義。",
    "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0175-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L3-0175-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3547,6 +3894,11 @@
      "id": "CEEC108-L3-0175",
      "revision": 1,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0175-S001-EX01",
+     "revision": 1,
+     "role": "stem"
     },
     {
      "id": "CEEC108-L2-0011-S002",
@@ -3625,7 +3977,7 @@
    "dedupeGroup": "DG-CEEC108-L3-0185-S001-MEAN",
    "source": "derived",
    "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.0.0",
+   "ruleVersion": "1.1.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",

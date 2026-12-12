@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import v6klib as L  # noqa: E402
 import build_data as B  # noqa: E402
 
+PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
 RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
 
 
@@ -86,9 +87,14 @@ class PilotContentTests(unittest.TestCase):
             self.assertTrue({w['code'] for w in iss.warnings} <= {'pos-outside-official', 'same-meaning-no-group'})
 
     def test_authorization_record(self):
-        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD))
+        # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
+        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)
+        self.assertIn('40 題已套用', r.stdout)
+        # 沒有修訂提案時，題庫雜湊與授權紀錄不同，必須失敗 (不可默默接受修改)
+        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD))
+        self.assertNotEqual(r.returncode, 0)
 
     def test_data_built(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')

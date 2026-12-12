@@ -11,6 +11,9 @@
 - 核准後：比對「去除 review 核准欄位後」的內容是否仍與紀錄雜湊所指的原始檔一致 (需 --original-dir 指向未核准原檔)。
 - 紀錄列出的 entryIds、formIds、senseIdsForApproval 與檔案中的 ID 完全一致 (不多不少)。
 - 題庫紀錄的 questionIdsPendingTeacherApproval 與題庫檔案完全一致，且全部仍不是 approved。
+- --question-patch：題庫依修訂提案 (phase2-authored-review-proposal) 修改後，雜湊不再等於紀錄；改為核對
+  提案的 baseBatchSha256 與紀錄相同、修訂題與 replacement 完全相同、未修訂題 revision 未變；
+  若同時給 --original-dir，另核對「原始檔＋40 個 replacement」與目前檔案逐題完全相同。
 本工具只讀取，不修改任何檔案。
 """
 import argparse
@@ -61,6 +64,7 @@ def main():
     ap.add_argument('--pre-approval', action='store_true')
     ap.add_argument('--original-dir', help='核准後比對：未核准原始檔所在資料夾 (檔名 {batchId}.json)')
     ap.add_argument('--print-ids')
+    ap.add_argument('--question-patch', help='Authored 題修訂提案 JSON (phase2-authored-review-proposal)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
     if rec.get('documentType') != 'teacher-authorization-record':
@@ -107,14 +111,47 @@ def main():
                 errs.append(f'{b["batchId"]}：{name} {len(have)} ≠ 紀錄 {want}')
         tot['entries'] += len(ents); tot['forms'] += len(forms); tot['senses'] += len(senses)
         lines.append(f'{b["batchId"]}：詞條 {len(ents)}、詞形 {len(forms)}、字義 {len(senses)}、詞性例外 {len(exc)}、熟字僻義 {len(rare)}')
+    patch, chg, used = None, {}, set()
+    if a.question_patch:
+        patch = L.load_json(a.question_patch)
+        if patch.get('kind') != 'phase2-authored-review-proposal':
+            sys.exit('不是 Authored 題修訂提案 (kind 不符)。')
+        chg = {c['questionId']: c for c in patch.get('changes') or []}
+        if len(chg) != len(patch.get('changes') or []):
+            errs.append('修訂提案有重複 questionId')
     for b in rec.get('questionBatches') or []:
         p = find_batch(b['batchId'], 'questions')
         if not p:
             errs.append(f'{b["batchId"]}：content/questions 找不到檔案'); continue
         h = sha256(p)
-        if b.get('sha256') and h != b['sha256']:
-            errs.append(f'{b["batchId"]}：SHA-256 不符 (題庫不經核准工具修改，雜湊應維持不變)')
         doc = L.load_json(p)
+        if patch is None:
+            if b.get('sha256') and h != b['sha256']:
+                errs.append(f'{b["batchId"]}：SHA-256 不符 (題庫不經核准工具修改，雜湊應維持不變)')
+        else:
+            base = (patch.get('baseBatchSha256') or {}).get(b['batchId'])
+            if base != b.get('sha256'):
+                errs.append(f'{b["batchId"]}：修訂提案的原始 SHA-256 與授權紀錄不符')
+            orig = None
+            if a.original_dir:
+                op = Path(a.original_dir) / f'{b["batchId"]}.json'
+                if sha256(op) != b['sha256']:
+                    errs.append(f'{b["batchId"]}：原始檔 SHA-256 與紀錄不符')
+                else:
+                    orig = {q['questionId']: q for q in L.load_json(op)['questions']}
+            for q in doc['questions']:
+                qid = q['questionId']
+                c = chg.get(qid)
+                if c:
+                    used.add(qid)
+                    if q != c['replacement']:
+                        errs.append(f'{qid}：與修訂提案 replacement 不同')
+                    if orig is not None and orig[qid]['review'].get('revision') != c['expectedRevision']:
+                        errs.append(f'{qid}：原始 revision 與 expectedRevision 不符')
+                elif orig is not None and strip_approval({'questions': [q]})['questions'][0] != orig.get(qid):
+                    errs.append(f'{qid}：未列入修訂，但內容與原始檔不同')
+                elif orig is None and (q.get('review') or {}).get('revision', 0) != 0:
+                    errs.append(f'{qid}：未列入修訂，但 revision 已改變')
         ids = [q['questionId'] for q in doc['questions']]
         want = b.get('questionIdsPendingTeacherApproval') or []
         if set(ids) != set(want) or len(ids) != len(want):
@@ -124,6 +161,11 @@ def main():
             errs.append(f'{b["batchId"]}：{len(appr)} 題已是 approved，但紀錄註明尚未逐題核准')
         tot['questions'] += len(ids)
         lines.append(f'{b["batchId"]}：題目 {len(ids)} (待教師逐題核准)')
+    if patch is not None:
+        missing = sorted(set(chg) - used)
+        if missing:
+            errs.append(f'修訂提案有 {len(missing)} 題不在題庫中：{missing[:5]}')
+        lines.append(f'Authored 修訂提案：{len(used)} 題已套用，其餘題目維持原內容')
     print('\n'.join(lines))
     print(f'合計：詞條 {tot["entries"]}、詞形 {tot["forms"]}、字義 {tot["senses"]}、題目 {tot["questions"]}')
     if errs:

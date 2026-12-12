@@ -4,7 +4,7 @@
    用法：node tests/e2e/phase2-quiz.mjs [--shots <截圖資料夾>] [--keep]
    測試資料 (只建在 /tmp，不寫入 repo 的 data/ 或 content/)：
      official：正式 data/ (100 詞條／321 字義已核准；300 題未逐題核准、Derived 規則未授權 → 13 種題型都不開放)
-     partial ：暫存 content 副本中只核准 L1 前 10 題 authored、只授權 L1 英翻中與配對規則
+     partial ：暫存 content 副本中只核准 L1 前 10 題 authored、只授權 L1 英翻中及 L3 配對規則
      full    ：暫存 content 副本中模擬「全部 300 題核准＋8 種規則全部授權」(只為測試題型引擎，不代表教師核准)
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -112,7 +112,9 @@ async function runQuiz(p, base, cfg, { wrongFirst = true, shot = null } = {}) {
     const f = qfiles(c).find(x => x.includes('QB-L1-000'));
     const ids = JSON.parse(execFileSync('python3', ['-c', `import json;print(json.dumps([q['questionId'] for q in json.load(open('${f}'))['questions']][:10]))`], { encoding: 'utf8' }));
     py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--ids', ...ids);
-    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice', 'R-matching');
+    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice');
+    // 規則 1.1.0 起配對只用單義詞形；Level 1 試行字義都是多義詞形，改授權 Level 3 配對
+    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '3', '--rules', 'R-matching');
   });
   const FULL = makeFixture('full', c => {
     qfiles(c).forEach(f => py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--all'));
@@ -174,6 +176,35 @@ async function runQuiz(p, base, cfg, { wrongFirst = true, shot = null } = {}) {
     await p.goto(base + '#/my?tab=errors'); await p.waitForTimeout(900);
     const ebText = await p.locator('main').innerText();
     ok('[full] 錯題本頁面顯示錯題', !/目前沒有錯題/.test(ebText) && p.errs.length === 0, ebText.slice(0, 80).replace(/\s+/g, ' '));
+    // Phase 2.1：多義詞形的英翻中附語境句 (作答前標示目標字、不顯示翻譯；作答後顯示翻譯)
+    {
+      await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['meaning-choice'], size: 5, years: [1], style: 'practice', timing: 'none' });
+      await p.goto(base + '#/'); await p.goto(base + '#/quiz');
+      await p.locator('[data-qa="start"]').click();
+      await p.waitForSelector('.qz-card', { timeout: 15000 });
+      const pre = await p.evaluate(async () => {
+        const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft();
+        const ctxIdx = d.questions.findIndex(q => q.context && q.context.sentence);
+        return { ctxIdx, ci: d.questions[0].correctIndex, hasCtx0: !!(d.questions[0].context), hl: !!document.querySelector('.qz-card .qz-sent .qz-hl'), trans: !!document.querySelector('.qz-card .qz-trans') };
+      });
+      ok('[full] 多義詞形英翻中附語境句', pre.ctxIdx >= 0, JSON.stringify(pre));
+      if (pre.hasCtx0) {
+        ok('[full] 語境句作答前標示目標字、不顯示翻譯', pre.hl && !pre.trans, JSON.stringify(pre));
+        if (SHOTS) await p.screenshot({ path: join(SHOTS, 'desktop-light-quiz-meaning-choice-context.png') });
+        await p.click(`[data-opt="${pre.ci}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+        const post = await p.evaluate(() => !!document.querySelector('.qz-card .qz-trans'));
+        ok('[full] 語境句作答後顯示翻譯', post);
+        if (SHOTS) await p.screenshot({ path: join(SHOTS, 'desktop-light-feedback-meaning-choice-context.png') });
+      }
+      // 其餘題目全部答對，完成這份測驗 (不留下未完成的草稿)
+      for (let k = 0; k < 20; k++) {
+        const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { ci: d.questions[d.cur].correctIndex, done: !!d.answers?.[d.cur]?.result } : null; });
+        if (!st) break;
+        if (await p.locator('[data-qz="next"]').count()) { await p.click('[data-qz="next"]'); await p.waitForTimeout(120); continue; }
+        await p.click(`[data-opt="${st.ci}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+      }
+      await p.waitForTimeout(400);
+    }
     // 混合題型
     const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 40 }, { wrongFirst: false });
     const mixTypes = new Set(mix.seen.map(x => x.type));

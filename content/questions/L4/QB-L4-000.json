@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 7 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -857,13 +858,13 @@
           "key": "A",
           "text": "artificial",
           "partOfSpeech": "adj.",
-          "rationaleZh": "artificial不符合本句「真實的；正宗的；非仿造的」所需的語意或搭配。"
+          "rationaleZh": "artificial指人工製造或非自然的，不能表達真品與仿品的對比。"
         },
         {
           "key": "B",
-          "text": "imitation",
+          "text": "counterfeit",
           "partOfSpeech": "adj.",
-          "rationaleZh": "imitation不符合本句「真實的；正宗的；非仿造的」所需的語意或搭配。"
+          "rationaleZh": "counterfeit指仿冒的，與rather than modern reproductions矛盾。"
         },
         {
           "key": "C",
@@ -876,7 +877,7 @@
           "key": "D",
           "text": "fictional",
           "partOfSpeech": "adj.",
-          "rationaleZh": "fictional不符合本句「真實的；正宗的；非仿造的」所需的語意或搭配。"
+          "rationaleZh": "fictional指虛構的，並非實際展出的古物。"
         }
       ],
       "correctAnswer": "authentic",
@@ -885,16 +886,17 @@
         "authentic"
       ],
       "translation": "展覽展示數百年前製作的真品，而非只是模仿原物的現代複製品。",
-      "explanation": "authentic在此表示「真實的；正宗的；非仿造的」。完整句意：展覽展示數百年前製作的真品，而非只是模仿原物的現代複製品。",
+      "explanation": "made centuries ago與rather than modern reproductions對比，authentic指真正的古物。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L4-0077-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：imitation是名詞作前位修飾，改為同詞性形容詞。"
       },
       "dependsOn": [
         {
@@ -1082,7 +1084,7 @@
           "key": "A",
           "text": "achievement",
           "partOfSpeech": "n.",
-          "rationaleZh": "achievement不符合本句「議題；問題」所需的語意或搭配。"
+          "rationaleZh": "achievement是成就，句中是尚未有一致做法的問題。"
         },
         {
           "key": "B",
@@ -1093,15 +1095,15 @@
         },
         {
           "key": "C",
-          "text": "resource",
+          "text": "invitation",
           "partOfSpeech": "n.",
-          "rationaleZh": "resource不符合本句「議題；問題」所需的語意或搭配。"
+          "rationaleZh": "invitation是邀請，未涉及邀請。"
         },
         {
           "key": "D",
-          "text": "ceremony",
+          "text": "announcement",
           "partOfSpeech": "n.",
-          "rationaleZh": "ceremony不符合本句「議題；問題」所需的語意或搭配。"
+          "rationaleZh": "announcement是公告，句中是是否允許使用手機的爭議。"
         }
       ],
       "correctAnswer": "issue",
@@ -1110,16 +1112,17 @@
         "issue"
       ],
       "translation": "是否應允許學生在休息時間使用手機，仍是各校採取不同做法的議題。",
-      "explanation": "issue在此表示「議題；問題」。完整句意：是否應允許學生在休息時間使用手機，仍是各校採取不同做法的議題。",
+      "explanation": "whether引導的問題及schools approach in different ways表明這是待討論的議題；四選項均可接an。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0568-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：原resource、ceremony因an直接被排除，改成同樣可接an的名詞。"
       },
       "exampleId": "CEEC108-L4-0568-S001-EX01",
       "dependsOn": [
@@ -1260,16 +1263,17 @@
         "無拘束；放縱(固定用法)"
       ],
       "translation": "期末考結束後，學生在校慶活動中盡情跳舞，享受自由。",
-      "explanation": "此處abandon意為「無拘束；放縱(固定用法)」，與常見用法「放棄」不同；整句語意為：期末考結束後，學生在校慶活動中盡情跳舞，享受自由。",
+      "explanation": "danced with abandon固定搭配，指無拘束地跳舞。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0001-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L4-0001-S003-EX01",
       "highlight": {
@@ -1312,41 +1316,42 @@
         {
           "key": "A",
           "text": "吸收水分",
-          "rationaleZh": "「吸收水分」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "此處受詞是extra costs，不是水分。"
         },
         {
           "key": "B",
-          "text": "吸收；承擔(成本、衝擊)",
+          "text": "自行承擔(額外成本)",
           "senseId": "CEEC108-L4-0003-S003",
           "formId": "CEEC108-L4-0003-F01"
         },
         {
           "key": "C",
-          "text": "專心閱讀",
-          "rationaleZh": "「專心閱讀」不是本句目標詞在此語境中的意思。"
+          "text": "全神貫注",
+          "rationaleZh": "全神貫注通常見於be absorbed in，本句是absorb costs。"
         },
         {
           "key": "D",
           "text": "增加收入",
-          "rationaleZh": "「增加收入」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "承擔額外支出並不等於增加收入。"
         }
       ],
-      "correctAnswer": "吸收；承擔(成本、衝擊)",
+      "correctAnswer": "自行承擔(額外成本)",
       "correctOptionKey": "B",
       "acceptedAnswers": [
-        "吸收；承擔(成本、衝擊)"
+        "自行承擔(額外成本)"
       ],
       "translation": "劇院決定自行承擔延長開放時間的額外成本，而不提高票價。",
-      "explanation": "此處absorb意為「吸收；承擔(成本、衝擊)」，與常見用法「吸收(水分、熱、資訊等)」不同；整句語意為：劇院決定自行承擔延長開放時間的額外成本，而不提高票價。",
+      "explanation": "rather than raise ticket prices表示不把額外支出轉嫁給觀眾，因此absorb the extra costs是自行承擔額外成本。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0003-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Claude：將熟字僻義正解限縮至本句的成本義，不混入常見吸收義。"
       },
       "exampleId": "CEEC108-L4-0003-S003-EX01",
       "highlight": {
@@ -1620,41 +1625,42 @@
         {
           "key": "A",
           "text": "吸收熱量",
-          "rationaleZh": "「吸收熱量」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "小說不是被吸收的熱量。"
         },
         {
           "key": "B",
-          "text": "使全神貫注",
+          "text": "全神貫注於；沉浸於",
           "senseId": "CEEC108-L4-0003-S002",
           "formId": "CEEC108-L4-0003-F01"
         },
         {
           "key": "C",
           "text": "承擔成本",
-          "rationaleZh": "「承擔成本」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "沒有費用或支出。"
         },
         {
           "key": "D",
           "text": "分散注意力",
-          "rationaleZh": "「分散注意力」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "沉浸於小說是注意力高度集中，而非分散。"
         }
       ],
-      "correctAnswer": "使全神貫注",
+      "correctAnswer": "全神貫注於；沉浸於",
       "correctOptionKey": "B",
       "acceptedAnswers": [
-        "使全神貫注"
+        "全神貫注於；沉浸於"
       ],
       "translation": "她完全沉浸在小說中，沒有注意到火車已經抵達她平常下車的車站。",
-      "explanation": "在此語境中，absorbed意為「使全神貫注」；整句語意為：她完全沉浸在小說中，沒有注意到火車已經抵達她平常下車的車站。",
+      "explanation": "Completely absorbed in the novel表示她完全沉浸於小說，所以沒注意到車站。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0003-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：absorbed in為被動分詞，正解應呈現本句主詞的狀態。"
       },
       "exampleId": "CEEC108-L4-0003-S002-EX01",
       "highlight": {
@@ -2600,19 +2606,19 @@
       "senseId": "CEEC108-L4-0001-S002",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Rather than _____ their pets when moving to a smaller apartment, responsible owners should make arrangements to ensure that the animals receive proper care.",
+      "questionText": "Unable to keep their pets in a new apartment, responsible owners should find them another loving home rather than _____ them on the street.",
       "options": [
         {
           "key": "A",
           "text": "adopt",
           "partOfSpeech": "vt.",
-          "rationaleZh": "adopt不符合本句「遺棄；離棄」所需的語意或搭配。"
+          "rationaleZh": "adopt指收養，與放任原有寵物流落街頭不同。"
         },
         {
           "key": "B",
           "text": "protect",
           "partOfSpeech": "vt.",
-          "rationaleZh": "protect不符合本句「遺棄；離棄」所需的語意或搭配。"
+          "rationaleZh": "protect指保護，與前後對比不符。"
         },
         {
           "key": "C",
@@ -2625,7 +2631,7 @@
           "key": "D",
           "text": "accompany",
           "partOfSpeech": "vt.",
-          "rationaleZh": "accompany不符合本句「遺棄；離棄」所需的語意或搭配。"
+          "rationaleZh": "accompany指陪伴，並非棄養。"
         }
       ],
       "correctAnswer": "abandon",
@@ -2633,17 +2639,18 @@
       "acceptedAnswers": [
         "abandon"
       ],
-      "translation": "搬到較小公寓時，負責任的飼主應安排妥當照護動物，而非遺棄牠們。",
-      "explanation": "abandon在此表示「遺棄；離棄」。完整句意：搬到較小公寓時，負責任的飼主應安排妥當照護動物，而非遺棄牠們。",
+      "translation": "若無法在新公寓飼養寵物，負責任的飼主應替牠們另找有愛的家，而非把牠們遺棄在街上。",
+      "explanation": "find them another loving home rather than ... on the street明示不可遺棄動物；abandon符合。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0001-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：強化不棄養的語境，讓adopt/protect/accompany不再依常識推論作答。"
       },
       "dependsOn": [
         {
@@ -2890,13 +2897,13 @@
           "key": "A",
           "text": "divided",
           "partOfSpeech": "vt.",
-          "rationaleZh": "divided不符合本句「改編(作品)」所需的語意或搭配。"
+          "rationaleZh": "divided表示分割，沒有作品轉換媒介的意思。"
         },
         {
           "key": "B",
-          "text": "translated",
+          "text": "summarized",
           "partOfSpeech": "vt.",
-          "rationaleZh": "translated不符合本句「改編(作品)」所需的語意或搭配。"
+          "rationaleZh": "summarized指摘要，不等同改編成完整電視影集。"
         },
         {
           "key": "C",
@@ -2909,7 +2916,7 @@
           "key": "D",
           "text": "printed",
           "partOfSpeech": "vt.",
-          "rationaleZh": "printed不符合本句「改編(作品)」所需的語意或搭配。"
+          "rationaleZh": "printed指印刷，不適用電視影集。"
         }
       ],
       "correctAnswer": "adapted",
@@ -2918,16 +2925,17 @@
         "adapted"
       ],
       "translation": "小說雖改編為電視影集，製作團隊仍仔細保留主要角色及主題，同時修改若干情節。",
-      "explanation": "adapted在此表示「改編(作品)」。完整句意：小說雖改編為電視影集，製作團隊仍仔細保留主要角色及主題，同時修改若干情節。",
+      "explanation": "novel into a television series且保留人物主題、修改情節，說明adapted是改編作品。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0018-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：translated可有轉換媒介的引申義，換成不能合理表示影視改編的動詞。"
       },
       "dependsOn": [
         {

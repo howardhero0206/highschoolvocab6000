@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 4 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -630,21 +631,21 @@
       "options": [
         {
           "key": "A",
-          "text": "boundary",
+          "text": "obstacle",
           "partOfSpeech": "n.",
-          "rationaleZh": "boundary不符合本句「類比；相似關係」所需的語意或搭配。"
+          "rationaleZh": "obstacle是障礙，不是用相似關係協助解釋。"
         },
         {
           "key": "B",
-          "text": "division",
+          "text": "exception",
           "partOfSpeech": "n.",
-          "rationaleZh": "division不符合本句「類比；相似關係」所需的語意或搭配。"
+          "rationaleZh": "exception是例外，並非類比。"
         },
         {
           "key": "C",
-          "text": "contrast",
+          "text": "opposition",
           "partOfSpeech": "n.",
-          "rationaleZh": "contrast不符合本句「類比；相似關係」所需的語意或搭配。"
+          "rationaleZh": "opposition是對立，句中強調相似之處。"
         },
         {
           "key": "D",
@@ -660,16 +661,17 @@
         "analogy"
       ],
       "translation": "老師將電腦網路與城市交通系統作類比，幫助學生理解資訊如何在不同地點之間傳遞。",
-      "explanation": "analogy在此表示「類比；相似關係」。完整句意：老師將電腦網路與城市交通系統作類比，幫助學生理解資訊如何在不同地點之間傳遞。",
+      "explanation": "help students understand how information moves指出藉由相似機制解釋陌生概念，draw an analogy between A and B。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L6-0041-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：原三個誘答均不能接an，改成相同冠詞條件。"
       },
       "exampleId": "CEEC108-L6-0041-S001-EX01",
       "dependsOn": [
@@ -934,19 +936,19 @@
           "key": "A",
           "text": "unilateral",
           "partOfSpeech": "adj.",
-          "rationaleZh": "unilateral不符合本句「雙邊的；兩側的」所需的語意或搭配。"
+          "rationaleZh": "unilateral指單方面的。"
         },
         {
           "key": "B",
           "text": "domestic",
           "partOfSpeech": "adj.",
-          "rationaleZh": "domestic不符合本句「雙邊的；兩側的」所需的語意或搭配。"
+          "rationaleZh": "domestic指國內的，與abroad不符。"
         },
         {
           "key": "C",
-          "text": "individual",
+          "text": "one-way",
           "partOfSpeech": "adj.",
-          "rationaleZh": "individual不符合本句「雙邊的；兩側的」所需的語意或搭配。"
+          "rationaleZh": "one-way指單向的，與互相派出和接待相反。"
         },
         {
           "key": "D",
@@ -962,16 +964,17 @@
         "bilateral"
       ],
       "translation": "兩校建立雙邊交流計畫，各自派學生出國，也接待對方的學生。",
-      "explanation": "bilateral在此表示「雙邊的；兩側的」。完整句意：兩校建立雙邊交流計畫，各自派學生出國，也接待對方的學生。",
+      "explanation": "each school would both send ... and host明示雙方互相派出及接待學生；bilateral指雙邊的。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L6-0084-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：individual不能接a；改為同樣接a且語意互斥的選項。"
       },
       "dependsOn": [
         {
@@ -1331,16 +1334,17 @@
         "忍受；容忍(常用於否定)"
       ],
       "translation": "她無法忍受那些承諾幫忙，卻在朋友真正需要傾聽或實際支持時消失的人。",
-      "explanation": "此處abide意為「忍受；容忍(常用於否定)」，與常見用法「遵守」不同；整句語意為：她無法忍受那些承諾幫忙，卻在朋友真正需要傾聽或實際支持時消失的人。",
+      "explanation": "cannot abide people who...指無法容忍某類人；不是接受委託。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L6-0002-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L6-0002-S002-EX01",
       "highlight": {
@@ -2351,13 +2355,13 @@
       "senseId": "CEEC108-L6-0033-S002",
       "officialLevel": 6,
       "cefr": "B2",
-      "questionText": "Before sending the poster to the printer, the designer carefully _____ the edges of all the photographs to create a neat and balanced layout.",
+      "questionText": "Before printing the poster, the designer _____ the photographs so that their left edges formed one perfectly straight vertical line on the page.",
       "options": [
         {
           "key": "A",
           "text": "blurred",
           "partOfSpeech": "vt.",
-          "rationaleZh": "blurred不符合本句「使對齊；排列成一直線」所需的語意或搭配。"
+          "rationaleZh": "blurred指使模糊，不會使照片沿同一條線排列。"
         },
         {
           "key": "B",
@@ -2368,15 +2372,15 @@
         },
         {
           "key": "C",
-          "text": "cropped",
+          "text": "enlarged",
           "partOfSpeech": "vt.",
-          "rationaleZh": "cropped不符合本句「使對齊；排列成一直線」所需的語意或搭配。"
+          "rationaleZh": "enlarged指放大，不能保證左邊緣對齊。"
         },
         {
           "key": "D",
           "text": "scattered",
           "partOfSpeech": "vt.",
-          "rationaleZh": "scattered不符合本句「使對齊；排列成一直線」所需的語意或搭配。"
+          "rationaleZh": "scattered指散布，與整齊排列相反。"
         }
       ],
       "correctAnswer": "aligned",
@@ -2384,17 +2388,18 @@
       "acceptedAnswers": [
         "aligned"
       ],
-      "translation": "將海報送印前，設計師仔細對齊所有照片邊緣，以創造整齊平衡的版面。",
-      "explanation": "aligned在此表示「使對齊；排列成一直線」。完整句意：將海報送印前，設計師仔細對齊所有照片邊緣，以創造整齊平衡的版面。",
+      "translation": "印製海報前，設計師將照片對齊，使它們的左邊緣在頁面上形成一條完全筆直的垂直線。",
+      "explanation": "left edges formed one perfectly straight vertical line明示將照片對齊，而不是改變尺寸或清晰度。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L6-0033-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Claude：cropped可使版面整齊；改以共同基準線明確考對齊，並替換誘答。"
       },
       "dependsOn": [
         {

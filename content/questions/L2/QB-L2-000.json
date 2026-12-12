@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 9 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -99,13 +100,13 @@
           "key": "A",
           "text": "umbrella",
           "partOfSpeech": "n.",
-          "rationaleZh": "umbrella不符合本句「帳戶；帳號」所需的語意或搭配。"
+          "rationaleZh": "umbrella是雨傘，不是網站身分識別。"
         },
         {
           "key": "B",
-          "text": "receipt",
+          "text": "envelope",
           "partOfSpeech": "n.",
-          "rationaleZh": "receipt不符合本句「帳戶；帳號」所需的語意或搭配。"
+          "rationaleZh": "envelope是信封，不用來建立網站登入身分。"
         },
         {
           "key": "C",
@@ -116,9 +117,9 @@
         },
         {
           "key": "D",
-          "text": "passport",
+          "text": "award",
           "partOfSpeech": "n.",
-          "rationaleZh": "passport不符合本句「帳戶；帳號」所需的語意或搭配。"
+          "rationaleZh": "award是獎項，並非儲存作品所需的帳號。"
         }
       ],
       "correctAnswer": "account",
@@ -127,16 +128,17 @@
         "account"
       ],
       "translation": "你需要一個帳號，才能在這個網站上儲存作品。",
-      "explanation": "account在此表示「帳戶；帳號」。完整句意：你需要一個帳號，才能在這個網站上儲存作品。",
+      "explanation": "save your work on this website需要帳號；四個選項均可接an，需靠語意判斷。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0005-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：原receipt及passport不符合an，改成四個母音起首名詞。"
       },
       "exampleId": "CEEC108-L2-0005-S001-EX01",
       "dependsOn": [
@@ -2617,16 +2619,17 @@
         "准許進入；錄取"
       ],
       "translation": "只有持有效票券的學生獲准進入音樂廳。",
-      "explanation": "在此語境中，admitted意為「准許進入；錄取」；整句語意為：只有持有效票券的學生獲准進入音樂廳。",
+      "explanation": "Only students with valid tickets were admitted指獲准進入；禁止進入為反義。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0011-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0011-S002-EX01",
       "highlight": {
@@ -2694,16 +2697,17 @@
         "使感動；使情緒受到影響"
       ],
       "translation": "電影的結局深深打動了房間裡的每個人。",
-      "explanation": "在此語境中，affected意為「使感動；使情緒受到影響」；整句語意為：電影的結局深深打動了房間裡的每個人。",
+      "explanation": "ending of the film及deeply指情緒影響，不是疾病。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0016-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0016-S002-EX01",
       "highlight": {
@@ -2775,16 +2779,17 @@
         "塗抹；敷用"
       ],
       "translation": "用小刷子將油漆均勻塗在木盒上。",
-      "explanation": "在此語境中，apply意為「塗抹；敷用」；整句語意為：用小刷子將油漆均勻塗在木盒上。",
+      "explanation": "paint evenly to the wooden box指塗抹；規則才適用。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0041-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0041-S002-EX01",
       "highlight": {
@@ -2939,16 +2944,17 @@
         "接洽；找某人商談"
       ],
       "translation": "社長找一位當地藝術家商談週末授課的事。",
-      "explanation": "在此語境中，approached意為「接洽；找某人商談」；整句語意為：社長找一位當地藝術家商談週末授課的事。",
+      "explanation": "about teaching a weekend class指接洽人商談，不是靠近地點。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0043-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0043-S004-EX01",
       "highlight": {
@@ -3016,16 +3022,17 @@
         "論點；理由"
       ],
       "translation": "她支持這項計畫最有力的論點是它能省錢。",
-      "explanation": "在此語境中，argument意為「論點；理由」；整句語意為：她支持這項計畫最有力的論點是它能省錢。",
+      "explanation": "argument for the plan是支持方案的理由；that子句給出理由而非結論。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0044-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0044-S005-EX01",
       "highlight": {
@@ -3555,16 +3562,17 @@
         "涉及；與……有關"
       ],
       "translation": "這份公告涉及所有打算參加暑期計畫的學生。",
-      "explanation": "在此語境中，concerns意為「涉及；與……有關」；整句語意為：這份公告涉及所有打算參加暑期計畫的學生。",
+      "explanation": "notice concerns all students指與學生有關，不是情感關懷。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0184-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0184-S005-EX01",
       "highlight": {
@@ -3632,16 +3640,17 @@
         "訂約；委託"
       ],
       "translation": "學校委託一家當地公司在冬季前修理屋頂。",
-      "explanation": "在此語境中，contracted意為「訂約；委託」；整句語意為：學校委託一家當地公司在冬季前修理屋頂。",
+      "explanation": "contracted a company to repair明示委託修理；取消契約相反。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0196-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L2-0196-S002-EX01",
       "highlight": {
@@ -4719,13 +4728,13 @@
       "senseId": "CEEC108-L2-0041-S005",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "When removing the protective cover, remember to _____ pressure evenly to both sides of the device so that its delicate inner components remain undamaged.",
+      "questionText": "To loosen the cover without damaging the delicate parts inside, _____ steady pressure to both tabs until they click and release the lid.",
       "options": [
         {
           "key": "A",
           "text": "measure",
           "partOfSpeech": "vt.",
-          "rationaleZh": "measure不符合本句「施加(力量、壓力等)」所需的語意或搭配。"
+          "rationaleZh": "measure是測量壓力，不是施加壓力。"
         },
         {
           "key": "B",
@@ -4738,13 +4747,13 @@
           "key": "C",
           "text": "relieve",
           "partOfSpeech": "vt.",
-          "rationaleZh": "relieve不符合本句「施加(力量、壓力等)」所需的語意或搭配。"
+          "rationaleZh": "relieve pressure意為減輕壓力，與steady pressure及鬆開卡扣的動作相反。"
         },
         {
           "key": "D",
           "text": "release",
           "partOfSpeech": "vt.",
-          "rationaleZh": "release不符合本句「施加(力量、壓力等)」所需的語意或搭配。"
+          "rationaleZh": "release pressure意為釋放壓力，並非持續施壓。"
         }
       ],
       "correctAnswer": "apply",
@@ -4752,17 +4761,18 @@
       "acceptedAnswers": [
         "apply"
       ],
-      "translation": "取下保護蓋時，記得均勻地對裝置兩側施加壓力，以免精密的內部零件受損。",
-      "explanation": "apply在此表示「施加(力量、壓力等)」。完整句意：取下保護蓋時，記得均勻地對裝置兩側施加壓力，以免精密的內部零件受損。",
+      "translation": "為了鬆開外蓋而不損壞內部精密零件，請持續對兩個卡扣施壓，直到它們喀一聲鬆開蓋子。",
+      "explanation": "until they click and release the lid表示需主動持續施壓；apply pressure to為固定搭配。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0041-S005-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：relieve/release pressure亦可能符合保護裝置的目的；明確施壓以鬆開卡扣。"
       },
       "dependsOn": [
         {

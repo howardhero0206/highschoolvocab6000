@@ -11,7 +11,8 @@
   "createdBy": "ChatGPT",
   "createdAt": "2026-12-13T00:45:21+08:00",
   "notes": [
-    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。"
+    "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
+    "Phase 2.1：依 Authored_question_patch.json 修訂 9 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。"
   ],
   "questions": [
     {
@@ -1491,16 +1492,17 @@
         "承擔；接任(責任、職務)"
       ],
       "translation": "社團負責人搬走後，她最親近的朋友同意承擔剩餘活動的責任。",
-      "explanation": "此處assume意為「承擔；接任(責任、職務)」，與常見用法「假定」不同；整句語意為：社團負責人搬走後，她最親近的朋友同意承擔剩餘活動的責任。",
+      "explanation": "agreed to assume responsibility指接下責任；拒絕承擔相反。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L3-0040-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0040-S002-EX01",
       "highlight": {
@@ -1568,16 +1570,17 @@
         "裝出；假裝具有(表情、身分)"
       ],
       "translation": "她不想讓年幼的孩子擔心，於是裝出愉快的表情，繼續說故事。",
-      "explanation": "此處assumed意為「裝出；假裝具有(表情、身分)」，與常見用法「假定」不同；整句語意為：她不想讓年幼的孩子擔心，於是裝出愉快的表情，繼續說故事。",
+      "explanation": "cheerful expression與not wanting to worry指裝出表情，不是假定。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L3-0040-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0040-S004-EX01",
       "highlight": {
@@ -1645,16 +1648,17 @@
         "四處宣揚；廣為散布(消息)"
       ],
       "translation": "在我做出最後決定之前，請不要把我的計畫告訴全班。",
-      "explanation": "此處broadcast意為「四處宣揚；廣為散布(消息)」，與常見用法「廣播」不同；整句語意為：在我做出最後決定之前，請不要把我的計畫告訴全班。",
+      "explanation": "broadcast my plans to the whole class指傳播消息，不是接收。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L3-0100-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0100-S003-EX01",
       "highlight": {
@@ -1697,41 +1701,42 @@
         {
           "key": "A",
           "text": "魅力",
-          "rationaleZh": "「魅力」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "魅力是抽象特質，不能作為銀製飾物佩戴。"
         },
         {
           "key": "B",
           "text": "咒語",
-          "rationaleZh": "「咒語」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "咒語不是戴在手鍊上的實物。"
         },
         {
           "key": "C",
           "text": "證書",
-          "rationaleZh": "「證書」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "證書不是手鍊的小銀飾。"
         },
         {
           "key": "D",
-          "text": "護身符；幸運物；小飾物",
+          "text": "手鍊上的小飾物；吊飾",
           "senseId": "CEEC108-L3-0135-S003",
           "formId": "CEEC108-L3-0135-F01"
         }
       ],
-      "correctAnswer": "護身符；幸運物；小飾物",
+      "correctAnswer": "手鍊上的小飾物；吊飾",
       "correctOptionKey": "D",
       "acceptedAnswers": [
-        "護身符；幸運物；小飾物"
+        "手鍊上的小飾物；吊飾"
       ],
       "translation": "她離家前，祖母送她一個小銀飾，讓她戴在手鍊上。",
-      "explanation": "此處charm意為「護身符；幸運物；小飾物」，與常見用法「魅力」不同；整句語意為：她離家前，祖母送她一個小銀飾，讓她戴在手鍊上。",
+      "explanation": "small silver及wear on her bracelet明示是一件戴在手鍊上的小飾物。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0135-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：例句明示手鍊上的實物，正解只保留小飾物，不混入未被語境證實的護身功能。"
       },
       "exampleId": "CEEC108-L3-0135-S003-EX01",
       "highlight": {
@@ -1799,16 +1804,17 @@
         "利用；占便宜(固定用法)"
       ],
       "translation": "有些人會利用那些太善良、在被請求幫忙時不忍拒絕的人。",
-      "explanation": "在此語境中，advantage意為「利用；占便宜(固定用法)」；整句語意為：有些人會利用那些太善良、在被請求幫忙時不忍拒絕的人。",
+      "explanation": "too kind to say no指利用他人善良，不只是取得有利條件。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0009-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0009-S002-EX01",
       "highlight": {
@@ -2492,16 +2498,17 @@
         "臨時的；不固定的(工作)"
       ],
       "translation": "幾位大學生在暑假從事臨時工作，每當地方活動需要額外人手時便去幫忙。",
-      "explanation": "在此語境中，casual意為「臨時的；不固定的(工作)」；整句語意為：幾位大學生在暑假從事臨時工作，每當地方活動需要額外人手時便去幫忙。",
+      "explanation": "whenever extra workers were needed指按需臨時工作；全職固定相反。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0131-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0131-S003-EX01",
       "highlight": {
@@ -2539,17 +2546,17 @@
       "senseId": "CEEC108-L3-0135-S004",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "In the children's story, the little fairy used a magic charm to open the door to a secret garden.",
+      "questionText": "In the children's story, the fairy recited a magic charm, and the locked door slowly opened.",
       "options": [
         {
           "key": "A",
           "text": "魅力",
-          "rationaleZh": "「魅力」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "魅力是特質，不能recite。"
         },
         {
           "key": "B",
           "text": "吊飾",
-          "rationaleZh": "「吊飾」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "吊飾是實物，不能念出。"
         },
         {
           "key": "C",
@@ -2560,7 +2567,7 @@
         {
           "key": "D",
           "text": "護照",
-          "rationaleZh": "「護照」不是本句目標詞在此語境中的意思。"
+          "rationaleZh": "護照與念出魔法詞句無關。"
         }
       ],
       "correctAnswer": "咒語；魔法(故事用語)",
@@ -2568,19 +2575,19 @@
       "acceptedAnswers": [
         "咒語；魔法(故事用語)"
       ],
-      "translation": "在兒童故事中，小仙子施展魔法咒語，打開通往秘密花園的門。",
-      "explanation": "在此語境中，charm意為「咒語；魔法(故事用語)」；整句語意為：在兒童故事中，小仙子施展魔法咒語，打開通往秘密花園的門。",
+      "translation": "在這個兒童故事中，仙子念出一段魔法咒語，鎖住的門便慢慢打開了。",
+      "explanation": "recited指念出詞句，故charm指咒語而非吊飾。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0135-S004-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：used a magic charm可能是魔法物品；以recited明確指出咒語。"
       },
-      "exampleId": "CEEC108-L3-0135-S004-EX01",
       "highlight": {
         "text": "charm",
         "occurrence": 1
@@ -2600,11 +2607,6 @@
           "id": "CEEC108-L3-0135",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L3-0135-S004-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -2646,16 +2648,17 @@
         "相比；比得上(常用於否定)"
       ],
       "translation": "螢幕上的任何照片都比不上從山頂看出去的群山之美。",
-      "explanation": "在此語境中，compete意為「相比；比得上(常用於否定)」；整句語意為：螢幕上的任何照片都比不上從山頂看出去的群山之美。",
+      "explanation": "compete with the beauty在否定句中表示比得上，不是退出比賽。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L3-0175-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
       },
       "exampleId": "CEEC108-L3-0175-S002-EX01",
       "highlight": {
@@ -3790,13 +3793,13 @@
       "senseId": "CEEC108-L3-0131-S003",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "The festival organizers relied on _____ workers who were hired for a few days rather than permanent staff to manage the temporary information booths.",
+      "questionText": "The festival hired _____ workers only when extra help was needed, offering them no regular hours or guarantee of future work after each event.",
       "options": [
         {
           "key": "A",
-          "text": "retired",
+          "text": "permanent",
           "partOfSpeech": "adj.",
-          "rationaleZh": "retired不符合本句「臨時的；不固定的(工作)」所需的語意或搭配。"
+          "rationaleZh": "permanent指長期正式聘用，與不保證後續工作不符。"
         },
         {
           "key": "B",
@@ -3807,15 +3810,15 @@
         },
         {
           "key": "C",
-          "text": "permanent",
+          "text": "tenured",
           "partOfSpeech": "adj.",
-          "rationaleZh": "permanent不符合本句「臨時的；不固定的(工作)」所需的語意或搭配。"
+          "rationaleZh": "tenured指享有長期任職保障，與無保障相反。"
         },
         {
           "key": "D",
-          "text": "full-time",
+          "text": "retired",
           "partOfSpeech": "adj.",
-          "rationaleZh": "full-time不符合本句「臨時的；不固定的(工作)」所需的語意或搭配。"
+          "rationaleZh": "retired指退休，句中未提及退休身分。"
         }
       ],
       "correctAnswer": "casual",
@@ -3823,17 +3826,18 @@
       "acceptedAnswers": [
         "casual"
       ],
-      "translation": "活動主辦者依靠僅受僱數日的臨時工作人員，而非正式員工，管理臨時資訊攤位。",
-      "explanation": "casual在此表示「臨時的；不固定的(工作)」。完整句意：活動主辦者依靠僅受僱數日的臨時工作人員，而非正式員工，管理臨時資訊攤位。",
+      "translation": "活動只在需要額外人手時聘用臨時員工，每次活動後都不提供固定工時或未來工作的保證。",
+      "explanation": "only when extra help was needed及no regular hours描述casual workers的按需、不固定聘用。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0131-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "獨立複核：全職與臨時不是互斥，改以按需、不定期工作明確判定。"
       },
       "dependsOn": [
         {
