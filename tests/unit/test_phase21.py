@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import v6klib as L  # noqa: E402
 
 PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
+CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
 
 
 def run(*cmd, cwd=ROOT):
@@ -33,6 +34,7 @@ class AuthoredRevisionTests(unittest.TestCase):
         cls.patch = L.load_json(PATCH)
         cls.chg = {c['questionId']: c for c in cls.patch['changes']}
         cls.qs = authored()
+        cls.depfix = {(u['questionId'], u['dependsOnId']): u['revisionFrom'] for u in L.load_json(CREV)['authoredDependsOnUpdates']}
 
     def test_single_bank_per_level(self):
         # 原題庫與修訂題庫不可同時存在 (修訂已就地套用，批次 ID 不變)
@@ -47,7 +49,11 @@ class AuthoredRevisionTests(unittest.TestCase):
         for q in self.qs:
             c = self.chg.get(q['questionId'])
             if c:
-                self.assertEqual(q, c['replacement'])
+                # 教材修訂只更新 dependsOn 修訂號；還原後必須與修訂提案完全相同
+                undo = json.loads(json.dumps(q))
+                for d in undo['dependsOn']:
+                    d['revision'] = self.depfix.get((q['questionId'], d['id']), d['revision'])
+                self.assertEqual(undo, c['replacement'])
                 self.assertEqual(q['review']['revision'], c['expectedRevision'] + 1)
                 self.assertEqual(q['source'], 'revised')
             else:
@@ -82,6 +88,35 @@ class AuthoredRevisionTests(unittest.TestCase):
         self.assertNotIn('cropped', [o['text'] for o in q['Q-CEEC108-L6-0033-S002-GM01']['options']])
         self.assertNotIn('minor', [o['text'] for o in q['Q-CEEC108-L5-0608-S002-GM01']['options']])
         self.assertNotIn('under', [o['text'] for o in q['Q-CEEC108-L1-0117-S006-PR01']['options']])
+
+
+class ContentRevisionTests(unittest.TestCase):
+    """Howard 同意的 4 項教材修訂：保留 ID、revision +1、重新核准、題目 dependsOn 跟著更新"""
+
+    def test_revisions_applied(self):
+        rec = L.load_json(CREV)
+        self.assertEqual(rec['decidedBy'], 'Howard Chang')
+        prop = L.load_json(ROOT / rec['proposalFile'])['proposals']
+        cix = L.content_index(active_docs())
+        self.assertEqual(len(cix['senses']), 321)
+        for c in rec['changes']:
+            e, s = cix['senses'][c['senseId']]
+            self.assertTrue(L.is_approved(s), c['senseId'])
+            self.assertEqual(s['review']['revision'], c['revisionTo'])
+            self.assertEqual(c['revisionTo'], c['revisionFrom'] + 1)
+            for p in [x for x in prop if x['senseId'] == c['senseId']]:
+                if p['field'] == 'meaningZh':
+                    self.assertEqual(s['meaningZh'], p['suggestedEnOrMeaning'])
+                else:
+                    ex = next(x for x in s['examples'] if x['exampleId'] == f"{c['senseId']}-{p['field']}")
+                    self.assertEqual((ex['en'], ex['zh']), (p['suggestedEnOrMeaning'], p['suggestedZh']))
+        ids = {d['id'] for q in authored() for d in q['dependsOn']}
+        for c in rec['changes']:
+            for q in authored():
+                for d in q['dependsOn']:
+                    if d['id'] == c['senseId'] or d['id'].startswith(c['senseId'] + '-'):
+                        self.assertEqual(d['revision'], c['revisionTo'], (q['questionId'], d['id']))
+        self.assertTrue(ids)
 
 
 class DerivedPolicyTests(unittest.TestCase):
@@ -125,7 +160,7 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
     def test_holds_not_generated(self):
-        self.assertEqual(len(self.holds), 9)
+        self.assertEqual(len(self.holds), 7)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 
     def test_participle_boundary(self):

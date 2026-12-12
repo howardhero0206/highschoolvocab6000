@@ -1,0 +1,132 @@
+{
+  "documentType": "content-revision-record",
+  "proposalFile": "content/review/phase2-1/content_review_proposals.json",
+  "decidedBy": "Howard Chang",
+  "decidedAt": "2026-12-13T02:07:47+08:00",
+  "decisionNoteZh": "Howard 正式同意採用 ChatGPT 提出的 4 項教材內容修訂提案；保留所有 ID，更新 revision 後重新核准。",
+  "changes": [
+    {
+      "senseId": "CEEC108-L1-0091-S003",
+      "batchId": "B-L1-000-R01",
+      "fields": [
+        "EX01"
+      ],
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "before": {
+        "revision": 0,
+        "EX01": {
+          "en": "He parked his bike and took off his motorcycle helmet.",
+          "zh": "他停好機車，脫下了安全帽。"
+        }
+      }
+    },
+    {
+      "senseId": "CEEC108-L3-0135-S004",
+      "batchId": "B-L3-000-R01",
+      "fields": [
+        "EX01"
+      ],
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "before": {
+        "revision": 1,
+        "EX01": {
+          "en": "In the children's story, the little fairy used a magic charm to open the door to a secret garden.",
+          "zh": "在兒童故事中，小仙子施展魔法咒語，打開通往秘密花園的門。"
+        }
+      }
+    },
+    {
+      "senseId": "CEEC108-L4-0003-S002",
+      "batchId": "B-L4-000-R01",
+      "fields": [
+        "meaningZh"
+      ],
+      "revisionFrom": 2,
+      "revisionTo": 3,
+      "before": {
+        "revision": 2,
+        "meaningZh": "使全神貫注"
+      }
+    },
+    {
+      "senseId": "CEEC108-L4-0003-S003",
+      "batchId": "B-L4-000-R01",
+      "fields": [
+        "meaningZh"
+      ],
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "before": {
+        "revision": 1,
+        "meaningZh": "吸收；承擔(成本、衝擊)"
+      }
+    }
+  ],
+  "authoredDependsOnUpdates": [
+    {
+      "questionId": "Q-CEEC108-L1-0091-S003-PY01",
+      "dependsOnId": "CEEC108-L1-0091-S003",
+      "role": "answer",
+      "revisionFrom": 0,
+      "revisionTo": 1
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S004-PY01",
+      "dependsOnId": "CEEC108-L3-0135-S004",
+      "role": "answer",
+      "revisionFrom": 1,
+      "revisionTo": 2
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S003-RS01",
+      "dependsOnId": "CEEC108-L4-0003-S003",
+      "role": "answer",
+      "revisionFrom": 1,
+      "revisionTo": 2
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S003-RS01",
+      "dependsOnId": "CEEC108-L4-0003-S003-EX01",
+      "role": "stem",
+      "revisionFrom": 1,
+      "revisionTo": 2
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S002-PY01",
+      "dependsOnId": "CEEC108-L4-0003-S002",
+      "role": "answer",
+      "revisionFrom": 2,
+      "revisionTo": 3
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S002-PY01",
+      "dependsOnId": "CEEC108-L4-0003-S002-EX01",
+      "role": "stem",
+      "revisionFrom": 2,
+      "revisionTo": 3
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S002-PR01",
+      "dependsOnId": "CEEC108-L4-0003-S002",
+      "role": "answer",
+      "revisionFrom": 2,
+      "revisionTo": 3
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S002-PR01",
+      "dependsOnId": "CEEC108-L4-0003-S002-C01",
+      "role": "stem",
+      "revisionFrom": 2,
+      "revisionTo": 3
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0003-S003-GM01",
+      "dependsOnId": "CEEC108-L4-0003-S003",
+      "role": "answer",
+      "revisionFrom": 1,
+      "revisionTo": 2
+    }
+  ]
+}

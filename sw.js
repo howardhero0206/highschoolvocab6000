@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.1.0';
-const BUILD = '1bd075bc2132';
+const BUILD = 'aa8a38f115f7';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -31,13 +31,13 @@ const CORE = [
   ["css/review.css","dda2eb8c0e50e7b52df087a2a28eb24b20199fcf23af3f00897f6f166f98c370",22886],
   ["css/tools.css","ce4b48ed36dde11dc73028cddb8f0a610c4e99f0f011ccfded6a80a7d1c11e0b",12120],
   ["data/changelog.json","ec7beb06c627d4cd0db8f2af53ab3c0f209207a4816a2bfd0db9d336a3bc3d5b",994],
-  ["data/levels/L1/summary.json","b3c8d60c77dea5a68b563430c3d93ff4bd69c483c48982c0994610e47f4eecb8",32339],
+  ["data/levels/L1/summary.json","ebd10e832e5398777634f7ba37618c73f3a79926e39c1fa6ebf08741d4d98b76",32378],
   ["data/levels/L2/summary.json","9aa3e6973c00d7658f7980146c73712b6c8064d578779dd644a188625c683c89",42105],
-  ["data/levels/L3/summary.json","77f166029b77f15bf984da49125b0610ac1bb7dea1442bc714b68fc9310ec154",30615],
-  ["data/levels/L4/summary.json","4583c332b0594a47adb609994bb421613dafb61b1575e28ea0b3a0033cdf8641",24451],
+  ["data/levels/L3/summary.json","9b7c6ea1d98f2870f1af94029063655680edc49aa3a7d660c492945d30b80d2c",30619],
+  ["data/levels/L4/summary.json","61157ba18c114d82075c32683d9a954a33dd352c48f719266f9884fb13efdcf9",24493],
   ["data/levels/L5/summary.json","f2850e29f79cbd7d056f6cdb1f9afb53675e412e0a1cc25344f5f5599a714b10",25712],
   ["data/levels/L6/summary.json","46d6abaf4d7b7679525eb2d95c4953b420a885b057d551a26f89328cb86a91a7",21837],
-  ["data/manifest.json","e1c6cbc8766c5ec9e7bc3c26c73d1b4a8d77b8dade8eb62ac1b894e56ecf0f00",7770],
+  ["data/manifest.json","fa8348be2e2557986252d85ee68da8acd67bbcb979964506104952312dc83661",7770],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","f03e502f51225f2653302cc294756eed3a97707b8e40436cc4f16b609a8aee37",301],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
@@ -133,7 +133,7 @@ const CORE = [
   ["vendor/ts-fsrs-5.4.2/index.mjs","ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19",61245],
 ];
 const EXTRA = [
-  ["data/levels/L1/detail-01.json","6f483db58cc1affcd631b1df179b40bbfe75d05adf080be129d776a10909e4cc",32867,1],
+  ["data/levels/L1/detail-01.json","345c324a2aec605c83159955fc58d91b31fae8ab56ee76a3955e4ef36f6e2672",32898,1],
   ["data/levels/L1/detail-02.json","ff717022935bd06f04a3c540af8beb894888b664dfca6d24d622268fa361843a",15665,1],
   ["data/levels/L1/detail-05.json","1d3ebdf7eb8b3cde14b5a07de38d57af6444e0a6bfa725ef94db0c63df231cab",6337,1],
   ["data/levels/L1/detail-09.json","9b9de79d3e2190893f487344fce4369eb46b6652f90caedc5f4f087698f4acb8",3499,1],
@@ -142,7 +142,7 @@ const EXTRA = [
   ["data/levels/L2/detail-06.json","3f39b8db7e3f11c58297adda7f1716f45c89de36123e8efdda17b224ecb7f364",3797,2],
   ["data/levels/L2/detail-09.json","bba49eb9f1e07905014c4548cbe185c0303693e45bef21265195a876814aa898",6228,2],
   ["data/levels/L3/detail-01.json","6945cdfaa18895ab58a15c3c3c6441113daa3ad6cec01eff5a08835c6f713d91",42934,3],
-  ["data/levels/L3/detail-02.json","0383b7b8693e535253671b135a3720cb2e0ee23f4c933fa4988afc7d4d192d67",28497,3],
+  ["data/levels/L3/detail-02.json","b882ea35255d2e66180bfde014157974abd0de45509a0c2d242709e3f92d6d5d",28501,3],
   ["data/levels/L4/detail-01.json","4e4e0829fb4139ce92cd41f3234e7c34a3255dee8a704026ac502254a6293cfd",37026,4],
   ["data/levels/L4/detail-03.json","a7fa67688acb1c98aac1019134a8f84986ff2107eff9b2332b756c713220f655",2857,4],
   ["data/levels/L4/detail-06.json","b6fb48585c6d2bcd6d5d2ec8af9fa86b3e8d3fc6e4538dda49a8ab1c514f654c",3723,4],

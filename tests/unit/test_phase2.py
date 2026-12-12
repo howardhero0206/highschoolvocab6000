@@ -12,6 +12,7 @@ import v6klib as L  # noqa: E402
 import build_data as B  # noqa: E402
 
 PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
+CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
 RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
 
 
@@ -88,7 +89,7 @@ class PilotContentTests(unittest.TestCase):
 
     def test_authorization_record(self):
         # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
-        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH))
+        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)
         self.assertIn('40 題已套用', r.stdout)

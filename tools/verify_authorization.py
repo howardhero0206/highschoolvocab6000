@@ -14,6 +14,8 @@
 - --question-patch：題庫依修訂提案 (phase2-authored-review-proposal) 修改後，雜湊不再等於紀錄；改為核對
   提案的 baseBatchSha256 與紀錄相同、修訂題與 replacement 完全相同、未修訂題 revision 未變；
   若同時給 --original-dir，另核對「原始檔＋40 個 replacement」與目前檔案逐題完全相同。
+- --content-revisions：Howard 同意的教材修訂紀錄 (content-revision-record)。列出的字義先核對「目前內容＝提案值、原始內容＝紀錄的 before」
+  且已重新核准，再從比對中排除；題目 dependsOn 依紀錄的 authoredDependsOnUpdates 還原修訂號後再比對。
 本工具只讀取，不修改任何檔案。
 """
 import argparse
@@ -65,6 +67,7 @@ def main():
     ap.add_argument('--original-dir', help='核准後比對：未核准原始檔所在資料夾 (檔名 {batchId}.json)')
     ap.add_argument('--print-ids')
     ap.add_argument('--question-patch', help='Authored 題修訂提案 JSON (phase2-authored-review-proposal)')
+    ap.add_argument('--content-revisions', help='Howard 同意的教材修訂紀錄 JSON (content-revision-record)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
     if rec.get('documentType') != 'teacher-authorization-record':
@@ -76,6 +79,51 @@ def main():
         print(' '.join(b['senseIdsForApproval']))
         return
     errs, lines = [], []
+    crev, cprop, depfix = {}, {}, {}
+    if a.content_revisions:
+        cr = L.load_json(a.content_revisions)
+        if cr.get('documentType') != 'content-revision-record' or cr.get('decidedBy') not in L.APPROVERS:
+            sys.exit('教材修訂紀錄格式不符或不是 Howard 的決定。')
+        crev = {c['senseId']: c for c in cr.get('changes') or []}
+        for pp in L.load_json(L.ROOT / cr['proposalFile'])['proposals']:
+            cprop.setdefault(pp['senseId'], []).append(pp)
+        for u in cr.get('authoredDependsOnUpdates') or []:
+            depfix[(u['questionId'], u['dependsOnId'])] = u['revisionFrom']
+
+    def check_revised_sense(s, orig_s):
+        c = crev[s['senseId']]
+        r = s.get('review') or {}
+        if L.status_of(s) != 'approved' or r.get('revision') != c['revisionTo']:
+            errs.append(f'{s["senseId"]}：修訂後未重新核准或 revision 不是 {c["revisionTo"]}')
+        if orig_s is not None and (orig_s.get('review') or {}).get('revision', 0) != c['revisionFrom']:
+            errs.append(f'{s["senseId"]}：原始 revision 與紀錄不符')
+        for pp in cprop.get(s['senseId'], []):
+            if pp['field'] == 'meaningZh':
+                cur, old = s.get('meaningZh'), (orig_s or {}).get('meaningZh')
+                want_old = c['before'].get('meaningZh')
+                if cur != pp['suggestedEnOrMeaning'] or (orig_s is not None and old != want_old):
+                    errs.append(f'{s["senseId"]}：meaningZh 與提案或原始值不符')
+            else:
+                ex = next((x for x in s.get('examples') or [] if x['exampleId'].endswith(pp['field'])), None)
+                ox = next((x for x in (orig_s or {}).get('examples') or [] if x['exampleId'].endswith(pp['field'])), None)
+                if not ex or ex['en'] != pp['suggestedEnOrMeaning'] or ex['zh'] != pp['suggestedZh']:
+                    errs.append(f'{s["senseId"]} {pp["field"]}：例句與提案不符')
+                if orig_s is not None and (not ox or {'en': ox['en'], 'zh': ox['zh']} != c['before'].get(pp['field'])):
+                    errs.append(f'{s["senseId"]} {pp["field"]}：原始例句與紀錄不符')
+
+    def drop_revised(doc):
+        d = copy.deepcopy(doc)
+        for e in d.get('entries') or []:
+            e['senses'] = [x for x in e.get('senses') or [] if x['senseId'] not in crev]
+        return d
+
+    def undo_deps(q):
+        q = copy.deepcopy(q)
+        for dep in q.get('dependsOn') or []:
+            k = (q['questionId'], dep['id'])
+            if k in depfix:
+                dep['revision'] = depfix[k]
+        return q
     tot = {'entries': 0, 'forms': 0, 'senses': 0, 'questions': 0}
     for b in rec.get('batches') or []:
         p = find_batch(b['batchId'], 'content')
@@ -90,8 +138,21 @@ def main():
             op = Path(a.original_dir) / f'{b["batchId"]}.json'
             if sha256(op) != b['sha256']:
                 errs.append(f'{b["batchId"]}：原始檔 SHA-256 與紀錄不符')
-            elif strip_approval(doc) != L.load_json(op):
-                errs.append(f'{b["batchId"]}：去除核准欄位後內容與授權原始檔不同 (核准過程不得修改教材)')
+            else:
+                od = L.load_json(op)
+                if crev:
+                    osen = {x['senseId']: x for e in od['entries'] for x in e.get('senses') or []}
+                    for e in doc['entries']:
+                        for x in e.get('senses') or []:
+                            if x['senseId'] in crev:
+                                check_revised_sense(x, osen.get(x['senseId']))
+                if drop_revised(strip_approval(doc)) != drop_revised(od):
+                    errs.append(f'{b["batchId"]}：去除核准欄位後內容與授權原始檔不同 (核准過程不得修改教材)')
+        if crev and not a.original_dir:
+            for e in doc['entries']:
+                for x in e.get('senses') or []:
+                    if x['senseId'] in crev:
+                        check_revised_sense(x, None)
         ents = [e['entryId'] for e in doc['entries']]
         forms = [f['formId'] for e in doc['entries'] for f in e.get('forms') or []]
         senses = [s['senseId'] for e in doc['entries'] for s in e.get('senses') or []]
@@ -142,6 +203,7 @@ def main():
             for q in doc['questions']:
                 qid = q['questionId']
                 c = chg.get(qid)
+                q = undo_deps(q)
                 if c:
                     used.add(qid)
                     if q != c['replacement']:
