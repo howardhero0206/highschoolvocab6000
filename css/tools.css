@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Phase 8：學測專區、學習工具（列印講義、自動朗讀、資料匯出）、A4 列印
+   ========================================================================== */
+.gs-body, .tools-body { margin-top: 0; }
+.gs-tools .toggle-group { flex-wrap: wrap; }
+.gs-tools .toggle-group button { white-space: nowrap; }
+.gs-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 12px 0 8px; }
+.gs-tools .opt, .pr-opts .opt { display: inline-flex; align-items: center; gap: 6px; font-size: calc(13.5px * var(--fs)); color: var(--text-2); min-height: 36px; }
+.gs-tools input[type="checkbox"], .pr-opts input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; }
+.toggle-group.sm button { padding: 5px 9px; font-size: calc(12.5px * var(--fs)); min-height: 32px; }
+.gs-count { margin: 6px 0; color: var(--text-2); font-size: calc(13.5px * var(--fs)); }
+.gs-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.gs-dist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 12px 0; overflow: hidden; }
+.gs-dist-cell { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; gap: 2px; font-size: calc(12px * var(--fs)); color: var(--text-3); }
+.gs-dist-cell + .gs-dist-cell { border-left: 1px solid var(--border); }
+.gs-dist-cell b { font-size: calc(18px * var(--fs)); color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .gs-dist { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gs-dist-cell:nth-child(4) { border-left: 0; } .gs-dist-cell:nth-child(n+4) { border-top: 1px solid var(--border); } }
+.gs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gs-item { padding: 10px 14px; }
+.gs-item-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.gs-rank { color: var(--text-3); font-size: calc(12px * var(--fs)); min-width: 2em; font-variant-numeric: tabular-nums; }
+.gs-word { font-family: var(--font-serif); font-size: calc(17px * var(--fs)); font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.gs-nums { display: inline-flex; gap: 10px; color: var(--text-2); font-size: calc(12.5px * var(--fs)); }
+.gs-nums b { color: var(--text); font-variant-numeric: tabular-nums; }
+.gs-level { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: calc(12px * var(--fs)); color: var(--text-2); white-space: nowrap; }
+.gs-years { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.gs-srcs { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
+.gs-src b { color: var(--text); font-variant-numeric: tabular-nums; }
+.gs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+@media (max-width: 640px) { .gs-cols { grid-template-columns: 1fr; } }
+.gs-h { margin: 0 0 4px; font-size: calc(12.5px * var(--fs)); color: var(--text-3); font-weight: 600; }
+.gs-senses { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.gs-sense { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: calc(13.5px * var(--fs)); padding: 4px 0; border-top: 1px dashed var(--border); }
+.gs-sense:first-child { border-top: 0; }
+.gs-kind { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+.gs-sense.orig .gs-kind { color: var(--accent-ink); font-weight: 600; }
+.gs-def { flex: 1 1 160px; overflow-wrap: anywhere; }
+.gs-src-mini { font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+.gs-more { margin: 12px auto 0; display: flex; }
+.gs-kv { padding: 12px 0; }
+.gs-level-report { margin-top: 12px; }
+.gs-level-report .gs-acts { padding: 0 20px 14px; }
+
+/* ------------------------------ 列印講義（設定＋預覽） ------------------------------ */
+.pr-layout { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 1023px) { .pr-layout { grid-template-columns: 1fr; } }
+.pr-form { padding: 14px 16px; display: grid; gap: 10px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+@media (max-width: 1023px) { .pr-form { position: static; max-height: none; } }
+.pr-row { display: grid; gap: 4px; font-size: calc(13px * var(--fs)); color: var(--text-2); }
+.pr-row .select, .pr-row .input { width: 100%; }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.pr-grid .select.sm { width: 100%; }
+.pr-fs { border: 0; padding: 0; margin: 0; }
+.pr-fs legend { font-size: calc(13px * var(--fs)); color: var(--text-2); margin-bottom: 6px; padding: 0; }
+.pr-opts { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.pr-more summary { cursor: pointer; font-size: calc(13px * var(--fs)); color: var(--accent-ink); min-height: 32px; display: flex; align-items: center; }
+.pr-more[open] { display: grid; gap: 8px; }
+.pr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-preview { background: var(--surface-2); border-radius: var(--radius); padding: 16px; overflow: auto; max-height: calc(100vh - 24px); }
+@media (max-width: 1023px) { .pr-preview { max-height: 70vh; padding: 10px; } }
+
+/* 講義本體（螢幕預覽與列印共用；固定淺色以符合紙本） */
+.pr-sheet { background: #fff; color: #1f2426; width: 210mm; max-width: 100%; margin: 0 auto; padding: 14mm 12mm; box-shadow: var(--shadow); font-family: var(--font-sans); font-size: 10.5pt; line-height: 1.55; color-scheme: light; }
+.pr-sheet.pr-f-sm { font-size: 9.5pt; }
+.pr-sheet.pr-f-lg { font-size: 12pt; }
+.pr-title { border-bottom: 1.5px solid #3D7470; margin-bottom: 10px; padding-bottom: 4px; }
+.pr-title h2 { margin: 0; font-size: 1.45em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pr-title p { margin: 2px 0 0; color: #666; font-size: .82em; }
+.pr-badge { font-size: .6em; border: 1px solid #A6574B; color: #A6574B; border-radius: 4px; padding: 1px 6px; font-weight: 600; }
+.pr-foot { margin-top: 14px; padding-top: 4px; border-top: 1px solid #ddd; color: #888; font-size: .75em; text-align: right; }
+.pr-cols-2 .pr-body-cols, .pr-cols-2 .pr-practice, .pr-cols-2.pr-full > .pr-entry { }
+.pr-cols-2.pr-full, .pr-cols-2.pr-poly, .pr-cols-2.pr-errors { column-count: 2; column-gap: 8mm; }
+.pr-cols-2 .pr-title, .pr-cols-2 .pr-foot { column-span: all; }
+.pr-cols-2 .pr-practice { column-count: 2; column-gap: 8mm; }
+.pr-entry { break-inside: avoid; padding: 5px 0 6px; border-bottom: 1px solid #eee; }
+.pr-head { margin: 0; font-size: 1em; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pr-w { font-family: var(--font-serif); font-size: 1.18em; font-weight: 700; color: #1f2426; overflow-wrap: anywhere; }
+.pr-pos { color: #3D7470; font-style: italic; font-size: .9em; }
+.pr-yrs { margin-left: auto; color: #888; font-size: .78em; font-weight: 400; }
+.pr-senses { margin: 2px 0 0; padding-left: 1.4em; }
+.pr-senses li { margin: 1px 0; }
+.pr-kind { font-size: .72em; border: 1px solid #bbb; color: #666; border-radius: 3px; padding: 0 3px; margin-right: 4px; vertical-align: 1px; }
+.pr-ex { font-family: var(--font-serif); color: #333; font-size: .93em; }
+.pr-ex-zh, .pr-sub { color: #666; font-size: .88em; }
+.pr-src, .pr-src-i { color: #999; font-size: .76em; }
+.pr-note { margin: 3px 0; padding: 3px 6px; border: 1px dashed #9bb9b5; border-radius: 4px; font-size: .86em; }
+.pr-note-tag { font-size: .8em; color: #3D7470; font-weight: 600; margin-right: 6px; }
+.pr-table { width: 100%; border-collapse: collapse; }
+.pr-table th, .pr-table td { border-bottom: 1px solid #e5e5e5; padding: 3px 5px; text-align: left; vertical-align: top; }
+.pr-table th { font-size: .8em; color: #666; font-weight: 600; border-bottom: 1.5px solid #bbb; }
+.pr-table tr { break-inside: avoid; }
+.pr-c-no, .pr-c-chk, .pr-c-num { width: 2.2em; color: #888; text-align: center !important; font-variant-numeric: tabular-nums; }
+.pr-c-yr { white-space: nowrap; color: #888; font-size: .85em; }
+.pr-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pr-cmp h4 { margin: 4px 0 0; font-size: .8em; color: #666; }
+.pr-cmp ol { margin: 0; padding-left: 1.3em; }
+.pr-fill { text-align: right; color: #555; margin: 0 0 8px; }
+.pr-practice { margin: 0; padding-left: 2em; }
+.pr-practice > li { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.pr-practice.cloze > li, .pr-practice.spell > li { grid-template-columns: 1fr; gap: 2px; }
+.pr-line { display: block; border-bottom: 1px solid #888; height: 1.4em; }
+.pr-blank { letter-spacing: .05em; }
+.pr-hint { font-family: var(--font-mono); color: #555; font-size: .9em; letter-spacing: .08em; }
+.pr-ans { color: #A6574B; font-weight: 600; }
+.pr-key { break-before: page; margin-top: 12px; }
+.pr-key h3 { font-size: 1.05em; margin: 0 0 6px; }
+.pr-key ol { column-count: 3; column-gap: 6mm; font-size: .9em; margin: 0; padding-left: 2em; }
+.pr-break { break-after: page; height: 0; }
+.pr-preview .pr-break { border-top: 2px dashed #ccc; margin: 10px -12mm; height: 0; }
+@media (max-width: 767px) { .pr-sheet { padding: 6mm 5mm; } .pr-cols-2.pr-full, .pr-cols-2.pr-poly, .pr-cols-2.pr-errors, .pr-cols-2 .pr-practice { column-count: 1; } }
+
+/* ------------------------------ 自動朗讀 ------------------------------ */
+.ls-stage { display: grid; gap: 12px; position: sticky; top: 12px; }
+@media (max-width: 1023px) { .ls-stage { position: static; order: -1; } }
+.ls-card { padding: 22px 20px; min-height: 220px; display: flex; flex-direction: column; gap: 8px; text-align: center; justify-content: center; }
+.ls-meta { display: flex; justify-content: space-between; color: var(--text-3); font-size: calc(12.5px * var(--fs)); font-variant-numeric: tabular-nums; }
+.ls-word { font-family: var(--font-serif); font-size: calc(32px * var(--fs)); font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; }
+.ls-mean { font-size: calc(16px * var(--fs)); color: var(--text); display: grid; gap: 2px; }
+.ls-mean.is-hidden { color: var(--text-3); font-size: calc(13.5px * var(--fs)); }
+.ls-ex { font-family: var(--font-serif); color: var(--text-2); font-size: calc(14.5px * var(--fs)); }
+.ls-ex-zh { color: var(--text-3); font-size: calc(13px * var(--fs)); }
+.ls-ctrl { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.ls-ctrl .icon-btn, .ls-ctrl .btn { min-width: 44px; min-height: 44px; }
+.ls-play { min-width: 132px; justify-content: center; }
+
+/* ------------------------------ 資料匯出 ------------------------------ */
+.ex-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ex-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
+.ex-item > div { flex: 1 1 240px; }
+.ex-item h3 { margin: 0 0 2px; font-size: calc(14.5px * var(--fs)); }
+.ex-item p { margin: 0; }
+.tools-body .pr-row { max-width: 520px; }
+
+/* ------------------------------ 列印：只輸出講義 ------------------------------ */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body.pr-printing .sidebar, body.pr-printing .tabbar, body.pr-printing #site-footer, body.pr-printing .skip-link, body.pr-printing .toast-stack,
+  body.pr-printing .page-head, body.pr-printing .rv-tabs, body.pr-printing .pr-form, body.pr-printing .pwa-update, body.pr-printing .net-pill,
+  body.pr-printing .boot-rescue, body.pr-printing .modal-wrap { display: none !important; }
+  body.pr-printing, body.pr-printing .main, body.pr-printing .app { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body.pr-printing .view { padding: 0 !important; max-width: none !important; }
+  body.pr-printing .pr-layout { display: block; }
+  body.pr-printing .pr-preview { background: none; padding: 0; max-height: none; overflow: visible; border-radius: 0; }
+  body.pr-printing .pr-sheet { box-shadow: none; width: auto; padding: 0; margin: 0; }
+  body.pr-printing .pr-break { border: 0; margin: 0; }
+  .pwa-update, .net-pill { display: none !important; }
+}
