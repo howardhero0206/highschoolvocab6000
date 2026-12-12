@@ -334,7 +334,9 @@ def rule_authorized(rules, level, rule_id, version, q=None):
         if (a.get('level') == level and a.get('ruleId') == rule_id and a.get('version') == version
                 and a.get('authorizedBy') in L.APPROVERS and a.get('authorizedAt')):
             if a.get('questions') is None:
-                return True
+                # 沒有逐題清單的舊式整批授權：只有明確標示 scope=all-future-content 才適用 (目前只用於模擬資料量測)，
+                # 避免新增教材或重新組題後默默繼承授權 (Phase 3.4)
+                return a.get('scope') == 'all-future-content'
             if q is not None and any(x.get('questionId') == q.get('questionId') and x.get('sha256') == L.question_hash(q)
                                      for x in a['questions']):
                 return True
@@ -387,7 +389,8 @@ def main():
     active = [(p, d) for p, d in batch_docs if d.get('batchId') not in superseded]
     if out_dir == official_data_dir:
         mock = [p for p, d in batch_docs if str(d.get('createdBy', '')).upper().startswith('MOCK')]
-        if mock:
+        sandbox = (L.ROOT / '.v6k-test-sandbox').exists() and not (L.ROOT / '.git').exists()   # 批次匯入測試用的 repo 複本
+        if mock and not sandbox:
             sys.exit(f'拒絕：{len(mock)} 個模擬批次 (createdBy 以 MOCK 開頭) 不得建置到正式 data/。')
     owners = {}
     failed = []

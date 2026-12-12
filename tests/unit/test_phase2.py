@@ -3,6 +3,7 @@ Phase 2 單元測試：試行教材整合、授權紀錄、300 題 authored 題�
 (python3 -m unittest discover -s tests/unit -p 'test_*.py')
 所有改動都在暫存資料夾的 content/ 副本進行，不會修改 repo。
 """
+import re
 import collections, copy, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
@@ -18,10 +19,13 @@ VARIANTS = {v['questionId']: v['text'] for v in L.load_json(ROOT / 'content' / '
 RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
 
 
-def active_docs(content=ROOT / 'content'):
-    docs = [L.load_json(p) for p in sorted((content / 'batches').glob('L*/*.json'))]
+def active_docs(content=ROOT / 'content', pilot=True):
+    docs = [L.load_json(p) for p in sorted((content / 'batches').glob('L*/B-L?-000*.json' if pilot else 'L*/*.json'))]   # Pilot 100 基準 (其他正式批次另有檢查)
     sup = {b for d in docs for b in d.get('supersedes') or []}
     return [d for d in docs if d['batchId'] not in sup], docs
+
+
+PILOT_ONLY = all(re.match(r'^B-L[1-6]-000', p.name) for p in (ROOT / 'content' / 'batches').glob('L*/*.json'))
 
 
 def run(*cmd, cwd=ROOT):
@@ -104,20 +108,23 @@ class PilotContentTests(unittest.TestCase):
 
     def test_data_built(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
+        got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
+        appr = [q['questionId'] for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions'] if L.is_approved(q)]
+        if not PILOT_ONLY:       # 已匯入 Pilot 以外的正式批次：Pilot 題目必須全部保留 (總數另由批次報告核對)
+            self.assertTrue(set(appr + MATCH4) <= set(got))
+            return
         self.assertEqual(m['counts']['contentEntries'], 100)
         self.assertEqual(m['counts']['approvedSenses'], 321)
         self.assertEqual(m['counts']['approvedQuestions'], 300, 'Pilot 100：300 題已由 Howard 正式核准')
         self.assertEqual(m['counts']['derivedQuestions'], 4, '只授權 4 組配對題')
         self.assertEqual({k: v['approvedSenses'] for k, v in m['levels'].items()}, {'1': 75, '2': 89, '3': 51, '4': 39, '5': 37, '6': 30})
-        got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
-        appr = [q['questionId'] for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions'] if L.is_approved(q)]
         self.assertEqual(got, sorted(appr + MATCH4))
 
 
 class AuthoredQuestionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.qs = [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+        cls.qs = [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions']]
         active, _ = active_docs()
         cls.cix = L.content_index(active)
 
@@ -147,7 +154,7 @@ class AuthoredQuestionTests(unittest.TestCase):
 
     def test_validator_no_errors(self):
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
-        for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')):
+        for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')):
             iss = L.Issues()
             L.validate_questions(L.load_json(p), self.cix, rules, iss)
             self.assertEqual(iss.errors, [], p.name)
@@ -165,7 +172,7 @@ class DerivedEngineTests(unittest.TestCase):
     def setUpClass(cls):
         cls.files = sorted((ROOT / 'content' / 'derived').glob('L*/*.json'))
         cls.qs = [q for p in cls.files for q in L.load_json(p)['questions']]
-        active, _ = active_docs()
+        active, _ = active_docs(pilot=False)
         cls.cix = L.content_index(active)
 
     def test_up_to_date(self):

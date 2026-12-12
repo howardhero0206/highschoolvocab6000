@@ -15,6 +15,7 @@
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
 import { LEVELS, ceecLabel, entryOf } from './ids.js';
+import { fetchDataJSON, fetchRaw, verifyRaw, setDataManifest } from './datafetch.js';
 
 export const MANIFEST_URL = 'data/manifest.json';
 export const OFFICIAL_URL = 'data/official.json';
@@ -68,16 +69,12 @@ const CJK_RE = /[　-〿㐀-鿿豈-﫿＀-￯]/g;
 let DATA = null;
 export function getData() { return DATA; }
 
-async function getJSON(url) {
-  let res;
-  try { res = await fetch(url, { cache: 'no-cache' }); }
-  catch (err) { const e = new Error('fetch-failed'); e.detail = err && err.message; e.url = url; throw e; }
-  if (!res.ok) { const e = new Error('http-' + res.status); e.status = res.status; e.url = url; throw e; }
-  return res.json();
-}
+const getJSON = url => fetchDataJSON(url);
 
 export async function loadData() {
-  const [manifest, official] = await Promise.all([getJSON(MANIFEST_URL), getJSON(OFFICIAL_URL)]);
+  const [manifest, offRaw] = await Promise.all([fetchDataJSON(MANIFEST_URL, null), fetchRaw(OFFICIAL_URL)]);
+  setDataManifest(manifest);
+  const official = await verifyRaw(offRaw);
   const levels = (manifest && manifest.levels) || {};
   const ready = LEVELS.filter(n => levels[n] && levels[n].approvedSenses > 0 && levels[n].summary);
   const summaries = await Promise.all(ready.map(n => getJSON(summaryUrl(n))));

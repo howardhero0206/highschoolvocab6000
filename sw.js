@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.2.0';
-const BUILD = '4f28fb351e7b';
+const BUILD = 'c645625ee15d';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -51,9 +51,10 @@ const CORE = [
   ["js/analytics/range.js","a3d2d625f185a06a5e4ab236c169704969dbff4b696d4caf37a3d30417520ca8",5123],
   ["js/analytics/report.js","e46742a80bd17eaef915f819cc038a20eb2b9838e7cbff2cd5680d80f4a5ea6f",11686],
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
-  ["js/app.js","707f4fac6356e143c62a9a299f5544fdad3891bc464a525e04c5b6cdb05ae8b0",17383],
+  ["js/app.js","da9bbdbd330c40b5166a7d38fee2351bd654b49aeba3c7d4668b10635321f499",17699],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
-  ["js/data.js","26e2b4f96c08a59e1f56b7ea9dbf4ff04d090c589e7fd82e6eb2f3c67e91f8cb",17636],
+  ["js/data.js","8ff7520e0c188ea21c47d5f987f76e0140c0b2c3a9fe31cb6d776b5079adbaf6",17513],
+  ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
   ["js/flashcards/cloze.js","28316c59d5ccbe652df692e763cf0b86abcead821a353079e953b22316962e40",14042],
   ["js/flashcards/deck.js","5bda0e8e71f7f5f3df5bae6efd19c529d0b3f0677cfea0916576baf29c227e6e",12238],
   ["js/flashcards/fcsettings.js","292411d1dc53cfeb98e1d0a876060ee7dc4f3f292b153dec1d3ff592c6a041bd",4937],
@@ -81,9 +82,9 @@ const CORE = [
   ["js/planner/model.js","36b33eeb1086c7fb7e9fcccc6f3b41b8fa670ea337a1e6915f89acf34ee76435",22389],
   ["js/planner/pstore.js","9279926fdf774c3a0b2d1c6356aff229dbd1573ac01f1c6f3e03914e4fd1580c",20188],
   ["js/progress.js","33bc52b915a7da69ea98f2743749f723c6e518279dbe72a5ed966d5b00fc93e9",4095],
-  ["js/pwa.js","ab59f353e799a781156c7c8aaf1b164013ef2fb5a5d40827d1733f491ca420e3",17353],
+  ["js/pwa.js","4b95c68ed341692abdd680b9bdd1d8fb224fa0c45c1aa9c53c7d9f2986d82960",17962],
   ["js/quiz/answer.js","19f02eb910c175ae56e5a4d15da5a64192e00af840b70749348839f7a5029b2b",10987],
-  ["js/quiz/bank.js","e2e1a70997b6f0e41130345b9955b5ba4701d8a2fc93b18640fc33a904ad3a82",11216],
+  ["js/quiz/bank.js","7f6a3d0390598f04dd13479c231730c0cc04f4503626da4e6e1304af6b1ad91c",11180],
   ["js/quiz/builder.js","f6287abf5ad70567ea0ec8b482020d6ab7f0a1aca56365825dcfbbadc41c4f3b",22932],
   ["js/quiz/derived-ref.js","c57f968dc1e726b32fc4883bd58b800de8306633afba6fd51cc1ab12a90be135",13938],
   ["js/quiz/generate.js","b22c73b8f70af732c4d005ec6b9d604c5b276c73250e711f02a1de273e2be156",41210],
@@ -91,7 +92,7 @@ const CORE = [
   ["js/quiz/lang.js","b9fd1e38053e574d601fde55d7f1377c63efd8c244e39c5152e528cee8cb9934",10144],
   ["js/quiz/notebook.js","c3ef7d5357f838c64f6695b81d682b8e0c0b7458bb9de4931684f697e6e4bf0f",10036],
   ["js/quiz/qsettings.js","fb6c2acca6cd15c3d1875c3b6a6eec17aea04e1a017c4afaa01502c8ff0ddb0a",3465],
-  ["js/quiz/qstore.js","fb4584fd13b2fe5d5e880412bd64232adb85888da4d602d706328d57f5d2eb06",24471],
+  ["js/quiz/qstore.js","f27b2a6df22eb39e792bd8c33f908c257e765f6862a133d46282c47b3d439dc6",25086],
   ["js/quiz/qview.js","efcbccb8bdca352aab6989c5961cd46342577b300e8705bd9f4092d5a3f2da5d",6264],
   ["js/quiz/render.js","3631d9dfa23313c3ffbcbeed1f6cf3694d556ed597cafceb8da26b3ff0439dbc",12615],
   ["js/quiz/results.js","50cb4184b1e6c34fe7390b79cdfedfd693d16eb24eb6476e4889e6a672ab930e",16871],
@@ -128,7 +129,7 @@ const CORE = [
   ["js/views/planner.js","570f1ae701eb8bf69cda0dacf0f57c4107977c27c746caac91b11f1ec2eab879",64594],
   ["js/views/quiz.js","22a8932fbe6a24ed21bb1380c470d9af39867919f01564bc8c202c1e7e2f88c1",58248],
   ["js/views/review.js","b21f4f0bcf6b828f612b7617eb0d28dc31cabd3b81f807130894e5f826c5e351",108101],
-  ["js/views/settings.js","5fbdaa035083234fd01a992e7a071f6accc2d3ef7afeb3574d2035f84c18500c",55067],
+  ["js/views/settings.js","262bb3366245b5609fce2d454a295dfb6e25f39b28a422a9c0854aecdb8ebaf1",59501],
   ["js/views/tools.js","86c1d40ec4b9ed8c6751d49ee6736cc258780691fc8e9ec004224d47a3c16434",41870],
   ["js/voice.js","332be068b9fb341d54979aa8020999167f225fe8026ff5e4746b90dc7ef5b0d0",2640],
   ["manifest.webmanifest","2321abf555cb965bd70b59a6fea7e20501a2c6ff9f10ad39a4b5c160a035a941",1051],
@@ -275,14 +276,51 @@ async function install() {
     if (created) await caches.delete(CACHE);
     throw new Error(`install-failed: ${bad.length} file(s): ${bad.slice(0, 3).map(b => b.err && b.err.message).join('; ')}`);
   }
-  /* 分級檔案(選用)：之前已下載過的檔案才更新；雜湊相同直接沿用 */
+  /* Phase 3：學生「已下載」的級別 (舊快取有級別標記) 必須完整更新：該級別全部新檔案 (含新版新增的檔案) 下載並驗證成功，
+     才完成安裝；任何一個失敗就放棄這次安裝，繼續使用舊版完整的離線資料 (不會出現新舊版本混用或缺檔的級別)。 */
+  const marked = await markedLevels(olds);
   const extra = [...ITEMS.entries()].filter(([, it]) => !it.core);
-  await pool(extra, 3, async ([url, it]) => {
+  const must = extra.filter(([, it]) => marked.has(it.lv));
+  const resMust = await pool(must, 3, async ([url, it]) => {
+    const cur = await cache.match(url);
+    if (cur && cur.headers.get('X-V6k-Hash') === it.h) return;
+    const old = await fromOld(olds, url, it);
+    await cache.put(url, old || await fetchVerified(it));
+  });
+  const badMust = resMust.filter(r => !r.ok);
+  if (badMust.length) {
+    if (created) await caches.delete(CACHE);
+    throw new Error(`install-failed: level update ${badMust.length} file(s): ${badMust.slice(0, 3).map(b => b.err && b.err.message).join('; ')}`);
+  }
+  for (const lv of marked) await setMark(cache, lv, marked.get(lv));
+  /* 其他分級檔案(第一次使用時自動快取的)：之前已有的才更新；雜湊相同直接沿用；失敗不影響安裝 (之後需要時再從網路取得) */
+  await pool(extra.filter(([, it]) => !marked.has(it.lv)), 3, async ([url, it]) => {
     if (await cache.match(url)) return;
     const old = await fromOld(olds, url, it);
     if (old) { await cache.put(url, old); return; }
     if (await hadBefore(olds, url)) await cache.put(url, await fetchVerified(it));
   });
+}
+
+/* ---- 已下載級別標記：快取中的 __v6k/level-N (只存在本站快取，不是網站檔案) ---- */
+const markUrl = lv => abs(`__v6k/level-${lv}`);
+async function setMark(cache, lv, info) {
+  await cache.put(markUrl(lv), new Response(JSON.stringify({ level: lv, version: VERSION, build: BUILD, at: (info && info.at) || Date.now() }), { headers: { 'Content-Type': 'application/json' } }));
+}
+async function readMarks(cache) {
+  const out = new Map();
+  for (let lv = 1; lv <= 6; lv++) {
+    const r = await cache.match(markUrl(lv));
+    if (r) { try { out.set(lv, await r.json()); } catch (e) { out.set(lv, { level: lv }); } }
+  }
+  return out;
+}
+async function markedLevels(olds) {
+  const out = new Map();
+  for (const name of olds) { const m = await readMarks(await caches.open(name)); m.forEach((v, k) => { if (!out.has(k)) out.set(k, v); }); }
+  const cur = await readMarks(await caches.open(CACHE));
+  cur.forEach((v, k) => out.set(k, v));
+  return out;
 }
 self.addEventListener('install', e => { e.waitUntil(install()); });
 
@@ -337,7 +375,9 @@ self.addEventListener('fetch', e => {
 
 async function status() {
   const cache = await caches.open(CACHE);
-  const out = { version: VERSION, build: BUILD, cache: CACHE, core: { total: 0, cached: 0, bytes: 0 }, extra: { total: 0, cached: 0, bytes: 0, items: [] }, missing: [] };
+  const marks = await readMarks(cache);
+  const out = { version: VERSION, build: BUILD, cache: CACHE, core: { total: 0, cached: 0, bytes: 0 }, extra: { total: 0, cached: 0, bytes: 0, items: [] }, missing: [],
+    levels: Object.fromEntries([...marks].map(([k, v]) => [k, v])) };
   for (const [url, it] of ITEMS) {
     const g = it.core ? out.core : out.extra;
     g.total++;
@@ -348,17 +388,36 @@ async function status() {
   out.ready = out.core.total > 0 && out.core.cached === out.core.total;
   return out;
 }
-async function cacheExtra(only, level) {
+/* 依級別下載：逐檔驗證 SHA-256 後才放入快取；progress 回報進度；可取消 (已下載且驗證過的檔案保留，可之後繼續)。
+   全部完成才寫入級別標記 (之後的版本更新會完整更新這個級別)。 */
+const cancelled = new Set();
+async function cacheExtra(only, level, progress) {
   const cache = await caches.open(CACHE);
   const list = [...ITEMS.entries()].filter(([, it]) => !it.core && (!only || only.includes(it.p)) && (!level || it.lv === level));
-  const res = await pool(list, 3, async ([url, it]) => { if (!(await cache.match(url))) await cache.put(url, await fetchVerified(it)); });
-  return { ok: res.every(r => r.ok), failed: res.filter(r => !r.ok).length };
+  const total = list.length, totalBytes = list.reduce((n, [, it]) => n + it.n, 0);
+  let done = 0, bytes = 0, quota = false;
+  cancelled.delete(level || 0);
+  const res = await pool(list, 3, async ([url, it]) => {
+    if (cancelled.has(level || 0)) throw new Error('cancelled');
+    if (!(await cache.match(url))) {
+      try { await cache.put(url, await fetchVerified(it)); }
+      catch (err) { if (err && (err.name === 'QuotaExceededError' || /quota/i.test(err.message || ''))) quota = true; throw err; }
+    }
+    done++; bytes += it.n;
+    if (progress) progress({ done, total, bytes, totalBytes });
+  });
+  const failed = res.filter(r => !r.ok).length;
+  const wasCancelled = cancelled.has(level || 0);
+  cancelled.delete(level || 0);
+  if (!failed && level) await setMark(cache, level, null);
+  return { ok: !failed, failed, cancelled: wasCancelled, quota, done, total, bytes, totalBytes };
 }
-/* 只移除本站目前快取中指定級別的分級檔案；核心檔案、其他級別、其他網站的快取一律不動 */
+/* 只移除本站目前快取中指定級別的分級檔案及標記；核心檔案、其他級別、其他網站的快取一律不動 */
 async function uncacheLevel(level) {
   const cache = await caches.open(CACHE);
   let removed = 0;
   for (const [url, it] of ITEMS) if (!it.core && it.lv === level && await cache.delete(url)) removed++;
+  await cache.delete(markUrl(level));
   return { ok: true, removed };
 }
 async function repair() {
@@ -377,7 +436,8 @@ self.addEventListener('message', e => {
   const fail = err => reply({ ok: false, error: String(err && err.message || err) });
   if (d.type === 'SKIP_WAITING') { self.skipWaiting(); return; }
   if (d.type === 'STATUS') e.waitUntil(status().then(reply, fail));
-  else if (d.type === 'CACHE_EXTRA') e.waitUntil(cacheExtra(Array.isArray(d.only) ? d.only : null, Number(d.level) || 0).then(reply, fail));
+  else if (d.type === 'CACHE_EXTRA') e.waitUntil(cacheExtra(Array.isArray(d.only) ? d.only : null, Number(d.level) || 0, d.progress ? p => reply({ progress: true, ...p }) : null).then(reply, fail));
+  else if (d.type === 'CANCEL_EXTRA') { cancelled.add(Number(d.level) || 0); reply({ ok: true }); }
   else if (d.type === 'UNCACHE_LEVEL') e.waitUntil(uncacheLevel(Number(d.level) || 0).then(reply, fail));
   else if (d.type === 'REPAIR') e.waitUntil(repair().then(reply, fail));
 });

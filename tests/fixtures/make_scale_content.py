@@ -197,7 +197,7 @@ def main():
     shutil.copy(L.OFFICIAL_PATH, out / 'official' / 'Vocabulary6000_CEEC108_official.json')
     rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
     rules['authorized'] = [{'level': n, 'ruleId': r['ruleId'], 'version': r['version'], 'authorizedBy': 'Howard Chang',
-                            'authorizedAt': NOW, 'noteZh': 'MOCK：模擬資料夾內全部授權，只供量測'} for n in range(1, 7) for r in rules['rules']]
+                            'authorizedAt': NOW, 'scope': 'all-future-content', 'noteZh': 'MOCK：模擬資料夾內全部授權，只供量測'} for n in range(1, 7) for r in rules['rules']]
     rules['exclusions'] = []
     (out / 'quiz-rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=1), encoding='utf-8')
     for name in ('derived-holds.json', 'derived-answer-variants.json'):

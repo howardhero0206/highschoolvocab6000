@@ -244,6 +244,8 @@ function showError(err) {
 }
 
 async function boot() {
+  /* Phase 3：資料版本不一致 (另一個分頁已更新網站或網站剛部署新版) → 不混用新舊資料，提示重新整理 */
+  window.addEventListener('v6k-data-mismatch', () => toast('網站資料已更新，請重新整理頁面後再繼續(學習紀錄不受影響)。', { duration: 10000 }));
   applyTheme();
   applyFontScale();
   applyMotion();

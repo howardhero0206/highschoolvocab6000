@@ -19,14 +19,14 @@ def run(*cmd, cwd=ROOT):
     return subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True)
 
 
-def active_docs():
-    docs = [L.load_json(p) for p in sorted((ROOT / 'content' / 'batches').glob('L*/*.json'))]
+def active_docs(pilot=True):
+    docs = [L.load_json(p) for p in sorted((ROOT / 'content' / 'batches').glob('L*/B-L?-000*.json' if pilot else 'L*/*.json'))]
     sup = {b for d in docs for b in d.get('supersedes') or []}
     return [d for d in docs if d['batchId'] not in sup]
 
 
 def authored():
-    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions']]
 
 
 FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
@@ -61,7 +61,7 @@ class AuthoredRevisionTests(unittest.TestCase):
 
     def test_single_bank_per_level(self):
         # 原題庫與修訂題庫不可同時存在 (修訂已就地套用，批次 ID 不變)
-        files = sorted(p.name for p in (ROOT / 'content' / 'questions').glob('L*/*.json'))
+        files = sorted(p.name for p in (ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json'))
         self.assertEqual(files, [f'QB-L{n}-000.json' for n in range(1, 7)])
 
     def test_ids_and_revisions(self):
@@ -108,7 +108,7 @@ class AuthoredRevisionTests(unittest.TestCase):
     def test_validator_and_dependencies(self):
         cix = L.content_index(active_docs())
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
-        for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')):
+        for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')):
             iss = L.Issues()
             L.validate_questions(L.load_json(p), cix, rules, iss)
             self.assertEqual(iss.errors, [], p.name)
@@ -241,7 +241,7 @@ class DerivedPolicyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.qs = [q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']]
-        cls.cix = L.content_index(active_docs())
+        cls.cix = L.content_index(active_docs(pilot=False))
         groups = collections.defaultdict(set)
         for sid, (e, s) in cls.cix['senses'].items():
             if L.is_approved(s):

@@ -9,6 +9,7 @@ import { TYPE_BY_KEY, AUTO_TYPES } from './types.js';
 import { isUsable } from './validate.js';
 import * as qstore from './qstore.js';
 import { decodeQuizFile } from './runtime-format.js';
+import { fetchDataJSON } from '../datafetch.js';
 
 export const INDEX_URL = 'data/quiz/index.json';
 export const MANIFEST_URL = 'data/manifest.json';
@@ -22,11 +23,7 @@ const fileCache = new Map();    // url → Promise<題目陣列>：同一檔案�
 const lexCache = new Map();     // derived 引用表 url → Promise<lex>
 const mockByLevel = new Map();  // 級別 → 學測詞彙模擬題 (依檔案順序)
 
-async function getJSON(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`http-${res.status} ${url}`);
-  return res.json();
-}
+const getJSON = url => fetchDataJSON(url, url === MANIFEST_URL ? null : undefined);
 
 /* 讀取題庫索引 (各級別、各題型已核准題數；建置工具依資料計算) */
 export function loadBase() {

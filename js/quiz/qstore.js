@@ -45,6 +45,7 @@ const CHANNEL = 'vocab6000-lab-quiz';
 
 const attempts = new Map();
 const results = new Map();
+// (sortedResults 宣告於 allResults 旁)
 let notes = {};
 let lists = [];
 let banks = [];
@@ -121,7 +122,7 @@ async function loadIDB() {
   const t = d.transaction([RESULT_STORE, 'meta'], 'readonly');
   const rs = await req2p(t.objectStore(RESULT_STORE).getAll());
   const metas = await req2p(t.objectStore('meta').getAll());
-  (rs || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r));
+  (rs || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r)); sortedResults = null;
   (metas || []).forEach(m => {
     if (!m || typeof m.key !== 'string') return;
     if (m.key.startsWith(ATTEMPT_PREFIX)) { const a = cleanAttempt(m.value); if (a) attempts.set(a.attemptId, a); }
@@ -138,7 +139,7 @@ function loadLS() {
   const d = lsGet(LS_DATA, null);
   if (!d || typeof d !== 'object') return;
   (d.attempts || []).map(cleanAttempt).filter(Boolean).forEach(a => attempts.set(a.attemptId, a));
-  (d.results || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r));
+  (d.results || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r)); sortedResults = null;
   if (d.notes && typeof d.notes === 'object') notes = d.notes;
   if (Array.isArray(d.lists)) lists = d.lists;
   if (Array.isArray(d.banks)) banks = d.banks;
@@ -154,7 +155,7 @@ function saveLS() {
 
 /* ------------------------------ 初始化與同步 ------------------------------ */
 export async function init() {
-  attempts.clear(); results.clear(); notes = {}; lists = []; banks = []; reviews = {}; reports = [];
+  attempts.clear(); results.clear(); notes = {}; lists = []; banks = []; reviews = {}; reports = []; sortedResults = null;
   if (db()) { try { await loadIDB(); } catch (e) { console.error('[quiz] load failed', e); } }
   // 曾在無法使用 IndexedDB 時存在 localStorage 的資料一併讀入(以 ID 去重)
   const before = attempts.size + results.size;
@@ -176,7 +177,7 @@ export async function init() {
 }
 export function isReady() { return ready; }
 async function reload(type) {
-  attempts.clear(); results.clear();
+  attempts.clear(); results.clear(); sortedResults = null;
   if (db()) { try { await loadIDB(); } catch (e) { /* noop */ } }
   loadLS();
   notify({ type: 'external', reason: type });
@@ -198,7 +199,13 @@ async function writeAll() {
 /* ------------------------------ 讀取 ------------------------------ */
 export function allAttempts() { return [...attempts.values()].sort((a, b) => (b.submittedAt || b.updatedAt || 0) - (a.submittedAt || a.updatedAt || 0)); }
 export function getAttempt(id) { return attempts.get(id) || null; }
-export function allResults() { return [...results.values()].sort((a, b) => a.at - b.at || (a.qIndex || 0) - (b.qIndex || 0)); }
+/* Phase 3.2：排序後的作答紀錄以可重建的快取保存 (紀錄有任何變動即清除)，避免每次顯示頁面都重新排序全部歷史紀錄。
+   回傳的陣列由多個頁面共用，呼叫端不可修改 (目前全部只做 filter／map／forEach)。 */
+let sortedResults = null;
+export function allResults() {
+  if (!sortedResults) sortedResults = Object.freeze([...results.values()].sort((a, b) => a.at - b.at || (a.qIndex || 0) - (b.qIndex || 0)));
+  return sortedResults;
+}
 export function resultsFor(senseId) { return allResults().filter(r => r.senseId === senseId); }
 export function getNotes() { return { ...notes }; }
 export function getNote(senseId) { return cleanNote(notes[senseId]) || cleanNote({}); }
@@ -245,7 +252,7 @@ export async function submitAttempt(attempt, resultList) {
     }
   }
   attempts.set(a.attemptId, a);
-  rs.forEach(r => results.set(r.resultId, r));
+  rs.forEach(r => results.set(r.resultId, r)); sortedResults = null;
   saveLS();
   const dr = peekDraft();
   if (dr && dr.attemptId === a.attemptId) clearDraftLS();
@@ -265,7 +272,7 @@ export async function deleteAttempt(id) {
     rids.forEach(r => t.objectStore(RESULT_STORE).delete(r));
     await txDone(t);
   }
-  attempts.delete(id); rids.forEach(r => results.delete(r));
+  attempts.delete(id); rids.forEach(r => results.delete(r)); sortedResults = null;
   saveLS();
   notify({ type: 'delete', attemptId: id }); broadcast('delete');
   return rids.length;
@@ -416,13 +423,13 @@ export function parseQuiz(obj) {
 /* mode：merge(以 ID 合併、不重複累加)或 replace(先清除測驗資料再匯入) */
 export async function applyQuizImport(p, mode) {
   if (!p || !p.present) return { attempts: 0, results: 0 };
-  if (mode === 'replace') { attempts.clear(); results.clear(); notes = {}; lists = []; reports = []; }
+  if (mode === 'replace') { attempts.clear(); results.clear(); notes = {}; lists = []; reports = []; } sortedResults = null;
   let na = 0, nr = 0;
   p.attempts.forEach(a => {
     const cur = attempts.get(a.attemptId);
     if (!cur || (cur.status !== 'submitted' && a.status === 'submitted')) { attempts.set(a.attemptId, a); na++; }
   });
-  p.results.forEach(r => { if (!results.has(r.resultId)) { results.set(r.resultId, r); nr++; } });
+  p.results.forEach(r => { if (!results.has(r.resultId)) { results.set(r.resultId, r); nr++; } }); sortedResults = null;
   Object.entries(p.notes || {}).forEach(([k, v]) => { const c = cleanNote(notes[k]); if (!c || (v.updatedAt || 0) > (c.updatedAt || 0)) notes[k] = v; });
   (p.lists || []).forEach(l => { const i = lists.findIndex(x => x.id === l.id); if (i < 0) lists.push(l); else if ((l.updatedAt || 0) > (lists[i].updatedAt || 0)) lists[i] = l; });
   (p.banks || []).forEach(b => { const i = banks.findIndex(x => x.bankId === b.bankId); if (i < 0) banks.push(b); else if ((b.updatedAt || 0) > (banks[i].updatedAt || 0)) banks[i] = b; });
@@ -446,7 +453,7 @@ export async function applyQuizImport(p, mode) {
 }
 /* 清除測驗紀錄(歷史、作答、錯題本、清單、回報、未交卷測驗)；本機教師題庫與審查決定保留 */
 export async function clearAll() {
-  attempts.clear(); results.clear(); notes = {}; lists = []; reports = [];
+  attempts.clear(); results.clear(); notes = {}; lists = []; reports = []; sortedResults = null;
   if (db()) {
     try {
       const t = db().transaction([RESULT_STORE, 'meta'], 'readwrite');

@@ -10,6 +10,8 @@
 
 規則：
 - 授權的是 (級別、ruleId、目前版本)；規則改版後舊授權自動失效 (建置工具比對版本)。
+- Phase 3.4：--levels／--rules 整批授權也會記錄該級別該規則「目前全部候選題」的內容雜湊；之後新增的教材、
+  改變的誘答池或重新組合的題目雜湊不同，不會沿用舊授權 (建置工具只輸出雜湊相同的題目)。
 - --questions 逐題授權：依題目所屬級別及規則建立授權，並記錄每題內容雜湊；建置工具只輸出列出且雜湊相同的題目，
   同一級別及規則日後新增或內容改變的題目不會沿用授權。
 - --exclude 把個別候選題列為退回，建置工具永遠不輸出；ID 必須存在於 content/derived/。
@@ -63,15 +65,24 @@ def main():
                     auth.remove(x)
                     changes.append(f'撤銷 L{n} {r} {x.get("version")}')
                 continue
-            if any(x.get('version') == versions[r] for x in cur):
-                continue
-            for x in cur:      # 舊版授權移除
+            for x in cur:      # 舊版授權移除 (同版本重新授權＝以目前候選題重新建立授權快照)
                 auth.remove(x)
-            item = {'level': n, 'ruleId': r, 'version': versions[r], 'authorizedBy': a.by, 'authorizedAt': now}
+            # Phase 3.4：整批授權也限制在「目前已審查的候選題」：記錄每題內容雜湊，
+            # 之後新增教材、誘答池改變或重新組題產生的題目不會默默沿用這次授權 (需重新審查、重新授權)。
+            snap = []
+            for p in sorted((content / 'derived').glob(f'L{n}/*.json')):
+                for q in L.load_json(p).get('questions') or []:
+                    if q.get('ruleId') == r and q.get('ruleVersion') == versions[r] and q.get('officialLevel') == n:
+                        snap.append({'questionId': q['questionId'], 'sha256': L.question_hash(q)})
+            if not snap:
+                changes.append(f'略過 L{n} {r}：沒有候選題')
+                continue
+            item = {'level': n, 'ruleId': r, 'version': versions[r], 'authorizedBy': a.by, 'authorizedAt': now,
+                    'questions': sorted(snap, key=lambda i: i['questionId'])}
             if a.note:
                 item['noteZh'] = a.note
             auth.append(item)
-            changes.append(f'授權 L{n} {r} {versions[r]}')
+            changes.append(f'授權 L{n} {r} {versions[r]} (目前候選題 {len(snap)} 題，內容雜湊鎖定)')
     if a.questions:
         if a.levels or rules or a.revoke:
             sys.exit('--questions 不能與 --levels／--rules／--revoke 同時使用。')
