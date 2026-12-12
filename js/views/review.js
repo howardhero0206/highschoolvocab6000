@@ -1,9 +1,9 @@
 /* ==========================================================================
-   智慧複習 Smart Review（Phase 4）
-   頁面：今日（學習總覽）｜智慧清單｜複習預測｜考前衝刺｜學習設定｜複習紀錄；練習畫面；完成報告
-   - 排程由 FSRS（ts-fsrs 5.4.2，本地端）依每個字義的作答事件計算；畫面上的所有數字都由個人紀錄即時計算，沒有假數據。
-   - 卡片沿用 Phase 3 的單字卡元件（卡面、翻卡、發音、收藏、字體與顯示設定、專注模式、全螢幕）。
-   - 四級評價 Again／Hard／Good／Easy（數字鍵 1～4）與一般單字卡的三種評價分開；預設先翻卡再評價。
+   智慧複習 Smart Review(Phase 4)
+   頁面：今日(學習總覽)｜智慧清單｜複習預測｜考前衝刺｜學習設定｜複習紀錄；練習畫面；完成報告
+   - 排程由 FSRS(ts-fsrs 5.4.2，本地端)依每個字義的作答事件計算；畫面上的所有數字都由個人紀錄即時計算，沒有假數據。
+   - 卡片沿用 Phase 3 的單字卡元件(卡面、翻卡、發音、收藏、字體與顯示設定、專注模式、全螢幕)。
+   - 四級評價 Again／Hard／Good／Easy(數字鍵 1～4)與一般單字卡的三種評價分開；預設先翻卡再評價。
    ========================================================================== */
 import * as store from '../store.js';
 import * as srs from '../srs/engine.js';
@@ -34,13 +34,13 @@ export const TABS = [
   { key: 'history', label: '複習紀錄', en: 'History', icon: 'clock' },
 ];
 export const SRS_SHORTCUTS = [
-  ['Space／Enter', '翻面（顯示答案）'],
+  ['Space／Enter', '翻面(顯示答案)'],
   ['1', 'Again｜忘記了'],
   ['2', 'Hard｜有點困難'],
   ['3', 'Good｜記得'],
   ['4', 'Easy｜很熟悉'],
-  ['U', '復原上一個評價（排程、熟悉度、紀錄一併復原）'],
-  ['N', '跳過這張（不會改變排程）'],
+  ['U', '復原上一個評價(排程、熟悉度、紀錄一併復原)'],
+  ['N', '跳過這張(不會改變排程)'],
   ['S', '收藏／取消收藏這個字義'],
   ['P', '播放英文發音'],
   ['Esc', '離開專注模式或全螢幕'],
@@ -100,7 +100,7 @@ export function createReviewView(root) {
   if (TABS.some(t => t.key === qp.get('tab'))) tab = qp.get('tab');
   const wantResume = qp.get('resume') === '1';
   const wantStart = qp.get('start') === '1';
-  const wantPlan = qp.get('start') === 'plan'; // Phase 6：由學習計畫的任務開始（範圍經 sessionStorage 交接）
+  const wantPlan = qp.get('start') === 'plan'; // Phase 6：由學習計畫的任務開始(範圍經 sessionStorage 交接)
 
   function freshCard() { return { flipped: false, flippedOnce: false, ps: {}, extOpen: false, typed: '', checked: false, correct: null, hint: false, preview: null }; }
   function markInteraction() { lastInteractionAt = Date.now(); }
@@ -189,7 +189,7 @@ export function createReviewView(root) {
       </section>`;
   }
 
-  /* ============================== 首頁（今日） ============================== */
+  /* ============================== 首頁(今日) ============================== */
   function renderHome() {
     screen = 'home';
     document.body.classList.remove('fc-studying');
@@ -246,14 +246,14 @@ export function createReviewView(root) {
     }
     if (plan.counts.newPaused && s.autoNew) notices.push(`${icon('info', 'icon-sm')}<span>今天已暫停加入新字義，明天會自動恢復。</span><button type="button" class="btn sm" data-rv="resume-new">恢復今天的新字義</button>`);
     if (plan.counts.overLimit > 0) notices.push(`${icon('info', 'icon-sm')}<span>還有 ${fmtNum(plan.counts.overLimit)} 個到期字義超過今天的複習上限，會保留到明天，不會消失。</span><button type="button" class="btn sm" data-rv="extra-reviews">今天再多複習 20 個</button>`);
-    if (plan.counts.outOfScopeDue > 0) notices.push(`${icon('info', 'icon-sm')}<span>有 ${fmtNum(plan.counts.outOfScopeDue)} 個到期字義不在目前設定的範圍內（年度、大題或延伸字義），排程仍保留，可在「學習設定」調整範圍或從「智慧清單」複習。</span>`);
+    if (plan.counts.outOfScopeDue > 0) notices.push(`${icon('info', 'icon-sm')}<span>有 ${fmtNum(plan.counts.outOfScopeDue)} 個到期字義不在目前設定的範圍內(級別或熟字僻義)，排程仍保留，可在「學習設定」調整範圍或從「智慧清單」複習。</span>`);
 
     if (!c.hasAny) {
       return `${resumeCard(c)}
       <section class="card rv-empty" data-rv-empty>
         <div class="rv-empty-icon">${icon('refresh')}</div>
         <h2>開始妳的第一次智慧複習</h2>
-        <p>還沒有任何複習排程。按下「開始今日複習」後，系統會先介紹 <strong>${fmtNum(plan.counts.fresh)}</strong> 個新字義（依「學習設定」的每日新字義量），之後依妳的記憶狀態自動安排複習時間。</p>
+        <p>還沒有任何複習排程。按下「開始今日複習」後，系統會先介紹 <strong>${fmtNum(plan.counts.fresh)}</strong> 個新字義(依「學習設定」的每日新字義量)，之後依妳的記憶狀態自動安排複習時間。</p>
         <ol class="rv-steps">
           <li><b>看卡片、回想意思</b>：先在心裡想一想，再翻面看答案。</li>
           <li><b>誠實評價</b>：Again 忘記了、Hard 有點困難、Good 記得、Easy 很熟悉。</li>
@@ -263,7 +263,7 @@ export function createReviewView(root) {
           <button type="button" class="btn primary lg" data-rv="start-today" ${plan.order.length ? '' : 'disabled'}>${icon('cards')}開始今日複習</button>
           <button type="button" class="btn" data-rv-tab="settings">${icon('sliders')}調整每日學習量</button>
         </div>
-        ${plan.order.length ? '' : `<p class="section-note">目前的學習範圍沒有可學習的字義，請到「學習設定」調整年度、大題或開啟自動加入新字義。</p>`}
+        ${plan.order.length ? '' : `<p class="section-note">目前的學習範圍沒有可學習的字義，請到「學習設定」調整級別或開啟自動加入新字義。</p>`}
       </section>
       ${ratingGuideHTML()}`;
     }
@@ -274,7 +274,7 @@ export function createReviewView(root) {
         <div class="rv-hero-main">
           <p class="hero-eyebrow">${esc(T.fmtDate(c.now, true))}・臺灣時間</p>
           <h2 class="rv-hero-title" id="h-rv-today">${c.remaining ? `今天還有 <strong data-k="remaining">${fmtNum(c.remaining)}</strong> 個字義要學習` : '今天的複習都完成了'}</h2>
-          <p class="rv-hero-sub">${c.remaining ? `預估還需要 ${esc(fmtMinutes(c.remaining * c.sec.sec))}（${c.sec.personal ? `依妳最近平均每張 ${c.sec.sec} 秒估算` : `以每張約 ${c.sec.sec} 秒估算`}）` : (c.next ? `下一個複習：${nextTxt}` : '可以到「智慧清單」加強弱點，或調整學習設定。')}</p>
+          <p class="rv-hero-sub">${c.remaining ? `預估還需要 ${esc(fmtMinutes(c.remaining * c.sec.sec))}(${c.sec.personal ? `依妳最近平均每張 ${c.sec.sec} 秒估算` : `以每張約 ${c.sec.sec} 秒估算`})` : (c.next ? `下一個複習：${nextTxt}` : '可以到「智慧清單」加強弱點，或調整學習設定。')}</p>
           <div class="rv-goal" role="img" aria-label="今日目標完成率 ${pct}">
             <div class="rv-goal-bar"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
             <div class="rv-goal-meta"><span>今日目標完成率 <strong data-k="goal">${pct}</strong></span><span>已完成 ${fmtNum(ts.reviewed)} / ${fmtNum(c.target)} 個字義</span></div>
@@ -282,7 +282,7 @@ export function createReviewView(root) {
           <div class="rv-hero-actions">
             <button type="button" class="btn primary lg" data-rv="start-today" ${plan.order.length ? '' : 'disabled'}>${icon('cards')}開始今日複習${plan.order.length ? `<span class="rv-btn-n">${fmtNum(Math.min(plan.order.length, s.roundSize))} 張</span>` : ''}</button>
             ${SS.peek() && SS.peek().status === 'active' ? `<button type="button" class="btn lg" data-rv="resume">${icon('refresh')}繼續上次複習</button>` : ''}
-            ${!plan.order.length && c.laterToday ? `<p class="section-note">還有 ${fmtNum(c.laterToday)} 個學習中的字義稍後到期（${esc(T.fmtClock(plan.counts.nextLearningDue || c.now))}），時間到了再回來。</p>` : ''}
+            ${!plan.order.length && c.laterToday ? `<p class="section-note">還有 ${fmtNum(c.laterToday)} 個學習中的字義稍後到期(${esc(T.fmtClock(plan.counts.nextLearningDue || c.now))})，時間到了再回來。</p>` : ''}
             ${!plan.order.length && !c.laterToday && plan.counts.newPaused ? '' : ''}
           </div>
         </div>
@@ -325,7 +325,7 @@ export function createReviewView(root) {
     return `<div class="card rv-week" role="list">${fcst.map((d, i) => {
       const ts = T.dayStartOfIndex(d.day);
       const n = d.scheduled + d.overdue;
-      return `<div class="rv-week-day" role="listitem" aria-label="${i === 0 ? '今天' : T.fmtDate(ts, true)}：已排定 ${n} 個${i === 0 && d.overdue ? `（含逾期 ${d.overdue} 個）` : ''}">
+      return `<div class="rv-week-day" role="listitem" aria-label="${i === 0 ? '今天' : T.fmtDate(ts, true)}：已排定 ${n} 個${i === 0 && d.overdue ? `(含逾期 ${d.overdue} 個)` : ''}">
         <span class="rv-week-n">${fmtNum(n)}</span>
         <span class="rv-week-bar">${n ? `<span class="rv-wb" style="height:${Math.max(6, (n / max) * 100)}%">${d.overdue ? `<span class="ov" style="flex:${d.overdue}"></span>` : ''}${d.scheduled ? `<span class="sc" style="flex:${d.scheduled}"></span>` : ''}</span>` : ''}</span>
         <span class="rv-week-label">${i === 0 ? '今天' : T.weekdayLabel(ts)}</span><span class="rv-week-date">${esc(T.fmtDate(ts))}</span></div>`;
@@ -335,7 +335,7 @@ export function createReviewView(root) {
     return `<section class="section" aria-labelledby="h-rv-guide">
       <div class="section-head"><h2 class="section-title" id="h-rv-guide">四種評價怎麼選？</h2><span class="section-note">誠實評價，系統才能安排最適合妳的複習時間</span></div>
       <div class="rv-guide">${M.RATING_UI.map(r => `<div class="card rv-guide-item ${r.key}"><div class="rv-guide-top"><kbd>${r.num}</kbd><span class="rv-guide-name"><span lang="en">${r.en}</span>｜${r.zh}</span></div><p>${esc(r.desc)}</p></div>`).join('')}</div>
-      <p class="section-note">Hard 代表「雖然有困難，但最後有想起來」，和 Again（沒有想起來）不同。想不起來或想錯時請選 Again，系統會在幾分鐘後再讓妳練習一次（按鈕下方會顯示確切時間）。</p>
+      <p class="section-note">Hard 代表「雖然有困難，但最後有想起來」，和 Again(沒有想起來)不同。想不起來或想錯時請選 Again，系統會在幾分鐘後再讓妳練習一次(按鈕下方會顯示確切時間)。</p>
     </section>`;
   }
 
@@ -352,7 +352,7 @@ export function createReviewView(root) {
         <div class="rv-list-head"><span class="rv-list-icon">${icon(l.icon)}</span><h3 class="rv-list-title">${esc(l.title)}</h3></div>
         <div class="rv-list-num"><strong data-k="senses">${fmtNum(ids.length)}</strong><span>個字義</span><span class="rv-list-sub">${fmtNum(entries)} 個詞條${due ? `・可複習 ${fmtNum(due)}` : ''}</span></div>
         <p class="rv-list-rule">${esc(l.rule)}</p>
-        <button type="button" class="btn sm${ids.length ? '' : ' ghost'}" data-list="${l.key}" ${ids.length ? '' : 'disabled'}>${ids.length ? `開始複習（${fmtNum(Math.min(ids.length, s.roundSize))} 張）` : '目前沒有字義'}</button>
+        <button type="button" class="btn sm${ids.length ? '' : ' ghost'}" data-list="${l.key}" ${ids.length ? '' : 'disabled'}>${ids.length ? `開始複習(${fmtNum(Math.min(ids.length, s.roundSize))} 張)` : '目前沒有字義'}</button>
       </article>`;
     }).join('');
     return `<p class="section-note rv-lead">清單會依妳的紀錄即時更新。同一個字義可能同時符合多個清單，但每日任務與統計只計算一次。從清單開始的複習也是正式評價，會更新排程與熟悉度。</p>
@@ -393,14 +393,14 @@ export function createReviewView(root) {
       <div class="rv-list-head"><span class="rv-list-icon">${icon('filter')}</span><h3 class="rv-list-title" id="h-rv-custom">自訂複習範圍</h3></div>
       <p class="rv-list-rule">${esc(M.LIST_BY_KEY.custom.rule)}</p>
       <div class="rv-form">
-        <div class="rv-field"><span class="fc-label">學測年度</span>${chipsHTML('years', data.years.map(y => [y, `${y}`]), customCfg.years, '學測年度')}</div>
-        <div class="rv-field"><span class="fc-label">大題</span>${chipsHTML('parts', data.parts.map(p => [p.code, p.label]), customCfg.parts, '大題')}</div>
-        <div class="rv-field"><span class="fc-label">字義類型</span>${segHTML('data-cus', 'kinds', [['all', '全部'], ['original', '原題字義'], ['extended', '延伸字義']], customCfg.kinds, '字義類型')}</div>
+        <div class="rv-field"><span class="fc-label">官方級別</span>${chipsHTML('years', data.years.map(y => [y, `Level ${y}`]), customCfg.years, '官方級別')}</div>
+        ${data.parts.length ? `<div class="rv-field"><span class="fc-label">大題</span>${chipsHTML('parts', data.parts.map(p => [p.code, p.label]), customCfg.parts, '大題')}</div>` : ''}
+        <div class="rv-field"><span class="fc-label">字義類型</span>${segHTML('data-cus', 'kinds', [['all', '全部'], ['original', '一般字義'], ['extended', '熟字僻義']], customCfg.kinds, '字義類型')}</div>
         <div class="rv-field"><span class="fc-label">熟悉度</span>${chipsHTML('levels', LEVELS.map(l => [l.value, l.label]), customCfg.levels, '熟悉度')}</div>
         <div class="rv-field"><span class="fc-label">排程狀態</span>${segHTML('data-cus', 'status', [['all', '不限'], ['due', '可複習'], ['new', '尚未學習'], ['learning', '學習中'], ['review', '複習中']], customCfg.status, '排程狀態')}</div>
       </div>
       <div class="rv-custom-foot"><span>符合 <strong data-k="custom-count">${fmtNum(ids.length)}</strong> 個字義</span>
-        <button type="button" class="btn primary" data-list="custom" ${ids.length ? '' : 'disabled'}>開始複習（${fmtNum(Math.min(ids.length, s.roundSize))} 張）</button></div>
+        <button type="button" class="btn primary" data-list="custom" ${ids.length ? '' : 'disabled'}>開始複習(${fmtNum(Math.min(ids.length, s.roundSize))} 張)</button></div>
     </section>`;
   }
 
@@ -426,19 +426,19 @@ export function createReviewView(root) {
         <ul class="rv-legend" aria-label="圖例">
           <li><span class="sw overdue"></span>目前逾期</li><li><span class="sw scheduled"></span>已排定到期</li>
           <li><span class="sw projected"></span>依假設的額外複習</li><li><span class="sw fresh"></span>預計新字義</li>
-          ${target ? `<li><span class="sw target"></span>每日上限（新字義＋複習）</li>` : ''}
+          ${target ? `<li><span class="sw target"></span>每日上限(新字義＋複習)</li>` : ''}
         </ul>
         ${showTable ? forecastTable(rows, c) : `<div class="rv-chart" id="rv-chart" data-days="${forecastDays}">${chartSVG(rows, target, chartWidth())}</div><div class="rv-tip" id="rv-tip" role="status" hidden></div>`}
         <div class="rv-fc-notes">
-          <p><b>已排定到期</b>：依目前每個字義的排程，確定在那一天到期的數量（今天另外標示目前累積的逾期）。</p>
+          <p><b>已排定到期</b>：依目前每個字義的排程，確定在那一天到期的數量(今天另外標示目前累積的逾期)。</p>
           <p><b>依假設的額外複習、預計新字義</b>：假設之後每次都評為 Good、每天學 ${fmtNum(c.s.autoNew ? c.s.newPerDay : 0)} 個新字義，用相同的 FSRS 演算法模擬出的數量。</p>
-          <p class="rv-fc-warn">${icon('info', 'icon-sm')}預測不是確定的數字：妳之後的每一次評價（例如選 Again）都會改變下次複習的日期。${limited ? '' : '目前沒有設定每日複習上限。'}</p>
+          <p class="rv-fc-warn">${icon('info', 'icon-sm')}預測不是確定的數字：妳之後的每一次評價(例如選 Again)都會改變下次複習的日期。${limited ? '' : '目前沒有設定每日複習上限。'}</p>
         </div>
       </section>`;
   }
   function forecastTable(rows, c) {
     return `<div class="table-wrap"><table class="rv-table"><caption class="sr-only">每日複習預測</caption>
-      <thead><tr><th scope="col">日期</th><th scope="col">已排定</th><th scope="col">逾期</th><th scope="col">額外（假設）</th><th scope="col">新字義（假設）</th><th scope="col">合計</th><th scope="col">預估時間</th></tr></thead>
+      <thead><tr><th scope="col">日期</th><th scope="col">已排定</th><th scope="col">逾期</th><th scope="col">額外(假設)</th><th scope="col">新字義(假設)</th><th scope="col">合計</th><th scope="col">預估時間</th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr><th scope="row">${i === 0 ? '今天' : esc(T.fmtDate(T.dayStartOfIndex(r.day), true))}</th><td>${fmtNum(r.scheduled)}</td><td>${fmtNum(r.overdue)}</td><td>${fmtNum(r.projectedReviews)}</td><td>${fmtNum(r.projectedNew)}</td><td>${fmtNum(r.total)}</td><td>${esc(fmtMinutes(r.total * c.sec.sec))}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function chartSVG(rows, target, width) {
@@ -482,7 +482,7 @@ export function createReviewView(root) {
     const d = i === 0 ? '今天' : T.fmtDate(T.dayStartOfIndex(r.day), true);
     return `${d}：已排定 ${r.scheduled}${r.overdue ? `、目前逾期 ${r.overdue}` : ''}、依假設的額外複習 ${r.projectedReviews}、預計新字義 ${r.projectedNew}，合計 ${r.total}`;
   }
-  /* 圖表以實際寬度繪製（1 單位＝1 像素），手機上的文字才不會被縮小 */
+  /* 圖表以實際寬度繪製(1 單位＝1 像素)，手機上的文字才不會被縮小 */
   let lastChartW = 0;
   function chartWidth() { const el = $('#rv-chart') || $('#rv-panel'); return el && el.clientWidth ? el.clientWidth - (el.id === 'rv-panel' ? 38 : 0) : 720; }
   function bindChart() {
@@ -498,7 +498,7 @@ export function createReviewView(root) {
       tip.hidden = false;
       tip.innerHTML = `<b>${i === 0 ? '今天' : esc(T.fmtDate(T.dayStartOfIndex(r.day), true))}</b>
         ${r.overdue ? `<span><i class="sw overdue"></i>目前逾期 ${r.overdue}</span>` : ''}<span><i class="sw scheduled"></i>已排定 ${r.scheduled}</span>
-        <span><i class="sw projected"></i>額外（假設）${r.projectedReviews}</span><span><i class="sw fresh"></i>新字義（假設）${r.projectedNew}</span><span>合計 ${r.total}</span>`;
+        <span><i class="sw projected"></i>額外(假設)${r.projectedReviews}</span><span><i class="sw fresh"></i>新字義(假設)${r.projectedNew}</span><span>合計 ${r.total}</span>`;
     };
     chart.addEventListener('pointerover', e => { const g = e.target.closest('.rv-col'); if (g) show(g); });
     chart.addEventListener('focusin', e => { const g = e.target.closest('.rv-col'); if (g) show(g); });
@@ -534,17 +534,17 @@ export function createReviewView(root) {
     const form = `<div class="rv-form">
         <div class="rv-field"><span class="fc-label">距離學測剩餘天數</span><div class="rv-inline">${segHTML('data-spr', 'days', [[3, '3 天'], [7, '7 天'], [14, '14 天'], [30, '30 天'], [60, '60 天']], cfg.days, '距離學測剩餘天數')}
           <label class="rv-num"><span>自訂</span><input type="number" class="input" min="1" max="400" step="1" inputmode="numeric" data-spr-num="days" value="${[3, 7, 14, 30, 60].includes(cfg.days) ? '' : cfg.days}" placeholder="1～400" aria-label="自訂剩餘天數"></label></div></div>
-        <div class="rv-field"><span class="fc-label">學測年度</span><div class="chips" role="group" aria-label="衝刺年度">${data.years.map(y => `<button type="button" class="chip" data-spr="years" data-v="${y}" aria-pressed="${cfg.years.includes(y)}">${y}</button>`).join('')}</div><span class="fc-label-note">不選＝全部年度</span></div>
-        <div class="rv-field"><span class="fc-label">六大題範圍</span><div class="chips" role="group" aria-label="衝刺大題">${data.parts.map(p => `<button type="button" class="chip" data-spr="parts" data-v="${esc(p.code)}" aria-pressed="${cfg.parts.includes(p.code)}">${esc(p.label)}</button>`).join('')}</div><span class="fc-label-note">不選＝全部大題</span></div>
+        <div class="rv-field"><span class="fc-label">官方級別</span><div class="chips" role="group" aria-label="衝刺級別">${data.years.map(y => `<button type="button" class="chip" data-spr="years" data-v="${y}" aria-pressed="${cfg.years.includes(y)}">Level ${y}</button>`).join('')}</div><span class="fc-label-note">不選＝全部年度</span></div>
+        ${data.parts.length ? `<div class="rv-field"><span class="fc-label">六大題範圍</span><div class="chips" role="group" aria-label="衝刺大題">${data.parts.map(p => `<button type="button" class="chip" data-spr="parts" data-v="${esc(p.code)}" aria-pressed="${cfg.parts.includes(p.code)}">${esc(p.label)}</button>`).join('')}</div><span class="fc-label-note">不選＝全部大題</span></div>` : ''}
         <div class="rv-field"><span class="fc-label">每日可使用時間</span>${segHTML('data-spr', 'minutes', [[10, '10 分'], [20, '20 分'], [30, '30 分'], [45, '45 分'], [60, '60 分'], [90, '90 分']], cfg.minutes, '每日可使用時間')}</div>
-        <div class="rv-field"><span class="fc-label">字義範圍</span>${segHTML('data-spr', 'kinds', [['original', '原題字義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}</div>
-        <label class="switch-row"><span class="switch-text"><span class="t">優先複習高頻字彙</span><span class="d">出現在 2 個以上年度的詞條優先。</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioHighFreq" ${cfg.prioHighFreq ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
+        <div class="rv-field"><span class="fc-label">字義範圍</span>${segHTML('data-spr', 'kinds', [['original', '一般字義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}</div>
+        <label class="switch-row"><span class="switch-text"><span class="t">優先複習高頻字彙</span><span class="d">依歷屆學測對照資料 (建置中)，多次出現的詞條優先。</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioHighFreq" ${cfg.prioHighFreq ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
         <label class="switch-row"><span class="switch-text"><span class="t">優先複習不熟悉及反覆忘記的字義</span><span class="d">不熟悉、模糊印象、反覆忘記與曾熟練又忘記的字義排在前面。</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioWeak" ${cfg.prioWeak ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
       </div>`;
     const rules = `<details class="rv-details"><summary>衝刺模式如何記錄評價？</summary>
         <ul><li>衝刺不會清除、覆蓋或重設妳原本的長期複習排程。</li>
         <li>新字義、已到期或已逾期的字義：與一般智慧複習相同，是正式評價，會更新排程。</li>
-        <li>尚未到期的字義選 Again：視為正式評價（忘記了就需要重新安排）。</li>
+        <li>尚未到期的字義選 Again：視為正式評價(忘記了就需要重新安排)。</li>
         <li>尚未到期的字義選 Hard／Good／Easy：記為「考前加練」，保留作答紀錄並依規則更新熟悉度，但不改變記憶穩定度與下次複習時間。</li>
         <li>每一次評價都有唯一的紀錄編號，不會重複寫入。</li></ul></details>`;
     if (!plan) {
@@ -561,7 +561,7 @@ export function createReviewView(root) {
           <p class="rv-hero-sub">${esc(describeSprint(plan.config))}</p></div>
           <button type="button" class="btn sm ghost" data-rv="sprint-end">結束衝刺計畫</button></div>
         <div class="stats rv-stats">
-          ${tile('重點字義', fmtNum(info.targets.length), `已練習 ${fmtNum(info.covered)} 個（${fmtPct(info.covered, info.targets.length)}）`, 'sp-total')}
+          ${tile('重點字義', fmtNum(info.targets.length), `已練習 ${fmtNum(info.covered)} 個(${fmtPct(info.covered, info.targets.length)})`, 'sp-total')}
           ${tile('今日目標', fmtNum(info.quota.perDay), `依每日 ${plan.config.minutes} 分鐘、每張約 ${info.sec} 秒`, 'sp-quota')}
           ${tile('今日已完成', fmtNum(info.prog.todayDone.size), todayLeft ? `還有 ${fmtNum(todayLeft)} 個` : '今天的衝刺目標已完成', 'sp-done')}
         </div>
@@ -576,9 +576,9 @@ export function createReviewView(root) {
   let sprintDraft = null;
   function defaultSprintCfg() { return { days: 14, years: [], parts: [], minutes: 30, kinds: 'original', prioHighFreq: true, prioWeak: true }; }
   function describeSprint(cfg) {
-    const yrs = cfg.years.length ? cfg.years.join('、') + ' 學測' : '全部年度';
+    const yrs = cfg.years.length ? cfg.years.map(y => 'Level ' + y).join('、') : '全部級別';
     const parts = cfg.parts.length ? cfg.parts.map(p => (data.parts.find(x => x.code === p) || {}).label || p).join('、') : '全部大題';
-    return `${yrs}・${parts}・${cfg.kinds === 'original' ? '原題字義' : '全部字義'}・每日 ${cfg.minutes} 分鐘${cfg.prioHighFreq ? '・高頻優先' : ''}${cfg.prioWeak ? '・弱點優先' : ''}`;
+    return `${yrs}・${parts}・${cfg.kinds === 'original' ? '一般字義' : '全部字義'}・每日 ${cfg.minutes} 分鐘${cfg.prioHighFreq ? '・高頻優先' : ''}${cfg.prioWeak ? '・弱點優先' : ''}`;
   }
 
   /* ============================== 學習設定 ============================== */
@@ -604,17 +604,17 @@ export function createReviewView(root) {
       </section>
       <section class="card rv-set" aria-labelledby="h-rv-prio">
         <h2 class="rv-set-title" id="h-rv-prio">優先順序與範圍</h2>
-        ${sw('prioOriginal', '優先複習原題字義', '學測試題中實際考過的字義排在前面。')}
+        ${sw('prioOriginal', '優先複習一般字義', '一般字義 (不含熟字僻義) 排在前面。')}
         ${sw('prioWeak', '優先複習不熟悉字彙', '不熟悉、模糊印象與反覆忘記的字義排在前面。')}
-        ${sw('prioHighFreq', '優先複習歷屆高頻單字', '出現在 2 個以上年度的詞條排在前面。')}
-        ${sw('includeExtended', '納入延伸字義', '關閉後，每日任務只安排原題字義；已排程的延伸字義仍保留排程，可從智慧清單複習。')}
+        ${sw('prioHighFreq', '優先複習歷屆高頻單字', '依歷屆學測對照資料 (建置中)，多次出現的詞條排在前面。')}
+        ${sw('includeExtended', '納入熟字僻義', '關閉後，每日任務只安排一般字義；已排程的熟字僻義仍保留排程，可從智慧清單複習。')}
         ${sw('autoNew', '自動加入新字義', '關閉後，今日任務只有到期的複習。')}
-        <div class="rv-field"><span class="fc-label">學測年度範圍</span><div class="chips" role="group" aria-label="學測年度範圍">${data.years.map(y => `<button type="button" class="chip" data-set-arr="years" data-v="${y}" aria-pressed="${s.years.includes(y)}">${y}</button>`).join('')}</div><span class="fc-label-note">不選＝全部年度</span></div>
-        <div class="rv-field"><span class="fc-label">六大題分類範圍</span><div class="chips" role="group" aria-label="六大題分類範圍">${data.parts.map(p => `<button type="button" class="chip" data-set-arr="parts" data-v="${esc(p.code)}" aria-pressed="${s.parts.includes(p.code)}">${esc(p.label)}</button>`).join('')}</div><span class="fc-label-note">不選＝全部大題</span></div>
+        <div class="rv-field"><span class="fc-label">官方級別範圍</span><div class="chips" role="group" aria-label="官方級別範圍">${data.years.map(y => `<button type="button" class="chip" data-set-arr="years" data-v="${y}" aria-pressed="${s.years.includes(y)}">Level ${y}</button>`).join('')}</div><span class="fc-label-note">不選＝全部年度</span></div>
+        ${data.parts.length ? `<div class="rv-field"><span class="fc-label">六大題分類範圍</span><div class="chips" role="group" aria-label="六大題分類範圍">${data.parts.map(p => `<button type="button" class="chip" data-set-arr="parts" data-v="${esc(p.code)}" aria-pressed="${s.parts.includes(p.code)}">${esc(p.label)}</button>`).join('')}</div><span class="fc-label-note">不選＝全部大題</span></div>` : ''}
       </section>
       <section class="card rv-set" aria-labelledby="h-rv-card">
         <h2 class="rv-set-title" id="h-rv-card">複習卡片</h2>
-        ${sw('showNextTime', '顯示預計下次複習時間', '在四個評價按鈕下方顯示選擇後的下次複習時間（依實際演算法計算）。')}
+        ${sw('showNextTime', '顯示預計下次複習時間', '在四個評價按鈕下方顯示選擇後的下次複習時間(依實際演算法計算)。')}
         ${sw('requireFlip', '先翻卡再評價', '建議開啟：先在心裡回想，再翻面確認答案後評價。')}
         ${sw('swipe', '滑動評價', '翻面後向左滑＝Again、向右滑＝Good；Hard 與 Easy 請用按鈕。與一般單字卡的三種滑動不同。')}
         <p class="section-note">卡片字體、例句、翻譯、來源與發音設定與「單字卡」共用，可在複習畫面右上角調整。</p>
@@ -627,20 +627,20 @@ export function createReviewView(root) {
     return `<section class="card rv-set" aria-labelledby="h-rv-algo">
       <h2 class="rv-set-title" id="h-rv-algo">演算法與規則說明</h2>
       <dl class="kv rv-kv">
-        <dt>演算法</dt><dd>FSRS-6（Free Spaced Repetition Scheduler，開源間隔複習演算法）</dd>
-        <dt>套件</dt><dd><span lang="en">${esc(info.library)} ${esc(info.libraryVersion)}</span>（${esc(info.license)} 授權，已存放於網站內，不需連線到外部服務）</dd>
-        <dt>目標記憶率</dt><dd>${Math.round(info.params.request_retention * 100)}%（到期當天約有 90% 的機率還記得）</dd>
+        <dt>演算法</dt><dd>FSRS-6(Free Spaced Repetition Scheduler，開源間隔複習演算法)</dd>
+        <dt>套件</dt><dd><span lang="en">${esc(info.library)} ${esc(info.libraryVersion)}</span>(${esc(info.license)} 授權，已存放於網站內，不需連線到外部服務)</dd>
+        <dt>目標記憶率</dt><dd>${Math.round(info.params.request_retention * 100)}%(到期當天約有 90% 的機率還記得)</dd>
         <dt>最長間隔</dt><dd>${info.params.maximum_interval} 天</dd>
-        <dt>短期學習步驟</dt><dd>新字義 ${esc(info.params.learning_steps.join('、'))}；忘記後 ${esc(info.params.relearning_steps.join('、'))}（m＝分鐘）</dd>
+        <dt>短期學習步驟</dt><dd>新字義 ${esc(info.params.learning_steps.join('、'))}；忘記後 ${esc(info.params.relearning_steps.join('、'))}(m＝分鐘)</dd>
         <dt>參數版本</dt><dd><code>${esc(info.paramsId)}</code></dd>
-        ${mig ? `<dt>資料遷移</dt><dd>v${mig.version}・${mig.status === 'done' ? '已完成' : mig.status === 'failed' ? '失敗（原始紀錄未修改）' : esc(mig.status)}・由 ${fmtNum(mig.seed ? mig.seed.converted : 0)} 筆單字卡紀錄建立 ${fmtNum(mig.seed ? mig.seed.sensesWithSeed : 0)} 個字義的起始排程</dd>` : ''}
+        ${mig ? `<dt>資料遷移</dt><dd>v${mig.version}・${mig.status === 'done' ? '已完成' : mig.status === 'failed' ? '失敗(原始紀錄未修改)' : esc(mig.status)}・由 ${fmtNum(mig.seed ? mig.seed.converted : 0)} 筆單字卡紀錄建立 ${fmtNum(mig.seed ? mig.seed.sensesWithSeed : 0)} 個字義的起始排程</dd>` : ''}
       </dl>
       <details class="rv-details"><summary>熟悉度與排程如何連動？</summary><ul>${M.LEVEL_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
       <details class="rv-details"><summary>一般單字卡的評價會影響排程嗎？</summary><ul>${M.SEED_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
       <details class="rv-details"><summary>智慧清單的判定規則</summary><ul>${M.LISTS.map(l => `<li><b>${esc(l.title)}</b>：${esc(l.rule)}</li>`).join('')}</ul></details>
       <details class="rv-details"><summary>每日任務的排列順序</summary><ol>
-        <li>已逾期及今天到期的複習（受每日複習量上限限制）。</li><li>正在重新學習的字義。</li><li>其他符合排程的學習中字義。</li><li>尚未學習的新字義（依每日新字義量）。</li></ol>
-        <p>同一層中依逾期程度、FSRS 估計的遺忘風險、原題字義、個人弱點與高頻字調整順序，並避免同一個詞條的字義連續出現。</p></details>
+        <li>已逾期及今天到期的複習(受每日複習量上限限制)。</li><li>正在重新學習的字義。</li><li>其他符合排程的學習中字義。</li><li>尚未學習的新字義(依每日新字義量)。</li></ol>
+        <p>同一層中依逾期程度、FSRS 估計的遺忘風險、一般字義、個人弱點與高頻字調整順序，並避免同一個詞條的字義連續出現。</p></details>
     </section>`;
   }
 
@@ -650,13 +650,13 @@ export function createReviewView(root) {
     const list = logs.slice(-100).reverse();
     const now = Date.now();
     if (!list.length) return `<p class="card rv-none">還沒有智慧複習的評價紀錄。完成第一次複習後，這裡會列出最近 100 筆紀錄。</p>`;
-    return `<p class="section-note rv-lead">共 ${fmtNum(logs.length)} 筆智慧複習紀錄（單字卡的自由練習另計，不列在這裡）。時間以臺灣時間顯示。</p>
+    return `<p class="section-note rv-lead">共 ${fmtNum(logs.length)} 筆智慧複習紀錄(單字卡的自由練習另計，不列在這裡)。時間以臺灣時間顯示。</p>
       <div class="table-wrap card"><table class="rv-table rv-hist"><caption class="sr-only">最近的智慧複習紀錄</caption>
       <thead><tr><th scope="col">時間</th><th scope="col">字詞與字義</th><th scope="col">評價</th><th scope="col">類型</th><th scope="col">熟悉度</th><th scope="col">下次複習</th></tr></thead>
       <tbody>${list.map(l => `<tr><td class="nowrap">${esc(T.fmtDateTime(l.at))}</td>
         <td><span lang="en" class="rv-recent-word">${esc(wordOf(l.senseId))}</span> <span class="rv-recent-def">${esc(senseText(l.senseId))}</span></td>
         <td>${ratingChip(l.rating)}</td><td>${esc(Q_LABEL[l.queue] || '')}${l.practice ? '・衝刺加練' : l.sprint ? '・衝刺' : ''}</td>
-        <td class="nowrap">${lvPair(l.levelBefore, l.levelAfter)}</td><td class="nowrap">${l.dueAfter ? esc(T.fmtDue(l.dueAfter, now)) : '—（不改排程）'}</td></tr>`).join('')}</tbody></table></div>`;
+        <td class="nowrap">${lvPair(l.levelBefore, l.levelAfter)}</td><td class="nowrap">${l.dueAfter ? esc(T.fmtDue(l.dueAfter, now)) : '—(不改排程)'}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function lvPair(a, b) {
     const la = LEVELS[a || 0], lb = LEVELS[b || 0];
@@ -702,7 +702,7 @@ export function createReviewView(root) {
     const title = key === 'custom' ? '自訂範圍' : M.LIST_BY_KEY[key].title;
     begin(key === 'custom' ? 'custom' : 'list', cardsFor(ordered), { label: title, listKey: key, config: key === 'custom' ? { ...customCfg } : null });
   }
-  /* 清單中的字義：可複習的優先（依每日優先順序），其次新字義，再來是尚未到期但回想機率較低的字義 */
+  /* 清單中的字義：可複習的優先(依每日優先順序)，其次新字義，再來是尚未到期但回想機率較低的字義 */
   function orderForList(ids, c, s) {
     const avail = [], fresh = [], rest = [];
     ids.forEach(sid => {
@@ -732,7 +732,7 @@ export function createReviewView(root) {
     begin('sprint', cardsFor(ids), { label: `考前衝刺・剩 ${info.daysLeft} 天`, sprintId: plan.id });
     if (left <= 0) toast('今天的衝刺目標已完成，這一輪是額外練習');
   }
-  /* Phase 6：學習計畫的任務（到期複習、新字義、考前重點）；範圍由學習計畫頁面交接 */
+  /* Phase 6：學習計畫的任務(到期複習、新字義、考前重點)；範圍由學習計畫頁面交接 */
   async function startPlan() {
     const h = takePlanHandoff('review');
     if (!h) { toast('沒有收到學習計畫的範圍，請從「學習計畫」重新開始任務'); renderHome(); return; }
@@ -770,7 +770,7 @@ export function createReviewView(root) {
     const s = data.senseById.get(c.sid);
     return { k: c.sid, u: 's', e: c.eid, s: [c.sid], m: s && s.kind === 'original' ? 'original' : 'en-zh' };
   }
-  /* Phase 8：答案面顯示個人筆記（依設定；與正式字庫分開標示） */
+  /* Phase 8：答案面顯示個人筆記(依設定；與正式字庫分開標示) */
   function renderCtx() { return { fc, state: cardState, level: sid => store.getSenseLevel(sid), cloze: clozeFor, speechOK, note: key => noteBlockHTML(key, { compact: true, editable: false }) }; }
   function enterStudy() {
     if (!session) return;
@@ -789,13 +789,13 @@ export function createReviewView(root) {
     root.innerHTML = `<div class="view fc-view fc-study-view rv-study-view">
       <div class="fc-study rv-study fc-font-${font}${reduced() ? ' fc-reduce' : ''}" id="fc-study">
         <header class="fc-bar">
-          <button type="button" class="icon-btn" data-rv="pause" aria-label="暫停（進度已自動儲存）" title="暫停（進度已自動儲存）">${icon('x')}</button>
+          <button type="button" class="icon-btn" data-rv="pause" aria-label="暫停(進度已自動儲存)" title="暫停(進度已自動儲存)">${icon('x')}</button>
           <div class="fc-bar-title"><span class="fc-bar-mode">智慧複習 <span class="rv-en-title" lang="en">Smart Review</span></span><span class="fc-bar-scope">${esc(session.label || KIND_LABEL[session.kind])}</span></div>
           <div class="fc-bar-actions">
-            <button type="button" class="icon-btn" data-rv="guide" aria-label="評價說明與快捷鍵（?）" title="評價說明與快捷鍵（?）">${icon('info')}</button>
+            <button type="button" class="icon-btn" data-rv="guide" aria-label="評價說明與快捷鍵(?)" title="評價說明與快捷鍵(?)">${icon('info')}</button>
             <button type="button" class="icon-btn" data-rv="display" aria-label="卡片顯示與發音設定" title="卡片顯示與發音設定">${icon('sliders')}</button>
-            <button type="button" class="icon-btn" data-rv="focus" aria-pressed="${focusMode}" aria-label="專注模式" title="專注模式（Esc 離開）">${icon('focus')}</button>
-            <button type="button" class="icon-btn" data-rv="fullscreen" aria-pressed="false" aria-label="全螢幕" title="全螢幕（Esc 離開）">${icon('expand')}</button>
+            <button type="button" class="icon-btn" data-rv="focus" aria-pressed="${focusMode}" aria-label="專注模式" title="專注模式(Esc 離開)">${icon('focus')}</button>
+            <button type="button" class="icon-btn" data-rv="fullscreen" aria-pressed="false" aria-label="全螢幕" title="全螢幕(Esc 離開)">${icon('expand')}</button>
           </div>
         </header>
         <div class="fc-progress">
@@ -829,12 +829,12 @@ export function createReviewView(root) {
     $('#rv-tally').innerHTML = M.RATING_UI.map(r => `<span class="tg ${r.key}" title="${r.en}｜${r.zh}"><span lang="en">${r.en}</span> ${fmtNum(t[r.key])}</span>`).join('') + (t.skip ? `<span class="tg skip">跳過 ${fmtNum(t.skip)}</span>` : '');
     $('#rv-remaining').textContent = `剩餘 ${fmtNum(t.remaining)} 張`;
     const u = root.querySelector('[data-rv="undo"]');
-    if (u) { u.disabled = !session.stack.length; u.title = session.stack.length ? '復原上一個評價（U）' : '目前沒有可復原的評價'; }
+    if (u) { u.disabled = !session.stack.length; u.title = session.stack.length ? '復原上一個評價(U)' : '目前沒有可復原的評價'; }
   }
   function favBtn(c) {
     const on = store.isSenseFav(c.sid);
     const entryOn = !on && store.isEntryFav(c.eid);
-    const label = on ? '取消收藏此字義（S）' : entryOn ? '整個詞條已收藏；按下另外收藏此字義（S）' : '收藏此字義（S）';
+    const label = on ? '取消收藏此字義(S)' : entryOn ? '整個詞條已收藏；按下另外收藏此字義(S)' : '收藏此字義(S)';
     return `<button type="button" class="icon-btn fav-btn fc-fav${entryOn ? ' partial' : ''}" data-rv="fav" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${icon('star')}</button>`;
   }
   function faceTop(c, side) {
@@ -843,7 +843,7 @@ export function createReviewView(root) {
     return `<div class="fc-face-top">
       <span class="fc-mode-chip rv-q ${c.q}">${esc(Q_LABEL[c.q])}${c.rep ? '・再練一次' : ''}</span>
       ${side === 'back' ? `<span class="rv-meta">${esc(meta)}</span>` : ''}
-      <span class="fc-face-actions">${favBtn(c)}${side === 'front' ? `<button type="button" class="icon-btn fc-speak" data-rv="speak" aria-label="播放發音（P）" title="播放發音（P）" ${speechOK ? '' : 'disabled'}>${icon('sound')}</button>` : ''}</span>
+      <span class="fc-face-actions">${favBtn(c)}${side === 'front' ? `<button type="button" class="icon-btn fc-speak" data-rv="speak" aria-label="播放發音(P)" title="播放發音(P)" ${speechOK ? '' : 'disabled'}>${icon('sound')}</button>` : ''}</span>
     </div>`;
   }
   function facesHTML(c) {
@@ -990,7 +990,7 @@ export function createReviewView(root) {
     speech.speak(wordOf(c.sid), voiceOpts());
   }
 
-  /* 衝刺中（Phase 6：學習計畫的考前總複習）尚未到期的字義選 Hard／Good／Easy＝考前加練（不改排程） */
+  /* 衝刺中(Phase 6：學習計畫的考前總複習)尚未到期的字義選 Hard／Good／Easy＝考前加練(不改排程) */
   function practiceFor(c, rating) {
     if (!session) return false;
     const sprintLike = session.kind === 'sprint' || (session.kind === 'retry' && session.sprintId) || ((session.kind === 'plan' || session.kind === 'retry') && session.practiceNotDue);
@@ -1025,12 +1025,12 @@ export function createReviewView(root) {
     } catch (err) {
       busy = false;
       console.error(err);
-      toast('評價沒有儲存成功，請再試一次（紀錄未被修改）');
+      toast('評價沒有儲存成功，請再試一次(紀錄未被修改)');
       return false;
     }
     if (destroyed) return true;
     if (!res.ok) {
-      // 其他分頁已先評價這個字義（或同一事件重複送出）：略過，不重複寫入
+      // 其他分頁已先評價這個字義(或同一事件重複送出)：略過，不重複寫入
       session.results[c.u] = { r: 'skip', at: now, conflict: true };
       session.stack.push({ t: 'skip', u: c.u, pos: idx });
       session.pos = idx + 1;
@@ -1056,7 +1056,7 @@ export function createReviewView(root) {
     SS.save(session);
     if (!s.hintSeen) { setSrs('hintSeen', true); const h = $('#rv-ghint'); if (h) h.remove(); }
     const lvMsg = res.levelAfter !== res.levelBefore ? `，熟悉度：${LEVELS[res.levelAfter].label}` : '';
-    announce(`${wordOf(c.sid)}：${M.RATING_LABEL[rating]}${practice ? '（考前加練，不改排程）' : st ? `，下次複習 ${T.fmtDue(st.due, now)}` : ''}${lvMsg}`);
+    announce(`${wordOf(c.sid)}：${M.RATING_LABEL[rating]}${practice ? '(考前加練，不改排程)' : st ? `，下次複習 ${T.fmtDue(st.due, now)}` : ''}${lvMsg}`);
     go(rating === 'again' ? 'left' : rating === 'hard' ? 'up' : 'right', opts.swipe);
     return true;
   }
@@ -1116,7 +1116,7 @@ export function createReviewView(root) {
     session.lastActionAt = Date.now();
     SS.save(session);
     busy = false;
-    const msg = u.t === 'skip' ? '已復原：跳過' : `已復原「${u.w}」的評價（排程、熟悉度與紀錄已還原）`;
+    const msg = u.t === 'skip' ? '已復原：跳過' : `已復原「${u.w}」的評價(排程、熟悉度與紀錄已還原)`;
     if (screen !== 'study') enterStudy(); else renderCard({ enter: 'back' });
     toast(msg);
     announce(msg);
@@ -1181,11 +1181,11 @@ export function createReviewView(root) {
       <header class="page-head"><div><p class="hero-eyebrow">智慧複習・本輪完成</p><h1 class="page-title">${esc(session.label || KIND_LABEL[session.kind])}</h1>
         <p class="page-desc">${esc(T.fmtDateTime(session.startedAt))} 開始・有效學習時間 <strong data-k="active">${esc(fmtDuration(session.activeMs))}</strong></p></div></header>
       <div class="stats rv-stats">
-        ${tile('完成字義', fmtNum(uniqSenses.size), `評價 ${fmtNum(t.rated)} 次${practiceN ? `（衝刺加練 ${practiceN}）` : ''}`, 'r-senses')}
+        ${tile('完成字義', fmtNum(uniqSenses.size), `評價 ${fmtNum(t.rated)} 次${practiceN ? `(衝刺加練 ${practiceN})` : ''}`, 'r-senses')}
         ${tile('不重複詞條', fmtNum(uniqEntries.size), '本輪涵蓋的詞條數', 'r-entries')}
         ${tile('新學字義', fmtNum(newN), '第一次學習的字義', 'r-new')}
         ${tile('複習字義', fmtNum(uniqSenses.size - newN), '先前已學過的字義', 'r-review')}
-        ${tile('自評回想成功率', t.rated ? fmtPct(success, t.rated) : '—', 'Hard＋Good＋Easy ÷ 已評價（自己的判斷，不是測驗正確率）', 'r-rate')}
+        ${tile('自評回想成功率', t.rated ? fmtPct(success, t.rated) : '—', 'Hard＋Good＋Easy ÷ 已評價(自己的判斷，不是測驗正確率)', 'r-rate')}
         ${tile('跳過', fmtNum(t.skip), '跳過的卡片排程不變', 'r-skip')}
         ${tile('下一次複習', nextDue ? esc(T.fmtDue(nextDue, now)) : '—', '本輪字義中最早到期的時間', 'r-next')}
         ${tile('今日剩餘複習', fmtNum(c.remaining), c.remaining ? `預估 ${esc(fmtMinutes(c.remaining * c.sec.sec))}` : '今天的任務都完成了', 'r-left')}
@@ -1218,7 +1218,7 @@ export function createReviewView(root) {
       <tbody>${session.cards.map((c, i) => {
         const r = session.results[c.u];
         return `<tr><td>${i + 1}</td><td><span lang="en" class="rv-recent-word">${esc(wordOf(c.sid))}</span> <span class="rv-recent-def">${esc(senseText(c.sid))}</span>${c.rep ? ' <span class="rv-chip ghost">再練一次</span>' : ''}</td>
-          <td>${!r ? '未完成' : r.r === 'skip' ? (r.conflict ? '略過（其他分頁已評價）' : '跳過') : ratingChip(r.r) + (r.practice ? ' <span class="rv-chip ghost">衝刺加練</span>' : '')}</td>
+          <td>${!r ? '未完成' : r.r === 'skip' ? (r.conflict ? '略過(其他分頁已評價)' : '跳過') : ratingChip(r.r) + (r.practice ? ' <span class="rv-chip ghost">衝刺加練</span>' : '')}</td>
           <td class="nowrap">${r && r.lv ? lvPair(r.lv[0], r.lv[1]) : '—'}</td><td class="nowrap">${r && r.due && !r.practice ? esc(T.fmtDue(r.due, now)) : '—'}</td></tr>`;
       }).join('')}</tbody></table></div></section>`;
   }
@@ -1346,7 +1346,7 @@ export function createReviewView(root) {
     const a = e.target.closest('[data-rv]');
     if (!a) {
       const card = e.target.closest('#fc-card');
-      // 拖曳（例如翻面前試著滑動）放開時不視為點擊，避免意外翻面
+      // 拖曳(例如翻面前試著滑動)放開時不視為點擊，避免意外翻面
       const moved = downAt && e.clientX != null && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 12;
       if (card && screen === 'study' && !moved && !e.target.closest('input, label, form, a, button')) flip();
       return;

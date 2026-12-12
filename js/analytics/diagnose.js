@@ -1,7 +1,7 @@
 /* ==========================================================================
-   學習分析：個人弱點診斷（Phase 7）— 純計算，可在 Node 中測試
+   學習分析：個人弱點診斷(Phase 7)— 純計算，可在 Node 中測試
    每一項都只根據本機的真實紀錄與下方 RULE 的明確門檻判斷；資料不足時不產生結論。
-   診斷不受分析頁的「時間範圍」影響（各規則有自己的觀察期間），但會套用年度、大題、詞性、字義類型等篩選。
+   診斷不受分析頁的「時間範圍」影響(各規則有自己的觀察期間)，但會套用級別、詞性、字義類型等篩選。
    規則全文與範例見 docs/ANALYTICS-METRICS.md 第 4 節。
    ========================================================================== */
 import { DAY } from '../srs/time.js';
@@ -11,50 +11,50 @@ import { HIGH_FREQ_YEARS, POS_LABEL } from './facts.js';
 
 export const RULE = Object.freeze({
   recentWrongDays: 14,     // D1 最近反覆答錯：最近 14 天
-  recentWrongMin: 2,       //    答錯（含未作答）2 次以上，且之後尚未重測答對、也沒有標記已改善
-  mismatchLevel: WEAK_RULE.mismatchLevel,        // D2 熟悉度高但測驗偏低：熟悉度 ≥ 大致熟悉（與 Phase 5 錯題本相同）
+  recentWrongMin: 2,       //    答錯(含未作答)2 次以上，且之後尚未重測答對、也沒有標記已改善
+  mismatchLevel: WEAK_RULE.mismatchLevel,        // D2 熟悉度高但測驗偏低：熟悉度 ≥ 大致熟悉(與 Phase 5 錯題本相同)
   mismatchMinN: 2,                               //    且作答 ≥ 2 次正確率 < 60%，或最近一次答錯
   mismatchAccuracy: WEAK_RULE.mismatchAccuracy,
   relapseDays: 30,         // D3 曾熟練但近期再次遺忘：最近 30 天在單字卡評「不會」或智慧複習評 Again，
-  relapseStability: SRS_RULE.masteredStability, //    而當時熟悉度為已熟練，或記憶穩定度已達 21 天（與 Phase 4 相同）
-  highFreqYears: HIGH_FREQ_YEARS,               // D4 歷屆高頻但尚未掌握：詞條出現在 2 個以上年度，字義熟悉度 ≤ 模糊印象
-  highFreqMinLearned: 20,                       //    範圍內已學習 20 個以上字義後才判斷（剛開始學習時不把整份字庫列為弱點）
+  relapseStability: SRS_RULE.masteredStability, //    而當時熟悉度為已熟練，或記憶穩定度已達 21 天(與 Phase 4 相同)
+  highFreqYears: HIGH_FREQ_YEARS,               // D4 歷屆高頻但尚未掌握：詞條出現在 2 個以上學年度，字義熟悉度 ≤ 模糊印象
+  highFreqMinLearned: 20,                       //    範圍內已學習 20 個以上字義後才判斷(剛開始學習時不把整份字庫列為弱點)
   polyStrong: 3,           // D5 多義字中的弱勢字義：同詞條另有字義 ≥ 大致熟悉，此字義為不熟悉／模糊印象，或最近一次測驗答錯
   groupWindowDays: 90,     // D6 較弱的詞性及題型：最近 90 天
-  groupMinN: 20,           //    該組作答 ≥ 20 筆，且正確率比整體低 10 個百分點以上（整體也需 ≥ 20 筆）
+  groupMinN: 20,           //    該組作答 ≥ 20 筆，且正確率比整體低 10 個百分點以上(整體也需 ≥ 20 筆)
   groupGap: 0.10,
   staleDays: SRS_RULE.staleDays, // D7 長時間未複習：已學習、最近 30 天沒有任何學習或測驗紀錄，且沒有尚未到期的複習排程
-  showMax: 30,             // 每項最多列出 30 個字義（全部字義都可直接練習）
+  showMax: 30,             // 每項最多列出 30 個字義(全部字義都可直接練習)
 });
 
 export const DIAG = Object.freeze([
   { key: 'recentWrong', title: '最近反覆答錯', icon: 'x',
-    rule: `最近 ${RULE.recentWrongDays} 天內在測驗中答錯（未作答也算）${RULE.recentWrongMin} 次以上，之後還沒有重測答對，也沒有在錯題本標記已改善。`,
+    rule: `最近 ${RULE.recentWrongDays} 天內在測驗中答錯(未作答也算)${RULE.recentWrongMin} 次以上，之後還沒有重測答對，也沒有在錯題本標記已改善。`,
     actions: ['quiz', 'flashcards', 'plan'] },
   { key: 'mismatch', title: '熟悉度高但測驗正確率偏低', icon: 'target',
-    rule: `熟悉度為「大致熟悉」或「已熟練」，但測驗作答 ${RULE.mismatchMinN} 次以上正確率低於 ${Math.round(RULE.mismatchAccuracy * 100)}%，或最近一次作答答錯（與錯題本的判斷相同）。`,
+    rule: `熟悉度為「大致熟悉」或「已熟練」，但測驗作答 ${RULE.mismatchMinN} 次以上正確率低於 ${Math.round(RULE.mismatchAccuracy * 100)}%，或最近一次作答答錯(與錯題本的判斷相同)。`,
     actions: ['quiz', 'flashcards', 'plan'] },
   { key: 'relapse', title: '曾熟練但近期再次遺忘', icon: 'undo',
     rule: `最近 ${RULE.relapseDays} 天內在單字卡評「不會」或智慧複習評 Again，而評價前熟悉度為「已熟練」或記憶穩定度已達 ${RULE.relapseStability} 天。`,
     actions: ['review', 'flashcards', 'plan'] },
   { key: 'highfreq', title: '歷屆高頻但尚未掌握', icon: 'chart',
-    rule: `詞條在 111～115 學測中出現於 ${RULE.highFreqYears} 個以上年度，但這個字義的熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」。範圍內已學習 ${RULE.highFreqMinLearned} 個以上字義後才會判斷。`,
+    rule: `依歷屆學測對照資料 (建置中)，詞條出現在 ${RULE.highFreqYears} 個以上學年度，但這個字義的熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」。範圍內已學習 ${RULE.highFreqMinLearned} 個以上字義後才會判斷。`,
     actions: ['flashcards', 'quiz', 'plan'] },
   { key: 'polyWeak', title: '多義字中的弱勢字義', icon: 'layers',
-    rule: '同一個詞條已有字義達「大致熟悉」以上，但這個字義仍是「不熟悉」「模糊印象」，或最近一次測驗答錯。（尚未學習的字義不列入）',
+    rule: '同一個詞條已有字義達「大致熟悉」以上，但這個字義仍是「不熟悉」「模糊印象」，或最近一次測驗答錯。(尚未學習的字義不列入)',
     actions: ['flashcards', 'quiz', 'plan'] },
   { key: 'group', title: '作答樣本足夠但表現較弱的詞性及題型', icon: 'filter',
     rule: `最近 ${RULE.groupWindowDays} 天的測驗中，某個詞性或題型作答 ${RULE.groupMinN} 筆以上，且正確率比整體低 ${Math.round(RULE.groupGap * 100)} 個百分點以上。樣本不足時不判斷。`,
     actions: ['quiz', 'flashcards', 'plan'] },
   { key: 'stale', title: '長時間未複習', icon: 'calendar',
-    rule: `已學習過的字義，最近 ${RULE.staleDays} 天沒有任何單字卡、智慧複習、測驗或熟悉度標記紀錄，而且沒有尚未到期的複習排程（已排定在未來複習的字義不算）。`,
+    rule: `已學習過的字義，最近 ${RULE.staleDays} 天沒有任何單字卡、智慧複習、測驗或熟悉度標記紀錄，而且沒有尚未到期的複習排程(已排定在未來複習的字義不算)。`,
     actions: ['review', 'flashcards', 'plan'] },
 ]);
 export const DIAG_BY_KEY = Object.fromEntries(DIAG.map(d => [d.key, d]));
 
 /*
-  ctx：{ dims, level(sid), facts, scope, now, notes（錯題本附註）, state(sid)（智慧複習排程）, typeLabel(key) }
-  回傳 [{ key, title, rule, icon, actions, sids（全部符合的字義，依優先排序）, items（前 showMax 筆，含 detail 說明）, groups?（D6）, count }]
+  ctx：{ dims, level(sid), facts, scope, now, notes(錯題本附註), state(sid)(智慧複習排程), typeLabel(key) }
+  回傳 [{ key, title, rule, icon, actions, sids(全部符合的字義，依優先排序), items(前 showMax 筆，含 detail 說明), groups?(D6), count }]
 */
 export function diagnose(ctx) {
   const { dims, level, facts, scope, now } = ctx;
@@ -95,7 +95,7 @@ export function diagnose(ctx) {
       r.n++; r.at = Math.max(r.at, ev.at); relapse.set(ev.sid, r);
     }
   });
-  relapse.forEach((r, sid) => add('relapse', sid, r.n * 10 + r.at / 1e13, `最近 ${RULE.relapseDays} 天忘記 ${r.n} 次（${r.why}）`));
+  relapse.forEach((r, sid) => add('relapse', sid, r.n * 10 + r.at / 1e13, `最近 ${RULE.relapseDays} 天忘記 ${r.n} 次(${r.why})`));
 
   /* D4、D5、D7：依字義目前狀態 */
   const ents = new Map();
@@ -123,7 +123,7 @@ export function diagnose(ctx) {
     });
   });
 
-  /* D6：作答樣本足夠但表現較弱的詞性及題型（最近 90 天） */
+  /* D6：作答樣本足夠但表現較弱的詞性及題型(最近 90 天) */
   const since6 = now - RULE.groupWindowDays * DAY;
   const all = { n: 0, c: 0 };
   const g = new Map();
@@ -145,7 +145,7 @@ export function diagnose(ctx) {
       if (acc <= overall - RULE.groupGap + 1e-9) groups.push({ key: x.key, kind: x.key.split(':')[0], value: x.key.slice(x.key.indexOf(':') + 1), label: x.label, n: x.n, correct: x.c, accuracy: acc, overall, sids: [...x.wrongSids] });
     });
     groups.sort((a, b) => a.accuracy - b.accuracy);
-    groups.forEach(x => x.sids.forEach(sid => add('group', sid, 1 - x.accuracy, `${x.kind === 'type' ? '題型' : '詞性'}「${x.label}」正確率 ${Math.round(x.accuracy * 100)}%（${x.correct}/${x.n}），整體 ${Math.round(overall * 100)}%`)));
+    groups.forEach(x => x.sids.forEach(sid => add('group', sid, 1 - x.accuracy, `${x.kind === 'type' ? '題型' : '詞性'}「${x.label}」正確率 ${Math.round(x.accuracy * 100)}%(${x.correct}/${x.n})，整體 ${Math.round(overall * 100)}%`)));
   }
 
   return DIAG.map(def => {

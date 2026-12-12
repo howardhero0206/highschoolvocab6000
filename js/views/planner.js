@@ -1,8 +1,8 @@
 /* ==========================================================================
-   學習計畫（Study Planner，Phase 6）
-   分頁：今日任務｜我的計畫｜學習日曆｜弱點推薦；另有計畫詳情（含完成報告）與建立／編輯精靈。
+   學習計畫(Study Planner，Phase 6)
+   分頁：今日任務｜我的計畫｜學習日曆｜弱點推薦；另有計畫詳情(含完成報告)與建立／編輯精靈。
    - 所有數字都由既有學習紀錄即時計算；沒有計畫時只顯示建立入口，不顯示任何假數據。
-   - 計畫的任何操作（建立、編輯、暫停、封存、刪除…）都不會修改熟悉度、作答紀錄、測驗結果或 FSRS 排程。
+   - 計畫的任何操作(建立、編輯、暫停、封存、刪除…)都不會修改熟悉度、作答紀錄、測驗結果或 FSRS 排程。
    ========================================================================== */
 import * as store from '../store.js';
 import * as srs from '../srs/engine.js';
@@ -48,7 +48,7 @@ export function createPlannerView(root) {
   const q = query();
   let tab = TABS.some(t => t.key === q.tab) ? q.tab : 'today';
   let selId = null;            // 今日任務／日曆目前選擇的計畫
-  let calCursor = null;        // 日曆目前顯示的日期（日序號）
+  let calCursor = null;        // 日曆目前顯示的日期(日序號)
   let calSel = q.day && validKey(q.day) ? keyToIdx(q.day) : null;
   let detailId = q.plan || null;
   let showReport = false;
@@ -95,13 +95,13 @@ export function createPlannerView(root) {
       <div class="rv-empty-icon">${icon('calendar')}</div>
       <h2>還沒有學習計畫</h2>
       <p>選一個目標，設定完成日期與每天可用的時間，網站會幫妳把字義分配到每一天，並在每天提醒妳該複習什麼。</p>
-      <ol class="rv-steps"><li><b>選目標</b>：準備學測、完成特定年度、加強弱點…</li><li><b>選範圍與日期</b>：系統即時算出要學的字義數與有效學習日</li><li><b>確認每日學習量</b>：預覽每天的新字義、複習量與預估時間</li></ol>
+      <ol class="rv-steps"><li><b>選目標</b>：準備學測、完成特定級別、加強弱點…</li><li><b>選範圍與日期</b>：系統即時算出要學的字義數與有效學習日</li><li><b>確認每日學習量</b>：預覽每天的新字義、複習量與預估時間</li></ol>
       <div class="pl-goal-quick">${GOALS.map(g => `<a class="pl-goal-link" href="#/planner?new=1&goal=${g.key}">${icon(g.icon)}<span>${esc(g.label)}</span></a>`).join('')}</div>
       <div class="rv-empty-actions">${createBtn()}</div>
     </section>`;
   }
 
-  /* ============================== 提醒（只在網站內顯示） ============================== */
+  /* ============================== 提醒(只在網站內顯示) ============================== */
   function remindersHTML(plan, st) {
     const s = P.getSettings();
     const tk = idxToKey(todayIdx());
@@ -145,7 +145,7 @@ export function createPlannerView(root) {
     }[st.type];
     const otherLive = live.length > 1 ? (() => {
       const g2 = daySummary(st.ctx.act, todayIdx());
-      return `<p class="pl-note" data-global-today>今天全站共學習 ${fmtNum(g2.senses)} 個字義、約 ${fmtMin(g2.minutes)}（同一個字義同時屬於多個計畫時只算一次）。</p>`;
+      return `<p class="pl-note" data-global-today>今天全站共學習 ${fmtNum(g2.senses)} 個字義、約 ${fmtMin(g2.minutes)}(同一個字義同時屬於多個計畫時只算一次)。</p>`;
     })() : '';
     const nextDays = st.projection.days.slice(1);
     return `${planSelector(live, plan)}
@@ -173,7 +173,7 @@ export function createPlannerView(root) {
       </section>
       ${warningsHTML(st.warnings, { scope: plan.id })}
       <section class="section" aria-labelledby="pl-h-tasks">
-        <div class="section-head"><h2 class="section-title" id="pl-h-tasks">今日任務</h2><span class="section-note">${st.totals.target ? `預估還需 ${fmtMin(st.totals.estMin)}（設定每天 ${plan.load.minutes} 分鐘）` : esc(DAY_TYPE_LABEL[st.type])}</span></div>
+        <div class="section-head"><h2 class="section-title" id="pl-h-tasks">今日任務</h2><span class="section-note">${st.totals.target ? `預估還需 ${fmtMin(st.totals.estMin)}(設定每天 ${plan.load.minutes} 分鐘)` : esc(DAY_TYPE_LABEL[st.type])}</span></div>
         <ul class="card pl-tasks" data-pl-tasks>${st.tasks.map(t => taskRow(plan, t, { canStart: plan.status === 'active' })).join('')}</ul>
         <p class="pl-note">任務完成量只計算實際作答：單字卡要評價、智慧複習要評分、測驗要作答；單純開啟頁面、翻看答案或重複點擊不會增加完成量。同一個字義同一天只算一次。</p>
         ${otherLive}
@@ -212,7 +212,7 @@ export function createPlannerView(root) {
     const all = plansAll();
     if (!all.length) return emptyHTML();
     const s = P.getSettings();
-    return `<div class="pl-plans-head">${createBtn()}<span class="section-note">共 ${fmtNum(all.length)} 個計畫（上限 ${MAX_PLANS} 個，含已封存）</span></div>
+    return `<div class="pl-plans-head">${createBtn()}<span class="section-note">共 ${fmtNum(all.length)} 個計畫(上限 ${MAX_PLANS} 個，含已封存)</span></div>
       ${STATUS_GROUPS.map(g => {
         const list = all.filter(p => p.status === g.key);
         if (!list.length) return '';
@@ -241,10 +241,10 @@ export function createPlannerView(root) {
       const got = snap ? snap.tasks.reduce((n, x) => n + Math.min(x.target, Math.max(x.done, ({ review: dd.review.size, new: dd.new.size, errors: dd.errors.size, quiz: dd.quiz })[x.key] || 0)), 0) : null;
       rows.push(`<tr><th scope="row">${esc(fmtIdx(d))}</th><td>${esc(DAY_TYPE_LABEL[type] || '')}</td>
         <td class="num">${tgt ? pctText(got, tgt) : '—'}</td><td class="num">${fmtNum(dd.new.size)}</td><td class="num">${fmtNum(dd.review.size)}</td>
-        <td class="num">${dd.quizAll ? `${fmtNum(dd.quizAll)}（${pctText(dd.quizAllCorrect, dd.quizAll)}）` : '0'}</td><td class="num">${fmtMin(dd.ms / 60000)}</td></tr>`);
+        <td class="num">${dd.quizAll ? `${fmtNum(dd.quizAll)}(${pctText(dd.quizAllCorrect, dd.quizAll)})` : '0'}</td><td class="num">${fmtMin(dd.ms / 60000)}</td></tr>`);
     }
     if (!rows.length) return '<p class="rv-none">計畫開始後，這裡會列出每天的實際完成情況。</p>';
-    return `<div class="table-wrap"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">任務完成</th><th scope="col" class="num">${plan.basis === 'plan' ? '加強' : '新字義'}</th><th scope="col" class="num">複習</th><th scope="col" class="num">測驗（正確率）</th><th scope="col" class="num">有效時間</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+    return `<div class="table-wrap"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">任務完成</th><th scope="col" class="num">${plan.basis === 'plan' ? '加強' : '新字義'}</th><th scope="col" class="num">複習</th><th scope="col" class="num">測驗(正確率)</th><th scope="col" class="num">有效時間</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
       <p class="pl-note">休息日與暫停日不算缺席。過去的日子以當天的任務目標為準，不會被之後的調整改寫。</p>`;
   }
   function finalSection(plan, st) {
@@ -254,10 +254,10 @@ export function createPlannerView(root) {
     const inFinal = todayIdx() >= span.finalStart && todayIdx() <= span.e;
     return `<section class="section" aria-labelledby="pl-h-final"><div class="section-head"><h2 class="section-title" id="pl-h-final">考前總複習</h2><span class="section-note">${esc(fmtIdx(span.finalStart))}～${esc(fmtIdx(span.e))}，共 ${span.finalDays} 天</span></div>
       <div class="card pl-final">
-        <p>期間${plan.finalAllowNew ? '仍會安排剩下的新字義，並' : '不加入新字義，'}每天複習約 ${fmtNum(plan.load.finalPerDay)} 個重點字義（依剩下的天數平均分配）。尚未到期的字義在智慧複習中評為 Hard／Good／Easy 只算考前加練，不會更改長期 FSRS 排程；評為 Again 則照常重新安排。</p>
-        <p class="pl-note">優先順序：學測原題字義、歷屆高頻、尚未熟練、曾經答錯、反覆遺忘、易混淆的多義字、收藏，以及目前回想機率較低的字義。</p>
+        <p>期間${plan.finalAllowNew ? '仍會安排剩下的新字義，並' : '不加入新字義，'}每天複習約 ${fmtNum(plan.load.finalPerDay)} 個重點字義(依剩下的天數平均分配)。尚未到期的字義在智慧複習中評為 Hard／Good／Easy 只算考前加練，不會更改長期 FSRS 排程；評為 Again 則照常重新安排。</p>
+        <p class="pl-note">優先順序：學測一般字義、歷屆高頻、尚未熟練、曾經答錯、反覆遺忘、易混淆的多義字、收藏，以及目前回想機率較低的字義。</p>
         ${cands.length ? `<ol class="pl-final-list">${cands.slice(0, 12).map(x => `<li><span class="pl-fw" lang="en">${esc(wordOf(x.sid))}</span><span class="pl-why">${x.why.map(w => `<span class="badge">${esc(w)}</span>`).join('')}</span></li>`).join('')}</ol>
-          <p class="pl-note">目前共有 ${fmtNum(cands.length)} 個重點字義（以上是前 12 個；清單會依最新紀錄更新）。</p>
+          <p class="pl-note">目前共有 ${fmtNum(cands.length)} 個重點字義(以上是前 12 個；清單會依最新紀錄更新)。</p>
           <div class="pl-acts">${inFinal ? '' : `<button type="button" class="btn sm" data-pl-act="practice-final" data-id="${plan.id}">${icon('refresh')}先練習前 30 個重點</button>`}</div>` : '<p class="pl-note">目前沒有需要列入重點的字義。</p>'}
       </div></section>`;
   }
@@ -268,8 +268,8 @@ export function createPlannerView(root) {
     const pauses = l.pauses.map(p => `${fmtKey(p.from)}～${p.to ? fmtKey(p.to) : '恢復前'}`);
     const tasks = Object.keys(plan.tasks).filter(k => plan.tasks[k]).map(k => taskLabel(k, plan.basis, true));
     return `<dl class="pl-dl">
-      <dt>期間</dt><dd>${esc(fmtKey(plan.dates.start, { year: true }))}～${esc(fmtKey(plan.dates.end, { year: true }))}（${span.total} 天${span.finalDays ? `，含考前總複習 ${span.finalDays} 天` : ''}）</dd>
-      ${plan.dates.examDate ? `<dt>考試日期</dt><dd>${esc(fmtKey(plan.dates.examDate, { year: true }))}${plan.dates.examId && examById(plan.dates.examId) ? `（${esc(examById(plan.dates.examId).source)}）` : '（自訂）'}</dd>` : ''}
+      <dt>期間</dt><dd>${esc(fmtKey(plan.dates.start, { year: true }))}～${esc(fmtKey(plan.dates.end, { year: true }))}(${span.total} 天${span.finalDays ? `，含考前總複習 ${span.finalDays} 天` : ''})</dd>
+      ${plan.dates.examDate ? `<dt>考試日期</dt><dd>${esc(fmtKey(plan.dates.examDate, { year: true }))}${plan.dates.examId && examById(plan.dates.examId) ? `(${esc(examById(plan.dates.examId).source)})` : '(自訂)'}</dd>` : ''}
       <dt>每天時間</dt><dd>${l.minutes} 分鐘</dd>
       <dt>每日上限</dt><dd>${plan.basis === 'plan' ? '加強' : '新字義'} ${l.newPerDay}・複習 ${l.reviewCap || '不限'}・測驗 ${l.quizPerDay} 題・錯題 ${l.errorsPerDay}・原題／多義字／收藏 ${l.focusPerDay}・考前重點 ${l.finalPerDay}</dd>
       <dt>每週學習日</dt><dd>${l.weekdays.length === 7 ? '每天' : [1, 2, 3, 4, 5, 6, 0].filter(w => l.weekdays.includes(w)).map(w => '星期' + WEEKDAY_LABEL[w]).join('、')}</dd>
@@ -277,8 +277,8 @@ export function createPlannerView(root) {
       <dt>暫停期間</dt><dd>${pauses.length ? pauses.map(esc).join('、') : '沒有'}</dd>
       <dt>每日任務</dt><dd>${tasks.map(esc).join('、')}</dd>
       <dt>學習方式</dt><dd>${esc((VIA.find(v => v.key === plan.via) || {}).label || '')}</dd>
-      <dt>優先順序</dt><dd>${[plan.priority.original && '原題字義', plan.priority.highFreq && '歷屆高頻', plan.priority.weak && '不熟悉／反覆遺忘'].filter(Boolean).join('、') || '依學測題目順序'}</dd>
-      <dt>進度調整</dt><dd>${plan.rebalance === 'auto' ? '自動重新分配' : '維持原計畫（固定每日量）'}</dd>
+      <dt>優先順序</dt><dd>${[plan.priority.original && '一般字義', plan.priority.highFreq && '歷屆高頻', plan.priority.weak && '不熟悉／反覆遺忘'].filter(Boolean).join('、') || '依學測題目順序'}</dd>
+      <dt>進度調整</dt><dd>${plan.rebalance === 'auto' ? '自動重新分配' : '維持原計畫(固定每日量)'}</dd>
     </dl>`;
   }
   function reportCtx(now) {
@@ -299,12 +299,12 @@ export function createPlannerView(root) {
           <div class="pl-kv"><span class="pl-k">已熟練</span><b>${fmtNum(r.mastered)}</b><span class="pl-kf">大致熟悉 ${fmtNum(r.familiar)}</span></div>
           <div class="pl-kv"><span class="pl-k">累計複習</span><b>${fmtNum(r.reviews.srs + r.reviews.flashcards)} 次</b><span class="pl-kf">智慧複習 ${fmtNum(r.reviews.srs)}・單字卡 ${fmtNum(r.reviews.flashcards)}</span></div>
         </div>
-        <h3 class="pl-sub">熟悉度變化（自評）</h3>
+        <h3 class="pl-sub">熟悉度變化(自評)</h3>
         <p class="pl-lv-row"><span class="muted">建立時</span>${lv(r.levels.baseline)}</p>
         <p class="pl-lv-row"><span class="muted">現在</span>${lv(r.levels.now)}</p>
-        <p class="pl-note">進步 ${fmtNum(r.levels.up)} 個字義、退步 ${fmtNum(r.levels.down)} 個字義（與建立計畫時比較）。</p>
-        <h3 class="pl-sub">測驗正確率（與自評分開計算）</h3>
-        <p>計畫前 <b>${pct(r.quiz.before)}</b> → 計畫期間 <b>${pct(r.quiz.during)}</b>（前半 ${pct(r.quiz.firstHalf)}、後半 ${pct(r.quiz.secondHalf)}；作答 ${fmtNum(r.quiz.answered)} 題）</p>
+        <p class="pl-note">進步 ${fmtNum(r.levels.up)} 個字義、退步 ${fmtNum(r.levels.down)} 個字義(與建立計畫時比較)。</p>
+        <h3 class="pl-sub">測驗正確率(與自評分開計算)</h3>
+        <p>計畫前 <b>${pct(r.quiz.before)}</b> → 計畫期間 <b>${pct(r.quiz.during)}</b>(前半 ${pct(r.quiz.firstHalf)}、後半 ${pct(r.quiz.secondHalf)}；作答 ${fmtNum(r.quiz.answered)} 題)</p>
         <h3 class="pl-sub">錯題改善</h3>
         <p>計畫前答錯過 ${fmtNum(r.errors.before)} 個字義，其中 ${fmtNum(r.errors.improved)} 個已不在錯題本的待加強清單；計畫期間新出現 ${fmtNum(r.errors.newDuring)} 個錯題；目前待加強 ${fmtNum(r.errors.active)} 個。</p>
         <h3 class="pl-sub">仍需加強的字義</h3>
@@ -315,8 +315,8 @@ export function createPlannerView(root) {
           <a class="btn sm primary" href="#/planner?new=1">${icon('calendar')}建立下一個計畫</a>
           <a class="btn sm" href="#/review">${icon('refresh')}繼續智慧複習</a>
           ${r.stillWeak.length ? `<button type="button" class="btn sm" data-pl-act="weak-plan" data-id="${plan.id}">${icon('target')}加強仍需加強的字義</button>` : ''}
-          <button type="button" class="btn sm" data-pl-act="export-md" data-id="${plan.id}">${icon('download')}匯出報告（Markdown）</button>
-          <button type="button" class="btn sm" data-pl-act="export-json" data-id="${plan.id}">${icon('download')}匯出報告（JSON）</button>
+          <button type="button" class="btn sm" data-pl-act="export-md" data-id="${plan.id}">${icon('download')}匯出報告(Markdown)</button>
+          <button type="button" class="btn sm" data-pl-act="export-json" data-id="${plan.id}">${icon('download')}匯出報告(JSON)</button>
         </div>
         <p class="pl-note">報告只在妳的瀏覽器中計算與下載，不會上傳到任何地方。</p>
       </div></section>`;
@@ -353,7 +353,7 @@ export function createPlannerView(root) {
           <div class="pl-kv"><span class="pl-k">預計完成第一輪</span><b>${c.remaining === 0 ? '已完成' : st.projection.projectedFinish != null ? esc(fmtIdx(st.projection.projectedFinish, { year: true })) : '—'}</b></div>
         </div>
         ${ladderHTML(c, plan.basis)}
-        <p class="pl-note">進度階段互斥：已熟練（4）＞大致熟悉（3）＞${esc(ladderLabel('round', plan.basis))}＞${esc(ladderLabel('touched', plan.basis))}＞${esc(ladderLabel('untouched', plan.basis))}。完成第一輪只代表學過一次，不代表已熟練；已熟練只能透過智慧複習的穩定紀錄或妳手動標記。</p>
+        <p class="pl-note">進度階段互斥：已熟練(4)＞大致熟悉(3)＞${esc(ladderLabel('round', plan.basis))}＞${esc(ladderLabel('touched', plan.basis))}＞${esc(ladderLabel('untouched', plan.basis))}。完成第一輪只代表學過一次，不代表已熟練；已熟練只能透過智慧複習的穩定紀錄或妳手動標記。</p>
         ${st.sc.missing ? `<p class="pl-note">有 ${fmtNum(st.sc.missing)} 個字義不在目前的字庫中，已略過。</p>` : ''}
       </section>
       ${live ? warningsHTML(st.warnings, { scope: plan.id }) : ''}
@@ -366,18 +366,18 @@ export function createPlannerView(root) {
       ${showReport || plan.status === 'completed' ? reportHTML(plan, st) : `<section class="section"><button type="button" class="btn" data-pl-act="show-report" data-id="${plan.id}">${icon('chart')}查看目前的計畫報告</button></section>`}
       <section class="section" aria-labelledby="pl-h-set"><div class="section-head"><h2 class="section-title" id="pl-h-set">計畫設定</h2></div><div class="card">${settingsSummary(plan)}</div></section>
       <details class="card pl-rules"><summary>每日學習量是怎麼算的？</summary>${rulesHTML()}</details>
-      <details class="card pl-rules"><summary>計畫修改紀錄（${fmtNum(plan.history.length)}）</summary>
+      <details class="card pl-rules"><summary>計畫修改紀錄(${fmtNum(plan.history.length)})</summary>
         <ol class="pl-hist">${plan.history.slice().reverse().map(h => `<li><span class="muted">${esc(fmtTime(h.at))}</span> ${esc(h.note || h.type)}</li>`).join('') || '<li class="muted">沒有紀錄</li>'}</ol></details>`;
   }
   function rulesHTML() {
     return `<ol class="pl-rule-list">
-      <li><b>剩餘字義</b>：範圍內還沒完成這一輪的字義（新字義型：曾以單字卡評價、在智慧複習評分或在字庫標記熟悉度就算完成第一輪；加強型：計畫開始後再練習一次）。</li>
+      <li><b>剩餘字義</b>：範圍內還沒完成這一輪的字義(新字義型：曾以單字卡評價、在智慧複習評分或在字庫標記熟悉度就算完成第一輪；加強型：計畫開始後再練習一次)。</li>
       <li><b>有效學習日</b>：從今天到學習期最後一天，扣除休息日、暫停日與考前總複習期。</li>
-      <li><b>每日新字義</b>：今天開始時的剩餘字義 ÷ 剩餘有效學習日（無條件進位），不超過妳設定的上限；自動重新分配時，若到期複習較多，會先保留複習時間，並避免比前一個學習日暴增（最多約 1.25 倍＋3 個）。</li>
+      <li><b>每日新字義</b>：今天開始時的剩餘字義 ÷ 剩餘有效學習日(無條件進位)，不超過妳設定的上限；自動重新分配時，若到期複習較多，會先保留複習時間，並避免比前一個學習日暴增(最多約 1.25 倍＋3 個)。</li>
       <li><b>複習負擔</b>：以和智慧複習相同的 FSRS 參數，模擬已排程字義的到期日與新字義衍生的複習；休息日沒做的複習順延到下一個學習日。這只是估算，不會更改任何排程。</li>
-      <li><b>落後時</b>：清楚標示預計完成日，並提供提高每日量、延後日期、縮短考前總複習、只學原題字義等選項；計畫不會自己縮小目標，也不會把任何字義標成已熟練。</li>
-      <li><b>完成量</b>：只計算實際作答；同一個字義同一天只算進一個任務（新字義 → 智慧複習 → 錯題 → 測驗 → 考前重點 → 原題 → 多義字 → 收藏）。</li>
-      <li><b>時間</b>：每次作答最多計 2 分鐘（排除離開、切到背景的時間）；新使用者先用初始估算值，累積紀錄後逐步改用妳的實際速度。</li>
+      <li><b>落後時</b>：清楚標示預計完成日，並提供提高每日量、延後日期、縮短考前總複習、只學一般字義等選項；計畫不會自己縮小目標，也不會把任何字義標成已熟練。</li>
+      <li><b>完成量</b>：只計算實際作答；同一個字義同一天只算進一個任務(新字義 → 智慧複習 → 錯題 → 測驗 → 考前重點 → 原題 → 多義字 → 收藏)。</li>
+      <li><b>時間</b>：每次作答最多計 2 分鐘(排除離開、切到背景的時間)；新使用者先用初始估算值，累積紀錄後逐步改用妳的實際速度。</li>
     </ol>`;
   }
 
@@ -461,7 +461,7 @@ export function createPlannerView(root) {
     const inPlan = !['before', 'after'].includes(x.type);
     const span = st.sc.span;
     let main = '';
-    if (!inPlan) main = `<p>這天不在計畫期間（${esc(fmtKey(plan.dates.start))}～${esc(fmtKey(plan.dates.end))}）內。</p>`;
+    if (!inPlan) main = `<p>這天不在計畫期間(${esc(fmtKey(plan.dates.start))}～${esc(fmtKey(plan.dates.end))})內。</p>`;
     else if (x.when === 'future') {
       const r = x.plan;
       main = x.type === 'study' || x.type === 'final'
@@ -469,9 +469,9 @@ export function createPlannerView(root) {
         : `<p>${esc(DAY_TYPE_LABEL[x.type])}：不安排任務。</p>`;
     } else {
       const tasks = x.tasks;
-      main = tasks && tasks.length ? `<ul class="pl-day-tasks">${tasks.map(tk => `<li><span>${esc(taskLabel(tk.key, plan.basis, true))}</span><span>${fmtNum(Math.min(tk.done, tk.target))} / ${fmtNum(tk.target)}${tk.done > tk.target ? `（另加練 ${fmtNum(tk.done - tk.target)}）` : ''}</span></li>`).join('')}</ul>`
-        : x.type === 'study' || x.type === 'final' ? '<p>這天沒有開啟網站，所以沒有任務紀錄（不會被補上或改寫）。下面是當天實際的學習紀錄。</p>' : `<p>${esc(DAY_TYPE_LABEL[x.type])}：沒有安排任務，不算缺席。</p>`;
-      if (x.dd) main += `<p>本計畫範圍：${plan.basis === 'plan' ? '加強' : '新學'} ${fmtNum(x.dd.new.size)} 個、複習 ${fmtNum(x.dd.review.size)} 個、測驗 ${fmtNum(x.dd.quizAll)} 題${x.dd.quizAll ? `（正確率 ${pctText(x.dd.quizAllCorrect, x.dd.quizAll)}）` : ''}、有效時間約 ${fmtMin(x.dd.ms / 60000)}。</p>`;
+      main = tasks && tasks.length ? `<ul class="pl-day-tasks">${tasks.map(tk => `<li><span>${esc(taskLabel(tk.key, plan.basis, true))}</span><span>${fmtNum(Math.min(tk.done, tk.target))} / ${fmtNum(tk.target)}${tk.done > tk.target ? `(另加練 ${fmtNum(tk.done - tk.target)})` : ''}</span></li>`).join('')}</ul>`
+        : x.type === 'study' || x.type === 'final' ? '<p>這天沒有開啟網站，所以沒有任務紀錄(不會被補上或改寫)。下面是當天實際的學習紀錄。</p>' : `<p>${esc(DAY_TYPE_LABEL[x.type])}：沒有安排任務，不算缺席。</p>`;
+      if (x.dd) main += `<p>本計畫範圍：${plan.basis === 'plan' ? '加強' : '新學'} ${fmtNum(x.dd.new.size)} 個、複習 ${fmtNum(x.dd.review.size)} 個、測驗 ${fmtNum(x.dd.quizAll)} 題${x.dd.quizAll ? `(正確率 ${pctText(x.dd.quizAllCorrect, x.dd.quizAll)})` : ''}、有效時間約 ${fmtMin(x.dd.ms / 60000)}。</p>`;
     }
     const pause = plan.load.pauses.find(p => keyToIdx(p.from) <= i && (p.to == null || keyToIdx(p.to) >= i));
     const editable = inPlan && i > t && (plan.status === 'active' || plan.status === 'paused') && i <= span.e;
@@ -480,9 +480,9 @@ export function createPlannerView(root) {
     return `<section class="card pl-day-detail" data-pl-daydetail="${k}" aria-labelledby="pl-dd-h">
       <div class="pl-dd-head"><h3 id="pl-dd-h" tabindex="-1">${esc(fmtIdx(i, { year: true }))}</h3>${dayTypeBadge(x.type)}<span class="pl-dd-when">${x.when === 'past' ? '實際紀錄' : x.when === 'today' ? '今天' : '預估'}</span></div>
       ${main}
-      <p class="pl-note">全站當天：學習 ${fmtNum(g.senses)} 個字義、單字卡 ${fmtNum(g.flashcards)} 次、智慧複習 ${fmtNum(g.reviews)} 次、測驗 ${fmtNum(g.quiz)} 題${g.quiz ? `（答對 ${fmtNum(g.quizCorrect)}）` : ''}、約 ${fmtMin(g.minutes)}（跨計畫不重複計算）。</p>
+      <p class="pl-note">全站當天：學習 ${fmtNum(g.senses)} 個字義、單字卡 ${fmtNum(g.flashcards)} 次、智慧複習 ${fmtNum(g.reviews)} 次、測驗 ${fmtNum(g.quiz)} 題${g.quiz ? `(答對 ${fmtNum(g.quizCorrect)})` : ''}、約 ${fmtMin(g.minutes)}(跨計畫不重複計算)。</p>
       ${editable ? `<div class="pl-acts">
-        ${pause && !singlePause ? `<span class="pl-note">這天屬於暫停期間（${esc(fmtKey(pause.from))}～${pause.to ? esc(fmtKey(pause.to)) : '恢復前'}），可在「編輯計畫」中修改。</span>`
+        ${pause && !singlePause ? `<span class="pl-note">這天屬於暫停期間(${esc(fmtKey(pause.from))}～${pause.to ? esc(fmtKey(pause.to)) : '恢復前'})，可在「編輯計畫」中修改。</span>`
           : singlePause ? `<button type="button" class="btn sm" data-pl-act="unpause-day" data-id="${plan.id}" data-day="${k}">${icon('play')}取消這天的暫停</button>`
           : `<button type="button" class="btn sm" data-pl-act="${isRest ? 'unrest-day' : 'rest-day'}" data-id="${plan.id}" data-day="${k}">${icon('calendar')}${isRest ? '取消休息日' : '設為休息日'}</button>
              ${!isRest && plan.load.weekdays.includes(weekdayOf(i)) ? `<button type="button" class="btn sm" data-pl-act="pause-day" data-id="${plan.id}" data-day="${k}">${icon('pause')}這天暫停</button>` : ''}`}
@@ -507,10 +507,10 @@ export function createPlannerView(root) {
               <button type="button" class="btn sm" data-pl-act="weak-quiz" data-key="${l.key}">${icon('target')}測驗</button></div>` : '<p class="muted">目前沒有符合的字義。</p>'}
         </article>`;
     return `<p class="pl-lead">依妳真實的作答、複習與測驗紀錄找出需要加強的字義。每個清單都附上判斷規則；可以直接練習，或建立一個加強計畫。</p>
-      <div class="notice">${icon('info', 'icon-sm')}<span>自評熟悉度（字庫、單字卡、智慧複習）與測驗正確率分開計算、分開保存；一次四選一答對不代表已經熟練，測驗結果也不會自動改變熟悉度。</span></div>
-      ${!any ? `<section class="card rv-empty" data-weak-empty><div class="rv-empty-icon">${icon('target')}</div><h2>還沒有足夠的作答紀錄</h2><p>完成一些單字卡、智慧複習或自我測驗後，這裡會依實際紀錄推薦需要加強的字義（最近答錯、反覆遺忘、熟悉度與測驗不一致…）。</p>
+      <div class="notice">${icon('info', 'icon-sm')}<span>自評熟悉度(字庫、單字卡、智慧複習)與測驗正確率分開計算、分開保存；一次四選一答對不代表已經熟練，測驗結果也不會自動改變熟悉度。</span></div>
+      ${!any ? `<section class="card rv-empty" data-weak-empty><div class="rv-empty-icon">${icon('target')}</div><h2>還沒有足夠的作答紀錄</h2><p>完成一些單字卡、智慧複習或自我測驗後，這裡會依實際紀錄推薦需要加強的字義(最近答錯、反覆遺忘、熟悉度與測驗不一致…)。</p>
         <div class="rv-empty-actions"><a class="btn primary" href="#/flashcards">開始單字卡</a><a class="btn" href="#/quiz">自我測驗</a></div></section>` : ''}
-      ${shown.length ? `${!any ? '<p class="pl-note">以下清單只依字庫的出現年度與妳目前的熟悉度判斷：</p>' : ''}<div class="pl-weak-grid">${shown.map(card).join('')}</div>` : ''}`;
+      ${shown.length ? `${!any ? '<p class="pl-note">以下清單只依歷屆學測對照資料與妳目前的熟悉度判斷：</p>' : ''}<div class="pl-weak-grid">${shown.map(card).join('')}</div>` : ''}`;
   }
 
   /* ============================== 繪製 ============================== */
@@ -525,7 +525,7 @@ export function createPlannerView(root) {
       return;
     }
     const body = tab === 'today' ? todayHTML() : tab === 'plans' ? plansHTML() : tab === 'calendar' ? calendarHTML() : weakHTML();
-    const skew = E.clockSkew() ? `<div class="notice pl-warn warn">${icon('info', 'icon-sm')}<span>裝置時間似乎比最近一次的紀錄還早（可能被調整過）。計畫會以目前的裝置時間計算，已存在的紀錄不會被改寫；請確認裝置的日期與時間設定正確。</span></div>` : '';
+    const skew = E.clockSkew() ? `<div class="notice pl-warn warn">${icon('info', 'icon-sm')}<span>裝置時間似乎比最近一次的紀錄還早(可能被調整過)。計畫會以目前的裝置時間計算，已存在的紀錄不會被改寫；請確認裝置的日期與時間設定正確。</span></div>` : '';
     root.innerHTML = `<div class="view pl-view" data-pl-tab="${tab}">
       ${header(plansAll().length && tab !== 'plans' ? `<div class="hero-actions">${createBtn('btn')}</div>` : '')}
       ${tabsHTML()}${skew}
@@ -555,7 +555,7 @@ export function createPlannerView(root) {
         case 'primary': P.setSetting('primaryId', plan.id); toast(`已將「${plan.name}」設為主要計畫`); rerender(); break;
         case 'pause': {
           const pauses = plan.load.pauses.concat([{ from: tk, to: null, auto: true }]);
-          const r = await save({ ...plan, status: 'paused', pausedAt: Date.now(), load: { ...plan.load, pauses } }, 'pause', `暫停計畫（${tk} 起）`, plan.rev);
+          const r = await save({ ...plan, status: 'paused', pausedAt: Date.now(), load: { ...plan.load, pauses } }, 'pause', `暫停計畫(${tk} 起)`, plan.rev);
           if (r) toast('已暫停計畫；暫停期間不安排任務'); break;
         }
         case 'resume': {
@@ -583,7 +583,7 @@ export function createPlannerView(root) {
           const s = keyToIdx(plan.dates.start), e = keyToIdx(plan.dates.end);
           const ns = Math.max(s, todayIdx());
           const ne = Math.max(e, ns + Math.max(0, e - s));
-          let copy = sanitizePlan({ ...plan, id: newPlanId(now), rev: 0, name: `${plan.name}（副本）`.slice(0, 40), status: 'active', statusBefore: null, pausedAt: null, completedAt: null, archivedAt: null, completion: null,
+          let copy = sanitizePlan({ ...plan, id: newPlanId(now), rev: 0, name: `${plan.name}(副本)`.slice(0, 40), status: 'active', statusBefore: null, pausedAt: null, completedAt: null, archivedAt: null, completion: null,
             dates: { ...plan.dates, start: idxToKey(ns), end: idxToKey(ne) }, load: { ...plan.load, pauses: plan.load.pauses.filter(p => !p.auto && keyToIdx(p.from) >= todayIdx()), restDays: plan.load.restDays.filter(k2 => keyToIdx(k2) >= todayIdx()) },
             baseline: baselineOf(plan.senseIds, store.getSenseLevel, now), createdAt: now, updatedAt: now, history: [] });
           if (!copy) { toast('無法複製這個計畫'); break; }
@@ -596,7 +596,7 @@ export function createPlannerView(root) {
           const ok = await modal({ title: `刪除「${plan.name}」？`, html: '<p>只會刪除這個計畫的設定與每日任務紀錄。<b>字義熟悉度、FSRS 排程、測驗結果、錯題本與所有歷史紀錄都會完整保留</b>，不受影響。</p><p>刪除後無法復原；如果只是暫時不用，可以改用「封存」。</p>', actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '刪除計畫', kind: 'danger-solid', value: true }] });
           if (!ok) break;
           await P.deletePlan(plan.id);
-          toast('已刪除計畫（學習紀錄都保留）');
+          toast('已刪除計畫(學習紀錄都保留)');
           if (detailId) { location.hash = '#/planner?tab=plans'; return; }
           rerender();
           break;
@@ -605,7 +605,7 @@ export function createPlannerView(root) {
         case 'export-md': case 'export-json': {
           const st = E.statusOf(plan);
           const r = planReport(plan, st, reportCtx(Date.now()));
-          const name = `gsat-vocab-plan-report-${plan.id}-${dayKey(Date.now())}`;
+          const name = `vocab6000-plan-report-${plan.id}-${dayKey(Date.now())}`;
           if (action === 'export-json') downloadJSON(r, name + '.json');
           else {
             const blob = new Blob([reportMarkdown(r, wordOf)], { type: 'text/markdown;charset=utf-8' });
@@ -654,7 +654,7 @@ export function createPlannerView(root) {
   /* ============================== 事件 ============================== */
   function onClick(e) {
     const full = e.target.closest('[data-pl-full]');
-    if (full) { e.preventDefault(); toast(`計畫數量已達上限（${MAX_PLANS} 個），請先刪除不需要的計畫`); return; }
+    if (full) { e.preventDefault(); toast(`計畫數量已達上限(${MAX_PLANS} 個)，請先刪除不需要的計畫`); return; }
     const tb = e.target.closest('[data-pl-tab]');
     if (tb && tb.tagName === 'BUTTON') { tab = tb.dataset.plTab; setHash('#/planner' + (tab !== 'today' ? `?tab=${tab}` : '')); render(); const b = root.querySelector(`#pl-tab-${tab}`); if (b) b.focus(); return; }
     const task = e.target.closest('[data-pl-task]');
@@ -724,7 +724,7 @@ export function createPlannerView(root) {
       opts.plan = plan; opts.step = q.step; opts.openAdvanced = q.step === 4;
       if (q.fix) opts.fix = { act: q.fix, value: q.value };
     } else {
-      if (plansAll().length >= MAX_PLANS) { toast(`計畫數量已達上限（${MAX_PLANS} 個），請先刪除不需要的計畫`); location.hash = '#/planner?tab=plans'; return; }
+      if (plansAll().length >= MAX_PLANS) { toast(`計畫數量已達上限(${MAX_PLANS} 個)，請先刪除不需要的計畫`); location.hash = '#/planner?tab=plans'; return; }
       opts.preset = { goal: GOAL_BY_KEY[q.goal] ? q.goal : null, weakKey: WEAK_LISTS.some(l => l.key === q.weak) ? q.weak : null, listId: q.list && qstore.getLists().some(l => l.id === q.list) ? q.list : null, wordListKey: q.wlist || null };
     }
     wizard = createWizard(root, opts);

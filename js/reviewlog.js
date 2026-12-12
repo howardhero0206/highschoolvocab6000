@@ -1,26 +1,27 @@
 /* ==========================================================================
-   作答紀錄（Phase 3 起）：每一次「正式評價」一筆，供 Phase 4 智慧間隔複習使用。
-   - Phase 4：同一個資料表也存智慧複習的評價（source:'srs'，Again／Hard／Good／Easy），
-     每筆都有穩定的 logId，匯入合併時以 logId 去除重複；排程狀態由這些事件重建（見 js/srs/model.js）。
-   - 主要儲存：IndexedDB `gsat-vocabulary-lab` 的 `reviewLogs`（Phase 2 預留的資料表，不需升級資料庫版本）。
-   - 瀏覽器無法使用 IndexedDB 時，改存 localStorage `gsatVocabLab.reviewLogs.v1`（保留最近 3,000 筆）。
-   - 只記錄正式評價（不會／不確定／會／手動標記已熟練）；翻卡、跳過、上一張、單純瀏覽都不寫入這裡。
-   - 主觀熟悉度（senseStates.level）、正式作答表現（本檔）與未來的複習排程（reviewStates）三者分開管理。
+   作答紀錄(Phase 3 起)：每一次「正式評價」一筆，供 Phase 4 智慧間隔複習使用。
+   - Phase 4：同一個資料表也存智慧複習的評價(source:'srs'，Again／Hard／Good／Easy)，
+     每筆都有穩定的 logId，匯入合併時以 logId 去除重複；排程狀態由這些事件重建(見 js/srs/model.js)。
+   - 主要儲存：IndexedDB `vocab6000-lab` 的 `reviewLogs`(Phase 2 預留的資料表，不需升級資料庫版本)。
+   - 瀏覽器無法使用 IndexedDB 時，改存 localStorage `vocab6000Lab.reviewLogs.v1`(保留最近 3,000 筆)。
+   - 只記錄正式評價(不會／不確定／會／手動標記已熟練)；翻卡、跳過、上一張、單純瀏覽都不寫入這裡。
+   - 主觀熟悉度(senseStates.level)、正式作答表現(本檔)與未來的複習排程(reviewStates)三者分開管理。
    - 單字卡的「復原」會刪除對應的紀錄，確保作答紀錄與熟悉度一致。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from './ids.js';
 import { getDB, getStatus, lsGet, lsSet, LS_PREFIX } from './store.js';
 
 export const LOG_STORE = 'reviewLogs';
 export const LS_LOGS = LS_PREFIX + 'reviewLogs.v1';
-export const LOG_VERSION = 1;        // 單字卡紀錄（source:'flashcards'）
-export const SRS_LOG_VERSION = 2;    // 智慧複習紀錄（source:'srs'，Phase 4）
+export const LOG_VERSION = 1;        // 單字卡紀錄(source:'flashcards')
+export const SRS_LOG_VERSION = 2;    // 智慧複習紀錄(source:'srs'，Phase 4)
 const LS_MAX = 3000;
 export const RATINGS = ['again', 'hard', 'good', 'mastered'];
 export const SRS_RATINGS = ['again', 'hard', 'good', 'easy'];
 export const RATING_LABELS = { again: '不會', hard: '不確定', good: '會', mastered: '已熟練', skip: '跳過' };
 export const SOURCES = ['flashcards', 'srs'];
 const SRS_QUEUES = ['new', 'learning', 'review', 'relearning'];
-const SENSE_ID_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
+const SENSE_ID_RE = SENSE_RE;
 const LOG_ID_RE = /^[A-Za-z0-9._:-]{3,80}$/;
 
 const listeners = new Set();
@@ -45,7 +46,7 @@ function tx(mode, fn) {
   });
 }
 
-/* 正規化一筆紀錄（匯入時也會使用）；不合格回傳 null */
+/* 正規化一筆紀錄(匯入時也會使用)；不合格回傳 null */
 export function cleanLog(r) {
   if (!r || typeof r !== 'object') return null;
   if (typeof r.logId !== 'string' || !LOG_ID_RE.test(r.logId)) return null;
@@ -63,7 +64,7 @@ export function cleanLog(r) {
     at,
     source: srs ? 'srs' : 'flashcards',
     senseId: r.senseId,
-    entryId: typeof r.entryId === 'string' && /^E\d+$/.test(r.entryId) ? r.entryId : '',
+    entryId: typeof r.entryId === 'string' && isEntryId(r.entryId) ? r.entryId : '',
     rating: r.rating,
     grade: { again: 1, hard: 2, good: 3, mastered: 4, easy: 4 }[r.rating],
     levelBefore: lv(r.levelBefore),
@@ -79,7 +80,7 @@ export function cleanLog(r) {
   if (r.typed !== undefined && r.typed !== null) out.typed = String(r.typed).slice(0, 120);
   if (typeof r.correct === 'boolean') out.correct = r.correct;
   if (srs) {
-    // Phase 4 智慧複習：評價前的佇列、是否為衝刺加練、排程前後（供稽核；排程本身由事件重播得到）
+    // Phase 4 智慧複習：評價前的佇列、是否為衝刺加練、排程前後(供稽核；排程本身由事件重播得到)
     out.queue = SRS_QUEUES.includes(r.queue) ? r.queue : 'new';
     out.practice = !!r.practice;
     out.sprint = !!r.sprint;
@@ -139,7 +140,7 @@ export async function all() {
     try { out = await tx('readonly', st => st.getAll()); }
     catch (e) { out = []; }
   }
-  // 以 IndexedDB 為主；若曾在無法使用 IndexedDB 時存到 localStorage，一併納入（以 logId 去重）
+  // 以 IndexedDB 為主；若曾在無法使用 IndexedDB 時存到 localStorage，一併納入(以 logId 去重)
   const seen = new Set(out.map(r => r.logId));
   lsLogs().forEach(r => { if (!seen.has(r.logId)) out.push(r); });
   return out.map(cleanLog).filter(Boolean).sort((a, b) => a.at - b.at);
@@ -160,7 +161,7 @@ export async function clearAll() {
   notify('clear');
 }
 
-/* 匯入檔中的 reviewLogs（選用欄位）；回傳 { logs, invalid } */
+/* 匯入檔中的 reviewLogs(選用欄位)；回傳 { logs, invalid } */
 export function parseLogs(arr) {
   if (arr === undefined || arr === null) return { logs: [], invalid: 0, present: false };
   if (!Array.isArray(arr)) return { logs: [], invalid: 1, present: true };
@@ -170,7 +171,7 @@ export function parseLogs(arr) {
   return { logs, invalid, present: true };
 }
 
-/* mode：merge（同一個 logId 已存在則略過）或 replace（先清除） */
+/* mode：merge(同一個 logId 已存在則略過)或 replace(先清除) */
 export async function importLogs(logs, mode) {
   if (mode === 'replace') await clearAll();
   if (!logs || !logs.length) return 0;

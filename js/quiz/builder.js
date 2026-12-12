@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Phase 5 自我測驗：測驗設定、範圍篩選與出題（純計算；題庫需先由 bank.js 載入）
-   - 每個字義在同一份測驗最多出現一次；同一個詞條盡量不重複（避免一題提示另一題的答案）。
-   - 題型依可用題數平均分配；答案位置（A～D）以 balancedPositions 平均且隨機分配。
+   Phase 5 自我測驗：測驗設定、範圍篩選與出題(純計算；題庫需先由 bank.js 載入)
+   - 每個字義在同一份測驗最多出現一次；同一個詞條盡量不重複(避免一題提示另一題的答案)。
+   - 題型依可用題數平均分配；答案位置(A～D)以 balancedPositions 平均且隨機分配。
    - 出題結果是「題目快照」：題目、選項順序、正確答案都存進測驗紀錄，之後重看或重做同份測驗都不受題庫更新影響。
    ========================================================================== */
 import { QUIZ_TYPES, TYPE_BY_KEY, AUTO_TYPES, SIZES, PER_QUESTION_SECONDS, WHOLE_MINUTES } from './types.js';
@@ -55,7 +55,7 @@ export function sanitizeConfig(c) {
     levels: arr(c.levels, l => Number.isInteger(l) && l >= 0 && l <= 4),
     personal: arr(c.personal, k => PERSONAL.some(p => p.key === k)),
     listId: typeof c.listId === 'string' ? c.listId : null,
-    /* Phase 8：我的單字本（自訂單字本 L…、智慧單字本 smart:…、標籤 tag:…） */
+    /* Phase 8：我的單字本(自訂單字本 L…、智慧單字本 smart:…、標籤 tag:…) */
     wlistKey: typeof c.wlistKey === 'string' && /^(L[A-Z0-9]{6,24}|smart:[a-z]{2,12}|tag:T(-[a-z]{2,12}|[A-Z0-9]{6,24}))$/.test(c.wlistKey) ? c.wlistKey : null,
   };
   if (!out.types.length) out.types = d.types.slice();
@@ -64,8 +64,8 @@ export function sanitizeConfig(c) {
 export function sizeOf(cfg) { return cfg.size === 'custom' ? cfg.customSize : cfg.size; }
 
 /*
-  範圍篩選（字義單位）。ctx：
-    base：Map<entryId, Set<senseId>|null>（目前字庫或我的單字本篩選結果）或 null
+  範圍篩選(字義單位)。ctx：
+    base：Map<entryId, Set<senseId>|null>(目前字庫或我的單字本篩選結果)或 null
     level(sid)、entryFav(eid)、senseFav(sid)、wrong:Set、due:Set、leech:Set、list:Set|null
   回傳 [{ s, e }]
 */
@@ -108,7 +108,7 @@ export function scopeSenses(data, cfg, ctx) {
 /*
   opts：{ speech:bool, difficulty }
   回傳 { byType: { type: { senses, questions, reason } }, scopeSenses }
-  questions：此題型最多可出的題數（配對題每 4 個字義一題）
+  questions：此題型最多可出的題數(配對題每 4 個字義一題)
 */
 export function availability(scope, opts = {}) {
   const speech = opts.speech !== false;
@@ -148,7 +148,7 @@ export function typesFor(cfg, avail) {
   if (cfg.mode === 'custom') return cfg.types.filter(ok);
   return QUIZ_TYPES.map(t => t.key).filter(ok);
 }
-/* 最多可出的題數（每個字義一題；配對題 4 個字義一題） */
+/* 最多可出的題數(每個字義一題；配對題 4 個字義一題) */
 export function capacity(cfg, avail, scope) {
   const types = typesFor(cfg, avail);
   if (!types.length) return 0;
@@ -181,7 +181,7 @@ export function snapshot(q) {
   out.options = Array.isArray(q.options) ? q.options.map(o => (typeof o === 'string' ? { text: o } : { text: o.text, ...(o.senseId ? { senseId: o.senseId } : {}) })) : [];
   return out;
 }
-/* 把正確答案放到指定位置（其餘選項以隨機順序排列） */
+/* 把正確答案放到指定位置(其餘選項以隨機順序排列) */
 export function placeAnswer(snap, pos, rnd) {
   const ci = snap.options.findIndex(o => o.text === snap.correctAnswer);
   if (ci < 0 || snap.options.length !== 4) { snap.correctIndex = ci; return snap; }
@@ -198,15 +198,15 @@ let IX = null;
 function ixFor(data) { if (!IX || IX.data !== data) IX = buildIndex(data); return IX; }
 
 /*
-  題幹比對鍵（Phase 8.2）：字庫中有 68 組字義共用完全相同的例句（多半是同一詞條在不同年度重複收錄，
-  熟字僻義 140 題也只有 128 個不同題幹）。同一次測驗裡，會顯示例句的題目不可出現相同的例句；
-  學測模擬題與匯入的教師題以題目文字比對。不顯示例句的題型（中翻英、拼字、聽音、配對）不受限制。
+  題幹比對鍵(Phase 8.2)：字庫中有 68 組字義共用完全相同的例句(多半是同一詞條在不同年度重複收錄，
+  熟字僻義 140 題也只有 128 個不同題幹)。同一次測驗裡，會顯示例句的題目不可出現相同的例句；
+  學測模擬題與匯入的教師題以題目文字比對。不顯示例句的題型(中翻英、拼字、聽音、配對)不受限制。
 */
 const SENTENCE_TYPES = new Set(['cloze-choice', 'cloze-typing', 'pos-choice', 'preposition', 'polysemy', 'rare-sense']);
 const normStem = s => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
 /*
-  題幹比對鍵（可能有多個）：審查修訂題（Phase 8.2.1，source＝curated）同時以字庫例句、修訂後的題幹與 dedupeGroup 比對：
-  同一詞條、同一字義在不同年度重複收錄（例：feature「專題報導」4 個字義 ID）時共用 dedupeGroup，同一次測驗只出一題。
+  題幹比對鍵(可能有多個)：審查修訂題(Phase 8.2.1，source＝curated)同時以字庫例句、修訂後的題幹與 dedupeGroup 比對：
+  同一詞條、同一字義在不同年度重複收錄(例：feature「專題報導」4 個字義 ID)時共用 dedupeGroup，同一次測驗只出一題。
 */
 export function stemKeys(q, data) {
   const k = stemKey(q, data);
@@ -234,7 +234,7 @@ export function stemKey(q, data) {
 }
 
 /*
-  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId]（重測／弱點測驗的優先順序）, preferType?:Map<senseId,type> }
+  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type> }
   回傳 { questions:[snap], skipped, types }
 */
 export function buildQuiz(plan) {
@@ -257,8 +257,8 @@ export function buildQuiz(plan) {
     order = pri.concat(order.filter(sid => !set.has(sid)));
     if (plan.onlyOrdered) order = pri;
   }
-  // 只出指定字義（錯題重測、弱點測驗、學習計畫、單字本）時，學測模擬題與教師題也只能用這些字義
-  // （Phase 8.2.1：模擬題開放後發現原本用整個範圍篩選，會混入指定字義以外的題目）
+  // 只出指定字義(錯題重測、弱點測驗、學習計畫、單字本)時，學測模擬題與教師題也只能用這些字義
+  // (Phase 8.2.1：模擬題開放後發現原本用整個範圍篩選，會混入指定字義以外的題目)
   const allowIds = plan.onlyOrdered ? new Set(order) : scopeIds;
 
   const stemOf = (type, q) => stemKeys({ ...q, type }, data);
@@ -281,7 +281,7 @@ export function buildQuiz(plan) {
     const share = Math.max(1, Math.floor(left / open.length));
     for (const t of open) { if (left <= 0) break; const add = Math.min(share, cap[t] - quota[t], left); quota[t] += add; left -= add; }
   }
-  // 依配額取題；偏好的題型（錯題重測時是上次答錯的題型）優先
+  // 依配額取題；偏好的題型(錯題重測時是上次答錯的題型)優先
   const pickFor = (type, n) => {
     let got = 0;
     if (type === 'gsat-mock') {

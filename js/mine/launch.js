@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Phase 8：單字本（自訂、智慧、標籤）一鍵轉換成各種學習方式
-   - 單字卡、智慧複習：沿用 Phase 6 的一次性交接（sessionStorage，60 秒內有效），不寫入任何紀錄。
+   Phase 8：單字本(自訂、智慧、標籤)一鍵轉換成各種學習方式
+   - 單字卡、智慧複習：沿用 Phase 6 的一次性交接(sessionStorage，60 秒內有效)，不寫入任何紀錄。
    - 自我測驗、錯題加強：沿用 Phase 5 的 queueQuiz 交接。
-   - 學習計畫：開啟計畫精靈並帶入單字本為範圍（仍需學生按下「建立計畫」才會儲存）。
-   評價、作答與排程規則和原功能完全相同（智慧複習中尚未到期的字義只算考前加練，不改長期排程）。
+   - 學習計畫：開啟計畫精靈並帶入單字本為範圍(仍需學生按下「建立計畫」才會儲存)。
+   評價、作答與排程規則和原功能完全相同(智慧複習中尚未到期的字義只算考前加練，不改長期排程)。
    ========================================================================== */
 import * as H from '../planner/handoff.js';
 import { queueQuiz } from '../views/quiz.js';
@@ -31,12 +31,12 @@ export async function launchList(key, how, opts = {}) {
   const ids = opts.ids || r.ids;
   if (!ids.length && how !== 'plan') { toast('這個單字本目前沒有字義'); return false; }
   const label = String(opts.label || r.title).slice(0, 60);
-  const over = ids.length > HANDOFF_MAX ? `（依清單順序取前 ${fmtNum(HANDOFF_MAX)} 個字義）` : '';
+  const over = ids.length > HANDOFF_MAX ? `(依清單順序取前 ${fmtNum(HANDOFF_MAX)} 個字義)` : '';
   switch (how) {
     case 'flashcards': {
       const mode = await modal({
         title: '用單字卡練習', html: `<p>「${esc(label)}」共 ${fmtNum(ids.length)} 個字義${esc(over)}。選擇練習方式：</p>`,
-        actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '多重字義', value: 'multi' }, { label: '原題字義', value: 'original' }, { label: '英翻中', kind: 'primary', value: 'en-zh' }],
+        actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '多重字義', value: 'multi' }, { label: '一般字義', value: 'original' }, { label: '英翻中', kind: 'primary', value: 'en-zh' }],
       });
       if (!mode) return false;
       H.put('flashcards', { ids: ids.slice(0, HANDOFF_MAX), label, mode, unit: mode === 'multi' ? 'entry' : 'sense' });

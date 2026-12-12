@@ -2,7 +2,7 @@
 
 本文件說明「智慧複習」（`lab/#/review`）如何決定每個字義的下次複習時間、如何與熟悉度連動、
 如何從 Phase 3 單字卡紀錄轉換，以及每日任務、智慧清單、預測與考前衝刺的規則。
-儲存格式見 `STORAGE.md` 第 6 節；程式在 `lab/js/srs/`。
+儲存格式見 `STORAGE.md` 第 6 節；程式在 `js/srs/`。
 
 ## 1. 演算法：FSRS-6（ts-fsrs 5.4.2）
 
@@ -10,7 +10,7 @@
 |---|---|
 | 演算法 | **FSRS-6**（Free Spaced Repetition Scheduler，開源間隔複習演算法） |
 | 套件 | `ts-fsrs` **5.4.2**（MIT），本機副本 `lab/vendor/ts-fsrs-5.4.2/`，未修改，不連線 CDN |
-| 包裝 | `lab/js/srs/fsrs.js`（唯一匯入套件的檔案） |
+| 包裝 | `js/srs/fsrs.js`（唯一匯入套件的檔案） |
 | 參數代號 | `gsat-fsrs6-default-r90-max365-v1`（寫入每筆排程與紀錄，日後調整參數時可辨識） |
 
 本網站**沒有自行設計排程公式**：間隔、記憶穩定度（stability）、難度（difficulty）與回想機率（retrievability）全部由 ts-fsrs 計算。

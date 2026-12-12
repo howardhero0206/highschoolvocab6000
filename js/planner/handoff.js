@@ -1,11 +1,12 @@
 /* ==========================================================================
-   學習計畫 → 單字卡／智慧複習：開始任務時帶入的學習範圍（Phase 6）
-   - 存在 sessionStorage（只限同一個分頁、60 秒內有效、讀取一次就刪除），不會留下任何學習紀錄。
-   - 自我測驗沿用 Phase 5 既有的交接方式（views/quiz.js 的 queueQuiz）。
+   學習計畫 → 單字卡／智慧複習：開始任務時帶入的學習範圍(Phase 6)
+   - 存在 sessionStorage(只限同一個分頁、60 秒內有效、讀取一次就刪除)，不會留下任何學習紀錄。
+   - 自我測驗沿用 Phase 5 既有的交接方式(views/quiz.js 的 queueQuiz)。
    ========================================================================== */
-const KEY = 'gsatVocabLab.planner.handoff.v1';
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from '../ids.js';
+const KEY = 'vocab6000Lab.planner.handoff.v1';
 const TTL = 60000;
-const SID_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
+const SID_RE = SENSE_RE;
 
 export function put(target, payload) {
   const ids = (payload.ids || []).filter(x => typeof x === 'string' && SID_RE.test(x)).slice(0, 500);

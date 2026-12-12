@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Phase 5 自我測驗：作答判定、計分與成績分析（純計算）
-   - 每題 1 分；配對題 4 組各 0.25 分。未作答計為答錯（另列「未作答」）。
-   - 錯誤原因只在規則能可靠判斷時自動標記（詞性題答錯→混淆詞性；選了同一個字的其他字義→混淆多重字義；
-     拼字題的拼字錯誤→拼字錯誤；拼字正確但詞形不對→詞形變化錯誤）；其他原因由學生自己選擇。
+   Phase 5 自我測驗：作答判定、計分與成績分析(純計算)
+   - 每題 1 分；配對題 4 組各 0.25 分。未作答計為答錯(另列「未作答」)。
+   - 錯誤原因只在規則能可靠判斷時自動標記(詞性題答錯→混淆詞性；選了同一個字的其他字義→混淆多重字義；
+     拼字題的拼字錯誤→拼字錯誤；拼字正確但詞形不對→詞形變化錯誤)；其他原因由學生自己選擇。
    ========================================================================== */
 import { TYPE_BY_KEY } from './types.js';
 import { checkTyped } from './answer.js';
@@ -16,7 +16,7 @@ export function isAnswered(q, a) {
 
 /*
   判定一題。opts：{ caseSensitive, allowVariants }
-  回傳 { points（0～1）, correct:bool, outcome, verdict, note, pairs:[{ ok, chosen }]（配對題）, autoReason, chosenSenseId }
+  回傳 { points(0～1), correct:bool, outcome, verdict, note, pairs:[{ ok, chosen }](配對題), autoReason, chosenSenseId }
 */
 export function grade(q, a, opts = {}) {
   const input = (TYPE_BY_KEY[q.type] || {}).input;
@@ -47,7 +47,7 @@ export function grade(q, a, opts = {}) {
   }
   return { points: correct ? 1 : 0, correct, outcome: correct ? 'correct' : 'wrong', verdict: correct ? 'correct' : 'wrong', autoReason, chosenSenseId: chosen && chosen.senseId ? chosen.senseId : null, lookAlike: !correct && chosen && chosen.senseId && Array.isArray(q.lookAlike) && q.lookAlike.includes(chosen.senseId) };
 }
-/* 選項是否為同一個詞條的其他字義（多義字、熟字僻義題會標記 sameWordOptions） */
+/* 選項是否為同一個詞條的其他字義(多義字、熟字僻義題會標記 sameWordOptions) */
 function sameEntry(q, sid) {
   if (Array.isArray(q.sameWordOptions) && q.sameWordOptions.includes(sid)) return true;
   return false;
@@ -71,7 +71,7 @@ export function scoreAttempt(questions, answers, opts = {}) {
   };
 }
 
-/* 作答結果（quizResults）：每題、每個受測字義一筆 */
+/* 作答結果(quizResults)：每題、每個受測字義一筆 */
 export function resultsOf(attempt, graded) {
   const out = [];
   const at = attempt.submittedAt || Date.now();
@@ -100,7 +100,7 @@ export function resultsOf(attempt, graded) {
 
 /* ------------------------------ 成績分析 ------------------------------ */
 /*
-  依分類計算正確率。keyFn(q, i) → 分類鍵（可回傳陣列）；配對題以每組計算。
+  依分類計算正確率。keyFn(q, i) → 分類鍵(可回傳陣列)；配對題以每組計算。
   回傳 Map<key, { n, points, pct }>
 */
 export function breakdown(questions, graded, keyFn, data) {

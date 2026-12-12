@@ -1,6 +1,6 @@
 /* ==========================================================================
-   單字卡個人設定（Phase 3）— localStorage `gsatVocabLab.flashcards.v1`，每次變更立即自動儲存
-   主題（淺色／深色）沿用全站設定 `gsatVocabLab.settings.v1`，不在這裡重複保存。
+   單字卡個人設定(Phase 3)— localStorage `vocab6000Lab.flashcards.v1`，每次變更立即自動儲存
+   主題(淺色／深色)沿用全站設定 `vocab6000Lab.settings.v1`，不在這裡重複保存。
    ========================================================================== */
 import { lsGet, lsSet, LS_PREFIX } from '../store.js';
 import { sanitizeConfig } from './deck.js';
@@ -25,12 +25,12 @@ export const REPEATS = [1, 2, 3];
 /* 顯示選項：front＝卡片正面，back＝卡片背面 */
 export const FC_DISPLAY = [
   { key: 'frontPos', side: 'front', label: '詞性', desc: '在正面顯示詞性提示。' },
-  { key: 'frontSource', side: 'front', label: '學測來源', desc: '在正面顯示年度、大題與題號。' },
+  { key: 'frontSource', side: 'front', label: '官方級別', desc: '在正面顯示官方級別 (Level 1～6)。' },
   { key: 'showPos', side: 'back', label: '詞性', desc: '背面字義前的詞性標示。' },
   { key: 'showExEn', side: 'back', label: '英文例句', desc: '背面每個字義的英文例句。' },
   { key: 'showExZh', side: 'back', label: '中文翻譯', desc: '例句的中文翻譯；例句挖空的正面提示也會依此設定。' },
-  { key: 'showSource', side: 'back', label: '學測來源', desc: '背面每個字義的年度、大題與題號。' },
-  { key: 'showExtended', side: 'back', label: '延伸字義', desc: '「全部詞條」卡片背面的延伸字義；關閉後可在卡片上個別展開，未展開的字義不會被評價。「原題字義」模式一律只評價學測考過的字義，其他字義展開後僅供查看。' },
+  { key: 'showSource', side: 'back', label: '官方級別', desc: '在背面顯示官方級別 (Level 1～6)。' },
+  { key: 'showExtended', side: 'back', label: '熟字僻義', desc: '「全部詞條」卡片背面的熟字僻義；關閉後可在卡片上個別展開，未展開的字義不會被評價。「一般字義」模式一律只評價學測考過的字義，其他字義展開後僅供查看。' },
 ];
 
 const DEFAULTS = {
@@ -80,7 +80,7 @@ export function resetFcDisplay() {
   listeners.forEach(fn => fn('*', cur));
 }
 export function onFc(fn) { listeners.add(fn); return () => listeners.delete(fn); }
-/* 匯出／匯入時使用（不含上次的學習範圍以外的私人資訊） */
+/* 匯出／匯入時使用(不含上次的學習範圍以外的私人資訊) */
 export function exportFc() { return { ...cur }; }
 export function importFc(obj) {
   cur = { ...cur, ...sanitize(obj) };
@@ -88,7 +88,7 @@ export function importFc(obj) {
   listeners.forEach(fn => fn('*', cur));
 }
 export function prefersReducedMotion() {
-  /* Phase 8：全站「減少動態效果」（<html data-motion>）優先；選「一般」時不跟隨裝置設定 */
+  /* Phase 8：全站「減少動態效果」(<html data-motion>)優先；選「一般」時不跟隨裝置設定 */
   const m = typeof document !== 'undefined' ? document.documentElement.getAttribute('data-motion') : null;
   if (cur.reduceMotion || m === 'reduce') return true;
   if (m === 'full') return false;

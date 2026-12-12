@@ -10,7 +10,7 @@ export function icon(name, cls = '') {
   return `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"></use></svg>`;
 }
 
-/* 統一引號與空白，供搜尋比對使用（長度不變，才能對應原文位置） */
+/* 統一引號與空白，供搜尋比對使用(長度不變，才能對應原文位置) */
 export function normalizeForMatch(s) {
   return String(s == null ? '' : s)
     .replace(/[‘’ʼ＇]/g, "'")

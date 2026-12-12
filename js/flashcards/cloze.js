@@ -1,13 +1,13 @@
 /* ==========================================================================
-   例句挖空（Phase 3）：在例句中找出目標單字或片語（含詞形變化），並以空格取代。
-   - 純計算模組，不操作畫面，也不修改字庫；可在 Node.js 單獨測試（lab/tests/unit-phase3.mjs）。
+   例句挖空(Phase 3)：在例句中找出目標單字或片語(含詞形變化)，並以空格取代。
+   - 純計算模組，不操作畫面，也不修改字庫；可在 Node.js 單獨測試(lab/tests/unit-phase3.mjs)。
    - 只在「可靠」時才挖空：找不到目標、目標只出現在連字號複合字中、片語含 A／B 等代稱時，
      一律回傳 ok:false，由單字卡略過該卡片，絕不產生錯誤例句。
-   - 詞形變化：規則變化（-s／-es／-ies、-ed／-d／-ied、-ing、子音重複、-er／-est）、
+   - 詞形變化：規則變化(-s／-es／-ies、-ed／-d／-ied、-ing、子音重複、-er／-est)、
      不規則動詞表、不規則複數表、one's／oneself 代換。
    ========================================================================== */
 
-/* 不規則動詞：原形 過去式 過去分詞（多種寫法以 / 分隔） */
+/* 不規則動詞：原形 過去式 過去分詞(多種寫法以 / 分隔) */
 const IRREGULAR_VERBS = `arise arose arisen|awake awoke awoken|be was/were been|bear bore borne/born|beat beat beaten|become became become|
 begin began begun|bend bent bent|bet bet bet|bid bid bid|bind bound bound|bite bit bitten|bleed bled bled|blow blew blown|break broke broken|
 breed bred bred|bring brought brought|broadcast broadcast broadcast|build built built|burn burned/burnt burned/burnt|burst burst burst|
@@ -68,7 +68,7 @@ const REFLEXIVES = ['oneself', 'myself', 'yourself', 'himself', 'herself', 'itse
 const VOWEL = /[aeiou]/;
 const isCons = ch => /[a-z]/.test(ch) && !VOWEL.test(ch);
 
-/* 長度不變的正規化（引號、破折號、全形空白、大小寫），才能對應回原句位置 */
+/* 長度不變的正規化(引號、破折號、全形空白、大小寫)，才能對應回原句位置 */
 export function normalizeSameLength(s) {
   return String(s == null ? '' : s)
     .replace(/[‘’ʼ＇`]/g, "'")
@@ -79,7 +79,7 @@ export function normalizeSameLength(s) {
 }
 
 function doubled(w) {
-  // 單音節 CVC 或重音在後的雙音節：stop → stopp、refer → referr、travel → travell（英式）、quiz → quizz
+  // 單音節 CVC 或重音在後的雙音節：stop → stopp、refer → referr、travel → travell(英式)、quiz → quizz
   const n = w.length;
   if (n < 3) return null;
   if (/qu[aeiou][^aeiouwxy]$/.test(w)) return w + w[n - 1];
@@ -140,7 +140,7 @@ export function adjForms(w) {
   return out;
 }
 
-/* 依詞性決定可接受的詞形：動詞 → 動詞變化；名詞 → 複數；形容詞／副詞 → 比較級；不明（片語等）→ 動詞＋名詞 */
+/* 依詞性決定可接受的詞形：動詞 → 動詞變化；名詞 → 複數；形容詞／副詞 → 比較級；不明(片語等)→ 動詞＋名詞 */
 export function formsFor(word, pos) {
   const w = normalizeSameLength(word);
   const p = (pos || []).map(x => String(x).toLowerCase());
@@ -160,7 +160,7 @@ const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WORD_CH = /[a-z0-9]/;
 
 /*
-  在 sentence 中尋找 target（單字或片語）。
+  在 sentence 中尋找 target(單字或片語)。
   回傳 { ok:true, spans:[[start,end],...], surface:'原句中的實際字形' } 或 { ok:false, reason }
 */
 export function findTarget(sentence, target, pos) {
@@ -168,12 +168,12 @@ export function findTarget(sentence, target, pos) {
   const tgt = String(target || '').trim();
   if (!text || !tgt) return { ok: false, reason: 'empty' };
   const tokens = tgt.split(/\s+/);
-  // A／B、sb／sth、V-ing、p.p.、斜線選項等代稱（例：range from A to B、pass on sth）無法可靠挖空
+  // A／B、sb／sth、V-ing、p.p.、斜線選項等代稱(例：range from A to B、pass on sth)無法可靠挖空
   if (tokens.some(t => /^[A-Z]$/.test(t) || PLACEHOLDER.test(t) || /[\/()+…]|\.\./.test(t))) return { ok: false, reason: 'placeholder' };
   const norm = normalizeSameLength(text);
   const multi = tokens.length > 1;
   const parts = tokens.map(raw => {
-    // 三態寫法（例：flee–fled–fled、spring–sprang–sprung）：任一形式都可接受
+    // 三態寫法(例：flee–fled–fled、spring–sprang–sprung)：任一形式都可接受
     if (/[a-z]–[a-z]/i.test(raw)) {
       const all = new Set();
       raw.split('–').filter(Boolean).forEach(p => formsFor(p, multi ? null : pos).forEach(f => all.add(f)));
@@ -197,13 +197,13 @@ export function findTarget(sentence, target, pos) {
     const before = s > 0 ? norm[s - 1] : '';
     const after = e < norm.length ? norm[e] : '';
     re.lastIndex = s + 1;
-    // 只是其他單字的一部分（例：perform 中的 for）→ 不算出現
+    // 只是其他單字的一部分(例：perform 中的 for)→ 不算出現
     if ((before && (WORD_CH.test(before) || before === "'")) || (after && WORD_CH.test(after))) continue;
-    // 連字號複合字的一部分（例：well-known 的 well）→ 記為不可靠
+    // 連字號複合字的一部分(例：well-known 的 well)→ 記為不可靠
     if (before === '-' || after === '-') { bad++; continue; }
     spans.push([s, e]);
   }
-  // 去除重疊（保留較早、較長者）
+  // 去除重疊(保留較早、較長者)
   const clean = [];
   spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]).forEach(sp => {
     const last = clean[clean.length - 1];
@@ -234,5 +234,5 @@ export function makeCloze(sentence, target, pos) {
   return { ok: true, parts, answer: f.surface, count: f.spans.length };
 }
 
-/* Phase 5：自我測驗的詞形變化模組（js/quiz/inflect.js）沿用同一份不規則動詞與複數表 */
+/* Phase 5：自我測驗的詞形變化模組(js/quiz/inflect.js)沿用同一份不規則動詞與複數表 */
 export { IRREGULAR_VERBS as IRREGULAR_VERB_SOURCE, IRREGULAR_PLURALS as IRREGULAR_PLURAL_SOURCE };

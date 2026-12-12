@@ -1,0 +1,1207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://howardhero0206.github.io/highschoolvocab6000/schema/vocabulary-content.schema.json",
+  "title": "Vocabulary 6000 Lab 教材交付格式 (content batch)",
+  "description": "ChatGPT 分批編寫及交付教材時使用的正式格式。四層結構：Official Entry (官方詞條，只能引用不能改) → Word Form (詞形) → Sense (字義) → Learning Content (例句、搭配詞、衍生字、同反義字、易混淆字、文法說明、歷屆學測來源)。schemaVersion 1.0.1 (formatVersion 仍為 1，與 1.0.0 檔案相容)；欄位名稱一律 lowerCamelCase，列舉值一律小寫 kebab-case。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "batchId",
+    "datasetId",
+    "officialSourceSha256",
+    "createdBy",
+    "createdAt",
+    "entries"
+  ],
+  "properties": {
+    "format": {
+      "const": "vocab6000-lab/content",
+      "description": "固定值，用來與 GSAT Vocabulary Lab 的檔案區隔。"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "enum": [
+        "1.0.0",
+        "1.0.1"
+      ],
+      "description": "規格版本 (選填)。1.0.1 起建議填寫；未填視為 1.0.0。formatVersion 不變。"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^B-L[1-6]-\\d{3}(-R\\d{2})?$",
+      "description": "批次編號 B-L{級別}-{三位流水號}，修訂版加 -R{兩位修訂號}。000 保留給試行教材 (pilot100 依級別拆成 B-L1-000～B-L6-000，原始 ID 全部保留)，正式批次從 001 起。同一 batchId 不可交付兩份不同內容；修訂一律用新的 -Rnn，並在 supersedes 列出被取代的批次。"
+    },
+    "datasetId": {
+      "const": "ceec108-vocabulary6000"
+    },
+    "officialSourceSha256": {
+      "const": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
+      "description": "大考中心 PDF 的 SHA-256，確認教材依據的官方版本。"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "本批次的官方級別。1.0.1 起必填於正式批次 (匯入工具檢查)：同一批只能包含同一級別，所有 entries 的 level 必須相同。"
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1,
+      "description": "編寫者，例：ChatGPT。"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601，含時區，例：2026-12-13T10:00:00+08:00。"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/zhText"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "description": "建議每批 100 個詞條，最多 200 個。"
+    },
+    "supersedes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^B-L[1-6]-\\d{3}(-R\\d{2})?$"
+      },
+      "description": "本批取代的舊批次 (修訂版或接手試行教材的正式批次)。同一詞條只能屬於一個有效批次；未列在 supersedes 卻重複出現的詞條會被匯入工具擋下。"
+    }
+  },
+  "$defs": {
+    "entryId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}$",
+      "description": "官方詞條 ID，必須存在於 Vocabulary6000_CEEC108_official.json，不可自創、不可重新編號。"
+    },
+    "formId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}-F\\d{2}$",
+      "description": "{entryId}-F{兩位流水號}，F01 固定為主詞形。"
+    },
+    "senseId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}$",
+      "description": "{entryId}-S{三位流水號}；試行教材已用的 senseId 必須沿用。"
+    },
+    "senseGroupId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}-G\\d{2}$",
+      "description": "共用義群：同一詞條內不同詞形但意義相同的字義 (例 bicycle/bike) 使用同一個義群。 義群只用於單字卡合併及誘答排除，不代表可互換，不得直接作為任何題型的 acceptedAnswers。"
+    },
+    "oldGsatRecordId": {
+      "type": "string",
+      "pattern": "^R1\\d{2}-\\d{4}$"
+    },
+    "oldGsatSenseId": {
+      "type": "string",
+      "pattern": "^R1\\d{2}-\\d{4}-(O|X\\d+)$"
+    },
+    "zhText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^（）\\n]*$",
+      "description": "中文文字：不可有前後空白、不可換行；括號一律半形 ( )，禁止全形（）。"
+    },
+    "enText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s)(?!.*\\s$)(?!.*  )[^\\u3400-\\u9FFF\\uFF08\\uFF09\\n]*$",
+      "description": "英文文字：不可含中文字或全形括號、不可有前後空白或連續空白。撇號建議用 ' (U+0027)。"
+    },
+    "pos": {
+      "type": "string",
+      "enum": [
+        "n.",
+        "v.",
+        "vt.",
+        "vi.",
+        "adj.",
+        "adv.",
+        "prep.",
+        "conj.",
+        "pron.",
+        "art.",
+        "aux.",
+        "det."
+      ],
+      "description": "字義詞性。動詞可細分 vt./vi.；但必須屬於官方詞性範圍 (官方 v. 涵蓋 vt./vi.)。"
+    },
+    "cefr": {
+      "type": "string",
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "isoDateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "description": "三種狀態必須分開：(1) Schema 驗證通過＝工具計算結果，不寫在檔案裡；(2) AI 內容審查完成＝status ai-reviewed，需 aiReviewedBy、aiReviewedAt；(3) Howard 正式核准＝status approved，需 approvedBy、approvedAt，只能由 Howard 以核准工具寫入，ChatGPT 交付檔不得出現 approved。只有 (3) 會進入學生字庫。",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pending",
+            "ai-reviewed",
+            "revision-needed",
+            "approved",
+            "rejected",
+            "retired"
+          ]
+        },
+        "author": {
+          "type": "string"
+        },
+        "aiReviewedBy": {
+          "type": "string"
+        },
+        "aiReviewedAt": {
+          "$ref": "#/$defs/isoDateTime"
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedAt": {
+          "$ref": "#/$defs/isoDateTime"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "內容修訂次數，每次修改 +1。"
+        },
+        "changeNote": {
+          "$ref": "#/$defs/zhText"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "field": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approvedBy",
+              "approvedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ai-reviewed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aiReviewedBy",
+              "aiReviewedAt"
+            ]
+          }
+        }
+      ]
+    },
+    "pronunciation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ipa",
+        "kk",
+        "variety"
+      ],
+      "properties": {
+        "ipa": {
+          "type": "string",
+          "pattern": "^/[^/]+/$",
+          "description": "IPA，以斜線包住，例：/əˈbɪləti/。"
+        },
+        "kk": {
+          "type": "string",
+          "pattern": "^\\[[^\\[\\]]+\\]$",
+          "description": "KK 音標，以方括號包住，重音用 ˋ (U+02CB)、次重音用 ˏ (U+02CF)，例：[əˋbɪlətɪ]。"
+        },
+        "variety": {
+          "type": "string",
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "description": "本站以美式為主；英式只在差異明顯時補充。"
+        },
+        "pos": {
+          "$ref": "#/$defs/pos",
+          "description": "同形異音時填寫，例 record n./v. 重音不同。"
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      },
+      "description": "一組音標必須同時提供 KK 及 IPA，兩者都需經審查 (隨詞形 review 一併核准)。"
+    },
+    "inflections": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "只填不規則或易錯的變化；規則變化可省略，由系統推導。",
+      "properties": {
+        "plural": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enText"
+          }
+        },
+        "thirdPerson": {
+          "$ref": "#/$defs/enText"
+        },
+        "past": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enText"
+          }
+        },
+        "pastParticiple": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enText"
+          }
+        },
+        "presentParticiple": {
+          "$ref": "#/$defs/enText"
+        },
+        "comparative": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enText"
+          }
+        },
+        "superlative": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enText"
+          }
+        },
+        "uncountable": {
+          "type": "boolean",
+          "description": "1.0.1 起已改由字義層 sense.grammar.countability 判定 (可數性依字義而定)；保留此欄只為相容，填寫時匯入工具提出警告。"
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formId",
+        "text",
+        "formType"
+      ],
+      "description": "Word Form 層：官方詞頭拆出的每一個實際詞形 (a/an → a、an；agree(ment) → agree、agreement；bicycle/bike → bicycle、bike)。 1.0.1：被已核准字義引用的詞形必須 review.status=approved 且至少一組同時具備 KK 及 IPA 的音標；未填 review 視為未核准 (不能藉由省略 review 規避音標檢查)。",
+      "properties": {
+        "formId": {
+          "$ref": "#/$defs/formId"
+        },
+        "text": {
+          "$ref": "#/$defs/enText",
+          "description": "詞形拼字；必須是官方 searchForms 之一，或 formType=derived/spelling-variant 並填 noteZh 說明。"
+        },
+        "formType": {
+          "type": "string",
+          "enum": [
+            "headword",
+            "alternate",
+            "informal",
+            "gender-variant",
+            "plural",
+            "derived",
+            "pronoun-form",
+            "abbreviation",
+            "spelling-variant"
+          ],
+          "description": "headword=主詞形；alternate=斜線並列的同義拼法 (railroad/railway)；informal=非正式 (bicycle/bike 的 bike)；gender-variant=hero/heroine；plural=glove(s) 等常用複數；derived=括號衍生 (agree(ment))；pronoun-form=代名詞格位 (I/me/my)；abbreviation=縮寫 (TV)；spelling-variant=拼字變體 (judgment/judgement)。"
+        },
+        "spellingVariants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "variety"
+            ],
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/enText"
+              },
+              "variety": {
+                "type": "string",
+                "enum": [
+                  "US",
+                  "UK",
+                  "other"
+                ]
+              },
+              "acceptInAnswers": {
+                "type": "boolean",
+                "default": true,
+                "description": "拼字題是否接受此拼法。"
+              },
+              "noteZh": {
+                "$ref": "#/$defs/zhText"
+              }
+            }
+          }
+        },
+        "pronunciations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pronunciation"
+          }
+        },
+        "inflections": {
+          "$ref": "#/$defs/inflections"
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "review"
+            ]
+          },
+          "then": {
+            "required": [
+              "pronunciations"
+            ],
+            "properties": {
+              "pronunciations": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "wordRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word"
+      ],
+      "description": "指向另一個字詞；若該字在官方 6,012 詞條內，必須填 officialEntryId。",
+      "properties": {
+        "word": {
+          "$ref": "#/$defs/enText"
+        },
+        "officialEntryId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/entryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pos": {
+          "$ref": "#/$defs/pos"
+        },
+        "meaningZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "description": "例句中代表本字義的字串 (保留實際詞形變化，例 appeared)。系統匯入時計算位置，必須恰好出現 occurrence 指定的那一次。",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/enText"
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exampleId",
+        "en",
+        "zh",
+        "target",
+        "source"
+      ],
+      "properties": {
+        "exampleId": {
+          "type": "string",
+          "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}-EX\\d{2}$"
+        },
+        "en": {
+          "$ref": "#/$defs/enText",
+          "description": "英文例句：完整句子、首字大寫、句末標點，自然且有清楚語境，能正確呈現目標字義。字數依級別：Level 1：CEFR A1～A2、8～15 字；Level 2：A2～B1、10～18 字；Level 3：B1、15～20 字；Level 4：B1～B2、15～22 字；Level 5：B2、20～25 字；Level 6：B2～C1、20～25 字 (CEFR 為教材編寫目標，非大考中心官方對應)。 句型可多元 (含分詞構句、關係子句、名詞子句、倒裝、假設語氣等)，難度依級別調整，不為追求複雜度犧牲自然度；避免刻意堆疊困難單字。"
+        },
+        "zh": {
+          "$ref": "#/$defs/zhText",
+          "description": "中文翻譯：自然通順、半形括號；第二人稱一律用「你」(除非原句語境明確需要其他人稱)。網站介面才使用「妳」。"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "wordCount": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 40,
+          "description": "選填；系統會重新計算，不一致時以系統為準並提出警告。"
+        },
+        "cefr": {
+          "$ref": "#/$defs/cefr"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "original-draft",
+            "adapted-from-gsat",
+            "original draft"
+          ],
+          "description": "original-draft=自編；adapted-from-gsat=改寫自學測試題 (須在 noteZh 註明年度題號)；'original draft' 為試行版舊值，匯入時自動轉為 original-draft。"
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "lengthExceptionZh": {
+          "$ref": "#/$defs/zhText",
+          "description": "例句字數超出該級範圍時的理由 (選填)。有理由時降為警告並列入審查報告，沒有理由時為錯誤。"
+        }
+      }
+    },
+    "collocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "meaningZh"
+      ],
+      "properties": {
+        "collocationId": {
+          "type": "string",
+          "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}-C\\d{2}$",
+          "description": "選填；匯入時若缺少會依順序自動編號，之後固定不變。"
+        },
+        "text": {
+          "$ref": "#/$defs/enText",
+          "description": "搭配詞，可用 sb / sth / V / Ving 等佔位符，例：agree with sb。"
+        },
+        "meaningZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "verb-noun",
+            "adj-noun",
+            "noun-noun",
+            "adverb-adj",
+            "verb-prep",
+            "noun-prep",
+            "adj-prep",
+            "phrasal-verb",
+            "pattern",
+            "fixed-phrase"
+          ]
+        },
+        "particle": {
+          "$ref": "#/$defs/enText",
+          "description": "介系詞或副詞小品詞 (介系詞題使用)，例 agree with sb 的 with。必須出現在 text 中。"
+        },
+        "exampleEn": {
+          "$ref": "#/$defs/enText"
+        },
+        "exampleZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      },
+      "dependentRequired": {
+        "exampleEn": [
+          "exampleZh"
+        ],
+        "exampleZh": [
+          "exampleEn"
+        ]
+      }
+    },
+    "grammarNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "textZh"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "enum": [
+            "usage",
+            "pattern",
+            "countability",
+            "transitivity",
+            "tense-form",
+            "register",
+            "regional",
+            "preposition",
+            "word-order",
+            "other"
+          ]
+        },
+        "textZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "exampleEn": {
+          "$ref": "#/$defs/enText"
+        },
+        "exampleZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      },
+      "dependentRequired": {
+        "exampleEn": [
+          "exampleZh"
+        ],
+        "exampleZh": [
+          "exampleEn"
+        ]
+      }
+    },
+    "sense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "senseId",
+        "formId",
+        "pos",
+        "meaningZh",
+        "examples",
+        "review"
+      ],
+      "description": "Sense 層：一個詞形在一個詞性下的一個意義。陣列順序＝建議學習順序 (最常用在前)。字義數量依實際常見用法及高中教學價值決定，不設固定上限。每個字義必須指向同詞條中正確的 formId，pos 必須是該詞形在此字義的實際詞性。",
+      "properties": {
+        "senseId": {
+          "$ref": "#/$defs/senseId"
+        },
+        "formId": {
+          "$ref": "#/$defs/formId"
+        },
+        "pos": {
+          "$ref": "#/$defs/pos",
+          "description": "此字義的實際詞性。若超出官方詞性 (例 官方只列 n. 而此字義為 v.)，官方詞性資料保持不變，須填 officialPosException 由 Howard 決定是否收錄。"
+        },
+        "meaningZh": {
+          "$ref": "#/$defs/zhText",
+          "description": "中文字義，多個近義譯法以全形分號「；」分隔，例：在國外；到國外。"
+        },
+        "definitionEn": {
+          "$ref": "#/$defs/enText",
+          "description": "選填：簡短英文定義。"
+        },
+        "senseGroupId": {
+          "$ref": "#/$defs/senseGroupId"
+        },
+        "usageLabels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "formal",
+              "informal",
+              "spoken",
+              "written",
+              "literary",
+              "AmE",
+              "BrE",
+              "usually-plural",
+              "usually-passive",
+              "uncountable",
+              "countable",
+              "figurative",
+              "old-fashioned"
+            ]
+          }
+        },
+        "isRareSense": {
+          "type": "boolean",
+          "default": false,
+          "description": "熟字僻義：常見字較少見、學生容易忽略的字義。"
+        },
+        "rareSenseStatus": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "confirmed",
+            "rejected"
+          ],
+          "default": "unreviewed"
+        },
+        "cefr": {
+          "$ref": "#/$defs/cefr"
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/example"
+          },
+          "description": "每個字義 1～3 句例句。"
+        },
+        "collocations": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/collocation"
+          }
+        },
+        "synonyms": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/wordRef"
+          }
+        },
+        "antonyms": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/wordRef"
+          }
+        },
+        "grammarNotes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/grammarNote"
+          }
+        },
+        "quizEnabled": {
+          "const": false,
+          "description": "交付時省略或填 false。是否出題由系統依審查狀態計算，ChatGPT 不可填 true。"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "pending"
+          ],
+          "description": "試行版舊欄位，匯入時轉成 review.status；新交付請改用 review。"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "grammar": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "依此字義實際判定的文法特徵 (同一個字不同字義可能不同，例 paper 紙 (不可數) / 報告 (可數))。名詞字義必填 countability，動詞字義必填 transitivity (匯入工具檢查)。",
+          "properties": {
+            "countability": {
+              "type": "string",
+              "enum": [
+                "countable",
+                "uncountable",
+                "both",
+                "plural-only",
+                "not-applicable"
+              ]
+            },
+            "transitivity": {
+              "type": "string",
+              "enum": [
+                "transitive",
+                "intransitive",
+                "both",
+                "linking",
+                "not-applicable"
+              ]
+            },
+            "adjectivePosition": {
+              "type": "string",
+              "enum": [
+                "attributive",
+                "predicative",
+                "both",
+                "not-applicable"
+              ]
+            },
+            "comparison": {
+              "type": "string",
+              "enum": [
+                "regular",
+                "irregular",
+                "non-gradable",
+                "not-applicable"
+              ]
+            },
+            "verbPatterns": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/enText"
+              },
+              "description": "常見句型，例 agree to V、agree that 子句 (可用 sb/sth/V/Ving 佔位符)。"
+            },
+            "noteZh": {
+              "$ref": "#/$defs/zhText"
+            }
+          }
+        },
+        "officialPosException": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "reasonZh"
+          ],
+          "description": "字義詞性超出官方詞性時必填。decision 預設 pending；只有 Howard 可改為 include (收錄) 或 exclude (不收錄)。pending 及 exclude 的字義不會進入學生字庫。",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "include",
+                "exclude"
+              ]
+            },
+            "reasonZh": {
+              "$ref": "#/$defs/zhText"
+            },
+            "decidedBy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "decidedAt": {
+              "$ref": "#/$defs/isoDateTime"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "decision": {
+                    "enum": [
+                      "include",
+                      "exclude"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "decidedBy",
+                  "decidedAt"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isRareSense": {
+                "const": true
+              }
+            },
+            "required": [
+              "isRareSense"
+            ]
+          },
+          "then": {
+            "required": [
+              "rareSenseStatus"
+            ]
+          }
+        }
+      ]
+    },
+    "derivative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "pos",
+        "meaningZh"
+      ],
+      "properties": {
+        "word": {
+          "$ref": "#/$defs/enText"
+        },
+        "pos": {
+          "$ref": "#/$defs/pos"
+        },
+        "meaningZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "officialEntryId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/entryId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "衍生字若本身也是官方詞條必須填寫，例 achieve → achievement 屬於同一詞條時填同一 entryId。"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "noun-form",
+            "verb-form",
+            "adj-form",
+            "adv-form",
+            "agent-noun",
+            "negative-prefix",
+            "other"
+          ]
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      }
+    },
+    "confusable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "kind",
+        "distinctionZh"
+      ],
+      "properties": {
+        "word": {
+          "$ref": "#/$defs/enText"
+        },
+        "officialEntryId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/entryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "look-alike",
+            "sound-alike",
+            "near-synonym",
+            "same-root",
+            "false-friend"
+          ]
+        },
+        "meaningZh": {
+          "$ref": "#/$defs/zhText"
+        },
+        "distinctionZh": {
+          "$ref": "#/$defs/zhText",
+          "description": "辨析說明：兩字差異、何時用哪個。"
+        },
+        "relatedSenseIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/senseId"
+          }
+        },
+        "exampleEn": {
+          "$ref": "#/$defs/enText"
+        },
+        "exampleZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      },
+      "dependentRequired": {
+        "exampleEn": [
+          "exampleZh"
+        ],
+        "exampleZh": [
+          "exampleEn"
+        ]
+      }
+    },
+    "examLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "examYear",
+        "matchLevel",
+        "gsatRecordId"
+      ],
+      "description": "歷屆學測來源 (與 GSAT Vocabulary Lab 868 詞條／2,616 字義對照)。matchLevel：headword=只確認詞頭相符；pos=詞頭及詞性相符；sense=人工確認實際字義相符 (必須填 senseId 及 gsatSenseId)。不得只因拼字相同就標 sense。",
+      "properties": {
+        "examYear": {
+          "type": "integer",
+          "minimum": 111,
+          "maximum": 130,
+          "description": "學測學年度，例 115。"
+        },
+        "part": {
+          "type": "string",
+          "enum": [
+            "vocab",
+            "cloze",
+            "wordbank",
+            "structure",
+            "reading",
+            "mixed"
+          ]
+        },
+        "question": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "gsatRecordId": {
+          "$ref": "#/$defs/oldGsatRecordId"
+        },
+        "gsatSenseId": {
+          "$ref": "#/$defs/oldGsatSenseId"
+        },
+        "senseId": {
+          "$ref": "#/$defs/senseId",
+          "description": "本站對應的字義。"
+        },
+        "matchLevel": {
+          "type": "string",
+          "enum": [
+            "headword",
+            "pos",
+            "sense"
+          ]
+        },
+        "surfaceForm": {
+          "$ref": "#/$defs/enText",
+          "description": "試題中實際出現的詞形，例 abandoned。"
+        },
+        "verifiedBy": {
+          "type": "string"
+        },
+        "verifiedAt": {
+          "$ref": "#/$defs/isoDateTime"
+        },
+        "noteZh": {
+          "$ref": "#/$defs/zhText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "matchLevel": {
+                "const": "sense"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "senseId",
+              "gsatSenseId",
+              "verifiedBy",
+              "verifiedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "matchLevel": {
+                "const": "pos"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "senseId"
+            ]
+          }
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entryId",
+        "officialHeadword",
+        "level",
+        "officialPos",
+        "forms",
+        "senses",
+        "review"
+      ],
+      "description": "Official Entry 層的教材。officialHeadword、level、officialPos 只是核對用的回填值，必須與官方檔完全一致，不可修改。",
+      "properties": {
+        "entryId": {
+          "$ref": "#/$defs/entryId"
+        },
+        "officialHeadword": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "officialPos": {
+          "type": "string",
+          "pattern": "^\\(?[a-z]+\\.\\)?(/\\(?[a-z]+\\.\\)?)*$"
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/form"
+          },
+          "description": "詞形數量依官方詞頭實際拆分，不設固定上限。"
+        },
+        "senses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sense"
+          },
+          "description": "字義數量依實際常見用法及高中教學價值決定，不設固定上限。"
+        },
+        "derivatives": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/derivative"
+          }
+        },
+        "confusables": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/confusable"
+          }
+        },
+        "usageNotes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/grammarNote"
+          },
+          "description": "整個詞條共用的用法說明；只屬於單一字義的請放在 sense.grammarNotes。"
+        },
+        "examLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/examLink"
+          }
+        },
+        "contentStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "drafting",
+            "in-review",
+            "approved",
+            "partial"
+          ],
+          "description": "選填；系統依各字義審查狀態自動計算，交付值僅供參考。"
+        },
+        "review": {
+          "$ref": "#/$defs/review",
+          "description": "詞條層審查：涵蓋 forms 的拆分、衍生字、易混淆字及 usageNotes。"
+        }
+      }
+    }
+  }
+}

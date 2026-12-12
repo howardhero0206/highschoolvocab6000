@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Phase 5 自我測驗：測驗設定（localStorage gsatVocabLab.quiz.settings.v1）
-   作答判定、發音、顯示與操作偏好；測驗範圍與題型另存於 lastConfig（下次開啟沿用）。
+   Phase 5 自我測驗：測驗設定(localStorage vocab6000Lab.quiz.settings.v1)
+   作答判定、發音、顯示與操作偏好；測驗範圍與題型另存於 lastConfig(下次開啟沿用)。
    ========================================================================== */
 import { lsGet, lsSet, LS_PREFIX } from '../store.js';
 
@@ -15,9 +15,9 @@ const DEFAULTS = Object.freeze({
   accent: 'us',             // us | uk
   voiceURI: '',
   rate: 1,
-  playLimit: 0,             // 聽力題每題播放次數上限（0＝不限）
+  playLimit: 0,             // 聽力題每題播放次數上限(0＝不限)
   autoPlay: true,           // 聽力題出現時自動播放一次
-  instantSubmit: false,     // 練習模式：點選選項後立即送出（關閉時需按「確認答案」或 Enter）
+  instantSubmit: false,     // 練習模式：點選選項後立即送出(關閉時需按「確認答案」或 Enter)
   showTimerDuringPractice: true,
   reduceMotion: 'system',   // system | on | off
   cardFont: 'md',

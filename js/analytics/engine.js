@@ -1,9 +1,9 @@
 /* ==========================================================================
-   學習分析引擎（Phase 7）：把字庫、學習紀錄（store／srs／qstore／planner）與分析計算接在一起
+   學習分析引擎(Phase 7)：把字庫、學習紀錄(store／srs／qstore／planner)與分析計算接在一起
    - 不另外記錄學生做了什麼；所有統計都由既有紀錄即時推算，因此備份匯入、復原、刪除計畫、多分頁都會自動反映。
-   - 快取：任何紀錄變更時「資料版本號」加一，快取全部失效；下一次開啟分析頁（或首頁摘要）時才重新計算一次，
+   - 快取：任何紀錄變更時「資料版本號」加一，快取全部失效；下一次開啟分析頁(或首頁摘要)時才重新計算一次，
      不會在每次評價時重算全部歷史。同一版本、同一篩選條件的結果直接取用快取。
-   - 每日熟悉度快照：熟悉度變更後 2.5 秒（或離開頁面時）記錄今天的熟悉度（見 astore.js）。
+   - 每日熟悉度快照：熟悉度變更後 2.5 秒(或離開頁面時)記錄今天的熟悉度(見 astore.js)。
    - 引擎只寫入 analytics* 快照；不會寫入熟悉度、作答紀錄、測驗結果、學習計畫或 FSRS 排程。
    ========================================================================== */
 import * as store from '../store.js';
@@ -68,7 +68,7 @@ export async function snapNow(now = Date.now()) {
   clearTimeout(snapTimer); snapTimer = null;
   if (!ready || !A.isReady()) return false;
   const lv = levelsString();
-  // 從未學習（全部為「尚未學習」）而且沒有任何快照：全新瀏覽器不寫入任何資料
+  // 從未學習(全部為「尚未學習」)而且沒有任何快照：全新瀏覽器不寫入任何資料
   if (!/[1-4]/.test(lv) && !A.counts().days) return false;
   const ok = await A.putToday(dayKey(now), { hash: dims.orderHash, ids: dims.order }, lv, now);
   return ok;
@@ -76,7 +76,7 @@ export async function snapNow(now = Date.now()) {
 function scheduleSnap() { clearTimeout(snapTimer); snapTimer = setTimeout(() => { snapNow().catch(e => console.error(e)); }, SNAP_DELAY); }
 export function flush() { if (snapTimer) snapNow().catch(() => {}); }
 
-/* 某一天（日序號）的熟悉度快照：當天沒有快照時沿用之前最近的一天；在第一筆快照之前回傳 null（資料不足） */
+/* 某一天(日序號)的熟悉度快照：當天沒有快照時沿用之前最近的一天；在第一筆快照之前回傳 null(資料不足) */
 function snapIndex() {
   if (snapIdx && snapIdxV === snapV) return snapIdx;
   snapIdx = A.allDays().map(s => ({ d: indexOfDayKey(s.day), s }));
@@ -117,7 +117,7 @@ export async function init(d) {
     if (document.visibilityState === 'hidden') flush();
     else if (dayIndex(Date.now()) !== lastToday) { lastToday = dayIndex(Date.now()); bump(); snapNow().catch(() => {}); notify({ type: 'update', reason: 'day' }); }
   });
-  /* 跨日（臺灣時間午夜）：開始新的一天，昨天的快照從此不再改寫 */
+  /* 跨日(臺灣時間午夜)：開始新的一天，昨天的快照從此不再改寫 */
   dayTimer = setInterval(() => {
     const t = dayIndex(Date.now());
     if (t !== lastToday) { lastToday = t; bump(); snapNow().catch(() => {}); notify({ type: 'update', reason: 'day' }); }

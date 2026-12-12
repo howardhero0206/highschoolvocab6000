@@ -1,16 +1,17 @@
 /* ==========================================================================
-   Phase 5 自我測驗：測驗資料儲存（沿用既有 IndexedDB 資料庫，不升級版本）
-   - IndexedDB `gsat-vocabulary-lab`（v1）：
-       quizResults（Phase 2 預留）：每題、每個受測字義一筆作答結果，resultId＝`${attemptId}-${題號}`（配對題再加 -組號）。
-       meta：quizAttempt:<attemptId>（測驗歷史，含當時的題目快照）、quizDraft（未交卷的測驗）、
-             quizNotes（錯題本：錯誤原因、筆記、已改善標記）、quizLists（測驗複習清單）、
-             quizBanks（本機教師題庫）、quizReviews（本機審查決定）、quizReports（題目問題回報）。
-   - localStorage：gsatVocabLab.quiz.draft.v1（未交卷測驗的即時備份與分頁擁有者）；
-     無法使用 IndexedDB 時改存 gsatVocabLab.quiz.data.v1（保留最近 40 次測驗、6,000 筆作答）。
+   Phase 5 自我測驗：測驗資料儲存(沿用既有 IndexedDB 資料庫，不升級版本)
+   - IndexedDB `vocab6000-lab`(v1)：
+       quizResults(Phase 2 預留)：每題、每個受測字義一筆作答結果，resultId＝`${attemptId}-${題號}`(配對題再加 -組號)。
+       meta：quizAttempt:<attemptId>(測驗歷史，含當時的題目快照)、quizDraft(未交卷的測驗)、
+             quizNotes(錯題本：錯誤原因、筆記、已改善標記)、quizLists(測驗複習清單)、
+             quizBanks(本機教師題庫)、quizReviews(本機審查決定)、quizReports(題目問題回報)。
+   - localStorage：vocab6000Lab.quiz.draft.v1(未交卷測驗的即時備份與分頁擁有者)；
+     無法使用 IndexedDB 時改存 vocab6000Lab.quiz.data.v1(保留最近 40 次測驗、6,000 筆作答)。
    - 防止重複計分：作答結果與測驗都以穩定 ID 為鍵；交卷在同一個交易內先確認尚未交卷才寫入，
      重複交卷、重新整理、多分頁同時交卷都不會產生第二筆；備份合併同樣以 ID 去除重複。
-   - 不會讀寫 senseStates（熟悉度）、reviewStates（排程）或 reviewLogs（單字卡／智慧複習紀錄）。
+   - 不會讀寫 senseStates(熟悉度)、reviewStates(排程)或 reviewLogs(單字卡／智慧複習紀錄)。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from '../ids.js';
 import { getDB, getStatus, lsGet, lsSet, LS_PREFIX } from '../store.js';
 
 export const RESULT_STORE = 'quizResults';
@@ -26,7 +27,7 @@ export const ATTEMPT_PREFIX = 'quizAttempt:';
 export const QUIZ_DATA_VERSION = 1;
 export const RESULT_VERSION = 1;
 export const OWNER_TTL = 30000;
-/* 分頁 ID：同一個分頁重新整理後沿用（sessionStorage），新開或複製的分頁會取得新的 ID */
+/* 分頁 ID：同一個分頁重新整理後沿用(sessionStorage)，新開或複製的分頁會取得新的 ID */
 export const TAB_ID = (() => {
   const KEY = LS_PREFIX + 'quiz.tab.v1';
   const fresh = 'QT' + Math.random().toString(36).slice(2, 10);
@@ -39,9 +40,8 @@ export const TAB_ID = (() => {
   } catch (e) { return fresh; }
 })();
 const LS_MAX_ATTEMPTS = 40, LS_MAX_RESULTS = 6000;
-const SENSE_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
 const ID_RE = /^[A-Za-z0-9._:-]{3,100}$/;
-const CHANNEL = 'gsat-vocabulary-lab-quiz';
+const CHANNEL = 'vocab6000-lab-quiz';
 
 const attempts = new Map();
 const results = new Map();
@@ -77,7 +77,7 @@ export function cleanResult(r) {
     resultId: r.resultId, v: RESULT_VERSION, at, attemptId: r.attemptId,
     qIndex: Number.isInteger(r.qIndex) ? r.qIndex : null, pair: Number.isInteger(r.pair) ? r.pair : null,
     questionId: str(r.questionId, 120), type: str(r.type, 30),
-    senseId: r.senseId, entryId: typeof r.entryId === 'string' && /^E\d{5}$/.test(r.entryId) ? r.entryId : null,
+    senseId: r.senseId, entryId: typeof r.entryId === 'string' && isEntryId(r.entryId) ? r.entryId : null,
     correct: outcome === 'correct', outcome,
     answer: str(r.answer, 200), correctAnswer: str(r.correctAnswer, 200), chosenSenseId: typeof r.chosenSenseId === 'string' && SENSE_RE.test(r.chosenSenseId) ? r.chosenSenseId : null,
     verdict: str(r.verdict, 20), autoReason: str(r.autoReason, 20),
@@ -133,7 +133,7 @@ async function loadIDB() {
   });
 }
 
-/* ------------------------------ localStorage（無 IndexedDB 時） ------------------------------ */
+/* ------------------------------ localStorage(無 IndexedDB 時) ------------------------------ */
 function loadLS() {
   const d = lsGet(LS_DATA, null);
   if (!d || typeof d !== 'object') return;
@@ -156,7 +156,7 @@ function saveLS() {
 export async function init() {
   attempts.clear(); results.clear(); notes = {}; lists = []; banks = []; reviews = {}; reports = [];
   if (db()) { try { await loadIDB(); } catch (e) { console.error('[quiz] load failed', e); } }
-  // 曾在無法使用 IndexedDB 時存在 localStorage 的資料一併讀入（以 ID 去重）
+  // 曾在無法使用 IndexedDB 時存在 localStorage 的資料一併讀入(以 ID 去重)
   const before = attempts.size + results.size;
   loadLS();
   if (db() && attempts.size + results.size > before) {
@@ -208,9 +208,9 @@ export function getReviews() { return { ...reviews }; }
 export function getReports() { return reports.slice(); }
 export function counts() { return { attempts: attempts.size, results: results.size, notes: Object.keys(notes).length, lists: lists.length, banks: banks.length, reports: reports.length }; }
 
-/* ------------------------------ 交卷（防重複） ------------------------------ */
+/* ------------------------------ 交卷(防重複) ------------------------------ */
 /*
-  一次寫入測驗與全部作答結果。已交卷（同一個 attemptId 已存在且為 submitted）→ 回傳 { ok:false, reason:'already-submitted' }，不寫入任何資料。
+  一次寫入測驗與全部作答結果。已交卷(同一個 attemptId 已存在且為 submitted)→ 回傳 { ok:false, reason:'already-submitted' }，不寫入任何資料。
 */
 export async function submitAttempt(attempt, resultList) {
   const a = cleanAttempt(attempt);
@@ -328,7 +328,7 @@ export async function removeReport(id) {
   notify({ type: 'reports' });
 }
 
-/* ------------------------------ 未交卷的測驗（草稿） ------------------------------ */
+/* ------------------------------ 未交卷的測驗(草稿) ------------------------------ */
 export function peekDraft() {
   const d = lsGet(LS_DRAFT, null);
   return d && typeof d === 'object' && typeof d.attemptId === 'string' && Array.isArray(d.questions) ? d : null;
@@ -342,7 +342,7 @@ export async function loadDraft() {
   return pick;
 }
 let idbDraftTimer = null;
-/* 儲存草稿：先寫 localStorage（同步），再延遲寫入 IndexedDB。回傳 false 表示另一個分頁已接手 */
+/* 儲存草稿：先寫 localStorage(同步)，再延遲寫入 IndexedDB。回傳 false 表示另一個分頁已接手 */
 export function saveDraft(draft, { force = false } = {}) {
   const cur = peekDraft();
   if (!force && cur && cur.attemptId === draft.attemptId && cur.owner && cur.owner !== TAB_ID && (cur.rev || 0) > (draft.rev || 0)) return false;
@@ -366,7 +366,7 @@ export async function clearDraft() {
   notify({ type: 'draft' });
 }
 export function ownedElsewhere(d, now = Date.now()) { return !!(d && d.owner && d.owner !== TAB_ID && now - (d.ownerAt || 0) < OWNER_TTL); }
-/* 離開頁面（重新整理、關閉、切到其他頁面）時釋放擁有權，讓同一個分頁重新整理後或其他分頁可以立即接手 */
+/* 離開頁面(重新整理、關閉、切到其他頁面)時釋放擁有權，讓同一個分頁重新整理後或其他分頁可以立即接手 */
 export function release() {
   const d = peekDraft();
   if (!d || d.owner !== TAB_ID) return;
@@ -413,7 +413,7 @@ export function parseQuiz(obj) {
     invalid,
   };
 }
-/* mode：merge（以 ID 合併、不重複累加）或 replace（先清除測驗資料再匯入） */
+/* mode：merge(以 ID 合併、不重複累加)或 replace(先清除測驗資料再匯入) */
 export async function applyQuizImport(p, mode) {
   if (!p || !p.present) return { attempts: 0, results: 0 };
   if (mode === 'replace') { attempts.clear(); results.clear(); notes = {}; lists = []; reports = []; }
@@ -444,7 +444,7 @@ export async function applyQuizImport(p, mode) {
   notify({ type: 'import' }); broadcast('import');
   return { attempts: na, results: nr };
 }
-/* 清除測驗紀錄（歷史、作答、錯題本、清單、回報、未交卷測驗）；本機教師題庫與審查決定保留 */
+/* 清除測驗紀錄(歷史、作答、錯題本、清單、回報、未交卷測驗)；本機教師題庫與審查決定保留 */
 export async function clearAll() {
   attempts.clear(); results.clear(); notes = {}; lists = []; reports = [];
   if (db()) {

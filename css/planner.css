@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Phase 6：學習計畫（Study Planner）
-   延續 Phase 2～5 的設計語言（米白底、低飽和藍綠主色、細線卡片）；手機優先。
-   圖表顏色沿用 Phase 4 經 dataviz 驗證的 --cv-scheduled（複習）與 --cv-fresh（新字義），淺色／深色各自驗證；
+   Phase 6：學習計畫(Study Planner)
+   延續 Phase 2～5 的設計語言(米白底、低飽和藍綠主色、細線卡片)；手機優先。
+   圖表顏色沿用 Phase 4 經 dataviz 驗證的 --cv-scheduled(複習)與 --cv-fresh(新字義)，淺色／深色各自驗證；
    新字義色在淺色背景對比不足 3:1，因此每張圖都附表格檢視與文字標示。
-   日期類型（學習日、考前總複習、休息日、暫停）一律同時以文字標示，不只靠顏色。
+   日期類型(學習日、考前總複習、休息日、暫停)一律同時以文字標示，不只靠顏色。
    ========================================================================== */
 :root {
-  --pl-round: #8FB3AD;
+  --pl-round: #8FB0DA;
   --pl-touched: #D9CBA6;
   --pl-untouched: var(--surface-3);
   --pl-final: #E9E1F3;
@@ -15,7 +15,7 @@
   --pl-paused: #EDE8DE;
 }
 :root[data-theme="dark"] {
-  --pl-round: #4F7570;
+  --pl-round: #3E5F8A;
   --pl-touched: #6B6047;
   --pl-final: #332B40;
   --pl-final-ink: #C9B8E6;
@@ -137,7 +137,7 @@
   .pl-task-act .btn { width: 100%; justify-content: center; }
 }
 
-/* 預估圖表（HTML 長條，無雙軸；附表格檢視） */
+/* 預估圖表(HTML 長條，無雙軸；附表格檢視) */
 .pl-chart-card { padding: 14px 16px; }
 .pl-chart { margin: 0; }
 .pl-chart-head { display: flex; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
@@ -231,7 +231,7 @@
 .pl-cal-day:hover { border-color: var(--border-strong); }
 .pl-cal-day.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--focus); }
 .pl-cal-day.today .pl-cal-n { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .pl-cal-day.today .pl-cal-n { color: #10201F; }
+:root[data-theme="dark"] .pl-cal-day.today .pl-cal-n { color: #101827; }
 .pl-cal-day.dim { opacity: .45; }
 .pl-cal-day.t-rest { background: var(--pl-rest); border-style: dashed; }
 .pl-cal-day.t-paused { background: repeating-linear-gradient(135deg, var(--pl-paused) 0 6px, var(--surface) 6px 10px); }
@@ -283,7 +283,7 @@
 .pl-step-n { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; background: var(--surface-2); font-size: calc(12px * var(--fs)); font-weight: 700; flex: none; }
 .pl-step-n .icon { width: 13px; height: 13px; }
 .pl-step[aria-current="step"] .pl-step-n { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .pl-step[aria-current="step"] .pl-step-n { color: #10201F; }
+:root[data-theme="dark"] .pl-step[aria-current="step"] .pl-step-n { color: #101827; }
 @media (max-width: 640px) { .pl-step { flex-direction: column; gap: 3px; padding: 7px 2px; font-size: calc(11.5px * var(--fs)); text-align: center; } .pl-step-l { white-space: nowrap; } }
 .pl-wz-card { padding: 20px 22px; }
 @media (max-width: 560px) { .pl-wz-card { padding: 16px 14px; } }

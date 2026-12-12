@@ -1,19 +1,34 @@
 /* ==========================================================================
-   字庫載入：讀取 Phase 1 產生的 data/lexicon.json（整合字庫），
-   並建立網站需要的查找表、搜尋索引與排序鍵。字庫內容一律原樣使用，不做增刪或改寫。
+   字庫載入 (Vocabulary 6000 Lab Phase 1：分級、延遲載入)
+   - data/manifest.json        版本、各級別統計 (全部由建置工具依資料計算)、檔案清單
+   - data/official.json        大考中心 6,012 個官方詞條 (詞頭、官方詞性、級別、搜尋形式)，開機必載
+   - data/levels/L{n}/summary.json   該級「已核准」字義摘要；只有該級有核准教材時才存在並在開機載入
+   - data/levels/L{n}/detail-NN.json 詳細教材 (全部例句、搭配詞、同反義字、衍生字、易混淆字、用法)，依需要載入
+   未核准的教材不會出現在任何執行期檔案中 (tools/build_data.py 只輸出 approved)。
+
+   相容層：沿用 GSAT Vocabulary Lab 的引擎 (熟悉度、FSRS、測驗、計畫、分析)。
+   - data.entries      「可學習範圍」：至少有一個已核准字義的詞條 (學習進度、複習、測驗、計畫、分析只看這裡)
+   - data.allEntries   全部官方詞條 (字庫瀏覽、搜尋用；未核准詞條 senses 為空並標示教材建置中)
+   - 引擎原本的「年度」維度在執行期對應官方級別：sense.year = entry.ceecLevel、data.years = [1..6]，
+     介面一律以 levelLabel() 顯示「Level N」。新程式請使用 ceecLevel / data.levels。
+   - sense.kind：original = 一般字義、extended = 熟字僻義 (isRareSense)。
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
+import { LEVELS, ceecLabel, entryOf } from './ids.js';
 
-export const DATA_URL = 'data/lexicon.json';
 export const MANIFEST_URL = 'data/manifest.json';
+export const OFFICIAL_URL = 'data/official.json';
+export const summaryUrl = n => `data/levels/L${n}/summary.json`;
+export const detailUrl = (n, chunk) => `data/levels/L${n}/detail-${String(chunk).padStart(2, '0')}.json`;
+export const DETAIL_CHUNK = 100;   // 每個詳細教材檔涵蓋官方編號連續的 100 個詞條 (切分固定，避免小修改牽動大量檔案)
+/* 相容舊程式：字庫主要檔案 */
+export const DATA_URL = OFFICIAL_URL;
 
-/* 原始網站所用的詞性縮寫與中文名稱；載入後會再併入 lexicon.json 的 posLabels */
 export const POS_NAMES = {
   n: '名詞', v: '動詞', vt: '及物動詞', vi: '不及物動詞', adj: '形容詞', adv: '副詞',
-  prep: '介系詞', conj: '連接詞', det: '限定詞', pron: '代名詞', phr: '片語', idiom: '慣用語',
+  prep: '介系詞', conj: '連接詞', det: '限定詞', pron: '代名詞', art: '冠詞', phr: '片語', idiom: '慣用語',
   aux: '助動詞', interj: '感嘆詞', pp: '過去分詞', 'linking-v': '連綴動詞',
 };
-/* 詞性篩選分組：名詞、動詞、形容詞、副詞、其他 */
 export const POS_GROUPS = [
   { key: 'n', label: '名詞' },
   { key: 'v', label: '動詞' },
@@ -30,52 +45,51 @@ export function posGroupOf(token) {
   if (t === 'adv') return 'adv';
   return 'other';
 }
+/* 官方詞性字串 → 詞性代碼：'n./v.' → ['n','v']；'v./(n.)' → ['v','n'] (括號表示較少用，仍屬官方詞性) */
+export function officialPosTokens(s) {
+  return [...new Set(String(s || '').split('/').map(x => x.replace(/[().\s]/g, '').toLowerCase()).filter(Boolean))];
+}
 
-export const ORIGIN_LABELS = { options: '選項字詞', passage: '題幹及文章重點字詞' };
-/* 字詞類型篩選：單字（含連字號、縮寫）＋ Phase 1 的三種片語細類 */
+export const ORIGIN_LABELS = {};
 export const TYPE_FILTERS = [
   { key: 'word', label: '單字', test: e => e.type === 'word' },
-  { key: 'phrase', label: '片語／詞組', test: e => e.type === 'phrase' && e.subtype === 'phrase' },
-  { key: 'idiom', label: '慣用語', test: e => e.type === 'phrase' && e.subtype === 'idiom' },
-  { key: 'pattern', label: '句型／文法結構', test: e => e.type === 'phrase' && e.subtype === 'pattern' },
+  { key: 'phrase', label: '片語／詞組', test: e => e.type === 'phrase' },
 ];
-export const KIND_LABELS = { original: '原題字義', extended: '延伸字義' };
+export const KIND_LABELS = { original: '一般字義', extended: '熟字僻義' };
+/* 教材狀態 (字庫篩選用) */
+export const CONTENT_FILTERS = [
+  { key: 'ready', label: '可學習 (已有核准字義)' },
+  { key: 'pending', label: '教材建置中' },
+];
 
-const CJK_RE = /[　-〿㐀-鿿豈-﫿＀-￯]/g;
-const LATIN_RE = /[A-Za-z]+/g;
+const CJK_RE = /[　-〿㐀-鿿豈-﫿＀-￯]/g;
 
 let DATA = null;
 export function getData() { return DATA; }
 
-export async function loadData() {
+async function getJSON(url) {
   let res;
-  try { res = await fetch(DATA_URL, { cache: 'no-cache' }); }
-  catch (err) { const e = new Error('fetch-failed'); e.detail = err && err.message; throw e; }
-  if (!res.ok) { const e = new Error('http-' + res.status); e.status = res.status; throw e; }
-  const lex = await res.json();
-  let manifest = null;
-  try { const m = await fetch(MANIFEST_URL, { cache: 'no-cache' }); if (m.ok) manifest = await m.json(); }
-  catch (e) { /* manifest 為選用 */ }
-  DATA = build(lex, manifest);
+  try { res = await fetch(url, { cache: 'no-cache' }); }
+  catch (err) { const e = new Error('fetch-failed'); e.detail = err && err.message; e.url = url; throw e; }
+  if (!res.ok) { const e = new Error('http-' + res.status); e.status = res.status; e.url = url; throw e; }
+  return res.json();
+}
+
+export async function loadData() {
+  const [manifest, official] = await Promise.all([getJSON(MANIFEST_URL), getJSON(OFFICIAL_URL)]);
+  const levels = (manifest && manifest.levels) || {};
+  const ready = LEVELS.filter(n => levels[n] && levels[n].approvedSenses > 0 && levels[n].summary);
+  const summaries = await Promise.all(ready.map(n => getJSON(summaryUrl(n))));
+  DATA = build(official, summaries, manifest);
   return DATA;
 }
 
-function lineOf(src) { return (src && src.trace && Number(src.trace.line)) || 0; }
-function firstQuestion(src) {
-  const p = src && src.srcParsed;
-  if (p) {
-    if (Array.isArray(p.questionRange) && p.questionRange.length) return Number(p.questionRange[0]) || 999;
-    if (Array.isArray(p.questions) && p.questions.length) return Number(p.questions[0]) || 999;
-    if (p.question) return Number(p.question) || 999;
-  }
-  return 999;
-}
 function sortKey(w) { return normalizeForMatch(w).replace(/^[^a-z0-9]+/, ''); }
 export function cmpAlpha(a, b) {
   return a._.alpha.localeCompare(b._.alpha, 'en', { sensitivity: 'base' }) || (a._.index - b._.index);
 }
 
-/* 字義開頭的詞性（顯示用拆分：詞性標籤＋原有空白＋其餘文字；三者相接即為原始字串，不增刪任何字元） */
+/* 字義開頭的詞性 (顯示用)：text = posRaw + ' ' + meaningZh */
 export function splitPos(s) {
   const text = String(s.text || '');
   if (s.posRaw && text.startsWith(s.posRaw)) {
@@ -86,131 +100,218 @@ export function splitPos(s) {
   return { pos: null, gap: '', rest: text };
 }
 
-function build(lex, manifest) {
-  if (!lex || !Array.isArray(lex.entries)) throw new Error('invalid-lexicon');
-  const entries = lex.entries;
-  const posNames = { ...POS_NAMES, ...(lex.posLabels && typeof lex.posLabels === 'object' ? lex.posLabels : {}) };
-  const originLabels = { ...ORIGIN_LABELS };
-  (Array.isArray(lex.origins) ? lex.origins : []).forEach(o => { if (o && o.code && o.label) originLabels[o.code] = o.label; });
-  const byId = new Map();
+/* 官方詞條精簡格式 → 執行期詞條 */
+function officialEntry(row, fields) {
+  const o = {};
+  fields.forEach((f, i) => { o[f] = row[i]; });
+  const headword = o.headword;
+  return {
+    entryId: o.entryId,
+    headword,
+    key: normalizeForMatch(headword),
+    type: /\s/.test(headword.replace(/\s*\(.*?\)\s*/g, '')) ? 'phrase' : 'word',
+    subtype: 'single',
+    variants: Array.isArray(o.forms) ? o.forms : [],
+    officialPos: o.pos,
+    pos: officialPosTokens(o.pos),
+    ceecLevel: o.level,
+    officialNo: Number(String(o.entryId).slice(-4)),
+    sourcePages: { level: o.levelPage || null, alpha: o.alphaPage || null },
+    senses: [],
+    forms: [],
+    contentStatus: 'pending',
+    sources: [],
+    detail: null,
+  };
+}
+
+/* 核准字義摘要 → 執行期字義 (欄位名稱沿用舊引擎) */
+function runtimeSense(e, x, formById) {
+  const form = formById.get(x.formId) || null;
+  const formText = form ? form.text : null;
+  const ex = x.ex || null;
+  return {
+    senseId: x.senseId,
+    formId: x.formId,
+    entryId: e.entryId,
+    year: e.ceecLevel,                       // 相容：引擎的「年度」維度 = 官方級別
+    ceecLevel: e.ceecLevel,
+    kind: x.rare ? 'extended' : 'original',
+    text: `${x.pos} ${x.meaningZh}`,
+    posRaw: x.pos,
+    pos: officialPosTokens(x.pos),
+    form: formText && normalizeForMatch(formText) !== normalizeForMatch(e.headword) ? formText : null,
+    formText,
+    label: null,
+    gloss: x.meaningZh,
+    meaning: x.meaningZh,
+    meaningZh: x.meaningZh,
+    senseGroupId: x.groupId || null,
+    usageLabels: x.labels || [],
+    grammar: x.grammar || null,
+    example: ex ? { en: ex.en, zh: ex.zh, exampleId: ex.id, target: ex.target || null } : null,
+    exampleCount: x.exCount || (ex ? 1 : 0),
+    collocations: Array.isArray(x.col) && x.col.length ? x.col.slice() : null,
+    synonyms: null,
+    antonyms: null,
+    revision: x.rev || 0,
+  };
+}
+
+function build(official, summaries, manifest) {
+  if (!official || !Array.isArray(official.entries) || !Array.isArray(official.fields)) throw new Error('invalid-official');
+  const fields = official.fields;
+  const allEntries = official.entries.map(r => officialEntry(r, fields));
+  const byId = new Map(allEntries.map(e => [e.entryId, e]));
   const senseById = new Map();
   const senseToEntry = new Map();
   const senseIdsByEntry = new Map();
-  const years = Array.isArray(lex.years) ? lex.years.slice() : [];
-  const parts = Array.isArray(lex.parts) ? lex.parts.slice().sort((a, b) => (a.no || 0) - (b.no || 0)) : [];
-  const yearSet = new Set(years), partSet = new Set(parts.map(p => p.code));
-  let senseTotal = 0, exampleTotal = 0;
+  const formById = new Map();
+  const levelStats = Object.fromEntries(LEVELS.map(n => [n, { level: n, official: 0, contentEntries: 0, completeEntries: 0, approvedSenses: 0, examples: 0 }]));
+  allEntries.forEach(e => { if (levelStats[e.ceecLevel]) levelStats[e.ceecLevel].official++; });
 
-  entries.forEach((e, i) => {
-    byId.set(e.entryId, e);
-    const sources = (e.sources || []).slice().sort((a, b) => (a.year - b.year) || (lineOf(a) - lineOf(b)));
-    const srcByRecord = new Map(sources.map(s => [s.recordId, s]));
-    sources.forEach(src => {
-      if (!yearSet.has(src.year)) { yearSet.add(src.year); years.push(src.year); }
-      if (src.part && !partSet.has(src.part.code)) { partSet.add(src.part.code); parts.push(src.part); }
+  summaries.forEach(sum => {
+    if (!sum || !Array.isArray(sum.entries)) return;
+    sum.entries.forEach(se => {
+      const e = byId.get(se.entryId);
+      if (!e) return;                         // 不在官方清單的詞條一律忽略 (建置工具已擋下)
+      e.forms = (se.forms || []).map(f => ({ ...f }));
+      e.forms.forEach(f => formById.set(f.formId, f));
+      e.senses = (se.senses || []).map(x => runtimeSense(e, x, formById));
+      e.contentStatus = se.complete ? 'approved' : 'partial';
+      e.hasDetail = !!se.detail;
+      e.examLinks = se.exam || 0;
     });
+  });
+
+  let senseTotal = 0, exampleTotal = 0;
+  allEntries.forEach((e, i) => {
     const sids = [];
-    (e.senses || []).forEach(s => {
+    e.senses.forEach(s => {
       senseById.set(s.senseId, s);
       senseToEntry.set(s.senseId, e.entryId);
       sids.push(s.senseId);
       senseTotal++;
-      if (s.example && (s.example.en || s.example.zh)) exampleTotal++;
-      const src = srcByRecord.get(s.recordId) || null;
-      const text = String(s.text || '');
-      const withoutPos = s.posRaw ? text.replace(s.posRaw, ' ') : text;
-      const posTokens = (s.pos || []).map(p => String(p).toLowerCase());
-      const groups = new Set(posTokens.length ? posTokens.map(posGroupOf) : ['other']);
+      if (s.example) exampleTotal++;
+      const posTokens = s.pos;
       s._ = {
-        entryId: e.entryId,
-        source: src,
-        year: s.year != null ? s.year : (src ? src.year : null),
-        part: src && src.part ? src.part.code : null,
-        origin: src ? src.origin : null,
-        posGroups: groups,
+        entryId: e.entryId, source: null, year: e.ceecLevel, part: null, origin: null,
+        posGroups: new Set(posTokens.length ? posTokens.map(posGroupOf) : ['other']),
         hay: {
-          en: normalizeForMatch(withoutPos.replace(CJK_RE, ' ') + ' ' + (s.form || '')),
-          zh: normalizeForMatch(text.replace(LATIN_RE, ' ')),
+          en: normalizeForMatch(String(s.formText || '') + ' ' + (s.collocations || []).join(' ')),
+          zh: normalizeForMatch(String(s.meaningZh || '').replace(/[A-Za-z]+/g, ' ')),
           ex: normalizeForMatch((s.example && s.example.en) || ''),
           exzh: normalizeForMatch((s.example && s.example.zh) || ''),
           pos: posTokens,
-          src: src ? normalizeForMatch([src.year, src.year + '學測', src.part ? src.part.label : '', src.src, src.section ? src.section.label : '', src.group || '', originLabels[src.origin] || ''].join(' ')) : '',
+          src: '',
         },
       };
     });
     senseIdsByEntry.set(e.entryId, sids);
-
-    // 依出處分組的字義（顯示用），保持原始順序；防呆：未被引用的字義另列一組，確保不遺漏
-    const groups = sources.map(src => ({ source: src, senses: (src.senseIds || []).map(id => senseById.get(id)).filter(Boolean) }));
-    const shown = new Set(groups.flatMap(g => g.senses.map(s => s.senseId)));
-    const orphan = (e.senses || []).filter(s => !shown.has(s.senseId));
-    if (orphan.length) groups.push({ source: null, senses: orphan });
-
-    const ys = [...new Set(sources.map(s => s.year))];
-    const minYear = Math.min(...ys), maxYear = Math.max(...ys);
-    const firstOf = y => { const s = sources.find(x => x.year === y); return s ? lineOf(s) : 0; };
-    const qSrc = sources.slice().sort((a, b) => (a.year - b.year) || ((a.part ? a.part.no : 9) - (b.part ? b.part.no : 9)) || (firstQuestion(a) - firstQuestion(b)) || (lineOf(a) - lineOf(b)))[0];
-    const posForCount = new Set((e.pos || []).map(p => String(p).toLowerCase()).filter(p => p !== 'phr' && p !== 'idiom').map(p => VERB_TOKENS.has(p) ? 'v' : p));
-    const alpha = sortKey(e.headword);
-    const variants = [e.headword, ...(e.variants || []), ...sources.map(s => s.headwordRaw), ...sources.map(s => s.surfaceForm)].filter(Boolean);
-
+    const st = levelStats[e.ceecLevel];
+    if (st && e.senses.length) { st.contentEntries++; st.approvedSenses += e.senses.length; st.examples += e.senses.filter(s => s.example).length; }
+    if (st && e.contentStatus === 'approved') st.completeEntries++;
+    const posForCount = new Set(e.senses.length ? e.senses.flatMap(s => s.pos.map(p => VERB_TOKENS.has(p) ? 'v' : p)) : e.pos.map(p => VERB_TOKENS.has(p) ? 'v' : p));
+    const alpha = sortKey(e.variants[0] || e.headword);
+    const order = e.ceecLevel * 1e6 + e.officialNo;
     e._ = {
       index: i,
-      groups,
-      sources,
-      years: ys,
-      minYear, maxYear,
-      orderOld: minYear * 1e6 + firstOf(minYear),
-      orderNew: maxYear * 1e6 + firstOf(maxYear),
-      orderQ: qSrc ? [qSrc.year, qSrc.part ? qSrc.part.no : 9, firstQuestion(qSrc), lineOf(qSrc)] : [9999, 9, 999, 0],
-      freq: sources.length,
+      groups: e.senses.length ? [{ source: null, senses: e.senses }] : [],
+      sources: [],
+      years: [e.ceecLevel],
+      minYear: e.ceecLevel, maxYear: e.ceecLevel,
+      orderOld: order, orderNew: order,
+      orderQ: [e.ceecLevel, 0, e.officialNo, 0],
+      freq: e.examLinks || 0,
       multiPos: posForCount.size >= 2,
-      repeated: ys.length >= 2,
+      repeated: false,                        // 歷屆學測對照資料 (crosswalk) 尚未建立
       alpha,
       letter: /^[a-z]/.test(alpha) ? alpha[0] : '#',
-      hayWord: normalizeForMatch(variants.join(' \u0001 ')),
+      hayWord: normalizeForMatch([e.headword, ...e.variants, ...e.forms.map(f => f.text)].join(' \u0001 ')),
+      ready: e.senses.length > 0,
     };
   });
 
-  years.sort((a, b) => a - b);
-  const alphaOrder = entries.slice().sort(cmpAlpha);
+  const alphaOrder = allEntries.slice().sort(cmpAlpha);
   alphaOrder.forEach((e, i) => { e._.alphaRank = i; });
+  const entries = allEntries.filter(e => e._.ready);
   const letters = new Map();
-  entries.forEach(e => letters.set(e._.letter, (letters.get(e._.letter) || 0) + 1));
+  allEntries.forEach(e => letters.set(e._.letter, (letters.get(e._.letter) || 0) + 1));
+  const readyLevels = LEVELS.filter(n => levelStats[n].approvedSenses > 0);
+
+  const counts = {
+    /* 舊引擎沿用的欄位：一律只計可學習範圍 (已核准字義) */
+    entries: entries.length,
+    senses: senseTotal,
+    examples: exampleTotal,
+    records: 0,
+    words: entries.filter(e => e.type === 'word').length,
+    phrases: entries.filter(e => e.type === 'phrase').length,
+    original: entries.reduce((n, e) => n + e.senses.filter(s => s.kind === 'original').length, 0),
+    /* Vocabulary 6000 Lab：官方總數與教材進度 (全部依資料計算) */
+    official: allEntries.length,
+    contentEntries: entries.length,
+    completeEntries: allEntries.filter(e => e.contentStatus === 'approved').length,
+    approvedSenses: senseTotal,
+    pendingEntries: allEntries.length - entries.length,
+  };
 
   return {
-    raw: lex,
     manifest,
-    posNames,
-    originLabels,
-    schemaVersion: lex.schemaVersion || null,
-    dataVersion: lex.dataVersion || (manifest && manifest.dataVersion) || null,
+    official: { datasetId: official.datasetId, sourceTitle: official.sourceTitle, sourceSha256: official.sourceSha256, licenseNotice: official.licenseNotice, sourceDate: official.sourceDate },
+    posNames: { ...POS_NAMES },
+    originLabels: { ...ORIGIN_LABELS },
+    schemaVersion: (manifest && manifest.schemaVersion) || null,
+    dataVersion: (manifest && manifest.dataVersion) || null,
     entries,
+    allEntries,
     byId,
     senseById,
     senseToEntry,
     senseIdsByEntry,
-    years,
-    parts,
+    formById,
+    years: LEVELS.slice(),          // 相容：舊引擎的年度清單 = 官方級別
+    levels: LEVELS.slice(),
+    readyLevels,
+    levelStats,
+    parts: [],
     letters,
-    counts: {
-      entries: entries.length,
-      senses: senseTotal,
-      examples: exampleTotal,
-      records: entries.reduce((n, e) => n + (e.sources || []).length, 0),
-      words: entries.filter(e => e.type === 'word').length,
-      phrases: entries.filter(e => e.type === 'phrase').length,
-      original: entries.reduce((n, e) => n + (e.senses || []).filter(s => s.kind === 'original').length, 0),
-    },
+    counts,
     datasetInfo: {
-      dataset: lex.dataset || 'gsat',
-      schemaVersion: lex.schemaVersion || null,
-      dataVersion: lex.dataVersion || (manifest && manifest.dataVersion) || null,
+      dataset: 'ceec108-vocabulary6000',
+      schemaVersion: (manifest && manifest.schemaVersion) || null,
+      dataVersion: (manifest && manifest.dataVersion) || null,
       entries: entries.length,
       senses: senseTotal,
+      official: allEntries.length,
     },
   };
 }
 
-/* 測試用（Phase 3）：讓 Node 單元測試以相同規則建立資料，不影響網站載入流程 */
+/* ------------------------------ 詳細教材 (延遲載入) ------------------------------ */
+const detailCache = new Map();     // url → Promise<object>
+export function detailChunkOf(entryId) {
+  const no = Number(String(entryId).slice(-4));
+  return Math.ceil(no / DETAIL_CHUNK);
+}
+/* 載入指定詞條的詳細教材；回傳已附上 e.detail 的詞條陣列。離線且未快取時拋出錯誤 (由畫面顯示說明) */
+export async function loadDetail(entryIds) {
+  const d = DATA;
+  if (!d) return [];
+  const list = [...new Set(entryIds)].map(id => d.byId.get(entryOf(id) || id)).filter(e => e && e.hasDetail && !e.detail);
+  const urls = new Map();
+  list.forEach(e => { const u = detailUrl(e.ceecLevel, detailChunkOf(e.entryId)); if (!urls.has(u)) urls.set(u, []); urls.get(u).push(e); });
+  await Promise.all([...urls.keys()].map(async u => {
+    if (!detailCache.has(u)) detailCache.set(u, getJSON(u).catch(err => { detailCache.delete(u); throw err; }));
+    const j = await detailCache.get(u);
+    (urls.get(u) || []).forEach(e => { e.detail = (j.entries && j.entries[e.entryId]) || null; });
+  }));
+  return list;
+}
+export function detailLoaded(entryId) { const e = DATA && DATA.byId.get(entryId); return !!(e && (e.detail || !e.hasDetail)); }
+
+/* 介面用：級別標籤 */
+export { ceecLabel };
+
+/* 測試用：讓 Node 單元測試以相同規則建立資料 */
 export { build as buildData };

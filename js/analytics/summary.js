@@ -1,6 +1,6 @@
 /* ==========================================================================
-   學習分析：全站摘要（Phase 7）— 首頁卡片與分析頁「學習建議」共用
-   不套用任何篩選，依全部字義與全部紀錄計算；結果依資料版本快取（engine.memoize）。
+   學習分析：全站摘要(Phase 7)— 首頁卡片與分析頁「學習建議」共用
+   不套用任何篩選，依全部字義與全部紀錄計算；結果依資料版本快取(engine.memoize)。
    ========================================================================== */
 import * as E from './engine.js';
 import * as M from './metrics.js';
@@ -15,7 +15,7 @@ import { dayIndex, DAY } from '../srs/time.js';
 import { TYPE_BY_KEY } from '../quiz/types.js';
 
 const typeLabel = t => (TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].label : t);
-/* 「待加強」：有作答或複習證據的弱點（最近反覆答錯、熟悉度與測驗不一致、曾熟練又遺忘、多義字弱勢字義），不含尚未學習 */
+/* 「待加強」：有作答或複習證據的弱點(最近反覆答錯、熟悉度與測驗不一致、曾熟練又遺忘、多義字弱勢字義)，不含尚未學習 */
 export const WEAK_KEYS = Object.freeze(['recentWrong', 'mismatch', 'relapse', 'polyWeak']);
 
 export function globalDiag(now = Date.now()) {

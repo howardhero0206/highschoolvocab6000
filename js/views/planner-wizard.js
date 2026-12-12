@@ -1,9 +1,9 @@
 /* ==========================================================================
-   學習計畫：建立／編輯精靈（Phase 6）
+   學習計畫：建立／編輯精靈(Phase 6)
    STEP 1 目標 → STEP 2 範圍 → STEP 3 日期 → STEP 4 每日學習量 → STEP 5 預覽與確認
    - 「快速建立」：選好目標後直接以建議設定進入預覽；進階設定預設收合。
-   - 範圍數字（唯一詞條數、字義數、實際待學習數量）即時依真實紀錄計算。
-   - 預覽使用與正式計畫相同的計算（calc.computeStatus），所以預覽看到的就是建立後的結果。
+   - 範圍數字(唯一詞條數、字義數、實際待學習數量)即時依真實紀錄計算。
+   - 預覽使用與正式計畫相同的計算(calc.computeStatus)，所以預覽看到的就是建立後的結果。
    ========================================================================== */
 import * as store from '../store.js';
 import * as qstore from '../quiz/qstore.js';
@@ -39,12 +39,12 @@ const LOAD_FIELDS = [
   { key: 'reviewCap', label: '每日智慧複習上限', hint: '0＝不設上限；超過的複習會留到之後，排程本身不會改變', unit: '個' },
   { key: 'quizPerDay', label: '每日測驗題數', hint: '0＝不安排測驗', unit: '題' },
   { key: 'errorsPerDay', label: '每日錯題加強數', hint: '錯題本中的字義重新作答', unit: '個' },
-  { key: 'focusPerDay', label: '每日原題／多義字／收藏複習數', hint: '開啟這些任務時使用', unit: '個' },
+  { key: 'focusPerDay', label: '每日一般字義／多義字／收藏複習數', hint: '開啟這些任務時使用', unit: '個' },
   { key: 'finalPerDay', label: '考前總複習每日重點數', hint: '考前總複習期間使用', unit: '個' },
 ];
 
 /*
-  opts：{ data, plan（編輯時）, preset（{ goal, weakKey, personal }）, onDone(plan), onCancel() }
+  opts：{ data, plan(編輯時), preset({ goal, weakKey, personal }), onDone(plan), onCancel() }
 */
 export function createWizard(root, opts) {
   const data = opts.data;
@@ -66,13 +66,13 @@ export function createWizard(root, opts) {
     const g = (opts.preset && opts.preset.goal) || 'gsat';
     draft = goalDefaults(g, today, exam);
     if (opts.preset && opts.preset.weakKey) { draft.criteria.personal = ['weak']; draft.criteria.weakKey = opts.preset.weakKey; draft.criteria.levels = []; draft.criteria.excludeMastered = false; const wl = WEAK_LISTS.find(l => l.key === opts.preset.weakKey); if (wl) draft.name = `加強：${wl.title}`.slice(0, 40); }
-    /* Phase 7：由學習分析（弱點診斷、多義字練習清單）建立計畫：範圍＝指定的測驗複習清單 */
+    /* Phase 7：由學習分析(弱點診斷、多義字練習清單)建立計畫：範圍＝指定的測驗複習清單 */
     if (opts.preset && opts.preset.listId) { const ql = qstore.getLists().find(l => l.id === opts.preset.listId); if (ql) { draft.criteria.personal = ['qlist']; draft.criteria.listId = ql.id; draft.criteria.weakKey = null; draft.criteria.levels = []; draft.criteria.excludeMastered = false; draft.name = `加強：${ql.title || '分析清單'}`.slice(0, 40); } }
     if (opts.preset && opts.preset.wordListKey) { const r = resolveList(opts.preset.wordListKey); if (r) { draft.criteria.personal = ['wlist']; draft.criteria.wordListKey = r.key; draft.criteria.weakKey = null; draft.criteria.levels = []; draft.criteria.excludeMastered = false; draft.name = `單字本：${r.title}`.slice(0, 40); } }
     if (opts.preset && opts.preset.goal) maxStep = 1;
   }
   const original = editing ? JSON.stringify({ c: editing.criteria }) : null;
-  /* 由提示的快速調整進入：先套用調整，直接到預覽確認（確認後才儲存） */
+  /* 由提示的快速調整進入：先套用調整，直接到預覽確認(確認後才儲存) */
   if (editing && opts.fix) {
     const { act, value } = opts.fix;
     if (act === 'set-cap') { draft.load.newPerDay = Math.min(LIMITS.newPerDay[1], Number(value)); draft.mode = 'custom'; }
@@ -153,7 +153,7 @@ export function createWizard(root, opts) {
     const s = keyToIdx(d.start), e = keyToIdx(d.end);
     if (e < s) errs.push('預計完成日期不能早於開始日期。');
     if (e - s + 1 > MAX_PLAN_DAYS) errs.push(`單一計畫最長 ${MAX_PLAN_DAYS} 天，請縮短期間。`);
-    if (!editing && s < today) errs.push('開始日期不能早於今天（過去的日子無法重新安排）。');
+    if (!editing && s < today) errs.push('開始日期不能早於今天(過去的日子無法重新安排)。');
     if (!editing && e < today) errs.push('預計完成日期已經過去了。');
     if (d.examDate && !validKey(d.examDate)) errs.push('請輸入正確的考試日期。');
     return errs;
@@ -170,7 +170,7 @@ export function createWizard(root, opts) {
     if (p) {
       const span = planSpan(p);
       const learn = countDays(p, Math.max(today, s), span.learnEnd, ['study']);
-      if (learn === 0) out.push('學習期（扣除考前總複習、休息日與暫停日）沒有任何學習日，請調整日期或每週學習日。');
+      if (learn === 0) out.push('學習期(扣除考前總複習、休息日與暫停日)沒有任何學習日，請調整日期或每週學習日。');
       if (span.finalDays > 0 && span.finalDays >= span.total) out.push('考前總複習天數不能占滿整個計畫。');
     }
     return out;
@@ -204,10 +204,10 @@ export function createWizard(root, opts) {
           <span class="pl-goal-icon">${icon(g.icon)}</span><span class="pl-goal-text"><span class="pl-goal-name">${esc(g.label)}</span><span class="pl-goal-desc">${esc(g.desc)}</span></span></button>`).join('')}</div>
       <div class="pl-fields">
         <label class="pl-field"><span class="pl-label">計畫名稱</span><input class="input" type="text" maxlength="40" data-wz-input="name" value="${esc(draft.name)}" placeholder="例如：116 學測衝刺"></label>
-        ${draft.goal === 'custom' ? `<label class="pl-field"><span class="pl-label">自訂目標說明（選填）</span><input class="input" type="text" maxlength="120" data-wz-input="goalNote" value="${esc(draft.goalNote || '')}" placeholder="例如：寒假前把 114、115 年度的字義全部學過一輪"></label>` : ''}
+        ${draft.goal === 'custom' ? `<label class="pl-field"><span class="pl-label">自訂目標說明(選填)</span><input class="input" type="text" maxlength="120" data-wz-input="goalNote" value="${esc(draft.goalNote || '')}" placeholder="例如：寒假前把 114、115 年度的字義全部學過一輪"></label>` : ''}
       </div>
       <div class="pl-wz-quick">
-        <div><strong>快速建立</strong><span class="muted">直接使用「${esc(GOAL_BY_KEY[draft.goal].label)}」的建議設定，進入最後的預覽確認（仍可回頭修改）。</span></div>
+        <div><strong>快速建立</strong><span class="muted">直接使用「${esc(GOAL_BY_KEY[draft.goal].label)}」的建議設定，進入最後的預覽確認(仍可回頭修改)。</span></div>
         <button type="button" class="btn" data-wz-act="quick">${icon('arrow-right')}使用建議設定</button>
       </div>
     </section>`;
@@ -229,10 +229,10 @@ export function createWizard(root, opts) {
     }));
     const basisNote = draft.basis === 'plan'
       ? '這是「加強」型目標：每個字義在計畫開始後重新練習一次，才算完成本計畫的一輪。'
-      : '這是「新字義」型目標：每個字義完成第一輪學習就算完成（以前學過的不必重學）。完成第一輪不代表已經熟練。';
+      : '這是「新字義」型目標：每個字義完成第一輪學習就算完成(以前學過的不必重學)。完成第一輪不代表已經熟練。';
     return `<section class="card pl-wz-card" aria-labelledby="wz-h">
       <h2 class="pl-wz-title" id="wz-h" tabindex="-1">STEP 2｜選擇學習範圍</h2>
-      <p class="pl-wz-desc">各類條件之間是「而且」，同一類可複選（符合任一個）。沒有選的類別代表不限。</p>
+      <p class="pl-wz-desc">各類條件之間是「而且」，同一類可複選(符合任一個)。沒有選的類別代表不限。</p>
       <div class="pl-scope-count" aria-live="polite" data-scope-count>
         <div><span class="pl-k">唯一詞條</span><b data-n="entries">${fmtNum(entriesN)}</b></div>
         <div><span class="pl-k">字義</span><b data-n="senses">${fmtNum(ids.length)}</b></div>
@@ -242,26 +242,26 @@ export function createWizard(root, opts) {
       <p class="pl-note">${esc(basisNote)}</p>
       ${editing ? `<div class="notice pl-inline">${icon('info', 'icon-sm')}<span>${keep ? '目前使用建立計畫時的範圍。修改下方條件後，儲存時會依新的條件重新計算範圍；過去的學習紀錄都會保留。' : '範圍將依新的條件重新計算。'}</span>${keep ? `<button type="button" class="btn sm" data-wz-act="rescope">依目前紀錄重新套用條件</button>` : ''}</div>` : ''}
       <div class="pl-fgroups">
-        <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">學測年度</span></div>
-          <div class="chips">${data.years.map(y => chip('years', y, `${y} 學測`, c.years.includes(y), counts.years.get(y) || 0)).join('')}</div></div>
-        <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">題型（六大題）</span></div>
-          <div class="chips">${data.parts.map(p => chip('parts', p.code, p.label, c.parts.includes(p.code), counts.parts.get(p.code) || 0)).join('')}</div></div>
+        <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">官方級別</span></div>
+          <div class="chips">${data.years.map(y => chip('years', y, `Level ${y}`, c.years.includes(y), counts.years.get(y) || 0)).join('')}</div></div>
+        ${data.parts.length ? `<div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">題型(六大題)</span></div>
+          <div class="chips">${data.parts.map(p => chip('parts', p.code, p.label, c.parts.includes(p.code), counts.parts.get(p.code) || 0)).join('')}</div></div>` : ''}
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">字義種類</span></div>
-          ${seg('kinds', [['all', '全部字義'], ['original', '原題字義'], ['extended', '延伸字義']], c.kinds, '字義種類')}</div>
+          ${seg('kinds', [['all', '全部字義'], ['original', '一般字義'], ['extended', '熟字僻義']], c.kinds, '字義種類')}</div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">詞條類型</span></div>
-          <div class="chips">${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, c.wordTypes.includes(w.key))).join('')}${chip('highFreq', 1, '歷屆高頻（2 個年度以上）', c.highFreq)}</div></div>
+          <div class="chips">${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, c.wordTypes.includes(w.key))).join('')}${chip('highFreq', 1, '歷屆高頻 (對照資料建置中)', c.highFreq)}</div></div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">個人熟悉度</span></div>
           <div class="chips">${LEVELS.map(l => chip('levels', l.value, l.label, c.levels.includes(l.value), counts.levels[l.value])).join('')}</div></div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">個人清單</span><span class="fgroup-hint">選多個時符合任一個即可</span></div>
           <div class="chips">${PERSONAL.map(p => chip('personal', p.key, p.label, c.personal.includes(p.key), null, p.key === 'qlist' && !lists.length)).join('')}
 </div>
-          ${c.personal.includes('wlist') ? (() => { const cnt = smartCounts(); const ls = mine.isReady() ? mine.allLists({ archived: false }) : []; return `<label class="pl-field pl-inline-field"><span class="pl-label">我的單字本</span><select class="select" data-wz-input="wordListKey"><option value="">請選擇</option><optgroup label="智慧單字本">${SMART.map(x => `<option value="smart:${x.key}" ${c.wordListKey === 'smart:' + x.key ? 'selected' : ''}>${esc(x.label)}（${fmtNum(cnt[x.key])}）</option>`).join('')}</optgroup>${ls.length ? `<optgroup label="自訂單字本">${ls.map(l => `<option value="${esc(l.id)}" ${c.wordListKey === l.id ? 'selected' : ''}>${esc(l.name)}（${fmtNum(mine.senseIdsOf(l.id).length)}）</option>`).join('')}</optgroup>` : ''}</select></label>`; })() : ''}
-          ${c.personal.includes('qlist') && lists.length ? `<label class="pl-field pl-inline-field"><span class="pl-label">測驗複習清單</span><select class="select" data-wz-input="listId">${lists.map(l => `<option value="${esc(l.id)}" ${l.id === c.listId ? 'selected' : ''}>${esc(l.title || '未命名清單')}（${fmtNum(l.senseIds.length)}）</option>`).join('')}</select></label>` : ''}
+          ${c.personal.includes('wlist') ? (() => { const cnt = smartCounts(); const ls = mine.isReady() ? mine.allLists({ archived: false }) : []; return `<label class="pl-field pl-inline-field"><span class="pl-label">我的單字本</span><select class="select" data-wz-input="wordListKey"><option value="">請選擇</option><optgroup label="智慧單字本">${SMART.map(x => `<option value="smart:${x.key}" ${c.wordListKey === 'smart:' + x.key ? 'selected' : ''}>${esc(x.label)}(${fmtNum(cnt[x.key])})</option>`).join('')}</optgroup>${ls.length ? `<optgroup label="自訂單字本">${ls.map(l => `<option value="${esc(l.id)}" ${c.wordListKey === l.id ? 'selected' : ''}>${esc(l.name)}(${fmtNum(mine.senseIdsOf(l.id).length)})</option>`).join('')}</optgroup>` : ''}</select></label>`; })() : ''}
+          ${c.personal.includes('qlist') && lists.length ? `<label class="pl-field pl-inline-field"><span class="pl-label">測驗複習清單</span><select class="select" data-wz-input="listId">${lists.map(l => `<option value="${esc(l.id)}" ${l.id === c.listId ? 'selected' : ''}>${esc(l.title || '未命名清單')}(${fmtNum(l.senseIds.length)})</option>`).join('')}</select></label>` : ''}
           ${c.personal.includes('weak') ? `<label class="pl-field pl-inline-field"><span class="pl-label">弱點推薦清單</span><select class="select" data-wz-input="weakKey"><option value="">全部弱點清單</option>${WEAK_LISTS.map(l => `<option value="${l.key}" ${l.key === c.weakKey ? 'selected' : ''}>${esc(l.title)}</option>`).join('')}</select></label>` : ''}
-          ${c.personal.includes('library') ? `<p class="pl-note">使用「歷屆學測字庫」頁面目前的搜尋與篩選結果（${fmtNum(libraryIds().senses)} 個字義）。</p>` : ''}
+          ${c.personal.includes('library') ? `<p class="pl-note">使用「分級字庫」頁面目前的搜尋與篩選結果(${fmtNum(libraryIds().senses)} 個字義)。</p>` : ''}
         </div>
       </div>
-      ${sw('excludeMastered', c.excludeMastered, '排除已熟練的字義', '熟悉度為「已熟練」的字義不列入範圍（之後仍會出現在智慧複習中）。')}
+      ${sw('excludeMastered', c.excludeMastered, '排除已熟練的字義', '熟悉度為「已熟練」的字義不列入範圍(之後仍會出現在智慧複習中)。')}
       ${ids.length === 0 ? `<p class="field-error" role="alert">目前的條件沒有任何字義，請放寬條件。</p>` : ''}
     </section>`;
   }
@@ -281,11 +281,11 @@ export function createWizard(root, opts) {
       <h2 class="pl-wz-title" id="wz-h" tabindex="-1">STEP 3｜設定日期</h2>
       <p class="pl-wz-desc">日期以臺灣時間計算。計畫建立後仍可隨時修改日期；過去的紀錄不會被改寫。</p>
       <div class="pl-fields two">
-        <label class="pl-field"><span class="pl-label">開始日期</span><input class="input" type="date" data-wz-input="start" value="${esc(d.start)}" ${startLocked ? 'disabled' : ''} ${!editing ? `min="${idxToKey(today)}"` : ''}>${startLocked ? '<span class="pl-hint">計畫已開始，開始日期不能更改（避免改寫已經過去的進度）。</span>' : ''}</label>
+        <label class="pl-field"><span class="pl-label">開始日期</span><input class="input" type="date" data-wz-input="start" value="${esc(d.start)}" ${startLocked ? 'disabled' : ''} ${!editing ? `min="${idxToKey(today)}"` : ''}>${startLocked ? '<span class="pl-hint">計畫已開始，開始日期不能更改(避免改寫已經過去的進度)。</span>' : ''}</label>
         <label class="pl-field"><span class="pl-label">預計完成日期</span><input class="input" type="date" data-wz-input="end" value="${esc(d.end)}">
           <span class="pl-quick-dates">${quickEnd.map(([k, l]) => `<button type="button" class="chip" data-wz="endQuick" data-v="${k}" aria-pressed="${k === d.end}">${esc(l)}</button>`).join('')}</span></label>
       </div>
-      <fieldset class="pl-fieldset"><legend class="pl-label">學測日期（倒數用）</legend>
+      <fieldset class="pl-fieldset"><legend class="pl-label">學測日期(倒數用)</legend>
         <div class="radio-list">
           ${OFFICIAL_EXAMS.filter(x => keyToIdx(x.end) >= today || x.id === d.examId).map(x => `<label class="radio-item"><input type="radio" name="wz-exam" data-wz-exam="${x.id}" ${d.examId === x.id ? 'checked' : ''}>
             <span><b>${esc(x.label)}</b>：${esc(fmtKey(x.start, { year: true }))}～${esc(fmtKey(x.end))}<span class="pl-src">來源：${esc(x.source)}，<a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">大考中心簡章 PDF</a>；本站查核日期 ${esc(x.verifiedAt)}</span></span></label>`).join('')}
@@ -298,7 +298,7 @@ export function createWizard(root, opts) {
       <fieldset class="pl-fieldset"><legend class="pl-label">考前總複習保留天數</legend>
         <div class="chips">${FINAL_OPTIONS.map(n => chip('finalDays', n, n ? `${n} 天` : '不保留', d.finalDays === n)).join('')}
           <label class="pl-num-inline">自訂 <input class="input sm" type="number" min="0" max="${LIMITS.finalDays[1]}" data-wz-input="finalDays" value="${d.finalDays}" aria-label="考前總複習天數"> 天</label></div>
-        <p class="pl-hint">考前總複習期間預設不加入新字義，改為每天複習重點清單（原題、高頻、尚未熟練、曾答錯、反覆遺忘、易混淆多義字、收藏）。長期 FSRS 排程不會被重設。</p>
+        <p class="pl-hint">考前總複習期間預設不加入新字義，改為每天複習重點清單(一般字義、高頻、尚未熟練、曾答錯、反覆遺忘、易混淆多義字、收藏)。長期 FSRS 排程不會被重設。</p>
       </fieldset>
       ${errs.length ? `<div class="field-error" role="alert">${errs.map(esc).join('<br>')}</div>` : ''}
       ${notes.length ? `<div class="notice">${icon('info', 'icon-sm')}<span>${notes.map(esc).join('<br>')}</span></div>` : ''}
@@ -328,13 +328,13 @@ export function createWizard(root, opts) {
       </fieldset>
       <fieldset class="pl-fieldset"><legend class="pl-label">自訂休息日</legend>
         <div class="pl-date-list">${futureRest.map(k => `<span class="chip pl-date-chip">${esc(fmtKey(k, { year: true }))}<button type="button" class="pl-x" data-wz-act="rm-rest" data-v="${k}" aria-label="移除休息日 ${esc(k)}">${icon('x', 'icon-sm')}</button></span>`).join('') || '<span class="muted">尚未設定</span>'}
-          ${pastRest ? `<span class="muted">（另有 ${pastRest} 個已過去的休息日，保留不變）</span>` : ''}</div>
+          ${pastRest ? `<span class="muted">(另有 ${pastRest} 個已過去的休息日，保留不變)</span>` : ''}</div>
         <div class="pl-add-row"><input class="input" type="date" data-wz-new="rest" min="${idxToKey(today)}" aria-label="新增休息日"><button type="button" class="btn sm" data-wz-act="add-rest">${icon('calendar')}新增休息日</button></div>
       </fieldset>
       <fieldset class="pl-fieldset"><legend class="pl-label">暫停學習日期</legend>
         <div class="pl-date-list">${l.pauses.map((p, i) => {
           const past = (p.to != null && keyToIdx(p.to) < today);
-          return `<span class="chip pl-date-chip">${esc(fmtKey(p.from, { year: true }))}～${p.to ? esc(fmtKey(p.to)) : '恢復前'}${p.auto ? '（暫停計畫）' : ''}${past || keyToIdx(p.from) < today ? '' : `<button type="button" class="pl-x" data-wz-act="rm-pause" data-v="${i}" aria-label="移除暫停期間">${icon('x', 'icon-sm')}</button>`}</span>`;
+          return `<span class="chip pl-date-chip">${esc(fmtKey(p.from, { year: true }))}～${p.to ? esc(fmtKey(p.to)) : '恢復前'}${p.auto ? '(暫停計畫)' : ''}${past || keyToIdx(p.from) < today ? '' : `<button type="button" class="pl-x" data-wz-act="rm-pause" data-v="${i}" aria-label="移除暫停期間">${icon('x', 'icon-sm')}</button>`}</span>`;
         }).join('') || '<span class="muted">尚未設定</span>'}</div>
         <div class="pl-add-row"><input class="input" type="date" data-wz-new="pause-from" min="${idxToKey(today)}" aria-label="暫停開始日期"><span>～</span><input class="input" type="date" data-wz-new="pause-to" min="${idxToKey(today)}" aria-label="暫停結束日期"><button type="button" class="btn sm" data-wz-act="add-pause">${icon('pause')}新增暫停期間</button></div>
         <p class="pl-hint">例如段考、出遊。暫停期間不安排任務，計畫會依剩餘的學習日重新分配。</p>
@@ -347,9 +347,9 @@ export function createWizard(root, opts) {
           </fieldset>
           <label class="pl-field"><span class="pl-label">${draft.basis === 'plan' ? '加強' : '新字義'}的學習方式</span><select class="select" data-wz-input="via">${VIA.map(v => `<option value="${v.key}" ${draft.via === v.key ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
           <fieldset class="pl-fieldset"><legend class="pl-label">新字義的優先順序</legend>
-            <div class="chips">${chip('priority', 'original', '原題字義優先', draft.priority.original)}${chip('priority', 'highFreq', '歷屆高頻優先', draft.priority.highFreq)}${chip('priority', 'weak', '不熟悉／反覆遺忘優先', draft.priority.weak)}</div></fieldset>
+            <div class="chips">${chip('priority', 'original', '一般字義優先', draft.priority.original)}${chip('priority', 'highFreq', '歷屆高頻優先', draft.priority.highFreq)}${chip('priority', 'weak', '不熟悉／反覆遺忘優先', draft.priority.weak)}</div></fieldset>
           <fieldset class="pl-fieldset"><legend class="pl-label">進度落後或超前時</legend>
-            ${seg('rebalance', [['auto', '自動重新分配'], ['fixed', '維持原計畫（固定每日量）']], draft.rebalance, '重新分配方式')}
+            ${seg('rebalance', [['auto', '自動重新分配'], ['fixed', '維持原計畫(固定每日量)']], draft.rebalance, '重新分配方式')}
             <p class="pl-hint">自動重新分配：每天依剩餘字義與剩餘學習日重算，並避免單日暴增；維持原計畫：每天固定為上限數量。兩者都不會更改 FSRS 排程或刪除紀錄。</p></fieldset>
           ${sw('finalAllowNew', draft.finalAllowNew, '考前總複習期間也學新字義', '預設關閉；開啟後考前期間也會安排剩下的新字義。')}
           ${sw('reminders', draft.reminders, '在網站中顯示這個計畫的提醒', '只在妳開啟網站時顯示；不會在背景推播通知。')}
@@ -376,14 +376,14 @@ export function createWizard(root, opts) {
     const noun = draft.basis === 'plan' ? '待練習字義' : '剩餘待學字義';
     return `<section class="card pl-wz-card" aria-labelledby="wz-h">
       <h2 class="pl-wz-title" id="wz-h" tabindex="-1">STEP 5｜預覽與確認</h2>
-      <p class="pl-wz-desc">以下數字依妳目前的學習紀錄與設定即時計算；確認後才會建立${editing ? '（儲存）' : ''}計畫。</p>
+      <p class="pl-wz-desc">以下數字依妳目前的學習紀錄與設定即時計算；確認後才會建立${editing ? '(儲存)' : ''}計畫。</p>
       <div class="pl-preview-head"><span class="pl-goal-icon">${icon(g.icon)}</span><div><div class="pl-preview-name">${esc(draft.name || g.label)}</div><div class="muted">${esc(g.label)}・${esc(modeText(draft))}・${esc(fmtKey(draft.dates.start, { year: true }))}～${esc(fmtKey(draft.dates.end, { year: true }))}</div></div></div>
       <div class="pl-kvs" data-preview>
         ${k('學習範圍', `${fmtNum(new Set(st.sc.ids.map(s => data.senseToEntry.get(s))).size)} 詞條・${fmtNum(st.counts.total)} 字義`, '', 'data-pv="scope"')}
         ${k(noun, fmtNum(st.remaining0), draft.basis === 'plan' ? '計畫開始後各練習一次' : '已完成第一輪的字義不必重學', 'data-pv="remaining"')}
         ${k('有效學習日', `${fmtNum(learnDays)} 天`, `扣除休息日、暫停日${span.finalDays && !draft.finalAllowNew ? '與考前總複習' : ''}`, 'data-pv="days"')}
         ${k('每日建議新學量', st.remaining0 ? `${fmtNum(st.pace.pace)} 個` : '—', st.pace.required != null && st.pace.required > st.pace.cap ? `依剩餘天數需要 ${fmtNum(st.pace.required)} 個，超過上限 ${fmtNum(st.pace.cap)}` : `上限 ${fmtNum(draft.load.newPerDay)} 個`, 'data-pv="pace"')}
-        ${k('每日預估複習量', `約 ${fmtNum(Math.round(avgReview))} 個`, '依 FSRS 排程模擬（含新字義衍生的複習）', 'data-pv="review"')}
+        ${k('每日預估複習量', `約 ${fmtNum(Math.round(avgReview))} 個`, '依 FSRS 排程模擬(含新字義衍生的複習)', 'data-pv="review"')}
         ${k('每日預估時間', `約 ${fmtMin(pj.avgMin)}`, `最多約 ${fmtMin(pj.peakMin)}；設定 ${draft.load.minutes} 分鐘`, 'data-pv="minutes"')}
         ${k('預計完成第一輪', finish != null ? esc(fmtIdx(finish, { year: true })) : '無法在一年內完成', pj.onTrack ? '在學習期內' : '比學習期晚，請參考下方建議', 'data-pv="finish"')}
         ${k('考前總複習', span.finalDays ? `${span.finalDays} 天` : '不保留', span.finalDays ? `${esc(fmtIdx(span.finalStart))}～${esc(fmtIdx(span.e))}，每天約 ${draft.load.finalPerDay} 個重點` : '', 'data-pv="final"')}
@@ -418,7 +418,7 @@ export function createWizard(root, opts) {
   }
   function focusTitle() { const h = root.querySelector('#wz-h'); if (h) h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   function go(n) { step = Math.max(1, Math.min(5, n)); maxStep = Math.max(maxStep, step); render(); focusTitle(); }
-  /* 局部更新：只重繪目前步驟（保留捲動位置） */
+  /* 局部更新：只重繪目前步驟(保留捲動位置) */
   function rerender() { const y = window.scrollY; const a = document.activeElement; const sel = a && a.dataset ? Object.entries(a.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${v}"]`).join('') : ''; render(); window.scrollTo(0, y); if (sel) { const el = root.querySelector(sel); if (el) el.focus({ preventScroll: true }); } }
 
   /* ------------------------------ 事件 ------------------------------ */
@@ -457,7 +457,7 @@ export function createWizard(root, opts) {
       if (!editing) {
         let plan = sanitizePlan({ ...draft, id: newPlanId(now), rev: 0, senseIds: ids, baseline: baselineOf(ids, store.getSenseLevel, now), status: 'active', createdAt: now, updatedAt: now, history: [] });
         if (!plan) { toast('計畫設定有誤，請檢查日期'); return; }
-        plan = withHistory(plan, 'create', `建立計畫：${plan.name}（${fmtNum(ids.length)} 個字義，${plan.dates.start}～${plan.dates.end}）`, now);
+        plan = withHistory(plan, 'create', `建立計畫：${plan.name}(${fmtNum(ids.length)} 個字義，${plan.dates.start}～${plan.dates.end})`, now);
         const res = await P.savePlan(plan, { isNew: true });
         if (res.error === 'limit') { toast('計畫數量已達上限，請先刪除或封存不需要的計畫'); return; }
         if (!res.ok) { toast('儲存失敗，請再試一次'); return; }
@@ -469,7 +469,7 @@ export function createWizard(root, opts) {
         const scopeChanged = ids !== editing.senseIds && JSON.stringify(ids) !== JSON.stringify(editing.senseIds);
         if (draft.name !== editing.name) changed.push('名稱');
         if (JSON.stringify(draft.dates) !== JSON.stringify(editing.dates)) changed.push('日期');
-        if (scopeChanged) changed.push(`範圍（${fmtNum(editing.senseIds.length)} → ${fmtNum(ids.length)} 個字義）`);
+        if (scopeChanged) changed.push(`範圍(${fmtNum(editing.senseIds.length)} → ${fmtNum(ids.length)} 個字義)`);
         if (JSON.stringify(draft.load) !== JSON.stringify(editing.load) || draft.mode !== editing.mode) changed.push('每日學習量');
         if (JSON.stringify(draft.tasks) !== JSON.stringify(editing.tasks) || draft.via !== editing.via || JSON.stringify(draft.priority) !== JSON.stringify(editing.priority)) changed.push('任務與學習方式');
         if (draft.rebalance !== editing.rebalance || draft.finalAllowNew !== editing.finalAllowNew || draft.reminders !== editing.reminders) changed.push('其他設定');
@@ -482,7 +482,7 @@ export function createWizard(root, opts) {
         }
         let plan = sanitizePlan({ ...editing, ...draft, id: editing.id, rev: editing.rev, senseIds: ids, baseline, status: editing.status, createdAt: editing.createdAt, history: editing.history });
         if (!plan) { toast('計畫設定有誤，請檢查日期'); return; }
-        plan = withHistory(plan, 'edit', changed.length ? `修改：${changed.join('、')}` : '儲存（沒有變更）', now);
+        plan = withHistory(plan, 'edit', changed.length ? `修改：${changed.join('、')}` : '儲存(沒有變更)', now);
         const res = await P.savePlan(plan, { expectRev: editing.rev });
         if (res.conflict) {
           await modal({ title: '計畫已在其他分頁修改', html: '<p>這個計畫剛剛在另一個分頁或視窗被修改過。為了避免互相覆蓋，這次的變更沒有儲存；請重新開啟編輯，確認最新內容後再修改。</p>', actions: [{ label: '知道了', kind: 'primary', value: true }] });

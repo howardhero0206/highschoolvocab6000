@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GSAT Vocabulary Lab｜學測英文字彙學習平台</title>
-<meta name="description" content="GSAT Vocabulary Lab：整合 111～115 學測英文字彙，提供多條件篩選、熟悉度標記、收藏、互動單字卡、智慧間隔複習、自我測驗、錯題本、個人化學習計畫與學習分析的學習平台。">
+<title>Vocabulary 6000 Lab｜高中英文分級字彙學習平台</title>
+<meta name="description" content="Vocabulary 6000 Lab：依大考中心高中英文參考詞彙表 Level 1～6 分級學習的英文字彙平台，提供多條件篩選、熟悉度標記、收藏、互動單字卡、智慧間隔複習、自我測驗、錯題本、個人化學習計畫與學習分析。Small words. Big possibilities.">
 <meta name="author" content="Howard Chang">
-<meta name="application-name" content="GSAT Vocabulary Lab">
+<meta name="application-name" content="Vocab 6000">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GSAT Vocabulary Lab">
-<meta property="og:title" content="GSAT Vocabulary Lab｜學測英文字彙學習平台">
-<meta property="og:description" content="學測英文字彙學習平台：整合 111～115 學測英文字彙。Designed &amp; Developed by Howard Chang, Kaohsiung Girls' Senior High School.">
+<meta property="og:site_name" content="Vocabulary 6000 Lab">
+<meta property="og:title" content="Vocabulary 6000 Lab｜高中英文分級字彙學習平台">
+<meta property="og:description" content="高中英文分級字彙學習平台：Small words. Big possibilities. Designed &amp; Developed by Howard Chang, Kaohsiung Girls' Senior High School.">
 <meta property="og:locale" content="zh_TW">
-<meta name="theme-color" content="#F6F4EF">
+<meta name="theme-color" content="#F1F5FA">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<!-- Phase 8：PWA（加入主畫面、離線使用）。manifest 與 Service Worker 的作用範圍只限 lab/ -->
+<!-- PWA (加入主畫面、離線使用)。manifest 與 Service Worker 的作用範圍只限 /highschoolvocab6000/ -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GSAT Lab">
+<meta name="apple-mobile-web-app-title" content="Vocab 6000">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
   /* 在畫面繪製前套用主題，避免深色模式閃爍 */
   (function () {
     try {
-      var s = JSON.parse(localStorage.getItem('gsatVocabLab.settings.v1') || '{}');
+      var s = JSON.parse(localStorage.getItem('vocab6000Lab.settings.v1') || '{}');
       var t = s.theme === 'dark' || s.theme === 'light' ? s.theme
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', t);
@@ -109,17 +109,13 @@
 <div class="app">
   <aside class="sidebar" aria-label="主要導覽">
     <a class="brand" href="#/">
-      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="20" height="20"><path d="M15 16h9.2L32 39.6 39.8 16H49L36.9 48h-9.8z" fill="currentColor"/></svg></span>
       <span class="brand-text">
-        <span class="brand-zh">學測英文字彙學習平台</span>
-        <span class="brand-en" lang="en">GSAT Vocabulary Lab</span>
+        <span class="brand-zh">高中英文分級字彙學習平台</span>
+        <span class="brand-en" lang="en">Vocabulary 6000 Lab</span>
       </span>
     </a>
     <nav class="nav" id="side-nav"></nav>
-    <div class="side-section">
-      <div class="side-label">原始年度網站</div>
-      <div class="year-links" id="side-years"></div>
-    </div>
     <div class="side-foot">
       <div class="save-status" id="save-status" data-state="idle" title="學習紀錄儲存狀態"><span class="save-dot"></span><span id="save-text">準備中…</span></div>
       <div class="theme-switch" role="group" aria-label="主題" id="theme-switch"></div>
@@ -133,18 +129,18 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <nav class="tabbar" aria-label="主要導覽（行動版）">
+  <nav class="tabbar" aria-label="主要導覽(行動版)">
     <div class="tabbar-inner" id="tab-nav"></div>
   </nav>
 </div>
 
-<noscript><div class="error-box card"><h2>需要啟用 JavaScript</h2><p>GSAT Vocabulary Lab 需要瀏覽器啟用 JavaScript 才能使用。</p></div></noscript>
+<noscript><div class="error-box card"><h2>需要啟用 JavaScript</h2><p>Vocabulary 6000 Lab 需要瀏覽器啟用 JavaScript 才能使用。</p></div></noscript>
 <script>
-  /* Phase 8：開機監看。15 秒內網站沒有完成載入時（例如離線檔案損壞），提供重新載入與修復；
-     修復只會移除本網站（lab/）的 Service Worker 與 gsat-vocab-lab- 開頭的快取，不會刪除 IndexedDB 或 localStorage 的學習紀錄。 */
+  /* Phase 8：開機監看。15 秒內網站沒有完成載入時(例如離線檔案損壞)，提供重新載入與修復；
+     修復只會移除本網站 (/highschoolvocab6000/) 的 Service Worker 與 vocab6000-lab- 開頭的快取，不會刪除 IndexedDB 或 localStorage 的學習紀錄。 */
   (function () {
-    var PREFIX = 'gsat-vocab-lab-';
-    window.__gsatRepair = function () {
+    var PREFIX = 'vocab6000-lab-';
+    window.__v6kRepair = function () {
       var scope = new URL('./', location.href).href;
       var jobs = [];
       try {
@@ -158,7 +154,7 @@
       return Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
     };
     function rescue() {
-      if (window.__gsatBooted || document.getElementById('boot-rescue')) return;
+      if (window.__v6kBooted || document.getElementById('boot-rescue')) return;
       var d = document.createElement('div');
       d.id = 'boot-rescue'; d.className = 'boot-rescue card'; d.setAttribute('role', 'alert');
       d.innerHTML = '<p><strong>網站載入的時間比平常久。</strong>妳的學習紀錄仍保存在這台裝置上。</p>'
@@ -167,7 +163,7 @@
       d.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('[data-r]') : null;
         if (!b) return;
-        if (b.getAttribute('data-r') === 'repair') window.__gsatRepair(); else location.reload();
+        if (b.getAttribute('data-r') === 'repair') window.__v6kRepair(); else location.reload();
       });
       var main = document.getElementById('main');
       (main || document.body).appendChild(d);

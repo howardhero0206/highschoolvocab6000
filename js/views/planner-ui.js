@@ -1,6 +1,6 @@
 /* ==========================================================================
-   學習計畫：共用的畫面元件（Phase 6）
-   進度條、任務列、提示、預估圖表（附表格檢視）、日期格式。所有數字都由呼叫端以真實紀錄計算後傳入。
+   學習計畫：共用的畫面元件(Phase 6)
+   進度條、任務列、提示、預估圖表(附表格檢視)、日期格式。所有數字都由呼叫端以真實紀錄計算後傳入。
    ========================================================================== */
 import { esc, icon, fmtNum } from '../ui.js';
 import { idxToKey, keyToIdx, weekdayOf, WEEKDAY_LABEL, taskLabel, TASK_BY_KEY, DAY_TYPE_LABEL, GOAL_BY_KEY, MODE_BY_KEY } from '../planner/model.js';
@@ -10,7 +10,7 @@ export function fmtIdx(i, { year = false, week = true } = {}) {
   if (i == null) return '—';
   const k = idxToKey(i);
   const y = k.slice(0, 4), m = Number(k.slice(5, 7)), d = Number(k.slice(8, 10));
-  return `${year ? y + '/' : ''}${m}/${d}${week ? `（${WEEKDAY_LABEL[weekdayOf(i)]}）` : ''}`;
+  return `${year ? y + '/' : ''}${m}/${d}${week ? `(${WEEKDAY_LABEL[weekdayOf(i)]})` : ''}`;
 }
 export function fmtKey(k, opts) { const i = keyToIdx(k); return i == null ? '—' : fmtIdx(i, opts); }
 export const fmtMin = m => {
@@ -26,7 +26,7 @@ export function bar(pct, label, cls = '') {
   const p = Math.max(0, Math.min(1, pct || 0));
   return `<div class="pl-bar ${cls}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}" aria-label="${esc(label)}"><span style="width:${(p * 100).toFixed(1)}%"></span></div>`;
 }
-/* 進度階梯：已熟練／大致熟悉／完成一輪／已接觸／未開始（互斥，加總＝範圍字義數） */
+/* 進度階梯：已熟練／大致熟悉／完成一輪／已接觸／未開始(互斥，加總＝範圍字義數) */
 export const LADDER = [
   { key: 'mastered', label: '已熟練', cls: 'lv-4' },
   { key: 'familiar', label: '大致熟悉', cls: 'lv-3' },
@@ -73,7 +73,7 @@ export function taskRow(plan, t, { canStart = true, past = false } = {}) {
   const done = t.target > 0 && t.done >= t.target;
   const unit = def.unit || '';
   const status = t.target === 0 ? (t.done ? `已練習 ${fmtNum(t.done)} ${unit}` : '今天沒有安排') : `${fmtNum(Math.min(t.done, t.target))} / ${fmtNum(t.target)} ${unit}`;
-  const extra = t.done > t.target && t.target > 0 ? `<span class="pl-extra">（另加練 ${fmtNum(t.done - t.target)}）</span>` : '';
+  const extra = t.done > t.target && t.target > 0 ? `<span class="pl-extra">(另加練 ${fmtNum(t.done - t.target)})</span>` : '';
   const btn = !canStart ? '' : done
     ? `<button type="button" class="btn sm" data-pl-task="${t.key}" aria-label="${esc(name)}：再多練習">${icon('refresh')}再多練習</button>`
     : t.target > 0
@@ -107,7 +107,7 @@ export function warningsHTML(ws, { scope = 'plan', limit = 6 } = {}) {
 
 /* ------------------------------ 預估圖表 ------------------------------ */
 /*
-  每天預估的「到期複習」與「新字義」數量（堆疊長條；顏色沿用 Phase 4 已驗證的圖表色，淺色／深色各自驗證）。
+  每天預估的「到期複習」與「新字義」數量(堆疊長條；顏色沿用 Phase 4 已驗證的圖表色，淺色／深色各自驗證)。
   每根長條有滑鼠停留說明，並提供表格檢視，數字不只靠顏色辨識。
 */
 export function loadChart(days, { title = '每日預估學習量', maxDays = 28, id = 'pl-chart' } = {}) {
@@ -129,7 +129,7 @@ export function loadChart(days, { title = '每日預估學習量', maxDays = 28,
   const ticks = rows.map((r, i) => (i === 0 || i === n - 1 || (i % 7 === 0 && n - 1 - i >= 3)) ? `<span style="left:${((i + .5) / n * 100).toFixed(2)}%">${esc(fmtIdx(r.idx, { week: false }))}</span>` : '').join('');
   return `<figure class="pl-chart" id="${id}">
     <figcaption class="pl-chart-head"><span class="pl-chart-title">${esc(title)}</span>
-      <span class="pl-legend"><span><i class="k nw"></i>新字義</span><span><i class="k rv"></i>到期複習（含考前重點）</span><span><i class="k off"></i>休息／暫停</span></span></figcaption>
+      <span class="pl-legend"><span><i class="k nw"></i>新字義</span><span><i class="k rv"></i>到期複習(含考前重點)</span><span><i class="k off"></i>休息／暫停</span></span></figcaption>
     <div class="pl-chart-plot" aria-hidden="true"><span class="pl-chart-max">${fmtNum(Math.round(max))}</span><div class="pl-cols">${cols}</div></div>
     <div class="pl-chart-axis" aria-hidden="true">${ticks}</div>
     <p class="sr-only">${esc(title)}，共 ${n} 天；詳細數字請展開下方表格。</p>
@@ -140,10 +140,10 @@ export function loadChart(days, { title = '每日預估學習量', maxDays = 28,
   </figure>`;
 }
 
-/* 時間估算的說明（初始估算或依紀錄） */
+/* 時間估算的說明(初始估算或依紀錄) */
 export function timesNote(times) {
   const personal = Object.entries(times || {}).filter(([, v]) => v.personal).map(([k]) => k);
   return personal.length
-    ? `預估時間依妳最近的實際作答速度計算（${personal.map(k => ({ new: '新字義', review: '複習', quiz: '測驗', errors: '錯題', focus: '加強練習', final: '考前重點' }[k] || k)).join('、')}），只是估計值，實際時間可能不同。`
-    : '預估時間目前使用初始估算值（新字義每個約 30 秒含短期複習、複習每個約 10 秒、測驗每題約 15 秒）；累積足夠紀錄後會依妳的實際速度調整。預估只是估計，不是確定的時間。';
+    ? `預估時間依妳最近的實際作答速度計算(${personal.map(k => ({ new: '新字義', review: '複習', quiz: '測驗', errors: '錯題', focus: '加強練習', final: '考前重點' }[k] || k)).join('、')})，只是估計值，實際時間可能不同。`
+    : '預估時間目前使用初始估算值(新字義每個約 30 秒含短期複習、複習每個約 10 秒、測驗每題約 15 秒)；累積足夠紀錄後會依妳的實際速度調整。預估只是估計，不是確定的時間。';
 }

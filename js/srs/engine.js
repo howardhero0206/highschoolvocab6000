@@ -1,12 +1,13 @@
 /* ==========================================================================
-   智慧複習引擎（Phase 4）：讀寫排程狀態、正式評價、復原、資料遷移、跨分頁同步、備份
-   - 排程狀態存於 IndexedDB `reviewStates`（Phase 2 已預留，keyPath senseId、索引 due；不需升級資料庫版本），
-     另以 localStorage `gsatVocabLab.srs.states.v1` 保存精簡備援。
-   - 排程狀態由「排程事件」重播 FSRS 得到（model.js）。IndexedDB 中的作答紀錄是權威來源：
+   智慧複習引擎(Phase 4)：讀寫排程狀態、正式評價、復原、資料遷移、跨分頁同步、備份
+   - 排程狀態存於 IndexedDB `reviewStates`(Phase 2 已預留，keyPath senseId、索引 due；不需升級資料庫版本)，
+     另以 localStorage `vocab6000Lab.srs.states.v1` 保存精簡備援。
+   - 排程狀態由「排程事件」重播 FSRS 得到(model.js)。IndexedDB 中的作答紀錄是權威來源：
      啟動、匯入、其他分頁更新時都會重新計算，因此不會重複計算、也不會被較舊的狀態覆蓋。
    - 正式評價以單一 IndexedDB 交易同時寫入作答紀錄與排程狀態，並在交易內確認這個字義沒有在其他分頁
-     被搶先評價（比較最近一筆智慧複習紀錄），避免同一事件重複寫入或覆蓋較新的紀錄。
+     被搶先評價(比較最近一筆智慧複習紀錄)，避免同一事件重複寫入或覆蓋較新的紀錄。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from '../ids.js';
 import * as store from '../store.js';
 import * as reviewlog from '../reviewlog.js';
 import * as M from './model.js';
@@ -22,8 +23,8 @@ export const LS_MIGRATION = store.LS_PREFIX + 'srs.migration.v1';
 export const META_MIGRATION = 'srsMigration';
 export const META_MIGRATION_BACKUP = 'srsMigrationBackup';
 export const MIGRATION_VERSION = 1;
-const CHANNEL = 'gsat-vocabulary-lab-srs';
-const SENSE_ID_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
+const CHANNEL = 'vocab6000-lab-srs';
+const SENSE_ID_RE = SENSE_RE;
 
 let data = null;
 const states = new Map();
@@ -161,8 +162,8 @@ function rebuildOne(sid) {
 
 /*
   對齊：作答紀錄在 IndexedDB 中是完整的，以重建結果為準；
-  只有在沒有任何作答紀錄（例如 IndexedDB 遭清除但 localStorage 備援仍在、或瀏覽器只能使用 localStorage 且紀錄超過上限）時，
-  才保留已儲存的狀態，並標記 historyIncomplete（歷史紀錄不完整）。
+  只有在沒有任何作答紀錄(例如 IndexedDB 遭清除但 localStorage 備援仍在、或瀏覽器只能使用 localStorage 且紀錄超過上限)時，
+  才保留已儲存的狀態，並標記 historyIncomplete(歷史紀錄不完整)。
 */
 function reconcile(stored) {
   const puts = [], dels = [];
@@ -190,13 +191,13 @@ function reconcile(stored) {
   return { puts, dels };
 }
 
-/* ------------------------------ 資料遷移（版本化、可重複執行） ------------------------------ */
+/* ------------------------------ 資料遷移(版本化、可重複執行) ------------------------------ */
 /*
   v1：由 Phase 3 留下的單字卡作答紀錄建立「起始排程」。
-  - 只讀取 senseStates、reviewLogs（不修改、不刪除任何原始紀錄），只寫入 reviewStates 與 meta。
-  - 寫入前先備份 reviewStates 原有內容（meta: srsMigrationBackup）；所有寫入在同一個交易內完成，失敗時整批不生效。
+  - 只讀取 senseStates、reviewLogs(不修改、不刪除任何原始紀錄)，只寫入 reviewStates 與 meta。
+  - 寫入前先備份 reviewStates 原有內容(meta: srsMigrationBackup)；所有寫入在同一個交易內完成，失敗時整批不生效。
   - 寫入後重新讀取驗證；驗證失敗時把 reviewStates 還原為備份內容並標記 failed，下次開啟網站會再試一次。
-  - 重複執行結果相同（相同的紀錄重播出相同的排程）。
+  - 重複執行結果相同(相同的紀錄重播出相同的排程)。
 */
 function seedReport() {
   const r = { flashcardLogs: 0, converted: 0, skippedUnflipped: 0, skippedUnsure: 0, skippedMastered: 0, skippedSpellWrong: 0, skippedDuplicate: 0, skippedAfterSrs: 0, srsLogs: 0, sensesWithSeed: 0 };
@@ -304,7 +305,7 @@ export async function init(d) {
 function broadcast(type) { try { if (channel) channel.postMessage({ type, from: SS.TAB_ID }); } catch (e) { /* noop */ } }
 function scheduleReload(reason) { clearTimeout(reloadTimer); reloadTimer = setTimeout(() => reload(reason), 40); }
 
-/* 重新讀取全部作答紀錄並重建排程（其他分頁、單字卡、匯入後） */
+/* 重新讀取全部作答紀錄並重建排程(其他分頁、單字卡、匯入後) */
 export async function reload(reason = 'reload') {
   if (!data) return;
   indexLogs(await reviewlog.all());
@@ -452,7 +453,7 @@ export async function undoRate(u) {
   return { state: rebuilt };
 }
 
-/* 由作答紀錄重新建立全部排程（設定頁可手動執行；可重複執行） */
+/* 由作答紀錄重新建立全部排程(設定頁可手動執行；可重複執行) */
 export async function rebuildAll() {
   const before = new Map(states);
   indexLogs(await reviewlog.all());
@@ -500,9 +501,9 @@ export function parseSrs(obj) {
   };
 }
 /*
-  匯入（在作答紀錄以 logId 去重合併之後呼叫）：
-  - 有作答紀錄的字義一律由合併後的事件重建（不單純累加次數）。
-  - 檔案中的狀態只用在「目前沒有任何作答紀錄」的字義（例如備份時已無完整歷史），並標記歷史不完整。
+  匯入(在作答紀錄以 logId 去重合併之後呼叫)：
+  - 有作答紀錄的字義一律由合併後的事件重建(不單純累加次數)。
+  - 檔案中的狀態只用在「目前沒有任何作答紀錄」的字義(例如備份時已無完整歷史)，並標記歷史不完整。
   - 覆蓋模式先清除目前排程。
 */
 export async function applySrsImport(parsed, mode, opts = {}) {
@@ -550,5 +551,5 @@ export async function clearAll() {
   broadcast('clear');
 }
 
-/* 今天的學習日序號（臺灣時間），供畫面使用 */
+/* 今天的學習日序號(臺灣時間)，供畫面使用 */
 export function todayIndex(now = Date.now()) { return dayIndex(now); }

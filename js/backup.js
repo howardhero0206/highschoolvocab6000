@@ -1,10 +1,10 @@
 /* ==========================================================================
    Phase 8：完整備份、還原、合併與安全網
-   - 備份格式 gsat-vocabulary-lab/progress，formatVersion 6（可匯入 1～6；7 以上請先更新網站）。
-   - 新增：網站版本、字庫版本、個人單字本／筆記／標籤（mine）、語音與顯示偏好（prefs）、完整性資訊（integrity）。
+   - 備份格式 vocab6000-lab/progress，formatVersion 6(可匯入 1～6；7 以上請先更新網站)。
+   - 新增：網站版本、字庫版本、個人單字本／筆記／標籤(mine)、語音與顯示偏好(prefs)、完整性資訊(integrity)。
    - 不把公開字庫內容存進個人備份；只存詞條 ID／字義 ID 與個人紀錄。
-   - 匯入流程：讀檔 → 全部模組先驗證（任何寫入前）→ 預覽 → 合併／覆蓋／取消。
-     寫入前自動把目前紀錄存成「匯入前安全備份」（IndexedDB meta safetyBackup）；任何模組寫入失敗都可一鍵還原。
+   - 匯入流程：讀檔 → 全部模組先驗證(任何寫入前)→ 預覽 → 合併／覆蓋／取消。
+     寫入前自動把目前紀錄存成「匯入前安全備份」(IndexedDB meta safetyBackup)；任何模組寫入失敗都可一鍵還原。
    - 匯出與匯入都只在學生主動操作時於本機進行，不會傳送到任何伺服器。
    ========================================================================== */
 import * as store from './store.js';
@@ -29,7 +29,7 @@ import { lsGet, lsSet, LS_PREFIX } from './store.js';
 export const LS_BACKUP_META = LS_PREFIX + 'backupMeta.v1';
 export const META_SAFETY = 'safetyBackup';
 const DAY = 86400000;
-/* Phase 8.1：定期備份提醒預設 7 天（Howard 指定），學生可改為 14／30 天或關閉；不強制備份 */
+/* Phase 8.1：定期備份提醒預設 7 天(Howard 指定)，學生可改為 14／30 天或關閉；不強制備份 */
 export const REMIND_AFTER_DAYS = 7;
 export const REMIND_CHOICES = [7, 14, 30, 0];   // 0＝不提醒
 
@@ -39,7 +39,7 @@ function setMeta(patch) { lsSet(LS_BACKUP_META, { ...backupMeta(), ...patch }); 
 export function remindDays() { const d = Number(backupMeta().remindDays); return REMIND_CHOICES.includes(d) ? d : REMIND_AFTER_DAYS; }
 export function setRemindDays(d) { d = Number(d); if (!REMIND_CHOICES.includes(d)) d = REMIND_AFTER_DAYS; setMeta({ remindDays: d, snoozeUntil: null }); return d; }
 export function hasRecords() { return store.allSenseRecs().some(r => r.level > 0 || r.fav) || store.allEntryRecs().some(r => r.fav); }
-/* 這台裝置是否已有任何個人學習資料（熟悉度、收藏、測驗、計畫、單字本／筆記／標籤）；用於首次使用的匯入入口與「空白檔案不得覆蓋」保護 */
+/* 這台裝置是否已有任何個人學習資料(熟悉度、收藏、測驗、計畫、單字本／筆記／標籤)；用於首次使用的匯入入口與「空白檔案不得覆蓋」保護 */
 export function deviceHasData() {
   if (hasRecords()) return true;
   try { if (qstore.counts().attempts > 0) return true; } catch (e) { /* noop */ }
@@ -74,15 +74,16 @@ export function handleReminderClick(e, rerender) {
   return true;
 }
 
-/* ------------------------------ 首次使用：匯入既有紀錄（Phase 8.1） ------------------------------ */
-/* 這台裝置（或主畫面 App）還沒有任何紀錄時，在學習總覽顯示一張小卡片，提供匯入入口；有紀錄或按「我是第一次使用」後就不再出現 */
+/* ------------------------------ 首次使用：匯入既有紀錄(Phase 8.1) ------------------------------ */
+/* 這台裝置(或主畫面 App)還沒有任何紀錄時，在學習總覽顯示一張小卡片，提供匯入入口；有紀錄或按「我是第一次使用」後就不再出現 */
 export function welcomeImportHTML() {
   if (backupMeta().welcomeDismissed || deviceHasData()) return '';
   let app = false;
   try { app = !!((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true); } catch (e) { app = false; }
   return `<section class="card welcome-import" aria-labelledby="h-welcome-import" data-welcome-import>
       <h2 class="welcome-import-title" id="h-welcome-import">${icon('upload')}${app ? '從主畫面開啟：要接續之前的紀錄嗎？' : '要接續之前的學習紀錄嗎？'}</h2>
-      <p>如果妳之前已經使用過 GSAT Vocabulary Lab，可以匯入原本的學習紀錄，繼續先前的學習進度。</p>
+      <p>如果妳之前已經在其他裝置或瀏覽器使用過 Vocabulary 6000 Lab，可以匯入本站的備份檔，繼續先前的學習進度。</p>
+      <p class="section-note">GSAT Vocabulary Lab (學測英文字彙學習平台) 是另一個網站，兩站紀錄互相獨立，它的備份檔不能匯入本站。</p>
       <p class="section-note">${app ? '在 iPhone／iPad 上，主畫面 App 通常和 Safari 網頁版使用不同的儲存空間，' : '不同手機、電腦、瀏覽器，以及網頁版和主畫面 App 的紀錄可能各自獨立，'}本站目前沒有自動跨裝置同步。請先在原本使用的地方「匯出備份」，再在這裡匯入。</p>
       <div class="welcome-import-acts">
         <input type="file" accept="application/json,.json" class="sr-only" tabindex="-1" data-welcome-file aria-label="選擇備份檔">
@@ -122,7 +123,7 @@ export async function buildBackup() {
   obj.counts.reviewLogs = logs.length;
   obj.flashcardSettings = exportFc();
   fcSession.flush();
-  /* Phase 8：未完成的單字卡練習（只有進行中才備份） */
+  /* Phase 8：未完成的單字卡練習(只有進行中才備份) */
   const fs = fcSession.peek();
   if (fs && fs.status === 'active') obj.flashcardSession = fs;
   srsSession.flush();
@@ -135,24 +136,24 @@ export async function buildBackup() {
   if (planner.isReady()) { obj.planner = planner.exportPlanner(); obj.counts.studyPlans = obj.planner.plans.length; obj.counts.planDays = obj.planner.days.length; }
   try { await analytics.snapNow(); } catch (e) { /* noop */ }
   if (analytics.astore.isReady()) { obj.analytics = analytics.astore.exportAnalytics(); obj.counts.analyticsDays = obj.analytics.days.length; }
-  /* Phase 8（formatVersion 6） */
+  /* Phase 8(formatVersion 6) */
   if (mine.isReady()) { await mine.flush(); obj.mine = mine.exportMine(); const c = countMine(mine.parseMine(obj.mine)); obj.counts.wordLists = c.lists; obj.counts.notes = c.notes; obj.counts.taggedItems = c.tagged; }
   obj.prefs = { voice: exportVoice() };
-  /* 完整性：對備份內容（不含 integrity 本身）計算 SHA-256，匯入時可發現檔案被截斷或修改 */
+  /* 完整性：對備份內容(不含 integrity 本身)計算 SHA-256，匯入時可發現檔案被截斷或修改 */
   const hash = await sha256(JSON.stringify(obj));
   obj.integrity = { algorithm: 'SHA-256', scope: 'JSON.stringify(backup without integrity)', sha256: hash };
   return obj;
 }
 export async function doExport() {
   const obj = await buildBackup();
-  downloadJSON(obj, `gsat-vocab-lab-backup-${stamp()}.json`);
+  downloadJSON(obj, `vocab6000-lab-backup-${stamp()}.json`);
   setMeta({ lastExportAt: Date.now(), snoozeUntil: null });
   toast(`已匯出備份：${fmtNum(obj.senses.length)} 筆字義紀錄、${fmtNum(obj.reviewLogs.length)} 筆作答紀錄、${fmtNum(obj.quiz.attempts.length)} 份測驗${obj.mine ? `、${fmtNum(obj.counts.wordLists)} 個單字本、${fmtNum(obj.counts.notes)} 則筆記` : ''}`);
   return obj;
 }
 function stamp() { const d = new Date(); const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
 
-/* ------------------------------ 驗證（任何寫入之前） ------------------------------ */
+/* ------------------------------ 驗證(任何寫入之前) ------------------------------ */
 export async function parseBackup(obj) {
   const main = store.parseImport(obj);
   if (!main.ok) return { ok: false, error: main.error };
@@ -175,14 +176,14 @@ export async function parseBackup(obj) {
   const c = obj.counts || {};
   const chk = [['entries', (obj.entries || []).length], ['senses', (obj.senses || []).length], ['reviewLogs', Array.isArray(obj.reviewLogs) ? obj.reviewLogs.length : null], ['quizAttempts', obj.quiz && Array.isArray(obj.quiz.attempts) ? obj.quiz.attempts.length : null], ['quizResults', obj.quiz && Array.isArray(obj.quiz.results) ? obj.quiz.results.length : null], ['srsStates', obj.srs && Array.isArray(obj.srs.states) ? obj.srs.states.length : null]];
   const bad = chk.filter(([k, n]) => typeof c[k] === 'number' && n != null && c[k] !== n);
-  if (bad.length) p.warnings.push('檔案中記錄的筆數和實際內容不一致（可能不完整或被修改過）。');
+  if (bad.length) p.warnings.push('檔案中記錄的筆數和實際內容不一致(可能不完整或被修改過)。');
   p.integrity = 'none';
   if (obj.integrity && typeof obj.integrity === 'object' && typeof obj.integrity.sha256 === 'string') {
     const copy = { ...obj }; delete copy.integrity;
     const h = await sha256(JSON.stringify(copy));
     if (h == null) p.integrity = 'unchecked';
     else if (h === obj.integrity.sha256) p.integrity = 'ok';
-    else { p.integrity = 'mismatch'; p.warnings.push('檔案內容和匯出時的檢查碼不符（檔案可能被編輯、截斷或損壞）。仍可匯入，但建議使用原始備份檔。'); }
+    else { p.integrity = 'mismatch'; p.warnings.push('檔案內容和匯出時的檢查碼不符(檔案可能被編輯、截斷或損壞)。仍可匯入，但建議使用原始備份檔。'); }
   }
   const data = getData();
   p.known = main.entries.filter(r => data.byId.has(r.id)).length;
@@ -197,16 +198,16 @@ export function previewHTML(p, fileName) {
   const app = p.raw.app || {};
   const nSrsLogs = p.logs.logs.filter(l => l.source === 'srs').length;
   const v = p.main.info.formatVersion;
-  const integ = { ok: '檢查碼相符', mismatch: '檢查碼不符', unchecked: '此瀏覽器無法驗證檢查碼', none: v >= 6 ? '沒有檢查碼' : '舊版備份沒有檢查碼（已檢查格式與筆數）' }[p.integrity];
+  const integ = { ok: '檢查碼相符', mismatch: '檢查碼不符', unchecked: '此瀏覽器無法驗證檢查碼', none: v >= 6 ? '沒有檢查碼' : '舊版備份沒有檢查碼(已檢查格式與筆數)' }[p.integrity];
   return `
     <p>檔案「${esc(fileName)}」格式驗證通過。</p>
     <dl class="kv">
       <dt>匯出時間</dt><dd>${esc(p.main.info.exportedAt ? fmtTime(Date.parse(p.main.info.exportedAt)) : '—')}</dd>
-      <dt>備份格式</dt><dd>v${esc(String(v))}${app.version ? `（網站 v${esc(String(app.version))}）` : app.phase ? `（Phase ${esc(String(app.phase))}）` : ''}${ds.dataVersion ? `・字庫 ${esc(String(ds.dataVersion))}` : ''}</dd>
+      <dt>備份格式</dt><dd>v${esc(String(v))}${app.version ? `(網站 v${esc(String(app.version))})` : app.phase ? `(Phase ${esc(String(app.phase))})` : ''}${ds.dataVersion ? `・字庫 ${esc(String(ds.dataVersion))}` : ''}</dd>
       <dt>完整性</dt><dd data-k="integrity">${esc(integ)}</dd>
-      <dt>詞條紀錄</dt><dd>${fmtNum(p.main.entries.length)} 筆（對應目前字庫 ${fmtNum(p.known)} 筆）</dd>
-      <dt>字義紀錄</dt><dd>${fmtNum(p.main.senses.length)} 筆（對應目前字庫 ${fmtNum(p.knownS)} 筆）</dd>
-      ${p.logs.present ? `<dt>作答紀錄</dt><dd>${fmtNum(p.logs.logs.length)} 筆（單字卡 ${fmtNum(p.logs.logs.length - nSrsLogs)}、智慧複習 ${fmtNum(nSrsLogs)}）${p.fcSession ? '・含未完成的單字卡練習' : ''}</dd>` : ''}
+      <dt>詞條紀錄</dt><dd>${fmtNum(p.main.entries.length)} 筆(對應目前字庫 ${fmtNum(p.known)} 筆)</dd>
+      <dt>字義紀錄</dt><dd>${fmtNum(p.main.senses.length)} 筆(對應目前字庫 ${fmtNum(p.knownS)} 筆)</dd>
+      ${p.logs.present ? `<dt>作答紀錄</dt><dd>${fmtNum(p.logs.logs.length)} 筆(單字卡 ${fmtNum(p.logs.logs.length - nSrsLogs)}、智慧複習 ${fmtNum(nSrsLogs)})${p.fcSession ? '・含未完成的單字卡練習' : ''}</dd>` : ''}
       ${p.srs.present ? `<dt>複習排程</dt><dd>${fmtNum(p.srs.states.length)} 個字義${p.srs.session ? '・含未完成的複習' : ''}</dd>` : (v < 2 ? '<dt>複習排程</dt><dd>舊版備份沒有排程，會依作答紀錄自動建立</dd>' : '')}
       ${p.quiz.present ? `<dt>自我測驗</dt><dd>${fmtNum(p.quiz.attempts.length)} 份測驗、${fmtNum(p.quiz.results.length)} 筆作答結果${p.quiz.draft ? '、1 份未交卷的測驗' : ''}</dd>` : (v < 3 ? '<dt>自我測驗</dt><dd>舊版備份沒有測驗紀錄，目前的測驗紀錄會保留</dd>' : '')}
       ${p.plan.present ? `<dt>學習計畫</dt><dd>${fmtNum(p.plan.plans.length)} 個計畫、${fmtNum(p.plan.days.length)} 天的每日任務紀錄</dd>` : (v < 4 ? '<dt>學習計畫</dt><dd>舊版備份沒有學習計畫，目前的計畫會保留</dd>' : '')}
@@ -217,8 +218,8 @@ export function previewHTML(p, fileName) {
     ${p.warnings.map(w => `<p class="notice warn">${icon('info')}<span>${esc(w)}</span></p>`).join('')}
     ${p.unknown ? `<p class="section-note">有 ${fmtNum(p.unknown)} 筆紀錄的 ID 不在目前字庫中，仍會保留，待字庫更新後可再次對應。</p>` : ''}
     <div class="radio-list" role="radiogroup" aria-label="匯入方式">
-      <label class="radio-item"><input type="radio" name="imode" value="merge" checked><span><span class="t">合併（建議）</span><br><span class="d">同一詞條或字義保留較新的紀錄；作答、測驗與事件以唯一編號去除重複，不會重複累加；複習排程由合併後的作答紀錄重新計算。</span></span></label>
-      <label class="radio-item"><input type="radio" name="imode" value="replace"><span><span class="t">完整覆蓋還原</span><br><span class="d">先清除目前的紀錄，再以檔案內容取代。檔案沒有的資料類型（例如舊版備份沒有單字本）會保留目前內容。</span></span></label>
+      <label class="radio-item"><input type="radio" name="imode" value="merge" checked><span><span class="t">合併(建議)</span><br><span class="d">同一詞條或字義保留較新的紀錄；作答、測驗與事件以唯一編號去除重複，不會重複累加；複習排程由合併後的作答紀錄重新計算。</span></span></label>
+      <label class="radio-item"><input type="radio" name="imode" value="replace"><span><span class="t">完整覆蓋還原</span><br><span class="d">先清除目前的紀錄，再以檔案內容取代。檔案沒有的資料類型(例如舊版備份沒有單字本)會保留目前內容。</span></span></label>
     </div>
     ${p.main.settings || (p.srs.present && p.srs.settings) || p.voice ? '<label class="opt check-line"><input type="checkbox" name="isettings">一併套用檔案中的顯示、語音、單字卡、複習與測驗設定</label>' : ''}
     <p class="section-note">匯入前，網站會先把目前的紀錄自動保存一份「匯入前安全備份」；若匯入結果不如預期，可在「資料與隱私」還原。</p>`;
@@ -260,7 +261,7 @@ export async function downloadSafety() {
   try {
     const rec = await req2p(d.transaction('meta', 'readonly').objectStore('meta').get(META_SAFETY));
     if (!rec || !rec.value) return false;
-    downloadJSON(rec.value.data, `gsat-vocab-lab-safety-backup-${stamp()}.json`);
+    downloadJSON(rec.value.data, `vocab6000-lab-safety-backup-${stamp()}.json`);
     return true;
   } catch (e) { return false; }
 }
@@ -270,7 +271,7 @@ export async function applyBackup(p, mode, opts = {}) {
   const errors = [];
   const run = async (label, fn) => { try { return await fn(); } catch (e) { console.error('[backup]', label, e); errors.push(label); return null; } };
   /* Phase 8.1：匯入前安全備份必須成功，才開始寫入。
-     舊版在安全備份失敗（例如儲存空間不足）時仍繼續匯入；若匯入中途失敗，「還原到匯入前」可能還原到更早一次匯入時的舊安全備份。 */
+     舊版在安全備份失敗(例如儲存空間不足)時仍繼續匯入；若匯入中途失敗，「還原到匯入前」可能還原到更早一次匯入時的舊安全備份。 */
   let safetySaved = false;
   if (!opts.noSafety) {
     if (store.getDB()) {
@@ -300,7 +301,7 @@ export async function applyBackup(p, mode, opts = {}) {
   return { errors, r, nLogs, rs, qr, pr, mr, safetySaved };
 }
 
-/* 備份檔是否含任何個人學習資料（只看會影響學習進度的內容，不看顯示設定） */
+/* 備份檔是否含任何個人學習資料(只看會影響學習進度的內容，不看顯示設定) */
 export function fileHasData(p) {
   return p.main.senses.some(r => r.level > 0 || r.fav) || p.main.entries.some(r => r.fav)
     || (p.logs && p.logs.logs.length > 0) || (p.quiz && p.quiz.present && (p.quiz.attempts.length > 0 || p.quiz.results.length > 0))
@@ -310,10 +311,10 @@ export function fileHasData(p) {
 const fileLearned = p => p.main.senses.filter(r => r.level > 0).length;
 const currentLearned = () => store.allSenseRecs().filter(r => r.level > 0).length;
 
-/* 完整匯入流程（個人設定頁、資料與隱私使用） */
+/* 完整匯入流程(個人設定頁、資料與隱私使用) */
 export async function importFlow(file, onDone) {
   const notice = (title, msg) => modal({ title, html: `<p>${esc(msg)}</p>`, actions: [{ label: '知道了', kind: 'primary', value: true }] });
-  if (file.size > 50 * 1024 * 1024) { await notice('無法匯入', '檔案太大（超過 50 MB），不是本網站的學習紀錄檔。'); return; }
+  if (file.size > 50 * 1024 * 1024) { await notice('無法匯入', '檔案太大(超過 50 MB)，不是本網站的學習紀錄檔。'); return; }
   let obj;
   try { obj = JSON.parse(await file.text()); } catch (e) { await notice('無法匯入', '檔案不是有效的 JSON 格式，目前的學習紀錄沒有任何變更。'); return; }
   let p;
@@ -330,8 +331,8 @@ export async function importFlow(file, onDone) {
   if (!choice) return;
   const fileN = fileLearned(p), curN = currentLearned();
   if (choice.mode === 'replace' && !fileHasData(p) && deviceHasData()) {
-    /* Phase 8.1：避免空白資料覆蓋既有紀錄（例如把主畫面 App 剛安裝、還沒有紀錄時匯出的檔案，覆蓋到 Safari 網頁版） */
-    await notice('已取消覆蓋', '這個備份檔沒有任何學習紀錄（熟悉度、收藏、作答、測驗、計畫、單字本與筆記都是 0），覆蓋會清空這台裝置目前的紀錄，所以網站已取消這次覆蓋。目前的學習紀錄沒有任何變更。若只是想合併，請重新匯入並選擇「合併」。');
+    /* Phase 8.1：避免空白資料覆蓋既有紀錄(例如把主畫面 App 剛安裝、還沒有紀錄時匯出的檔案，覆蓋到 Safari 網頁版) */
+    await notice('已取消覆蓋', '這個備份檔沒有任何學習紀錄(熟悉度、收藏、作答、測驗、計畫、單字本與筆記都是 0)，覆蓋會清空這台裝置目前的紀錄，所以網站已取消這次覆蓋。目前的學習紀錄沒有任何變更。若只是想合併，請重新匯入並選擇「合併」。');
     return;
   }
   if (choice.mode === 'replace') {
@@ -354,7 +355,7 @@ export async function importFlow(file, onDone) {
   if (res.aborted === 'no-idb') {
     const go = await modal({
       title: '無法建立匯入前安全備份',
-      html: '<p>這個瀏覽器目前無法使用 IndexedDB（例如部分私密瀏覽模式），網站無法在匯入前自動保存一份安全備份。</p><p><strong>建議先匯出目前的紀錄</strong>，再決定是否繼續匯入。</p>',
+      html: '<p>這個瀏覽器目前無法使用 IndexedDB(例如部分私密瀏覽模式)，網站無法在匯入前自動保存一份安全備份。</p><p><strong>建議先匯出目前的紀錄</strong>，再決定是否繼續匯入。</p>',
       actions: [{ label: '先匯出目前紀錄', kind: '', value: 'export' }, { label: '取消', kind: 'ghost', value: null }, { label: '仍要匯入', kind: 'primary', value: 'go' }],
     });
     if (go === 'export') { await doExport(); return; }
@@ -362,13 +363,13 @@ export async function importFlow(file, onDone) {
     res = await applyBackup(p, choice.mode, { settings: choice.settings, allowNoSafety: true });
   }
   if (res.aborted === 'safety') {
-    await notice('已取消匯入', '網站在匯入前無法先保存目前紀錄的安全備份（可能是這台裝置的儲存空間不足）。為了保護妳目前的學習紀錄，這次匯入已取消，目前的紀錄沒有任何變更。請先「匯出備份」到其他地方保存，釋放一些儲存空間後再試一次。');
+    await notice('已取消匯入', '網站在匯入前無法先保存目前紀錄的安全備份(可能是這台裝置的儲存空間不足)。為了保護妳目前的學習紀錄，這次匯入已取消，目前的紀錄沒有任何變更。請先「匯出備份」到其他地方保存，釋放一些儲存空間後再試一次。');
     return;
   }
   if (res.errors.length) {
     const back = await modal({
       title: '部分資料沒有成功匯入',
-      html: `<p>以下項目寫入時發生錯誤：${esc(res.errors.join('、'))}。</p><p>可以還原到匯入前的狀態（網站在匯入前已自動備份），或保留目前結果。</p>`,
+      html: `<p>以下項目寫入時發生錯誤：${esc(res.errors.join('、'))}。</p><p>可以還原到匯入前的狀態(網站在匯入前已自動備份)，或保留目前結果。</p>`,
       actions: [{ label: '保留目前結果', kind: 'ghost', value: null }, { label: '還原到匯入前', kind: 'primary', value: 'restore' }],
     });
     if (back === 'restore') {
@@ -400,7 +401,7 @@ export async function localOverview() {
   };
 }
 
-/* 清除全部紀錄時一併刪除匯入前安全備份（避免在共用裝置留下紀錄） */
+/* 清除全部紀錄時一併刪除匯入前安全備份(避免在共用裝置留下紀錄) */
 export async function clearSafety() {
   const d = store.getDB();
   if (!d) return;

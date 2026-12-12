@@ -1,8 +1,8 @@
 /* ==========================================================================
-   單字卡：學習範圍篩選與牌組建立（純計算，不操作畫面、不讀寫紀錄）
-   - 範圍條件與字庫頁相同採「兩層」：詞條層（收藏以外的多義字／多詞性／歷屆重複）與
-     字義層（年度、大題、原題／延伸、熟悉度、收藏）；詞條至少有一個字義通過才會納入。
-   - 卡片單位：entry＝一張卡一個詞條（只呈現通過條件的字義）；sense＝一張卡一個字義。
+   單字卡：學習範圍篩選與牌組建立(純計算，不操作畫面、不讀寫紀錄)
+   - 範圍條件與字庫頁相同採「兩層」：詞條層(收藏以外的多義字／多詞性／歷屆重複)與
+     字義層(級別、一般／熟字僻義、熟悉度、收藏)；詞條至少有一個字義通過才會納入。
+   - 卡片單位：entry＝一張卡一個詞條(只呈現通過條件的字義)；sense＝一張卡一個字義。
    - 例句挖空找不到可靠位置、裝置不支援語音時，該卡片會被略過並計數，不會產生錯誤內容。
    ========================================================================== */
 import { makeCloze } from './cloze.js';
@@ -10,7 +10,7 @@ import { makeCloze } from './cloze.js';
 export const MODES = [
   { key: 'en-zh', label: '英翻中', desc: '正面英文，背面中文字義', icon: 'cards' },
   { key: 'zh-en', label: '中翻英', desc: '正面中文字義，背面英文', icon: 'cards' },
-  { key: 'original', label: '原題字義', desc: '只評價學測實際考過的字義，其他字義可展開查看', icon: 'target' },
+  { key: 'original', label: '一般字義', desc: '只評價一般字義 (不含熟字僻義)，其他字義可展開查看', icon: 'target' },
   { key: 'multi', label: '多重字義', desc: '一次呈現詞條的各個字義，分別評價', icon: 'layers', entryOnly: true },
   { key: 'cloze', label: '例句挖空', desc: '依例句上下文回想單字', icon: 'list' },
   { key: 'listen-meaning', label: '聽音辨義', desc: '播放發音後回想字義', icon: 'sound', speech: true },
@@ -22,14 +22,14 @@ export const MODE_LABEL = Object.fromEntries(MODES.map(m => [m.key, m.label]));
 export const SIZES = [10, 20, 30, 50, 100, 0]; // 0＝全部符合條件
 export const ORDERS = [
   { key: 'random', label: '隨機順序' },
-  { key: 'original', label: '依原始順序（年度・大題・題號）' },
+  { key: 'original', label: '依原始順序(官方級別及順序)' },
   { key: 'alpha', label: '字母順序' },
 ];
-export const MULTI_SENSE_MIN = 3; // 多義字＝3 個以上字義（與字庫頁「3 個以上字義」相同）
+export const MULTI_SENSE_MIN = 3; // 多義字＝3 個以上字義(與字庫頁「3 個以上字義」相同)
 
 export function defaultConfig() {
   return {
-    source: 'all',          // all | library | my | wlist（Phase 8：我的單字本）
+    source: 'all',          // all | library | my | wlist(Phase 8：我的單字本)
     wlistKey: null,
     years: [], parts: [],
     unit: 'sense',          // sense | entry
@@ -70,7 +70,7 @@ export function effectiveUnit(cfg) { return cfg.mode === 'multi' ? 'entry' : cfg
 /*
   範圍篩選。ctx：
     level(senseId) → 0～4、entryFav(entryId)、senseFav(senseId)
-    base：Map<entryId, Set<senseId>|null>（目前字庫或我的收藏篩選結果；null＝全部字義），不限時為 null
+    base：Map<entryId, Set<senseId>|null>(目前字庫或我的收藏篩選結果；null＝全部字義)，不限時為 null
   回傳 { items:[{ e, senses:[s] }], entryCount, senseCount }
 */
 export function selectScope(data, cfg, ctx) {
@@ -103,10 +103,10 @@ export function selectScope(data, cfg, ctx) {
   return { items, entryCount: items.length, senseCount };
 }
 
-/* 單一字義卡片的「英文目標」：延伸字義若標示了其他字形（例：take precedence over 的 precedence），以該字形為準 */
+/* 單一字義卡片的「英文目標」：熟字僻義若標示了其他字形(例：take precedence over 的 precedence)，以該字形為準 */
 export function targetOf(e, s) { return (s && s.form) || e.headword; }
 
-/* 例句挖空結果快取（字庫不會變動） */
+/* 例句挖空結果快取(字庫不會變動) */
 const clozeCache = new Map();
 export function clozeFor(e, s) {
   const key = s.senseId;
@@ -116,7 +116,7 @@ export function clozeFor(e, s) {
   clozeCache.set(key, r);
   return r;
 }
-/* 挑選挖空用的字義：原題字義優先 */
+/* 挑選挖空用的字義：一般字義優先 */
 export function clozeSenseFor(e, senses) {
   const ordered = senses.filter(s => s.kind === 'original').concat(senses.filter(s => s.kind !== 'original'));
   return ordered.find(s => clozeFor(e, s).ok) || null;
@@ -124,7 +124,7 @@ export function clozeSenseFor(e, senses) {
 
 function applicable(mode, u, unit, speech) {
   if (mode === 'multi') return unit === 'entry';
-  // 原題字義模式只評價原題字義：一張卡一個字義時只收原題字義；一張卡一個詞條時，範圍內必須含原題字義
+  // 一般字義模式只評價一般字義：一張卡一個字義時只收一般字義；一張卡一個詞條時，範圍內必須含一般字義
   if (mode === 'original') return u.senses.some(s => s.kind === 'original');
   if (mode === 'cloze') return !!clozeSenseFor(u.e, u.senses);
   if (mode === 'listen-meaning' || mode === 'listen-spell') return !!speech;
@@ -160,7 +160,7 @@ function orderUnits(units, order, rnd) {
 }
 
 /*
-  建立牌組。ctx 另需 speech（裝置可用語音）與 seed（隨機種子）。
+  建立牌組。ctx 另需 speech(裝置可用語音)與 seed(隨機種子)。
   回傳 { cards, available, skipped:{ cloze, speech, mode, original }, entries, senses }
   card：{ k:卡片鍵, u:'s'|'e', e:entryId, s:[senseId…], m:模式, x?:挖空用字義 }
 */
@@ -205,15 +205,15 @@ export function buildDeck(data, cfg, scope, ctx) {
   return { cards: limited, available, skipped, entries: scope.entryCount, senses: scope.senseCount, unit };
 }
 
-/* 範圍說明文字（顯示於單字卡頂端與報告） */
+/* 範圍說明文字(顯示於單字卡頂端與報告) */
 export function describeConfig(cfg, data) {
   const bits = [];
   if (cfg.source === 'library') bits.push('目前字庫篩選結果');
   if (cfg.source === 'my') bits.push('我的收藏');
   if (cfg.source === 'wlist') bits.push(cfg.wlistTitle ? `單字本「${cfg.wlistTitle}」` : '我的單字本');
-  bits.push(cfg.years.length ? cfg.years.slice().sort().join('、') + ' 學測' : '111～115 學測');
+  bits.push(cfg.years.length ? cfg.years.slice().sort().map(y => 'Level ' + y).join('、') : 'Level 1～6');
   if (cfg.parts.length) bits.push(cfg.parts.map(c => ((data.parts.find(p => p.code === c) || {}).label || c)).join('、'));
-  bits.push({ all: '全部字義', original: '原題字義', extended: '延伸字義' }[cfg.kinds]);
+  bits.push({ all: '全部字義', original: '一般字義', extended: '熟字僻義' }[cfg.kinds]);
   if (cfg.levels.length) bits.push(cfg.levels.slice().sort().map(l => ['尚未學習', '不熟悉', '模糊印象', '大致熟悉', '已熟練'][l]).join('、'));
   if (cfg.fav) bits.push('收藏');
   if (cfg.multiSense) bits.push('多義字');

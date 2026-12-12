@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Phase 3：互動單字卡（Flashcards）
+   Phase 3：互動單字卡(Flashcards)
    延續 Phase 2／2.1 的設計語言：米白底、低飽和藍綠主色、細緻陰影、圓角；手機優先、單手操作。
-   評價色：不會＝熟悉度「不熟悉」色、不確定＝「模糊印象」色、會＝主色（與熟悉度系統一致）。
+   評價色：不會＝熟悉度「不熟悉」色、不確定＝「模糊印象」色、會＝主色(與熟悉度系統一致)。
    ========================================================================== */
 :root {
   --fc-again: var(--lv1); --fc-again-soft: var(--lv1-soft);
@@ -68,7 +68,7 @@
 .fc-mode:disabled { opacity: .5; cursor: not-allowed; }
 .fc-mode-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-2); color: var(--text-2); display: grid; place-items: center; flex: none; }
 .fc-mode[aria-checked="true"] .fc-mode-icon { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .fc-mode[aria-checked="true"] .fc-mode-icon { color: #10201F; }
+:root[data-theme="dark"] .fc-mode[aria-checked="true"] .fc-mode-icon { color: #101827; }
 .fc-mode-icon .icon { width: 18px; height: 18px; }
 .fc-mode-text { display: flex; flex-direction: column; min-width: 0; }
 .fc-mode-text .t { font-weight: 600; font-size: calc(14px * var(--fs)); color: var(--text); }
@@ -175,7 +175,7 @@ body.fc-studying { overscroll-behavior-y: contain; }
 .fc-face {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--fc-radius);
-  box-shadow: 0 1px 2px rgba(31, 36, 38, .05), 0 12px 32px rgba(31, 36, 38, .08);
+  box-shadow: 0 1px 2px rgba(16, 24, 39, .05), 0 12px 32px rgba(16, 24, 39, .08);
   backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
   transition: box-shadow .15s, border-color .15s;
 }
@@ -241,7 +241,7 @@ body.fc-studying { overscroll-behavior-y: contain; }
   background: var(--accent); color: #fff; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent);
   transition: transform .15s, background .15s;
 }
-:root[data-theme="dark"] .fc-listen-btn { color: #10201F; }
+:root[data-theme="dark"] .fc-listen-btn { color: #101827; }
 .fc-listen-btn:hover { background: var(--accent-hover); }
 .fc-listen-btn:active { transform: scale(.96); }
 .fc-listen-btn:disabled { background: var(--surface-3); color: var(--text-3); box-shadow: none; cursor: not-allowed; }
@@ -263,7 +263,7 @@ body.fc-studying { overscroll-behavior-y: contain; }
 .fc-result b, .fc-typed { font-family: var(--font-serif); font-size: 1.08em; }
 .fc-typed { text-decoration: line-through; text-decoration-color: var(--fc-again); }
 .fc-senses { list-style: none; margin: 0; padding: 0; }
-/* 原題字義模式：展開的其他字義僅供查看（不評價），以虛線框與次要色區隔 */
+/* 原題字義模式：展開的其他字義僅供查看(不評價)，以虛線框與次要色區隔 */
 .fc-view-only { margin-top: 12px; padding: 4px 12px 2px; border: 1px dashed var(--border-strong, var(--border)); border-radius: 12px; background: var(--bg-elev); }
 .fc-view-note { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; font-size: calc(12px * var(--fs)); color: var(--text-3); }
 .fc-view-note .icon-sm { width: 14px; height: 14px; flex: none; }
@@ -287,7 +287,7 @@ body.fc-studying { overscroll-behavior-y: contain; }
 .fc-srate-btn.hard[aria-pressed="true"] { background: var(--fc-hard); border-color: var(--fc-hard); color: #fff; }
 .fc-srate-btn.good[aria-pressed="true"] { background: var(--lv3); border-color: var(--lv3); color: #fff; }
 .fc-srate-btn.mastered[aria-pressed="true"] { background: var(--fc-good); border-color: var(--fc-good); color: #fff; }
-:root[data-theme="dark"] .fc-srate-btn[aria-pressed="true"] { color: #141616; }
+:root[data-theme="dark"] .fc-srate-btn[aria-pressed="true"] { color: #0B1220; }
 .fc-srate-hint { font-size: calc(12px * var(--fs)); color: var(--text-3); margin: 10px 0 0; }
 
 /* 滑動回饋 */
@@ -366,7 +366,7 @@ body.fc-studying { overscroll-behavior-y: contain; }
 }
 @media (max-width: 380px) { .fc-tally .tg.skip { display: none; } }
 
-/* 專注模式：隱藏導覽、頁尾與非必要資訊（署名仍保留在一般模式的頁尾） */
+/* 專注模式：隱藏導覽、頁尾與非必要資訊(署名仍保留在一般模式的頁尾) */
 .app.fc-focus .sidebar, .app.fc-focus .tabbar, .app.fc-focus .site-footer { display: none !important; }
 .app.fc-focus .main { margin-left: 0; padding-bottom: 0; }
 .app.fc-focus .fc-bar-scope, .app.fc-focus .fc-ghint, .app.fc-focus [data-fc="shortcuts"], .app.fc-focus [data-fc="open-settings"] { display: none; }

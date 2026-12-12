@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Phase 8：我的單字本 — 單字本總覽（智慧＋自訂）、個人筆記、我的標籤
-   #/my?tab=lists｜#/my?tab=list&id=<單字本鍵>（列表由 library.js 的 list 模式繪製）｜#/my?tab=notes｜#/my?tab=tags
+   Phase 8：我的單字本 — 單字本總覽(智慧＋自訂)、個人筆記、我的標籤
+   #/my?tab=lists｜#/my?tab=list&id=<單字本鍵>(列表由 library.js 的 list 模式繪製)｜#/my?tab=notes｜#/my?tab=tags
    ========================================================================== */
 import { getData } from '../data.js';
 import { esc, icon, fmtNum, fmtTime, toast, modal } from '../ui.js';
@@ -125,9 +125,9 @@ export function createMineView(root, tab) {
           </span></li>`).join('')}</ul>
       <div class="card tag-cross">
         <h3 class="my-sub">交叉篩選</h3>
-        <p class="section-note">勾選上方兩個以上的標籤，查看同時具有（或具有任一）標籤的字彙，並可直接建立單字卡、測驗或學習計畫。</p>
+        <p class="section-note">勾選上方兩個以上的標籤，查看同時具有(或具有任一)標籤的字彙，並可直接建立單字卡、測驗或學習計畫。</p>
         <div class="toggle-group sm" role="group" aria-label="組合方式"><button type="button" data-mv="tag-mode" data-v="any" aria-pressed="${tagMode === 'any'}">任一標籤</button><button type="button" data-mv="tag-mode" data-v="all" aria-pressed="${tagMode === 'all'}">同時具有</button></div>
-        <a class="btn sm primary" ${picked.length ? `href="${openList(`tags:${tagMode}:${picked.join(',')}`)}"` : 'aria-disabled="true"'} data-mv="tag-go">查看所選標籤（${fmtNum(picked.length)}）${icon('arrow-right')}</a>
+        <a class="btn sm primary" ${picked.length ? `href="${openList(`tags:${tagMode}:${picked.join(',')}`)}"` : 'aria-disabled="true"'} data-mv="tag-go">查看所選標籤(${fmtNum(picked.length)})${icon('arrow-right')}</a>
       </div>
     </section>`;
   }
@@ -149,7 +149,7 @@ export function createMineView(root, tab) {
     const r = await modal({
       title: l ? '編輯單字本' : '建立單字本',
       html: `<label class="my-field"><span>名稱</span><input class="input" id="wl-name" maxlength="${NAME_MAX}" value="${esc(l ? l.name : '')}" placeholder="例如：第 3 課補充單字"></label>
-        <label class="my-field"><span>說明（選填）</span><textarea class="input" id="wl-desc" rows="3" maxlength="${DESC_MAX}" placeholder="這個單字本的用途">${esc(l ? l.desc : '')}</textarea></label>`,
+        <label class="my-field"><span>說明(選填)</span><textarea class="input" id="wl-desc" rows="3" maxlength="${DESC_MAX}" placeholder="這個單字本的用途">${esc(l ? l.desc : '')}</textarea></label>`,
       onRender: w => setTimeout(() => w.querySelector('#wl-name').focus(), 0),
       actions: [{ label: '取消', kind: 'ghost', value: null }, { label: l ? '儲存' : '建立', kind: 'primary', value: w => {
         const name = w.querySelector('#wl-name').value.trim();
@@ -188,7 +188,7 @@ export function createMineView(root, tab) {
     if (k === 'new') return editListDialog(null);
     if (k === 'edit') return editListDialog(mine.getList(a.dataset.id));
     if (k === 'copy') { const r = mine.duplicateList(a.dataset.id); toast(r.ok ? `已複製為「${r.list.name}」` : r.error); return; }
-    if (k === 'archive') { const l = mine.getList(a.dataset.id); mine.archiveList(l.id, !l.archived); toast(l.archived ? '已取消封存' : '已封存（可勾選「顯示已封存」找回）'); return; }
+    if (k === 'archive') { const l = mine.getList(a.dataset.id); mine.archiveList(l.id, !l.archived); toast(l.archived ? '已取消封存' : '已封存(可勾選「顯示已封存」找回)'); return; }
     if (k === 'delete') {
       const l = mine.getList(a.dataset.id);
       const ok = await modal({ title: `刪除「${l.name}」？`, html: '<p>只會刪除這個單字本本身。單字本中字彙的熟悉度、收藏、複習排程、測驗紀錄與筆記都不會受到影響。</p>', actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '刪除單字本', kind: 'danger-solid', value: 'ok' }] });

@@ -1,0 +1,991 @@
+{
+  "_readme": "Vocabulary 6000 Lab 格式範例 (規格 1.0.1)。contentL1/contentL4 依 vocabulary-content.schema.json；questionsL1/questionsL4 依 vocabulary-question.schema.json。依「同一批只包含同一官方級別」拆成 L1、L4 兩組。全部為 draft，不可正式啟用。",
+  "contentL1": {
+    "format": "vocab6000-lab/content",
+    "formatVersion": 1,
+    "schemaVersion": "1.0.1",
+    "batchId": "B-L1-000",
+    "datasetId": "ceec108-vocabulary6000",
+    "officialSourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
+    "level": 1,
+    "createdBy": "Claude (格式範例)",
+    "createdAt": "2026-12-12T23:30:00+08:00",
+    "notes": [
+      "格式範例 (規格 1.0.1)，不是正式教材，不可匯入學生字庫。英文例句及中文取自試行教材 pilot-0.1.0；音標、搭配詞中文、文法特徵等僅示範欄位用法，正式內容仍由 ChatGPT 編寫及審查、Howard 核准。"
+    ],
+    "entries": [
+      {
+        "entryId": "CEEC108-L1-0002",
+        "officialHeadword": "ability",
+        "level": 1,
+        "officialPos": "n.",
+        "forms": [
+          {
+            "formId": "CEEC108-L1-0002-F01",
+            "text": "ability",
+            "formType": "headword",
+            "pronunciations": [
+              {
+                "ipa": "/əˈbɪləti/",
+                "kk": "[əˋbɪlətɪ]",
+                "variety": "US"
+              }
+            ],
+            "inflections": {
+              "plural": [
+                "abilities"
+              ]
+            },
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          }
+        ],
+        "senses": [
+          {
+            "senseId": "CEEC108-L1-0002-S001",
+            "formId": "CEEC108-L1-0002-F01",
+            "pos": "n.",
+            "meaningZh": "能力",
+            "cefr": "A2",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L1-0002-S001-EX01",
+                "en": "She has the ability to solve difficult problems on her own.",
+                "zh": "她有獨力解決難題的能力。",
+                "target": {
+                  "text": "ability"
+                },
+                "source": "original-draft",
+                "wordCount": 11
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L1-0002-S001-C01",
+                "text": "the ability to V",
+                "meaningZh": "做某事的能力",
+                "type": "pattern"
+              }
+            ],
+            "synonyms": [
+              {
+                "word": "capability",
+                "officialEntryId": "CEEC108-L5-0117",
+                "noteZh": "較正式，常指組織或系統的能力"
+              }
+            ],
+            "grammarNotes": [
+              {
+                "topic": "pattern",
+                "textZh": "ability 後面接 to V，不接 of Ving。"
+              }
+            ],
+            "isRareSense": false,
+            "rareSenseStatus": "unreviewed",
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "countability": "both"
+            }
+          }
+        ],
+        "derivatives": [
+          {
+            "word": "able",
+            "pos": "adj.",
+            "meaningZh": "能夠的",
+            "officialEntryId": "CEEC108-L1-0003",
+            "relation": "adj-form"
+          },
+          {
+            "word": "disability",
+            "pos": "n.",
+            "meaningZh": "身心障礙；失能",
+            "officialEntryId": "CEEC108-L4-0291",
+            "relation": "negative-prefix"
+          }
+        ],
+        "confusables": [
+          {
+            "word": "capable",
+            "officialEntryId": "CEEC108-L3-0122",
+            "kind": "same-root",
+            "meaningZh": "有能力的",
+            "distinctionZh": "be able to V 與 be capable of Ving 意思相近，但介系詞及動詞形式不同。"
+          }
+        ],
+        "examLinks": [],
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        }
+      },
+      {
+        "entryId": "CEEC108-L1-0018",
+        "officialHeadword": "agree(ment)",
+        "level": 1,
+        "officialPos": "v./(n.)",
+        "forms": [
+          {
+            "formId": "CEEC108-L1-0018-F01",
+            "text": "agree",
+            "formType": "headword",
+            "pronunciations": [
+              {
+                "ipa": "/əˈɡri/",
+                "kk": "[əˋgri]",
+                "variety": "US"
+              }
+            ],
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          },
+          {
+            "formId": "CEEC108-L1-0018-F02",
+            "text": "agreement",
+            "formType": "derived",
+            "pronunciations": [
+              {
+                "ipa": "/əˈɡrimənt/",
+                "kk": "[əˋgrimənt]",
+                "variety": "US"
+              }
+            ],
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          }
+        ],
+        "senses": [
+          {
+            "senseId": "CEEC108-L1-0018-S001",
+            "formId": "CEEC108-L1-0018-F01",
+            "pos": "vi.",
+            "meaningZh": "同意",
+            "cefr": "A2",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L1-0018-S001-EX01",
+                "en": "I agree with you about the need for more trees.",
+                "zh": "我同意你對於需要更多樹木的看法。",
+                "target": {
+                  "text": "agree"
+                },
+                "source": "original-draft",
+                "wordCount": 10
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L1-0018-S001-C01",
+                "text": "agree with sb",
+                "meaningZh": "同意某人(的看法)",
+                "type": "verb-prep",
+                "particle": "with"
+              },
+              {
+                "collocationId": "CEEC108-L1-0018-S001-C02",
+                "text": "agree to sth",
+                "meaningZh": "同意(提議、條件)",
+                "type": "verb-prep",
+                "particle": "to"
+              }
+            ],
+            "antonyms": [
+              {
+                "word": "disagree",
+                "officialEntryId": "CEEC108-L2-0257"
+              }
+            ],
+            "grammarNotes": [
+              {
+                "topic": "preposition",
+                "textZh": "同意「人或看法」用 agree with；同意「提議、條件」用 agree to；雙方對某事達成共識用 agree on。"
+              }
+            ],
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "transitivity": "intransitive",
+              "verbPatterns": [
+                "agree with sb",
+                "agree to sth",
+                "agree that clause"
+              ]
+            }
+          },
+          {
+            "senseId": "CEEC108-L1-0018-S002",
+            "formId": "CEEC108-L1-0018-F02",
+            "pos": "n.",
+            "meaningZh": "協議",
+            "cefr": "B1",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L1-0018-S002-EX01",
+                "en": "The two schools reached an agreement on the exchange program.",
+                "zh": "兩所學校就交流計畫達成協議。",
+                "target": {
+                  "text": "agreement"
+                },
+                "source": "original-draft",
+                "wordCount": 10
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L1-0018-S002-C01",
+                "text": "reach an agreement",
+                "meaningZh": "達成協議",
+                "type": "verb-noun"
+              }
+            ],
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "countability": "both"
+            }
+          }
+        ],
+        "derivatives": [
+          {
+            "word": "agreement",
+            "pos": "n.",
+            "meaningZh": "協議；同意",
+            "officialEntryId": "CEEC108-L1-0018",
+            "relation": "noun-form",
+            "noteZh": "與 agree 同屬官方詞條 agree(ment)"
+          }
+        ],
+        "examLinks": [],
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        }
+      },
+      {
+        "entryId": "CEEC108-L1-0091",
+        "officialHeadword": "bicycle/bike",
+        "level": 1,
+        "officialPos": "n.",
+        "forms": [
+          {
+            "formId": "CEEC108-L1-0091-F01",
+            "text": "bicycle",
+            "formType": "headword",
+            "pronunciations": [
+              {
+                "ipa": "/ˈbaɪsɪkəl/",
+                "kk": "[ˋbaɪsɪkḷ]",
+                "variety": "US"
+              }
+            ],
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          },
+          {
+            "formId": "CEEC108-L1-0091-F02",
+            "text": "bike",
+            "formType": "informal",
+            "pronunciations": [
+              {
+                "ipa": "/baɪk/",
+                "kk": "[baɪk]",
+                "variety": "US"
+              }
+            ],
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          }
+        ],
+        "senses": [
+          {
+            "senseId": "CEEC108-L1-0091-S001",
+            "formId": "CEEC108-L1-0091-F01",
+            "pos": "n.",
+            "meaningZh": "腳踏車",
+            "senseGroupId": "CEEC108-L1-0091-G01",
+            "cefr": "A1",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L1-0091-S001-EX01",
+                "en": "She rides her bicycle to school every morning.",
+                "zh": "她每天早上騎腳踏車上學。",
+                "target": {
+                  "text": "bicycle"
+                },
+                "source": "original-draft",
+                "wordCount": 8
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L1-0091-S001-C01",
+                "text": "ride a bicycle",
+                "meaningZh": "騎腳踏車",
+                "type": "verb-noun"
+              }
+            ],
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "countability": "countable"
+            }
+          },
+          {
+            "senseId": "CEEC108-L1-0091-S002",
+            "formId": "CEEC108-L1-0091-F02",
+            "pos": "n.",
+            "meaningZh": "腳踏車",
+            "senseGroupId": "CEEC108-L1-0091-G01",
+            "usageLabels": [
+              "informal"
+            ],
+            "cefr": "A1",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L1-0091-S002-EX01",
+                "en": "I left my bike near the school gate.",
+                "zh": "我把腳踏車停在校門附近。",
+                "target": {
+                  "text": "bike"
+                },
+                "source": "original-draft",
+                "wordCount": 8
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L1-0091-S002-C01",
+                "text": "ride a bike",
+                "meaningZh": "騎腳踏車",
+                "type": "verb-noun"
+              }
+            ],
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "countability": "countable"
+            }
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        }
+      }
+    ]
+  },
+  "contentL4": {
+    "format": "vocab6000-lab/content",
+    "formatVersion": 1,
+    "schemaVersion": "1.0.1",
+    "batchId": "B-L4-000",
+    "datasetId": "ceec108-vocabulary6000",
+    "officialSourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
+    "level": 4,
+    "createdBy": "Claude (格式範例)",
+    "createdAt": "2026-12-12T23:30:00+08:00",
+    "notes": [
+      "格式範例 (規格 1.0.1)，不是正式教材，不可匯入學生字庫。英文例句及中文取自試行教材 pilot-0.1.0；音標、搭配詞中文、文法特徵等僅示範欄位用法，正式內容仍由 ChatGPT 編寫及審查、Howard 核准。"
+    ],
+    "entries": [
+      {
+        "entryId": "CEEC108-L4-0001",
+        "officialHeadword": "abandon",
+        "level": 4,
+        "officialPos": "v.",
+        "forms": [
+          {
+            "formId": "CEEC108-L4-0001-F01",
+            "text": "abandon",
+            "formType": "headword",
+            "pronunciations": [
+              {
+                "ipa": "/əˈbændən/",
+                "kk": "[əˋbændən]",
+                "variety": "US"
+              }
+            ],
+            "review": {
+              "status": "draft",
+              "author": "ChatGPT",
+              "revision": 0
+            }
+          }
+        ],
+        "senses": [
+          {
+            "senseId": "CEEC108-L4-0001-S001",
+            "formId": "CEEC108-L4-0001-F01",
+            "pos": "vt.",
+            "meaningZh": "放棄",
+            "cefr": "B2",
+            "examples": [
+              {
+                "exampleId": "CEEC108-L4-0001-S001-EX01",
+                "en": "The researchers refused to abandon their project even after several experiments failed to produce the expected results.",
+                "zh": "即使數次實驗未能產生預期結果，研究人員仍拒絕放棄計畫。",
+                "target": {
+                  "text": "abandon"
+                },
+                "source": "original-draft",
+                "wordCount": 17
+              }
+            ],
+            "collocations": [
+              {
+                "collocationId": "CEEC108-L4-0001-S001-C01",
+                "text": "abandon a project",
+                "meaningZh": "放棄計畫",
+                "type": "verb-noun"
+              }
+            ],
+            "review": {
+              "status": "pending",
+              "author": "ChatGPT",
+              "revision": 0
+            },
+            "grammar": {
+              "transitivity": "transitive"
+            }
+          }
+        ],
+        "examLinks": [
+          {
+            "examYear": 115,
+            "part": "reading",
+            "question": null,
+            "gsatRecordId": "R115-0170",
+            "gsatSenseId": "R115-0170-O",
+            "senseId": "CEEC108-L4-0001-S001",
+            "matchLevel": "sense",
+            "surfaceForm": "abandon",
+            "verifiedBy": "(待審查者填寫)",
+            "verifiedAt": "2026-12-12T22:00:00+08:00",
+            "noteZh": "原網站字義「vt. 放棄、棄置」與本站 S001 實際字義相符。"
+          },
+          {
+            "examYear": 115,
+            "part": "reading",
+            "question": null,
+            "gsatRecordId": "R115-0170",
+            "gsatSenseId": "R115-0170-X2",
+            "matchLevel": "headword",
+            "noteZh": "原網站延伸義「n. 放縱、無拘束」(with abandon)：官方詞性只有 v.，只能標詞頭相符，不可標字義相符。"
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        }
+      }
+    ]
+  },
+  "questionsL1": {
+    "format": "vocab6000-lab/question-bank",
+    "formatVersion": 1,
+    "schemaVersion": "1.0.1",
+    "batchId": "QB-L1-000",
+    "datasetId": "ceec108-vocabulary6000",
+    "contentBatchIds": [
+      "B-L1-000"
+    ],
+    "level": 1,
+    "createdBy": "Claude (格式範例)",
+    "createdAt": "2026-12-12T23:30:00+08:00",
+    "notes": [
+      "格式範例 (規格 1.0.1)，不可匯入正式題庫。derived 題由建置工具產生；authored 題 (介系詞、學測詞彙模擬) 由 ChatGPT 編寫、Howard 核准。"
+    ],
+    "questions": [
+      {
+        "questionId": "Q-CEEC108-L1-0018-S001-PR01",
+        "questionType": "preposition",
+        "entryId": "CEEC108-L1-0018",
+        "formId": "CEEC108-L1-0018-F01",
+        "senseId": "CEEC108-L1-0018-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "I agree _____ you about the need for more trees.",
+        "options": [
+          {
+            "key": "A",
+            "text": "with"
+          },
+          {
+            "key": "B",
+            "text": "to",
+            "rationaleZh": "agree to 後面接提議或條件，不接人。"
+          },
+          {
+            "key": "C",
+            "text": "on",
+            "rationaleZh": "agree on 表示雙方對某事達成共識，受詞是事情，不是人。"
+          },
+          {
+            "key": "D",
+            "text": "for",
+            "rationaleZh": "agree 不與 for 搭配。"
+          }
+        ],
+        "correctAnswer": "with",
+        "acceptedAnswers": [
+          "with"
+        ],
+        "explanation": "空格後是人 (you)，表示同意某人的看法要用 agree with sb。",
+        "dedupeGroup": "DG-CEEC108-L1-0018-S001-PREP",
+        "source": "authored",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "correctOptionKey": "A",
+        "translation": "我同意你對於需要更多樹木的看法。",
+        "partOfSpeech": "vi.",
+        "collocationId": "CEEC108-L1-0018-S001-C01",
+        "exampleId": "CEEC108-L1-0018-S001-EX01",
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0018-S001",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0018-S001-C01",
+            "revision": 0,
+            "role": "stem"
+          }
+        ]
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0002-S001-CTD01",
+        "questionType": "cloze-typing",
+        "entryId": "CEEC108-L1-0002",
+        "formId": "CEEC108-L1-0002-F01",
+        "senseId": "CEEC108-L1-0002-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "She has the _____ to solve difficult problems on her own.",
+        "options": [],
+        "correctAnswer": "ability",
+        "acceptedAnswers": [
+          "ability"
+        ],
+        "explanation": "the ability to V 表示「做某事的能力」，空格需要名詞。",
+        "dedupeGroup": "DG-CEEC108-L1-0002-S001-FORM",
+        "source": "derived",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "translation": "她有獨力解決難題的能力。",
+        "partOfSpeech": "n.",
+        "exampleId": "CEEC108-L1-0002-S001-EX01",
+        "ruleId": "R-cloze-typing",
+        "ruleVersion": "1.0.0",
+        "hint": {
+          "firstLetter": "a",
+          "letterCount": 7
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0002-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0002-S001",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0002-S001-EX01",
+            "revision": 0,
+            "role": "stem"
+          }
+        ],
+        "meta": {
+          "noteZh": "示範 derived 題：由建置工具依已授權規則 R-cloze-typing 1.0.0 從已核准例句挖空產生；ChatGPT 不需編寫。"
+        }
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0018-S002-POD01",
+        "questionType": "pos-choice",
+        "entryId": "CEEC108-L1-0018",
+        "formId": "CEEC108-L1-0018-F02",
+        "senseId": "CEEC108-L1-0018-S002",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "The two schools reached an agreement on the exchange program.",
+        "options": [
+          {
+            "key": "A",
+            "text": "名詞(n.)"
+          },
+          {
+            "key": "B",
+            "text": "動詞(v.)",
+            "rationaleZh": "動詞是 agree；agreement 是名詞形。"
+          },
+          {
+            "key": "C",
+            "text": "形容詞(adj.)",
+            "rationaleZh": "形容詞是 agreeable，不是 agreement。"
+          },
+          {
+            "key": "D",
+            "text": "副詞(adv.)",
+            "rationaleZh": "agreement 前有冠詞 an，不可能是副詞。"
+          }
+        ],
+        "correctAnswer": "名詞(n.)",
+        "acceptedAnswers": [
+          "名詞(n.)"
+        ],
+        "explanation": "agreement 前有冠詞 an，作 reached 的受詞，是名詞。",
+        "dedupeGroup": "DG-CEEC108-L1-0018-S002-POS",
+        "source": "derived",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "correctOptionKey": "A",
+        "highlight": {
+          "text": "agreement"
+        },
+        "translation": "兩所學校就交流計畫達成協議。",
+        "partOfSpeech": "n.",
+        "exampleId": "CEEC108-L1-0018-S002-EX01",
+        "ruleId": "R-pos-choice",
+        "ruleVersion": "1.0.0",
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0018-F02",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0018-S002",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0018-S002-EX01",
+            "revision": 0,
+            "role": "stem"
+          }
+        ]
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0091-S001-SPD01",
+        "questionType": "spelling",
+        "entryId": "CEEC108-L1-0091",
+        "formId": "CEEC108-L1-0091-F01",
+        "senseId": "CEEC108-L1-0091-S001",
+        "officialLevel": 1,
+        "cefr": "A1",
+        "questionText": "腳踏車 (n.)",
+        "options": [],
+        "correctAnswer": "bicycle",
+        "acceptedAnswers": [
+          "bicycle"
+        ],
+        "explanation": "bicycle 是正式說法；口語常說 bike。本題提示首字母及字母數 (7)，所以答案是 bicycle。",
+        "dedupeGroup": "DG-CEEC108-L1-0091-G01-SPELL",
+        "source": "derived",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "partOfSpeech": "n.",
+        "meta": {
+          "noteZh": "同義群 bicycle/bike：acceptedAnswers 只列 bicycle，不由義群自動推導。"
+        },
+        "ruleId": "R-spelling",
+        "ruleVersion": "1.0.0",
+        "hint": {
+          "firstLetter": "b",
+          "letterCount": 7,
+          "disambiguationZh": "同義群另有口語詞形 bike；本題依字母數 7 判定為 bicycle。"
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0091-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0091-S001",
+            "revision": 0,
+            "role": "answer"
+          }
+        ]
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0002-S001-MCD01",
+        "questionType": "meaning-choice",
+        "entryId": "CEEC108-L1-0002",
+        "formId": "CEEC108-L1-0002-F01",
+        "senseId": "CEEC108-L1-0002-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "ability",
+        "options": [
+          {
+            "key": "A",
+            "text": "能力",
+            "senseId": "CEEC108-L1-0002-S001"
+          },
+          {
+            "key": "B",
+            "text": "協議",
+            "senseId": "CEEC108-L1-0018-S002"
+          },
+          {
+            "key": "C",
+            "text": "腳踏車",
+            "senseId": "CEEC108-L1-0091-S001"
+          },
+          {
+            "key": "D",
+            "text": "同意",
+            "senseId": "CEEC108-L1-0018-S001"
+          }
+        ],
+        "correctAnswer": "能力",
+        "acceptedAnswers": [
+          "能力"
+        ],
+        "explanation": "ability (n.) 的字義是「能力」。",
+        "dedupeGroup": "DG-CEEC108-L1-0002-S001-MEAN",
+        "source": "derived",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "correctOptionKey": "A",
+        "partOfSpeech": "n.",
+        "meta": {
+          "noteZh": "示範 derived 題：誘答只取同級別、已核准、不同義群且不與正解語意重疊的字義 (實際規則見 content-import-guide 第 5.3 節)；格式範例中 D 詞性不同，正式組題會優先取同詞性。"
+        },
+        "ruleId": "R-meaning-choice",
+        "ruleVersion": "1.0.0",
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0002-S001",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0018-S002",
+            "revision": 0,
+            "role": "distractor"
+          },
+          {
+            "id": "CEEC108-L1-0091-S001",
+            "revision": 0,
+            "role": "distractor"
+          },
+          {
+            "id": "CEEC108-L1-0018-S001",
+            "revision": 0,
+            "role": "distractor"
+          }
+        ]
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0002-S001-MAD01",
+        "questionType": "matching",
+        "entryId": "CEEC108-L1-0002",
+        "formId": "CEEC108-L1-0002-F01",
+        "senseId": "CEEC108-L1-0002-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "ability",
+        "options": [],
+        "correctAnswer": "能力",
+        "acceptedAnswers": [
+          "能力"
+        ],
+        "explanation": "四組英文詞形與中文字義一一對應。",
+        "dedupeGroup": "DG-CEEC108-L1-0002-S001-MATCH",
+        "source": "derived",
+        "ruleId": "R-matching",
+        "ruleVersion": "1.0.0",
+        "pairs": [
+          {
+            "entryId": "CEEC108-L1-0002",
+            "formId": "CEEC108-L1-0002-F01",
+            "senseId": "CEEC108-L1-0002-S001",
+            "en": "ability",
+            "zh": "能力"
+          },
+          {
+            "entryId": "CEEC108-L1-0018",
+            "formId": "CEEC108-L1-0018-F01",
+            "senseId": "CEEC108-L1-0018-S001",
+            "en": "agree",
+            "zh": "同意"
+          },
+          {
+            "entryId": "CEEC108-L1-0018",
+            "formId": "CEEC108-L1-0018-F02",
+            "senseId": "CEEC108-L1-0018-S002",
+            "en": "agreement",
+            "zh": "協議"
+          },
+          {
+            "entryId": "CEEC108-L1-0091",
+            "formId": "CEEC108-L1-0091-F01",
+            "senseId": "CEEC108-L1-0091-S001",
+            "en": "bicycle",
+            "zh": "腳踏車"
+          }
+        ],
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0002-S001",
+            "revision": 0,
+            "role": "pair"
+          },
+          {
+            "id": "CEEC108-L1-0018-S001",
+            "revision": 0,
+            "role": "pair"
+          },
+          {
+            "id": "CEEC108-L1-0018-S002",
+            "revision": 0,
+            "role": "pair"
+          },
+          {
+            "id": "CEEC108-L1-0091-S001",
+            "revision": 0,
+            "role": "pair"
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": "build_data.py",
+          "revision": 0
+        },
+        "meta": {
+          "noteZh": "配對題每組明確記錄 senseId 及 formId；同義群 (bicycle/bike) 不會同時出現在同一題。"
+        }
+      }
+    ]
+  },
+  "questionsL4": {
+    "format": "vocab6000-lab/question-bank",
+    "formatVersion": 1,
+    "schemaVersion": "1.0.1",
+    "batchId": "QB-L4-000",
+    "datasetId": "ceec108-vocabulary6000",
+    "contentBatchIds": [
+      "B-L4-000"
+    ],
+    "level": 4,
+    "createdBy": "Claude (格式範例)",
+    "createdAt": "2026-12-12T23:30:00+08:00",
+    "notes": [
+      "格式範例 (規格 1.0.1)，不可匯入正式題庫。derived 題由建置工具產生；authored 題 (介系詞、學測詞彙模擬) 由 ChatGPT 編寫、Howard 核准。"
+    ],
+    "questions": [
+      {
+        "questionId": "Q-CEEC108-L4-0001-S001-GM01",
+        "questionType": "gsat-mock",
+        "entryId": "CEEC108-L4-0001",
+        "formId": "CEEC108-L4-0001-F01",
+        "senseId": "CEEC108-L4-0001-S001",
+        "officialLevel": 4,
+        "cefr": "B2",
+        "questionText": "Even after several experiments failed, the determined researchers refused to _____ their project and kept looking for a better solution.",
+        "options": [
+          {
+            "key": "A",
+            "text": "abandon",
+            "partOfSpeech": "vt."
+          },
+          {
+            "key": "B",
+            "text": "examine",
+            "rationaleZh": "examine (檢查) 與 refused to 及 kept looking for a solution 的語意不連貫。",
+            "partOfSpeech": "vt."
+          },
+          {
+            "key": "C",
+            "text": "publish",
+            "rationaleZh": "publish (發表) 與「實驗失敗後仍繼續尋找解方」無因果關係。",
+            "partOfSpeech": "vt."
+          },
+          {
+            "key": "D",
+            "text": "extend",
+            "rationaleZh": "extend (延長) 與 refused to 搭配後語意相反。",
+            "partOfSpeech": "vt."
+          }
+        ],
+        "correctAnswer": "abandon",
+        "acceptedAnswers": [
+          "abandon"
+        ],
+        "explanation": "refused to (拒絕) 加上 kept looking for a solution (繼續尋找解方)，表示他們不肯「放棄」計畫，故選 abandon。",
+        "dedupeGroup": "DG-CEEC108-L4-0001-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "draft",
+          "author": "ChatGPT",
+          "revision": 0
+        },
+        "correctOptionKey": "A",
+        "translation": "即使幾次實驗失敗，意志堅定的研究人員仍拒絕放棄計畫，持續尋找更好的解決方法。",
+        "partOfSpeech": "vt.",
+        "dependsOn": [
+          {
+            "id": "CEEC108-L4-0001-S001",
+            "revision": 0,
+            "role": "answer"
+          }
+        ]
+      }
+    ]
+  }
+}

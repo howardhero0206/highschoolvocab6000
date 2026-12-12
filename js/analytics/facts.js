@@ -1,23 +1,23 @@
 /* ==========================================================================
-   學習分析：字義維度與學習事件索引（Phase 7）— 純計算，不讀寫儲存空間，可在 Node 中測試
+   學習分析：字義維度與學習事件索引(Phase 7)— 純計算，不讀寫儲存空間，可在 Node 中測試
    學習分析「不另外記錄」學生做了什麼；一律從既有的權威紀錄即時推算：
-     1. reviewLogs（單字卡 source:'flashcards'、智慧複習 source:'srs'；穩定 ID：logId）
-     2. quizResults（自我測驗，每題、每個字義一筆；穩定 ID：resultId）＋測驗紀錄（交卷時間）
-     3. senseStates（目前熟悉度；在字庫手動標記時更新 firstStudiedAt／lastStudiedAt）
-   同一個 ID 只計算一次（備份合併、重新整理、多分頁都不會重複累加）；單純瀏覽不會產生任何紀錄。
+     1. reviewLogs(單字卡 source:'flashcards'、智慧複習 source:'srs'；穩定 ID：logId)
+     2. quizResults(自我測驗，每題、每個字義一筆；穩定 ID：resultId)＋測驗紀錄(交卷時間)
+     3. senseStates(目前熟悉度；在字庫手動標記時更新 firstStudiedAt／lastStudiedAt)
+   同一個 ID 只計算一次(備份合併、重新整理、多分頁都不會重複累加)；單純瀏覽不會產生任何紀錄。
    ========================================================================== */
 import { dayIndex, dayStartOfIndex } from '../srs/time.js';
 
-export const TIME_CAP_MS = 120000;   // 單筆活動最多計入 2 分鐘（與 Phase 6 學習計畫相同）：超過視為離開或未操作
-export const HIGH_FREQ_YEARS = 2;    // 歷屆高頻：詞條出現在 2 個以上學測年度
-export const MULTI_SENSE_MIN = 3;    // 多義字：詞條有 3 個以上字義（與 Phase 4～6 相同）
+export const TIME_CAP_MS = 120000;   // 單筆活動最多計入 2 分鐘(與 Phase 6 學習計畫相同)：超過視為離開或未操作
+export const HIGH_FREQ_YEARS = 2;    // 歷屆高頻：詞條出現在 2 個以上官方級別
+export const MULTI_SENSE_MIN = 3;    // 多義字：詞條有 3 個以上字義(與 Phase 4～6 相同)
 export const capMs = ms => (Number.isFinite(ms) && ms > 0 ? Math.min(ms, TIME_CAP_MS) : 0);
 
 /*
-  詞性分類（每個字義只屬於一類，總和＝全部字義數）：
-  - 片語：片語類詞條（片語、慣用語、句型）的全部字義
+  詞性分類(每個字義只屬於一類，總和＝全部字義數)：
+  - 片語：片語類詞條(片語、慣用語、句型)的全部字義
   - 名詞／動詞／形容詞／副詞：單字的字義只標示一種詞性群組
-  - 多詞性：單字的同一個字義同時標示兩種以上詞性群組（例如 n. v.）
+  - 多詞性：單字的同一個字義同時標示兩種以上詞性群組(例如 n. v.)
   - 其他／未標示：介系詞、連接詞等其他詞性，或字義沒有標示詞性
   大考中心 Level 1～6 尚未正式匯入，不提供級別分析，也不自行推測。
 */
@@ -31,7 +31,7 @@ export const POS_CATS = Object.freeze([
   { key: 'other', label: '其他／未標示' },
 ]);
 export const POS_LABEL = Object.fromEntries(POS_CATS.map(p => [p.key, p.label]));
-export const KIND_LABEL = { original: '原題字義', extended: '延伸字義' };
+export const KIND_LABEL = { original: '一般字義', extended: '熟字僻義' };
 
 export function posCat(s, e) {
   if (e && e.type === 'phrase') return 'phrase';
@@ -41,7 +41,7 @@ export function posCat(s, e) {
   return g[0];
 }
 
-/* 32 位元 FNV-1a 雜湊（16 進位），用來辨識字義排列順序 */
+/* 32 位元 FNV-1a 雜湊(16 進位)，用來辨識字義排列順序 */
 export function hash32(str) {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
@@ -49,9 +49,9 @@ export function hash32(str) {
 }
 
 /*
-  字義維度（字庫載入後建立一次）：
-  list：[{ sid, eid, i, year, part, kind, pos, multi, multiPos, years（詞條出現的年度數）, siblings（同詞條字義數） }]
-  order：依 senseId 排序的字義 ID（每日熟悉度快照的固定順序）；orderHash：順序的雜湊
+  字義維度(字庫載入後建立一次)：
+  list：[{ sid, eid, i, year, part, kind, pos, multi, multiPos, years(詞條出現的年度數), siblings(同詞條字義數) }]
+  order：依 senseId 排序的字義 ID(每日熟悉度快照的固定順序)；orderHash：順序的雜湊
 */
 export function buildDims(data) {
   const list = [];
@@ -74,7 +74,7 @@ export function buildDims(data) {
   return { list, byId, entries, order, orderHash: hash32(order.join(',')) + '-' + order.length };
 }
 
-/* 依篩選條件判斷字義是否在範圍內（各類條件之間為「且」，同類多選為「任一」） */
+/* 依篩選條件判斷字義是否在範圍內(各類條件之間為「且」，同類多選為「任一」) */
 export function scopeOf(dims, f = {}, planSet = null) {
   const Y = f.years && f.years.length ? new Set(f.years) : null;
   const P = f.parts && f.parts.length ? new Set(f.parts) : null;
@@ -96,13 +96,13 @@ export function scopeOf(dims, f = {}, planSet = null) {
 
 /*
   建立學習事件索引。
-  logs：reviewLogs（已 cleanLog）；results：quizResults（已 cleanResult）；attempts：測驗紀錄；senseRecs：store.allSenseRecs()
+  logs：reviewLogs(已 cleanLog)；results：quizResults(已 cleanResult)；attempts：測驗紀錄；senseRecs：store.allSenseRecs()
   回傳 {
-    fc／srs／quiz：依時間排序的事件（{ id, sid, at, day, ms, … }），
-    marks：Map<day, Set<sid>>（在字庫等處標記熟悉度的日子；只知道第一次與最近一次標記的時間）,
-    first：Map<sid, { at|null, src }>（第一次學習：單字卡任一評價、智慧複習正式評價或手動標記；舊資料沒有時間時 at 為 null）,
-    last：Map<sid, ts>（最近一次任何學習或測驗活動）,
-    intervals：[{ s, e, sid, src }]（有效學習時間的時間區段，見 unionByDay）,
+    fc／srs／quiz：依時間排序的事件({ id, sid, at, day, ms, … })，
+    marks：Map<day, Set<sid>>(在字庫等處標記熟悉度的日子；只知道第一次與最近一次標記的時間),
+    first：Map<sid, { at|null, src }>(第一次學習：單字卡任一評價、智慧複習正式評價或手動標記；舊資料沒有時間時 at 為 null),
+    last：Map<sid, ts>(最近一次任何學習或測驗活動),
+    intervals：[{ s, e, sid, src }](有效學習時間的時間區段，見 unionByDay),
     firstDay／lastDay：最早／最晚有紀錄的日序號
   }
 */
@@ -134,7 +134,7 @@ export function buildFacts({ logs = [], results = [], attempts = [], senseRecs =
     if (ms > 0) intervals.push({ s: l.at - ms, e: l.at, sid: l.senseId, src: l.source === 'srs' ? 'srs' : 'fc' });
   });
 
-  /* 測驗：同一份測驗的作答依題號排列，從交卷時間往前依序排出每題的作答時間（避免全部擠在交卷那一刻） */
+  /* 測驗：同一份測驗的作答依題號排列，從交卷時間往前依序排出每題的作答時間(避免全部擠在交卷那一刻) */
   const sub = new Map((attempts || []).filter(a => a && a.attemptId).map(a => [a.attemptId, a.submittedAt || null]));
   const byAttempt = new Map();
   const seenR = new Set();
@@ -181,12 +181,12 @@ export function buildFacts({ logs = [], results = [], attempts = [], senseRecs =
 }
 
 /*
-  有效學習時間（時間區段聯集）：
-  - 每筆活動的區段＝[結束時間 − 作答時間（最多 2 分鐘）, 結束時間]；單字卡／智慧複習的結束時間為評價時間，
+  有效學習時間(時間區段聯集)：
+  - 每筆活動的區段＝[結束時間 − 作答時間(最多 2 分鐘), 結束時間]；單字卡／智慧複習的結束時間為評價時間，
     測驗依題號從交卷時間往前排列。
-  - 重疊的區段只算一次（例如兩個分頁同時練習、或同一筆紀錄被重複匯入）；跨越臺北午夜的區段分到各自的日子。
-  keep(iv)：選用，篩選區段（例如只算範圍內字義）；from／to：選用，時間範圍（毫秒）
-  回傳 { total, byDay: Map<day, ms>, bySrc: { fc, srs, quiz }（各來源各自聯集後的時間，加總可能略大於 total） }
+  - 重疊的區段只算一次(例如兩個分頁同時練習、或同一筆紀錄被重複匯入)；跨越臺北午夜的區段分到各自的日子。
+  keep(iv)：選用，篩選區段(例如只算範圍內字義)；from／to：選用，時間範圍(毫秒)
+  回傳 { total, byDay: Map<day, ms>, bySrc: { fc, srs, quiz }(各來源各自聯集後的時間，加總可能略大於 total) }
 */
 export function unionByDay(intervals, { keep = null, from = -Infinity, to = Infinity } = {}) {
   const byDay = new Map();
@@ -199,7 +199,7 @@ export function unionByDay(intervals, { keep = null, from = -Infinity, to = Infi
     if (keep && !keep(iv)) continue;
     const s = Math.max(iv.s, from), e = Math.min(iv.e, to);
     if (e <= s) continue;
-    // 各來源各自的聯集（區段已依開始時間排序）
+    // 各來源各自的聯集(區段已依開始時間排序)
     const ps = Math.max(s, srcEnd[iv.src]);
     if (e > ps) srcMs[iv.src] += e - ps;
     srcEnd[iv.src] = Math.max(srcEnd[iv.src], e);

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   學習分析：統計指標（Phase 7）— 純計算，不讀寫儲存空間、不操作畫面，可在 Node 中測試
+   學習分析：統計指標(Phase 7)— 純計算，不讀寫儲存空間、不操作畫面，可在 Node 中測試
    全部公式與分母見 docs/ANALYTICS-METRICS.md。原則：
-   - 「目前狀態」（熟悉度分布、掌握率、排程）不受時間範圍影響；「期間活動」（時間、事件、測驗）只計算所選範圍。
+   - 「目前狀態」(熟悉度分布、掌握率、排程)不受時間範圍影響；「期間活動」(時間、事件、測驗)只計算所選範圍。
    - 唯一詞條數、個別字義數、學習事件數、累計複習次數分開計算與標示。
-   - 熟悉度只來自學生自評（senseStates.level）；測驗正確率、單字卡自評回想、FSRS 預測保持率三者分開呈現。
+   - 熟悉度只來自學生自評(senseStates.level)；測驗正確率、單字卡自評回想、FSRS 預測保持率三者分開呈現。
    - 單純瀏覽不會產生紀錄，因此不會被算成已學習或已掌握。
    ========================================================================== */
 import { dayIndex, DAY } from '../srs/time.js';
@@ -21,8 +21,8 @@ const zero5 = () => [0, 0, 0, 0, 0];
 
 /* ------------------------------ 目前狀態：熟悉度 ------------------------------ */
 /*
-  level(sid)：目前熟悉度（0～4）。scope：facts.scopeOf() 結果。
-  詞條在篩選後只看「符合條件的字義」：已學習詞條＝至少一個字義 ≥ 不熟悉；已熟練詞條＝全部字義為已熟練（與總覽相同規則）。
+  level(sid)：目前熟悉度(0～4)。scope：facts.scopeOf() 結果。
+  詞條在篩選後只看「符合條件的字義」：已學習詞條＝至少一個字義 ≥ 不熟悉；已熟練詞條＝全部字義為已熟練(與總覽相同規則)。
 */
 export function stateSummary(dims, level, scope) {
   const dist = zero5();
@@ -53,7 +53,7 @@ export function stateSummary(dims, level, scope) {
   };
 }
 
-/* 依分類分組的狀態（年度、大題、詞性、字義類型）。同一詞條可出現在多個年度／大題，各組各算一次；全站唯一詞條數只算一次。 */
+/* 依分類分組的狀態(級別、詞性、字義類型)。同一詞條可出現在多個年度／大題，各組各算一次；全站唯一詞條數只算一次。 */
 export function groupState(dims, level, scope, keyOf, keys) {
   const rows = new Map(keys.map(k => [k, { key: k, eids: new Set(), senses: 0, learned: 0, mastered: 0, notYet: 0, dist: zero5(),
     original: { n: 0, mastered: 0, learned: 0 }, extended: { n: 0, mastered: 0, learned: 0 } }]));
@@ -72,7 +72,7 @@ export function groupState(dims, level, scope, keyOf, keys) {
     masteryRate: pct(r.mastered, r.senses), originalRate: pct(r.original.mastered, r.original.n), extendedRate: pct(r.extended.mastered, r.extended.n) }));
 }
 
-/* 某個分類＋熟悉度的字義（圖表點選後使用） */
+/* 某個分類＋熟悉度的字義(圖表點選後使用) */
 export function sensesWhere(dims, level, scope, test) {
   const out = [];
   dims.list.forEach(d => { if (scope.mask[d.i] && test(d, level(d.sid) || 0)) out.push(d.sid); });
@@ -84,11 +84,11 @@ const inR = (r, day) => day >= r.from && day <= r.to;
 function quizKeep(scope, types) { const T = types && types.length ? new Set(types) : null; return ev => scope.has(ev.sid) && (!T || T.has(ev.type)); }
 
 /*
-  所選範圍內的學習活動（只計算範圍內字義）：
-  timeMs：有效學習時間（區段聯集，見 facts.unionByDay）；studyDays：有任何學習或測驗紀錄、或標記熟悉度的日子數
-  fc.events：單字卡評價次數（學習事件）、fc.senses：評價過的不同字義數
-  srs.events：智慧複習正式評價次數（累計複習次數）、srs.practice：考前加練次數（不改排程）、srs.senses：不同字義數
-  quiz.questions：作答的題數（同一題配對的四組算一題）、quiz.results：作答結果筆數（每個受測字義一筆）
+  所選範圍內的學習活動(只計算範圍內字義)：
+  timeMs：有效學習時間(區段聯集，見 facts.unionByDay)；studyDays：有任何學習或測驗紀錄、或標記熟悉度的日子數
+  fc.events：單字卡評價次數(學習事件)、fc.senses：評價過的不同字義數
+  srs.events：智慧複習正式評價次數(累計複習次數)、srs.practice：考前加練次數(不改排程)、srs.senses：不同字義數
+  quiz.questions：作答的題數(同一題配對的四組算一題)、quiz.results：作答結果筆數(每個受測字義一筆)
   newSenses：第一次學習發生在範圍內的字義數
 */
 export function activitySummary(facts, r, scope, { types = [] } = {}) {
@@ -122,7 +122,7 @@ export function activitySummary(facts, r, scope, { types = [] } = {}) {
   };
 }
 
-/* 錯題改善率（目前狀態）：曾在測驗答錯（含未作答）的字義中，最近一次重測已答對或已在錯題本標記改善的比例 */
+/* 錯題改善率(目前狀態)：曾在測驗答錯(含未作答)的字義中，最近一次重測已答對或已在錯題本標記改善的比例 */
 export function errorImprovement(facts, scope, notes, { types = [] } = {}) {
   const qk = quizKeep(scope, types);
   const rs = facts.quiz.filter(qk).map(ev => ({ senseId: ev.sid, entryId: null, outcome: ev.outcome, at: ev.at, type: ev.type, autoReason: ev.autoReason, quizMode: ev.quizMode }));
@@ -135,7 +135,7 @@ export function errorImprovement(facts, scope, notes, { types = [] } = {}) {
 }
 
 /* ------------------------------ 熟悉度快照 ------------------------------ */
-/* 快照的熟悉度字串（依 order 排列）→ 篩選範圍內的分布；order 與目前字庫不同的字義略過 */
+/* 快照的熟悉度字串(依 order 排列)→ 篩選範圍內的分布；order 與目前字庫不同的字義略過 */
 export function snapshotDist(snap, dims, scope, mapCache) {
   if (!snap || typeof snap.levels !== 'string') return null;
   let map = mapCache && mapCache.get(snap.order);
@@ -157,9 +157,9 @@ export function snapshotDist(snap, dims, scope, mapCache) {
 
 /* ------------------------------ 趨勢 ------------------------------ */
 /*
-  gran：'day'｜'week'｜'month'。snapAt(day)：回傳當天（或之前最近一天）的快照分布；沒有可靠資料時回傳 null。
-  每個時段：newSenses、fc、srs、practice、quizQ、quizN、quizC、accuracy（作答少於 TREND_MIN 筆時為 null）、timeMs、
-           up／down（單字卡與智慧複習評價造成的熟悉度升降，來自作答紀錄）、wrongNew（第一次答錯的字義）、improved（答錯後重測答對的字義）、levels（時段最後一天的熟悉度分布）
+  gran：'day'｜'week'｜'month'。snapAt(day)：回傳當天(或之前最近一天)的快照分布；沒有可靠資料時回傳 null。
+  每個時段：newSenses、fc、srs、practice、quizQ、quizN、quizC、accuracy(作答少於 TREND_MIN 筆時為 null)、timeMs、
+           up／down(單字卡與智慧複習評價造成的熟悉度升降，來自作答紀錄)、wrongNew(第一次答錯的字義)、improved(答錯後重測答對的字義)、levels(時段最後一天的熟悉度分布)
 */
 export function trend(facts, r, gran, scope, { types = [], snapAt = null } = {}) {
   const bs = rangeBuckets(r, gran);
@@ -170,7 +170,7 @@ export function trend(facts, r, gran, scope, { types = [], snapAt = null } = {})
   facts.fc.forEach(ev => { const x = at(ev.day); if (x && scope.has(ev.sid)) { x.fc++; lvMove(x, ev); } });
   facts.srs.forEach(ev => { const x = at(ev.day); if (x && scope.has(ev.sid)) { if (ev.practice) x.practice++; else x.srs++; lvMove(x, ev); } });
   const qk = quizKeep(scope, types);
-  /* 錯題：每個字義第一次答錯的時間；答錯後再次答對（重測改善）的時間 */
+  /* 錯題：每個字義第一次答錯的時間；答錯後再次答對(重測改善)的時間 */
   const wrongSeen = new Set();
   const pendingWrong = new Set();
   facts.quiz.forEach(ev => {
@@ -204,7 +204,7 @@ export const HEAT_METRICS = Object.freeze([
   { key: 'quiz', label: '測驗題數', unit: '題' },
 ]);
 export const HEAT_SPANS = Object.freeze([{ key: 30, label: '最近 30 天' }, { key: 90, label: '最近 90 天' }, { key: 182, label: '最近半年' }, { key: 365, label: '最近一年' }]);
-/* 每日數值（熱力圖）：Map<day, value>；value 的單位見 HEAT_METRICS */
+/* 每日數值(熱力圖)：Map<day, value>；value 的單位見 HEAT_METRICS */
 export function dailyValues(facts, from, to, metric, scope, { types = [] } = {}) {
   const v = new Map();
   const add = (d, n) => { if (d >= from && d <= to) v.set(d, (v.get(d) || 0) + n); };
@@ -227,7 +227,7 @@ export function dailyValues(facts, from, to, metric, scope, { types = [] } = {})
   }
   return v;
 }
-/* 0～4 級（0＝沒有紀錄）：以範圍內的最大值分四等分 */
+/* 0～4 級(0＝沒有紀錄)：以範圍內的最大值分四等分 */
 export function heatLevel(value, max) {
   if (!value || value <= 0 || !max) return 0;
   const r = value / max;
@@ -252,8 +252,8 @@ function accRow() { return { n: 0, correct: 0, wrong: 0, unanswered: 0, accuracy
 function addAcc(row, ev) { row.n++; if (ev.correct) row.correct++; else if (ev.outcome === 'unanswered') row.unanswered++; else row.wrong++; }
 function finAcc(row) { row.accuracy = pct(row.correct, row.n); row.enough = row.n >= MIN_SAMPLE; return row; }
 /*
-  所選範圍內的測驗表現。正確率＝答對筆數 ÷ 作答結果筆數（未作答計入分母，與 Phase 5 計分相同；配對題每組一筆）。
-  attempts：測驗紀錄（分數趨勢用）；notes：錯題本附註（錯誤原因、已改善）
+  所選範圍內的測驗表現。正確率＝答對筆數 ÷ 作答結果筆數(未作答計入分母，與 Phase 5 計分相同；配對題每組一筆)。
+  attempts：測驗紀錄(分數趨勢用)；notes：錯題本附註(錯誤原因、已改善)
 */
 export function quizAnalysis(facts, dims, r, scope, { types = [], notes = {}, attempts = [] } = {}) {
   const qk = quizKeep(scope, types);
@@ -277,7 +277,7 @@ export function quizAnalysis(facts, dims, r, scope, { types = [], notes = {}, at
   });
   finAcc(all);
   [by.type, by.year, by.part, by.pos, by.kind].forEach(m => m.forEach(finAcc));
-  /* 學生自己在錯題本選的錯誤原因（只計算範圍內答錯過的字義） */
+  /* 學生自己在錯題本選的錯誤原因(只計算範圍內答錯過的字義) */
   perSense.forEach(s => {
     if (!s.wrong) return;
     const n = notes[s.sid];
@@ -303,14 +303,14 @@ export function quizAnalysis(facts, dims, r, scope, { types = [], notes = {}, at
   };
 }
 
-/* ------------------------------ 智慧複習（FSRS） ------------------------------ */
+/* ------------------------------ 智慧複習(FSRS) ------------------------------ */
 export const IVL_BUCKETS = Object.freeze([[0, 1, '1 天內'], [1, 3, '1～3 天'], [3, 7, '3～7 天'], [7, 14, '1～2 週'], [14, 30, '2 週～1 個月'], [30, 90, '1～3 個月'], [90, 180, '3～6 個月'], [180, Infinity, '6 個月以上']]);
 export const R_BUCKETS = Object.freeze([[0, 0.7, '70% 以下'], [0.7, 0.8, '70～80%'], [0.8, 0.9, '80～90%'], [0.9, 0.95, '90～95%'], [0.95, 1.01, '95% 以上']]);
 function bucketIdx(B, v) { for (let i = 0; i < B.length; i++) if (v >= B[i][0] && v < B[i][1]) return i; return B.length - 1; }
 /*
-  states：該範圍內字義的排程狀態（reviewStates）；logs：reviewLogs 原始紀錄（反覆遺忘判定用）
-  - 到期／逾期與未來排程：依目前排程（臺灣日期）；未來數字是「目前已排定」的數量，之後每次評價都會改變。
-  - 預估記憶保持率：FSRS（ts-fsrs）依記憶穩定度與經過時間推算「此刻仍記得」的機率，只計算已進入長期複習的字義；
+  states：該範圍內字義的排程狀態(reviewStates)；logs：reviewLogs 原始紀錄(反覆遺忘判定用)
+  - 到期／逾期與未來排程：依目前排程(臺灣日期)；未來數字是「目前已排定」的數量，之後每次評價都會改變。
+  - 預估記憶保持率：FSRS(ts-fsrs)依記憶穩定度與經過時間推算「此刻仍記得」的機率，只計算已進入長期複習的字義；
     是演算法的預測，不是保證，也不是測驗正確率。
 */
 export function srsAnalysis(states, facts, r, scope, now, { logs = [] } = {}) {
@@ -360,8 +360,8 @@ export function srsAnalysis(states, facts, r, scope, now, { logs = [] } = {}) {
 
 /* ------------------------------ 多義字與熟字僻義 ------------------------------ */
 /*
-  rare：{ pending:Set<sid>, approved:Set<sid> }（熟字僻義題庫中待審與已通過教師審查的字義）。
-  熟字僻義只採用「已通過教師審查」的字義；延伸字義不等於熟字僻義。
+  rare：{ pending:Set<sid>, approved:Set<sid> }(熟字僻義題庫中待審與已通過教師審查的字義)。
+  熟字僻義只採用「已通過教師審查」的字義；熟字僻義不等於熟字僻義。
 */
 export function polysemy(dims, level, facts, scope, { rare = null, types = [] } = {}) {
   const ents = new Map();
@@ -398,7 +398,7 @@ export function polysemy(dims, level, facts, scope, { rare = null, types = [] } 
     }
   });
   const polyWrongList = [...polyWrong.values()].sort((a, b) => (b.n - a.n) || (b.lastAt - a.lastAt)).map(x => ({ ...x, types: [...x.types] }));
-  /* 原題字義與延伸字義：掌握率（已熟練 ÷ 字義數）與已學習字義中的熟練比例 */
+  /* 一般字義與熟字僻義：掌握率(已熟練 ÷ 字義數)與已學習字義中的熟練比例 */
   const kind = { original: grp(), extended: grp() };
   dims.list.forEach(d => { if (!scope.mask[d.i]) return; const v = level(d.sid) || 0; const k = kind[d.kind]; k.senses++; if (v === 4) k.mastered++; if (v > 0) k.learned++; if (v === 1 || v === 2) k.weak++; });
   Object.values(kind).forEach(x => { x.masteryRate = pct(x.mastered, x.senses); x.learnedMastery = pct(x.mastered, x.learned); });
@@ -411,7 +411,7 @@ export function polysemy(dims, level, facts, scope, { rare = null, types = [] } 
     r.masteryRate = pct(r.mastered, r.senses);
     rareOut = { approved: ap, pending: pend.length, stats: r };
   }
-  /* 專屬多義字練習清單：部分字義已熟悉但其他字義仍弱的字義＋多義字測驗答錯的字義（去重，依詞條排列） */
+  /* 專屬多義字練習清單：部分字義已熟悉但其他字義仍弱的字義＋多義字測驗答錯的字義(去重，依詞條排列) */
   const practice = [];
   const seen = new Set();
   const push = sid => { if (!seen.has(sid)) { seen.add(sid); practice.push(sid); } };

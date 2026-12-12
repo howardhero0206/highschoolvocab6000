@@ -1,11 +1,12 @@
 /* ==========================================================================
-   智慧複習的本輪進度（Phase 4）
-   - 主要：localStorage `gsatVocabLab.srs.session.v1`（每次操作後同步寫入，關閉網頁也不會遺失）
+   智慧複習的本輪進度(Phase 4)
+   - 主要：localStorage `vocab6000Lab.srs.session.v1`(每次操作後同步寫入，關閉網頁也不會遺失)
    - 備援：IndexedDB `meta` 資料表，鍵 `srsSession`；啟動時取 updatedAt 較新的一份
    - 內容：本輪範圍、卡片順序、目前位置、已完成與未完成卡片、各卡評價、開始時間、最近操作時間、有效學習時間、復原堆疊
    - 多分頁：進度記錄「目前操作的分頁」與心跳時間；另一個分頁要接手時需確認，原分頁會停止操作，避免互相覆蓋。
-   另存考前衝刺計畫：localStorage `gsatVocabLab.srs.sprint.v1`。
+   另存考前衝刺計畫：localStorage `vocab6000Lab.srs.sprint.v1`。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from '../ids.js';
 import { getDB, lsGet, lsSet, LS_PREFIX } from '../store.js';
 
 export const LS_SRS_SESSION = LS_PREFIX + 'srs.session.v1';
@@ -20,7 +21,7 @@ export const TAB_ID = 'T' + Math.random().toString(36).slice(2, 10);
 const KINDS = ['today', 'list', 'custom', 'sprint', 'retry', 'plan']; // Phase 6：plan＝由學習計畫的任務開始
 const RESULT_KEYS = ['again', 'hard', 'good', 'easy', 'skip'];
 const QUEUES = ['new', 'learning', 'review', 'relearning'];
-const SID_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
+const SID_RE = SENSE_RE;
 
 function validCard(c) {
   return c && typeof c.u === 'string' && typeof c.sid === 'string' && SID_RE.test(c.sid) && typeof c.eid === 'string' && QUEUES.includes(c.q);
@@ -105,7 +106,7 @@ export async function load() {
 }
 export function peek() { return sanitizeSession(lsGet(LS_SRS_SESSION, null)); }
 
-/* 寫入前確認沒有被其他分頁接手；回傳 false 表示其他分頁正在操作這一輪（不覆蓋） */
+/* 寫入前確認沒有被其他分頁接手；回傳 false 表示其他分頁正在操作這一輪(不覆蓋) */
 export function save(s, opts = {}) {
   if (!s) return false;
   const disk = sanitizeSession(lsGet(LS_SRS_SESSION, null));

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   錯題本（Phase 5，整合在「我的單字本」：#/my?tab=errors）
-   - 以字義（senseId）為單位：同一個字的其他字義各自獨立，不會互相影響。
-   - 由測驗作答結果（quizResults）即時計算，備份合併後不會重複累加。
+   錯題本(Phase 5，整合在「我的單字本」：#/my?tab=errors)
+   - 以字義(senseId)為單位：同一個字的其他字義各自獨立，不會互相影響。
+   - 由測驗作答結果(quizResults)即時計算，備份合併後不會重複累加。
    - 「已改善」只是標記：作答歷史全部保留；之後再答錯會自動回到「待加強」。
-   - 錯誤原因：系統只在規則可靠時自動標記（詞性、多重字義、拼字、詞形），其他由妳自己勾選。
+   - 錯誤原因：系統只在規則可靠時自動標記(詞性、多重字義、拼字、詞形)，其他由妳自己勾選。
    ========================================================================== */
 import * as store from '../store.js';
 import * as qstore from '../quiz/qstore.js';
@@ -20,7 +20,7 @@ const PAGE = 40;
 const SORTS = [['recent', '最近答錯'], ['count', '答錯次數'], ['first', '首次答錯'], ['alpha', '字母順序']];
 
 export function myTabsHTML(active) {
-  /* Phase 8：加入單字本、筆記、標籤（list＝單字本內頁，歸在「單字本」分頁） */
+  /* Phase 8：加入單字本、筆記、標籤(list＝單字本內頁，歸在「單字本」分頁) */
   const cur = active === 'list' ? 'lists' : active;
   return `<nav class="rv-tabs my-tabs" aria-label="我的單字本">
     <a class="rv-tab" href="#/my" ${cur === 'fav' ? 'aria-current="page"' : ''}>${icon('star')}<span>收藏單字</span></a>
@@ -80,11 +80,11 @@ export function createErrorbookView(root) {
   function lastRetestHTML(x) {
     if (!x.afterLastWrong.length) return '<span class="muted">尚未重測</span>';
     const r = x.afterLastWrong[x.afterLastWrong.length - 1];
-    return r.outcome === 'correct' ? `<span class="ok">${icon('check', 'icon-sm')}答對（${esc(fmtTime(r.at))}）</span>` : `<span class="bad">答錯（${esc(fmtTime(r.at))}）</span>`;
+    return r.outcome === 'correct' ? `<span class="ok">${icon('check', 'icon-sm')}答對(${esc(fmtTime(r.at))})</span>` : `<span class="bad">答錯(${esc(fmtTime(r.at))})</span>`;
   }
   function wrongDetailHTML(r) {
     const sn = snapshotOf(r);
-    const ans = r.answer || '（未作答）';
+    const ans = r.answer || '(未作答)';
     if (!sn || !sn.q) return `<p>妳的答案：<strong>${esc(ans)}</strong>；正確答案：<strong>${esc(r.correctAnswer || '')}</strong></p>`;
     const qq = sn.q;
     let stem = '';
@@ -93,7 +93,7 @@ export function createErrorbookView(root) {
     const opts = qq.options && qq.options.length ? `<ol class="qz-rv-opts sm">${qq.options.map((o, i) => `<li class="${i === qq.correctIndex ? 'ok' : sn.ans && sn.ans.value === i ? 'bad' : ''}"><span class="qz-letter-badge">${LETTERS[i]}</span>${esc(o.text)}</li>`).join('')}</ol>` : '';
     return `<div class="eb-q"><p class="eb-q-meta">${esc(fmtTime(r.at))}・${esc(typeLabel(r.type))}・${r.mode === 'exam' ? '考試模式' : '練習模式'}・<a href="#/quiz?result=${encodeURIComponent(r.attemptId)}">查看那份測驗</a></p>
       <p class="eb-q-stem">${stem}</p>${opts}
-      <p>妳的答案：<strong class="bad">${esc(ans)}</strong>${r.verdict && VERDICT_LABEL[r.verdict] && r.verdict !== 'wrong' ? `（${esc(VERDICT_LABEL[r.verdict])}）` : ''}；正確答案：<strong class="ok">${esc(r.correctAnswer || '')}</strong></p></div>`;
+      <p>妳的答案：<strong class="bad">${esc(ans)}</strong>${r.verdict && VERDICT_LABEL[r.verdict] && r.verdict !== 'wrong' ? `(${esc(VERDICT_LABEL[r.verdict])})` : ''}；正確答案：<strong class="ok">${esc(r.correctAnswer || '')}</strong></p></div>`;
   }
   function itemHTML(x) {
     const open = expanded.has(x.senseId);
@@ -120,21 +120,21 @@ export function createErrorbookView(root) {
         <dl class="eb-kv">
           <div><dt>首次答錯</dt><dd>${esc(fmtTime(x.firstWrongAt))}</dd></div>
           <div><dt>最近答錯</dt><dd>${esc(fmtTime(x.lastWrongAt))}</dd></div>
-          <div><dt>累計答錯／答對</dt><dd>${x.wrong}／${x.correct}${x.unanswered ? `（其中未作答 ${x.unanswered}）` : ''}</dd></div>
+          <div><dt>累計答錯／答對</dt><dd>${x.wrong}／${x.correct}${x.unanswered ? `(其中未作答 ${x.unanswered})` : ''}</dd></div>
           <div><dt>最近重測</dt><dd>${lastRetestHTML(x)}</dd></div>
-          <div><dt>是否改善</dt><dd>${x.status === 'improved' ? `已標記改善（${esc(fmtTime(x.improvedAt))}）` : x.status === 'retested' ? '最近一次重測答對，可以標記為已改善' : '尚未改善'}</dd></div>
-          <div><dt>熟悉度</dt><dd>${esc(levelLabel(lv))}<span class="muted">（測驗不會自動改變）</span></dd></div>
+          <div><dt>是否改善</dt><dd>${x.status === 'improved' ? `已標記改善(${esc(fmtTime(x.improvedAt))})` : x.status === 'retested' ? '最近一次重測答對，可以標記為已改善' : '尚未改善'}</dd></div>
+          <div><dt>熟悉度</dt><dd>${esc(levelLabel(lv))}<span class="muted">(測驗不會自動改變)</span></dd></div>
         </dl>
         <p class="eb-sense"><strong lang="en">${esc(x.si.word)}</strong>　${esc(x.si.text)}${x.si.source ? `<span class="muted">　${esc(x.si.source)}</span>` : ''}</p>
         ${x.si.example && x.si.example.en ? `<p class="qz-ex" lang="en">${esc(x.si.example.en)}</p>${x.si.example.zh ? `<p class="qz-ex-zh">${esc(x.si.example.zh)}</p>` : ''}` : ''}
         <h3 class="eb-h">最近一次答錯</h3>
         ${wrongDetailHTML(x.lastWrong)}
-        ${x.wrongResults.length > 1 ? `<details class="eb-hist"><summary>全部作答紀錄（${x.total}）</summary><ul>${x.events.slice().reverse().map(r => `<li><span class="${r.outcome === 'correct' ? 'ok' : 'bad'}">${r.outcome === 'correct' ? '答對' : r.outcome === 'unanswered' ? '未作答' : '答錯'}</span>　${esc(fmtTime(r.at))}・${esc(typeLabel(r.type))}${r.outcome !== 'correct' && r.answer ? `・妳的答案：${esc(r.answer)}` : ''}</li>`).join('')}</ul></details>` : ''}
-        <h3 class="eb-h">錯誤原因 <span class="fc-label-note">系統可可靠判斷的原因會自動標記（無法取消）；其他請依自己的情況勾選</span></h3>
+        ${x.wrongResults.length > 1 ? `<details class="eb-hist"><summary>全部作答紀錄(${x.total})</summary><ul>${x.events.slice().reverse().map(r => `<li><span class="${r.outcome === 'correct' ? 'ok' : 'bad'}">${r.outcome === 'correct' ? '答對' : r.outcome === 'unanswered' ? '未作答' : '答錯'}</span>　${esc(fmtTime(r.at))}・${esc(typeLabel(r.type))}${r.outcome !== 'correct' && r.answer ? `・妳的答案：${esc(r.answer)}` : ''}</li>`).join('')}</ul></details>` : ''}
+        <h3 class="eb-h">錯誤原因 <span class="fc-label-note">系統可可靠判斷的原因會自動標記(無法取消)；其他請依自己的情況勾選</span></h3>
         <div class="chips">${REASONS.map(r => {
           const auto = x.autoReasons.has(r.key);
           const on = auto || x.reasons.includes(r.key);
-          return `<button type="button" class="chip" data-eb-reason="${r.key}" aria-pressed="${on}" ${auto ? 'disabled title="系統依作答內容自動判斷"' : ''}>${esc(r.label)}${auto ? '（系統）' : ''}</button>`;
+          return `<button type="button" class="chip" data-eb-reason="${r.key}" aria-pressed="${on}" ${auto ? 'disabled title="系統依作答內容自動判斷"' : ''}>${esc(r.label)}${auto ? '(系統)' : ''}</button>`;
         }).join('')}</div>
         <h3 class="eb-h"><label for="eb-note-${esc(x.senseId)}">個人筆記</label></h3>
         <textarea id="eb-note-${esc(x.senseId)}" class="input eb-note" rows="2" maxlength="2000" placeholder="寫下記憶方法、容易混淆的地方…" data-eb-note="${esc(x.senseId)}">${esc(x.note)}</textarea>
@@ -180,7 +180,7 @@ export function createErrorbookView(root) {
         <div class="stat card"><div class="stat-label">重測已答對</div><div class="stat-value">${fmtNum(cnt.retested)}</div></div>
         <div class="stat card"><div class="stat-label">已改善</div><div class="stat-value">${fmtNum(cnt.improved)}</div></div>
         <div class="eb-sum-act">
-          <button type="button" class="btn primary" data-eb-all="retest" ${cnt.active + cnt.retested ? '' : 'disabled'}>${icon('target')}錯題重測（${fmtNum(cnt.active + cnt.retested)}）</button>
+          <button type="button" class="btn primary" data-eb-all="retest" ${cnt.active + cnt.retested ? '' : 'disabled'}>${icon('target')}錯題重測(${fmtNum(cnt.active + cnt.retested)})</button>
           <a class="btn ghost" href="#/quiz?tab=weak">${icon('chart')}弱點分析</a>
         </div>
       </section>
@@ -197,10 +197,10 @@ export function createErrorbookView(root) {
         <div class="fc-field"><div class="fc-label">狀態</div><div class="chips">
           ${[['open', '待加強＋重測已答對', cnt.active + cnt.retested], ['active', '待加強', cnt.active], ['retested', '重測已答對', cnt.retested], ['improved', '已改善', cnt.improved], ['hidden', '已隱藏', cnt.hidden]].map(([k, l, n]) => `<button type="button" class="chip" data-eb-status="${k}" aria-pressed="${status === k}">${esc(l)} <span class="n">${fmtNum(n)}</span></button>`).join('')}
         </div></div>
-        <details class="eb-more-filters" ${types.length || reasons.length || years.length ? 'open' : ''}><summary>更多篩選（題型、錯誤原因、年度）</summary>
+        <details class="eb-more-filters" ${types.length || reasons.length || years.length ? 'open' : ''}><summary>更多篩選(題型、錯誤原因、年度)</summary>
           <div class="fc-field"><div class="fc-label">答錯的題型</div><div class="chips">${QUIZ_TYPES.map(t => fchip('types', t.key, t.short, types)).join('')}</div></div>
           <div class="fc-field"><div class="fc-label">錯誤原因</div><div class="chips">${REASONS.map(r => fchip('reasons', r.key, r.label, reasons)).join('')}</div></div>
-          <div class="fc-field"><div class="fc-label">學測年度</div><div class="chips">${yrs.map(yy => fchip('years', yy, `${yy}`, years)).join('')}</div></div>
+          <div class="fc-field"><div class="fc-label">官方級別</div><div class="chips">${yrs.map(yy => fchip('years', yy, `Level ${yy}`, years)).join('')}</div></div>
         </details>
       </section>
       ${selected.size ? `<div class="eb-batch card" role="region" aria-label="批次操作">
@@ -211,9 +211,9 @@ export function createErrorbookView(root) {
         <button type="button" class="btn sm" data-eb-batch="${status === 'hidden' ? 'unhide' : 'hide'}">${icon(status === 'hidden' ? 'eye' : 'x')}${status === 'hidden' ? '恢復顯示' : '從錯題本隱藏'}</button>
         <button type="button" class="btn sm ghost" data-eb-batch="clear">取消選取</button>
       </div>` : ''}
-      <div class="eb-list-head"><span>共 ${fmtNum(list.length)} 個字義</span>${list.length ? `<button type="button" class="link-btn" data-eb-batch="select-page">選取這一頁（${page.length}）</button>` : ''}</div>
+      <div class="eb-list-head"><span>共 ${fmtNum(list.length)} 個字義</span>${list.length ? `<button type="button" class="link-btn" data-eb-batch="select-page">選取這一頁(${page.length})</button>` : ''}</div>
       <div class="eb-items">${page.length ? page.map(itemHTML).join('') : `<div class="empty-state">${icon('target')}<p>${all.length ? '沒有符合條件的錯題。' : '目前沒有錯題。完成測驗後，答錯的字義會自動出現在這裡。'}</p>${all.length ? '' : `<p><a class="btn primary" href="#/quiz">${icon('target')}開始測驗</a></p>`}</div>`}</div>
-      ${list.length > shown ? `<p class="eb-more"><button type="button" class="btn" data-eb="more">顯示更多（還有 ${fmtNum(list.length - shown)} 個）</button></p>` : ''}`}
+      ${list.length > shown ? `<p class="eb-more"><button type="button" class="btn" data-eb="more">顯示更多(還有 ${fmtNum(list.length - shown)} 個)</button></p>` : ''}`}
     </div>`;
     window.scrollTo(0, y);
   }
@@ -252,10 +252,10 @@ export function createErrorbookView(root) {
       if (act === 'clear') { selected.clear(); render(); return; }
       if (act === 'select-page') { filtered(items()).slice(0, shown).forEach(x => selected.add(x.senseId)); render(); return; }
       if (!sids.length) return;
-      if (act === 'retest') retest(sids, `錯題重測（選取 ${sids.length} 個字義）`);
+      if (act === 'retest') retest(sids, `錯題重測(選取 ${sids.length} 個字義)`);
       else if (act === 'improve') { await setNote(sids, () => ({ improvedAt: Date.now() }), `已將 ${sids.length} 個字義標記為已改善`); selected.clear(); render(); }
       else if (act === 'fav') { store.change(sids.map(sid => ({ kind: 'sense', id: sid, entryId: data.senseToEntry.get(sid), fav: true })), `收藏 ${sids.length} 個錯題字義`); toast(`已收藏 ${sids.length} 個字義`); render(); }
-      else if (act === 'hide') { await setNote(sids, () => ({ hidden: true, hiddenAt: Date.now() }), `已隱藏 ${sids.length} 個字義（作答紀錄保留，再答錯會重新出現）`); selected.clear(); render(); }
+      else if (act === 'hide') { await setNote(sids, () => ({ hidden: true, hiddenAt: Date.now() }), `已隱藏 ${sids.length} 個字義(作答紀錄保留，再答錯會重新出現)`); selected.clear(); render(); }
       else if (act === 'unhide') { await setNote(sids, () => ({ hidden: false, hiddenAt: null }), `已恢復顯示 ${sids.length} 個字義`); selected.clear(); render(); }
       return;
     }
@@ -292,10 +292,10 @@ export function createErrorbookView(root) {
     if (!b) return;
     const act = b.dataset.eb;
     if (act === 'toggle') { if (expanded.has(sid)) expanded.delete(sid); else expanded.add(sid); render(); return; }
-    if (act === 'retest-one') retest([sid], '錯題重測（單一字義）');
-    else if (act === 'improve') setNote([sid], () => ({ improvedAt: Date.now() }), '已標記為已改善（作答歷史保留）');
+    if (act === 'retest-one') retest([sid], '錯題重測(單一字義)');
+    else if (act === 'improve') setNote([sid], () => ({ improvedAt: Date.now() }), '已標記為已改善(作答歷史保留)');
     else if (act === 'unimprove') setNote([sid], () => ({ improvedAt: null }), '已取消「已改善」');
-    else if (act === 'hide') setNote([sid], () => ({ hidden: true, hiddenAt: Date.now() }), '已從錯題本隱藏（作答紀錄保留，再答錯會重新出現）');
+    else if (act === 'hide') setNote([sid], () => ({ hidden: true, hiddenAt: Date.now() }), '已從錯題本隱藏(作答紀錄保留，再答錯會重新出現)');
     else if (act === 'unhide') setNote([sid], () => ({ hidden: false, hiddenAt: null }), '已恢復顯示');
     else if (act === 'fav') {
       const on = !store.isSenseFav(sid);

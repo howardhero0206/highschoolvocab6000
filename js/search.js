@@ -1,8 +1,9 @@
 /* ==========================================================================
-   篩選、搜尋、排序（純計算，不操作畫面）
+   篩選、搜尋、排序(純計算，不操作畫面)
    兩層比對：
-   - 詞條層條件：字詞類型、多義字、多詞性、歷屆重複、收藏、學習狀態、字母、單字搜尋
-   - 字義層條件：年度、大題、出處類型、字義類型（原題／延伸）、詞性、熟悉度、中文／詞性／例句／來源搜尋
+   - 詞條層條件：官方級別 (Level 1～6)、教材狀態、字詞類型、多義字、多詞性、收藏、學習狀態、字母、單字搜尋
+   - 字義層條件：字義類型 (一般／熟字僻義)、詞性、熟悉度、中文／詞性／例句搜尋
+   opts.all = true (分級字庫頁)：列出全部官方詞條，未核准詞條只能以詞頭、搜尋形式、官方詞性、級別找到。
    詞條至少有一個字義通過全部字義層條件才會列出；結果同時回報「唯一詞條數」與「符合字義數」。
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
@@ -16,18 +17,15 @@ export const SCOPES = [
   { key: 'zh',  label: '中文意思' },
   { key: 'pos', label: '詞性' },
   { key: 'ex',  label: '例句' },
-  { key: 'src', label: '學測來源' },
 ];
 
 export const SORTS = [
   { key: 'alpha',     label: '字母 A → Z' },
   { key: 'alphaDesc', label: '字母 Z → A' },
-  { key: 'yearNew',   label: '年度 新 → 舊' },
-  { key: 'yearOld',   label: '年度 舊 → 新' },
-  { key: 'question',  label: '題號（依年度、大題）' },
+  { key: 'ceec',      label: '級別 Level 1 → 6 (官方順序)' },
+  { key: 'ceecDesc',  label: '級別 Level 6 → 1 (官方順序)' },
   { key: 'levelAsc',  label: '熟悉度 低 → 高' },
   { key: 'levelDesc', label: '熟悉度 高 → 低' },
-  { key: 'freq',      label: '出現頻率 高 → 低' },
   { key: 'random',    label: '隨機排序' },
 ];
 
@@ -38,13 +36,15 @@ export function defaultState() {
     q: '',
     scopes: SCOPES.map(s => s.key),
     years: [], parts: [], origins: [], kinds: [], posGroups: [], types: [], levels: [],
+    ceecLevels: [],   // 官方級別 1～6 (詞條層)
+    content: '',      // '' | 'ready' | 'pending' (教材狀態)
     minSenses: 0, multiPos: false, repeated: false,
     fav: '',       // '' | 'fav' | 'unfav'
     learned: '',   // '' | 'learned' | 'unlearned'
     letter: '',
     sort: 'alpha',
     seed: 1,
-    tags: [],      // Phase 8：個人標籤（字義層條件；詞條的標籤套用到全部字義）
+    tags: [],      // Phase 8：個人標籤(字義層條件；詞條的標籤套用到全部字義)
     tagMode: 'any',// any＝任一標籤、all＝同時具有全部標籤
   };
 }
@@ -65,6 +65,8 @@ export function sanitizeState(s) {
     posGroups: arr(s.posGroups, x => ['n', 'v', 'adj', 'adv', 'other'].includes(x)),
     types: arr(s.types, x => TYPE_FILTERS.some(t => t.key === x)),
     levels: arr(s.levels, x => Number.isInteger(x) && x >= 0 && x <= 4),
+    ceecLevels: arr(s.ceecLevels, x => Number.isInteger(x) && x >= 1 && x <= 6),
+    content: s.content === 'ready' || s.content === 'pending' ? s.content : '',
     minSenses: SENSE_THRESHOLDS.includes(s.minSenses) ? s.minSenses : 0,
     multiPos: !!s.multiPos,
     repeated: !!s.repeated,
@@ -79,7 +81,7 @@ export function sanitizeState(s) {
 }
 
 export function activeFilterCount(s, ignoreFav) {
-  return s.years.length + s.parts.length + s.origins.length + s.kinds.length + s.posGroups.length
+  return (s.ceecLevels || []).length + (s.content ? 1 : 0) + s.years.length + s.parts.length + s.origins.length + s.kinds.length + s.posGroups.length
     + s.types.length + s.levels.length + (s.minSenses ? 1 : 0) + (s.multiPos ? 1 : 0) + (s.repeated ? 1 : 0)
     + (s.fav && !ignoreFav ? 1 : 0) + (s.learned ? 1 : 0) + (s.letter ? 1 : 0) + ((s.tags || []).length ? 1 : 0);
 }
@@ -118,9 +120,9 @@ function senseMatchesQuery(s, nq, sc, pq) {
 
 /*
   回傳 { items: [{ e, matched: Set<senseId>|null }], entryCount, senseCount }
-  matched 為 null 表示全部字義都符合（沒有字義層條件時）。
+  matched 為 null 表示全部字義都符合(沒有字義層條件時)。
   opts.forceFav：「我的單字本」頁固定只列出收藏。
-  opts.base：Phase 8 單字本（Map<entryId, Set<senseId>>）；只列出單字本中的詞條與字義。
+  opts.base：Phase 8 單字本(Map<entryId, Set<senseId>>)；只列出單字本中的詞條與字義。
 */
 export function filterAndSort(data, state, opts = {}) {
   const nq = normalizeForMatch(state.q.trim());
@@ -138,11 +140,16 @@ export function filterAndSort(data, state, opts = {}) {
   const B = opts.base || null;
   const senseFilter = !!(Y || P || O || K || G || L || TG || B);
   const fav = opts.forceFav ? 'fav' : state.fav;
+  const CL = (state.ceecLevels || []).length ? new Set(state.ceecLevels) : null;
+  const pool = opts.all && data.allEntries ? data.allEntries : data.entries;
 
   const items = [];
   let senseCount = 0;
-  for (const e of data.entries) {
+  for (const e of pool) {
     const bset = B ? B.get(e.entryId) : null;
+    if (CL && !CL.has(e.ceecLevel)) continue;
+    if (state.content === 'ready' && !(e.senses || []).length) continue;
+    if (state.content === 'pending' && (e.senses || []).length) continue;
     if (B && !bset) continue;
     if (T && !T.some(t => t.test(e))) continue;
     if (state.minSenses && (e.senses || []).length < state.minSenses) continue;
@@ -156,6 +163,13 @@ export function filterAndSort(data, state, opts = {}) {
 
     const wordHit = nq && sc.en && e._.hayWord.indexOf(nq) !== -1;
     let matched = null;
+    if (!(e.senses || []).length) {
+      // 教材建置中的官方詞條：只能以詞頭／搜尋形式 (或官方詞性) 找到，不受字義層條件影響時才列出
+      if (senseFilter) continue;
+      if (nq && !wordHit && !(sc.pos && matchPos(e.pos, pq))) continue;
+      items.push({ e, matched: null });
+      continue;
+    }
     if (senseFilter || (nq && !wordHit)) {
       matched = new Set();
       for (const s of e.senses || []) {
@@ -186,15 +200,11 @@ export function sortItems(list, sort, seed) {
   const rank = it => it.e._.alphaRank;
   switch (sort) {
     case 'alphaDesc': a.sort((x, y) => rank(y) - rank(x)); break;
-    case 'yearNew': a.sort((x, y) => (y.e._.maxYear - x.e._.maxYear) || (x.e._.orderNew - y.e._.orderNew) || cmpAlpha(x.e, y.e)); break;
-    case 'yearOld': a.sort((x, y) => (x.e._.orderOld - y.e._.orderOld) || cmpAlpha(x.e, y.e)); break;
-    case 'question': a.sort((x, y) => {
-      const p = x.e._.orderQ, q = y.e._.orderQ;
-      return (p[0] - q[0]) || (p[1] - q[1]) || (p[2] - q[2]) || (p[3] - q[3]) || cmpAlpha(x.e, y.e);
-    }); break;
+    case 'ceec': case 'question': case 'yearOld': a.sort((x, y) => (x.e._.orderOld - y.e._.orderOld)); break;
+    case 'ceecDesc': case 'yearNew': a.sort((x, y) => (y.e.ceecLevel - x.e.ceecLevel) || (x.e._.orderOld - y.e._.orderOld)); break;
     case 'levelAsc': a.sort((x, y) => (lv(x) - lv(y)) || (rank(x) - rank(y))); break;
     case 'levelDesc': a.sort((x, y) => (lv(y) - lv(x)) || (rank(x) - rank(y))); break;
-    case 'freq': a.sort((x, y) => (y.e._.freq - x.e._.freq) || (y.e._.years.length - x.e._.years.length) || (rank(x) - rank(y))); break;
+    case 'freq-unused': a.sort((x, y) => (y.e._.freq - x.e._.freq) || (y.e._.years.length - x.e._.years.length) || (rank(x) - rank(y))); break;
     case 'random': {
       const rnd = mulberry32(seed || 1);
       a.sort((x, y) => rank(x) - rank(y));

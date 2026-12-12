@@ -1,4 +1,4 @@
-/* 介面設定（主題、字體、顯示選項、檢視模式）與頁面狀態（篩選、排序、最近瀏覽）— 存於 localStorage */
+/* 介面設定(主題、字體、顯示選項、檢視模式)與頁面狀態(篩選、排序、最近瀏覽)— 存於 localStorage */
 import { lsGet, lsSet, LS_SETTINGS, LS_UI, LS_LASTVIEW } from './store.js';
 
 export const FONT_SCALES = [
@@ -19,9 +19,9 @@ export const DISPLAY_OPTIONS = [
   { key: 'showPos',      label: '詞性',         desc: '關閉後字義前的詞性改為遮罩，點擊即可顯示。' },
   { key: 'showExEn',     label: '英文例句',     desc: '關閉後英文例句會先遮住，點擊即可顯示。' },
   { key: 'showExZh',     label: '例句中文翻譯', desc: '關閉後例句的中文翻譯會先遮住，點擊即可顯示。' },
-  { key: 'showExtended', label: '延伸字義',     desc: '關閉後只顯示原題字義；每個詞條仍可個別展開延伸字義。' },
-  { key: 'showSource',   label: '學測來源',     desc: '關閉後不顯示年度、大題與題號標籤。' },
-  { key: 'showNotes',    label: '個人筆記',     desc: '妳自己寫的筆記與自訂例句（和正式字庫分開顯示）；自我測驗作答前一律不顯示。' },
+  { key: 'showExtended', label: '熟字僻義',     desc: '關閉後只顯示一般字義；每個詞條仍可個別展開熟字僻義。' },
+  { key: 'showSource',   label: '官方級別',     desc: '關閉後不顯示 Level 1～6 標籤。' },
+  { key: 'showNotes',    label: '個人筆記',     desc: '妳自己寫的筆記與自訂例句(和正式字庫分開顯示)；自我測驗作答前一律不顯示。' },
   { key: 'expandAll',    label: '展開全部',     desc: '開啟後卡片模式直接顯示全部例句，清單模式展開每個詞條的完整內容。' },
 ];
 
@@ -32,7 +32,7 @@ const DEFAULTS = {
   showWord: true, showMeaning: true, showPos: true, showExEn: true, showExZh: true,
   showExtended: true, showSource: true, expandAll: false, showNotes: true,
   motion: 'system',    // Phase 8：system＝跟隨裝置｜reduce＝減少動態效果｜full＝一般
-  homeTools: null,     // Phase 8：首頁學習功能卡片群組 open｜closed；null＝依裝置預設（手機收合、電腦展開）
+  homeTools: null,     // Phase 8：首頁學習功能卡片群組 open｜closed；null＝依裝置預設(手機收合、電腦展開)
 };
 const BOOL_KEYS = DISPLAY_OPTIONS.map(o => o.key);
 
@@ -60,7 +60,7 @@ export function setSetting(key, value) {
   if (key === 'motion') applyMotion();
   listeners.forEach(fn => fn(key, settings));
 }
-/* Phase 8：減少動態效果（跟隨裝置設定或手動開啟）；<html data-motion="reduce"> 由 CSS 關閉動畫與轉場 */
+/* Phase 8：減少動態效果(跟隨裝置設定或手動開啟)；<html data-motion="reduce"> 由 CSS 關閉動畫與轉場 */
 export function reducedMotion() {
   if (settings.motion === 'reduce') return true;
   if (settings.motion === 'full') return false;
@@ -69,7 +69,7 @@ export function reducedMotion() {
 export function applyMotion() {
   document.documentElement.setAttribute('data-motion', settings.motion === 'reduce' ? 'reduce' : settings.motion === 'full' ? 'full' : 'system');
 }
-/* Phase 8：恢復顯示設定（主題、字體、顯示選項、動態效果、首頁收合）；不會動到任何學習紀錄 */
+/* Phase 8：恢復顯示設定(主題、字體、顯示選項、動態效果、首頁收合)；不會動到任何學習紀錄 */
 export function resetDisplaySettings() {
   settings = { ...DEFAULTS, viewMode: settings.viewMode };
   lsSet(LS_SETTINGS, settings);
@@ -93,7 +93,7 @@ export function applyTheme() {
   const t = resolvedTheme();
   document.documentElement.setAttribute('data-theme', t);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#17191A' : '#F6F4EF');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#101827' : '#F1F5FA');
 }
 export function applyFontScale() {
   const f = FONT_SCALES.find(x => x.key === settings.fontScale) || FONT_SCALES[1];
@@ -105,7 +105,7 @@ if (mq) {
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
 }
 
-/* 各頁面（字庫、我的單字本）的篩選與排序狀態 */
+/* 各頁面(字庫、我的單字本)的篩選與排序狀態 */
 export function getViewState(view) {
   const all = lsGet(LS_UI, {});
   return all && typeof all === 'object' && all[view] && typeof all[view] === 'object' ? all[view] : null;
@@ -116,7 +116,7 @@ export function saveViewState(view, state) {
   lsSet(LS_UI, all);
 }
 
-/* 最近瀏覽位置（只記錄位置，不影響熟悉度） */
+/* 最近瀏覽位置(只記錄位置，不影響熟悉度) */
 export function getLastView() {
   const v = lsGet(LS_LASTVIEW, null);
   return v && typeof v === 'object' && typeof v.entryId === 'string' ? v : null;

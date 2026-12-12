@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Phase 5 自我測驗：題目與字義的顯示工具（測驗、結果、錯題本、教師審查共用）
+   Phase 5 自我測驗：題目與字義的顯示工具(測驗、結果、錯題本、教師審查共用)
    ========================================================================== */
 import { esc } from '../ui.js';
 import { TYPE_BY_KEY, SOURCE_LABEL, REVIEW_LABEL } from './types.js';
@@ -18,12 +18,12 @@ export function senseInfo(data, sid) {
     s, e, senseId: sid, entryId: e ? e.entryId : null,
     word: (s.form || (e && e.headword) || '').trim(), headword: e ? e.headword : '',
     pos: posLabelOf(s), gloss: s.gloss || s.meaning || '', text: s.text || '', kind: s.kind,
-    kindLabel: s.kind === 'original' ? '原題字義' : '延伸字義',
+    kindLabel: s.kind === 'original' ? '一般字義' : '熟字僻義',
     source: sourceText(s), year: s._ ? s._.year : s.year,
     example: s.example && (s.example.en || s.example.zh) ? s.example : null,
   };
 }
-/* 同一個詞條的其他字義（顯示「相關延伸字義」） */
+/* 同一個詞條的其他字義(顯示「相關熟字僻義」) */
 export function relatedSenses(data, sid) {
   const e = data.byId.get(data.senseToEntry.get(sid));
   if (!e) return [];
@@ -42,7 +42,7 @@ export function markSpans(text, spans, cls = 'qz-hl') {
   });
   return out + esc(t.slice(last));
 }
-/* 題幹中的空格（___）：作答前顯示底線；fill 給定時填入答案 */
+/* 題幹中的空格(___)：作答前顯示底線；fill 給定時填入答案 */
 export function blankHTML(text, fill = null, ok = null) {
   return esc(String(text || '')).replace(BLANK_RE, () => fill
     ? `<span class="qz-fill${ok === true ? ' ok' : ok === false ? ' bad' : ''}">${esc(fill)}</span>`
@@ -52,31 +52,31 @@ export function typeLabel(t) { return (TYPE_BY_KEY[t] || {}).label || t; }
 export function sourceBadge(q) {
   const src = SOURCE_LABEL[q.source] || '自動練習題';
   const rv = q.source === 'mock-authored' || q.source === 'teacher-import' || q.source === 'curated'
-    ? (REVIEW_LABEL[q.reviewStatus] || '') + (q.reviewBy === 'local' ? '（本機審查）' : '')
+    ? (REVIEW_LABEL[q.reviewStatus] || '') + (q.reviewBy === 'local' ? '(本機審查)' : '')
     : '';
   return `<span class="badge outline qz-src" title="${esc(src)}">${esc(src)}</span>${rv ? `<span class="badge ${q.reviewStatus === 'approved' ? 'accent' : ''}">${esc(rv)}</span>` : ''}`;
 }
 
-/* 選項的補充說明（結果頁、錯題本）：有字義 ID 時顯示該字詞、詞性與中文 */
+/* 選項的補充說明(結果頁、錯題本)：有字義 ID 時顯示該字詞、詞性與中文 */
 export function optionDetail(data, q, opt) {
   if (opt && opt.senseId) {
     const si = senseInfo(data, opt.senseId);
     if (si) {
-      if (q.type === 'meaning-choice' || q.type === 'listening') return `${si.word}（${si.pos || '—'}）`;
+      if (q.type === 'meaning-choice' || q.type === 'listening') return `${si.word}(${si.pos || '—'})`;
       if (q.type === 'polysemy' || q.type === 'rare-sense') return si.senseId === q.senseId ? '' : `${si.word}`;
       return `${si.pos ? si.pos + ' ' : ''}${si.gloss}`;
     }
   }
   return '';
 }
-/* 學測模擬題、介系詞題的選項：查字庫是否收錄該字（沒有可靠資料就不解釋） */
+/* 學測模擬題、介系詞題的選項：查字庫是否收錄該字(沒有可靠資料就不解釋) */
 export function lexiconGlossOf(data, word, lookups) {
   if (!lookups) return null;
   const gl = lookups.wordGlosses(word);
   return gl && gl.length ? [...new Set(gl)].slice(0, 3).join('；') : null;
 }
 
-/* 「介系詞＋關係代名詞」的正式關係詞組（for which、to whom…）：口語常用 why／where 或把介系詞放句尾，提示要說清楚 */
+/* 「介系詞＋關係代名詞」的正式關係詞組(for which、to whom…)：口語常用 why／where 或把介系詞放句尾，提示要說清楚 */
 const REL_PHRASE = /^(about|across|after|against|among|at|before|behind|beneath|beside|between|beyond|by|during|for|from|in|into|of|on|over|through|throughout|to|toward|towards|under|upon|with|within|without) (which|whom|whose)$/i;
 export function isRelativePhrase(answer) { return REL_PHRASE.test(String(answer || '').trim().replace(/\s+/g, ' ')); }
 
@@ -85,19 +85,19 @@ export function hintHTML(q) {
   const h = q.hint;
   if (!h) return '';
   if (q.type === 'cloze-typing') {
-    // 多字答案：由標準答案算出每個字的首字母與字母數（題庫的 hint.length 只記錄單字答案，舊的作答快照也適用）
+    // 多字答案：由標準答案算出每個字的首字母與字母數(題庫的 hint.length 只記錄單字答案，舊的作答快照也適用)
     const words = String(q.correctAnswer || '').trim().split(/\s+/).filter(Boolean);
     if (words.length > 1) {
       const firsts = words.map(w => `<strong class="qz-letter">${esc(w.charAt(0))}</strong>`).join('、');
       const lens = words.map(w => w.length).join('＋');
       const rel = isRelativePhrase(words.join(' ')) ? '；要填「介系詞＋關係代名詞」的正式關係詞組' : '';
-      return `<p class="qz-hint">提示：共 ${words.length} 個字，每個字的第一個字母依序是 ${firsts}（${lens} 個字母${rel}）</p>`;
+      return `<p class="qz-hint">提示：共 ${words.length} 個字，每個字的第一個字母依序是 ${firsts}(${lens} 個字母${rel})</p>`;
     }
     const len = h.length || String(q.correctAnswer || '').length;
-    return `<p class="qz-hint">提示：第一個字母是 <strong class="qz-letter">${esc(h.first)}</strong>（${len} 個字母）</p>`;
+    return `<p class="qz-hint">提示：第一個字母是 <strong class="qz-letter">${esc(h.first)}</strong>(${len} 個字母)</p>`;
   }
   const slots = Array.from({ length: h.length }, (_, i) => (i === 0 ? esc(h.first) : '_')).join(' ');
-  return `<p class="qz-hint">提示：<span class="qz-slots" aria-label="第一個字母 ${esc(h.first)}，共 ${h.length} 個字母">${slots}</span>（${h.length} 個字母）</p>`;
+  return `<p class="qz-hint">提示：<span class="qz-slots" aria-label="第一個字母 ${esc(h.first)}，共 ${h.length} 個字母">${slots}</span>(${h.length} 個字母)</p>`;
 }
 
 export function fmtDuration(ms) {

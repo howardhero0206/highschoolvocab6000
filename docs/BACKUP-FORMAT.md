@@ -1,4 +1,21 @@
-# 學習紀錄備份格式（`gsat-vocabulary-lab/progress`）
+# 學習紀錄備份格式（`vocab6000-lab/progress`）
+
+> **Vocabulary 6000 Lab 的兩站隔離 (Phase 1)**
+> 本站與 GSAT Vocabulary Lab 同在 `howardhero0206.github.io` 網域 (同源)，所有識別名稱都分開，集中定義在 `js/namespace.js`：
+>
+> | 項目 | Vocabulary 6000 Lab | GSAT Vocabulary Lab (唯讀參考) |
+> |---|---|---|
+> | IndexedDB | `vocab6000-lab` | `gsat-vocabulary-lab` |
+> | localStorage 前綴 | `vocab6000Lab.` | `gsatVocabLab.` |
+> | BroadcastChannel | `vocab6000-lab*` | `gsat-vocabulary-lab*` |
+> | Cache Storage 前綴 | `vocab6000-lab-` | `gsat-vocab-lab-` |
+> | Service Worker scope | `/highschoolvocab6000/` | `/gsatvocabulary/lab/` |
+> | manifest id | `/highschoolvocab6000/` | `./` (即 `/gsatvocabulary/lab/`) |
+> | 備份 format | `vocab6000-lab/progress` | `gsat-vocabulary-lab/progress` |
+>
+> 規則：不得使用 `localStorage.clear()`、`sessionStorage.clear()`、`indexedDB.deleteDatabase()` 刪除他站資料、未篩選前綴的 `caches.delete()`，或 unregister 其他 scope 的 Service Worker。`tests/check-isolation.mjs` 會檢查程式碼。瀏覽器的儲存配額 (`navigator.storage.estimate()`) 以整個網域計算，兩站共用。
+
+> 備份 `formatVersion` 維持 6 (與 GSAT Vocabulary Lab v8.2.2 的學習紀錄引擎相同)，但 `format` 改為 `vocab6000-lab/progress`，且字義 ID 為 `CEEC108-L{n}-{NNNN}-S{NNN}`。匯入時若 format 是 `gsat-vocabulary-lab/progress` 會直接拒絕並說明原因，不會嘗試轉換；其他格式一律拒絕。
 
 本網站的學習紀錄只存在學生自己的瀏覽器。「匯出備份」產生一個 JSON 檔，可在其他裝置或清除資料後「匯入還原」。
 本文件說明 v8.0.0 的備份格式 **formatVersion 6**，以及與舊版備份的相容規則。
@@ -6,7 +23,7 @@
 ## 1. 產生方式
 
 - 只在學生按下「匯出備份」（個人設定 → 資料與隱私、學習工具 → 匯出）時產生，下載到本機，**不會傳送到任何伺服器**。
-- 檔名：`gsat-vocab-lab-backup-YYYYMMDD-HHmm.json`（不含姓名或任何識別資料）。
+- 檔名：`vocab6000-lab-backup-YYYYMMDD-HHmm.json`（不含姓名或任何識別資料）。
 - 備份不包含字庫本身，只包含紀錄與參照（詞條 ID、字義 ID）。
 - Service Worker 不會快取備份檔（備份是瀏覽器下載，不經過網路請求）。
 
@@ -14,10 +31,10 @@
 
 | 欄位 | 版本 | 說明 |
 |---|---|---|
-| `format` | 1 | 固定 `gsat-vocabulary-lab/progress`；不是這個值就拒絕。 |
+| `format` | 1 | 固定 `vocab6000-lab/progress`；不是這個值就拒絕。 |
 | `formatVersion` | 1 | 目前 `6`。 |
 | `exportedAt` | 1 | 匯出時間（ISO 8601）。 |
-| `app` | 6 | `{ name: "GSAT Vocabulary Lab", version: "8.0.0", phase: 8 }`。 |
+| `app` | 6 | `{ name: "Vocabulary 6000 Lab", version: "8.0.0", phase: 8 }`。 |
 | `dataset` | 1 | 字庫版本（`dataVersion`、`schemaVersion`、`builtAt`）。匯入時若與目前字庫不同會提示，但仍可匯入（ID 永久穩定）。 |
 | `settings` | 1 | 顯示設定（主題、字級、顯示欄位、`showNotes`、`motion`、`homeTools` 等）。匯入時可勾選是否套用。 |
 | `counts` | 1 | 各類筆數，用來檢查檔案是否完整。 |

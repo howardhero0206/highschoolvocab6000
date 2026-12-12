@@ -1,6 +1,6 @@
 /* ==========================================================================
-   自我測驗（Phase 5）：測驗設定 → 作答（練習／考試）→ 結果；另有弱點分析、測驗紀錄、教師題庫
-   網址：#/quiz（開始測驗）、#/quiz?tab=weak|history|bank、#/quiz?result=<測驗 ID>[&view=paper]
+   自我測驗(Phase 5)：測驗設定 → 作答(練習／考試)→ 結果；另有弱點分析、測驗紀錄、教師題庫
+   網址：#/quiz(開始測驗)、#/quiz?tab=weak|history|bank、#/quiz?result=<測驗 ID>[&view=paper]
    測驗結果只寫入 quizResults 與測驗紀錄；不會修改熟悉度、單字卡紀錄或智慧複習排程。
    ========================================================================== */
 import * as store from '../store.js';
@@ -36,7 +36,7 @@ const TABS = [
 ];
 const HANDOFF_KEY = store.LS_PREFIX + 'quiz.handoff.v1';
 
-/* 其他頁面（錯題本）要求開始一份指定字義的測驗 */
+/* 其他頁面(錯題本)要求開始一份指定字義的測驗 */
 export function queueQuiz(req) {
   try { sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ ...req, at: Date.now() })); } catch (e) { /* noop */ }
   const target = '#/quiz?start=queued';
@@ -78,7 +78,7 @@ export function createQuizView(root) {
 
   /* ------------------------------ 範圍與可用題數 ------------------------------ */
   function baseFor(source, wkey) {
-    /* Phase 8：我的單字本（自訂／智慧單字本、標籤） */
+    /* Phase 8：我的單字本(自訂／智慧單字本、標籤) */
     if (source === 'wlist') { const map = wkey ? wlBase(wkey) : new Map(); let n = 0; map.forEach(v => { n += v.size; }); return { map, count: map.size, senses: n }; }
     if (source !== 'library' && source !== 'my') return { map: null, count: data.entries.length };
     const view = source === 'my' ? 'my' : 'library';
@@ -132,7 +132,7 @@ export function createQuizView(root) {
   function chip(group, value, label, on, n, extra = '', disabled = false) {
     return `<button type="button" class="chip" data-cfg="${group}" data-v="${esc(String(value))}" aria-pressed="${on}" ${disabled ? 'disabled' : ''}>${extra}${esc(label)}${n != null ? ` <span class="n">${fmtNum(n)}</span>` : ''}</button>`;
   }
-  /* Phase 8：選擇單字本（智慧單字本只列出有字義的；自訂單字本列出未封存的） */
+  /* Phase 8：選擇單字本(智慧單字本只列出有字義的；自訂單字本列出未封存的) */
   function wlistChips() {
     const counts = smartCounts();
     const smart = SMART.filter(x => counts[x.key] > 0);
@@ -172,9 +172,9 @@ export function createQuizView(root) {
     if (c.source === 'my') bits.push('我的收藏');
     if (c.source === 'list') { const l = qstore.getLists().find(x => x.id === c.listId); bits.push(l ? `清單「${l.title}」` : '複習清單'); }
     if (c.source === 'wlist') { const r = c.wlistKey ? resolveList(c.wlistKey) : null; bits.push(r ? `單字本「${r.title}」` : '我的單字本'); }
-    if (c.years.length) bits.push(c.years.map(y => `${y}`).join('／') + ' 學測');
+    if (c.years.length) bits.push(c.years.map(y => `Level ${y}`).join('／'));
     if (c.parts.length) bits.push(c.parts.map(p => (data.parts.find(x => x.code === p) || {}).label || p).join('／'));
-    if (c.kinds !== 'all') bits.push(c.kinds === 'original' ? '原題字義' : '延伸字義');
+    if (c.kinds !== 'all') bits.push(c.kinds === 'original' ? '一般字義' : '熟字僻義');
     if (c.wordTypes.length) bits.push(c.wordTypes.map(k => WORD_TYPES.find(w => w.key === k).label).join('／'));
     if (c.multiSense) bits.push('多義字');
     if (c.multiPos) bits.push('多詞性');
@@ -205,7 +205,7 @@ export function createQuizView(root) {
     </section>`;
   }
 
-  /* ------------------------------ 開始測驗（設定） ------------------------------ */
+  /* ------------------------------ 開始測驗(設定) ------------------------------ */
   function staticCounts() {
     const years = new Map(), parts = new Map(), levels = [0, 0, 0, 0, 0];
     data.entries.forEach(e => (e.senses || []).forEach(s => {
@@ -219,7 +219,7 @@ export function createQuizView(root) {
     const a = avail.byType[t.key];
     const dis = !a || !a.questions;
     const on = cfg.types.includes(t.key);
-    const reason = dis ? (UNAVAILABLE_REASON[a && a.reason] || UNAVAILABLE_REASON.none) : `${t.key === 'matching' ? `可出 ${fmtNum(a.questions)} 題（每題 4 組）` : `可出 ${fmtNum(a.questions)} 題`}`;
+    const reason = dis ? (UNAVAILABLE_REASON[a && a.reason] || UNAVAILABLE_REASON.none) : `${t.key === 'matching' ? `可出 ${fmtNum(a.questions)} 題(每題 4 組)` : `可出 ${fmtNum(a.questions)} 題`}`;
     return `<button type="button" class="fc-mode qz-type" role="${multi ? 'checkbox' : 'radio'}" data-cfg="types" data-v="${t.key}" aria-checked="${on && !dis}" ${dis ? 'aria-disabled="true"' : ''}>
       <span class="qz-type-no" aria-hidden="true">${t.no}</span><span class="fc-mode-text"><span class="t">${esc(t.label)}</span><span class="d">${esc(t.desc)}</span><span class="d qz-avail ${dis ? 'off' : ''}">${esc(reason)}</span></span></button>`;
   }
@@ -232,7 +232,7 @@ export function createQuizView(root) {
     const ps = personalSets();
     const mockTotal = bank.mockAll().length, mockOk = bank.mockPool('mixed').length;
     const pendingRare = bank.pendingAuto().filter(x => !bank.hasAuto(x.senseId, x.type)).length;
-    const modeDesc = { custom: '自己選擇一種或多種題型（第 1～13 種）。', mixed: '第 14 種：從目前範圍所有可用題型平均混合出題。', retest: '第 15 種：從錯題本出題，優先使用上次答錯的題型。', weakness: '第 16 種：依實際作答與複習紀錄找出弱點字義出題。' };
+    const modeDesc = { custom: '自己選擇一種或多種題型(第 1～13 種)。', mixed: '第 14 種：從目前範圍所有可用題型平均混合出題。', retest: '第 15 種：從錯題本出題，優先使用上次答錯的題型。', weakness: '第 16 種：依實際作答與複習紀錄找出弱點字義出題。' };
     const nb = notebookItems(ps.stats, qstore.getNotes()).filter(x => !x.hidden && x.status !== 'improved').length;
     const panel = `
       ${resumeHTML()}
@@ -250,7 +250,7 @@ export function createQuizView(root) {
             ${cfg.mode === 'custom' ? `<div class="fc-field qz-types-field"><div class="fc-label">題型 <span class="fc-label-note">可多選；數字是目前範圍可出的題數</span></div>
               <div class="fc-modes qz-types" role="group" aria-label="題型">${QUIZ_TYPES.map(t => typeCard(t, p.avail, true)).join('')}</div></div>` : `<div class="fc-field"><div class="fc-label">本次會使用的題型</div>
               <div class="chips">${p.types.length ? p.types.map(t => `<span class="badge">${esc(typeLabel(t))}</span>`).join('') : '<span class="muted">目前範圍沒有可用題型</span>'}</div></div>`}
-            ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援英文語音（Web Speech API），聽音辨義與聽音拼字暫不開放，其他題型不受影響。</p>` : ''}
+            ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援英文語音(Web Speech API)，聽音辨義與聽音拼字暫不開放，其他題型不受影響。</p>` : ''}
             <p class="fc-hint">${icon('info', 'icon-sm')}學測詞彙模擬題共 ${mockTotal} 題，已通過教師審查 ${mockOk} 題；熟字僻義題目前 ${pendingRare} 題待教師審查。未通過審查的題目不會出現在測驗中。</p>
           </section>
 
@@ -259,28 +259,28 @@ export function createQuizView(root) {
             <div class="fc-field">
               <div class="fc-label">從哪裡出題</div>
               <div class="chips">
-                ${chip('source', 'all', '歷屆學測字庫（全部）', cfg.source === 'all', data.entries.length)}
+                ${chip('source', 'all', '分級字庫(全部)', cfg.source === 'all', data.entries.length)}
                 ${chip('source', 'library', '目前字庫篩選結果', cfg.source === 'library', lib.count)}
                 ${chip('source', 'my', '我的收藏', cfg.source === 'my', my.count)}
                 ${chip('source', 'list', '測驗複習清單', cfg.source === 'list', lists.length, '', !lists.length)}
                 ${chip('source', 'wlist', '我的單字本', cfg.source === 'wlist', null)}
               </div>
-              ${cfg.source === 'library' || cfg.source === 'my' ? `<p class="fc-hint qz-flow">使用「${cfg.source === 'my' ? '我的單字本' : '歷屆學測字庫'}」頁目前的搜尋與篩選條件，再套用下方條件。<a href="#/${cfg.source === 'my' ? 'my' : 'library'}">調整篩選</a></p>` : ''}
+              ${cfg.source === 'library' || cfg.source === 'my' ? `<p class="fc-hint qz-flow">使用「${cfg.source === 'my' ? '我的單字本' : '分級字庫'}」頁目前的搜尋與篩選條件，再套用下方條件。<a href="#/${cfg.source === 'my' ? 'my' : 'library'}">調整篩選</a></p>` : ''}
               ${cfg.source === 'wlist' ? wlistChips() : ''}
               ${cfg.source === 'list' ? `<div class="chips qz-list-chips">${lists.map(l => chip('listId', l.id, `${l.title}`, cfg.listId === l.id, l.senseIds.length)).join('')}</div>${!cfg.listId ? '<p class="fc-hint">請選擇一個複習清單。</p>' : ''}` : ''}
             </div>
-            <div class="fc-field"><div class="fc-label">學測年度 <span class="fc-label-note">可多選，不選＝全部</span></div>
-              <div class="chips">${data.years.map(y => chip('years', y, `${y} 學測`, cfg.years.includes(y), sc.years.get(y) || 0)).join('')}</div></div>
-            <div class="fc-field"><div class="fc-label">大題 <span class="fc-label-note">可多選，不選＝全部</span></div>
-              <div class="chips">${data.parts.map(pp => chip('parts', pp.code, pp.label, cfg.parts.includes(pp.code), sc.parts.get(pp.code) || 0)).join('')}</div></div>
+            <div class="fc-field"><div class="fc-label">官方級別 <span class="fc-label-note">可多選，不選＝全部</span></div>
+              <div class="chips">${data.years.map(y => chip('years', y, `Level ${y}`, cfg.years.includes(y), sc.years.get(y) || 0)).join('')}</div></div>
+            ${data.parts.length ? `<div class="fc-field"><div class="fc-label">大題 <span class="fc-label-note">可多選，不選＝全部</span></div>
+              <div class="chips">${data.parts.map(pp => chip('parts', pp.code, pp.label, cfg.parts.includes(pp.code), sc.parts.get(pp.code) || 0)).join('')}</div></div>` : ''}
             <div class="fc-field"><div class="fc-label">字義範圍</div>
-              ${seg('kinds', [['original', '原題字義'], ['extended', '延伸字義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}</div>
+              ${seg('kinds', [['original', '一般字義'], ['extended', '熟字僻義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}</div>
             <div class="fc-field"><div class="fc-label">字詞類型 <span class="fc-label-note">可多選，不選＝全部；下方條件需同時符合</span></div>
               <div class="chips">
                 ${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, cfg.wordTypes.includes(w.key))).join('')}
-                ${chip('multiSense', 1, `多義字（${MULTI_SENSE_MIN} 個以上字義）`, cfg.multiSense)}
+                ${chip('multiSense', 1, `多義字(${MULTI_SENSE_MIN} 個以上字義)`, cfg.multiSense)}
                 ${chip('multiPos', 1, '多詞性字彙', cfg.multiPos)}
-                ${chip('highFreq', 1, `歷屆高頻（${HIGH_FREQ_YEARS} 個以上年度）`, cfg.highFreq)}
+                ${chip('highFreq', 1, `歷屆高頻 (對照資料建置中)`, cfg.highFreq)}
               </div></div>
             <div class="fc-field"><div class="fc-label">熟悉度 <span class="fc-label-note">依個別字義，可多選</span></div>
               <div class="chips">${LEVELS.map(l => chip('levels', l.value, l.label, cfg.levels.includes(l.value), sc.levels[l.value], `<span class="lv-dot lv-${l.value}"></span>`)).join('')}</div></div>
@@ -298,14 +298,14 @@ export function createQuizView(root) {
             <h2 class="fc-sec-title" id="qz-h-size">題數、模式與時間</h2>
             <div class="fc-field"><div class="fc-label">題數</div>
               ${seg('size', SIZES.map(s => [s, `${s} 題`]).concat([['custom', '自訂']]), cfg.size, '題數')}
-              ${cfg.size === 'custom' ? `<label class="qz-inline-field"><span>自訂題數</span><input class="input qz-num-input" type="number" min="1" max="${CUSTOM_SIZE_MAX}" step="1" value="${cfg.customSize}" data-cfg-input="customSize" inputmode="numeric"> 題（1～${CUSTOM_SIZE_MAX}）</label>` : ''}</div>
+              ${cfg.size === 'custom' ? `<label class="qz-inline-field"><span>自訂題數</span><input class="input qz-num-input" type="number" min="1" max="${CUSTOM_SIZE_MAX}" step="1" value="${cfg.customSize}" data-cfg-input="customSize" inputmode="numeric"> 題(1～${CUSTOM_SIZE_MAX})</label>` : ''}</div>
             <div class="fc-field"><div class="fc-label">作答模式</div>
-              ${seg('style', [['practice', '練習模式（即時公布答案）'], ['exam', '考試模式（交卷後公布）']], cfg.style, '作答模式')}</div>
+              ${seg('style', [['practice', '練習模式(即時公布答案)'], ['exam', '考試模式(交卷後公布)']], cfg.style, '作答模式')}</div>
             <div class="fc-field"><div class="fc-label">時間</div>
               ${seg('timing', [['none', '不限時'], ['per', '每題限時'], ['whole', '整份限時']], cfg.timing, '時間限制')}
               ${cfg.timing === 'per' ? `<div class="qz-sub-seg">${seg('perSec', PER_QUESTION_SECONDS.map(s => [s, `${s} 秒`]), cfg.perSec, '每題秒數')}</div>` : ''}
               ${cfg.timing === 'whole' ? `<div class="qz-sub-seg">${seg('wholeMin', WHOLE_MINUTES.map(m => [m, `${m} 分鐘`]), cfg.wholeMin, '整份分鐘數')}</div>` : ''}
-              <p class="fc-hint">只有在測驗畫面開啟、沒有暫停時才計時；暫停時題目會隱藏。${cfg.timing === 'per' ? '每題時間到會鎖定該題（練習模式公布答案，考試模式前往下一題）。' : cfg.timing === 'whole' ? '時間到會自動交卷。' : ''}</p></div>
+              <p class="fc-hint">只有在測驗畫面開啟、沒有暫停時才計時；暫停時題目會隱藏。${cfg.timing === 'per' ? '每題時間到會鎖定該題(練習模式公布答案，考試模式前往下一題)。' : cfg.timing === 'whole' ? '時間到會自動交卷。' : ''}</p></div>
             <div class="fc-field"><div class="fc-label">難度</div>
               ${seg('difficulty', DIFFICULTIES.map(d => [d.key, d.label]), cfg.difficulty, '難度')}
               <p class="fc-hint">${icon('info', 'icon-sm')}字庫沒有可靠的 CEFR 分級資料，自動練習題一律標示「未分級」。選擇 B1／B2／C1 時只會出「學測詞彙模擬題」，其難度為命題者預估、經教師審查，不是官方分級。</p></div>
@@ -322,8 +322,8 @@ export function createQuizView(root) {
             <div><dt>時間限制</dt><dd class="sm">${esc(timingLabel({ kind: cfg.timing, perSec: cfg.perSec, wholeSec: cfg.wholeMin * 60 }))}</dd></div>
           </dl>
           <p class="fc-sum-desc">${esc(scopeLabel(cfg))}</p>
-          ${p.n && p.n < sizeOf(cfg) ? `<p class="fc-sum-note">目前範圍最多只能出 ${fmtNum(p.cap)} 題（每個字義一題），已自動調整。</p>` : ''}
-          <button type="button" class="btn primary fc-start" data-qa="start" ${p.n && !(cfg.source === 'list' && !cfg.listId) && !(cfg.source === 'wlist' && !cfg.wlistKey) ? '' : 'disabled'}>${icon('target')}開始${cfg.style === 'exam' ? '考試' : '練習'}${p.n ? `<span class="fc-start-n">（${fmtNum(p.n)} 題）</span>` : ''}</button>
+          ${p.n && p.n < sizeOf(cfg) ? `<p class="fc-sum-note">目前範圍最多只能出 ${fmtNum(p.cap)} 題(每個字義一題)，已自動調整。</p>` : ''}
+          <button type="button" class="btn primary fc-start" data-qa="start" ${p.n && !(cfg.source === 'list' && !cfg.listId) && !(cfg.source === 'wlist' && !cfg.wlistKey) ? '' : 'disabled'}>${icon('target')}開始${cfg.style === 'exam' ? '考試' : '練習'}${p.n ? `<span class="fc-start-n">(${fmtNum(p.n)} 題)</span>` : ''}</button>
           ${p.n ? '' : `<p class="fc-sum-note">${cfg.mode === 'custom' && !p.types.length ? '所選題型在目前範圍沒有可用題目，請改選題型或放寬範圍。' : '沒有符合條件的題目，請放寬範圍。'}</p>`}
           <div class="fc-sum-links">
             <button type="button" class="link-btn" data-qa="settings">${icon('sliders', 'icon-sm')}作答與發音設定</button>
@@ -384,7 +384,7 @@ export function createQuizView(root) {
   /* ------------------------------ 開始作答 ------------------------------ */
   async function startFrom(c, plan = {}) {
     if (draft && !plan.ignoreDraft) {
-      const v = await modal({ title: '還有一份未完成的測驗', html: '<p>開始新的測驗會放棄未完成的那一份（不會留下成績）。要繼續嗎？</p>', actions: [{ label: '取消', value: null }, { label: '放棄並開始新測驗', kind: 'danger-solid', value: 'ok' }] });
+      const v = await modal({ title: '還有一份未完成的測驗', html: '<p>開始新的測驗會放棄未完成的那一份(不會留下成績)。要繼續嗎？</p>', actions: [{ label: '取消', value: null }, { label: '放棄並開始新測驗', kind: 'danger-solid', value: 'ok' }] });
       if (v !== 'ok') return;
       await qstore.clearDraft(); draft = null;
     }
@@ -398,7 +398,7 @@ export function createQuizView(root) {
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
     const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, onlyOrdered: plan.onlyOrdered });
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
-    // Phase 8.2.1：同一字義、相同例句（或同一字義的審查修訂題）不重複出題，實際題數可能比預估少；不以重複題或待審題補足
+    // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
     const want = Math.min(p.n, built.target || p.n);
     if (built.questions.length < want) toast(`本次實際出 ${fmtNum(built.questions.length)} 題：為避免同一字義或相同例句在同一次測驗重複出現，可用題目比預估的 ${fmtNum(want)} 題少。`, { duration: 6500 });
     begin(built.questions, c, { seed, label: plan.label || scopeLabel(c) });
@@ -424,7 +424,7 @@ export function createQuizView(root) {
     root.innerHTML = `<div class="view qz-view"><div class="card qz-loading" role="status">${icon('refresh')}<span>${esc(msg)}</span></div></div>`;
   }
 
-  /* 錯題重測（第 15 種）／弱點測驗（第 16 種） */
+  /* 錯題重測(第 15 種)／弱點測驗(第 16 種) */
   function retestPlan(c, senseIds) {
     const ps = personalSets();
     const ids = senseIds || [...ps.wrong];
@@ -460,18 +460,18 @@ export function createQuizView(root) {
     const wordsOf = ids => ids.slice(0, 40).map(sid => { const si = senseInfo(data, sid); return si ? `<li><span lang="en">${esc(si.word)}</span> <span class="muted">${esc(si.pos)} ${esc(si.gloss)}</span></li>` : ''; }).join('');
     frame(`<section class="card qz-sec qz-weak-hero">
         <div><h2 class="fc-sec-title">針對我的弱點出題</h2>
-          <p class="fc-hint qz-flow">依下方八個清單的實際紀錄排序（符合的清單越多、越近期答錯越優先），每個字義一題，題型優先使用上次答錯的題型。共有 <strong>${fmtNum(total)}</strong> 個弱點字義。</p></div>
+          <p class="fc-hint qz-flow">依下方八個清單的實際紀錄排序(符合的清單越多、越近期答錯越優先)，每個字義一題，題型優先使用上次答錯的題型。共有 <strong>${fmtNum(total)}</strong> 個弱點字義。</p></div>
         <div class="qz-weak-ctl">
           ${segW('weakSize', [[10, '10 題'], [20, '20 題'], [30, '30 題'], [50, '50 題']], weakSize, '題數')}
           ${segW('weakStyle', [['practice', '練習模式'], ['exam', '考試模式']], weakStyle, '作答模式')}
           <button type="button" class="btn primary" data-qa="weak-start" ${total ? '' : 'disabled'}>${icon('target')}開始弱點測驗</button>
         </div>
-        ${anyData ? '' : '<p class="notice">目前還沒有作答、複習或熟悉度紀錄，所以沒有弱點清單。完成幾次測驗或智慧複習後，這裡會依真實紀錄整理（不使用任何假資料）。</p>'}
+        ${anyData ? '' : '<p class="notice">目前還沒有作答、複習或熟悉度紀錄，所以沒有弱點清單。完成幾次測驗或智慧複習後，這裡會依真實紀錄整理(不使用任何假資料)。</p>'}
       </section>
       <div class="qz-weak-grid">${lists.map(l => `<section class="card qz-weak-card" aria-labelledby="qz-wl-${l.key}">
           <div class="qz-weak-head"><h3 class="qz-bd-title" id="qz-wl-${l.key}">${esc(l.title)}</h3><span class="qz-weak-n">${fmtNum(l.senseIds.length)}</span></div>
           <p class="fc-hint">${esc(l.rule)}</p>
-          ${l.senseIds.length ? `<details><summary>查看字義${l.senseIds.length > 40 ? '（前 40 個）' : ''}</summary><ul class="qz-wordlist">${wordsOf(l.senseIds)}</ul></details>
+          ${l.senseIds.length ? `<details><summary>查看字義${l.senseIds.length > 40 ? '(前 40 個)' : ''}</summary><ul class="qz-wordlist">${wordsOf(l.senseIds)}</ul></details>
             <button type="button" class="btn sm" data-qa="weak-list" data-k="${l.key}">${icon('target')}以這個清單出題</button>` : '<p class="muted">目前沒有符合的字義。</p>'}
         </section>`).join('')}</div>`);
   }
@@ -512,11 +512,11 @@ export function createQuizView(root) {
           <label class="qz-inline-field"><span>從</span><input class="input" type="date" value="${esc(histFilter.from)}" data-h-input="from"></label>
           <label class="qz-inline-field"><span>到</span><input class="input" type="date" value="${esc(histFilter.to)}" data-h-input="to"></label>
         </div>
-        <div class="fc-field"><div class="fc-label">學測年度</div><div class="chips">${data.years.map(y => hc('years', y, `${y}`)).join('')}</div></div>
-        <div class="fc-field"><div class="fc-label">大題</div><div class="chips">${data.parts.map(pp => hc('parts', pp.code, pp.label)).join('')}</div></div>
+        <div class="fc-field"><div class="fc-label">官方級別</div><div class="chips">${data.years.map(y => hc('years', y, `Level ${y}`)).join('')}</div></div>
+        ${data.parts.length ? `<div class="fc-field"><div class="fc-label">大題</div><div class="chips">${data.parts.map(pp => hc('parts', pp.code, pp.label)).join('')}</div></div>` : ''}
         <div class="fc-field"><div class="fc-label">題型</div><div class="chips">${QUIZ_TYPES.map(t => hc('types', t.key, t.short)).join('')}</div></div>
       </section>
-      <p class="qz-count-line">共 ${fmtNum(list.length)} 份測驗${list.length !== all.length ? `（全部 ${fmtNum(all.length)} 份）` : ''}</p>
+      <p class="qz-count-line">共 ${fmtNum(list.length)} 份測驗${list.length !== all.length ? `(全部 ${fmtNum(all.length)} 份)` : ''}</p>
       <div class="qz-hist-list">${list.length ? list.map(a => {
         const types = [...new Set(a.questions.map(q => q.type))].map(typeLabel).join('、');
         return `<article class="card qz-hist-item">
@@ -537,7 +537,7 @@ export function createQuizView(root) {
   async function deleteAttempt(id) {
     const a = qstore.getAttempt(id);
     if (!a) return;
-    const v = await modal({ title: '刪除這份測驗紀錄？', html: `<p>會一併刪除這份測驗的 ${a.questions.length} 題作答結果，錯題本的統計也會重新計算。這個動作無法復原（建議先到個人設定匯出備份）。</p>`, actions: [{ label: '取消', value: null }, { label: '刪除', kind: 'danger-solid', value: 'ok' }] });
+    const v = await modal({ title: '刪除這份測驗紀錄？', html: `<p>會一併刪除這份測驗的 ${a.questions.length} 題作答結果，錯題本的統計也會重新計算。這個動作無法復原(建議先到個人設定匯出備份)。</p>`, actions: [{ label: '取消', value: null }, { label: '刪除', kind: 'danger-solid', value: 'ok' }] });
     if (v !== 'ok') return;
     await qstore.deleteAttempt(id);
     toast('已刪除測驗紀錄');
@@ -572,9 +572,9 @@ export function createQuizView(root) {
       `<button type="button" data-qzset="${key}" data-v="${esc(String(v))}" aria-pressed="${String(qz[key]) === String(v)}">${esc(l)}</button>`).join('')}</div>`;
     d.body.innerHTML = `
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">拼字判定</h3></div>
-        ${sw('caseSensitive', '區分大小寫', '開啟後，大小寫不同會判為錯誤（例：英文專有名詞）。預設不區分。')}
-        ${sw('allowVariants', '接受英美拼法差異', '只接受經確認的英美拼法變體（例：color／colour、organize／organise），不會因為拼法「相似」就判對。')}
-        <p class="fgroup-hint">一律去除前後空白、統一引號與連字號寫法、忽略句尾標點；連字號、空白或撇號位置錯誤會判為拼字錯誤；拼字正確但詞形不對（時態、單複數）會判為「不適當詞形」。設定只套用到之後開始的測驗。</p></div>
+        ${sw('caseSensitive', '區分大小寫', '開啟後，大小寫不同會判為錯誤(例：英文專有名詞)。預設不區分。')}
+        ${sw('allowVariants', '接受英美拼法差異', '只接受經確認的英美拼法變體(例：color／colour、organize／organise)，不會因為拼法「相似」就判對。')}
+        <p class="fgroup-hint">一律去除前後空白、統一引號與連字號寫法、忽略句尾標點；連字號、空白或撇號位置錯誤會判為拼字錯誤；拼字正確但詞形不對(時態、單複數)會判為「不適當詞形」。設定只套用到之後開始的測驗。</p></div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">練習模式</h3></div>
         ${sw('instantSubmit', '點選選項後立即公布答案', '關閉時需按「確認答案」或 Enter 才會公布，可以先想清楚再確認。')}
         ${sw('showTimerDuringPractice', '不限時也顯示作答時間', '')}</div>
@@ -585,15 +585,15 @@ export function createQuizView(root) {
         <div class="fc-set-row"><span class="fc-set-label">減少動態</span>${tg('reduceMotion', [['system', '跟隨系統'], ['on', '開啟'], ['off', '關閉']], '減少動態效果')}</div>
         ${sw('focusDefault', '作答時預設進入專注模式', '隱藏側邊欄與底部導覽，只留下題目。按 Esc 可離開。')}</div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">發音與聽力題</h3></div>
-        ${speechOK ? `<p class="fgroup-hint">使用瀏覽器內建語音（免費、不連線到其他服務）。此裝置可用英文語音：美式 ${us.length} 種、英式 ${uk.length} 種。</p>
+        ${speechOK ? `<p class="fgroup-hint">使用瀏覽器內建語音(免費、不連線到其他服務)。此裝置可用英文語音：美式 ${us.length} 種、英式 ${uk.length} 種。</p>
           <div class="fc-set-row"><span class="fc-set-label">口音</span>${tg('accent', [['us', '美式'], ['uk', '英式']], '口音')}</div>
           ${list.length ? '' : `<p class="fgroup-hint warn">這個裝置沒有${qz.accent === 'uk' ? '英式' : '美式'}英文語音，播放時會改用其他英文語音。</p>`}
-          ${list.length > 1 ? `<div class="fc-set-row"><label class="fc-set-label" for="qz-voice">語音</label><select class="select" id="qz-voice" data-qzset="voiceURI"><option value="">自動選擇</option>${list.map(v => `<option value="${esc(v.voiceURI)}" ${qz.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select></div>` : ''}
+          ${list.length > 1 ? `<div class="fc-set-row"><label class="fc-set-label" for="qz-voice">語音</label><select class="select" id="qz-voice" data-qzset="voiceURI"><option value="">自動選擇</option>${list.map(v => `<option value="${esc(v.voiceURI)}" ${qz.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)}(${esc(v.lang)})</option>`).join('')}</select></div>` : ''}
           <div class="fc-set-row"><span class="fc-set-label">語速</span>${tg('rate', RATES.map(r => [r.value, r.label]), '語速')}</div>
           <div class="fc-set-row"><span class="fc-set-label">播放次數</span>${tg('playLimit', PLAY_LIMITS.map(n => [n, n ? `最多 ${n} 次` : '不限']), '聽力題播放次數上限')}</div>
           ${sw('autoPlay', '聽力題出現時自動播放一次', '自動播放也算一次播放次數。')}
           <div class="fc-set-row"><button type="button" class="btn sm" data-qzset-act="test">${icon('sound')}試聽</button></div>`
-        : `<p class="fgroup-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放（Web Speech API），聽音辨義與聽音拼字暫不開放。可改用最新版 Chrome、Edge 或 Safari。</p>`}
+        : `<p class="fgroup-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放(Web Speech API)，聽音辨義與聽音拼字暫不開放。可改用最新版 Chrome、Edge 或 Safari。</p>`}
       </div>`;
     d.foot.innerHTML = `<button type="button" class="btn primary" data-qzset-act="close">完成</button>`;
   }
@@ -652,7 +652,7 @@ export function createQuizView(root) {
   }
   function renderError() {
     root.innerHTML = `<div class="view qz-view"><header class="page-head"><h1 class="page-title">自我測驗</h1></header>
-      <div class="card error-box"><h2>題庫載入失敗</h2><p>無法讀取 <code>data/quiz/</code> 的題庫檔案（${esc(loadError.message || '')}）。請確認網路連線，或確認網站檔案已完整上傳，然後重新整理。</p>
+      <div class="card error-box"><h2>題庫載入失敗</h2><p>無法讀取 <code>data/quiz/</code> 的題庫檔案(${esc(loadError.message || '')})。請確認網路連線，或確認網站檔案已完整上傳，然後重新整理。</p>
       <p><button type="button" class="btn" data-qa="reload">${icon('refresh')}重新整理</button></p></div></div>`;
   }
 
@@ -704,7 +704,7 @@ export function createQuizView(root) {
         set('n', `${fmtNum(sum.n)}<span class="unit">題</span>`);
         set('est', sum.n ? `約 ${Math.max(1, Math.round(sum.est / 60))} 分` : '—');
         const st = root.querySelector('[data-qa="start"]');
-        if (st) { st.disabled = !sum.n; const n2 = st.querySelector('.fc-start-n'); if (n2) n2.textContent = `（${fmtNum(sum.n)} 題）`; }
+        if (st) { st.disabled = !sum.n; const n2 = st.querySelector('.fc-start-n'); if (n2) n2.textContent = `(${fmtNum(sum.n)} 題)`; }
       }, 350);
     }
     if (t.matches('[data-h-input]')) {
@@ -770,11 +770,11 @@ export function createQuizView(root) {
     if (q.start === 'queued') {
       setHash('#/quiz');
       const h = takeHandoff();
-      /* Phase 6：學習計畫的「自我測驗」任務與弱點推薦：依計畫指定的字義與題數出題（混合題型） */
+      /* Phase 6：學習計畫的「自我測驗」任務與弱點推薦：依計畫指定的字義與題數出題(混合題型) */
       if (h && h.mode === 'plan' && Array.isArray(h.senseIds) && h.senseIds.length) {
         const ids = h.senseIds.filter(sid => data.senseById.has(sid));
         const size = Math.max(1, Math.min(CUSTOM_SIZE_MAX, Number(h.size) || ids.length, ids.length));
-        /* Phase 7：學習分析的弱點測驗可指定題型（例如表現較弱的題型、多義字辨識）；未指定時維持混合題型 */
+        /* Phase 7：學習分析的弱點測驗可指定題型(例如表現較弱的題型、多義字辨識)；未指定時維持混合題型 */
         const ty = Array.isArray(h.types) ? h.types.filter(t => TYPE_BY_KEY[t] && t !== 'gsat-mock') : [];
         const c = sanitizeConfig({ ...defaultConfig(), mode: ty.length ? 'custom' : 'mixed', ...(ty.length ? { types: ty } : {}), size: 'custom', customSize: size, style: 'practice' });
         startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗' });

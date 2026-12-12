@@ -1,10 +1,10 @@
 /* ==========================================================================
-   FSRS 排程（Phase 4）：包裝本地端的 ts-fsrs 5.4.2（FSRS-6 演算法，MIT 授權）
-   - 套件檔案放在 lab/vendor/ts-fsrs-5.4.2/（原封不動，未經修改；版本與雜湊見該資料夾 README.md）。
+   FSRS 排程(Phase 4)：包裝本地端的 ts-fsrs 5.4.2(FSRS-6 演算法，MIT 授權)
+   - 套件檔案放在 lab/vendor/ts-fsrs-5.4.2/(原封不動，未經修改；版本與雜湊見該資料夾 README.md)。
      網站不連線到任何 CDN，GitHub Pages 靜態部署即可運作。
-   - 本檔只做三件事：固定參數、在「字義記憶狀態（精簡 JSON）」與 ts-fsrs 的 Card 物件之間轉換、
+   - 本檔只做三件事：固定參數、在「字義記憶狀態(精簡 JSON)」與 ts-fsrs 的 Card 物件之間轉換、
      處理時區與裝置時間異常。所有間隔與記憶穩定度都由 ts-fsrs 計算，本檔不自行計算排程。
-   - 每個字義各自一張 FSRS 卡（以 senseId 為卡片 ID），彼此不共用排程。
+   - 每個字義各自一張 FSRS 卡(以 senseId 為卡片 ID)，彼此不共用排程。
    ========================================================================== */
 import {
   fsrs, generatorParameters, createEmptyCard, Rating, State, StrategyMode, GenSeedStrategyWithCardId, FSRSVersion, default_w,
@@ -17,13 +17,13 @@ export const LIB_LICENSE = 'MIT';
 export const LIB_URL = 'https://github.com/open-spaced-repetition/ts-fsrs';
 
 /*
-  固定參數（變更任何一項都必須提高 PARAMS_ID，並說明如何重建既有排程）：
-  - w：ts-fsrs 5.4.2 內建的 FSRS-6 預設參數（21 個）
+  固定參數(變更任何一項都必須提高 PARAMS_ID，並說明如何重建既有排程)：
+  - w：ts-fsrs 5.4.2 內建的 FSRS-6 預設參數(21 個)
   - request_retention 0.9：預期在到期當天約有 90% 的機率仍記得
-  - maximum_interval 365：最長一年一定會再複習一次（學測準備期間不讓字義消失太久）
-  - enable_short_term：啟用分鐘級的學習步驟（新字義 1 分鐘、10 分鐘；忘記後 10 分鐘）
+  - maximum_interval 365：最長一年一定會再複習一次(學測準備期間不讓字義消失太久)
+  - enable_short_term：啟用分鐘級的學習步驟(新字義 1 分鐘、10 分鐘；忘記後 10 分鐘)
   - enable_fuzz：在 ±數天內微調較長的間隔，避免同一天到期的字義全部擠在一起；
-    亂數種子使用「字義 ID＋複習次數」，同一筆紀錄重算時結果完全相同（可由事件重建）。
+    亂數種子使用「字義 ID＋複習次數」，同一筆紀錄重算時結果完全相同(可由事件重建)。
 */
 export const PARAMS = Object.freeze({
   request_retention: 0.9,
@@ -34,7 +34,7 @@ export const PARAMS = Object.freeze({
   relearning_steps: ['10m'],
   w: Object.freeze([...default_w]),
 });
-export const PARAMS_ID = 'gsat-fsrs6-default-r90-max365-v1';
+export const PARAMS_ID = 'vocab6000-fsrs6-default-r90-max365-v1';
 export const ALGO_ID = `fsrs@${LIB_NAME}-${LIB_VERSION}`;
 
 /*
@@ -62,10 +62,10 @@ export function libraryInfo() {
 }
 
 /*
-  字義的記憶狀態（儲存在 reviewStates.mem，精簡且可 JSON 序列化）：
+  字義的記憶狀態(儲存在 reviewStates.mem，精簡且可 JSON 序列化)：
   { due, s, d, ed, sd, ls, reps, lapses, st, lr }
-  due＝下次複習時間（毫秒）、s＝記憶穩定度（天）、d＝難度（1～10）、ed＝上次經過天數、sd＝排定間隔（天）、
-  ls＝目前的學習步驟、reps＝FSRS 計入的複習次數、lapses＝遺忘次數、st＝狀態（0 新、1 學習中、2 複習、3 重新學習）、lr＝上次複習時間
+  due＝下次複習時間(毫秒)、s＝記憶穩定度(天)、d＝難度(1～10)、ed＝上次經過天數、sd＝排定間隔(天)、
+  ls＝目前的學習步驟、reps＝FSRS 計入的複習次數、lapses＝遺忘次數、st＝狀態(0 新、1 學習中、2 複習、3 重新學習)、lr＝上次複習時間
 */
 export function emptyMem(now) {
   return { due: now, s: 0, d: 0, ed: 0, sd: 0, ls: 0, reps: 0, lapses: 0, st: 0, lr: null };
@@ -106,7 +106,7 @@ function fromCard(c) {
   };
 }
 
-/* 裝置時間比上次複習還早（例如手動調整時間）時，以上次複習時間計算，避免得到負的間隔 */
+/* 裝置時間比上次複習還早(例如手動調整時間)時，以上次複習時間計算，避免得到負的間隔 */
 function safeNow(mem, now) {
   const t = Number(now);
   if (mem && mem.lr && t < mem.lr) return { t: mem.lr, skew: true };
@@ -134,7 +134,7 @@ export function review(mem, senseId, rating, now) {
   return { mem: next, before: mem ? { ...mem } : null, ivl: next.due - t, skew, at: t };
 }
 
-/* 目前記得的機率（0～1）；新字義回傳 null */
+/* 目前記得的機率(0～1)；新字義回傳 null */
 export function retrievability(mem, now) {
   if (!mem || mem.st === STATE.NEW || !mem.lr) return null;
   const t = Math.max(Number(now), mem.lr);

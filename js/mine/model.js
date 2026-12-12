@@ -1,16 +1,17 @@
 /* ==========================================================================
-   Phase 8 個人單字本、筆記、標籤：資料模型（純計算，不讀寫儲存空間、不操作畫面，可在 Node 中測試）
-   - 自訂單字本（wordLists）：只保存「詞條 ID／字義 ID」的參照，不複製字庫內容；同一字義可在多個單字本，
+   Phase 8 個人單字本、筆記、標籤：資料模型(純計算，不讀寫儲存空間、不操作畫面，可在 Node 中測試)
+   - 自訂單字本(wordLists)：只保存「詞條 ID／字義 ID」的參照，不複製字庫內容；同一字義可在多個單字本，
      但單字本本身沒有任何熟悉度、排程或測驗紀錄，所以不會重複計算全站學習紀錄。
-   - 刪除採「墓碑」紀錄（deleted:true＋時間戳），讓備份合併時不會把已刪除的單字本又合併回來；
+   - 刪除採「墓碑」紀錄(deleted:true＋時間戳)，讓備份合併時不會把已刪除的單字本又合併回來；
      刪除單字本、標籤或筆記都不會動到熟悉度、收藏、複習排程與測驗紀錄。
    - 筆記與自訂例句屬於學生個人內容，和正式字庫分開保存，絕不寫回 lexicon.json。
-   - 合併規則：同一個 ID（單字本、標籤、筆記目標）以 updatedAt 較新的為準，不累加。
+   - 合併規則：同一個 ID(單字本、標籤、筆記目標)以 updatedAt 較新的為準，不累加。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from '../ids.js';
 
 export const MINE_VERSION = 1;
-export const LIST_MAX = 200;            // 單字本數量上限（含封存，不含已刪除）
-export const LIST_ITEMS_MAX = 3000;     // 單一單字本項目上限（全部字義 2,616 個，足以容納整個字庫）
+export const LIST_MAX = 200;            // 單字本數量上限(含封存，不含已刪除)
+export const LIST_ITEMS_MAX = 3000;     // 單一單字本項目上限(全部字義 2,616 個，足以容納整個字庫)
 export const NAME_MAX = 40;
 export const DESC_MAX = 300;
 export const NOTE_FIELD_MAX = 2000;
@@ -19,11 +20,9 @@ export const NOTES_MAX = 5000;
 export const TAG_MAX = 60;
 export const TAG_NAME_MAX = 16;
 
-export const ENTRY_RE = /^E\d{5}$/;
-export const SENSE_RE = /^R\d{3}-\d{4}-(O|X\d+)$/;
+export { ENTRY_RE, SENSE_RE, TARGET_RE };
 export const LIST_ID_RE = /^L[A-Z0-9]{6,24}$/;
 export const TAG_ID_RE = /^T(-[a-z]{2,12}|[A-Z0-9]{6,24})$/;
-export const TARGET_RE = /^(e:E\d{5}|s:R\d{3}-\d{4}-(O|X\d+))$/;
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const str = (v, max) => (typeof v === 'string' ? v.replace(/\u0000/g, '').slice(0, max) : '');
@@ -37,7 +36,7 @@ export function parseTarget(key) {
 }
 
 /* ------------------------------ 標籤 ------------------------------ */
-/* 低飽和色盤（文字一律用一般文字色，顏色只用在色點與細邊框，任何顏色都不影響可讀性） */
+/* 低飽和色盤(文字一律用一般文字色，顏色只用在色點與細邊框，任何顏色都不影響可讀性) */
 export const TAG_COLORS = [
   { key: 'teal', label: '藍綠', value: '#3D7470' },
   { key: 'sage', label: '灰綠', value: '#7FA69E' },
@@ -49,7 +48,7 @@ export const TAG_COLORS = [
   { key: 'slate', label: '石板', value: '#6E7A80' },
 ];
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
-/* 預設標籤（學生可改名、改色、刪除；刪除後可在標籤頁「恢復預設標籤」） */
+/* 預設標籤(學生可改名、改色、刪除；刪除後可在標籤頁「恢復預設標籤」) */
 export const PRESET_TAGS = Object.freeze([
   { id: 'T-essay', name: '作文實用字彙', color: '#3D7470' },
   { id: 'T-rare', name: '熟字僻義', color: '#8A6F9E' },
@@ -75,7 +74,7 @@ export function cleanTagDef(t) {
     createdAt: num(t.createdAt) || 0, updatedAt: num(t.updatedAt) || 0, deleted: !!t.deleted,
   };
 }
-/* 目前有效的標籤：預設標籤（套用學生的修改）＋自訂標籤；排除已刪除 */
+/* 目前有效的標籤：預設標籤(套用學生的修改)＋自訂標籤；排除已刪除 */
 export function effectiveTags(defs) {
   const out = [];
   PRESET_TAGS.forEach(p => {
@@ -118,7 +117,7 @@ export function cleanList(l) {
     origin: l.origin && typeof l.origin === 'object' ? { from: str(l.origin.from, 20), note: str(l.origin.note, 120) } : null,
   };
 }
-/* 單字本的字義集合：詞條項目＝該詞條全部字義；字義項目＝該字義。回傳依加入順序排列的字義 ID（不重複） */
+/* 單字本的字義集合：詞條項目＝該詞條全部字義；字義項目＝該字義。回傳依加入順序排列的字義 ID(不重複) */
 export function listSenseIds(list, data) {
   const out = [];
   const seen = new Set();
@@ -139,7 +138,7 @@ export function baseFromSenseIds(ids, data) {
   });
   return map;
 }
-/* 加入項目：詞條已在單字本時，不再另外加入它的個別字義；加入詞條時移除同詞條的個別字義項目（避免重複） */
+/* 加入項目：詞條已在單字本時，不再另外加入它的個別字義；加入詞條時移除同詞條的個別字義項目(避免重複) */
 export function addItems(list, items, data, at) {
   const cur = list.items.slice();
   const entrySet = new Set(cur.filter(i => i.k === 'e').map(i => i.id));
@@ -217,8 +216,8 @@ export function noteText(n) {
   return [...Object.values(n.f || {}), ...(n.ex || []).flatMap(x => [x.en, x.zh])].join(' ');
 }
 
-/* ------------------------------ 合併（備份匯入、跨分頁） ------------------------------ */
-/* 以 updatedAt 較新者為準；相同時保留目前的（不重複累加） */
+/* ------------------------------ 合併(備份匯入、跨分頁) ------------------------------ */
+/* 以 updatedAt 較新者為準；相同時保留目前的(不重複累加) */
 export function mergeMap(cur, incoming) {
   const out = { ...cur };
   let changed = 0;
@@ -231,7 +230,7 @@ export function mergeMap(cur, incoming) {
   return { map: out, changed };
 }
 
-/* 匯出用（備份 formatVersion 6 的 mine 區塊） */
+/* 匯出用(備份 formatVersion 6 的 mine 區塊) */
 export function exportMine(st) {
   return {
     version: MINE_VERSION,

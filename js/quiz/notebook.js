@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Phase 5 自我測驗：錯題本、弱點分析與每日統計（純計算，不寫入任何資料）
-   一律由 quizResults（每題、每個字義一筆作答結果）重新計算，備份合併後不會重複累加。
-   錯題本以「字義（senseId）」為單位；同一個字的其他字義各自獨立。
+   Phase 5 自我測驗：錯題本、弱點分析與每日統計(純計算，不寫入任何資料)
+   一律由 quizResults(每題、每個字義一筆作答結果)重新計算，備份合併後不會重複累加。
+   錯題本以「字義(senseId)」為單位；同一個字的其他字義各自獨立。
    ========================================================================== */
 import { dayIndex } from '../srs/time.js';
 
@@ -11,12 +11,12 @@ export const WEAK_RULE = Object.freeze({
   recentDays: 7,         // 最近答錯：最近 7 天內答錯
   relapseDays: 14,       // 曾答對但近期再錯：答對過，之後在最近 14 天內又答錯
   mismatchLevel: 3,      // 熟悉度高但測驗差：熟悉度「大致熟悉」或「已熟練」
-  mismatchAccuracy: 0.6, //   且測驗正確率低於 60%（至少作答 2 次），或最近一次答錯
-  highFreqYears: 2,      // 高頻未掌握：出現在 2 個以上年度
+  mismatchAccuracy: 0.6, //   且測驗正確率低於 60%(至少作答 2 次)，或最近一次答錯
+  highFreqYears: 2,      // 高頻未掌握：出現在 2 個以上學年度
 });
 
 /*
-  依字義整理作答結果。results 需已排序（舊到新）。
+  依字義整理作答結果。results 需已排序(舊到新)。
   回傳 Map<senseId, { senseId, entryId, total, correct, wrong, unanswered, firstWrongAt, lastWrongAt, lastAt, lastOutcome,
                       wrongDays:Set, types:Map, autoReasons:Set, wrongResults:[r], lastCorrectAfterWrong, events:[r] }>
 */
@@ -46,7 +46,7 @@ export function bySense(results) {
     if (r.at >= m.lastAt) { m.lastAt = r.at; m.lastOutcome = r.outcome; }
   });
   map.forEach(m => {
-    // 最近一次答錯之後的作答（錯題重測結果）
+    // 最近一次答錯之後的作答(錯題重測結果)
     const after = m.lastWrongAt ? m.events.filter(r => r.at > m.lastWrongAt) : [];
     m.afterLastWrong = after;
     m.retestCorrect = after.length > 0 && after[after.length - 1].outcome === 'correct';
@@ -56,8 +56,8 @@ export function bySense(results) {
 }
 
 /*
-  錯題本項目（曾經答錯或未作答的字義）。notes：qstore.getNotes()
-  status：'active'（待加強）｜'retested'（最近一次重測答對，可標記已改善）｜'improved'（已標記改善）
+  錯題本項目(曾經答錯或未作答的字義)。notes：qstore.getNotes()
+  status：'active'(待加強)｜'retested'(最近一次重測答對，可標記已改善)｜'improved'(已標記改善)
 */
 export function notebookItems(stats, notes) {
   const out = [];
@@ -77,7 +77,7 @@ export function notebookItems(stats, notes) {
 }
 export const STATUS_LABEL = { active: '待加強', retested: '重測已答對', improved: '已改善' };
 
-/* 有效錯題（錯題重測的範圍）：待加強＋重測已答對（尚未標記改善），不含已隱藏 */
+/* 有效錯題(錯題重測的範圍)：待加強＋重測已答對(尚未標記改善)，不含已隱藏 */
 export function activeErrorSet(stats, notes) {
   return new Set(notebookItems(stats, notes).filter(x => !x.hidden && x.status !== 'improved').map(x => x.senseId));
 }
@@ -88,14 +88,14 @@ export function activeErrorSet(stats, notes) {
   回傳 [{ key, title, rule, senseIds:[...] }]，每個清單都只根據實際紀錄計算。
 */
 export const WEAK_LISTS = [
-  { key: 'frequent', title: '最常答錯的字義', rule: `測驗累計答錯 ${WEAK_RULE.frequentMin} 次以上（未作答也算答錯），依答錯次數排序。` },
+  { key: 'frequent', title: '最常答錯的字義', rule: `測驗累計答錯 ${WEAK_RULE.frequentMin} 次以上(未作答也算答錯)，依答錯次數排序。` },
   { key: 'recent', title: '最近答錯的字義', rule: `最近 ${WEAK_RULE.recentDays} 天內在測驗中答錯，依時間排序。` },
-  { key: 'leech', title: '反覆遺忘的字義', rule: '智慧複習的「反覆忘記」清單（依單字卡與智慧複習紀錄判斷，與測驗無關）。' },
-  { key: 'mismatch', title: '熟悉度高但測驗表現不佳', rule: `熟悉度為「大致熟悉」或「已熟練」，但測驗正確率低於 ${Math.round(WEAK_RULE.mismatchAccuracy * 100)}%（至少作答 2 次）或最近一次答錯。` },
+  { key: 'leech', title: '反覆遺忘的字義', rule: '智慧複習的「反覆忘記」清單(依單字卡與智慧複習紀錄判斷，與測驗無關)。' },
+  { key: 'mismatch', title: '熟悉度高但測驗表現不佳', rule: `熟悉度為「大致熟悉」或「已熟練」，但測驗正確率低於 ${Math.round(WEAK_RULE.mismatchAccuracy * 100)}%(至少作答 2 次)或最近一次答錯。` },
   { key: 'pos', title: '容易混淆詞性的字義', rule: '詞性辨識題答錯，或錯題本中標記為「混淆詞性」。' },
   { key: 'polysemy', title: '容易混淆多重字義的字義', rule: '答錯時選了同一個字的其他字義、多義字或熟字僻義題答錯，或錯題本中標記為「混淆多重字義」。' },
   { key: 'relapse', title: '曾答對但近期再次答錯', rule: `以前答對過，但在最近 ${WEAK_RULE.relapseDays} 天內又答錯。` },
-  { key: 'highfreq', title: '歷屆高頻但尚未掌握', rule: `出現在 ${WEAK_RULE.highFreqYears} 個以上學測年度的字詞，熟悉度為「不熟悉」「模糊印象」，或測驗最近一次答錯（尚未學習的字義不列入）。` },
+  { key: 'highfreq', title: '歷屆高頻但尚未掌握', rule: `出現在 ${WEAK_RULE.highFreqYears} 個以上官方級別的字詞，熟悉度為「不熟悉」「模糊印象」，或測驗最近一次答錯(尚未學習的字義不列入)。` },
 ];
 export function weakLists(stats, notes, ctx) {
   const now = ctx.now || Date.now();
@@ -141,7 +141,7 @@ export function weaknessRanking(lists, stats, now = Date.now()) {
   }).sort((a, b) => b.score - a.score);
 }
 
-/* ------------------------------ 每日統計（Phase 6 學習計畫預留） ------------------------------ */
+/* ------------------------------ 每日統計(Phase 6 學習計畫預留) ------------------------------ */
 /*
   回傳 Map<dayIndex, { day, questions, correct, accuracy, timeMs, attempts, retestQuestions, years:Set, types:Set }>
   attempts：qstore.allAttempts()；results：qstore.allResults()
@@ -164,7 +164,7 @@ export function dailyStats(results, attempts) {
   days.forEach(x => { x.accuracy = x.questions ? x.correct / x.questions : null; });
   return days;
 }
-/* 今日待重測的錯題數（Phase 6 每日任務用）：今天以前答錯、尚未改善、今天還沒重測的字義 */
+/* 今日待重測的錯題數(Phase 6 每日任務用)：今天以前答錯、尚未改善、今天還沒重測的字義 */
 export function retestDue(stats, notes, now = Date.now()) {
   const today = dayIndex(now);
   let n = 0;

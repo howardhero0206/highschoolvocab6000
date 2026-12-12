@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Phase 8：PWA（加入主畫面、離線使用、安全更新）
-   - 註冊 sw.js（scope './'＝只有 lab/）；不支援 Service Worker 或以 file:// 開啟時，網站照常運作、只是不能離線。
+   PWA(加入主畫面、離線使用、安全更新)
+   - 註冊 sw.js(scope './'＝只有 /highschoolvocab6000/)；不支援 Service Worker 或以 file:// 開啟時，網站照常運作、只是不能離線。
    - 更新：新版在背景下載並驗證完成後顯示提示；只有學生按「立即更新」才切換，絕不在練習中強制重新整理。
-     切換前先儲存所有進度（單字卡、智慧複習、未提交的測驗、單字本與筆記），重新載入後可從原處繼續。
+     切換前先儲存所有進度(單字卡、智慧複習、未提交的測驗、單字本與筆記)，重新載入後可從原處繼續。
      重新載入有防無限循環保護；更新失敗時繼續使用目前版本。
-   - 網路狀態：離線時顯示小標示；恢復連線時不顯示「同步」之類的訊息（本站沒有雲端同步，紀錄一直在這台裝置）。
-   - 安裝：只在瀏覽器真的支援時（beforeinstallprompt）顯示安裝按鈕；iPhone／iPad 顯示手動步驟；已安裝或從主畫面開啟時不再提示。
+   - 網路狀態：離線時顯示小標示；恢復連線時不顯示「同步」之類的訊息(本站沒有雲端同步，紀錄一直在這台裝置)。
+   - 安裝：只在瀏覽器真的支援時(beforeinstallprompt)顯示安裝按鈕；iPhone／iPad 顯示手動步驟；已安裝或從主畫面開啟時不再提示。
    - 不蒐集任何資料、不傳送任何紀錄；離線快取只包含網站本身的檔案。
    ========================================================================== */
 import { SITE } from './site.js';
+import { NS } from './namespace.js';
 import { esc, icon, toast, modal } from './ui.js';
 import { lsGet, lsSet, LS_PREFIX } from './store.js';
 import { peek as peekFlashcards, flush as flushFlashcards } from './flashcards/session.js';
@@ -18,10 +19,10 @@ import * as mine from './mine/mstore.js';
 import { flush as flushAnalytics } from './analytics/engine.js';
 
 const LS_PWA = LS_PREFIX + 'pwa.v1';           // { installedAt, lastInstallError, lastCheck, dismissedBuild }
-const SS_UPDATING = 'gsatVocabLab.pwa.updating';
-const SS_RELOADED = 'gsatVocabLab.pwa.reloadedAt';
-const SS_SNOOZE = 'gsatVocabLab.pwa.snooze';
-const CACHE_PREFIX = 'gsat-vocab-lab-';
+const SS_UPDATING = 'vocab6000Lab.pwa.updating';
+const SS_RELOADED = 'vocab6000Lab.pwa.reloadedAt';
+const SS_SNOOZE = 'vocab6000Lab.pwa.snooze';
+const CACHE_PREFIX = NS.cachePrefix;
 const BUSY_ROUTES = new Set(['flashcards', 'review', 'quiz']);
 
 let reg = null;
@@ -82,14 +83,25 @@ export async function downloadExtras(only) {
   if (!r || !r.active) throw new Error('not-ready');
   return ask(r.active, { type: 'CACHE_EXTRA', only: only || null }, 180000);
 }
+/* 依級別下載／移除分級離線檔案(只動本站目前版本的快取) */
+export async function downloadLevel(level) {
+  const r = reg || await navigator.serviceWorker.getRegistration('./');
+  if (!r || !r.active) throw new Error('not-ready');
+  return ask(r.active, { type: 'CACHE_EXTRA', level: Number(level) }, 180000);
+}
+export async function removeLevel(level) {
+  const r = reg || await navigator.serviceWorker.getRegistration('./');
+  if (!r || !r.active) throw new Error('not-ready');
+  return ask(r.active, { type: 'UNCACHE_LEVEL', level: Number(level) }, 30000);
+}
 export async function repairFiles() {
   const r = reg || await navigator.serviceWorker.getRegistration('./');
   if (!r || !r.active) throw new Error('not-ready');
   return ask(r.active, { type: 'REPAIR' }, 180000);
 }
-/* 完全重設離線功能：只移除本網站的 Service Worker 與 gsat-vocab-lab- 快取，不動任何學習紀錄 */
+/* 完全重設離線功能：只移除本網站的 Service Worker 與 vocab6000-lab- 快取，不動任何學習紀錄 */
 export function resetOffline() {
-  if (window.__gsatRepair) return window.__gsatRepair();
+  if (window.__v6kRepair) return window.__v6kRepair();
   location.reload();
   return Promise.resolve();
 }
@@ -163,11 +175,11 @@ function onControllerChange() {
     location.reload();
     return;
   }
-  /* 其他分頁已更新：這個分頁仍是舊程式，提示在方便時重新整理（不強制） */
+  /* 其他分頁已更新：這個分頁仍是舊程式，提示在方便時重新整理(不強制) */
   showUpdate(true);
 }
 
-/* 更新提示（不搶焦點；練習頁面縮成小標籤） */
+/* 更新提示(不搶焦點；練習頁面縮成小標籤) */
 let bar = null;
 function ensureBar() {
   if (bar) return bar;
@@ -222,7 +234,7 @@ function showUpdate(fromOtherTab) {
   bar.hidden = false;
 }
 function cmpVer(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; }
-/* 讀取更新內容：新版的 changelog 在新版快取中（尚未啟用），舊版程式只讀取資料、不執行新版程式 */
+/* 讀取更新內容：新版的 changelog 在新版快取中(尚未啟用)，舊版程式只讀取資料、不執行新版程式 */
 export async function whatsNew() {
   let log = null;
   try {
@@ -241,7 +253,7 @@ async function showWhatsNew() {
   await modal({
     title: '更新內容',
     html: list.length ? list.map(v => `<h3 class="my-sub">v${esc(v.version)}・${esc(v.date || '')}</h3><p>${esc(v.title || '')}</p><ul>${(v.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')
-      : '<p>目前無法讀取更新內容（可能是離線或新版尚未下載完成）。更新後可在「個人設定 → 版本更新紀錄」查看。</p>',
+      : '<p>目前無法讀取更新內容(可能是離線或新版尚未下載完成)。更新後可在「個人設定 → 版本更新紀錄」查看。</p>',
     actions: [{ label: '關閉', value: true }],
   });
 }
@@ -304,10 +316,11 @@ export async function afterBoot() {
       if (w.state === 'redundant' && !installed) { setMeta({ lastInstallError: Date.now() }); emit(); }
     });
   };
+  if (!reg) { emit(); return; }
   if (reg.installing) watch(reg.installing);
   reg.addEventListener('updatefound', () => watch(reg.installing));
   if (reg.waiting && navigator.serviceWorker.controller) readWaiting();
-  /* 定期檢查新版（只在頁面可見且有網路時；檢查失敗不影響使用） */
+  /* 定期檢查新版(只在頁面可見且有網路時；檢查失敗不影響使用) */
   const tick = () => { if (document.visibilityState === 'visible' && navigator.onLine && Date.now() - (meta().lastCheck || 0) > 30 * 60 * 1000) checkUpdate(); };
   document.addEventListener('visibilitychange', tick);
   setInterval(tick, 10 * 60 * 1000);

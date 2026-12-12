@@ -1,0 +1,849 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://howardhero0206.github.io/highschoolvocab6000/schema/vocabulary-question.schema.json",
+  "title": "Vocabulary 6000 Lab 題庫交付格式 (question batch)",
+  "description": "題庫格式 schemaVersion 1.0.1 (formatVersion 仍為 1)。13 種題型 key 沿用 GSAT Vocabulary Lab。Authored 題型 (英文例句克漏字、多義字辨識、熟字僻義、搭配詞及介系詞、學測詞彙模擬) 由 ChatGPT 逐題編寫，Howard 核准後才出題；Derived 題型 (英翻中、中翻英、英文拼字、英文例句填空、聽音辨義、聽音拼字、詞性辨識、英中配對) 由建置工具依已核准教材及已授權的組題規則 (content/quiz-rules.json) 產生，教材核准不代表組題規則及誘答自動核准。只有 review.status=approved、其字義/詞形皆已核准、且 dependsOn 記錄的教材修訂號仍為最新的題目才會出題。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "batchId",
+    "datasetId",
+    "contentBatchIds",
+    "createdBy",
+    "createdAt",
+    "questions"
+  ],
+  "properties": {
+    "format": {
+      "const": "vocab6000-lab/question-bank"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "enum": [
+        "1.0.0",
+        "1.0.1"
+      ],
+      "description": "規格版本 (選填，未填視為 1.0.0)。"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^QB-L[1-6]-\\d{3}(-R\\d{2})?$",
+      "description": "題庫批次編號，例 QB-L1-001、修訂版 QB-L1-001-R01。 題庫每批最多 500 題，同一批只包含同一官方級別；對應的教材批次核准後才能核准題目。"
+    },
+    "datasetId": {
+      "const": "ceec108-vocabulary6000"
+    },
+    "contentBatchIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^B-L[1-6]-\\d{3}(-R\\d{2})?$"
+      },
+      "description": "本批題目所依據的教材批次 (含修訂號)。教材改版後系統會標示需重審的題目。"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "entryId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}$"
+    },
+    "formId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}-F\\d{2}$"
+    },
+    "senseId": {
+      "type": "string",
+      "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}$"
+    },
+    "zhText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^（）\\n]*$",
+      "description": "中文：半形括號，不可前後空白、不可換行。"
+    },
+    "enText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s)(?!.*\\s$)(?!.*  )[^\\u3400-\\u9FFF\\uFF08\\uFF09\\n]*$"
+    },
+    "anyText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^（）\\n]*$"
+    },
+    "questionType": {
+      "type": "string",
+      "enum": [
+        "meaning-choice",
+        "word-choice",
+        "spelling",
+        "cloze-choice",
+        "cloze-typing",
+        "listening",
+        "listen-spell",
+        "pos-choice",
+        "polysemy",
+        "rare-sense",
+        "matching",
+        "preposition",
+        "gsat-mock"
+      ],
+      "description": "沿用原網站題型 key (不可改名)：英翻中、中翻英、拼字、例句克漏字、例句填空、聽音辨義、聽音拼字、詞性辨識、多義字辨識、熟字僻義、配對、搭配詞及介系詞、學測詞彙模擬。"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pending",
+            "ai-reviewed",
+            "revision-needed",
+            "approved",
+            "rejected",
+            "retired"
+          ]
+        },
+        "author": {
+          "type": "string"
+        },
+        "aiReviewedBy": {
+          "type": "string"
+        },
+        "aiReviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changeNote": {
+          "type": "string"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "field": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approvedBy",
+              "approvedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ai-reviewed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aiReviewedBy",
+              "aiReviewedAt"
+            ]
+          }
+        }
+      ],
+      "description": "三種狀態必須分開：(1) Schema 驗證通過＝工具計算結果，不寫在檔案裡；(2) AI 內容審查完成＝status ai-reviewed，需 aiReviewedBy、aiReviewedAt；(3) Howard 正式核准＝status approved，需 approvedBy、approvedAt，只能由 Howard 以核准工具寫入，ChatGPT 交付檔不得出現 approved。只有 (3) 會進入學生字庫。"
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "text"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "description": "交付時的選項代號；網站出題時會重新洗牌，學生看到的順序與代號不同。"
+        },
+        "text": {
+          "$ref": "#/$defs/anyText",
+          "description": "選項文字。英文選項為英文；中文選項為中文 (可含詞性縮寫，例：n. 事業夥伴)。"
+        },
+        "senseId": {
+          "$ref": "#/$defs/senseId",
+          "description": "選項若是本站某個字義 (英翻中、多義字辨識常見)，填其 senseId，供錯題分析。"
+        },
+        "formId": {
+          "$ref": "#/$defs/formId"
+        },
+        "rationaleZh": {
+          "$ref": "#/$defs/zhText",
+          "description": "誘答說明：這個選項為什麼錯 (正確選項可省略)。"
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "description": "選項詞性；學測詞彙模擬題四個選項必須詞性一致 (必填)。"
+        }
+      }
+    },
+    "highlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "description": "題幹中要標示的目標字 (詞性辨識、多義字辨識、熟字僻義、英翻中語境句)；系統計算位置，必須恰好出現在指定次數。",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/enText"
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionId",
+        "questionType",
+        "entryId",
+        "formId",
+        "senseId",
+        "officialLevel",
+        "cefr",
+        "questionText",
+        "options",
+        "correctAnswer",
+        "acceptedAnswers",
+        "explanation",
+        "dedupeGroup",
+        "source",
+        "review"
+      ],
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "pattern": "^Q-CEEC108-L[1-6]-\\d{4}-S\\d{3}-(MC|WC|SP|CC|CT|LI|LS|PO|PY|RS|MA|PR|GM)(D)?\\d{2}$",
+          "description": "Q-{senseId}-{題型代碼}{兩位流水號}。代碼：MC 英翻中、WC 中翻英、SP 拼字、CC 克漏字、CT 例句填空、LI 聽音辨義、LS 聽音拼字、PO 詞性、PY 多義字、RS 熟字僻義、MA 配對、PR 介系詞、GM 學測模擬。一經發布永不重用；停用請改 review.status=retired。 Derived 題在代碼後加 D (例 Q-CEEC108-L1-0002-S001-MCD01)，由 (題型、字義、詞形) 決定，重新產生題庫時不變；規則改版只更新 ruleVersion 及 review.revision，ID 不變。"
+        },
+        "questionType": {
+          "$ref": "#/$defs/questionType"
+        },
+        "entryId": {
+          "$ref": "#/$defs/entryId"
+        },
+        "formId": {
+          "$ref": "#/$defs/formId"
+        },
+        "senseId": {
+          "$ref": "#/$defs/senseId"
+        },
+        "officialLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "回填核對用，必須等於 entryId 的官方級別。"
+        },
+        "cefr": {
+          "type": "string",
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "description": "CEFR 建議難度 (教材編寫目標，非官方分級)。學測詞彙模擬題固定 B2。"
+        },
+        "questionText": {
+          "$ref": "#/$defs/anyText",
+          "description": "題幹。克漏字、例句填空、介系詞、學測模擬必須含恰好一個空格 _____ (5 個底線)。英翻中／配對／聽音題為目標詞形；中翻英／拼字為中文字義提示。 學測詞彙模擬題題幹 20～25 字 (CEFR B2)，可使用多元句型 (含分詞構句)，答案唯一且誘答合理。"
+        },
+        "highlight": {
+          "$ref": "#/$defs/highlight"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "description": "選擇題恰好 4 個選項；輸入題及配對題為空陣列。"
+        },
+        "correctAnswer": {
+          "$ref": "#/$defs/anyText",
+          "description": "選擇題必須與其中一個選項的 text 完全相同；輸入題為標準答案。"
+        },
+        "correctOptionKey": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "acceptedAnswers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/anyText"
+          },
+          "description": "可接受答案，必須明確列出並包含 correctAnswer。不得由同義群 (senseGroupId)、同義字或 searchForms 自動推導；英式/美式拼字只有在題目提示能唯一判定時才列入 (見 answerVariants)。比對時忽略大小寫及前後空白。"
+        },
+        "translation": {
+          "$ref": "#/$defs/zhText",
+          "description": "題幹 (完整句子) 的中文翻譯；句子題必填。"
+        },
+        "explanation": {
+          "$ref": "#/$defs/zhText",
+          "description": "答案解析：說明關鍵線索及正確答案的理由。"
+        },
+        "distractorSummaryZh": {
+          "$ref": "#/$defs/zhText",
+          "description": "選填：誘答設計總說明。"
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "enum": [
+            "n.",
+            "v.",
+            "vt.",
+            "vi.",
+            "adj.",
+            "adv.",
+            "prep.",
+            "conj.",
+            "pron.",
+            "art.",
+            "aux.",
+            "det."
+          ]
+        },
+        "collocationId": {
+          "type": "string",
+          "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}-C\\d{2}$",
+          "description": "介系詞題必填：所測的搭配詞。"
+        },
+        "exampleId": {
+          "type": "string",
+          "pattern": "^CEEC108-L[1-6]-\\d{4}-S\\d{3}-EX\\d{2}$",
+          "description": "題幹改寫自教材例句時填寫。"
+        },
+        "dedupeGroup": {
+          "type": "string",
+          "pattern": "^DG-[A-Z0-9][A-Z0-9-]{2,63}$",
+          "description": "去重群組：測驗同一知識點、題幹相同或幾乎相同的題目使用同一群組；同一次測驗中同群組只會出現一題，錯題重測會換用同群組的另一題。建議格式 DG-{senseId}-{知識點代碼}，例 DG-CEEC108-L1-0002-S001-MEAN。"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "authored",
+            "revised",
+            "derived"
+          ],
+          "description": "authored=ChatGPT 編寫；revised=依審查修訂；derived=建置工具由已核准教材及已授權規則組合 (只能用於 8 種 derived 題型，ChatGPT 不使用此值)。"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "revisedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "noteZh": {
+              "type": "string"
+            }
+          }
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^R-[a-z0-9-]+$",
+          "description": "Derived 題必填：產生本題的組題規則 ID (content/quiz-rules.json)。"
+        },
+        "ruleVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Derived 題必填：組題規則版本。規則改版後需重新驗證。"
+        },
+        "hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "答題提示。英文拼字、聽音拼字必須提供 firstLetter 及 letterCount，避免同義形式 (bicycle/bike) 造成誤判；同音異義字的聽音拼字題必須另填 disambiguationZh；英文例句填空存在其他合理答案時用 contextZh 或 firstLetter 限定。",
+          "properties": {
+            "firstLetter": {
+              "type": "string",
+              "pattern": "^[A-Za-z]$"
+            },
+            "letterCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
+            },
+            "partOfSpeech": {
+              "type": "string"
+            },
+            "variety": {
+              "type": "string",
+              "enum": [
+                "US",
+                "UK"
+              ],
+              "description": "要求的拼字系統 (有英美拼法差異時)。"
+            },
+            "disambiguationZh": {
+              "$ref": "#/$defs/zhText",
+              "description": "同音異義字或近義字的辨識提示。"
+            },
+            "contextZh": {
+              "$ref": "#/$defs/zhText"
+            }
+          }
+        },
+        "answerVariants": {
+          "type": "array",
+          "description": "輸入題的拼字變體判定 (英式/美式等)，逐一說明是否接受；accepted=true 的 text 必須也在 acceptedAnswers 中。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "variety",
+              "accepted"
+            ],
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/enText"
+              },
+              "variety": {
+                "type": "string",
+                "enum": [
+                  "US",
+                  "UK",
+                  "other"
+                ]
+              },
+              "accepted": {
+                "type": "boolean"
+              },
+              "reasonZh": {
+                "$ref": "#/$defs/zhText"
+              }
+            }
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "英中配對題必填：每組明確記錄 senseId 及 formId，供錯題分析及重測。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entryId",
+              "formId",
+              "senseId",
+              "en",
+              "zh"
+            ],
+            "properties": {
+              "entryId": {
+                "$ref": "#/$defs/entryId"
+              },
+              "formId": {
+                "$ref": "#/$defs/formId"
+              },
+              "senseId": {
+                "$ref": "#/$defs/senseId"
+              },
+              "en": {
+                "$ref": "#/$defs/enText"
+              },
+              "zh": {
+                "$ref": "#/$defs/zhText"
+              }
+            }
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "description": "本題引用的教材 (正解、誘答、題幹、配對) 及其修訂號。任何一項的修訂號改變時，本題自動停用並需重新驗證 (匯入工具比對)。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^CEEC108-L[1-6]-\\d{4}(-(F\\d{2}|S\\d{3}(-(EX|C)\\d{2})?))?$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "answer",
+                  "distractor",
+                  "stem",
+                  "pair"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "meaning-choice",
+                  "word-choice",
+                  "cloze-choice",
+                  "listening",
+                  "pos-choice",
+                  "polysemy",
+                  "rare-sense",
+                  "preposition",
+                  "gsat-mock"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "correctOptionKey"
+            ],
+            "properties": {
+              "options": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "spelling",
+                  "cloze-typing",
+                  "listen-spell",
+                  "matching"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "cloze-choice",
+                  "cloze-typing",
+                  "preposition",
+                  "gsat-mock"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "translation"
+            ],
+            "properties": {
+              "questionText": {
+                "pattern": "^[^_]*_____[^_]*$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "pos-choice",
+                  "polysemy",
+                  "rare-sense"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "highlight",
+              "translation"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "const": "preposition"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "collocationId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "const": "rare-sense"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "questionId": {
+                "pattern": "-RS\\d{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "derived"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "ruleId",
+              "ruleVersion",
+              "dependsOn"
+            ],
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "meaning-choice",
+                  "word-choice",
+                  "spelling",
+                  "cloze-typing",
+                  "listening",
+                  "listen-spell",
+                  "pos-choice",
+                  "matching"
+                ]
+              },
+              "questionId": {
+                "pattern": "D\\d{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "cloze-choice",
+                  "polysemy",
+                  "rare-sense",
+                  "preposition",
+                  "gsat-mock"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "authored",
+                  "revised"
+                ]
+              },
+              "questionId": {
+                "pattern": "-(CC|PY|RS|PR|GM)\\d{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "enum": [
+                  "spelling",
+                  "listen-spell"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hint"
+            ],
+            "properties": {
+              "hint": {
+                "required": [
+                  "firstLetter",
+                  "letterCount"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "const": "matching"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pairs"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "const": "gsat-mock"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "cefr": {
+                "const": "B2"
+              },
+              "options": {
+                "items": {
+                  "required": [
+                    "partOfSpeech"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

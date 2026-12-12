@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Phase 5 自我測驗：語言工具（純計算，可在 Node.js 單獨測試）
-   - 中文字義：切分字義項目、取出「實義字」、判斷兩個字義是否重疊（近義或相同）。
-   - 英文：正規化、詞族（同字根）判斷、形近字（編輯距離）、常見同音字。
+   Phase 5 自我測驗：語言工具(純計算，可在 Node.js 單獨測試)
+   - 中文字義：切分字義項目、取出「實義字」、判斷兩個字義是否重疊(近義或相同)。
+   - 英文：正規化、詞族(同字根)判斷、形近字(編輯距離)、常見同音字。
    這些規則用來「排除」可能造成多重正解的選項；程式無法完全判斷語意，限制見 docs/QUIZ-GENERATION.md。
    ========================================================================== */
 
-/* 中文字義裡常見、但不帶核心語意的字（判斷字義重疊時忽略） */
+/* 中文字義裡常見、但不帶核心語意的字(判斷字義重疊時忽略) */
 export const ZH_STOP = new Set([...'的地得之使被讓某人物事者性化度一了著個等於與和及或在對把將從向到而以其所…'] );
 const CJK = /[㐀-鿿豈-﫿]/;
 const LATIN = /[A-Za-z]/;
@@ -13,7 +13,7 @@ const LATIN = /[A-Za-z]/;
 /* 去除括號內的補充說明：「(電腦、系統)當機」→「當機」；全形、半形括號都處理 */
 export function stripParens(s) {
   let out = String(s || '');
-  for (let i = 0; i < 3; i++) out = out.replace(/[（(][^（()）]*[)）]/g, '');
+  for (let i = 0; i < 3; i++) out = out.replace(/[((][^(())]*[))]/g, '');
   return out;
 }
 
@@ -29,7 +29,7 @@ export function contentChars(gloss) {
   return set;
 }
 
-/* 字義特徵（字義項目＋實義字），以字串快取 */
+/* 字義特徵(字義項目＋實義字)，以字串快取 */
 const SIG = new Map();
 export function glossSig(g) {
   const k = String(g || '');
@@ -37,7 +37,7 @@ export function glossSig(g) {
   if (!s) { s = { items: meaningItems(k), chars: contentChars(k) }; SIG.set(k, s); }
   return s;
 }
-/* 多個字義合併成一個特徵（「是否與其中任一字義重疊」等同於與合併特徵重疊） */
+/* 多個字義合併成一個特徵(「是否與其中任一字義重疊」等同於與合併特徵重疊) */
 export function unionSig(list) {
   const items = [], chars = new Set();
   (list || []).forEach(g => { const s = glossSig(g); items.push(...s.items); s.chars.forEach(c => chars.add(c)); });
@@ -54,7 +54,7 @@ export function sigOverlap(sa, sb) {
 }
 /*
   兩個中文字義是否「重疊」：任一字義項目相同或互相包含，或有共同的實義字。
-  這是刻意保守的判斷（寧可多排除），用來避免把近義字放進同一題。
+  這是刻意保守的判斷(寧可多排除)，用來避免把近義字放進同一題。
 */
 export function zhOverlap(a, b) { return sigOverlap(glossSig(a), glossSig(b)); }
 
@@ -103,7 +103,7 @@ export function isCleanTarget(t, { allowPhrase = true } = {}) {
 }
 export function isSingleWord(t) { return isCleanTarget(t) && !/\s/.test(String(t).trim()); }
 
-/* 編輯距離（Levenshtein），上限 max 以上直接回傳 max+1 */
+/* 編輯距離(Levenshtein)，上限 max 以上直接回傳 max+1 */
 export function editDistance(a, b, max = 99) {
   a = String(a); b = String(b);
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -126,7 +126,7 @@ export function editDistance(a, b, max = 99) {
 function commonPrefix(a, b) { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; }
 
 /*
-  同一詞族（同字根衍生字，例：abuse／abusive、compete／competitive）：放在同一題會互相提示或造成混淆，不當作誘答。
+  同一詞族(同字根衍生字，例：abuse／abusive、compete／competitive)：放在同一題會互相提示或造成混淆，不當作誘答。
   規則：共同字首 ≥ 4 個字母，且至少涵蓋較短一方的 (長度−2) 個字母；或其中一方是另一方的字首。
 */
 export function sameFamily(a, b) {
@@ -146,7 +146,7 @@ export function sameFamily(a, b) {
   return false;
 }
 
-/* 形近字：長度相近、編輯距離 1～2，且不是同一詞族（例：adapt／adopt、affect／effect） */
+/* 形近字：長度相近、編輯距離 1～2，且不是同一詞族(例：adapt／adopt、affect／effect) */
 export function lookAlike(a, b) {
   const x = normEn(a), y = normEn(b);
   if (x.includes(' ') || y.includes(' ')) return false;
@@ -155,7 +155,7 @@ export function lookAlike(a, b) {
   return d >= 1 && d <= 2;
 }
 
-/* 常見同音字：聽力題中不可同時出現（聽到的聲音相同，無法分辨） */
+/* 常見同音字：聽力題中不可同時出現(聽到的聲音相同，無法分辨) */
 const HOMOPHONES = `air heir|aisle isle|allowed aloud|altar alter|ate eight|bare bear|be bee|berry bury|board bored|brake break|
 buy by bye|ceiling sealing|cell sell|cent scent sent|cereal serial|cheap cheep|chord cord|cite site sight|coarse course|complement compliment|
 council counsel|dear deer|die dye|dual duel|fair fare|feat feet|flour flower|for four|grate great|groan grown|hair hare|hall haul|heal heel|
@@ -181,7 +181,7 @@ export function homophones(a, b) {
   return !!(s && s.has(y));
 }
 
-/* 詞性群組（與字庫篩選一致）；片語另成一組 */
+/* 詞性群組(與字庫篩選一致)；片語另成一組 */
 const VERB = new Set(['v', 'vt', 'vi', 'linking-v', 'pp', 'aux']);
 export function posGroupOfToken(t) {
   const x = String(t).toLowerCase();
@@ -192,7 +192,7 @@ export function posGroupOfToken(t) {
   if (x === 'phr' || x === 'idiom') return 'phr';
   return 'other';
 }
-/* 字義的單一詞性群組；有兩種以上不同群組時回傳 null（無法確定題目要求的詞性） */
+/* 字義的單一詞性群組；有兩種以上不同群組時回傳 null(無法確定題目要求的詞性) */
 export function singlePosGroup(pos) {
   const gs = new Set((pos || []).map(posGroupOfToken));
   if (gs.size !== 1) return null;

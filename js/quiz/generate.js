@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Phase 5 自我測驗：自動練習題產生器（純計算；建置工具 tools/build_quiz_bank.mjs 與網站共用）
-   - 只使用字庫既有資料（字義、詞性、例句、中文翻譯、學測來源），不杜撰字義或例句，也不修改字庫。
+   Phase 5 自我測驗：自動練習題產生器(純計算；建置工具 tools/build_quiz_bank.mjs 與網站共用)
+   - 只使用字庫既有資料(字義、詞性、例句、中文翻譯、學測來源)，不杜撰字義或例句，也不修改字庫。
    - 每一題都經過固定規則檢查；無法可靠產生時回傳 { ok:false, reason }，由建置工具記錄略過原因。
    - 產生結果是「自動練習題」，source 為 lexicon-auto／example-auto，reviewStatus 為 auto，絕不標示為學測原題。
-   - 隨機性以字義 ID 為種子（同一份字庫每次產生的題目相同，題目 ID 永久穩定）。
+   - 隨機性以字義 ID 為種子(同一份字庫每次產生的題目相同，題目 ID 永久穩定)。
    詳細規則見 docs/QUIZ-GENERATION.md。
    ========================================================================== */
 import {
@@ -13,7 +13,7 @@ import {
 import { classifyForm, inflect, formLabel, baseOfIrregular, isIrregularVerb } from './inflect.js';
 import { makeCloze, findTarget } from '../flashcards/cloze.js';
 
-export const GENERATOR_VERSION = 'gsat-quiz-gen-1.0.0';
+export const GENERATOR_VERSION = 'vocab6000-derived-1.0.0';
 
 /* ------------------------------ 共用工具 ------------------------------ */
 export function hashStr(s) {
@@ -35,25 +35,25 @@ export function shuffle(a, rnd) {
   return a;
 }
 const coreLen = g => stripParens(g).replace(/[…\s]/g, '').length;
-const hasParen = g => /[（(]/.test(g);
+const hasParen = g => /[((]/.test(g);
 const hasEllipsis = g => /…/.test(g);
-/* 解析中的詞性括號：字庫沒有詞性的片語不顯示空括號「（）」（Phase 8.2.1） */
-const paren = t => (t ? `（${t}）` : '');
+/* 解析中的詞性括號：字庫沒有詞性的片語不顯示空括號「()」(Phase 8.2.1) */
+const paren = t => (t ? `(${t})` : '');
 
-/* 字義的詞性標示（顯示用）：沿用字庫原本寫法，例如 vt.、n.、adj.、phr. */
+/* 字義的詞性標示(顯示用)：沿用字庫原本寫法，例如 vt.、n.、adj.、phr. */
 export function posLabelOf(s) {
   if (s.posRaw) return s.posRaw.trim();
   if (s.pos && s.pos.length) return s.pos.map(p => p + '.').join('/');
   return '';
 }
-/* 學測來源文字（年度・大題・題號） */
+/* 學測來源文字(官方級別及順序) */
 export function sourceText(s) {
   const src = s._ && s._.source;
-  if (!src) return s.year ? `${s.year} 學測` : '';
-  return [`${src.year} 學測`, src.part ? src.part.label : '', src.src || ''].filter(Boolean).join('・');
+  if (!src) return s.year ? `Level ${s.year}` : '';
+  return [`Level ${src.year}`, src.part ? src.part.label : '', src.src || ''].filter(Boolean).join('・');
 }
 
-/* 介系詞／副詞小品詞（介系詞題使用） */
+/* 介系詞／副詞小品詞(介系詞題使用) */
 export const PREPS = ['about', 'across', 'after', 'against', 'along', 'among', 'around', 'at', 'away', 'back', 'by', 'down', 'for', 'from',
   'in', 'into', 'of', 'off', 'on', 'onto', 'out', 'over', 'through', 'to', 'toward', 'towards', 'under', 'up', 'upon', 'with', 'within', 'without'];
 const PREP_SET = new Set(PREPS);
@@ -70,7 +70,7 @@ const PREP_CONFUSE = {
   after: ['for', 'before', 'to', 'at', 'with'], along: ['across', 'through', 'over', 'with', 'by'], among: ['between', 'with', 'in', 'within', 'through'],
   within: ['without', 'in', 'into', 'among', 'inside'], without: ['within', 'with', 'except', 'out', 'beyond'],
 };
-/* 意思相近、常可互換的介系詞（不當作彼此的誘答，避免出現兩個可接受的答案，例：drawn into／drawn to） */
+/* 意思相近、常可互換的介系詞(不當作彼此的誘答，避免出現兩個可接受的答案，例：drawn into／drawn to) */
 const PREP_CLOSE = {
   into: ['to', 'in', 'onto', 'toward', 'towards'], onto: ['on', 'into', 'upon', 'to'], in: ['into', 'within', 'inside', 'at'], at: ['in', 'on', 'toward', 'towards'],
   on: ['upon', 'onto', 'about', 'at'], upon: ['on', 'onto'], to: ['into', 'toward', 'towards', 'onto', 'for'], toward: ['to', 'towards', 'at', 'into'],
@@ -87,16 +87,16 @@ const MODALS = new Set(['to', 'will', 'would', 'can', 'could', 'shall', 'should'
 
 /* ------------------------------ 字庫索引 ------------------------------ */
 /*
-  建立出題所需的索引（每個字義一筆 info）：
-    target：本字義的英文目標（延伸字義若有 form 以 form 為準）
-    group：單一詞性群組 n／v／adj／adv／phr（多種詞性或無法判斷時為 null）
+  建立出題所需的索引(每個字義一筆 info)：
+    target：本字義的英文目標(熟字僻義若有 form 以 form 為準)
+    group：單一詞性群組 n／v／adj／adv／phr(多種詞性或無法判斷時為 null)
     clean：中文字義可單獨當作選項
 */
 export function buildIndex(data) {
   const infos = [];
   const byTarget = new Map();     // 正規化目標 → [info]
-  const glossesOf = new Map();    // 正規化英文 → [中文字義]（含同拼法的所有字義，供「是否也是正解」檢查）
-  const attested = new Set();     // 字庫例句中出現過的所有英文字（小寫）
+  const glossesOf = new Map();    // 正規化英文 → [中文字義](含同拼法的所有字義，供「是否也是正解」檢查)
+  const attested = new Set();     // 字庫例句中出現過的所有英文字(小寫)
   const addGloss = (w, g) => { if (!g) return; const k = normEn(w); const arr = glossesOf.get(k) || []; arr.push(g); glossesOf.set(k, arr); };
   data.entries.forEach(e => {
     (e.senses || []).forEach(s => {
@@ -110,7 +110,7 @@ export function buildIndex(data) {
       if (group && group !== 'phr' && multi) group = isPhraseEntry || multi ? 'phr' : group;
       const gloss = String(s.gloss || s.meaning || '').trim();
       const clean = isCleanGloss(gloss) && !s.label && e.subtype !== 'pattern' && e.subtype !== 'contraction';
-      // 解析用的簡短字義：字義欄混有其他字的補充（如「歡樂的；social adj. …」）時改用字庫的 meaning（第一個字義）
+      // 解析用的簡短字義：字義欄混有其他字的補充(如「歡樂的；social adj. …」)時改用字庫的 meaning(第一個字義)
       const brief = clean ? gloss : (String(s.meaning || '').trim() || gloss);
       const info = {
         s, e, senseId: s.senseId, entryId: e.entryId, target, tnorm, gloss, clean, brief,
@@ -126,7 +126,7 @@ export function buildIndex(data) {
       if (s.example && s.example.en) normEn(s.example.en).split(/[^a-z'-]+/).forEach(w => { if (w) attested.add(w.replace(/^'+|'+$/g, '')); });
     });
   });
-  // 片語再細分：介系詞片語、動詞片語、其他（名詞片語等），誘答只取同一類，避免「動詞片語配名詞片語」一眼就能排除
+  // 片語再細分：介系詞片語、動詞片語、其他(名詞片語等)，誘答只取同一類，避免「動詞片語配名詞片語」一眼就能排除
   const verbs = new Set(infos.filter(x => x.single && x.group === 'v').map(x => x.tnorm));
   infos.forEach(x => {
     if (x.group !== 'phr') return;
@@ -206,7 +206,7 @@ function baseRecord(type, info, extra = {}) {
     ...extra,
   };
 }
-/* 選項：text＝顯示文字；senseId＝選項對應的字庫字義（詞性、中文字義、英文由字庫查得，供解析顯示） */
+/* 選項：text＝顯示文字；senseId＝選項對應的字庫字義(詞性、中文字義、英文由字庫查得，供解析顯示) */
 const optOfInfo = (info, text) => ({ text, senseId: info.senseId });
 
 /* ------------------------------ 1. 英翻中 ／ 6. 聽音辨義 ------------------------------ */
@@ -251,16 +251,16 @@ export function genMeaningChoice(ix, info, { listening = false, exclude = null }
   const pool = (lookA.length ? [lookA.sort((a, b) => b.score - a.score)[0]] : []).concat(rest);
   const picked = pickDistractors(pool, 3, rnd, { correctLen: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutualOk: glossMutual });
   if (!picked) return { ok: false, reason: 'no-distractors' };
-  // 多字義詞或延伸字義：附上例句作為語境，降低「字庫以外的常見字義」造成多重正解的機會
+  // 多字義詞或熟字僻義：附上例句作為語境，降低「字庫以外的常見字義」造成多重正解的機會
   const ctx = !listening && (info.kind !== 'original' || (ix.byTarget.get(info.tnorm) || []).length > 1) ? contextOf(info) : null;
   const q = baseRecord(type, info, {
-    questionText: listening ? '（播放英文發音）' : info.target,
+    questionText: listening ? '(播放英文發音)' : info.target,
     options: [optOfInfo(info, info.gloss)].concat(picked.map(c => optOfInfo(c, c.gloss))),
     correctAnswer: info.gloss,
     acceptedAnswers: [info.gloss],
     audio: listening ? info.target : null,
     context: ctx,
-    explanation: `${info.target}（${info.posLabel || POS_GROUP_LABEL[info.group]}）在本題的字義是「${info.gloss}」。`
+    explanation: `${info.target}(${info.posLabel || POS_GROUP_LABEL[info.group]})在本題的字義是「${info.gloss}」。`
       + `其他選項依序是 ${picked.map(c => `${c.target}${paren(c.posLabel)}`).join('、')} 的字義。`,
     lookAlike: picked.filter(c => lookAlike(c.target, info.target)).map(c => c.senseId),
   });
@@ -268,7 +268,7 @@ export function genMeaningChoice(ix, info, { listening = false, exclude = null }
   return { ok: true, q };
 }
 
-/* 例句語境（題幹附例句、標示目標字詞；不附中文翻譯，避免直接洩漏答案） */
+/* 例句語境(題幹附例句、標示目標字詞；不附中文翻譯，避免直接洩漏答案) */
 function contextOf(info) {
   const en = info.s.example && info.s.example.en;
   if (!en) return null;
@@ -283,7 +283,7 @@ export function genWordChoice(ix, info, { exclude = null } = {}) {
   if (!info.clean) return { ok: false, reason: 'gloss-not-clean' };
   if (!info.cleanTarget) return { ok: false, reason: 'target-not-clean' };
   if (!info.group) return { ok: false, reason: 'pos-ambiguous' };
-  // 題幹的中文字義若同時是字庫中其他字詞的字義（同義字），這些字詞不能當誘答
+  // 題幹的中文字義若同時是字庫中其他字詞的字義(同義字)，這些字詞不能當誘答
   const T = info.tnorm, tTokens = T.split(' ').length, tLen = T.length;
   const rnd = rngFor(type + info.senseId);
   const seen = new Set();
@@ -314,7 +314,7 @@ export function genWordChoice(ix, info, { exclude = null } = {}) {
     options: [optOfInfo(info, info.target)].concat(picked.map(c => optOfInfo(c, c.target))),
     correctAnswer: info.target,
     acceptedAnswers: [info.target],
-    explanation: `「${info.gloss}」（${info.posLabel || POS_GROUP_LABEL[info.group]}）對應的英文是 ${info.target}。`
+    explanation: `「${info.gloss}」(${info.posLabel || POS_GROUP_LABEL[info.group]})對應的英文是 ${info.target}。`
       + `其他選項：${picked.map(c => `${c.target}${paren([c.posLabel, c.gloss].filter(Boolean).join(' '))}`).join('、')}。`,
     lookAlike: picked.filter(c => lookAlike(c.target, info.target)).map(c => c.senseId),
   });
@@ -343,7 +343,7 @@ export function genSpelling(ix, info, { listening = false } = {}) {
     hint: listening ? null : { first: w[0], length: w.length },
     audio: listening ? w : null,
     lemma: w, group: info.group,
-    explanation: `「${info.gloss}」${paren(info.posLabel)}的英文拼法是 ${w}（${w.length} 個字母）。`,
+    explanation: `「${info.gloss}」${paren(info.posLabel)}的英文拼法是 ${w}(${w.length} 個字母)。`,
   });
   q.translation = '';
   return { ok: true, q };
@@ -357,7 +357,7 @@ function tokensOutside(sentence, spans) {
   rest += sentence.slice(i);
   return normEn(rest).split(/[^a-z'-]+/).filter(Boolean);
 }
-/* 答案的同詞族字是否出現在例句其他位置（會直接洩漏答案） */
+/* 答案的同詞族字是否出現在例句其他位置(會直接洩漏答案) */
 function leaks(sentence, spans, target) {
   const toks = tokensOutside(sentence, spans);
   const T = normEn(target).split(' ').filter(w => w.length >= 3 && !PREP_SET.has(w));
@@ -464,14 +464,14 @@ export function genClozeTyping(ix, info) {
     acceptedAnswers: [surface.replace(/’/g, "'")],
     hint: { first: words.map(w => w[0]).join(' '), words: words.length, length: words.length === 1 ? surface.length : null },
     form: tag, lemma: info.single ? info.tnorm : null, group: info.single ? info.group : 'phr',
-    explanation: `空格答案是 ${surface}（${info.target}「${info.brief || info.s.text}」${tag && tag !== 'base' ? '的' + formLabel(tag, info.group) : ''}）。`,
+    explanation: `空格答案是 ${surface}(${info.target}「${info.brief || info.s.text}」${tag && tag !== 'base' ? '的' + formLabel(tag, info.group) : ''})。`,
   });
   return { ok: true, q };
 }
 
 /* ------------------------------ 8. 詞性辨識 ------------------------------ */
 export const POS_OPTIONS = [
-  { key: 'n', text: '名詞（n.）' }, { key: 'v', text: '動詞（v.）' }, { key: 'adj', text: '形容詞（adj.）' }, { key: 'adv', text: '副詞（adv.）' },
+  { key: 'n', text: '名詞(n.)' }, { key: 'v', text: '動詞(v.)' }, { key: 'adj', text: '形容詞(adj.)' }, { key: 'adv', text: '副詞(adv.)' },
 ];
 export function genPosChoice(ix, info) {
   const type = 'pos-choice';
@@ -503,7 +503,7 @@ export function genPosChoice(ix, info) {
     acceptedAnswers: [correct.text],
     highlight: surface,
     multiPos: !!(info.e._ && info.e._.multiPos),
-    explanation: `例句中的 ${surface} 是${POS_GROUP_LABEL[info.group]}（字庫標示 ${info.posLabel}），字義為「${info.brief || info.s.text}」。`
+    explanation: `例句中的 ${surface} 是${POS_GROUP_LABEL[info.group]}(字庫標示 ${info.posLabel})，字義為「${info.brief || info.s.text}」。`
       + (info.e._ && info.e._.multiPos ? `${info.e.headword} 在字庫中有多種詞性：${(info.e.pos || []).join('、')}。` : ''),
   });
   return { ok: true, q };
@@ -519,9 +519,9 @@ export function genPolysemy(ix, info, { rare = false, exclude = null } = {}) {
   if (!f.ok) return { ok: false, reason: 'cloze-' + f.reason };
   const same = (ix.byTarget.get(info.tnorm) || []).filter(c => c.senseId !== info.senseId && c.clean && c.group);
   /*
-    同一個字的其他字義只在「詞性不同」時才可當誘答：字庫同詞性的字義常是細微差別（例：retain 記住／保留、emerge 浮現／顯露），
+    同一個字的其他字義只在「詞性不同」時才可當誘答：字庫同詞性的字義常是細微差別(例：retain 記住／保留、emerge 浮現／顯露)，
     放在一起會出現兩個合理答案。詞性不同時，例句的文法位置可以確定唯一答案。
-    其餘選項取自其他字詞的同詞性字義（且不是本字任何已知字義）。
+    其餘選項取自其他字詞的同詞性字義(且不是本字任何已知字義)。
   */
   const distinct = [];
   same.forEach(c => {
@@ -539,7 +539,7 @@ export function genPolysemy(ix, info, { rare = false, exclude = null } = {}) {
   if (distinct.length < 1) return { ok: false, reason: 'too-few-senses' };
   const rnd = rngFor(type + info.senseId);
   let chosen = rare ? [orig].concat(shuffle(distinct.filter(c => c !== orig), rnd)).slice(0, 2) : shuffle(distinct.slice(), rnd).slice(0, 2);
-  // exclude（Phase 8.2.1，只有 quality-fixes.json 指定的題目才會傳入）：不可當誘答的其他字詞
+  // exclude(Phase 8.2.1，只有 quality-fixes.json 指定的題目才會傳入)：不可當誘答的其他字詞
   const extra = shuffle(ix.infos.filter(c => c.clean && c.cleanTarget && c.group === info.group && c.pk === info.pk && c.tnorm !== info.tnorm
     && !sameFamily(c.target, info.target) && !overlapsWord(ix, c.gloss, info.target) && !(exclude && exclude.has(c.tnorm))), rnd);
   for (const c of extra) {
@@ -552,7 +552,7 @@ export function genPolysemy(ix, info, { rare = false, exclude = null } = {}) {
   if (new Set(texts).size !== 4) return { ok: false, reason: 'duplicate-options' };
   const q = baseRecord(type, info, {
     source: 'example-auto',
-    // 熟字僻義：字庫沒有字頻資料，無法自動判斷哪個字義「常見」、哪個「少見」（例：taste 的學測原題字義「喜好」反而是較少見的字義），
+    // 熟字僻義：字庫沒有字頻資料，無法自動判斷哪個字義「常見」、哪個「少見」(例：taste 的學測一般字義「喜好」反而是較少見的字義)，
     // 因此只產生候選題，必須經教師審查通過後才會出現在學生的測驗中。
     ...(rare ? { reviewStatus: 'pending', validationStatus: 'warning', reviewNote: '需由教師確認「熟字」與「僻義」的判定' } : {}),
     questionText: en,
@@ -563,13 +563,13 @@ export function genPolysemy(ix, info, { rare = false, exclude = null } = {}) {
     acceptedAnswers: [label(info)],
     sameWordOptions: chosen.filter(c => c.tnorm === info.tnorm).map(c => c.senseId),
     explanation: `例句中的 ${f.surface} 是「${info.gloss}」${paren(info.posLabel)}。`
-      + (rare && orig ? `${info.target} 的學測原題字義是「${orig.gloss}」，本題考的是延伸字義。` : '')
+      + (rare && orig ? `${info.target} 的學測一般字義是「${orig.gloss}」，本題考的是熟字僻義。` : '')
       + `其他選項中，同一個字的字義詞性與例句用法不同；其餘選項是其他字詞的字義。`,
   });
   return { ok: true, q };
 }
 
-/* ------------------------------ 11. 英文與中文配對（每個字義一筆配對資料，測驗時四組一題） ------------------------------ */
+/* ------------------------------ 11. 英文與中文配對(每個字義一筆配對資料，測驗時四組一題) ------------------------------ */
 export function genMatchingItem(ix, info) {
   if (!info.clean || !info.cleanTarget || !info.group) return { ok: false, reason: 'gloss-not-clean' };
   if (info.target.split(' ').length > 4) return { ok: false, reason: 'too-long' };
@@ -588,7 +588,7 @@ export function composeMatching(ix, items, rnd, size = 4) {
   for (const it of items) {
     const info = ix.byId.get(it.senseId);
     if (!info) continue;
-    // avoidWith（Phase 8.2，建置題庫時由 quality-fixes.json 的 matchingConflicts 加入）：字義相近、不可放在同一組的字詞
+    // avoidWith(Phase 8.2，建置題庫時由 quality-fixes.json 的 matchingConflicts 加入)：字義相近、不可放在同一組的字詞
     const avoid = it.avoidWith || [];
     const ok = chosen.every(c => c.info.entryId !== info.entryId && c.info.tnorm !== info.tnorm && !sameFamily(c.info.target, info.target)
       && !zhOverlap(c.info.gloss, info.gloss)
@@ -601,7 +601,7 @@ export function composeMatching(ix, items, rnd, size = 4) {
   const order = shuffle(chosen.map((_, i) => i), rnd);
   return {
     pairs: chosen.map(c => ({ senseId: c.info.senseId, entryId: c.info.entryId, word: c.info.target, pos: c.info.posLabel, meaning: c.info.gloss, questionId: c.it.questionId })),
-    meaningOrder: order, // 中文欄位的顯示順序（pairs 的索引）
+    meaningOrder: order, // 中文欄位的顯示順序(pairs 的索引)
   };
 }
 
@@ -628,7 +628,7 @@ export function genPreposition(ix, info) {
   while ((m = re.exec(seg)) !== null) { if (k === pi) { span = [s0 + m.index, s0 + m.index + m[0].length]; break; } k++; }
   if (!span || normEn(en.slice(span[0], span[1])) !== toks[pi]) return { ok: false, reason: 'prep-not-located' };
   const correct = toks[pi];
-  // 排除：換成該介系詞後也是字庫中的片語（可能是另一個正確說法）
+  // 排除：換成該介系詞後也是字庫中的片語(可能是另一個正確說法)
   const entryTexts = normEn((info.e.senses || []).map(s => `${s.text} ${s.form || ''}`).join(' ； ') + ' ' + info.e.headword);
   const alt = p => { const t = toks.slice(); t[pi] = p; return t.join(' '); };
   const altOk = p => {
@@ -661,8 +661,8 @@ export function genPreposition(ix, info) {
 
 /* ------------------------------ 全部題型 ------------------------------ */
 /*
-  opts（只有建置題庫時由 data/quiz/quality-fixes.json 提供）：
-    exclude：Set<正規化英文>，這一題不可使用的誘答（Phase 8.2 人工審查發現「誘答在句中也可能成立」時使用）。
+  opts(只有建置題庫時由 data/quiz/quality-fixes.json 提供)：
+    exclude：Set<正規化英文>，這一題不可使用的誘答(Phase 8.2 人工審查發現「誘答在句中也可能成立」時使用)。
   其他題目不受影響：每題的隨機種子仍是「題型＋字義 ID」，候選清單只在被指定的那一題改變。
 */
 export const GENERATORS = {
@@ -681,8 +681,8 @@ export const GENERATORS = {
 };
 
 /*
-  答案位置（A～D）平均且隨機：n 題、每題 4 個選項。
-  每個位置的次數相差最多 1；連續相同答案最多 maxRun 題（預設 2，允許少量連續但避免規律）。
+  答案位置(A～D)平均且隨機：n 題、每題 4 個選項。
+  每個位置的次數相差最多 1；連續相同答案最多 maxRun 題(預設 2，允許少量連續但避免規律)。
 */
 export function balancedPositions(n, rnd, k = 4, maxRun = 2) {
   for (let attempt = 0; attempt < 200; attempt++) {

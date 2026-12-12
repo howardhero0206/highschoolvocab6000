@@ -1,14 +1,14 @@
 /* ==========================================================================
-   學習分析：每日熟悉度快照（Phase 7）— 沿用 IndexedDB `gsat-vocabulary-lab`（仍為 v1，不升級、不重設）
-   為什麼需要：熟悉度（senseStates.level）只保存「目前」的值，舊版沒有保存每天的熟悉度，
-   因此 Phase 7 之前的熟悉度變化無法重建（介面會標示「資料不足」，不會虛構）。
+   學習分析：每日熟悉度快照(Phase 7)— 沿用 IndexedDB `vocab6000-lab`(仍為 v1，不升級、不重設)
+   為什麼需要：熟悉度(senseStates.level)只保存「目前」的值，舊版沒有保存每天的熟悉度，
+   因此 Phase 7 之前的熟悉度變化無法重建(介面會標示「資料不足」，不會虛構)。
    從 Phase 7 開始，網站在學生有學習或標記時，記錄「當天結束時」的熟悉度：
-     meta  analyticsDay:<YYYY-MM-DD>   { day, v, order, n, levels（每個字義一個字元 0～4，依 order 排列）, counts[5], createdAt, updatedAt }
-     meta  analyticsOrder:<hash>       { hash, ids:[senseId…] }（字義排列順序；字庫更新後舊快照仍能對應）
-     meta  analyticsMigration          Phase 7 第一次啟動的紀錄（只新增，不改動任何既有資料）
-   - 只有「今天」的快照會被更新；過去的快照不再改寫（匯入時只補上缺少的日子，或在「覆蓋」時整批取代）。
+     meta  analyticsDay:<YYYY-MM-DD>   { day, v, order, n, levels(每個字義一個字元 0～4，依 order 排列), counts[5], createdAt, updatedAt }
+     meta  analyticsOrder:<hash>       { hash, ids:[senseId…] }(字義排列順序；字庫更新後舊快照仍能對應)
+     meta  analyticsMigration          Phase 7 第一次啟動的紀錄(只新增，不改動任何既有資料)
+   - 只有「今天」的快照會被更新；過去的快照不再改寫(匯入時只補上缺少的日子，或在「覆蓋」時整批取代)。
    - 從未學習過的全新瀏覽器不會寫入任何快照。
-   - 無法使用 IndexedDB 時改存 localStorage `gsatVocabLab.analytics.v1`（最近 180 天）；有 IndexedDB 時同時備援最近 30 天。
+   - 無法使用 IndexedDB 時改存 localStorage `vocab6000Lab.analytics.v1`(最近 180 天)；有 IndexedDB 時同時備援最近 30 天。
    - 本檔只讀寫上述 analytics* 資料；不會讀寫熟悉度、作答紀錄、測驗結果、學習計畫或 FSRS 排程。
    ========================================================================== */
 import { getDB, getStatus, lsGet, lsSet, LS_PREFIX } from '../store.js';
@@ -21,7 +21,7 @@ export const LS_UI = LS_PREFIX + 'analytics.settings.v1';
 export const ANALYTICS_DATA_VERSION = 1;
 export const MIGRATION_VERSION = 1;
 const LS_DAYS_MIRROR = 30, LS_DAYS_ONLY = 180;
-const CHANNEL = 'gsat-vocabulary-lab-analytics';
+const CHANNEL = 'vocab6000-lab-analytics';
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const HASH_RE = /^[0-9a-f]{8}-\d{1,6}$/;
 const LV_RE = /^[0-4]*$/;
@@ -101,7 +101,7 @@ export function writeLS() {
   return ok;
 }
 
-/* 合併：同一天保留較新的快照（只有今天會被更新） */
+/* 合併：同一天保留較新的快照(只有今天會被更新) */
 function absorb(src) {
   (src.orders || []).forEach(([h, ids]) => { const c = sanitizeOrder(h, ids); if (c && !orders.has(h)) orders.set(h, c); });
   (src.days || []).forEach(raw => {
@@ -134,7 +134,7 @@ export async function init() {
   return true;
 }
 async function markMigration() {
-  const info = { version: MIGRATION_VERSION, at: Date.now(), note: 'Phase 7 新增學習分析（meta analyticsDay:*、analyticsOrder:*）；既有熟悉度、作答紀錄、排程、測驗紀錄與學習計畫未修改。Phase 7 之前沒有每日熟悉度紀錄。', days: days.size };
+  const info = { version: MIGRATION_VERSION, at: Date.now(), note: 'Phase 7 新增學習分析(meta analyticsDay:*、analyticsOrder:*)；既有熟悉度、作答紀錄、排程、測驗紀錄與學習計畫未修改。Phase 7 之前沒有每日熟悉度紀錄。', days: days.size };
   migration = info;
   const d = db();
   if (d) {
@@ -169,7 +169,7 @@ export function counts() { return { days: days.size, orders: orders.size, first:
 
 /*
   寫入今天的快照。order：{ hash, ids }；levels：依 ids 排列的熟悉度字串。
-  過去的日子（dayKey < todayKey）一律不改寫；同一天內容相同時不重複寫入。
+  過去的日子(dayKey < todayKey)一律不改寫；同一天內容相同時不重複寫入。
 */
 export async function putToday(todayKey, order, levels, now = Date.now()) {
   if (!DAY_RE.test(todayKey) || !LV_RE.test(levels)) return false;
@@ -216,8 +216,8 @@ export function parseAnalytics(obj) {
   return { present: true, days: ds, orders: os, invalid };
 }
 /*
-  mode：merge（只補上目前沒有的日子；已有的日子保留本機紀錄）
-        replace（清除目前所有每日熟悉度紀錄，再匯入檔案內容；檔案沒有分析資料時保留目前紀錄）
+  mode：merge(只補上目前沒有的日子；已有的日子保留本機紀錄)
+        replace(清除目前所有每日熟悉度紀錄，再匯入檔案內容；檔案沒有分析資料時保留目前紀錄)
   今天的快照之後會依匯入後的熟悉度重新記錄。
 */
 export async function applyAnalyticsImport(p, mode) {
@@ -245,7 +245,7 @@ async function removeAll() {
   days.clear(); orders.clear();
   try { localStorage.removeItem(LS_ANALYTICS); } catch (e) { /* noop */ }
 }
-/* 清除所有學習紀錄時一併清除每日熟悉度紀錄（介面偏好設定保留） */
+/* 清除所有學習紀錄時一併清除每日熟悉度紀錄(介面偏好設定保留) */
 export async function clearAll() {
   await removeAll();
   notify({ type: 'clear' });

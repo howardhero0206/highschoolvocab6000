@@ -1,0 +1,17 @@
+{
+  "format": "vocab6000-lab/quiz-rules",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "description": "Derived 題型的組題規則及出題授權。教材核准不代表組題規則及誘答自動核准：只有 authorized 列出的 (級別, 規則版本) 經 Howard 核准後，建置工具才會產生該級別的 derived 題。規則改版後須重新驗證並重新授權；題目 ID 由 (題型、字義、詞形) 決定，不因重新產生而改變。",
+  "rules": [
+    { "ruleId": "R-meaning-choice", "questionType": "meaning-choice", "version": "1.0.0", "summaryZh": "英翻中四選一：誘答只取同級別或相鄰級別、同詞性、已核准、不同義群，且中文字義不與正解或正解同拼字的其他字義重疊；缺乏語境時排除同義字及近義字。" },
+    { "ruleId": "R-word-choice", "questionType": "word-choice", "version": "1.0.0", "summaryZh": "中翻英四選一：誘答詞形同詞性、不同義群，且不是正解的同義字或近義字；中文字義與其他已核准字義重疊時不出題。" },
+    { "ruleId": "R-spelling", "questionType": "spelling", "version": "1.0.0", "summaryZh": "英文拼字：一律提供首字母及字母數；acceptedAnswers 只列目標詞形 (英美拼法依提示判定)，不由同義群或 searchForms 推導。" },
+    { "ruleId": "R-cloze-typing", "questionType": "cloze-typing", "version": "1.0.0", "summaryZh": "英文例句填空：以已核准例句及 target 挖空；存在其他合理答案時須有提示或經審查的可接受答案，否則不出題。" },
+    { "ruleId": "R-listening", "questionType": "listening", "version": "1.0.0", "summaryZh": "聽音辨義：同英翻中規則；同音異義字不出題。" },
+    { "ruleId": "R-listen-spell", "questionType": "listen-spell", "version": "1.0.0", "summaryZh": "聽音拼字：提供首字母及字母數；同音異義字必須附辨識提示，否則不出題。" },
+    { "ruleId": "R-pos-choice", "questionType": "pos-choice", "version": "1.0.0", "summaryZh": "詞性辨識：只在目標詞性為名詞、動詞、形容詞或副詞，且例句能唯一判定詞性時出題。" },
+    { "ruleId": "R-matching", "questionType": "matching", "version": "1.0.0", "summaryZh": "英中配對：一題四組，各組明確記錄 senseId 及 formId；同義群、中文相同或語意重疊的字義不同題。" }
+  ],
+  "authorized": []
+}

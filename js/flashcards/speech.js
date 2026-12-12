@@ -1,5 +1,5 @@
 /* ==========================================================================
-   英文發音（Phase 3）：只使用瀏覽器內建的 Web Speech API（speechSynthesis），不呼叫任何付費或外部語音服務。
+   英文發音(Phase 3)：只使用瀏覽器內建的 Web Speech API(speechSynthesis)，不呼叫任何付費或外部語音服務。
    - 美式／英式依裝置實際可用的語音為準；找不到指定口音時改用其他英文語音，並在設定中說明。
    - 每次播放前先停止上一段語音；切換卡片、離開頁面時也會停止。
    ========================================================================== */
@@ -71,7 +71,7 @@ export function speakable(text) {
     .trim();
 }
 
-/* Phase 8：暫停／繼續（部分瀏覽器不支援暫停，呼叫端需以 isPaused() 確認） */
+/* Phase 8：暫停／繼續(部分瀏覽器不支援暫停，呼叫端需以 isPaused() 確認) */
 export function pause() { if (!supported()) return false; try { synth.pause(); return true; } catch (e) { return false; } }
 export function resume() { if (!supported()) return false; try { synth.resume(); return true; } catch (e) { return false; } }
 export function isSpeaking() { return !!(supported() && (synth.speaking || synth.pending)); }
@@ -94,7 +94,7 @@ export function speak(text, opts = {}) {
   stop();
   const my = ++token;
   const times = Math.max(1, Math.min(3, opts.repeat || 1));
-  /* Phase 8：自動朗讀可念中文字義（opts.lang 'zh-TW'）；沒有中文語音的裝置由瀏覽器決定念法或略過 */
+  /* Phase 8：自動朗讀可念中文字義(opts.lang 'zh-TW')；沒有中文語音的裝置由瀏覽器決定念法或略過 */
   const zh = opts.lang && /^zh/i.test(opts.lang);
   const { voice, lang } = zh ? pickZhVoice() : pickVoice(opts.accent || 'us', opts.voiceURI || '');
   let n = 0;
@@ -104,7 +104,7 @@ export function speak(text, opts = {}) {
     u.lang = lang;
     if (voice) u.voice = voice;
     u.rate = opts.rate || 1;
-    /* Phase 8：全站音量與音高（個人設定「語音」） */
+    /* Phase 8：全站音量與音高(個人設定「語音」) */
     const vp = voicePrefs();
     u.pitch = opts.pitch || vp.pitch || 1;
     u.volume = opts.volume != null ? opts.volume : (vp.volume != null ? vp.volume : 1);
@@ -122,7 +122,7 @@ export function speak(text, opts = {}) {
   return true;
 }
 
-/* 連續播放多段（例：單字後接著例句） */
+/* 連續播放多段(例：單字後接著例句) */
 export function speakSequence(list, opts = {}) {
   const items = list.filter(Boolean);
   if (!items.length) return false;

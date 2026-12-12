@@ -1,12 +1,12 @@
 /* ==========================================================================
-   學習計畫：儲存（Phase 6）— 沿用既有 IndexedDB 資料庫 `gsat-vocabulary-lab`（仍為 v1，不升級、不重設）
-   - studyPlans（Phase 2 已預留，keyPath id）：每個學習計畫一筆；以 rev（修訂號）防止多分頁互相覆蓋。
+   學習計畫：儲存(Phase 6)— 沿用既有 IndexedDB 資料庫 `vocab6000-lab`(仍為 v1，不升級、不重設)
+   - studyPlans(Phase 2 已預留，keyPath id)：每個學習計畫一筆；以 rev(修訂號)防止多分頁互相覆蓋。
    - meta：
-       planDay:<計畫ID>:<YYYY-MM-DD>  每日任務快照（當天的目標、實際完成、進度、時間、預估完成日）
+       planDay:<計畫ID>:<YYYY-MM-DD>  每日任務快照(當天的目標、實際完成、進度、時間、預估完成日)
        plannerSettings                主要計畫、提醒、介面偏好
-       plannerMigration               Phase 6 首次啟動紀錄（只新增，不修改任何既有資料）
-   - localStorage `gsatVocabLab.planner.v1`：精簡備援（計畫＋設定＋最近 60 天快照）；
-     無法使用 IndexedDB 時改為主要儲存（快照保留最近 400 筆）。
+       plannerMigration               Phase 6 首次啟動紀錄(只新增，不修改任何既有資料)
+   - localStorage `vocab6000Lab.planner.v1`：精簡備援(計畫＋設定＋最近 60 天快照)；
+     無法使用 IndexedDB 時改為主要儲存(快照保留最近 400 筆)。
    - 本檔只讀寫上述計畫資料；不會讀寫熟悉度、作答紀錄、測驗結果或 FSRS 排程。
    ========================================================================== */
 import { getDB, getStatus, lsGet, lsSet, LS_PREFIX } from '../store.js';
@@ -20,7 +20,7 @@ export const LS_PLANNER = LS_PREFIX + 'planner.v1';
 export const PLANNER_DATA_VERSION = 1;
 export const MIGRATION_VERSION = 1;
 const LS_DAYS_MIRROR = 60, LS_DAYS_ONLY = 400;
-const CHANNEL = 'gsat-vocabulary-lab-planner';
+const CHANNEL = 'vocab6000-lab-planner';
 const DAY_KEY_RE = /^planDay:(P[A-Z0-9]{6,24}):(\d{4}-\d{2}-\d{2})$/;
 const TASK_KEYS = ['review', 'new', 'errors', 'quiz', 'final', 'original', 'polysemy', 'fav'];
 export const TAB_ID = 'PT' + Math.random().toString(36).slice(2, 10);
@@ -79,7 +79,7 @@ export function sanitizeDay(r) {
     createdAt: nn(r.createdAt), updatedAt: nn(r.updatedAt), finalized: !!r.finalized,
   };
 }
-/* 合併兩份同一天的快照：目標以「較早定下」的為準（過去的計畫不改寫）；完成量取較大值（同一來源推算，不會重複累加） */
+/* 合併兩份同一天的快照：目標以「較早定下」的為準(過去的計畫不改寫)；完成量取較大值(同一來源推算，不會重複累加) */
 export function mergeDay(a, b, { isToday = false } = {}) {
   if (!a) return b; if (!b) return a;
   if (isToday) return (b.updatedAt >= a.updatedAt ? b : a);
@@ -151,7 +151,7 @@ export async function init() {
   const before = plans.size;
   absorb(fromLS);
   migration = fromIDB ? fromIDB.migration : lsGet(LS_PREFIX + 'planner.migration.v1', null);
-  // localStorage 備援比 IndexedDB 新（例如 IndexedDB 遭清除）：寫回 IndexedDB
+  // localStorage 備援比 IndexedDB 新(例如 IndexedDB 遭清除)：寫回 IndexedDB
   if (fromIDB && (plans.size > before || fromLS.days.length)) { try { await writeAll(); } catch (e) { /* 下次再試 */ } }
   if (!migration || migration.version < MIGRATION_VERSION) await markMigration();
   try {
@@ -167,7 +167,7 @@ export async function init() {
 }
 /* Phase 6 第一次啟動：只記錄當時的資料筆數，不改動任何既有資料 */
 async function markMigration() {
-  const info = { version: MIGRATION_VERSION, at: Date.now(), note: 'Phase 6 新增學習計畫（studyPlans 與 meta planDay:*）；既有熟悉度、作答紀錄、排程、測驗紀錄未修改。', plans: plans.size };
+  const info = { version: MIGRATION_VERSION, at: Date.now(), note: 'Phase 6 新增學習計畫(studyPlans 與 meta planDay:*)；既有熟悉度、作答紀錄、排程、測驗紀錄未修改。', plans: plans.size };
   migration = info;
   const d = db();
   if (d) {
@@ -211,7 +211,7 @@ export function primaryPlan() {
 
 /* ------------------------------ 寫入 ------------------------------ */
 /*
-  儲存計畫。expectRev：編輯開始時讀到的修訂號；若其他分頁已先修改（修訂號不同），回傳 { conflict:true } 且不寫入。
+  儲存計畫。expectRev：編輯開始時讀到的修訂號；若其他分頁已先修改(修訂號不同)，回傳 { conflict:true } 且不寫入。
 */
 export async function savePlan(plan, { expectRev = null, isNew = false } = {}) {
   const clean = sanitizePlan(plan);
@@ -274,7 +274,7 @@ export async function deletePlan(id) {
   return true;
 }
 
-/* 寫入每日快照（同一天由多個分頁或多次計算寫入時合併，不會重複累加） */
+/* 寫入每日快照(同一天由多個分頁或多次計算寫入時合併，不會重複累加) */
 export async function upsertDays(list, todayKey) {
   const clean = list.map(sanitizeDay).filter(Boolean);
   if (!clean.length) return 0;
@@ -332,8 +332,8 @@ export function parsePlanner(obj) {
   return { present: true, plans: ps, days: ds, settings: obj.settings ? sanitizeSettings(obj.settings) : null, invalid };
 }
 /*
-  mode：merge（同一計畫保留修訂號較新的版本；同一天的快照合併，完成量不重複累加）
-        replace（先清除目前所有計畫，再匯入檔案內容；檔案沒有學習計畫時保留目前計畫）
+  mode：merge(同一計畫保留修訂號較新的版本；同一天的快照合併，完成量不重複累加)
+        replace(先清除目前所有計畫，再匯入檔案內容；檔案沒有學習計畫時保留目前計畫)
 */
 export async function applyPlannerImport(p, mode) {
   if (!p || !p.present) return { plans: 0, days: 0 };

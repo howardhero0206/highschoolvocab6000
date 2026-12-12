@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Phase 8：學測專區、學習工具（列印講義、自動朗讀、資料匯出）、A4 列印
+   Phase 8：學測專區、學習工具(列印講義、自動朗讀、資料匯出)、A4 列印
    ========================================================================== */
 .gs-body, .tools-body { margin-top: 0; }
 .gs-tools .toggle-group { flex-wrap: wrap; }
@@ -41,7 +41,7 @@
 .gs-level-report { margin-top: 12px; }
 .gs-level-report .gs-acts { padding: 0 20px 14px; }
 
-/* ------------------------------ 列印講義（設定＋預覽） ------------------------------ */
+/* ------------------------------ 列印講義(設定＋預覽) ------------------------------ */
 .pr-layout { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
 @media (max-width: 1023px) { .pr-layout { grid-template-columns: 1fr; } }
 .pr-form { padding: 14px 16px; display: grid; gap: 10px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
@@ -59,11 +59,11 @@
 .pr-preview { background: var(--surface-2); border-radius: var(--radius); padding: 16px; overflow: auto; max-height: calc(100vh - 24px); }
 @media (max-width: 1023px) { .pr-preview { max-height: 70vh; padding: 10px; } }
 
-/* 講義本體（螢幕預覽與列印共用；固定淺色以符合紙本） */
-.pr-sheet { background: #fff; color: #1f2426; width: 210mm; max-width: 100%; margin: 0 auto; padding: 14mm 12mm; box-shadow: var(--shadow); font-family: var(--font-sans); font-size: 10.5pt; line-height: 1.55; color-scheme: light; }
+/* 講義本體(螢幕預覽與列印共用；固定淺色以符合紙本) */
+.pr-sheet { background: #fff; color: #1A2433; width: 210mm; max-width: 100%; margin: 0 auto; padding: 14mm 12mm; box-shadow: var(--shadow); font-family: var(--font-sans); font-size: 10.5pt; line-height: 1.55; color-scheme: light; }
 .pr-sheet.pr-f-sm { font-size: 9.5pt; }
 .pr-sheet.pr-f-lg { font-size: 12pt; }
-.pr-title { border-bottom: 1.5px solid #3D7470; margin-bottom: 10px; padding-bottom: 4px; }
+.pr-title { border-bottom: 1.5px solid #203D63; margin-bottom: 10px; padding-bottom: 4px; }
 .pr-title h2 { margin: 0; font-size: 1.45em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pr-title p { margin: 2px 0 0; color: #666; font-size: .82em; }
 .pr-badge { font-size: .6em; border: 1px solid #A6574B; color: #A6574B; border-radius: 4px; padding: 1px 6px; font-weight: 600; }
@@ -74,8 +74,8 @@
 .pr-cols-2 .pr-practice { column-count: 2; column-gap: 8mm; }
 .pr-entry { break-inside: avoid; padding: 5px 0 6px; border-bottom: 1px solid #eee; }
 .pr-head { margin: 0; font-size: 1em; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.pr-w { font-family: var(--font-serif); font-size: 1.18em; font-weight: 700; color: #1f2426; overflow-wrap: anywhere; }
-.pr-pos { color: #3D7470; font-style: italic; font-size: .9em; }
+.pr-w { font-family: var(--font-serif); font-size: 1.18em; font-weight: 700; color: #1A2433; overflow-wrap: anywhere; }
+.pr-pos { color: #203D63; font-style: italic; font-size: .9em; }
 .pr-yrs { margin-left: auto; color: #888; font-size: .78em; font-weight: 400; }
 .pr-senses { margin: 2px 0 0; padding-left: 1.4em; }
 .pr-senses li { margin: 1px 0; }
@@ -83,8 +83,8 @@
 .pr-ex { font-family: var(--font-serif); color: #333; font-size: .93em; }
 .pr-ex-zh, .pr-sub { color: #666; font-size: .88em; }
 .pr-src, .pr-src-i { color: #999; font-size: .76em; }
-.pr-note { margin: 3px 0; padding: 3px 6px; border: 1px dashed #9bb9b5; border-radius: 4px; font-size: .86em; }
-.pr-note-tag { font-size: .8em; color: #3D7470; font-weight: 600; margin-right: 6px; }
+.pr-note { margin: 3px 0; padding: 3px 6px; border: 1px dashed #9DB4D3; border-radius: 4px; font-size: .86em; }
+.pr-note-tag { font-size: .8em; color: #203D63; font-weight: 600; margin-right: 6px; }
 .pr-table { width: 100%; border-collapse: collapse; }
 .pr-table th, .pr-table td { border-bottom: 1px solid #e5e5e5; padding: 3px 5px; text-align: left; vertical-align: top; }
 .pr-table th { font-size: .8em; color: #666; font-weight: 600; border-bottom: 1.5px solid #bbb; }

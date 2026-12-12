@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Phase 4：智慧複習（Smart Review）
+   Phase 4：智慧複習(Smart Review)
    延續 Phase 2／3 的設計語言。四級評價色：Again＝「不熟悉」色、Hard＝「模糊印象」色、Good＝主色、Easy＝沉穩藍。
-   預測圖表配色以 dataviz 驗證工具檢查（淺色、深色各自驗證；色盲模擬相鄰色差、亮度帶、對比）。
+   預測圖表配色以 dataviz 驗證工具檢查(淺色、深色各自驗證；色盲模擬相鄰色差、亮度帶、對比)。
    ========================================================================== */
 :root {
   --rv-again: var(--lv1); --rv-again-soft: var(--lv1-soft);
@@ -241,7 +241,7 @@
   background: var(--accent); color: #fff; font-size: calc(16px * var(--fs)); font-weight: 650;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-:root[data-theme="dark"] .rv-show { color: #10201F; }
+:root[data-theme="dark"] .rv-show { color: #101827; }
 .rv-show:hover { background: var(--accent-hover); }
 .rv-show kbd { font-size: calc(11px * var(--fs)); background: transparent; border-color: currentColor; color: inherit; opacity: .75; }
 @media (hover: none) { .rv-show kbd { display: none; } }
@@ -311,7 +311,7 @@
 @media print {
   .rv-tabs, .rv-hero-actions, .rv-fc-top { display: none; }
 }
-/* 首頁「今日智慧複習」卡片（與單字卡卡片相同版型，但使用自己的 class，避免選擇器互相干擾） */
+/* 首頁「今日智慧複習」卡片(與單字卡卡片相同版型，但使用自己的 class，避免選擇器互相干擾) */
 .resume + .rv-home { margin-top: 12px; }
 .rv-home .btn .icon { width: 16px; height: 16px; }
 @media (max-width: 560px) { .rv-home { flex-wrap: wrap; } .rv-home .btn { width: 100%; } }

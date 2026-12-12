@@ -1,10 +1,10 @@
 /* ==========================================================================
-   學習計畫：進度與每日學習量計算（Phase 6）— 純計算，可在 Node 中測試
+   學習計畫：進度與每日學習量計算(Phase 6)— 純計算，可在 Node 中測試
    規則全文見 docs/PLANNER-RULES.md。重點：
-   1. 進度一律由既有紀錄推算（activity.js），同一個字義在同一天、同一個任務只算一次；計畫不寫入任何學習紀錄。
-   2. 每日新字義量＝依「今天開始時」剩餘的字義數 ÷ 剩餘有效學習日（不含休息日、暫停日、考前總複習期），
-      並受每日上限、每日可用時間（扣掉到期複習、測驗、錯題所需時間）限制；不是單純以剩餘字數除以天數。
-   3. 複習負擔以 FSRS（ts-fsrs，與智慧複習相同參數）模擬：已排程字義的未來到期日＋每天新學字義衍生的複習，
+   1. 進度一律由既有紀錄推算(activity.js)，同一個字義在同一天、同一個任務只算一次；計畫不寫入任何學習紀錄。
+   2. 每日新字義量＝依「今天開始時」剩餘的字義數 ÷ 剩餘有效學習日(不含休息日、暫停日、考前總複習期)，
+      並受每日上限、每日可用時間(扣掉到期複習、測驗、錯題所需時間)限制；不是單純以剩餘字數除以天數。
+   3. 複習負擔以 FSRS(ts-fsrs，與智慧複習相同參數)模擬：已排程字義的未來到期日＋每天新學字義衍生的複習，
       休息日沒做的複習順延到下一個學習日；只用來估算，不會修改任何字義的排程。
    4. 剩餘時間不足時清楚標示「可能無法如期完成」並提供調整選項；不會默默降低目標、不會把字義標成已熟練。
    ========================================================================== */
@@ -15,7 +15,7 @@ import { roundAt, touchedAt } from './activity.js';
 import { planSpan, dayType, countDays, keyToIdx, idxToKey, MULTI_SENSE_MIN, HIGH_FREQ_YEARS, FOCUS_KEYS } from './model.js';
 
 /* ------------------------------ 時間估算 ------------------------------ */
-/* 初始估算值（秒）：還沒有足夠紀錄時使用，畫面上會標示「初始估算」 */
+/* 初始估算值(秒)：還沒有足夠紀錄時使用，畫面上會標示「初始估算」 */
 export const DEFAULT_SEC = Object.freeze({ new: 20, review: 10, quiz: 15, errors: 20, focus: 12, final: 10 });
 export const PERSONAL_MIN_SAMPLES = 10;   // 至少 10 筆才標示為「依妳的紀錄」
 export const FULL_WEIGHT_SAMPLES = 50;    // 50 筆以上完全採用個人中位數；之間依筆數逐步調整
@@ -30,7 +30,7 @@ function blend(samples, def) {
   return { sec, n, personal: n >= PERSONAL_MIN_SAMPLES };
 }
 /*
-  依過去實際學習速度估算每個項目需要的秒數（每筆最多 2 分鐘，已排除離開與背景時間；見 activity.TIME_CAP_MS）。
+  依過去實際學習速度估算每個項目需要的秒數(每筆最多 2 分鐘，已排除離開與背景時間；見 activity.TIME_CAP_MS)。
   單字卡、智慧複習、測驗、錯題重測分開計算。
 */
 export function estimateTimes(act, via = 'fc-en-zh') {
@@ -54,14 +54,14 @@ export function estimateTimes(act, via = 'fc-en-zh') {
 
 /* ------------------------------ FSRS 複習負擔模擬 ------------------------------ */
 /*
-  新字義學習後衍生的複習（以 FSRS 參數模擬「每次都記得」的情況）：學習當天的短期步驟、之後各次到期日。
+  新字義學習後衍生的複習(以 FSRS 參數模擬「每次都記得」的情況)：學習當天的短期步驟、之後各次到期日。
   實際上有時會忘記或覺得困難，複習次數會比較多，所以估算時再乘上 LAPSE_FACTOR。
 */
 export const LAPSE_FACTOR = 1.25;
 let TEMPLATE = null;
 export function newReviewTemplate() {
   if (TEMPLATE) return TEMPLATE;
-  const T0 = Date.UTC(2027, 0, 4, 2, 0); // 任一固定時間即可（間隔是相對值）
+  const T0 = Date.UTC(2027, 0, 4, 2, 0); // 任一固定時間即可(間隔是相對值)
   const d0 = dayIndex(T0);
   const out = new Map();
   let mem = F.review(null, 'R000-0000-O', 'good', T0).mem;
@@ -76,7 +76,7 @@ export function newReviewTemplate() {
   return out;
 }
 /*
-  範圍內已排程字義的未來到期（模擬到 horizon 日為止）：Map<dayIndex, 次數>；已逾期的算在今天。
+  範圍內已排程字義的未來到期(模擬到 horizon 日為止)：Map<dayIndex, 次數>；已逾期的算在今天。
 */
 export function scheduledLoad(senseIds, getState, now, horizon) {
   const today = dayIndex(now);
@@ -99,11 +99,11 @@ export function scheduledLoad(senseIds, getState, now, horizon) {
   return rv;
 }
 
-/* ------------------------------ 每日完成量（由紀錄推算） ------------------------------ */
+/* ------------------------------ 每日完成量(由紀錄推算) ------------------------------ */
 /*
   sc：scopeCtx(plan, ctx)
-  回傳某一天（臺灣日序號 d）在這個計畫的實際完成量；每個字義在同一天只歸入一個任務：
-    新字義／加強 → 智慧複習 → 錯題（測驗作答）→ 測驗題數 → 考前總複習重點 → 原題 → 多義字 → 收藏
+  回傳某一天(臺灣日序號 d)在這個計畫的實際完成量；每個字義在同一天只歸入一個任務：
+    新字義／加強 → 智慧複習 → 錯題(測驗作答)→ 測驗題數 → 考前總複習重點 → 一般字義 → 多義字 → 收藏
 */
 export function dayDone(plan, sc, d, finalSet = null) {
   const act = sc.act;
@@ -156,7 +156,7 @@ export function dayDone(plan, sc, d, finalSet = null) {
   if (mk) mk.forEach(sid => { if (S.has(sid)) out.active.add(sid); });
   return out;
 }
-/* 全站當天的有效學習時間與學習字義數（跨計畫去重；不屬於任何計畫的學習也算） */
+/* 全站當天的有效學習時間與學習字義數(跨計畫去重；不屬於任何計畫的學習也算) */
 export function globalDay(act, d) {
   const x = act.days.get(d) || { fc: [], srs: [], quiz: [] };
   const ids = new Set();
@@ -191,7 +191,7 @@ export function scopeCtx(plan, ctx) {
   };
 }
 
-/* 進度階梯（互斥）：未接觸 → 已接觸 → 已完成一輪 → 大致熟悉 → 已熟練 */
+/* 進度階梯(互斥)：未接觸 → 已接觸 → 已完成一輪 → 大致熟悉 → 已熟練 */
 export function ladder(plan, sc, ctx) {
   const includeQuiz = plan.basis === 'plan' && plan.via === 'quiz';
   const out = { untouched: 0, touched: 0, round: 0, familiar: 0, mastered: 0, roundDone: 0, levels: [0, 0, 0, 0, 0] };
@@ -213,7 +213,7 @@ export function ladder(plan, sc, ctx) {
   return { counts: out, remainingIds: remaining };
 }
 
-/* 考前總複習的重點字義與優先分數（分數越高越優先；原因顯示在畫面上） */
+/* 考前總複習的重點字義與優先分數(分數越高越優先；原因顯示在畫面上) */
 export function finalCandidates(plan, sc, ctx) {
   const out = [];
   const now = ctx.now;
@@ -226,7 +226,7 @@ export function finalCandidates(plan, sc, ctx) {
     const lv = ctx.level(sid);
     const why = [];
     let p = 0;
-    if (info.s.kind === 'original') { p += 2; why.push('原題'); }
+    if (info.s.kind === 'original') { p += 2; why.push('一般字義'); }
     if (info.high) { p += 1; why.push('高頻'); }
     if (lv < 4) { p += (4 - lv) * 0.7; if (lv <= 2) why.push(lv === 0 ? '尚未學習' : '尚未熟練'); }
     if (r && r.firstWrong != null) { p += 1.5; why.push('曾答錯'); }
@@ -248,8 +248,8 @@ const LEARN_TYPES = plan => (plan.finalAllowNew ? ['study', 'final'] : ['study']
 
 /*
   計算一個計畫「今天」的狀態。
-  ctx 另需：times（estimateTimes 結果）、prevTarget（上一個學習日的新字義目標，用於避免突然暴增；沒有則 null）、
-           schedCache（選用：已計算的 scheduledLoad）
+  ctx 另需：times(estimateTimes 結果)、prevTarget(上一個學習日的新字義目標，用於避免突然暴增；沒有則 null)、
+           schedCache(選用：已計算的 scheduledLoad)
 */
 export function computeStatus(plan, ctx) {
   const now = ctx.now;
@@ -262,7 +262,7 @@ export function computeStatus(plan, ctx) {
   const { counts, remainingIds } = ladder(plan, sc, ctx);
   const isFinal = type === 'final';
 
-  /* 考前總複習：重點清單與已涵蓋（考前期間練習過）的字義 */
+  /* 考前總複習：重點清單與已涵蓋(考前期間練習過)的字義 */
   let fin = null;
   if (span.finalDays > 0 && today >= span.finalStart && today <= span.e) {
     const cands = finalCandidates(plan, sc, ctx);
@@ -278,7 +278,7 @@ export function computeStatus(plan, ctx) {
   }
   const done = dayDone(plan, sc, today, fin && isFinal ? fin.set : null);
 
-  /* 新字義：今天開始時的剩餘數（已扣除今天以前完成的，不受今天的學習影響） */
+  /* 新字義：今天開始時的剩餘數(已扣除今天以前完成的，不受今天的學習影響) */
   const remainingNow = counts.remaining;
   const remaining0 = remainingNow + done.new.size;
   const learnTypes = LEARN_TYPES(plan);
@@ -289,7 +289,7 @@ export function computeStatus(plan, ctx) {
   const pace = remaining0 <= 0 ? 0 : plan.rebalance === 'fixed' ? cap : Math.max(1, Math.min(cap, required));
   const todayLearn = active && plan.tasks.new && learnTypes.includes(type);
 
-  /* 智慧複習：範圍內目前可複習的字義（到期、逾期、學習步驟已到時間） */
+  /* 智慧複習：範圍內目前可複習的字義(到期、逾期、學習步驟已到時間) */
   let availNow = 0, overdue = 0;
   sc.ids.forEach(sid => {
     const st = ctx.getState(sid);
@@ -326,7 +326,7 @@ export function computeStatus(plan, ctx) {
     if (isFinal && active) finalTarget = Math.min(plan.load.finalPerDay, finalUncovered0, ceilDiv(finalUncovered0, finalDaysLeft) || 0);
   }
 
-  /* 今天的新字義目標：平滑（避免暴增）＋時間預算（先留時間給到期複習） */
+  /* 今天的新字義目標：平滑(避免暴增)＋時間預算(先留時間給到期複習) */
   const t = k => (times[k] ? times[k].sec : 0);
   const notes = [];
   let newTarget = 0;
@@ -347,7 +347,7 @@ export function computeStatus(plan, ctx) {
     newTarget = Math.min(base, remaining0);
   }
 
-  /* 未來每天的預估（含今天）：新字義、複習、時間 */
+  /* 未來每天的預估(含今天)：新字義、複習、時間 */
   const horizon = Math.min(span.e, today + 730);
   const sched = ctx.schedCache || scheduledLoad(sc.ids, ctx.getState, now, Math.max(horizon, today));
   const proj = project(plan, { today, span, sched, times, remaining0, newToday: newTarget, doneNewToday: done.new.size,
@@ -372,7 +372,7 @@ export function computeStatus(plan, ctx) {
     actualMs: done.ms, tasksDone: tasks.filter(x => x.target > 0 && x.done >= x.target).length, tasksWithTarget: tasks.filter(x => x.target > 0).length,
   };
 
-  /* 日期與倒數（不會出現負數） */
+  /* 日期與倒數(不會出現負數) */
   const examIdx = plan.dates.examDate ? keyToIdx(plan.dates.examDate) : null;
   const dates = {
     today, s: span.s, e: span.e, finalStart: span.finalStart, learnEnd: span.learnEnd, finalDays: span.finalDays,
@@ -394,10 +394,10 @@ function practicedOn(act, sid, d) { const x = act.days.get(d); return !!(x && (x
 
 /*
   向後模擬每一天：
-  - 學習日：先排到期複習（受每日複習上限限制，超過的順延），再依剩餘時間安排新字義（自動重新分配時每天重算步調）
+  - 學習日：先排到期複習(受每日複習上限限制，超過的順延)，再依剩餘時間安排新字義(自動重新分配時每天重算步調)
   - 休息日、暫停日：不安排任務，到期複習順延到下一個學習日
   - 考前總複習期：預設不排新字義，安排重點清單
-  若學習期結束仍有字義未完成，繼續以同樣規則往後推算「預估完成日」（最多一年），供提示使用。
+  若學習期結束仍有字義未完成，繼續以同樣規則往後推算「預估完成日」(最多一年)，供提示使用。
 */
 export function project(plan, o) {
   const tmpl = newReviewTemplate();
@@ -438,7 +438,7 @@ export function project(plan, o) {
       }
       const otherSec = row.reviews * t('review') + row.quiz * t('quiz') + row.errors * t('errors') + row.focus * t('focus') + row.final * t('final');
       let n = 0;
-      if (i === o.today) n = Math.min(remP, Math.max(o.newToday, o.doneNewToday)); // 今天：與任務相同的目標（已多學的也扣除）
+      if (i === o.today) n = Math.min(remP, Math.max(o.newToday, o.doneNewToday)); // 今天：與任務相同的目標(已多學的也扣除)
       else if (plan.tasks.new && o.learnTypes.includes(type) && remP > 0) {
         const left = countDays(plan, i, o.learnEnd, o.learnTypes, o.span);
         const pace = plan.rebalance === 'fixed' ? plan.load.newPerDay : Math.max(1, Math.min(plan.load.newPerDay, ceilDiv(remP, left)));
@@ -462,7 +462,7 @@ export function project(plan, o) {
     row.backlog = Math.round(backlog);
     days.push(row);
   }
-  /* 學習期結束後仍有剩餘：以每日上限往後推算預估完成日（不安排在計畫內，只作提示） */
+  /* 學習期結束後仍有剩餘：以每日上限往後推算預估完成日(不安排在計畫內，只作提示) */
   let afterIdx = null;
   if (remP > 0) {
     let r = remP;
@@ -491,7 +491,7 @@ export function warningsFor(st) {
   if (plan.status === 'paused') w.push({ key: 'paused', level: 'info', text: '這個計畫目前暫停中。暫停期間不會安排任務，也不算缺席；恢復後會依剩餘的學習日重新分配進度。', actions: [{ act: 'resume', label: '恢復計畫' }] });
   if (dates.notStarted) w.push({ key: 'not-started', level: 'info', text: `計畫將在 ${fmt(dates.s)} 開始，還有 ${dates.daysToStart} 天。開始前不會安排任務。`, actions: [] });
   if (dates.ended && plan.status === 'active') {
-    w.push({ key: 'ended', level: 'warn', text: `已經過了預計完成日期（${fmt(dates.e)}）。妳可以延長日期繼續，或把計畫標記為完成；所有學習紀錄都會保留。`,
+    w.push({ key: 'ended', level: 'warn', text: `已經過了預計完成日期(${fmt(dates.e)})。妳可以延長日期繼續，或把計畫標記為完成；所有學習紀錄都會保留。`,
       actions: [{ act: 'extend', label: '延長完成日期' }, { act: 'complete', label: '完成計畫' }, { act: 'archive', label: '封存' }] });
     return w;
   }
@@ -513,12 +513,12 @@ export function warningsFor(st) {
     if (fin != null && (examLimit == null || fin + plan.dates.finalDays <= examLimit)) acts.push({ act: 'set-end', label: `完成日期延到 ${fmt(fin + plan.dates.finalDays)}`, value: idxToKey(fin + plan.dates.finalDays) });
     else if (examLimit == null) acts.push({ act: 'extend', label: '延後完成日期' });
     if (examLimit != null && plan.dates.finalDays > 3) acts.push({ act: 'set-final', label: `考前總複習縮短為 3 天`, value: 3 });
-    if (plan.criteria.kinds !== 'original') acts.push({ act: 'only-original', label: '只學原題字義' });
-    if (!plan.priority.original) acts.push({ act: 'prio-original', label: '優先學原題字義' });
+    if (plan.criteria.kinds !== 'original') acts.push({ act: 'only-original', label: '只學一般字義' });
+    if (!plan.priority.original) acts.push({ act: 'prio-original', label: '優先學一般字義' });
     w.push({ key: 'behind', level: 'warn',
       text: fin != null
-        ? `依目前的每日上限與可用時間，第一輪預計 ${fmt(fin)} 完成，比學習期（至 ${fmt(dates.learnEnd)}）晚約 ${pj.slipDays} 天，可能無法如期完成。${dates.examIdx != null && fin >= dates.examIdx ? '這會超過學測日期，建議提高每日學習量，或先縮小範圍、優先學原題字義。' : ''}`
-        : `依目前的每日上限與可用時間，第一輪可能無法在計畫期間內完成（學習期結束時約剩 ${pj.remainingAtEnd} 個字義）。`,
+        ? `依目前的每日上限與可用時間，第一輪預計 ${fmt(fin)} 完成，比學習期(至 ${fmt(dates.learnEnd)})晚約 ${pj.slipDays} 天，可能無法如期完成。${dates.examIdx != null && fin >= dates.examIdx ? '這會超過學測日期，建議提高每日學習量，或先縮小範圍、優先學一般字義。' : ''}`
+        : `依目前的每日上限與可用時間，第一輪可能無法在計畫期間內完成(學習期結束時約剩 ${pj.remainingAtEnd} 個字義)。`,
       actions: acts });
   }
   const est = totals.plannedMin;
@@ -530,13 +530,13 @@ export function warningsFor(st) {
     w.push({ key: 'backlog', level: 'info', text: `範圍內累積了 ${review.overdue} 個逾期複習，超過每日上限 ${plan.load.reviewCap} 個。超過的部分會留到之後幾天，排程本身不會被更改或刪除。`, actions: [{ act: 'edit-load', label: '調整複習上限' }] });
   }
   const n = pace.notes.find(x => x.key === 'budget');
-  if (n) w.push({ key: 'budget', level: 'info', text: `今天到期的複習較多，新字義建議量由 ${n.from} 個調整為 ${n.to} 個，未學的字義會分配到之後的學習日（目標沒有縮小）。`, actions: [{ act: 'edit-load', label: '調整每日學習量' }] });
+  if (n) w.push({ key: 'budget', level: 'info', text: `今天到期的複習較多，新字義建議量由 ${n.from} 個調整為 ${n.to} 個，未學的字義會分配到之後的學習日(目標沒有縮小)。`, actions: [{ act: 'edit-load', label: '調整每日學習量' }] });
   const s2 = pace.notes.find(x => x.key === 'smooth');
-  if (s2) w.push({ key: 'smooth', level: 'info', text: `為了避免每日學習量突然增加太多，今天的新字義先安排 ${s2.to} 個（依剩餘天數原本需要 ${s2.from} 個）。若之後仍跟不上，計畫會提醒妳調整。`, actions: [{ act: 'set-end', label: '延後完成日期' }] });
+  if (s2) w.push({ key: 'smooth', level: 'info', text: `為了避免每日學習量突然增加太多，今天的新字義先安排 ${s2.to} 個(依剩餘天數原本需要 ${s2.from} 個)。若之後仍跟不上，計畫會提醒妳調整。`, actions: [{ act: 'set-end', label: '延後完成日期' }] });
   return w;
 }
 
-/* 指定日期的預定量（未來）＝ projection 的那一列；過去請用快照或 dayDone */
+/* 指定日期的預定量(未來)＝ projection 的那一列；過去請用快照或 dayDone */
 export function plannedFor(status, idx) { return status.projection.days.find(r => r.idx === idx) || null; }
 export { dayIndex };
 export const DAY_MS = DAY;

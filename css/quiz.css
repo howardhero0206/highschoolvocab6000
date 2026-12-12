@@ -24,7 +24,7 @@
 .qz-warn, .qz-warn-text { color: var(--qz-flag); }
 .qz-warn .icon { color: var(--qz-flag); }
 
-/* 分頁與連結式分頁（我的單字本） */
+/* 分頁與連結式分頁(我的單字本) */
 .qz-tabs { margin-bottom: 18px; }
 .my-tabs { margin: -8px 0 18px; max-width: 420px; }
 .my-tabs a.rv-tab { text-decoration: none; }
@@ -53,10 +53,10 @@
 .qz-side-links { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
 .qz-side-links .quick-item { width: 100%; }
 .qz-eb-chev { display: none; }
-/* v8.2.2 手機與平板（≤899px）：固定在下方的「本次測驗」摘要改為三層緊湊排版
-   上：2×2 資訊格（範圍內字義／可用題數／預估時間／時間限制；本次題數已顯示在按鈕上）
-   中：全寬「開始練習（N 題）」按鈕　下：單行錯題本入口
-   只覆寫 .qz-summary，單字卡設定頁的 .fc-summary 維持原樣；電腦版（≥900px）不受影響。 */
+/* v8.2.2 手機與平板(≤899px)：固定在下方的「本次測驗」摘要改為三層緊湊排版
+   上：2×2 資訊格(範圍內字義／可用題數／預估時間／時間限制；本次題數已顯示在按鈕上)
+   中：全寬「開始練習(N 題)」按鈕　下：單行錯題本入口
+   只覆寫 .qz-summary，單字卡設定頁的 .fc-summary 維持原樣；電腦版(≥900px)不受影響。 */
 @media (max-width: 899px) {
   .qz-summary.fc-summary { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 12px 0; }
   .qz-summary .fc-sum-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -88,8 +88,8 @@
   /* 鍵盤或程式捲動到題型選項時，停在摘要面板上方，不被遮住 */
   .qz-setup .fc-setup-main :is(button, input, a, select) { scroll-margin-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 250px); }
 }
-/* 極窄畫面（<360px）：字體設為「特大」時數值上限 18.5px，避免「整份 60 分鐘」換行；
-   萬一仍放不下，只允許在空格處換行（keep-all：不逐字換行、不截斷、不溢出） */
+/* 極窄畫面(<360px)：字體設為「特大」時數值上限 18.5px，避免「整份 60 分鐘」換行；
+   萬一仍放不下，只允許在空格處換行(keep-all：不逐字換行、不截斷、不溢出) */
 @media (max-width: 359px) {
   .qz-summary .fc-sum-kv > div { padding: 4px 8px 5px; }
   .qz-summary .fc-sum-kv dd, .qz-summary .fc-sum-kv dd.sm { font-size: min(calc(17px * var(--fs)), 18.5px); white-space: normal; }
@@ -429,12 +429,12 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 .eb-list-title { margin: 0; font-size: calc(16px * var(--fs)); }
 .eb-list-words { font-family: var(--font-serif); color: var(--text-2); margin: 6px 0 0; }
 
-/* ------------------------------ 列印（完整試卷） ------------------------------ */
+/* ------------------------------ 列印(完整試卷) ------------------------------ */
 @media print {
   .sidebar, .tabbar, #site-footer, .qz-res-actions, .qz-tabs, .toast-stack, .qz-item-actions { display: none !important; }
   .main { margin-left: 0 !important; }
   .qz-item { break-inside: avoid; box-shadow: none; }
   .qz-related { display: none; }
 }
-/* 文字中含 <strong>／<code>／連結的說明：改回一般段落排版（.fc-hint 預設為 flex，會把行內元素拆成獨立區塊） */
+/* 文字中含 <strong>／<code>／連結的說明：改回一般段落排版(.fc-hint 預設為 flex，會把行內元素拆成獨立區塊) */
 .fc-hint.qz-flow { display: block; }

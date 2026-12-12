@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Phase 5 自我測驗：作答畫面（練習模式／考試模式）
+   Phase 5 自我測驗：作答畫面(練習模式／考試模式)
    計時規則：
    - 只有在測驗畫面開啟、分頁顯示中、沒有按「暫停」時才計時；切到其他分頁、關閉頁面或暫停時停止計時。
    - 暫停時題目會隱藏，避免暫停中思考；按「繼續」後從剩餘時間接著倒數。
-   - 每題限時：每題各自倒數，只在該題顯示時計時；時間到該題鎖定（已作答內容保留，未作答計為未作答）。
+   - 每題限時：每題各自倒數，只在該題顯示時計時；時間到該題鎖定(已作答內容保留，未作答計為未作答)。
      練習模式會立即公布答案，考試模式自動前往下一題；全部題目都鎖定時自動交卷。
-   - 整份限時：時間到自動交卷（練習、考試模式相同）。
-   進度（作答、標記、剩餘時間、目前題號）每次操作後自動儲存，重新整理或關閉後可接續。
+   - 整份限時：時間到自動交卷(練習、考試模式相同)。
+   進度(作答、標記、剩餘時間、目前題號)每次操作後自動儲存，重新整理或關閉後可接續。
    ========================================================================== */
 import * as store from '../store.js';
 import * as qstore from './qstore.js';
@@ -20,12 +20,12 @@ import { LETTERS, fmtClock, sourceBadge } from './qview.js';
 import { lexiconLookups } from './validate.js';
 
 export const QUIZ_SHORTCUTS = [
-  ['A／B／C／D 或 1／2／3／4', '選擇選項（配對題：1～4 選英文、A～D 選中文）'],
+  ['A／B／C／D 或 1／2／3／4', '選擇選項(配對題：1～4 選英文、A～D 選中文)'],
   ['Enter', '確認答案；已作答時前往下一題'],
-  ['← ／ →', '上一題／下一題（輸入框中不適用）'],
-  ['F', '標記待檢查（考試模式）'],
-  ['P', '播放發音（只在不會洩漏答案的題型與作答後提供）'],
-  ['Space', '暫停／繼續計時（輸入框中不適用）'],
+  ['← ／ →', '上一題／下一題(輸入框中不適用)'],
+  ['F', '標記待檢查(考試模式)'],
+  ['P', '播放發音(只在不會洩漏答案的題型與作答後提供)'],
+  ['Space', '暫停／繼續計時(輸入框中不適用)'],
   ['Esc', '離開專注模式'],
   ['?', '開啟這個快捷鍵說明'],
 ];
@@ -244,8 +244,8 @@ export function createRunner(root, draft, hooks) {
     modal({
       title: '確定要交卷嗎？',
       html: `<p>交卷後就不能再修改答案，系統會公布答案與解析。</p>
-        ${unanswered.length ? `<p class="qz-warn">${icon('info', 'icon-sm')}還有 <strong>${unanswered.length}</strong> 題未作答（第 ${list(unanswered)} 題），未作答會計為答錯。</p>` : '<p>所有題目都已作答。</p>'}
-        ${flagged.length ? `<p>妳標記了 ${flagged.length} 題待檢查（第 ${list(flagged)} 題）。</p>` : ''}`,
+        ${unanswered.length ? `<p class="qz-warn">${icon('info', 'icon-sm')}還有 <strong>${unanswered.length}</strong> 題未作答(第 ${list(unanswered)} 題)，未作答會計為答錯。</p>` : '<p>所有題目都已作答。</p>'}
+        ${flagged.length ? `<p>妳標記了 ${flagged.length} 題待檢查(第 ${list(flagged)} 題)。</p>` : ''}`,
       actions: [
         { label: unanswered.length ? '回去作答' : '再檢查一下', value: 'back' },
         { label: '確定交卷', value: 'ok', kind: 'primary' },
@@ -283,7 +283,7 @@ export function createRunner(root, draft, hooks) {
     catch (e) { console.error(e); r = { ok: false, reason: 'storage' }; }
     if (r.ok || r.reason === 'already-submitted') {
       submitted = true;
-      if (r.reason === 'already-submitted') toast('這份測驗已經交卷（可能是在其他分頁），不會重複計分。');
+      if (r.reason === 'already-submitted') toast('這份測驗已經交卷(可能是在其他分頁)，不會重複計分。');
       hooks.onSubmitted(draft.attemptId);
       return;
     }
@@ -307,10 +307,10 @@ export function createRunner(root, draft, hooks) {
     const showClock = draft.timing.kind !== 'none' || !exam ? (draft.timing.kind !== 'none' || qz.showTimerDuringPractice) : true;
     const pct = exam ? Math.round(answeredCount() / n * 100) : Math.round(ps.done / n * 100);
     return `<div class="qz-top-row">
-        <button type="button" class="btn ghost sm qz-exit" data-qz="exit" aria-label="離開測驗（進度會自動儲存）">${icon('arrow-left')}<span class="hide-sm">離開</span></button>
+        <button type="button" class="btn ghost sm qz-exit" data-qz="exit" aria-label="離開測驗(進度會自動儲存)">${icon('arrow-left')}<span class="hide-sm">離開</span></button>
         <div class="qz-top-title"><span class="qz-mode-badge ${exam ? 'exam' : ''}">${exam ? '考試模式' : '練習模式'}</span><span class="qz-count">第 <strong>${draft.cur + 1}</strong> / ${n} 題</span></div>
         <div class="qz-top-stats">
-          ${!exam ? `<span class="qz-stat" title="目前得分（已作答題目）">${icon('check', 'icon-sm')}<span>${ps.pts} / ${ps.done}</span></span>` : `<span class="qz-stat" title="已作答題數">${icon('check-square', 'icon-sm')}<span>${answeredCount()} / ${n}</span></span>`}
+          ${!exam ? `<span class="qz-stat" title="目前得分(已作答題目)">${icon('check', 'icon-sm')}<span>${ps.pts} / ${ps.done}</span></span>` : `<span class="qz-stat" title="已作答題數">${icon('check-square', 'icon-sm')}<span>${answeredCount()} / ${n}</span></span>`}
           ${showClock ? `<span class="qz-stat qz-clock" title="${draft.timing.kind === 'whole' ? '整份測驗剩餘時間' : perMs ? '本題剩餘時間' : '已作答時間'}">${icon('clock', 'icon-sm')}<span data-clock>${clockText()}</span></span>` : ''}
         </div>
         <div class="qz-top-actions">
@@ -433,7 +433,7 @@ export function createRunner(root, draft, hooks) {
     else if (act === 'submit') confirmSubmit();
     else if (act === 'submit-early') {
       const left = draft.answers.filter(a => !a.checked).length;
-      modal({ title: '提早結束這次練習？', html: `<p>還有 ${left} 題沒有作答，結束後會計為未作答（答錯）。</p>`, actions: [{ label: '繼續練習', value: 'no' }, { label: '結束並查看結果', value: 'ok', kind: 'primary' }] })
+      modal({ title: '提早結束這次練習？', html: `<p>還有 ${left} 題沒有作答，結束後會計為未作答(答錯)。</p>`, actions: [{ label: '繼續練習', value: 'no' }, { label: '結束並查看結果', value: 'ok', kind: 'primary' }] })
         .then(v => { if (v === 'ok') submit('early'); });
     }
     else if (act === 'play') play();
@@ -541,7 +541,7 @@ export function createRunner(root, draft, hooks) {
   };
 }
 
-/* 建立新的作答草稿（開始測驗） */
+/* 建立新的作答草稿(開始測驗) */
 export function newDraft({ questions, config, style, timing, label, generator, seed, retakeOf }) {
   const qz = getQz();
   const now = Date.now();

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   單字卡滑動手勢（Phase 3）：Pointer Events，滑鼠、觸控、觸控筆共用
+   單字卡滑動手勢(Phase 3)：Pointer Events，滑鼠、觸控、觸控筆共用
    - 向右＝會、向左＝不會、向上＝不確定；向下不做任何事。
    - 只在卡片上作用：卡片設定 touch-action:none，所以從卡片開始的拖曳不會捲動頁面，
      從卡片以外的地方開始則照常捲動，兩者互不衝突。
    - 卡片背面內容過長時改為 touch-action:pan-y：上下拖曳用來捲動內容，左右滑動仍可評價。
-   - 拖曳超過 8px 才視為手勢，並會攔截隨後的 click，避免手勢與點擊（翻面）重複觸發。
+   - 拖曳超過 8px 才視為手勢，並會攔截隨後的 click，避免手勢與點擊(翻面)重複觸發。
    ========================================================================== */
 
 export function attachSwipe(el, handlers) {
@@ -52,7 +52,7 @@ export function attachSwipe(el, handlers) {
     if (!st || e.pointerId !== st.id) return;
     const s = st;
     reset();
-    if (!s.axis) return; // 沒有移動：交給 click（翻面）
+    if (!s.axis) return; // 沒有移動：交給 click(翻面)
     suppressClick = true;
     setTimeout(() => { suppressClick = false; }, 350);
     const dt = Math.max(1, performance.now() - s.t);

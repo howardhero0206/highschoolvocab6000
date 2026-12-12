@@ -1,19 +1,21 @@
 /* ==========================================================================
    學習紀錄儲存層
-   - 主要儲存：IndexedDB（資料庫 gsat-vocabulary-lab）
-   - 備援儲存：localStorage（gsatVocabLab.progressBackup.v1，精簡快照）
-   - 兩邊皆以 updatedAt（毫秒）判斷新舊；啟動時自動對齊，任一邊遺失都可從另一邊還原。
-   - 熟悉度與收藏以「字義」為單位記錄；詞條另有自己的收藏狀態。詞條熟悉度一律由字義計算（見 progress.js）。
+   - 主要儲存：IndexedDB(資料庫 vocab6000-lab)
+   - 備援儲存：localStorage(vocab6000Lab.progressBackup.v1，精簡快照)
+   - 兩邊皆以 updatedAt(毫秒)判斷新舊；啟動時自動對齊，任一邊遺失都可從另一邊還原。
+   - 熟悉度與收藏以「字義」為單位記錄；詞條另有自己的收藏狀態。詞條熟悉度一律由字義計算(見 progress.js)。
    - 單純瀏覽不會寫入任何熟悉度；只有學生主動標記才會改變紀錄。
    - 所有名稱皆加上本專案前綴，避免與同網域其他網站衝突。
    ========================================================================== */
+import { ENTRY_RE, SENSE_RE, TARGET_RE, isEntryId, isSenseId } from './ids.js';
+import { NS, OTHER_SITE } from './namespace.js';
 import { isValidLevel } from './levels.js';
 
-export const DB_NAME = 'gsat-vocabulary-lab';
+export const DB_NAME = NS.db;
 export const DB_VERSION = 1;
 export const STORE_ENTRY = 'entryStates';
 export const STORE_SENSE = 'senseStates';
-/* 預留給後續階段（Phase 2 只建立、不寫入）：間隔複習、單字卡／複習紀錄、測驗、學習計畫、自訂單字本 */
+/* 預留給後續階段(Phase 2 只建立、不寫入)：間隔複習、單字卡／複習紀錄、測驗、學習計畫、自訂單字本 */
 export const RESERVED_STORES = [
   { name: 'reviewStates', options: { keyPath: 'senseId' }, indexes: [['due', 'due']] },
   { name: 'reviewLogs', options: { keyPath: 'logId', autoIncrement: true }, indexes: [['senseId', 'senseId'], ['at', 'at']] },
@@ -22,16 +24,16 @@ export const RESERVED_STORES = [
   { name: 'wordLists', options: { keyPath: 'id' }, indexes: [] },
   { name: 'meta', options: { keyPath: 'key' }, indexes: [] },
 ];
-export const LS_PREFIX = 'gsatVocabLab.';
+export const LS_PREFIX = NS.lsPrefix;
 export const LS_BACKUP = LS_PREFIX + 'progressBackup.v1';
 export const LS_SETTINGS = LS_PREFIX + 'settings.v1';
 export const LS_UI = LS_PREFIX + 'ui.v1';
 export const LS_LASTVIEW = LS_PREFIX + 'lastView.v1';
-export const EXPORT_FORMAT = 'gsat-vocabulary-lab/progress';
-export const EXPORT_FORMAT_VERSION = 6; // Phase 8：新增 mine（自訂單字本、筆記、標籤）、prefs（語音偏好）、integrity（SHA-256 檢查碼）；Phase 4：新增 srs（智慧複習排程）欄位；Phase 5：新增 quiz（自我測驗、錯題本）欄位；Phase 6：新增 planner（學習計畫）欄位；Phase 7：新增 analytics（每日熟悉度紀錄）欄位；可匯入 1～6 版
-const SENSE_ID_RE = /^R\d{3}-\d{4}-(O|X\d+)$/; // Phase 1 字義 ID，例：R111-0001-O、R111-0001-X2
+export const EXPORT_FORMAT = NS.backupFormat;
+export const EXPORT_FORMAT_VERSION = 6; // Phase 8：新增 mine(自訂單字本、筆記、標籤)、prefs(語音偏好)、integrity(SHA-256 檢查碼)；Phase 4：新增 srs(智慧複習排程)欄位；Phase 5：新增 quiz(自我測驗、錯題本)欄位；Phase 6：新增 planner(學習計畫)欄位；Phase 7：新增 analytics(每日熟悉度紀錄)欄位；可匯入 1～6 版
+const SENSE_ID_RE = SENSE_RE; // 共用 ID 規則 (js/ids.js)
 const SNAPSHOT_VERSION = 2;
-const CHANNEL = 'gsat-vocabulary-lab';
+const CHANNEL = NS.channelPrefix;
 
 const entries = new Map(); // entryId -> { id, fav, favAt, updatedAt }
 const senses = new Map();  // senseId -> { id, entryId, level, fav, favAt, firstStudiedAt, lastStudiedAt, updatedAt }
@@ -107,7 +109,7 @@ function idbWrite(entryRecs, senseRecs, clearFirst) {
       entryRecs.forEach(r => es.put(r));
       senseRecs.forEach(r => ss.put(r));
     } catch (e) {
-      /* Phase 8.1：同步錯誤（例如資料無法複製）時中止整筆交易，避免「已清除、未寫入」只完成一半 */
+      /* Phase 8.1：同步錯誤(例如資料無法複製)時中止整筆交易，避免「已清除、未寫入」只完成一半 */
       try { tx.abort(); } catch (e2) { /* noop */ }
       reject(e);
       return;
@@ -290,7 +292,7 @@ export async function init() {
 }
 
 export function getStatus() { return { ...status }; }
-/* Phase 3：供作答紀錄（reviewLogs）與單字卡進度（meta）共用同一個 IndexedDB 連線；無法使用時回傳 null */
+/* Phase 3：供作答紀錄(reviewLogs)與單字卡進度(meta)共用同一個 IndexedDB 連線；無法使用時回傳 null */
 export function getDB() { return db; }
 export async function listStores() {
   return db ? [...db.objectStoreNames] : [];
@@ -365,7 +367,7 @@ export function change(ops, label, opts = {}) {
 
 /*
   Phase 3：單字卡專用的修改入口。與 change() 相同地寫入紀錄並通知各頁面，
-  但不放進全站復原堆疊，而是把「修改前狀態」交給呼叫端（單字卡自己的復原紀錄，會一併復原作答紀錄與進度）。
+  但不放進全站復原堆疊，而是把「修改前狀態」交給呼叫端(單字卡自己的復原紀錄，會一併復原作答紀錄與進度)。
   回傳 { count, before, entryIds }；before 可原封不動交給 restore() 還原。
 */
 export function applyChange(ops, label) {
@@ -376,7 +378,7 @@ export function applyChange(ops, label) {
   return { count: eOut.length + sOut.length, before, entryIds: [...touchedEntries] };
 }
 
-/* 將 applyChange() 回傳的修改前狀態寫回（以新的時間戳寫入，確保合併匯入時以復原後為準） */
+/* 將 applyChange() 回傳的修改前狀態寫回(以新的時間戳寫入，確保合併匯入時以復原後為準) */
 export function restore(before, label) {
   if (!Array.isArray(before) || !before.length) return 0;
   const t = stamp();
@@ -419,10 +421,10 @@ export function exportData(datasetInfo, settings) {
   return {
     format: EXPORT_FORMAT,
     formatVersion: EXPORT_FORMAT_VERSION,
-    app: { name: 'GSAT Vocabulary Lab', phase: 8 },
+    app: { name: 'Vocabulary 6000 Lab', site: NS.site },
     exportedAt: new Date().toISOString(),
     dataset: datasetInfo || null,
-    idScheme: { entry: 'entryId（例：E00012）', sense: 'senseId（例：R111-0001-O）' },
+    idScheme: { scheme: 'ceec108-v1', entry: 'entryId (例：CEEC108-L1-0002)', sense: 'senseId (例：CEEC108-L1-0002-S001)' },
     counts: { entries: entries.size, senses: senses.size },
     entries: [...entries.values()].map(r => ({ id: r.id, fav: r.fav, favAt: r.favAt, updatedAt: r.updatedAt })),
     senses: [...senses.values()].map(r => ({
@@ -436,14 +438,15 @@ export function exportData(datasetInfo, settings) {
 /* 驗證匯入檔；回傳 { ok, error?, entries, senses, settings, info, invalid } */
 export function parseImport(obj) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: '檔案內容不是有效的 JSON 物件。' };
-  if (obj.format !== EXPORT_FORMAT) return { ok: false, error: '這不是 GSAT Vocabulary Lab 匯出的學習紀錄檔（format 欄位不符）。' };
+  if (obj.format === OTHER_SITE.backupFormat) return { ok: false, otherSite: true, error: `這是 ${OTHER_SITE.name} (學測英文字彙學習平台) 的備份檔，兩個網站的學習紀錄互相獨立、不能混用。請到原網站匯入這個檔案。` };
+  if (obj.format !== EXPORT_FORMAT) return { ok: false, error: '這不是 Vocabulary 6000 Lab 匯出的學習紀錄檔 (format 欄位不符)。' };
   if (typeof obj.formatVersion !== 'number' || obj.formatVersion < 1) return { ok: false, error: '缺少或無效的 formatVersion 版本資訊。' };
   if (obj.formatVersion > EXPORT_FORMAT_VERSION) return { ok: false, error: '學習紀錄格式版本較新，請先更新網站後再匯入。' };
   if (!Array.isArray(obj.entries) || !Array.isArray(obj.senses)) return { ok: false, error: '檔案缺少 entries 或 senses 欄位。' };
   let invalid = 0;
   const es = [], ss = [];
   obj.entries.forEach(r => {
-    if (!r || typeof r.id !== 'string' || !/^E\d+$/.test(r.id)) { invalid++; return; }
+    if (!r || typeof r.id !== 'string' || !isEntryId(r.id)) { invalid++; return; }
     es.push(cleanEntry(r));
   });
   obj.senses.forEach(r => {
@@ -457,10 +460,10 @@ export function parseImport(obj) {
   };
 }
 
-/* mode: 'merge'（依 updatedAt 保留較新者）或 'replace'（先清除再匯入） */
+/* mode: 'merge'(依 updatedAt 保留較新者)或 'replace'(先清除再匯入) */
 export async function applyImport(parsed, mode) {
-  /* Phase 8.1：先算出匯入後的結果並寫入 IndexedDB（單一交易），成功後才更新記憶體與 localStorage 快照。
-     寫入失敗時目前紀錄完全不變，並拋出錯誤讓匯入流程提示學生（舊版會吞掉錯誤、顯示匯入成功，記憶體與資料庫可能不一致）。 */
+  /* Phase 8.1：先算出匯入後的結果並寫入 IndexedDB(單一交易)，成功後才更新記憶體與 localStorage 快照。
+     寫入失敗時目前紀錄完全不變，並拋出錯誤讓匯入流程提示學生(舊版會吞掉錯誤、顯示匯入成功，記憶體與資料庫可能不一致)。 */
   const changedE = [], changedS = [];
   const nextE = mode === 'replace' ? new Map() : new Map(entries);
   const nextS = mode === 'replace' ? new Map() : new Map(senses);
@@ -476,7 +479,7 @@ export async function applyImport(parsed, mode) {
       await idbWrite(mode === 'replace' ? [...nextE.values()] : changedE, mode === 'replace' ? [...nextS.values()] : changedS, mode === 'replace');
       status.lastSavedAt = Date.now();
     } catch (e) {
-      status.error = 'IndexedDB 寫入失敗（可能是儲存空間不足），這次匯入的熟悉度與收藏沒有寫入，目前紀錄維持不變。';
+      status.error = 'IndexedDB 寫入失敗(可能是儲存空間不足)，這次匯入的熟悉度與收藏沒有寫入，目前紀錄維持不變。';
       notify({ type: 'error', error: e });
       throw e;
     }

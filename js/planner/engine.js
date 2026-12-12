@@ -1,6 +1,6 @@
 /* ==========================================================================
-   學習計畫引擎（Phase 6）：把計畫資料（pstore）、學習紀錄（store／srs／qstore）與計算（calc）接在一起
-   - 任何頁面的學習活動（字庫標記、單字卡、智慧複習、自我測驗）都會即時反映在計畫進度：
+   學習計畫引擎(Phase 6)：把計畫資料(pstore)、學習紀錄(store／srs／qstore)與計算(calc)接在一起
+   - 任何頁面的學習活動(字庫標記、單字卡、智慧複習、自我測驗)都會即時反映在計畫進度：
      引擎監聽各模組的變更通知，重新推算進度並更新「今天」的任務快照。
    - 過去的日子：網站開啟時把「尚未結算」的快照依紀錄補齊完成量後標記為已結算；目標不會被改寫。
    - 引擎不會寫入熟悉度、作答紀錄、測驗結果或 FSRS 排程。
@@ -33,7 +33,7 @@ function notify(evt) { listeners.forEach(fn => { try { fn(evt); } catch (e) { co
 export function isReady() { return ready; }
 export function getData() { return data; }
 
-/* ------------------------------ 紀錄索引（有變更才重建） ------------------------------ */
+/* ------------------------------ 紀錄索引(有變更才重建) ------------------------------ */
 function bump() { version++; statusCache.clear(); }
 export function activity() {
   if (act && actVersion === version) return act;
@@ -78,7 +78,7 @@ export function ctxFor(now = Date.now(), plan = null) {
 export function leechSet(now = Date.now()) { return derivedSets(now).leech; }
 export function activeErrors(now = Date.now()) { return derivedSets(now).activeErrors; }
 
-/* 上一個學習日的新字義目標（避免每日量突然暴增） */
+/* 上一個學習日的新字義目標(避免每日量突然暴增) */
 function prevTargetOf(plan, todayKey) {
   const list = P.daysFor(plan.id).filter(r => r.day < todayKey && (r.type === 'study' || r.type === 'final'));
   const last = list[list.length - 1];
@@ -143,7 +143,7 @@ export async function updateToday(now = Date.now()) {
   if (list.length) await P.upsertDays(list, idxToKey(today));
 }
 /*
-  結算過去的快照：依紀錄重新推算完成量（只會增加，不會減少；目標不變），並標記為已結算。
+  結算過去的快照：依紀錄重新推算完成量(只會增加，不會減少；目標不變)，並標記為已結算。
   紀錄本身有時間戳記，因此即使當天在關閉網頁前沒有更新快照，也能補上正確的完成量。
 */
 export async function finalizePast(now = Date.now()) {
@@ -166,7 +166,7 @@ export async function finalizePast(now = Date.now()) {
   return out.length;
 }
 
-/* ------------------------------ 任務的學習清單（開始任務時才計算） ------------------------------ */
+/* ------------------------------ 任務的學習清單(開始任務時才計算) ------------------------------ */
 function priorityNew(plan, st, ctx) {
   const sc = st.sc;
   const pr = plan.priority || {};
@@ -199,7 +199,7 @@ const practicedToday = (sc, sid, d) => { const x = sc.act.days.get(d); return !!
 const answeredToday = (sc, sid, d) => { const x = sc.act.days.get(d); return !!(x && x.quiz.some(v => v.sid === sid && v.outcome !== 'unanswered')); };
 
 /*
-  回傳開始任務需要的字義清單（依優先順序）。n＝建議數量（剩餘量；已完成時提供「再多練習」的份量）。
+  回傳開始任務需要的字義清單(依優先順序)。n＝建議數量(剩餘量；已完成時提供「再多練習」的份量)。
 */
 export function listFor(plan, key, now = Date.now()) {
   const st = statusOf(plan, now);
@@ -280,20 +280,20 @@ export function launchSpec(plan, key) {
   return { to: 'flashcards', mode: 'en-zh', unit: 'sense' };
 }
 
-/* 「繼續今日學習」：建議順序（先完成到期複習）中第一個還沒完成的任務 */
+/* 「繼續今日學習」：建議順序(先完成到期複習)中第一個還沒完成的任務 */
 export const SUGGESTED_ORDER = ['review', 'new', 'final', 'errors', 'quiz', 'original', 'polysemy', 'fav'];
 export function nextTask(st) {
   for (const k of SUGGESTED_ORDER) { const t = st.tasks.find(x => x.key === k); if (t && t.remaining > 0) return t; }
   return null;
 }
 
-/* 弱點導向推薦（依全站紀錄） */
+/* 弱點導向推薦(依全站紀錄) */
 export function weakness(now = Date.now()) {
   const dv = derivedSets(now);
   return weakLists({ data, now, logs: srs.getLogs(), results: qstore.allResults(), level: store.getSenseLevel, leech: dv.leech, improved: sid => dv.improved.has(sid) });
 }
 
-/* 某一天的類型（日曆用） */
+/* 某一天的類型(日曆用) */
 export function dayTypeOf(plan, idx) { return dayType(plan, idx); }
 export { finalCandidates, MULTI_SENSE_MIN };
 
@@ -321,7 +321,7 @@ export async function init(d) {
     notify({ type: 'plans', evt });
     if (evt.type !== 'ready') schedule('plans');
   });
-  /* 跨日（臺灣時間午夜）或裝置時間改變：結算前一天並重新計算 */
+  /* 跨日(臺灣時間午夜)或裝置時間改變：結算前一天並重新計算 */
   dayTimer = setInterval(async () => {
     const t = dayIndex(Date.now());
     if (t !== lastToday) {
@@ -335,7 +335,7 @@ export async function init(d) {
   notify({ type: 'ready' });
   return true;
 }
-/* 裝置時間比最近一次儲存的快照還早（例如手動把時間調回去）：計畫仍以目前時間計算，已存在的快照不會被改寫 */
+/* 裝置時間比最近一次儲存的快照還早(例如手動把時間調回去)：計畫仍以目前時間計算，已存在的快照不會被改寫 */
 export function clockSkew(now = Date.now()) {
   let max = 0;
   P.allDays().forEach(r => { if (r.updatedAt > max) max = r.updatedAt; });

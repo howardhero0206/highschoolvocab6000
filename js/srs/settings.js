@@ -1,7 +1,7 @@
 /* ==========================================================================
-   智慧複習的每日學習設定（Phase 4）— localStorage `gsatVocabLab.srs.settings.v1`，變更後立即自動儲存。
+   智慧複習的每日學習設定(Phase 4)— localStorage `vocab6000Lab.srs.settings.v1`，變更後立即自動儲存。
    預設學習量只是建議值，每位學生都可以依自己的時間調整。
-   卡片的字體、例句、翻譯、來源等顯示設定沿用單字卡設定（gsatVocabLab.flashcards.v1），不重複保存。
+   卡片的字體、例句、翻譯、來源等顯示設定沿用單字卡設定(vocab6000Lab.flashcards.v1)，不重複保存。
    ========================================================================== */
 import { lsGet, lsSet, LS_PREFIX } from '../store.js';
 
@@ -16,7 +16,7 @@ export const PRESETS = [
   { key: 'light', label: '輕量模式', desc: '每日 5 個新字義，最多 30 個複習字義。', values: { newPerDay: 5, reviewsPerDay: 30, roundSize: 10, dailyMinutes: 10 } },
   { key: 'normal', label: '一般模式', desc: '每日 15 個新字義，最多 50 個複習字義。', values: { newPerDay: 15, reviewsPerDay: 50, roundSize: 20, dailyMinutes: 20 } },
   { key: 'intense', label: '加強模式', desc: '每日 30 個新字義，最多 100 個複習字義。', values: { newPerDay: 30, reviewsPerDay: 100, roundSize: 30, dailyMinutes: 40 } },
-  { key: 'sprint', label: '衝刺模式', desc: '優先安排學測原題字義、不熟悉與反覆忘記的字義，練習較密集。', values: { newPerDay: 20, reviewsPerDay: 150, roundSize: 30, dailyMinutes: 45, prioOriginal: true, prioWeak: true, prioHighFreq: true } },
+  { key: 'sprint', label: '衝刺模式', desc: '優先安排一般字義、不熟悉與反覆忘記的字義，練習較密集。', values: { newPerDay: 20, reviewsPerDay: 150, roundSize: 30, dailyMinutes: 45, prioOriginal: true, prioWeak: true, prioHighFreq: true } },
   { key: 'custom', label: '自訂模式', desc: '自行設定下方所有參數。', values: {} },
 ];
 
@@ -36,8 +36,8 @@ export const DEFAULTS = Object.freeze({
   showNextTime: true,
   requireFlip: true,
   swipe: true,
-  pauseNewDay: null,     // 今天暫停新字義（臺灣日序號），隔天自動恢復
-  extraReviewDay: null,  // 今天額外增加的複習量（超過每日上限仍要繼續時）
+  pauseNewDay: null,     // 今天暫停新字義(臺灣日序號)，隔天自動恢復
+  extraReviewDay: null,  // 今天額外增加的複習量(超過每日上限仍要繼續時)
   extraReviews: 0,
   hintSeen: false,
 });
@@ -67,7 +67,7 @@ function emit(key) { listeners.forEach(fn => { try { fn(key, { ...cur }); } catc
 
 export function getSrsSettings() { return { ...cur, years: cur.years.slice(), parts: cur.parts.slice() }; }
 
-/* 實際使用的每日複習上限（含今天額外增加的量；0＝不限） */
+/* 實際使用的每日複習上限(含今天額外增加的量；0＝不限) */
 export function effectiveReviewLimit(s, todayIdx) {
   if (!s.reviewsPerDay) return 0;
   return s.reviewsPerDay + (s.extraReviewDay === todayIdx ? s.extraReviews || 0 : 0);
@@ -104,7 +104,7 @@ export function importSrsSettings(obj) {
   lsSet(LS_SRS_SETTINGS, cur);
   emit('*');
 }
-/* 重新讀取（其他分頁修改設定時） */
+/* 重新讀取(其他分頁修改設定時) */
 export function reloadSrsSettings() {
   cur = { ...DEFAULTS, ...sanitize(lsGet(LS_SRS_SETTINGS, {})) };
   emit('*');

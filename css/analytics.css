@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Phase 7 學習分析（an-）
-   色盤（已用色覺辨識工具檢查：一般視覺與三種色覺差異下相鄰顏色都可分辨；淺色與深色模式各自選色）：
-   - 熟悉度五級 --an-lv0～4：灰（尚未學習）、磚紅（不熟悉）、黃褐（模糊印象）、淺藍綠（大致熟悉）、深藍綠（已熟練）
-   - 活動類別 --an-s1～3：單字卡（藍綠）、智慧複習（藍紫）、測驗（琥珀）
-   - 熱力圖 --an-h0～4：單一色相由淺到深（0＝沒有紀錄，中性色，不代表缺失）
+   Phase 7 學習分析(an-)
+   色盤(已用色覺辨識工具檢查：一般視覺與三種色覺差異下相鄰顏色都可分辨；淺色與深色模式各自選色)：
+   - 熟悉度五級 --an-lv0～4：灰(尚未學習)、磚紅(不熟悉)、黃褐(模糊印象)、淺藍綠(大致熟悉)、深藍綠(已熟練)
+   - 活動類別 --an-s1～3：單字卡(藍綠)、智慧複習(藍紫)、測驗(琥珀)
+   - 熱力圖 --an-h0～4：單一色相由淺到深(0＝沒有紀錄，中性色，不代表缺失)
    顏色不是唯一辨識方式：每張圖都有圖例、數值提示與表格檢視。
    ========================================================================== */
 :root {
-  --an-lv0: #A9ACAB; --an-lv1: #B5675A; --an-lv2: #D6B060; --an-lv3: #6AA3A8; --an-lv4: #33706B;
-  --an-s1: #2F6B66; --an-s2: #7485C2; --an-s3: #C28F3E;
-  --an-h0: #EAE7DF; --an-h1: #CFE3DF; --an-h2: #9CC6BE; --an-h3: #5E9C93; --an-h4: #2F6B66;
+  --an-lv0: #A3ACB8; --an-lv1: #B5675A; --an-lv2: #D6B060; --an-lv3: #6AA3A8; --an-lv4: #33706B;
+  --an-s1: #2A4F7F; --an-s2: #7485C2; --an-s3: #C28F3E;
+  --an-h0: #DFE7F1; --an-h1: #CFE3DF; --an-h2: #9CC6BE; --an-h3: #5E9C93; --an-h4: #2A4F7F;
   --an-grid: color-mix(in srgb, var(--border) 85%, transparent);
 }
 :root[data-theme="dark"] {
   --an-lv0: #969D9D; --an-lv1: #99574C; --an-lv2: #B8964E; --an-lv3: #286D66; --an-lv4: #64AB9D;
   --an-s1: #3F8A7E; --an-s2: #8693D4; --an-s3: #B9904A;
-  --an-h0: #303536; --an-h1: #2C4A46; --an-h2: #3C6F68; --an-h3: #57978D; --an-h4: #8CC7BC;
+  --an-h0: #2A3C56; --an-h1: #2C4A46; --an-h2: #3C6F68; --an-h3: #57978D; --an-h4: #8CC7BC;
 }
 .an-l0 { --c: var(--an-lv0); } .an-l1 { --c: var(--an-lv1); } .an-l2 { --c: var(--an-lv2); } .an-l3 { --c: var(--an-lv3); } .an-l4 { --c: var(--an-lv4); }
 .an-s1 { --c: var(--an-s1); } .an-s2 { --c: var(--an-s2); } .an-s3 { --c: var(--an-s3); }
@@ -217,26 +217,26 @@
 .an-home-num b { font-size: calc(19px * var(--fs)); font-variant-numeric: tabular-nums; font-weight: 650; }
 .an-home-tip { margin: 0; font-size: calc(13.5px * var(--fs)); color: var(--text-2); line-height: 1.6; }
 
-/* 學習報告（A4） */
+/* 學習報告(A4) */
 .an-report-form { display: flex; flex-direction: column; gap: 12px; }
 .an-field { display: flex; flex-direction: column; gap: 6px; font-size: calc(13.5px * var(--fs)); border: 0; padding: 0; margin: 0; }
 .an-field legend { padding: 0; margin-bottom: 6px; }
 .an-report-preview { margin-top: 18px; overflow-x: auto; }
 .an-report { background: #fff; color: #222; width: 210mm; max-width: 100%; min-height: 200mm; margin: 0 auto; padding: 16mm 15mm; box-shadow: var(--shadow); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; }
 .an-report h1 { font-size: 21px; margin: 2px 0 8px; color: #1d2224; }
-.an-report h2 { font-size: 14.5px; margin: 0 0 6px; color: #2C5653; border-bottom: 1.5px solid #2C5653; padding-bottom: 3px; }
-.an-rp-eyebrow { margin: 0; color: #5A6164; font-size: 11.5px; letter-spacing: .02em; }
+.an-report h2 { font-size: 14.5px; margin: 0 0 6px; color: #203D63; border-bottom: 1.5px solid #203D63; padding-bottom: 3px; }
+.an-rp-eyebrow { margin: 0; color: #4A5668; font-size: 11.5px; letter-spacing: .02em; }
 .an-rp-meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 12px; font-size: 12px; color: #3b4144; }
-.an-rp-meta dt { color: #6b7275; }
+.an-rp-meta dt { color: #5A667A; }
 .an-rp-meta dd { margin: 0; }
 .an-rp-sec { margin-top: 12px; break-inside: avoid; }
 .an-rp-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.an-rp-table th, .an-rp-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #e3dfd5; vertical-align: top; }
-.an-rp-table thead th { background: #f2f0ea; font-weight: 600; }
+.an-rp-table th, .an-rp-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #D9E1EC; vertical-align: top; }
+.an-rp-table thead th { background: #EAF0F7; font-weight: 600; }
 .an-rp-table tbody th { font-weight: 500; width: 46%; color: #333; }
 .an-rp-words td:nth-child(3) { white-space: nowrap; }
-.an-rp-d { color: #6b7275; }
-.an-rp-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #cfcac0; color: #5A6164; font-size: 11px; }
+.an-rp-d { color: #5A667A; }
+.an-rp-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #BFCBDB; color: #4A5668; font-size: 11px; }
 .an-rp-foot p { margin: 2px 0; }
 
 /* ------------------------------ 響應式 ------------------------------ */
@@ -278,7 +278,7 @@
   .an-tip { display: none !important; }
 }
 
-/* 首頁：熟悉度計算規則改為可展開（縮短手機首頁） */
+/* 首頁：熟悉度計算規則改為可展開(縮短手機首頁) */
 .home-rules > summary { list-style: none; cursor: pointer; }
 .home-rules > summary::-webkit-details-marker { display: none; }
 .home-rules > summary .section-note::after { content: ' ▾'; }
@@ -286,6 +286,6 @@
 a.an-home-num { color: var(--text); }
 a.an-home-num:hover { text-decoration: none; background: var(--surface-3); }
 
-/* 首頁摘要卡片與前後卡片的間距（其他首頁卡片以 .resume + … 設定，這張卡片沒有 .resume） */
+/* 首頁摘要卡片與前後卡片的間距(其他首頁卡片以 .resume + … 設定，這張卡片沒有 .resume) */
 .view > .an-home { margin-top: 12px; }
 .view > .an-home + .card { margin-top: 12px; }

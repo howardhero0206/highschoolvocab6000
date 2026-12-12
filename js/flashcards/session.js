@@ -1,7 +1,7 @@
 /* ==========================================================================
-   單字卡學習進度（Phase 3）：自動儲存本輪範圍、卡片順序、目前位置、各卡評價、時間與復原紀錄。
-   - 主要：localStorage `gsatVocabLab.flashcards.session.v1`（同步寫入，重新整理或關閉前不會遺失）
-   - 備援：IndexedDB `gsat-vocabulary-lab` → `meta` 資料表，鍵 `flashcardSession`
+   單字卡學習進度(Phase 3)：自動儲存本輪範圍、卡片順序、目前位置、各卡評價、時間與復原紀錄。
+   - 主要：localStorage `vocab6000Lab.flashcards.session.v1`(同步寫入，重新整理或關閉前不會遺失)
+   - 備援：IndexedDB `vocab6000-lab` → `meta` 資料表，鍵 `flashcardSession`
    - 啟動時兩邊以 updatedAt 較新者為準；任一邊遺失都能還原。
    ========================================================================== */
 import { getDB, lsGet, LS_PREFIX } from '../store.js';
@@ -19,7 +19,7 @@ function validCard(c) {
     && Array.isArray(c.s) && c.s.length && c.s.every(x => typeof x === 'string') && typeof c.m === 'string';
 }
 
-/* 讀入時檢查結構；格式不符回傳 null（不會影響熟悉度等其他紀錄） */
+/* 讀入時檢查結構；格式不符回傳 null(不會影響熟悉度等其他紀錄) */
 export function sanitizeSession(s) {
   if (!s || typeof s !== 'object' || s.v !== SESSION_VERSION || typeof s.id !== 'string') return null;
   if (!Array.isArray(s.cards) || !s.cards.length || !s.cards.every(validCard)) return null;
@@ -61,7 +61,7 @@ export function create(config, cards, extra = {}) {
     activeMs: 0,
     config,
     label: extra.label || '',
-    origin: extra.origin || null,      // 重新練習時記錄來源（例：上一輪的不會卡片）
+    origin: extra.origin || null,      // 重新練習時記錄來源(例：上一輪的不會卡片)
     cards,
     pos: 0,
     results: cards.map(() => null),
@@ -126,7 +126,7 @@ export function save(session) {
   idbPut(session);
   return ok;
 }
-/* 立即把待寫入的 IndexedDB 備份送出（離開頁面時呼叫） */
+/* 立即把待寫入的 IndexedDB 備份送出(離開頁面時呼叫) */
 export function flush() {
   if (!lastIDB) return;
   clearTimeout(idbTimer);
@@ -145,7 +145,7 @@ export function clear() {
   if (db) { try { db.transaction('meta', 'readwrite').objectStore('meta').delete(META_KEY); } catch (e) { /* noop */ } }
 }
 
-/* 只讀取（不寫回），供學習總覽顯示「繼續上次練習」 */
+/* 只讀取(不寫回)，供學習總覽顯示「繼續上次練習」 */
 export function peek() { return sanitizeSession(lsGet(LS_SESSION, null)); }
 
 /* ------------------------------ 統計 ------------------------------ */

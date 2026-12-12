@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Phase 5 自我測驗：題目內容 HTML（作答中、練習回饋、結果檢討共用）
-   mode：'run'（作答中，不顯示答案與解析）｜'feedback'（練習模式已作答）｜'review'（交卷後檢討、完整試卷）
+   Phase 5 自我測驗：題目內容 HTML(作答中、練習回饋、結果檢討共用)
+   mode：'run'(作答中，不顯示答案與解析)｜'feedback'(練習模式已作答)｜'review'(交卷後檢討、完整試卷)
    ========================================================================== */
 import { esc, icon } from '../ui.js';
 import { TYPE_BY_KEY } from './types.js';
@@ -9,7 +9,7 @@ import { LETTERS, markSpans, blankHTML, hintHTML, optionDetail, senseInfo, relat
 
 const inputOf = q => (TYPE_BY_KEY[q.type] || {}).input;
 
-/* 題幹（不含選項） */
+/* 題幹(不含選項) */
 export function stemHTML(q, ans, mode, ctx) {
   const reveal = mode !== 'run';
   const g = ans && ans.result;
@@ -87,11 +87,11 @@ function typedHTML(q, ans, mode, ctx) {
   }
   const g = ans && ans.result;
   const verdict = g ? g.verdict : 'empty';
-  // 只有「接近正確」的答案（拼錯幾個字母、詞形、連字號、英美拼法、大小寫）才顯示字母差異；完全不同的答案顯示差異沒有意義
+  // 只有「接近正確」的答案(拼錯幾個字母、詞形、連字號、英美拼法、大小寫)才顯示字母差異；完全不同的答案顯示差異沒有意義
   const close = ['spelling', 'hyphen', 'wrong-form', 'variant-off', 'case', 'homophone'].includes(verdict);
   const diff = g && !g.correct && v && close ? diffChars(v.trim().toLowerCase(), String(q.correctAnswer).toLowerCase()) : null;
   return `<div class="qz-typed-result">
-    <div class="qz-kv"><span class="k">妳的答案</span><span class="v ${g && g.correct ? 'ok' : 'bad'}" lang="en">${v ? esc(v) : '（未作答）'}</span><span class="badge ${g && g.correct ? 'accent' : ''}">${esc(VERDICT_LABEL[verdict] || '')}</span></div>
+    <div class="qz-kv"><span class="k">妳的答案</span><span class="v ${g && g.correct ? 'ok' : 'bad'}" lang="en">${v ? esc(v) : '(未作答)'}</span><span class="badge ${g && g.correct ? 'accent' : ''}">${esc(VERDICT_LABEL[verdict] || '')}</span></div>
     <div class="qz-kv"><span class="k">正確答案</span><span class="v ok" lang="en">${esc(q.correctAnswer)}</span></div>
     ${diff ? `<div class="qz-kv"><span class="k">差異</span><span class="v qz-diff" lang="en" aria-label="字母差異">${diff.map(d => d.op === 'same' ? esc(d.a) : d.op === 'del' ? `<del>${esc(d.a)}</del>` : d.op === 'ins' ? `<ins>${esc(d.b)}</ins>` : `<del>${esc(d.a)}</del><ins>${esc(d.b)}</ins>`).join('')}</span></div>` : ''}
     ${g && g.note ? `<p class="qz-note">${esc(g.note)}</p>` : ''}
@@ -118,11 +118,11 @@ function matchingHTML(q, ans, mode, ctx) {
         <span class="qz-letter-badge" aria-hidden="true">${LETTERS[j]}</span><span class="t">${esc(q.pairs[pi].meaning)}</span>
         <span class="qz-mtag">${who >= 0 ? `← ${who + 1}` : ''}</span></button>`;
     }).join('')}</div>
-    ${reveal ? `<div class="qz-match-key"><div class="fc-label">正確配對</div><ul>${q.pairs.map((p, i) => `<li class="${g && g.pairs && g.pairs[i].ok ? 'ok' : 'bad'}"><span lang="en">${esc(p.word)}</span>（${esc(p.pos || '')}）＝ ${esc(p.meaning)}${g && g.pairs && !g.pairs[i].ok ? `<span class="muted">　妳的配對：${val[i] !== null && val[i] !== undefined ? esc(q.pairs[val[i]].meaning) : '未配對'}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+    ${reveal ? `<div class="qz-match-key"><div class="fc-label">正確配對</div><ul>${q.pairs.map((p, i) => `<li class="${g && g.pairs && g.pairs[i].ok ? 'ok' : 'bad'}"><span lang="en">${esc(p.word)}</span>(${esc(p.pos || '')})＝ ${esc(p.meaning)}${g && g.pairs && !g.pairs[i].ok ? `<span class="muted">　妳的配對：${val[i] !== null && val[i] !== undefined ? esc(q.pairs[val[i]].meaning) : '未配對'}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
   </div>`;
 }
 
-/* 解析區（練習回饋、結果檢討）：判斷依據、例句與翻譯、學測來源、相關字義 */
+/* 解析區(練習回饋、結果檢討)：判斷依據、例句與翻譯、學測來源、相關字義 */
 export function explainHTML(q, ans, ctx, opts = {}) {
   const data = ctx.data;
   const g = ans && ans.result;
@@ -131,7 +131,7 @@ export function explainHTML(q, ans, ctx, opts = {}) {
   if (q.explanation) parts.push(`<div class="qz-exp-sec"><div class="qz-exp-h">判斷依據</div><p>${esc(q.explanation)}</p></div>`);
   if (g && !g.correct && g.chosenSenseId && g.chosenSenseId !== q.senseId) {
     const ci = senseInfo(data, g.chosenSenseId);
-    if (ci) parts.push(`<div class="qz-exp-sec"><div class="qz-exp-h">妳選的選項</div><p><span lang="en">${esc(ci.word)}</span>（${esc(ci.pos || '—')}）${esc(ci.gloss)}${g.autoReason === 'polysemy' ? '，這是同一個字的其他字義。' : ''}${g.lookAlike ? '，拼法和正確答案相近。' : ''}</p></div>`);
+    if (ci) parts.push(`<div class="qz-exp-sec"><div class="qz-exp-h">妳選的選項</div><p><span lang="en">${esc(ci.word)}</span>(${esc(ci.pos || '—')})${esc(ci.gloss)}${g.autoReason === 'polysemy' ? '，這是同一個字的其他字義。' : ''}${g.lookAlike ? '，拼法和正確答案相近。' : ''}</p></div>`);
   }
   if (si) {
     const ex = si.example;
@@ -142,7 +142,7 @@ export function explainHTML(q, ans, ctx, opts = {}) {
       ${si.source ? `<p class="qz-src-line">學測來源：${esc(si.source)}</p>` : ''}</div>`);
     if (opts.related !== false) {
       const rel = relatedSenses(data, q.senseId);
-      if (rel.length) parts.push(`<details class="qz-related"><summary>查看同一詞條的其他字義（${rel.length}）</summary><ul>${rel.map(r => `<li><span class="badge ${r.kind === 'original' ? 'accent' : ''}">${esc(r.kindLabel)}</span> <span lang="en">${esc(r.word)}</span>　${esc(r.text)}${r.year ? `<span class="muted">（${r.year}）</span>` : ''}</li>`).join('')}</ul></details>`);
+      if (rel.length) parts.push(`<details class="qz-related"><summary>查看同一詞條的其他字義(${rel.length})</summary><ul>${rel.map(r => `<li><span class="badge ${r.kind === 'original' ? 'accent' : ''}">${esc(r.kindLabel)}</span> <span lang="en">${esc(r.word)}</span>　${esc(r.text)}${r.year ? `<span class="muted">(${r.year})</span>` : ''}</li>`).join('')}</ul></details>`);
     }
   }
   if (q.type === 'gsat-mock') parts.push(`<p class="qz-src-line">本題為另行撰寫的學測詞彙模擬題，不是學測原題${q.difficulty ? `；目標難度 ${esc(q.difficulty)} 為命題者預估，非官方 CEFR 分級` : ''}。</p>`);

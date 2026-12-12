@@ -1,9 +1,9 @@
 /* ==========================================================================
-   單字卡（Phase 3）：學習設定 → 練習 → 完成報告
-   - 評價與既有「個別字義熟悉度」整合：不會→不熟悉、不確定→模糊印象、會→大致熟悉（已熟練維持不降級）、
-     另可手動標記已熟練；只更新卡片上呈現（也就是學生看到並評價）的字義，不會套用到同一詞條的其他字義。
-   - 正式評價另存作答紀錄（reviewLogs），與翻卡、跳過、上一張等操作分開。
-   - 進度（範圍、順序、位置、各卡結果、時間、復原紀錄）每次操作後自動儲存，可繼續、重新開始或放棄。
+   單字卡(Phase 3)：學習設定 → 練習 → 完成報告
+   - 評價與既有「個別字義熟悉度」整合：不會→不熟悉、不確定→模糊印象、會→大致熟悉(已熟練維持不降級)、
+     另可手動標記已熟練；只更新卡片上呈現(也就是學生看到並評價)的字義，不會套用到同一詞條的其他字義。
+   - 正式評價另存作答紀錄(reviewLogs)，與翻卡、跳過、上一張等操作分開。
+   - 進度(範圍、順序、位置、各卡結果、時間、復原紀錄)每次操作後自動儲存，可繼續、重新開始或放棄。
    ========================================================================== */
 import * as store from '../store.js';
 import * as reviewlog from '../reviewlog.js';
@@ -28,10 +28,10 @@ import { SMART, smartCounts, resolve as resolveList, baseFor as wlBase } from '.
 
 export const FC_SHORTCUTS = [
   ['Space', '翻面'],
-  ['←', '不會（標記為不熟悉）'],
-  ['→', '會（標記為大致熟悉；已熟練的字義維持已熟練）'],
-  ['↑', '不確定（標記為模糊印象）'],
-  ['U', '復原上一個操作（熟悉度與作答紀錄一併復原）'],
+  ['←', '不會(標記為不熟悉)'],
+  ['→', '會(標記為大致熟悉；已熟練的字義維持已熟練)'],
+  ['↑', '不確定(標記為模糊印象)'],
+  ['U', '復原上一個操作(熟悉度與作答紀錄一併復原)'],
   ['S', '收藏／取消收藏目前的卡片'],
   ['P', '播放英文發音'],
   ['Esc', '離開專注模式或全螢幕'],
@@ -41,7 +41,7 @@ const RESULT_LABEL = { again: '不會', hard: '不確定', good: '會', skip: '�
 const DIR_OF = { again: 'left', hard: 'up', good: 'right', mastered: 'right' };
 const ORDER_RANK = { again: 0, hard: 1, good: 2, mastered: 2 };
 
-/* 評價對應的熟悉度：會＝大致熟悉，但已熟練答對時維持原狀（不降級） */
+/* 評價對應的熟悉度：會＝大致熟悉，但已熟練答對時維持原狀(不降級) */
 export function levelFor(rating, current) {
   if (rating === 'again') return 1;
   if (rating === 'hard') return 2;
@@ -82,7 +82,7 @@ export function createFlashcardsView(root) {
   const markInteraction = () => { lastInteractionAt = Date.now(); };
   const voiceOpts = () => ({ accent: fc.accent, voiceURI: fc.voiceURI, rate: fc.rate, repeat: fc.repeat });
   const overlayOpen = () => !!document.querySelector('.modal-wrap') || !!(settingsDrawer && settingsDrawer.isOpen);
-  /* Phase 8：卡片背面顯示個人筆記（依「顯示個人筆記」設定；與正式字庫分開標示） */
+  /* Phase 8：卡片背面顯示個人筆記(依「顯示個人筆記」設定；與正式字庫分開標示) */
   const noteFor = key => noteBlockHTML(key, { compact: true, editable: false });
   const ctxFor = () => ({ fc, state: cardState, speechOK, level: store.getSenseLevel, cloze: clozeFor, note: noteFor });
   const curCard = () => (session && session.cards[session.pos]) || null;
@@ -173,7 +173,7 @@ export function createFlashcardsView(root) {
         <div class="fc-resume-body">
           <h2 id="fc-resume-h" class="fc-resume-title">繼續上次的單字卡練習</h2>
           <p class="fc-resume-desc"><span>${esc(modeOfSession(session))}・${esc(session.label)}</span>
-            <span>已完成 <strong>${fmtNum(t.handled)}</strong> / ${fmtNum(t.total)} 張（剩餘 ${fmtNum(t.remaining)} 張）・最近操作 ${esc(relTime(session.updatedAt))}</span></p>
+            <span>已完成 <strong>${fmtNum(t.handled)}</strong> / ${fmtNum(t.total)} 張(剩餘 ${fmtNum(t.remaining)} 張)・最近操作 ${esc(relTime(session.updatedAt))}</span></p>
         </div>
         <div class="fc-resume-actions">
           <button type="button" class="btn primary" data-fc="resume">${icon('arrow-right')}繼續上次練習</button>
@@ -206,8 +206,8 @@ export function createFlashcardsView(root) {
     if (deck.skipped.speech) skipNotes.push(`${fmtNum(deck.skipped.speech)} 張因裝置不支援語音而略過`);
     if (deck.skipped.mode) skipNotes.push(`${fmtNum(deck.skipped.mode)} 張不適用所選的混合模式而略過`);
     if (deck.skipped.original) skipNotes.push(unit === 'entry'
-      ? `原題字義模式只評價原題字義，${fmtNum(deck.skipped.original)} 個詞條在目前範圍內沒有原題字義，不製成卡片`
-      : `原題字義模式只評價原題字義，${fmtNum(deck.skipped.original)} 個延伸字義不製成卡片`);
+      ? `一般字義模式只評價一般字義，${fmtNum(deck.skipped.original)} 個詞條在目前範圍內沒有一般字義，不製成卡片`
+      : `一般字義模式只評價一般字義，${fmtNum(deck.skipped.original)} 個熟字僻義不製成卡片`);
     const focusKey = opts.focus || null;
 
     root.innerHTML = `<div class="view fc-view">
@@ -223,25 +223,25 @@ export function createFlashcardsView(root) {
             <div class="fc-field">
               <div class="fc-label">從哪裡選字</div>
               <div class="chips">
-                ${chip('source', 'all', '歷屆學測字庫（全部）', cfg.source === 'all', data.entries.length)}
+                ${chip('source', 'all', '分級字庫(全部)', cfg.source === 'all', data.entries.length)}
                 ${chip('source', 'library', '目前字庫篩選結果', cfg.source === 'library', lib.count)}
                 ${chip('source', 'my', '我的收藏', cfg.source === 'my', my.count)}
                 ${chip('source', 'wlist', '我的單字本', cfg.source === 'wlist', null)}
               </div>
               ${cfg.source === 'wlist' ? wlistChips() : ''}
-              ${cfg.source === 'library' || cfg.source === 'my' ? `<p class="fc-hint">${cfg.source === 'library' ? '使用「歷屆學測字庫」頁目前的搜尋與篩選條件' : '使用「我的單字本」頁目前的搜尋與篩選條件'}，再套用下方條件。<a href="#/${cfg.source === 'my' ? 'my' : 'library'}">調整篩選</a></p>` : ''}
+              ${cfg.source === 'library' || cfg.source === 'my' ? `<p class="fc-hint">${cfg.source === 'library' ? '使用「分級字庫」頁目前的搜尋與篩選條件' : '使用「我的單字本」頁目前的搜尋與篩選條件'}，再套用下方條件。<a href="#/${cfg.source === 'my' ? 'my' : 'library'}">調整篩選</a></p>` : ''}
             </div>
             <div class="fc-field">
-              <div class="fc-label">學測年度 <span class="fc-label-note">可多選，不選＝全部</span></div>
-              <div class="chips">${data.years.map(y => chip('years', y, `${y} 學測`, cfg.years.includes(y), sc.years.get(y) || 0)).join('')}</div>
+              <div class="fc-label">官方級別 <span class="fc-label-note">可多選，不選＝全部</span></div>
+              <div class="chips">${data.years.map(y => chip('years', y, `Level ${y}`, cfg.years.includes(y), sc.years.get(y) || 0)).join('')}</div>
             </div>
-            <div class="fc-field">
+            ${data.parts.length ? `<div class="fc-field">
               <div class="fc-label">大題 <span class="fc-label-note">可多選，不選＝全部</span></div>
               <div class="chips">${data.parts.map(p => chip('parts', p.code, p.label, cfg.parts.includes(p.code), sc.parts.get(p.code) || 0)).join('')}</div>
-            </div>
+            </div>` : ''}
             <div class="fc-field">
               <div class="fc-label">字義範圍</div>
-              ${seg('kinds', [['original', '原題字義'], ['extended', '延伸字義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}
+              ${seg('kinds', [['original', '一般字義'], ['extended', '熟字僻義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}
             </div>
             <div class="fc-field">
               <div class="fc-label">熟悉度 <span class="fc-label-note">依個別字義，可多選，不選＝全部</span></div>
@@ -251,7 +251,7 @@ export function createFlashcardsView(root) {
               <div class="fc-label">其他條件 <span class="fc-label-note">同時符合</span></div>
               <div class="chips">
                 ${chip('fav', 1, '收藏單字', cfg.fav, sc.fav, icon('star', 'icon-sm'))}
-                ${chip('multiSense', 1, `多義字（${MULTI_SENSE_MIN} 個以上字義）`, cfg.multiSense, sc.multi)}
+                ${chip('multiSense', 1, `多義字(${MULTI_SENSE_MIN} 個以上字義)`, cfg.multiSense, sc.multi)}
                 ${chip('multiPos', 1, '多詞性字彙', cfg.multiPos, sc.multiPos)}
                 ${chip('repeated', 1, '歷屆重複出現', cfg.repeated, sc.repeated)}
               </div>
@@ -262,7 +262,7 @@ export function createFlashcardsView(root) {
             <h2 class="fc-sec-title" id="fc-h-mode">卡片與模式</h2>
             <div class="fc-field">
               <div class="fc-label">卡片單位</div>
-              ${seg('unit', [['sense', '個別字義（一張卡一個字義）', cfg.mode === 'multi'], ['entry', '全部詞條（一張卡一個詞條）']], unit, '卡片單位')}
+              ${seg('unit', [['sense', '個別字義(一張卡一個字義)', cfg.mode === 'multi'], ['entry', '全部詞條(一張卡一個詞條)']], unit, '卡片單位')}
               ${cfg.mode === 'multi' ? '<p class="fc-hint">多重字義模式固定以詞條為單位，並可分別評價每個字義。</p>' : ''}
             </div>
             <div class="fc-field">
@@ -275,7 +275,7 @@ export function createFlashcardsView(root) {
                 }).join('')}
               </div>
               ${cfg.mode === 'mixed' ? `<div class="fc-mix" role="group" aria-label="混合的學習方式">
-                <div class="fc-label sub">混合以下方式（至少一種）</div>
+                <div class="fc-label sub">混合以下方式(至少一種)</div>
                 <div class="chips">${BASE_MODES.map(k => {
                   const m = MODES.find(x => x.key === k);
                   const dis = (m.speech && !speechOK) || (k === 'multi' && unit !== 'entry');
@@ -283,7 +283,7 @@ export function createFlashcardsView(root) {
                 }).join('')}</div>
                 ${unit !== 'entry' ? '<p class="fc-hint">「多重字義」需選擇「全部詞條」卡片單位才能混合。</p>' : ''}
               </div>` : ''}
-              ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放（Web Speech API），聽音辨義與聽音拼字暫時無法使用，其他模式不受影響。</p>` : ''}
+              ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放(Web Speech API)，聽音辨義與聽音拼字暫時無法使用，其他模式不受影響。</p>` : ''}
             </div>
             <div class="fc-field">
               <div class="fc-label">每輪張數</div>
@@ -306,7 +306,7 @@ export function createFlashcardsView(root) {
           </dl>
           ${skipNotes.length ? `<p class="fc-sum-note">${esc(skipNotes.join('；'))}。</p>` : ''}
           <p class="fc-sum-desc">${esc(MODE_LABEL[cfg.mode])}・${unit === 'entry' ? '一張卡一個詞條' : '一張卡一個字義'}・${esc((ORDERS.find(o => o.key === cfg.order) || ORDERS[0]).label)}</p>
-          <button type="button" class="btn primary fc-start" data-fc="start" ${n ? '' : 'disabled'}>${icon('cards')}開始練習${n ? `<span class="fc-start-n">（${fmtNum(n)} 張）</span>` : ''}</button>
+          <button type="button" class="btn primary fc-start" data-fc="start" ${n ? '' : 'disabled'}>${icon('cards')}開始練習${n ? `<span class="fc-start-n">(${fmtNum(n)} 張)</span>` : ''}</button>
           ${n ? '' : '<p class="fc-sum-note">沒有符合條件的卡片，請放寬範圍。</p>'}
           <div class="fc-sum-links">
             <button type="button" class="link-btn" data-fc="open-settings">${icon('sliders', 'icon-sm')}顯示與發音設定</button>
@@ -355,7 +355,7 @@ export function createFlashcardsView(root) {
     const t = sess.tally(session);
     const v = await modal({
       title: '要放棄目前的練習嗎？',
-      html: `<p>上一輪單字卡練習還有 ${fmtNum(t.remaining)} 張尚未完成。開始新的一輪會放棄上一輪的進度（已經更新的熟悉度與作答紀錄會保留）。</p>`,
+      html: `<p>上一輪單字卡練習還有 ${fmtNum(t.remaining)} 張尚未完成。開始新的一輪會放棄上一輪的進度(已經更新的熟悉度與作答紀錄會保留)。</p>`,
       actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '繼續上次練習', kind: '', value: 'resume' }, { label: '放棄並開始新的一輪', kind: 'primary', value: 'new' }],
     });
     if (v === 'resume') { enterStudy(); return false; }
@@ -386,7 +386,7 @@ export function createFlashcardsView(root) {
   }
 
   /*
-    Phase 6：由學習計畫的任務開始（新字義、原題字義、多義字、收藏、弱點推薦）。
+    Phase 6：由學習計畫的任務開始(新字義、一般字義、多義字、收藏、弱點推薦)。
     範圍經 sessionStorage 一次性交接；依計畫的優先順序建立卡片，評價規則與一般單字卡完全相同。
   */
   async function startFromPlan() {
@@ -429,7 +429,7 @@ export function createFlashcardsView(root) {
     if (!session) return;
     const ok = await modal({
       title: '放棄本輪練習？',
-      html: '<p>將刪除本輪的進度（卡片順序、目前位置與本輪統計）。已經更新的熟悉度、收藏與作答紀錄會保留。</p>',
+      html: '<p>將刪除本輪的進度(卡片順序、目前位置與本輪統計)。已經更新的熟悉度、收藏與作答紀錄會保留。</p>',
       actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '放棄本輪', kind: 'danger-solid', value: 'ok' }],
     });
     if (ok !== 'ok') return;
@@ -458,13 +458,13 @@ export function createFlashcardsView(root) {
     root.innerHTML = `<div class="view fc-view fc-study-view">
       <div class="fc-study fc-font-${font}${reduced() ? ' fc-reduce' : ''}" id="fc-study">
         <header class="fc-bar">
-          <button type="button" class="icon-btn" data-fc="exit" aria-label="離開練習（進度已自動儲存）" title="離開練習（進度已自動儲存）">${icon('x')}</button>
+          <button type="button" class="icon-btn" data-fc="exit" aria-label="離開練習(進度已自動儲存)" title="離開練習(進度已自動儲存)">${icon('x')}</button>
           <div class="fc-bar-title"><span class="fc-bar-mode">${esc(modeOfSession(session))}</span><span class="fc-bar-scope">${esc(session.label)}</span></div>
           <div class="fc-bar-actions">
-            <button type="button" class="icon-btn hide-touch" data-fc="shortcuts" aria-label="快捷鍵說明（?）" title="快捷鍵說明（?）">${icon('keyboard')}</button>
+            <button type="button" class="icon-btn hide-touch" data-fc="shortcuts" aria-label="快捷鍵說明(?)" title="快捷鍵說明(?)">${icon('keyboard')}</button>
             <button type="button" class="icon-btn" data-fc="open-settings" aria-label="顯示與發音設定" title="顯示與發音設定">${icon('sliders')}</button>
-            <button type="button" class="icon-btn" data-fc="focus" aria-pressed="false" aria-label="專注模式" title="專注模式（Esc 離開）">${icon('focus')}</button>
-            <button type="button" class="icon-btn" data-fc="fullscreen" aria-pressed="false" aria-label="全螢幕" title="全螢幕（Esc 離開）">${icon('expand')}</button>
+            <button type="button" class="icon-btn" data-fc="focus" aria-pressed="false" aria-label="專注模式" title="專注模式(Esc 離開)">${icon('focus')}</button>
+            <button type="button" class="icon-btn" data-fc="fullscreen" aria-pressed="false" aria-label="全螢幕" title="全螢幕(Esc 離開)">${icon('expand')}</button>
           </div>
         </header>
         <div class="fc-progress">
@@ -508,7 +508,7 @@ export function createFlashcardsView(root) {
     const prev = root.querySelector('[data-fc="prev"]');
     if (prev) prev.disabled = session.pos <= 0;
     const undo = root.querySelector('[data-fc="undo"]');
-    if (undo) { undo.disabled = !session.stack.length; undo.title = session.stack.length ? '復原上一個操作（U）' : '目前沒有可復原的操作'; }
+    if (undo) { undo.disabled = !session.stack.length; undo.title = session.stack.length ? '復原上一個操作(U)' : '目前沒有可復原的操作'; }
   }
 
   function favState(card, model) {
@@ -518,7 +518,7 @@ export function createFlashcardsView(root) {
   function favBtn(card, model) {
     const on = card.u === 's' ? store.isSenseFav(model.senses[0].senseId) : store.isEntryFav(card.e);
     const entryOn = card.u === 's' && !on && store.isEntryFav(card.e);
-    const label = card.u === 's' ? (on ? '取消收藏此字義（S）' : entryOn ? '整個詞條已收藏；按下另外收藏此字義（S）' : '收藏此字義（S）') : (on ? '取消收藏此詞條（S）' : '收藏此詞條（S）');
+    const label = card.u === 's' ? (on ? '取消收藏此字義(S)' : entryOn ? '整個詞條已收藏；按下另外收藏此字義(S)' : '收藏此字義(S)') : (on ? '取消收藏此詞條(S)' : '收藏此詞條(S)');
     return `<button type="button" class="icon-btn fav-btn fc-fav${entryOn ? ' partial' : ''}" data-fc="fav" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${icon('star')}</button>`;
   }
 
@@ -528,7 +528,7 @@ export function createFlashcardsView(root) {
     return `<div class="fc-face-top">
       <span class="fc-mode-chip">${esc(MODE_LABEL[card.m] || '')}</span>
       ${r ? `<span class="fc-done-chip ${r.r}">已${r.r === 'skip' ? '跳過' : '評價：' + RESULT_LABEL[r.r]}</span>` : ''}
-      <span class="fc-face-actions">${favBtn(card, model)}${showSpeak && side === 'front' ? `<button type="button" class="icon-btn fc-speak" data-fc="speak" aria-label="播放發音（P）" title="播放發音（P）" ${speechOK ? '' : 'disabled'}>${icon('sound')}</button>` : ''}</span>
+      <span class="fc-face-actions">${favBtn(card, model)}${showSpeak && side === 'front' ? `<button type="button" class="icon-btn fc-speak" data-fc="speak" aria-label="播放發音(P)" title="播放發音(P)" ${speechOK ? '' : 'disabled'}>${icon('sound')}</button>` : ''}</span>
     </div>`;
   }
 
@@ -598,7 +598,7 @@ export function createFlashcardsView(root) {
     }
   }
 
-  /* 只更新卡面內容（例如設定變更、個別字義評價），不重設卡片狀態 */
+  /* 只更新卡面內容(例如設定變更、個別字義評價)，不重設卡片狀態 */
   function refreshFaces() {
     const card = curCard();
     const cardEl = $('#fc-card');
@@ -794,7 +794,7 @@ export function createFlashcardsView(root) {
     save();
     renderCard({ enter: 'back' });
     const r = session.results[session.pos];
-    announce(`回到第 ${session.pos + 1} 張${r ? `（${r.r === 'skip' ? '已跳過' : '已評價：' + RESULT_LABEL[r.r]}，可重新評價）` : ''}`);
+    announce(`回到第 ${session.pos + 1} 張${r ? `(${r.r === 'skip' ? '已跳過' : '已評價：' + RESULT_LABEL[r.r]}，可重新評價)` : ''}`);
   }
 
   function toggleFav() {
@@ -834,7 +834,7 @@ export function createFlashcardsView(root) {
     } else {
       session.results[u.i] = u.prev;
       session.pos = u.pos;
-      msg = u.t === 'skip' ? '已復原：跳過' : `已復原：「${u.w}」的評價（熟悉度與作答紀錄已還原）`;
+      msg = u.t === 'skip' ? '已復原：跳過' : `已復原：「${u.w}」的評價(熟悉度與作答紀錄已還原)`;
     }
     if (session.status === 'finished') { session.status = 'active'; session.finishedAt = null; }
     save();
@@ -999,7 +999,7 @@ export function createFlashcardsView(root) {
     if (!cards.length) return;
     const names = { all: '全部卡片', again: '不會的卡片', hard: '不確定的卡片', weak: '不會及不確定的卡片', skip: '跳過的卡片' };
     const baseLabel = session.label.replace(/・重新練習：.*$/, '');
-    // 上一輪已完成，直接開始新的一輪（不需要確認放棄）
+    // 上一輪已完成，直接開始新的一輪(不需要確認放棄)
     session.status = 'finished';
     startNew(session.config, cards, { label: `${baseLabel}・重新練習：${names[kind]}`, origin: { sessionId: session.id, subset: kind } });
   }
@@ -1025,7 +1025,7 @@ export function createFlashcardsView(root) {
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     setFocus(true);
-    if (!req) { toast('此瀏覽器不支援全螢幕，已改用專注模式（按 Esc 或右上角按鈕離開）'); return; }
+    if (!req) { toast('此瀏覽器不支援全螢幕，已改用專注模式(按 Esc 或右上角按鈕離開)'); return; }
     try { await req.call(el); fsActive = true; }
     catch (e) { toast('無法進入全螢幕，已改用專注模式'); }
     const b = root.querySelector('[data-fc="fullscreen"]');
@@ -1056,7 +1056,7 @@ export function createFlashcardsView(root) {
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">卡片背面</h3></div>
         ${FC_DISPLAY.filter(o => o.side === 'back').map(o => sw(o.key, '顯示' + o.label, o.desc)).join('')}</div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">翻卡</h3></div>
-        ${sw('autoFlip', '自動翻卡', '停留在正面一段時間後自動翻到背面（不會自動評價）。聽音拼字模式不會自動翻卡。')}
+        ${sw('autoFlip', '自動翻卡', '停留在正面一段時間後自動翻到背面(不會自動評價)。聽音拼字模式不會自動翻卡。')}
         <div class="fc-set-row"><span class="fc-set-label">翻卡間隔</span>${tg('autoFlipSec', FLIP_SECONDS.map(s => [s, `${s} 秒`]), '翻卡間隔')}</div></div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">外觀</h3></div>
         <div class="fc-set-row"><span class="fc-set-label">卡片字體</span>${tg('cardFont', CARD_FONTS.map(f => [f.key, f.label]), '卡片字體大小')}</div>
@@ -1064,16 +1064,16 @@ export function createFlashcardsView(root) {
           `<button type="button" data-theme-set="${v}" aria-pressed="${theme === v}">${l}</button>`).join('')}</div></div>
         ${sw('reduceMotion', '降低動態效果', '關閉翻卡旋轉與滑出動畫。裝置已開啟「減少動態效果」時會自動套用。')}</div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">發音</h3></div>
-        ${speechOK ? `<p class="fgroup-hint">使用瀏覽器內建語音（免費、不需連線到其他服務）。此裝置可用英文語音：美式 ${us.length} 種、英式 ${uk.length} 種${anyEn.length ? '' : '（尚未載入或沒有英文語音，將使用裝置預設語音）'}。</p>
+        ${speechOK ? `<p class="fgroup-hint">使用瀏覽器內建語音(免費、不需連線到其他服務)。此裝置可用英文語音：美式 ${us.length} 種、英式 ${uk.length} 種${anyEn.length ? '' : '(尚未載入或沒有英文語音，將使用裝置預設語音)'}。</p>
           <div class="fc-set-row"><span class="fc-set-label">口音</span>${tg('accent', [['us', '美式'], ['uk', '英式']], '口音')}</div>
           ${list.length ? '' : `<p class="fgroup-hint warn">這個裝置沒有${fc.accent === 'uk' ? '英式' : '美式'}英文語音，播放時會改用其他英文語音。</p>`}
-          ${list.length > 1 ? `<div class="fc-set-row"><label class="fc-set-label" for="fc-voice">語音</label><select class="select" id="fc-voice" data-fcset="voiceURI"><option value="">自動選擇</option>${list.map(v => `<option value="${esc(v.voiceURI)}" ${fc.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select></div>` : ''}
+          ${list.length > 1 ? `<div class="fc-set-row"><label class="fc-set-label" for="fc-voice">語音</label><select class="select" id="fc-voice" data-fcset="voiceURI"><option value="">自動選擇</option>${list.map(v => `<option value="${esc(v.voiceURI)}" ${fc.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)}(${esc(v.lang)})</option>`).join('')}</select></div>` : ''}
           <div class="fc-set-row"><span class="fc-set-label">朗讀速度</span>${tg('rate', RATES.map(r => [r.value, r.label]), '朗讀速度')}</div>
           <div class="fc-set-row"><span class="fc-set-label">重複播放</span>${tg('repeat', REPEATS.map(r => [r, `${r} 次`]), '重複播放次數')}</div>
           ${sw('autoSpeak', '自動朗讀單字', '英文在正面時，出現卡片就朗讀；中翻英與例句挖空在翻面後朗讀。')}
           ${sw('autoSpeakExample', '翻面後朗讀例句', '翻到背面時接著朗讀第一個字義的英文例句。')}
           <div class="fc-set-row"><button type="button" class="btn sm" data-fcset-act="test">${icon('sound')}試聽</button></div>`
-        : `<p class="fgroup-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放（Web Speech API）。可改用最新版 Chrome、Edge 或 Safari；其他功能不受影響。</p>`}
+        : `<p class="fgroup-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放(Web Speech API)。可改用最新版 Chrome、Edge 或 Safari；其他功能不受影響。</p>`}
       </div>`;
     d.foot.innerHTML = `<button type="button" class="btn" data-fcset-act="reset">恢復預設顯示</button><button type="button" class="btn primary" data-fcset-act="close">完成</button>`;
   }
@@ -1112,7 +1112,7 @@ export function createFlashcardsView(root) {
     modal({
       title: '單字卡快捷鍵',
       html: `<dl class="kv keys fc-keys">${FC_SHORTCUTS.map(([k, d]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(d)}</dd>`).join('')}</dl>
-        <p class="section-note">正在輸入文字（例如聽音拼字）、操作選單或開啟設定面板時，快捷鍵會暫停，避免誤觸。手機可直接滑動卡片：向右＝會、向左＝不會、向上＝不確定。</p>`,
+        <p class="section-note">正在輸入文字(例如聽音拼字)、操作選單或開啟設定面板時，快捷鍵會暫停，避免誤觸。手機可直接滑動卡片：向右＝會、向左＝不會、向上＝不確定。</p>`,
       actions: [{ label: '知道了', kind: 'primary', value: true }],
     });
   }
@@ -1132,7 +1132,7 @@ export function createFlashcardsView(root) {
     }
     const a = e.target.closest('[data-fc]');
     if (!a) {
-      // 點擊卡片（非按鈕）＝翻面
+      // 點擊卡片(非按鈕)＝翻面
       const c = e.target.closest('#fc-card');
       if (c && screen === 'study' && !e.target.closest('input, label, form, a, button')) flip();
       return;
@@ -1185,7 +1185,7 @@ export function createFlashcardsView(root) {
       if (e.key === 'Escape' && t.classList.contains('fc-spell-input')) { e.preventDefault(); t.blur(); const c = $('#fc-card'); if (c) c.focus({ preventScroll: true }); }
       return;
     }
-    // 焦點在其他區域（例如側邊導覽）時不處理
+    // 焦點在其他區域(例如側邊導覽)時不處理
     if (t && t !== document.body && t !== document.documentElement && !root.contains(t)) return;
     markInteraction();
     const onControl = t && t.closest && t.closest('button, a, [role="button"], summary');
@@ -1264,7 +1264,7 @@ export function createFlashcardsView(root) {
   }));
   cleanups.push(speech.onVoices(() => { if (settingsDrawer && settingsDrawer.isOpen) renderSettingsDrawer(); }));
 
-  /* 學習紀錄變更（其他分頁、匯入、清除）→ 更新畫面；單字卡自己的變更已即時處理 */
+  /* 學習紀錄變更(其他分頁、匯入、清除)→ 更新畫面；單字卡自己的變更已即時處理 */
   cleanups.push(store.subscribe(async evt => {
     if (destroyed || evt.type === 'saved' || evt.type === 'error') return;
     if (evt.type === 'clear') { session = await sess.load(); if (!session) { if (screen !== 'setup') renderSetup(); else renderSetup(); } return; }
@@ -1289,7 +1289,7 @@ export function createFlashcardsView(root) {
     }
     if (params.resume && session && session.status === 'active') enterStudy();
     else renderSetup();
-    if (params.from === 'library' || params.from === 'my') toast(params.from === 'my' ? '已套用「我的單字本」目前的篩選結果' : '已套用「歷屆學測字庫」目前的篩選結果');
+    if (params.from === 'library' || params.from === 'my') toast(params.from === 'my' ? '已套用「我的單字本」目前的篩選結果' : '已套用「分級字庫」目前的篩選結果');
   })();
 
   return {

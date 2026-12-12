@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Phase 8：整理詞條／字義（加入單字本、標籤、個人筆記）的共用對話框與顯示元件
+   Phase 8：整理詞條／字義(加入單字本、標籤、個人筆記)的共用對話框與顯示元件
    字庫、我的單字本、單字卡背面、智慧複習答案頁共用；所有內容只存在學生自己的瀏覽器。
    ========================================================================== */
 import { getData, splitPos } from '../data.js';
@@ -12,7 +12,7 @@ export function targetInfo(kind, id) {
   const data = getData();
   if (kind === 'e') {
     const e = data.byId.get(id);
-    return e ? { e, s: null, title: e.headword, sub: '整個詞條（全部字義）' } : null;
+    return e ? { e, s: null, title: e.headword, sub: '整個詞條(全部字義)' } : null;
   }
   const s = data.senseById.get(id);
   if (!s) return null;
@@ -25,7 +25,7 @@ export function tagChipsHTML(ids, cls = '') {
   if (!ids || !ids.length) return '';
   const tags = ids.map(id => mine.getTag(id)).filter(Boolean);
   if (!tags.length) return '';
-  return `<span class="my-tags ${cls}" aria-label="我的標籤">${tags.map(t => `<span class="my-tag" title="我的標籤（個人分類，非字庫正式分類）"><span class="my-tag-dot" style="background:${esc(t.color)}" aria-hidden="true"></span>${esc(t.name)}</span>`).join('')}</span>`;
+  return `<span class="my-tags ${cls}" aria-label="我的標籤">${tags.map(t => `<span class="my-tag" title="我的標籤(個人分類，非字庫正式分類)"><span class="my-tag-dot" style="background:${esc(t.color)}" aria-hidden="true"></span>${esc(t.name)}</span>`).join('')}</span>`;
 }
 /* 個人筆記區塊；showEmpty＝沒有筆記時不顯示任何內容 */
 export function noteBlockHTML(key, opts = {}) {
@@ -188,7 +188,7 @@ export async function organize(kind, id) {
   if (openNote) await editNote(key);
 }
 
-/* 批次：把多個目標加入單字本（可建立新單字本） */
+/* 批次：把多個目標加入單字本(可建立新單字本) */
 export async function batchAddToList(items, label) {
   const lists = mine.allLists({ archived: false });
   const html = `<p>${esc(label)}</p>
@@ -222,15 +222,15 @@ export async function batchTag(keys, on) {
   const tags = mine.allTags();
   const r = await modal({
     title: on ? '加上標籤' : '移除標籤',
-    html: `<p>${on ? '選擇要加上的標籤' : '選擇要移除的標籤'}（套用到 ${fmtNum(keys.length)} 個所選詞條）。</p>
+    html: `<p>${on ? '選擇要加上的標籤' : '選擇要移除的標籤'}(套用到 ${fmtNum(keys.length)} 個所選詞條)。</p>
       <div class="radio-list" role="radiogroup" aria-label="標籤">${tags.map((t, i) => `<label class="radio-item"><input type="radio" name="btag" value="${esc(t.id)}" ${i === 0 ? 'checked' : ''}><span><span class="t"><span class="my-tag-dot" style="background:${esc(t.color)}" aria-hidden="true"></span> ${esc(t.name)}</span></span></label>`).join('')}</div>`,
     actions: [{ label: '取消', kind: 'ghost', value: null }, { label: on ? '加上' : '移除', kind: 'primary', value: w => { const c = w.querySelector('input[name="btag"]:checked'); return c ? c.value : null; } }],
   });
   if (!r) return 0;
   const n = mine.applyTag(keys, r, on);
   const t = mine.getTag(r);
-  toast(n ? `已${on ? '加上' : '移除'}標籤「${t ? t.name : ''}」（${fmtNum(n)} 個）` : '所選項目已是此狀態');
+  toast(n ? `已${on ? '加上' : '移除'}標籤「${t ? t.name : ''}」(${fmtNum(n)} 個)` : '所選項目已是此狀態');
   return n;
 }
-/* 字義的簡短說明（列表、筆記頁使用） */
+/* 字義的簡短說明(列表、筆記頁使用) */
 export function senseLine(s) { const p = splitPos(s); return (p.pos ? p.pos + ' ' : '') + p.rest; }

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   單字卡卡面（Phase 3）：依模式產生正面與背面的 HTML。
-   字庫文字一律原樣顯示（只做 HTML 跳脫）；「中翻英」正面會把答案字詞以底線遮住，不改寫其他內容。
+   單字卡卡面(Phase 3)：依模式產生正面與背面的 HTML。
+   字庫文字一律原樣顯示(只做 HTML 跳脫)；「中翻英」正面會把答案字詞以底線遮住，不改寫其他內容。
    ========================================================================== */
 import { esc, icon } from '../ui.js';
 import { splitPos, KIND_LABELS } from '../data.js';
@@ -34,10 +34,10 @@ export function cardModel(card, data) {
   };
 }
 
-/* 背面要呈現（也就是會被評價）的字義：延伸字義隱藏時，只列原題字義（可個別展開） */
+/* 背面要呈現(也就是會被評價)的字義：熟字僻義隱藏時，只列一般字義(可個別展開) */
 export function visibleSenses(card, model, fc, extOpen) {
   const list = model.senses.slice();
-  // 原題字義模式：只評價原題字義；其他字義展開後只供查看（view），不評價、不改變熟悉度（Howard 2026-12-11 確認）
+  // 一般字義模式：只評價一般字義；其他字義展開後只供查看(view)，不評價、不改變熟悉度(Howard 2026-12-11 確認)
   if (card.m === 'original') {
     const orig = list.filter(s => s.kind === 'original');
     const others = list.filter(s => s.kind !== 'original');
@@ -52,7 +52,7 @@ export function visibleSenses(card, model, fc, extOpen) {
 export function srcText(s) {
   const src = s && s._ && s._.source;
   if (!src) return '';
-  return `${src.year} 學測・${src.part ? src.part.label : ''}・${src.src}${src.origin === 'passage' ? '（題幹／文章）' : ''}`;
+  return `${src.year} 學測・${src.part ? src.part.label : ''}・${src.src}${src.origin === 'passage' ? '(題幹／文章)' : ''}`;
 }
 
 /* ------------------------------ 中翻英遮罩 ------------------------------ */
@@ -76,7 +76,7 @@ function shouldMask(word, toks) {
   }
   return false;
 }
-/* 回傳 HTML：答案相關的英文字以「＿＿＿」取代，其餘文字原樣（已跳脫） */
+/* 回傳 HTML：答案相關的英文字以「＿＿＿」取代，其餘文字原樣(已跳脫) */
 export function maskedHTML(text, targets) {
   const toks = maskTokens(targets);
   const src = String(text || '');
@@ -85,7 +85,7 @@ export function maskedHTML(text, targets) {
   let m;
   while ((m = re.exec(src)) !== null) {
     if (!shouldMask(m[0], toks)) continue;
-    out += esc(src.slice(i, m.index)) + '<span class="fc-mask" aria-label="（隱藏的英文）">＿＿＿</span>';
+    out += esc(src.slice(i, m.index)) + '<span class="fc-mask" aria-label="(隱藏的英文)">＿＿＿</span>';
     i = m.index + m[0].length;
     n++;
   }
@@ -107,7 +107,7 @@ function fromLine(model) {
   return `<div class="fc-from">出自詞條 <span lang="en">${esc(model.e.headword)}</span></div>`;
 }
 function speakBtn(label, act = 'speak', extra = '', cls = 'fc-speak') {
-  return `<button type="button" class="icon-btn ${cls}" data-fc="${act}" ${extra} aria-label="${esc(label)}" title="${esc(label)}（P）">${icon('sound')}</button>`;
+  return `<button type="button" class="icon-btn ${cls}" data-fc="${act}" ${extra} aria-label="${esc(label)}" title="${esc(label)}(P)">${icon('sound')}</button>`;
 }
 function levelTag(level) {
   const l = LEVELS[level] || LEVELS[0];
@@ -160,7 +160,7 @@ export function frontHTML(card, model, ctx) {
       const spell = card.m === 'listen-spell';
       const len = model.target.length;
       return `<div class="fc-front-main fc-listen-front">
-        <button type="button" class="fc-listen-btn" data-fc="speak" aria-label="播放發音（P）" ${ctx.speechOK ? '' : 'disabled'}>${icon('sound')}</button>
+        <button type="button" class="fc-listen-btn" data-fc="speak" aria-label="播放發音(P)" ${ctx.speechOK ? '' : 'disabled'}>${icon('sound')}</button>
         <p class="fc-prompt">${spell ? '聆聽發音後，拼出聽到的單字' : '聆聽發音，回想這個字的意思'}</p>
         ${ctx.speechOK ? '' : `<p class="fc-warn">${icon('info', 'icon-sm')}此裝置不支援語音播放，請翻面查看答案或跳過。</p>`}
         ${spell ? `<form class="fc-spell" data-fc-form autocomplete="off">
@@ -179,14 +179,14 @@ export function frontHTML(card, model, ctx) {
       const showSrc = fc.frontSource || (isOrig && origSense);
       const srcFor = isOrig && origSense ? origSense : s0;
       return `<div class="fc-front-main fc-word-front">
-        ${isOrig && origSense ? `<span class="fc-flag">${icon('target', 'icon-sm')}學測原題</span>` : ''}
+        
         <div class="fc-word" lang="en">${esc(model.target)}</div>
         ${fc.frontPos && pos ? `<div class="fc-pos" lang="en">${esc(pos)}</div>` : ''}
         ${fromLine(model)}
         ${isOrig && !model.single && origCount && origCount < model.senses.length
-          ? `<div class="fc-count">只評價原題字義 ${origCount} 個${origCount > 1 ? '（可分別評價）' : ''}・其他 ${model.senses.length - origCount} 個字義可展開查看</div>`
+          ? `<div class="fc-count">只評價一般字義 ${origCount} 個${origCount > 1 ? '(可分別評價)' : ''}・其他 ${model.senses.length - origCount} 個字義可展開查看</div>`
           : card.m === 'multi' || (!model.single && model.senses.length > 1) ? `<div class="fc-count">共 ${model.senses.length} 個字義・翻面後可分別評價</div>` : ''}
-        ${showSrc ? `<div class="fc-src-line">${esc(model.single || isOrig ? srcText(srcFor) : model.e._.years.join('、') + ' 學測')}</div>` : ''}
+        ${showSrc ? `<div class="fc-src-line">${esc(model.single || isOrig ? srcText(srcFor) : 'Level ' + model.e.ceecLevel)}</div>` : ''}
         ${model.single && !isOrig ? `<div class="fc-front-meta">${kindChip(s0)}</div>` : ''}
       </div>`;
     }
@@ -211,7 +211,7 @@ export function backHTML(card, model, ctx) {
     if (r && r.ok) top += `<p class="fc-cloze filled" lang="en">${clozeHTML(r.parts, true)}${speakBtn('播放例句', 'speak-ex', `data-sid="${esc(cs.senseId)}"`, 'fc-ex-speak')}</p>`;
   }
   const items = vis.shown.map(s => senseItem(s, card, ctx, perSense)).join('');
-  const viewOnly = vis.view.length ? `<div class="fc-view-only" role="group" aria-label="其他字義（僅供查看）">
+  const viewOnly = vis.view.length ? `<div class="fc-view-only" role="group" aria-label="其他字義(僅供查看)">
       <p class="fc-view-note">${icon('info', 'icon-sm')}以下字義僅供查看，不會評價，也不會改變熟悉度。</p>
       <ul class="fc-senses view">${vis.view.map(s => senseItem(s, card, ctx, false)).join('')}</ul></div>` : '';
   return `<div class="fc-back-head">
@@ -220,7 +220,7 @@ export function backHTML(card, model, ctx) {
     </div>
     ${top}
     <ul class="fc-senses">${items}</ul>
-    ${vis.hidden.length ? `<button type="button" class="link-btn fc-ext-btn" data-fc="ext">${card.m === 'original' ? `查看其他 ${vis.hidden.length} 個字義（僅供查看，不會評價）` : `顯示 ${vis.hidden.length} 個延伸字義（依設定已隱藏，展開後一併評價）`}</button>` : ''}
+    ${vis.hidden.length ? `<button type="button" class="link-btn fc-ext-btn" data-fc="ext">${card.m === 'original' ? `查看其他 ${vis.hidden.length} 個字義(僅供查看，不會評價)` : `顯示 ${vis.hidden.length} 個熟字僻義(依設定已隱藏，展開後一併評價)`}</button>` : ''}
     ${viewOnly}
     ${ctx.note ? ctx.note('e:' + model.e.entryId) : ''}
     ${perSense ? `<p class="fc-srate-hint">可分別評價每個字義；未評價的字義套用下方「不會／不確定／會」，整張卡以最低的評價計入本輪統計。</p>` : ''}`;

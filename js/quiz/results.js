@@ -1,7 +1,7 @@
 /* ==========================================================================
    Phase 5 自我測驗：結果頁與完整試卷
    - 測驗正確率與主觀熟悉度分開：結果頁不會自動修改熟悉度或智慧複習排程。
-     熟悉度為「已熟練」但答錯的字義，只提供「由妳決定是否調整」的按鈕（手動調整，與字庫頁相同）。
+     熟悉度為「已熟練」但答錯的字義，只提供「由妳決定是否調整」的按鈕(手動調整，與字庫頁相同)。
    ========================================================================== */
 import * as store from '../store.js';
 import * as qstore from './qstore.js';
@@ -18,7 +18,7 @@ const VIEW_FILTERS = [['all', '全部'], ['wrong', '答錯'], ['unanswered', '�
 
 export function senseIdsOf(q) { return q.type === 'matching' ? q.pairs.map(p => p.senseId) : [q.senseId]; }
 
-/* 本次測驗中第一次答錯的字義（以前沒有答錯紀錄） */
+/* 本次測驗中第一次答錯的字義(以前沒有答錯紀錄) */
 export function newWrongOf(attempt) {
   const before = new Set(qstore.allResults().filter(r => r.at < attempt.submittedAt && r.outcome !== 'correct').map(r => r.senseId));
   const out = new Set();
@@ -55,10 +55,10 @@ export function createResultView(root, attempt, hooks) {
       <p class="fc-hint">配對題的四組分別計算；同一題可能同時屬於多個分類。</p>
       <div class="qz-bd-grid">
         ${tableHTML('題型', breakdown(qs, gs, KEY.type, data), typeLabel)}
-        ${tableHTML('學測年度', breakdown(qs, gs, KEY.year, data), k => `${k} 學測`)}
+        ${tableHTML('官方級別', breakdown(qs, gs, KEY.year, data), k => `Level ${k}`)}
         ${tableHTML('大題', breakdown(qs, gs, KEY.part, data), partLabel)}
         ${tableHTML('詞性', breakdown(qs, gs, KEY.pos, data), k => POS_GROUP_ZH[k] || k)}
-        ${tableHTML('原題／延伸字義', breakdown(qs, gs, KEY.kind, data), k => (k === 'original' ? '原題字義' : '延伸字義'))}
+        ${tableHTML('一般字義／熟字僻義', breakdown(qs, gs, KEY.kind, data), k => (k === 'original' ? '一般字義' : '熟字僻義'))}
       </div></section>`;
   }
   function changesHTML() {
@@ -69,12 +69,12 @@ export function createResultView(root, attempt, hooks) {
     const mastered = wrongSensesOf(attempt).filter(sid => store.getSenseLevel(sid) === 4);
     return `<section class="card qz-sec"><h2 class="fc-sec-title">這次測驗帶來的變化</h2>
       <div class="qz-chg-grid">
-        <div><h3 class="qz-bd-title">本輪新增錯題（${nw.length}）</h3>${nw.length ? `<ul class="qz-wordlist">${nw.slice(0, 30).map(word).join('')}</ul>${nw.length > 30 ? `<p class="muted">還有 ${nw.length - 30} 個，請到錯題本查看。</p>` : ''}` : '<p class="muted">沒有新的錯題。</p>'}</div>
-        <div><h3 class="qz-bd-title">新增收藏（${favs.length}）</h3>${favs.length ? `<ul class="qz-wordlist">${favs.map(word).join('')}</ul>` : '<p class="muted">這次測驗中沒有新增收藏。</p>'}</div>
-        <div><h3 class="qz-bd-title">熟悉度變化（${lvChanges.length}）</h3>${lvChanges.length ? `<ul class="qz-wordlist">${lvChanges.map(x => { const si = senseInfo(data, x.sid); return si ? `<li><span lang="en">${esc(si.word)}</span>　${esc(levelLabel(x.before))} → ${esc(levelLabel(x.now))}</li>` : ''; }).join('')}</ul>` : '<p class="muted">沒有變化。測驗結果不會自動改變熟悉度，只有妳手動調整時才會改變。</p>'}</div>
+        <div><h3 class="qz-bd-title">本輪新增錯題(${nw.length})</h3>${nw.length ? `<ul class="qz-wordlist">${nw.slice(0, 30).map(word).join('')}</ul>${nw.length > 30 ? `<p class="muted">還有 ${nw.length - 30} 個，請到錯題本查看。</p>` : ''}` : '<p class="muted">沒有新的錯題。</p>'}</div>
+        <div><h3 class="qz-bd-title">新增收藏(${favs.length})</h3>${favs.length ? `<ul class="qz-wordlist">${favs.map(word).join('')}</ul>` : '<p class="muted">這次測驗中沒有新增收藏。</p>'}</div>
+        <div><h3 class="qz-bd-title">熟悉度變化(${lvChanges.length})</h3>${lvChanges.length ? `<ul class="qz-wordlist">${lvChanges.map(x => { const si = senseInfo(data, x.sid); return si ? `<li><span lang="en">${esc(si.word)}</span>　${esc(levelLabel(x.before))} → ${esc(levelLabel(x.now))}</li>` : ''; }).join('')}</ul>` : '<p class="muted">沒有變化。測驗結果不會自動改變熟悉度，只有妳手動調整時才會改變。</p>'}</div>
       </div>
       ${mastered.length ? `<div class="qz-mastered"><h3 class="qz-bd-title">${icon('info', 'icon-sm')}已熟練但這次答錯的字義</h3>
-        <p class="fc-hint">系統不會自動降級。如果妳覺得其實還不熟，可以自己調整熟悉度（不會改變智慧複習排程）。</p>
+        <p class="fc-hint">系統不會自動降級。如果妳覺得其實還不熟，可以自己調整熟悉度(不會改變智慧複習排程)。</p>
         <ul class="qz-mlist">${mastered.map(sid => { const si = senseInfo(data, sid); if (!si) return ''; const lv = store.getSenseLevel(sid); return `<li><span><span lang="en">${esc(si.word)}</span>　<span class="muted">${esc(si.pos)} ${esc(si.gloss)}</span></span>
           <span class="qz-mlist-act">${lv === 4 ? `<button type="button" class="btn sm" data-res="level" data-sid="${esc(sid)}" data-v="2">改為模糊印象</button><button type="button" class="btn sm ghost" data-res="keep" data-sid="${esc(sid)}">維持已熟練</button>` : `<span class="badge">目前：${esc(levelLabel(lv))}</span>`}</span></li>`; }).join('')}</ul></div>` : ''}
     </section>`;
@@ -129,7 +129,7 @@ export function createResultView(root, attempt, hooks) {
         <p class="page-desc">${esc(fmtTime(attempt.submittedAt))}・${attempt.style === 'exam' ? '考試模式' : '練習模式'}・${esc(attempt.label || '')}${attempt.submitReason === 'time' ? '・時間到自動交卷' : ''}</p>
       </header>
       ${paper ? '' : `<section class="card qz-score">
-        <div class="qz-score-main"><div class="qz-score-pct">${s.pct}<span>分</span></div><div class="qz-score-sub">得分 ${s.points} / ${s.total}（正確率 ${s.pct}%）</div></div>
+        <div class="qz-score-main"><div class="qz-score-pct">${s.pct}<span>分</span></div><div class="qz-score-sub">得分 ${s.points} / ${s.total}(正確率 ${s.pct}%)</div></div>
         <dl class="qz-score-kv">
           <div><dt>答對</dt><dd>${fmtNum(s.correct)}</dd></div>
           <div><dt>答錯</dt><dd>${fmtNum(s.wrong)}</dd></div>
@@ -139,11 +139,11 @@ export function createResultView(root, attempt, hooks) {
           <div><dt>題型</dt><dd class="sm">${esc(types)}</dd></div>
         </dl>
       </section>
-      <p class="notice qz-rule-note">${icon('info', 'icon-sm')}<span>測驗成績與熟悉度分開記錄：答對不會自動提升熟悉度，答錯也不會自動降級，智慧複習的排程不受影響。答錯的字義已自動加入「錯題本」。${wrongSensesOf(attempt).length ? '想長期記住它們，可以到<a href="#/review">智慧複習</a>用自己的判斷評價（只有智慧複習的評價會安排下次複習時間）。' : ''}</span></p>`}
+      <p class="notice qz-rule-note">${icon('info', 'icon-sm')}<span>測驗成績與熟悉度分開記錄：答對不會自動提升熟悉度，答錯也不會自動降級，智慧複習的排程不受影響。答錯的字義已自動加入「錯題本」。${wrongSensesOf(attempt).length ? '想長期記住它們，可以到<a href="#/review">智慧複習</a>用自己的判斷評價(只有智慧複習的評價會安排下次複習時間)。' : ''}</span></p>`}
       <div class="qz-res-actions">
         ${paper ? `<button type="button" class="btn" data-res="back-result">${icon('arrow-left')}返回結果</button><button type="button" class="btn" data-res="print">${icon('download')}列印／存成 PDF</button>` : `
-        <button type="button" class="btn primary" data-res="again">${icon('refresh')}重新測驗（同範圍新題目）</button>
-        <button type="button" class="btn" data-res="retest-wrong" ${wrongQuestionIdx(attempt).length ? '' : 'disabled'}>${icon('undo')}錯題重測（${wrongQuestionIdx(attempt).length}）</button>
+        <button type="button" class="btn primary" data-res="again">${icon('refresh')}重新測驗(同範圍新題目)</button>
+        <button type="button" class="btn" data-res="retest-wrong" ${wrongQuestionIdx(attempt).length ? '' : 'disabled'}>${icon('undo')}錯題重測(${wrongQuestionIdx(attempt).length})</button>
         <button type="button" class="btn" data-res="retake">${icon('layers')}重做同份測驗</button>
         <button type="button" class="btn" data-res="paper">${icon('list')}完整試卷</button>
         <button type="button" class="btn" data-res="list" ${wrongSensesOf(attempt).length ? '' : 'disabled'}>${icon('star')}建立複習清單</button>
@@ -157,7 +157,7 @@ export function createResultView(root, attempt, hooks) {
       ${headHTML()}
       ${paper ? '' : breakdownHTML()}
       ${paper ? '' : changesHTML()}
-      ${paper ? `<p class="fc-hint">共 ${attempt.questions.length} 題，題目與選項順序與當時作答相同（題目快照）。</p>` : ''}
+      ${paper ? `<p class="fc-hint">共 ${attempt.questions.length} 題，題目與選項順序與當時作答相同(題目快照)。</p>` : ''}
       ${listHTML()}
     </div>`;
   }
@@ -167,7 +167,7 @@ export function createResultView(root, attempt, hooks) {
       title: '建立複習清單',
       html: `<p>把這次答錯或未作答的 ${sids.length} 個字義存成「測驗複習清單」，之後可以在錯題本的「複習清單」中重新測驗。</p>
         <label class="fc-label" for="qz-list-name">清單名稱</label><input id="qz-list-name" class="input" type="text" maxlength="40" value="${esc(`${fmtTime(attempt.submittedAt)} 測驗錯題`)}">
-        <label class="check-line"><input type="checkbox" id="qz-list-fav"> 同時加入收藏（可在單字卡與智慧複習的「個人收藏重點複習」練習）</label>`,
+        <label class="check-line"><input type="checkbox" id="qz-list-fav"> 同時加入收藏(可在單字卡與智慧複習的「個人收藏重點複習」練習)</label>`,
       actions: [{ label: '取消', value: null }, { label: '建立清單', kind: 'primary', value: w => ({ name: w.querySelector('#qz-list-name').value.trim(), fav: w.querySelector('#qz-list-fav').checked }) }],
     });
     if (!v) return;
@@ -175,7 +175,7 @@ export function createResultView(root, attempt, hooks) {
     if (v.fav) {
       store.change(sids.map(sid => ({ kind: 'sense', id: sid, entryId: data.senseToEntry.get(sid), fav: true })), `收藏 ${sids.length} 個測驗錯題字義`);
     }
-    toast(`已建立複習清單（${sids.length} 個字義）${v.fav ? '，並加入收藏' : ''}`);
+    toast(`已建立複習清單(${sids.length} 個字義)${v.fav ? '，並加入收藏' : ''}`);
   }
   function onClick(e) {
     const f = e.target.closest('[data-res-filter]');
@@ -200,7 +200,7 @@ export function createResultView(root, attempt, hooks) {
       const sid = b.dataset.sid, v = Number(b.dataset.v);
       const si = senseInfo(data, sid);
       store.change([{ kind: 'sense', id: sid, entryId: data.senseToEntry.get(sid), level: v }], `「${si ? si.word : sid}」字義標記為「${levelLabel(v)}」`);
-      toast(`已改為「${levelLabel(v)}」（可在字庫頁再調整；智慧複習排程不變）`, { action: { label: '復原', run: () => { store.undo(); render(); } } });
+      toast(`已改為「${levelLabel(v)}」(可在字庫頁再調整；智慧複習排程不變)`, { action: { label: '復原', run: () => { store.undo(); render(); } } });
       const y = window.scrollY; render(); window.scrollTo(0, y);
     } else if (act === 'keep') {
       const li = b.closest('li'); if (li) li.querySelector('.qz-mlist-act').innerHTML = '<span class="badge accent">維持已熟練</span>';

@@ -1,13 +1,28 @@
 # 學習紀錄資料結構（Phase 2 起；Phase 3～7 更新）
 
-GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽器中，不會上傳到任何伺服器。
+> **Vocabulary 6000 Lab 的兩站隔離 (Phase 1)**
+> 本站與 GSAT Vocabulary Lab 同在 `howardhero0206.github.io` 網域 (同源)，所有識別名稱都分開，集中定義在 `js/namespace.js`：
+>
+> | 項目 | Vocabulary 6000 Lab | GSAT Vocabulary Lab (唯讀參考) |
+> |---|---|---|
+> | IndexedDB | `vocab6000-lab` | `gsat-vocabulary-lab` |
+> | localStorage 前綴 | `vocab6000Lab.` | `gsatVocabLab.` |
+> | BroadcastChannel | `vocab6000-lab*` | `gsat-vocabulary-lab*` |
+> | Cache Storage 前綴 | `vocab6000-lab-` | `gsat-vocab-lab-` |
+> | Service Worker scope | `/highschoolvocab6000/` | `/gsatvocabulary/lab/` |
+> | manifest id | `/highschoolvocab6000/` | `./` (即 `/gsatvocabulary/lab/`) |
+> | 備份 format | `vocab6000-lab/progress` | `gsat-vocabulary-lab/progress` |
+>
+> 規則：不得使用 `localStorage.clear()`、`sessionStorage.clear()`、`indexedDB.deleteDatabase()` 刪除他站資料、未篩選前綴的 `caches.delete()`，或 unregister 其他 scope 的 Service Worker。`tests/check-isolation.mjs` 會檢查程式碼。瀏覽器的儲存配額 (`navigator.storage.estimate()`) 以整個網域計算，兩站共用。
+
+Vocabulary 6000 Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽器中，不會上傳到任何伺服器。
 所有儲存名稱都使用本專案專屬名稱，避免與同一網域（例如同一個 GitHub Pages 帳號下的其他網站）衝突：
 
-- IndexedDB 資料庫：`gsat-vocabulary-lab`
-- localStorage 鍵：一律以 `gsatVocabLab.` 開頭
+- IndexedDB 資料庫：`vocab6000-lab`
+- localStorage 鍵：一律以 `vocab6000Lab.` 開頭
 
 > **Phase 2.1（網站 v2.1.0）**：沒有新增或修改任何儲存空間、資料表、鍵名或匯出格式。
-> 網站版本與開發者署名放在程式碼 `lab/js/site.js`，不寫入學習紀錄；從 Phase 2 升級後既有紀錄完整沿用。
+> 網站版本與開發者署名放在程式碼 `js/site.js`，不寫入學習紀錄；從 Phase 2 升級後既有紀錄完整沿用。
 >
 > **Phase 3（網站 v3.0.0，互動單字卡）**：**沒有升級資料庫版本、沒有更動任何既有紀錄的格式**，不需要資料遷移。
 > 新增的資料只寫入 Phase 2 已預留的 `reviewLogs`、`meta` 資料表與三個新的 localStorage 鍵（見第 5 節）；
@@ -26,7 +41,7 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 >
 > **Phase 7（網站 v7.0.0，個人學習分析）**：**仍然沒有升級資料庫版本（v1），沒有新增資料表，沒有改動、重設或搬移任何既有紀錄**。
 > 分析頁的數字全部由既有紀錄即時計算（只讀）；唯一新增的是 `meta` 的每日熟悉度快照 `analyticsDay:*`／`analyticsOrder:*`／`analyticsMigration`，
-> 以及 localStorage `gsatVocabLab.analytics.v1`（備援）與 `gsatVocabLab.analytics.settings.v1`（分析頁設定）（第 9 節）。
+> 以及 localStorage `vocab6000Lab.analytics.v1`（備援）與 `vocab6000Lab.analytics.settings.v1`（分析頁設定）（第 9 節）。
 > 匯出檔升為 `formatVersion: 5`（新增 `analytics` 區塊），仍可匯入 v1～v4。
 >
 > **學習邏輯規範**（Howard 已確認；Phase 4 智慧間隔複習、Phase 5 測驗系統必須遵守）：已熟練答「不會」／「不確定」要降級、答「會」維持，
@@ -36,7 +51,7 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 
 | 紀錄 | 鍵 | 來源 |
 |---|---|---|
-| 詞條收藏 | `entryId`（例：`E00012`） | `lab/data/lexicon.json` → `entries[].entryId` |
+| 詞條收藏 | `entryId`（例：`E00012`） | `data/lexicon.json` → `entries[].entryId` |
 | 字義熟悉度、字義收藏、學習時間 | `senseId`（例：`R111-0001-O`、`R111-0001-X1`） | `entries[].senses[].senseId` |
 
 ## 1. 熟悉度數值與計算規則
@@ -49,9 +64,9 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 | 3 | 大致熟悉 | 大致 |
 | 4 | 已熟練 | 熟練 |
 
-數值定義在 `lab/js/levels.js`，**不可更改既有數值的意義**，否則會影響已儲存的紀錄。
+數值定義在 `js/levels.js`，**不可更改既有數值的意義**，否則會影響已儲存的紀錄。
 
-熟悉度只記錄在「字義」上；詞條的熟悉度一律即時計算（`lab/js/progress.js`）：
+熟悉度只記錄在「字義」上；詞條的熟悉度一律即時計算（`js/progress.js`）：
 
 1. 未標記的字義視為「尚未學習」（0）。
 2. 詞條熟悉度＝該詞條所有字義中**最低**的熟悉度。每個字義都達到某一級，詞條才算達到那一級。
@@ -60,7 +75,7 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 5. 字義掌握率＝已熟練字義數 ÷ 全部字義數（2,616）。
 6. 收藏與熟悉度各自獨立；「已收藏詞條」＝詞條本身或其任一字義被收藏。
 
-## 2. 主要儲存：IndexedDB `gsat-vocabulary-lab`（版本 1）
+## 2. 主要儲存：IndexedDB `vocab6000-lab`（版本 1）
 
 ### `entryStates`（keyPath `id`）
 
@@ -107,18 +122,18 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 
 | 鍵 | 內容 |
 |---|---|
-| `gsatVocabLab.progressBackup.v1` | 學習紀錄精簡快照（每次變更後約 0.25 秒寫入；切換分頁或關閉時立即寫入） |
-| `gsatVocabLab.settings.v1` | 個人顯示設定：`theme`（system／light／dark）、`fontScale`（sm／md／lg／xl）、`viewMode`（card／list／compact）、`showWord`、`showMeaning`、`showPos`、`showExEn`、`showExZh`、`showExtended`、`showSource`、`expandAll` |
-| `gsatVocabLab.ui.v1` | 上次使用的搜尋、篩選與排序條件（字庫頁 `library`、我的單字本 `my` 各自保存） |
-| `gsatVocabLab.lastView.v1` | 最近瀏覽位置：`{ view, entryId, headword, at }`（只記錄位置，不影響熟悉度） |
-| `gsatVocabLab.flashcards.v1` | **Phase 3**：單字卡顯示與發音設定、上次使用的學習範圍（第 5.3 節） |
-| `gsatVocabLab.flashcards.session.v1` | **Phase 3**：目前（或最近完成）的單字卡練習進度（第 5.2 節） |
-| `gsatVocabLab.reviewLogs.v1` | **Phase 3**：只在瀏覽器無法使用 IndexedDB 時才使用，保存最近 3,000 筆作答紀錄 |
-| `gsatVocabLab.srs.settings.v1` | **Phase 4**：智慧複習學習設定（第 6.5 節） |
-| `gsatVocabLab.srs.session.v1` | **Phase 4**：目前（或最近完成）的智慧複習進度（第 6.3 節） |
-| `gsatVocabLab.srs.sprint.v1` | **Phase 4**：考前衝刺計畫（第 6.6 節） |
-| `gsatVocabLab.srs.states.v1` | **Phase 4**：排程精簡備援（第 6.1 節） |
-| `gsatVocabLab.srs.migration.v1` | **Phase 4**：資料遷移紀錄（第 6.4 節，與 `meta.srsMigration` 相同） |
+| `vocab6000Lab.progressBackup.v1` | 學習紀錄精簡快照（每次變更後約 0.25 秒寫入；切換分頁或關閉時立即寫入） |
+| `vocab6000Lab.settings.v1` | 個人顯示設定：`theme`（system／light／dark）、`fontScale`（sm／md／lg／xl）、`viewMode`（card／list／compact）、`showWord`、`showMeaning`、`showPos`、`showExEn`、`showExZh`、`showExtended`、`showSource`、`expandAll` |
+| `vocab6000Lab.ui.v1` | 上次使用的搜尋、篩選與排序條件（字庫頁 `library`、我的單字本 `my` 各自保存） |
+| `vocab6000Lab.lastView.v1` | 最近瀏覽位置：`{ view, entryId, headword, at }`（只記錄位置，不影響熟悉度） |
+| `vocab6000Lab.flashcards.v1` | **Phase 3**：單字卡顯示與發音設定、上次使用的學習範圍（第 5.3 節） |
+| `vocab6000Lab.flashcards.session.v1` | **Phase 3**：目前（或最近完成）的單字卡練習進度（第 5.2 節） |
+| `vocab6000Lab.reviewLogs.v1` | **Phase 3**：只在瀏覽器無法使用 IndexedDB 時才使用，保存最近 3,000 筆作答紀錄 |
+| `vocab6000Lab.srs.settings.v1` | **Phase 4**：智慧複習學習設定（第 6.5 節） |
+| `vocab6000Lab.srs.session.v1` | **Phase 4**：目前（或最近完成）的智慧複習進度（第 6.3 節） |
+| `vocab6000Lab.srs.sprint.v1` | **Phase 4**：考前衝刺計畫（第 6.6 節） |
+| `vocab6000Lab.srs.states.v1` | **Phase 4**：排程精簡備援（第 6.1 節） |
+| `vocab6000Lab.srs.migration.v1` | **Phase 4**：資料遷移紀錄（第 6.4 節，與 `meta.srsMigration` 相同） |
 
 快照格式（`v: 2`）：
 
@@ -146,16 +161,16 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 
 ### 跨分頁同步與復原
 
-- 同一瀏覽器開啟多個分頁時，透過 `BroadcastChannel('gsat-vocabulary-lab')` 通知其他分頁重新讀取，收藏與熟悉度即時同步。
+- 同一瀏覽器開啟多個分頁時，透過 `BroadcastChannel('vocab6000-lab')` 通知其他分頁重新讀取，收藏與熟悉度即時同步。
 - 每次標記、收藏、批次操作都會記錄修改前狀態，可「復原」最多 50 步（只保存在目前分頁的記憶體中）。復原會以新的時間戳寫回，確保合併匯入時以復原後為準。
 
 ## 4. 匯出／匯入檔（JSON）
 
 ```json
 {
-  "format": "gsat-vocabulary-lab/progress",
+  "format": "vocab6000-lab/progress",
   "formatVersion": 1,
-  "app": { "name": "GSAT Vocabulary Lab", "phase": 2 },
+  "app": { "name": "Vocabulary 6000 Lab", "phase": 2 },
   "exportedAt": "2026-12-10T09:30:00.000Z",
   "dataset": { "dataset": "gsat", "schemaVersion": "1.0.0", "dataVersion": "1.0.0", "entries": 868, "senses": 2616 },
   "idScheme": { "entry": "entryId（例：E00012）", "sense": "senseId（例：R111-0001-O）" },
@@ -178,7 +193,7 @@ GSAT Vocabulary Lab 免登入，學習紀錄只儲存在使用者自己的瀏覽
 
 匯入時的驗證：
 
-- `format` 必須是 `gsat-vocabulary-lab/progress`；`formatVersion` 必須是 1 以上、且不大於網站支援的版本（版本較新時要求先更新網站）。
+- `format` 必須是 `vocab6000-lab/progress`；`formatVersion` 必須是 1 以上、且不大於網站支援的版本（版本較新時要求先更新網站）。
 - 必須有 `entries` 與 `senses` 陣列；詞條 ID 必須符合 `E` ＋數字、字義 ID 必須符合 `R年度-序號-O／X序號`、熟悉度必須是 0～4，不符合的紀錄略過並顯示筆數。
 - 檔案不是 JSON 或超過 20 MB 時直接拒絕，現有紀錄不受影響。
 - ID 不在目前字庫中的紀錄仍會保留，待字庫更新後可再次對應。
@@ -227,8 +242,8 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 | 規範 | Phase 3 程式位置 | 測試 |
 |---|---|---|
-| 升降級 | `lab/js/views/flashcards.js` → `levelFor(rating, current)` | e2e F13、F31 |
-| 原題字義只評價原題義、其他字義只供查看 | `lab/js/flashcards/render.js` → `visibleSenses()`（`view` 清單）、`lab/js/flashcards/deck.js` → 牌組範圍 | e2e F30；單元 U12、U16 |
+| 升降級 | `js/views/flashcards.js` → `levelFor(rating, current)` | e2e F13、F31 |
+| 原題字義只評價原題義、其他字義只供查看 | `js/flashcards/render.js` → `visibleSenses()`（`view` 清單）、`js/flashcards/deck.js` → 牌組範圍 | e2e F30；單元 U12、U16 |
 
 ### 5.1 作答紀錄 `reviewLogs`（Phase 4 智慧複習的原始資料）
 
@@ -275,7 +290,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 2. **正式作答表現**：`reviewLogs`（每一次評價的歷史，只增加；單字卡「復原」會刪除對應的紀錄）。
 3. **未來的複習排程**：`reviewStates`（Phase 4 再依作答紀錄計算，Phase 3 不寫入；本階段不實作 FSRS）。
 
-### 5.2 練習進度 `gsatVocabLab.flashcards.session.v1`（備份：IndexedDB `meta` 鍵 `flashcardSession`）
+### 5.2 練習進度 `vocab6000Lab.flashcards.session.v1`（備份：IndexedDB `meta` 鍵 `flashcardSession`）
 
 每次操作後立即寫入 localStorage，並在約 0.12 秒後寫入 IndexedDB；啟動時取 `updatedAt` 較新的一份，任一邊遺失都能繼續。
 
@@ -309,7 +324,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 - 只保留一輪進度。開始新的一輪前會詢問是否放棄目前的練習；「放棄本輪」只刪除進度，熟悉度、收藏與作答紀錄都保留。
 - 格式不符（例如被手動修改）時直接忽略，不影響其他紀錄。
 
-### 5.3 單字卡設定 `gsatVocabLab.flashcards.v1`
+### 5.3 單字卡設定 `vocab6000Lab.flashcards.v1`
 
 | 欄位 | 預設 | 說明 |
 |---|---|---|
@@ -323,7 +338,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 | `lastConfig` | `null` | 上次使用的學習範圍與模式 |
 | `gestureHintSeen` | `false` | 是否已看過手勢提示 |
 
-主題（淺色／深色）沿用全站設定 `gsatVocabLab.settings.v1`，不重複保存。發音只使用瀏覽器內建的 Web Speech API。
+主題（淺色／深色）沿用全站設定 `vocab6000Lab.settings.v1`，不重複保存。發音只使用瀏覽器內建的 Web Speech API。
 
 ## 6. Phase 4：智慧間隔複習
 
@@ -366,7 +381,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 所有時間都是 UTC 毫秒；「今天」以 Asia/Taipei 計算。
 
-精簡備援 `gsatVocabLab.srs.states.v1`：`{ v: 1, savedAt, algo, paramsId, s: { senseId: [26 個欄位的陣列] } }`，
+精簡備援 `vocab6000Lab.srs.states.v1`：`{ v: 1, savedAt, algo, paramsId, s: { senseId: [26 個欄位的陣列] } }`，
 每次評價後約 0.3 秒寫入。啟動時以 IndexedDB 的作答紀錄重建為準；只有某個字義完全沒有作答紀錄時才採用備援，並標記 `historyIncomplete`。
 
 ### 6.2 智慧複習作答紀錄（`reviewLogs`，`source:"srs"`，`v: 2`）
@@ -388,7 +403,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 `logId` 為「本輪 ID－卡片序號」（例如 `Rmj9a2b3c-c4`），同一張卡只能寫入一次；雙分頁同時評價時，交易內比對最後一筆紀錄，
 後到的一方會被拒絕並重新讀取。單字卡紀錄（`v: 1`）的格式完全不變。
 
-### 6.3 複習進度 `gsatVocabLab.srs.session.v1`（備份：`meta` 鍵 `srsSession`）
+### 6.3 複習進度 `vocab6000Lab.srs.session.v1`（備份：`meta` 鍵 `srsSession`）
 
 ```json
 {
@@ -409,7 +424,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 - `owner`／`ownerAt`：目前操作這一輪的分頁與心跳時間；超過 30 秒沒有心跳視為已關閉，可由其他分頁接手。
 - localStorage 與 IndexedDB 兩份以 `updatedAt` 較新者為準；格式不符的進度不會被套用。
 
-### 6.4 資料遷移 v1（`meta` 鍵 `srsMigration`、`srsMigrationBackup`；localStorage `gsatVocabLab.srs.migration.v1`）
+### 6.4 資料遷移 v1（`meta` 鍵 `srsMigration`、`srsMigrationBackup`；localStorage `vocab6000Lab.srs.migration.v1`）
 
 ```json
 {
@@ -426,14 +441,14 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 - `srsMigrationBackup`：`{ at, records: [遷移前的 reviewStates] }`，驗證失敗時用來還原。
 - 遷移**只寫入** `reviewStates` 與 `meta`，`senseStates`、`entryStates`、`reviewLogs` 一筆都不修改。
 
-### 6.5 學習設定 `gsatVocabLab.srs.settings.v1`
+### 6.5 學習設定 `vocab6000Lab.srs.settings.v1`
 
 `preset`（light／normal／intense／sprint／custom）、`newPerDay`（選項 5／10／15／20／30／50，或自訂 0～200）、`reviewsPerDay`（選項 20／30／50／100／200，0＝不限；可接受 0～1000）、
 `roundSize`、`dailyMinutes`、`prioOriginal`、`prioWeak`、`prioHighFreq`、`includeExtended`、`years`、`parts`、`autoNew`、
 `showNextTime`、`requireFlip`、`swipe`、`pauseNewDay`（今天暫停新字義的日序號，隔天自動恢復）、`extraReviewDay`＋`extraReviews`（今天多複習的數量）、`hintSeen`。
 讀取時逐項驗證，不合法的值改用預設值。
 
-### 6.6 考前衝刺計畫 `gsatVocabLab.srs.sprint.v1`
+### 6.6 考前衝刺計畫 `vocab6000Lab.srs.sprint.v1`
 
 `{ v: 1, id, createdAt, startDay, config: { days 1～400, years, parts, minutes 5～240, kinds: "original"|"all", prioHighFreq, prioWeak } }`。
 只存計畫本身；結束計畫只刪除這個鍵，`reviewStates` 不受影響。
@@ -511,17 +526,17 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 | 鍵 | 內容 |
 |---|---|
-| `gsatVocabLab.quiz.draft.v1` | 未交卷測驗的即時備份（每 3 秒與每次作答時寫入），含 `owner`（分頁 ID）、`ownerAt`（心跳時間）、`rev`（版本） |
-| `gsatVocabLab.quiz.settings.v1` | 作答與發音設定（區分大小寫、英美拼法、口音、語音、語速、播放次數、自動播放、選答即送出、卡片字級、專注模式、減少動態）與上次的測驗條件 `lastConfig` |
-| `gsatVocabLab.quiz.data.v1` | 無法使用 IndexedDB 時的備援（最近 40 份測驗、6,000 筆作答紀錄）；恢復 IndexedDB 後自動搬回並刪除 |
-| sessionStorage `gsatVocabLab.quiz.tab.v1` | 分頁 ID（同一分頁重新整理後沿用） |
-| sessionStorage `gsatVocabLab.quiz.handoff.v1` | 從錯題本／弱點清單開始測驗時，暫存要出題的字義（一次性） |
+| `vocab6000Lab.quiz.draft.v1` | 未交卷測驗的即時備份（每 3 秒與每次作答時寫入），含 `owner`（分頁 ID）、`ownerAt`（心跳時間）、`rev`（版本） |
+| `vocab6000Lab.quiz.settings.v1` | 作答與發音設定（區分大小寫、英美拼法、口音、語音、語速、播放次數、自動播放、選答即送出、卡片字級、專注模式、減少動態）與上次的測驗條件 `lastConfig` |
+| `vocab6000Lab.quiz.data.v1` | 無法使用 IndexedDB 時的備援（最近 40 份測驗、6,000 筆作答紀錄）；恢復 IndexedDB 後自動搬回並刪除 |
+| sessionStorage `vocab6000Lab.quiz.tab.v1` | 分頁 ID（同一分頁重新整理後沿用） |
+| sessionStorage `vocab6000Lab.quiz.handoff.v1` | 從錯題本／弱點清單開始測驗時，暫存要出題的字義（一次性） |
 
 ### 7.5 防重複計分與多分頁
 
 - 交卷時在**同一個 IndexedDB 交易**內先讀取 `quizAttempt:<id>`，已交卷就中止交易，所以重複點擊、重新整理後重送、兩個分頁同時交卷都只會有一份成績。
 - 未交卷測驗以 `owner`＋`ownerAt` 標示正在作答的分頁（每 5 秒心跳，30 秒內有效）；另一個分頁開啟時顯示「在這個分頁接手」，接手後原分頁立即停止作答
-  （`storage` 事件＋`BroadcastChannel gsat-vocabulary-lab-quiz`）。關閉或重新整理分頁時釋放擁有權。
+  （`storage` 事件＋`BroadcastChannel vocab6000-lab-quiz`）。關閉或重新整理分頁時釋放擁有權。
 
 ### 7.6 匯出／匯入（`formatVersion: 3`）
 
@@ -573,7 +588,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 ### 8.1 原則
 
-- 資料庫仍為 `gsat-vocabulary-lab` **v1**；只使用 Phase 2 已預留的 `studyPlans` 與既有的 `meta`，不新增資料表、不升級、不重設。
+- 資料庫仍為 `vocab6000-lab` **v1**；只使用 Phase 2 已預留的 `studyPlans` 與既有的 `meta`，不新增資料表、不升級、不重設。
 - 計畫**不寫入**任何學習紀錄：`entryStates`、`senseStates`、`reviewLogs`、`reviewStates`、`quizResults` 只被讀取。
   任務完成量由這些紀錄即時推算（只算實際作答；同一字義同一天只算一次）。
 - 刪除計畫只刪除該計畫與它的 `planDay:*`；清除全部紀錄（個人設定）時一併清除計畫資料。
@@ -617,26 +632,26 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 | 鍵 | 內容 |
 |---|---|
-| `gsatVocabLab.planner.v1` | 備援：進行中／暫停中的計畫、計畫設定、最近 60 天的每日紀錄。IndexedDB 無法使用時改為主要儲存（全部計畫＋最近 400 筆每日紀錄）；IndexedDB 被清除時，啟動時以此寫回 |
-| `gsatVocabLab.planner.migration.v1` | 只有在沒有 IndexedDB 時使用，內容同 `plannerMigration` |
-| sessionStorage `gsatVocabLab.planner.handoff.v1` | 從計畫開始任務時，把字義清單交給單字卡／智慧複習（同一分頁、60 秒內有效、讀取一次即刪除；不是學習紀錄） |
+| `vocab6000Lab.planner.v1` | 備援：進行中／暫停中的計畫、計畫設定、最近 60 天的每日紀錄。IndexedDB 無法使用時改為主要儲存（全部計畫＋最近 400 筆每日紀錄）；IndexedDB 被清除時，啟動時以此寫回 |
+| `vocab6000Lab.planner.migration.v1` | 只有在沒有 IndexedDB 時使用，內容同 `plannerMigration` |
+| sessionStorage `vocab6000Lab.planner.handoff.v1` | 從計畫開始任務時，把字義清單交給單字卡／智慧複習（同一分頁、60 秒內有效、讀取一次即刪除；不是學習紀錄） |
 
-自我測驗沿用 Phase 5 的 `gsatVocabLab.quiz.handoff.v1`（新增 `mode:"plan"`：依指定字義與題數出混合題型練習）。
-智慧複習的進度（`gsatVocabLab.srs.session.v1`）新增可省略欄位 `kind:"plan"`、`planId`、`planTask`、`practiceNotDue`；
+自我測驗沿用 Phase 5 的 `vocab6000Lab.quiz.handoff.v1`（新增 `mode:"plan"`：依指定字義與題數出混合題型練習）。
+智慧複習的進度（`vocab6000Lab.srs.session.v1`）新增可省略欄位 `kind:"plan"`、`planId`、`planTask`、`practiceNotDue`；
 單字卡進度的 `origin` 新增可省略的 `{planId, task}`。舊版進度檔沒有這些欄位時照常讀取。
 
 ### 8.5 跨分頁同步
 
-- `BroadcastChannel('gsat-vocabulary-lab-planner')`（不支援時改用 `storage` 事件）：一個分頁修改計畫後，其他分頁重新讀取。
+- `BroadcastChannel('vocab6000-lab-planner')`（不支援時改用 `storage` 事件）：一個分頁修改計畫後，其他分頁重新讀取。
 - 儲存計畫時比對修訂號（`rev`），避免兩個分頁互相覆蓋；每日紀錄以合併方式寫入。
 
 ### 8.6 匯出／匯入（`formatVersion: 4`）
 
 ```json
 {
-  "format": "gsat-vocabulary-lab/progress",
+  "format": "vocab6000-lab/progress",
   "formatVersion": 4,
-  "app": { "name": "GSAT Vocabulary Lab", "phase": 6 },
+  "app": { "name": "Vocabulary 6000 Lab", "phase": 6 },
   "counts": { "…": "…", "studyPlans": 2, "planDays": 14 },
   "…": "（v3 的全部欄位）",
   "planner": {
@@ -661,7 +676,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 ### 9.1 原則
 
-- 資料庫仍為 `gsat-vocabulary-lab` **v1**；不新增資料表、不升級、不重設。
+- 資料庫仍為 `vocab6000-lab` **v1**；不新增資料表、不升級、不重設。
 - 分析**只讀取** `senseStates`、`entryStates`、`reviewLogs`、`reviewStates`、`quizResults`、`studyPlans`、`meta`（測驗紀錄、錯題本附註、`planDay:*`），從不寫入。
 - 唯一新增的紀錄是**每日熟悉度快照**：Phase 7 之前熟悉度只保存「目前的值」，沒有每天的歷史，因此舊的日子在介面上標示「資料不足」，不會回推或虛構。
 - 從未學習過的全新瀏覽器（所有字義都是「尚未學習」且沒有任何快照）**不寫入任何快照**；只會有一筆 `analyticsMigration` 版本標記。
@@ -682,22 +697,22 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 | 鍵 | 內容 |
 |---|---|
-| `gsatVocabLab.analytics.v1` | 備援：最近 30 天的快照與順序。IndexedDB 無法使用時改為主要儲存（最近 180 天） |
-| `gsatVocabLab.analytics.migration.v1` | 只有在沒有 IndexedDB 時使用，內容同 `analyticsMigration` |
-| `gsatVocabLab.analytics.settings.v1` | 分析頁介面設定：`range {key, from, to}`、`filters {years, parts, pos, kinds, plan, types}`、`gran`、`heat {metric, span}`、`planId`、`report {title, sections}`。不是學習紀錄，不會匯出 |
+| `vocab6000Lab.analytics.v1` | 備援：最近 30 天的快照與順序。IndexedDB 無法使用時改為主要儲存（最近 180 天） |
+| `vocab6000Lab.analytics.migration.v1` | 只有在沒有 IndexedDB 時使用，內容同 `analyticsMigration` |
+| `vocab6000Lab.analytics.settings.v1` | 分析頁介面設定：`range {key, from, to}`、`filters {years, parts, pos, kinds, plan, types}`、`gran`、`heat {metric, span}`、`planId`、`report {title, sections}`。不是學習紀錄，不會匯出 |
 
 ### 9.4 跨分頁同步
 
-`BroadcastChannel('gsat-vocabulary-lab-analytics')`：一個分頁寫入快照或匯入後，其他分頁重新讀取。同一天只保留一筆快照；兩個分頁寫入同一天時，內容都是當下資料庫中的熟悉度，以最後寫入者為準，不會改寫其他日子。
+`BroadcastChannel('vocab6000-lab-analytics')`：一個分頁寫入快照或匯入後，其他分頁重新讀取。同一天只保留一筆快照；兩個分頁寫入同一天時，內容都是當下資料庫中的熟悉度，以最後寫入者為準，不會改寫其他日子。
 其他統計由既有紀錄即時計算，紀錄改變（評價、復原、匯入、清除、計畫變更、跨日）時清除快取並重新計算。
 
 ### 9.5 匯出／匯入（`formatVersion: 5`）
 
 ```json
 {
-  "format": "gsat-vocabulary-lab/progress",
+  "format": "vocab6000-lab/progress",
   "formatVersion": 5,
-  "app": { "name": "GSAT Vocabulary Lab", "phase": 7 },
+  "app": { "name": "Vocabulary 6000 Lab", "phase": 7 },
   "counts": { "…": "…", "analyticsDays": 12 },
   "…": "（v4 的全部欄位）",
   "analytics": {
@@ -716,14 +731,14 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 
 ### 9.6 學習報告
 
-報告（JSON 格式 `gsat-vocabulary-lab/analytics-report` v1、CSV、列印版）只在學生按下按鈕時於本機產生並下載，**不儲存在網站中、不會自動傳送給任何人**；
+報告（JSON 格式 `vocab6000-lab/analytics-report` v1、CSV、列印版）只在學生按下按鈕時於本機產生並下載，**不儲存在網站中、不會自動傳送給任何人**；
 不包含姓名、班級等個人資料（標題為選填）。JSON 欄位：`format`、`version`、`title`、`generatedAt`、`range`、`scope`、`site{name,version}`、`sections`、
 `metrics:[{section, metric, value, denominator, unit, display}]`、`words:[{word,pos,gloss,kind,year,reason}]`、`privacy`。
 
 ## 10. Phase 8：我的單字本、筆記、標籤、備份 v6、PWA
 
 ### 10.1 原則
-- **IndexedDB 版本仍是 1**（`gsat-vocabulary-lab`）。`wordLists` 物件倉庫在 Phase 2 就已建立（保留給自訂單字本），Phase 8 才開始使用，不需要升級資料庫。
+- **IndexedDB 版本仍是 1**（`vocab6000-lab`）。`wordLists` 物件倉庫在 Phase 2 就已建立（保留給自訂單字本），Phase 8 才開始使用，不需要升級資料庫。
 - 單字本、筆記、標籤只保存「詞條 ID（`E00001`）／字義 ID（`R111-0001-O`）」的參照，不複製字庫文字；字庫 `lexicon.json` 從不寫入。
 - 單字本、標籤本身沒有任何熟悉度、排程或測驗紀錄；同一個字義可在多個單字本，全站統計（熟悉度、分析、計畫）不會重複計算。
 - 刪除單字本、標籤或筆記只刪除它本身，不影響熟悉度、收藏、作答、排程、測驗、計畫。刪除以「墓碑」（`deleted: true`＋`updatedAt`）記錄，讓備份合併時不會把已刪除的項目又合併回來。
@@ -746,7 +761,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 | `mineTags` | `{ v: 1, defs: { "T-exam": { id, name, color, preset, deleted, updatedAt }, "TABC123": {…} }, links: { "e:E00123": { t: ["T-exam"], u } } }`；預設標籤 10 個（`T-essay`、`T-rare`、`T-confuse`、`T-spell`、`T-poly`、`T-multipos`、`T-prep`、`T-teacher`、`T-exam`、`T-again`），自訂標籤最多 60 個、名稱 16 字、顏色 `#RRGGBB`。 |
 | `safetyBackup` | 匯入（合併或覆蓋）前自動保存的完整備份 `{ at, reason, siteVersion, data }`，只保留最近一份；可在「資料與隱私」還原或下載。清除紀錄時一併刪除。 |
 
-### 10.4 localStorage（全部以 `gsatVocabLab.` 開頭）
+### 10.4 localStorage（全部以 `vocab6000Lab.` 開頭）
 | key | 內容 |
 |---|---|
 | `mine.v1` | 單字本、筆記、標籤的備援複本（IndexedDB 無法使用或資料遺失時還原）。新使用者在建立第一個單字本、筆記或標籤之前不會寫入。 |
@@ -757,10 +772,10 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 | `pwa.v1` | `{ installedAt, lastInstallError, lastCheck }`。 |
 | `settings.v1` 新欄位 | `showNotes`（預設 true）、`motion`（`system`／`reduce`／`full`，預設 `system`）、`homeTools`（`open`／`closed`／`null`＝依裝置：手機收合、電腦展開）。 |
 
-sessionStorage：`gsatVocabLab.pwa.updating`、`gsatVocabLab.pwa.reloadedAt`、`gsatVocabLab.pwa.snooze`（更新流程防重複重新載入、稍後更新），只在同一個分頁有效。
+sessionStorage：`vocab6000Lab.pwa.updating`、`vocab6000Lab.pwa.reloadedAt`、`vocab6000Lab.pwa.snooze`（更新流程防重複重新載入、稍後更新），只在同一個分頁有效。
 
 ### 10.5 跨分頁同步
-- BroadcastChannel `gsat-vocabulary-lab-mine`：一個分頁修改單字本、筆記或標籤，其他分頁重新讀取。
+- BroadcastChannel `vocab6000-lab-mine`：一個分頁修改單字本、筆記或標籤，其他分頁重新讀取。
 - 寫入 `wordLists` 時若 IndexedDB 中的版本較新（其他分頁剛改過），以較新的為準，不覆蓋。
 
 ### 10.6 匯出／匯入（`formatVersion: 6`）
@@ -773,5 +788,5 @@ sessionStorage：`gsatVocabLab.pwa.updating`、`gsatVocabLab.pwa.reloadedAt`、`
 - 可匯入 v1～v6；v7 以上拒絕（請更新網站）。合併時作答、測驗、計畫、每日快照以唯一 ID 去除重複；單字本、筆記、標籤以 `updatedAt` 較新者為準。
 
 ### 10.7 Service Worker 快取
-- Cache Storage 名稱 `gsat-vocab-lab-<版本>-<組建>`，只存放網站檔案（見 `docs/PWA.md`）。
-- 學習紀錄從不放進 Cache Storage；Service Worker 不讀寫 IndexedDB／localStorage；清理時只刪除 `gsat-vocab-lab-` 開頭的舊快取。
+- Cache Storage 名稱 `vocab6000-lab-<版本>-<組建>`，只存放網站檔案（見 `docs/PWA.md`）。
+- 學習紀錄從不放進 Cache Storage；Service Worker 不讀寫 IndexedDB／localStorage；清理時只刪除 `vocab6000-lab-` 開頭的舊快取。

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Phase 8：學習工具（#/tools?tab=print|listen|export）
+   Phase 8：學習工具(#/tools?tab=print|listen|export)
    - 列印講義：10 種版型、A4、預覽後用瀏覽器「列印／另存 PDF」；列印時只輸出講義本身。
-   - 自動朗讀：依清單逐一朗讀（Web Speech API），可上一個／下一個／暫停／停止；離開頁面即停止。
-   - 資料匯出：CSV（UTF-8 BOM、防公式注入）、JSON、學習報告（Phase 7）。全部由學生按下按鈕才在本機產生檔案。
+   - 自動朗讀：依清單逐一朗讀(Web Speech API)，可上一個／下一個／暫停／停止；離開頁面即停止。
+   - 資料匯出：CSV(UTF-8 BOM、防公式注入)、JSON、學習報告(Phase 7)。全部由學生按下按鈕才在本機產生檔案。
    本頁只讀取紀錄，不改變熟悉度、FSRS 排程或測驗紀錄。
    ========================================================================== */
 import { getData, splitPos, KIND_LABELS, POS_GROUPS } from '../data.js';
@@ -31,7 +31,7 @@ const TABS = [
   { key: 'listen', label: '自動朗讀', icon: 'sound' },
   { key: 'export', label: '資料匯出', icon: 'download' },
 ];
-const LS_TOOLS = LS_PREFIX + 'tools.v1';   // 列印與朗讀的選項（不含學習紀錄）
+const LS_TOOLS = LS_PREFIX + 'tools.v1';   // 列印與朗讀的選項(不含學習紀錄)
 const MAX_PRINT = 1200;
 export const FORMATS = Object.freeze([
   { key: 'full', label: '完整講義', unit: 'entry', desc: '單字、詞性、全部所選字義、例句與出處。' },
@@ -40,9 +40,9 @@ export const FORMATS = Object.freeze([
   { key: 'zh2en', label: '中翻英練習單', unit: 'sense', practice: true, desc: '看中文意思寫英文。' },
   { key: 'spell', label: '拼字練習單', unit: 'sense', practice: true, desc: '中文意思＋首字母與字母數提示。' },
   { key: 'cloze', label: '例句填空', unit: 'sense', practice: true, desc: '把字庫例句中的單字挖空；無法可靠挖空的例句會略過。' },
-  { key: 'poly', label: '多義字比較講義', unit: 'entry', desc: '同一單字的原題字義與延伸字義並列比較（只列 2 個以上字義的單字）。' },
+  { key: 'poly', label: '多義字比較講義', unit: 'entry', desc: '同一單字的一般字義與熟字僻義並列比較(只列 2 個以上字義的單字)。' },
   { key: 'errors', label: '個人錯題講義', unit: 'sense', desc: '只列錯題本中的字義：答錯次數、最近答錯與錯題筆記。' },
-  { key: 'exam', label: '考前重點清單', unit: 'entry', desc: '可勾選的重點清單，附出現年度數與目前熟悉度。' },
+  { key: 'exam', label: '考前重點清單', unit: 'entry', desc: '可勾選的重點清單，附官方級別與目前熟悉度。' },
   { key: 'teacher', label: '教師答案版', unit: 'sense', practice: true, desc: '練習單附上答案，方便老師或自己對答案。' },
 ]);
 const PRACTICE_KINDS = ['en2zh', 'zh2en', 'spell', 'cloze'];
@@ -69,12 +69,12 @@ function loadOpts() {
   return { print: p, listen: l };
 }
 
-/* ------------------------------ 範圍（列印、朗讀、匯出共用） ------------------------------ */
+/* ------------------------------ 範圍(列印、朗讀、匯出共用) ------------------------------ */
 function sourceOptions(cur) {
   const lists = mine.isReady() ? mine.allLists({ archived: false }) : [];
   const tags = mine.isReady() ? mine.allTags() : [];
   const o = (v, l) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<optgroup label="字庫">${o('all', '全部字庫')}${o('filter', '字庫目前的篩選結果')}${o('highfreq', '歷屆高頻字彙（2 個年度以上）')}${o('poly', `多義字（${MULTI_SENSE_MIN} 個以上字義）`)}</optgroup>
+  return `<optgroup label="字庫">${o('all', '全部字庫')}${o('filter', '字庫目前的篩選結果')}${o('highfreq', '歷屆高頻字彙 (對照資料建置中)')}${o('poly', `多義字(${MULTI_SENSE_MIN} 個以上字義)`)}</optgroup>
     <optgroup label="智慧單字本">${SMART.map(s => o('smart:' + s.key, s.label)).join('')}</optgroup>
     ${lists.length ? `<optgroup label="自訂單字本">${lists.map(l => o(l.id, l.name)).join('')}</optgroup>` : ''}
     ${tags.length ? `<optgroup label="我的標籤">${tags.map(t => o('tag:' + t.id, '標籤：' + t.name)).join('')}</optgroup>` : ''}`;
@@ -90,7 +90,7 @@ export function sourceSenseIds(src) {
   if (src === 'highfreq') return { ids: smartIds('highfreq'), title: '歷屆高頻字彙' };
   if (src === 'poly') return { ids: data.entries.filter(e => (e.senses || []).length >= MULTI_SENSE_MIN).flatMap(e => e.senses.map(s => s.senseId)), title: '多義字' };
   const r = resolve(src);
-  return r ? { ids: r.ids, title: r.title } : { ids: [], title: '（找不到這個範圍）' };
+  return r ? { ids: r.ids, title: r.title } : { ids: [], title: '(找不到這個範圍)' };
 }
 
 export function createToolsView(root) {
@@ -142,7 +142,7 @@ export function createToolsView(root) {
     if (kind === 'en2zh') groups.forEach(g => items.push({ q: `<span lang="en" class="pr-w">${esc(g.e.headword)}</span>${P.show.pos ? ` <span class="pr-pos">${esc([...new Set(g.senses.map(posOf).filter(Boolean))].join(' '))}</span>` : ''}`, a: esc(g.senses.map(meanOf).join('；')) }));
     else groups.forEach(g => g.senses.forEach(s => {
       if (kind === 'zh2en') items.push({ q: `${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}`, a: `<span lang="en">${esc(g.e.headword)}</span>` });
-      if (kind === 'spell') items.push({ q: `${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}<div class="pr-hint" lang="en">${esc(hint(g.e.headword))}（${g.e.headword.replace(/[^A-Za-z]/g, '').length} 個字母）</div>`, a: `<span lang="en">${esc(g.e.headword)}</span>` });
+      if (kind === 'spell') items.push({ q: `${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}<div class="pr-hint" lang="en">${esc(hint(g.e.headword))}(${g.e.headword.replace(/[^A-Za-z]/g, '').length} 個字母)</div>`, a: `<span lang="en">${esc(g.e.headword)}</span>` });
       if (kind === 'cloze') {
         const c = clozeFor(g.e, s);
         if (!c || !c.ok) return;
@@ -178,7 +178,7 @@ export function createToolsView(root) {
         const o = g.senses.filter(s => s.kind === 'original'), x = g.senses.filter(s => s.kind !== 'original');
         const li = s => `<li>${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}${P.show.src && s.kind === 'original' ? ` <span class="pr-src-i">${esc(srcText(s))}</span>` : ''}${P.show.ex && s.example && s.example.en ? `<div class="pr-ex" lang="en">${esc(s.example.en)}</div>` : ''}${P.show.exZh && s.example && s.example.zh ? `<div class="pr-ex-zh">${esc(s.example.zh)}</div>` : ''}</li>`;
         return `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${esc(g.e.headword)}</span><span class="pr-yrs">${g.senses.length} 個字義・${g.e._.years.join('・')}</span></h3>
-          <div class="pr-cmp"><div><h4>原題字義</h4><ol>${o.map(li).join('') || '<li>—</li>'}</ol></div><div><h4>延伸字義</h4><ol>${x.map(li).join('') || '<li>—</li>'}</ol></div></div>
+          <div class="pr-cmp"><div><h4>一般字義</h4><ol>${o.map(li).join('') || '<li>—</li>'}</ol></div><div><h4>熟字僻義</h4><ol>${x.map(li).join('') || '<li>—</li>'}</ol></div></div>
           ${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</article>${brk(i, gs.length)}`;
       }).join('');
     } else if (f.key === 'errors') {
@@ -198,12 +198,12 @@ export function createToolsView(root) {
       const label = FORMATS.find(x => x.key === kind).label;
       body = `${showA ? '' : '<p class="pr-fill">日期：＿＿＿＿＿＿　得分：＿＿＿＿＿＿</p>'}
         <ol class="pr-practice ${kind}">${items.map((it, i) => `<li><div class="pr-q">${it.q}</div><div class="pr-a">${showA ? `<span class="pr-ans">${it.a}</span>` : '<span class="pr-line"></span>'}</div></li>${brk(i, items.length)}`).join('')}</ol>
-        ${!showA && P.show.answers && items.length ? `<section class="pr-key"><h3>解答（${esc(label)}）</h3><ol>${items.map(it => `<li>${it.a}</li>`).join('')}</ol></section>` : ''}`;
+        ${!showA && P.show.answers && items.length ? `<section class="pr-key"><h3>解答(${esc(label)})</h3><ol>${items.map(it => `<li>${it.a}</li>`).join('')}</ol></section>` : ''}`;
     }
     return { count, skipped, truncated, html: `<div class="pr-sheet pr-${f.key} pr-f-${P.font} pr-cols-${P.cols}" lang="zh-Hant">
       <header class="pr-title"><h2>${esc(title)}${f.key === 'teacher' ? '<span class="pr-badge">教師答案版</span>' : ''}</h2><p>${esc(meta)}・${fmtNum(count)} 項</p></header>
       ${body || '<p>這個範圍沒有可列印的內容。</p>'}
-      <footer class="pr-foot">${esc(SITE.name)}・字庫：111～115 學年度學測英文</footer></div>` };
+      <footer class="pr-foot">${esc(SITE.name)}・大考中心高中英文參考詞彙表 Level 1～6</footer></div>` };
   }
   function chipGroup(key, items, label) {
     return `<fieldset class="pr-fs"><legend>${label}</legend><div class="chips">${items.map(([v, l]) => `<button type="button" class="chip sm" data-pf="${key}" data-v="${esc(String(v))}" aria-pressed="${P[key].map(String).includes(String(v))}">${esc(l)}</button>`).join('')}</div></fieldset>`;
@@ -216,9 +216,9 @@ export function createToolsView(root) {
     return `<div class="pr-layout">
       <div class="pr-form card">
         <div class="pr-row"><label for="pr-src">範圍</label><select class="select" id="pr-src" data-pk="src">${sourceOptions(P.src)}</select></div>
-        <details class="pr-more" ${P.years.length || P.parts.length || P.pos.length || P.kinds.length || P.levels.length ? 'open' : ''}><summary>進一步篩選（年度、大題、詞性、字義類型、熟悉度）</summary>
-          ${chipGroup('years', data.years.map(y => [y, String(y)]), '年度')}
-          ${chipGroup('parts', data.parts.map(p => [p.code, p.label]), '大題')}
+        <details class="pr-more" ${P.years.length || P.parts.length || P.pos.length || P.kinds.length || P.levels.length ? 'open' : ''}><summary>進一步篩選(級別、詞性、字義類型、熟悉度)</summary>
+          ${chipGroup('years', data.years.map(y => [y, `Level ${y}`]), '官方級別')}
+          ${data.parts.length ? chipGroup('parts', data.parts.map(p => [p.code, p.label]), '大題') : ''}
           ${chipGroup('pos', POS_GROUPS.map(g => [g.key, g.label]), '詞性')}
           ${chipGroup('kinds', [['original', KIND_LABELS.original], ['extended', KIND_LABELS.extended]], '字義類型')}
           ${chipGroup('levels', LEVELS.map(l => [l.value, l.label]), '熟悉度')}
@@ -227,7 +227,7 @@ export function createToolsView(root) {
         <p class="section-note">${esc(f.desc)}</p>
         ${P.format === 'teacher' ? `<div class="pr-row"><label for="pr-tof">對應練習單</label><select class="select" id="pr-tof" data-pk="teacherOf">${PRACTICE_KINDS.map(k => `<option value="${k}" ${P.teacherOf === k ? 'selected' : ''}>${esc(FORMATS.find(x => x.key === k).label)}</option>`).join('')}</select></div>` : ''}
         <fieldset class="pr-fs"><legend>顯示內容</legend><div class="pr-opts">
-          ${sw('en', '英文')}${sw('zh', '中文')}${sw('pos', '詞性')}${sw('ex', '英文例句')}${sw('exZh', '例句翻譯')}${sw('src', '學測出處')}${sw('ext', '延伸字義')}${sw('notes', '個人筆記')}${f.practice && P.format !== 'teacher' ? sw('answers', '最後附解答') : ''}
+          ${sw('en', '英文')}${sw('zh', '中文')}${sw('pos', '詞性')}${sw('ex', '英文例句')}${sw('exZh', '例句翻譯')}${sw('src', '學測出處')}${sw('ext', '熟字僻義')}${sw('notes', '個人筆記')}${f.practice && P.format !== 'teacher' ? sw('answers', '最後附解答') : ''}
         </div></fieldset>
         <div class="pr-grid">
           <div class="pr-row"><label for="pr-order">順序</label><select class="select sm" id="pr-order" data-pk="order">${[['alpha', '字母'], ['question', '年度與題號'], ['level', '熟悉度 低 → 高'], ['random', '隨機']].map(([k, l]) => `<option value="${k}" ${P.order === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -235,15 +235,15 @@ export function createToolsView(root) {
           <div class="pr-row"><label for="pr-font">字體</label><select class="select sm" id="pr-font" data-pk="font">${[['sm', '小'], ['md', '標準'], ['lg', '大']].map(([k, l]) => `<option value="${k}" ${P.font === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
           <div class="pr-row"><label for="pr-cols">欄數</label><select class="select sm" id="pr-cols" data-pk="cols">${[[1, '單欄'], [2, '雙欄']].map(([k, l]) => `<option value="${k}" ${P.cols === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         </div>
-        <div class="pr-row"><label for="pr-title">標題（選填）</label><input class="input" id="pr-title" data-pk="title" maxlength="60" value="${esc(P.title)}" placeholder="${esc(`${f.label}｜${sel.src.title}`)}"></div>
-        <p class="gs-count" aria-live="polite">範圍內 ${fmtNum(sel.groups.length)} 個詞條、${fmtNum(sel.senseCount)} 個字義；講義 ${fmtNum(sh.count)} 項${sh.skipped ? `（${P.format === 'cloze' || P.teacherOf === 'cloze' && P.format === 'teacher' ? `${fmtNum(sh.skipped)} 個字義沒有可挖空的例句，已略過` : `${fmtNum(sh.skipped)} 個只有一個字義的單字未列入`}）` : ''}${sh.truncated ? `；一次最多 ${fmtNum(MAX_PRINT)} 項，請縮小範圍` : ''}</p>
+        <div class="pr-row"><label for="pr-title">標題(選填)</label><input class="input" id="pr-title" data-pk="title" maxlength="60" value="${esc(P.title)}" placeholder="${esc(`${f.label}｜${sel.src.title}`)}"></div>
+        <p class="gs-count" aria-live="polite">範圍內 ${fmtNum(sel.groups.length)} 個詞條、${fmtNum(sel.senseCount)} 個字義；講義 ${fmtNum(sh.count)} 項${sh.skipped ? `(${P.format === 'cloze' || P.teacherOf === 'cloze' && P.format === 'teacher' ? `${fmtNum(sh.skipped)} 個字義沒有可挖空的例句，已略過` : `${fmtNum(sh.skipped)} 個只有一個字義的單字未列入`})` : ''}${sh.truncated ? `；一次最多 ${fmtNum(MAX_PRINT)} 項，請縮小範圍` : ''}</p>
         <div class="pr-actions">
           <button type="button" class="btn primary" data-pa="print" ${sh.count ? '' : 'disabled'}>${icon('printer')}列印或另存 PDF</button>
           ${P.order === 'random' ? `<button type="button" class="btn" data-pa="reshuffle">${icon('shuffle')}重新排序</button>` : ''}
         </div>
         <p class="section-note">在列印視窗的「目的地」選擇「另存為 PDF」即可存成 PDF。紙張選 A4；若要去除頁首頁尾的網址與日期，取消勾選「頁首及頁尾」。</p>
       </div>
-      <div class="pr-preview" aria-label="講義預覽（A4）">${sh.html}</div>
+      <div class="pr-preview" aria-label="講義預覽(A4)">${sh.html}</div>
     </div>`;
   }
 
@@ -318,7 +318,7 @@ export function createToolsView(root) {
     return `<div class="ls-card card" aria-live="polite">
       <div class="ls-meta"><span>${fmtNum(player.idx + 1)} / ${fmtNum(player.items.length)}</span><span class="ls-phase">${esc(phaseText)}</span></div>
       <div class="ls-word" lang="en">${esc(it.e.headword)}</div>
-      <div class="ls-mean ${player.revealed ? '' : 'is-hidden'}">${player.revealed ? it.senses.map(s => `<div>${posOf(s) ? `<span class="sense-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}</div>`).join('') : '<span>（先回想中文意思）</span>'}</div>
+      <div class="ls-mean ${player.revealed ? '' : 'is-hidden'}">${player.revealed ? it.senses.map(s => `<div>${posOf(s) ? `<span class="sense-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}</div>`).join('') : '<span>(先回想中文意思)</span>'}</div>
       ${ex && player.revealed ? `<div class="ls-ex" lang="en">${esc(ex.example.en)}</div>${ex.example.zh ? `<div class="ls-ex-zh">${esc(ex.example.zh)}</div>` : ''}` : ''}
     </div>`;
   }
@@ -341,7 +341,7 @@ export function createToolsView(root) {
     const fc = getFc(), v = getVoice();
     const sel = (id, k, list, cur, store2) => `<div class="pr-row"><label for="${id}">${k}</label><select class="select sm" id="${id}" data-lv="${store2}">${list.map(([val, l]) => `<option value="${val}" ${String(cur) === String(val) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
     const sw = (k, l, on) => `<label class="opt"><input type="checkbox" data-lv="${k}" ${on ? 'checked' : ''}>${l}</label>`;
-    return `${speech.supported() ? '' : `<div class="notice warn">${icon('info')}<span>這個瀏覽器不支援語音朗讀（Web Speech API）。可以改用 Chrome、Edge 或 Safari。</span></div>`}
+    return `${speech.supported() ? '' : `<div class="notice warn">${icon('info')}<span>這個瀏覽器不支援語音朗讀(Web Speech API)。可以改用 Chrome、Edge 或 Safari。</span></div>`}
       <div class="pr-layout ls-layout">
         <div class="pr-form card">
           <div class="pr-row"><label for="ls-src">朗讀清單</label><select class="select" id="ls-src" data-lv="src">${sourceOptions(LO.src)}</select></div>
@@ -355,7 +355,7 @@ export function createToolsView(root) {
             ${sel('ls-think', '回想停頓', THINKS.map(t => [t, t ? `${t} 秒` : '不停頓']), v.think, 'think')}
             ${sel('ls-gap', '項目間隔', GAPS.map(t => [t, `${t} 秒`]), v.gap, 'gap')}
           </div>
-          <div class="pr-opts">${sw('hide', '先隱藏中文（回想模式）', LO.hide)}${sw('readEx', '朗讀例句', v.readEx)}${sw('readZh', '朗讀中文意思', v.readZh)}${sw('loop', '播完從頭重複', v.loop)}</div>
+          <div class="pr-opts">${sw('hide', '先隱藏中文(回想模式)', LO.hide)}${sw('readEx', '朗讀例句', v.readEx)}${sw('readZh', '朗讀中文意思', v.readZh)}${sw('loop', '播完從頭重複', v.loop)}</div>
           ${v.readZh && !speech.hasZhVoice() ? '<p class="section-note">這個裝置目前沒有中文語音，中文意思可能無法朗讀或念法不正確。</p>' : ''}
           <p class="section-note">實際可用的語音、離線時能否朗讀、關閉螢幕或切換到其他 App 後是否繼續播放，都由妳的裝置與瀏覽器決定；離開本頁時會自動停止。朗讀不會改變熟悉度或複習排程。</p>
         </div>
@@ -372,15 +372,15 @@ export function createToolsView(root) {
     const n = sourceSenseIds(exSrc).ids.length;
     return `<div class="notice">${icon('shield')}<span>所有檔案都只在妳按下按鈕時，在這台裝置上產生並下載；本站不會把學習紀錄上傳或傳送給任何人。CSV 使用 UTF-8 編碼，可用 Excel、Numbers 或 Google 試算表開啟。</span></div>
       <section class="section"><h2 class="section-title">CSV 表格</h2>
-        <div class="pr-row"><label for="ex-src">字彙範圍（適用前兩項）</label><select class="select" id="ex-src" data-ex="src">${sourceOptions(exSrc)}</select></div>
+        <div class="pr-row"><label for="ex-src">字彙範圍(適用前兩項)</label><select class="select" id="ex-src" data-ex="src">${sourceOptions(exSrc)}</select></div>
         <p class="gs-count">範圍內 ${fmtNum(n)} 個字義</p>
         <ul class="ex-list">${DATASETS.map(d => `<li class="card ex-item"><div><h3>${esc(d.label)}</h3><p class="section-note">${esc(d.desc)}</p></div><button type="button" class="btn sm" data-exd="${d.key}" ${(d.key === 'senses' || d.key === 'entries') && !n ? 'disabled' : ''}>${icon('download')}下載 CSV</button></li>`).join('')}</ul>
       </section>
       <section class="section"><h2 class="section-title">JSON 與學習報告</h2>
         <ul class="ex-list">
-          <li class="card ex-item"><div><h3>完整備份（JSON）</h3><p class="section-note">包含所有學習紀錄與設定，可在其他裝置「匯入還原」。不包含字庫本身。</p></div><button type="button" class="btn sm primary" data-exj="backup">${icon('download')}下載備份</button></li>
-          <li class="card ex-item"><div><h3>範圍字彙（JSON）</h3><p class="section-note">上方範圍內的字義清單與個人紀錄，方便自行整理。</p></div><button type="button" class="btn sm" data-exj="list" ${n ? '' : 'disabled'}>${icon('download')}下載 JSON</button></li>
-          <li class="card ex-item"><div><h3>學習成果報告（列印／PDF／CSV）</h3><p class="section-note">可選擇日期範圍、年度與內容，在學習分析頁產生。</p></div><a class="btn sm" href="#/analytics?tab=report">${icon('chart')}前往學習報告</a></li>
+          <li class="card ex-item"><div><h3>完整備份(JSON)</h3><p class="section-note">包含所有學習紀錄與設定，可在其他裝置「匯入還原」。不包含字庫本身。</p></div><button type="button" class="btn sm primary" data-exj="backup">${icon('download')}下載備份</button></li>
+          <li class="card ex-item"><div><h3>範圍字彙(JSON)</h3><p class="section-note">上方範圍內的字義清單與個人紀錄，方便自行整理。</p></div><button type="button" class="btn sm" data-exj="list" ${n ? '' : 'disabled'}>${icon('download')}下載 JSON</button></li>
+          <li class="card ex-item"><div><h3>學習成果報告(列印／PDF／CSV)</h3><p class="section-note">可選擇日期範圍、級別與內容，在學習分析頁產生。</p></div><a class="btn sm" href="#/analytics?tab=report">${icon('chart')}前往學習報告</a></li>
         </ul>
       </section>`;
   }
@@ -487,7 +487,7 @@ export function createToolsView(root) {
     tab = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length].key;
     setHash(`#/tools?tab=${tab}`); render(true); root.querySelector(`[data-ttab="${tab}"]`).focus();
   }
-  const onVis = () => { /* 背景時不主動停止（由瀏覽器決定）；回到前景時同步畫面 */ if (!document.hidden && tab === 'listen') paintPlayer(); };
+  const onVis = () => { /* 背景時不主動停止(由瀏覽器決定)；回到前景時同步畫面 */ if (!document.hidden && tab === 'listen') paintPlayer(); };
   root.addEventListener('click', onClick);
   root.addEventListener('change', onChange);
   root.addEventListener('input', onInput);
