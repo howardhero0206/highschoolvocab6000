@@ -100,7 +100,7 @@ class ReleaseDataTests(unittest.TestCase):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         c = m['counts']
         self.assertEqual((c['official'], c['contentEntries'], c['approvedSenses'], c['approvedQuestions'], c['derivedQuestions']), (6012, 100, 321, 300, 4))
-        got = [q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions']]
+        got = [q['questionId'] for q in L.runtime_questions(ROOT / 'data')]
         self.assertEqual(sorted(got), sorted([q['questionId'] for q in authored()] + MATCH4))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         holds |= {h['questionId'] for h in L.load_json(ROOT / 'content' / 'authored-holds.json')['holds']}

@@ -3,7 +3,7 @@
    載入順序：主題與字體 → 學習紀錄(IndexedDB／localStorage)→ 字庫 JSON → 路由
    ========================================================================== */
 import * as store from './store.js';
-import { loadData, getData } from './data.js';
+import { loadData, getData, ensureLevelText, allTextLoaded } from './data.js';
 import { applyTheme, applyFontScale, applyMotion, getSettings, setSetting, onSettings } from './settings.js';
 import { esc, icon, fmtNum, fmtTime, toast, createDrawer } from './ui.js';
 import { ROUTES, ROUTE_ALIASES } from './nav.js';
@@ -162,9 +162,24 @@ function createPlaceholderView(root, r) {
   return { destroy() {} };
 }
 
+/* Phase 3.2：需要顯示例句、搭配詞的頁面在第一次進入前載入各級文字包 (開機只載入摘要核心) */
+const TEXT_ROUTES = new Set(['library', 'my', 'flashcards', 'review', 'quiz', 'tools']);
+let mountSeq = 0;
 function mount() {
   const path = currentPath();
   const r = routeFor(path);
+  const seq = ++mountSeq;
+  if (r.ready && TEXT_ROUTES.has(r.key) && !allTextLoaded()) {
+    main.innerHTML = '<div class="loading" role="status"><div class="spinner"></div><p>正在載入例句…</p></div>';
+    ensureLevelText().then(res => {
+      if (!res.ok) toast('部分級別的例句暫時無法載入(離線且尚未下載)，其他功能照常使用。', { duration: 5000 });
+      if (seq === mountSeq) mountNow(path, r);
+    });
+    return;
+  }
+  mountNow(path, r);
+}
+function mountNow(path, r) {
   const prevHash = lastHash;
   rememberScroll(prevHash);
   lastHash = location.hash || '#/';

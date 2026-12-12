@@ -302,7 +302,7 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(tmp / 'data'), '--quiet')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            qs = L.load_json(tmp / 'data' / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
+            qs = L.load_runtime_quiz(tmp / 'data')['quiz/L1/meaning-choice.json']
             ctx = [q for q in qs if q.get('context')]
             self.assertTrue(ctx)
             for q in ctx:
@@ -318,7 +318,7 @@ class OfficialDataIsolationTests(unittest.TestCase):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         self.assertEqual(m['counts']['approvedQuestions'], 300)   # Pilot 100：300 題經 Howard 以核准工具正式核准
         self.assertEqual(m['counts']['derivedQuestions'], 4)
-        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
         appr = sorted(q['questionId'] for q in authored() if L.is_approved(q))
         self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}

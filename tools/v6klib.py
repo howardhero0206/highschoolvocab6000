@@ -343,6 +343,23 @@ def current_revision(ix, ref):
     return None
 
 
+def _scale_index(cix):
+    """Phase 3.4 大型字庫：題庫驗證用的查詢索引 (同音詞形、同義群詞形)，結果與逐一掃描全部詞形／字義相同。"""
+    ix = cix.get('_scale')
+    if ix is None:
+        forms_list = [f for _, f in cix['forms'].values()]
+        ipa_forms = {}
+        for i, f in enumerate(forms_list):
+            for p in f.get('pronunciations') or []:
+                ipa_forms.setdefault(p.get('ipa'), []).append(i)
+        group_forms = {}
+        for _, x in cix['senses'].values():
+            if x.get('senseGroupId') and x.get('formId') in cix['forms']:
+                group_forms.setdefault(x['senseGroupId'], set()).add(cix['forms'][x['formId']][1].get('text', '').lower())
+        ix = cix['_scale'] = {'forms_list': forms_list, 'ipa_forms': ipa_forms, 'group_forms': group_forms}
+    return ix
+
+
 def validate_questions(doc, cix, rules, issues: Issues):
     stats = {'questions': 0, 'schemaValid': False, 'status': {}, 'approved': 0, 'byType': {}}
     v = schema_validator('vocabulary-question.schema.json')
@@ -435,8 +452,7 @@ def validate_questions(doc, cix, rules, issues: Issues):
                     issues.err('variant-conflict', qid, f'answerVariants 標示不接受 {av.get("text")!r}，卻列在 acceptedAnswers。')
             gid = s.get('senseGroupId')
             if gid:
-                sib_forms = {cix['forms'][x.get('formId')][1].get('text', '').lower() for _, x in cix['senses'].values()
-                             if x.get('senseGroupId') == gid and x.get('formId') in cix['forms']}
+                sib_forms = set(_scale_index(cix)['group_forms'].get(gid, ()))
                 sib_forms.discard((ca or '').lower())
                 hits = [w for w in sib_forms if w in {a.lower() for a in acc}]
                 if hits:
@@ -447,7 +463,10 @@ def validate_questions(doc, cix, rules, issues: Issues):
             # 同音異義字：同拼音不同拼字的已知詞形 (依教材音標比對)
             fobj = cix['forms'].get(q.get('formId'), (None, {}))[1]
             ipas = {p.get('ipa') for p in fobj.get('pronunciations') or []}
-            homo = [f.get('text') for _, f in cix['forms'].values() if f is not fobj and ipas & {p.get('ipa') for p in f.get('pronunciations') or []}]
+            by_ipa = _scale_index(cix)['ipa_forms']
+            hits = sorted({i for ip in ipas for i in by_ipa.get(ip, ())})
+            forms_list = _scale_index(cix)['forms_list']
+            homo = [forms_list[i].get('text') for i in hits if forms_list[i] is not fobj]
             if homo and not (q.get('hint') or {}).get('disambiguationZh'):
                 issues.err('homophone-hint', qid, f'同音異義 ({", ".join(homo)})，聽音拼字題必須提供 hint.disambiguationZh。')
         if qt in ('cloze-choice', 'cloze-typing', 'preposition', 'gsat-mock'):
@@ -525,6 +544,17 @@ def write_report(path_md, path_csv, title, stats, issues: Issues, extra_lines=()
         w.writerow(['severity', 'code', 'id', 'field', 'message'])
         for i in issues.items:
             w.writerow([i['severity'], i['code'], i['id'], i['field'], i['message']])
+
+
+def load_runtime_quiz(data_dir):
+    """Phase 3.1：讀取執行期題庫並還原成完整題目 ({相對路徑: [題目]})；derived-ref 引用式由 tools/dump_runtime.mjs 重建。"""
+    import subprocess as _sp
+    r = _sp.run(['node', str(ROOT / 'tools' / 'dump_runtime.mjs'), str(data_dir)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def runtime_questions(data_dir):
+    return [q for qs in load_runtime_quiz(data_dir).values() for q in qs]
 
 
 def question_hash(q):

@@ -109,7 +109,7 @@ class PilotContentTests(unittest.TestCase):
         self.assertEqual(m['counts']['approvedQuestions'], 300, 'Pilot 100：300 題已由 Howard 正式核准')
         self.assertEqual(m['counts']['derivedQuestions'], 4, '只授權 4 組配對題')
         self.assertEqual({k: v['approvedSenses'] for k, v in m['levels'].items()}, {'1': 75, '2': 89, '3': 51, '4': 39, '5': 37, '6': 30})
-        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
         appr = [q['questionId'] for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions'] if L.is_approved(q)]
         self.assertEqual(got, sorted(appr + MATCH4))
 
@@ -276,7 +276,7 @@ class BuildAuthorizationTests(unittest.TestCase):
             self.assertEqual(m['counts']['derivedQuestions'], len(cand) + 4)
             self.assertEqual(m['levels']['1']['derivedQuestions'], len(cand))
             self.assertEqual(sum(m['levels'][str(n)]['derivedQuestions'] for n in range(2, 7)), 4)
-            qs = L.load_json(out / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
+            qs = L.load_runtime_quiz(out)['quiz/L1/meaning-choice.json']
             self.assertEqual({q['origin'] for q in qs}, {'derived'})
             # 退回一題
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--exclude', cand[0]['questionId'], '--reason', '測試退回')
@@ -311,7 +311,7 @@ class BuildAuthorizationTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             m, out = self.build(tmp)
             self.assertEqual(m['counts']['approvedQuestions'], 3)
-            got = [q['questionId'] for f in (out / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions']]
+            got = [q['questionId'] for q in L.runtime_questions(out)]
             self.assertEqual(sorted(got), sorted(ids + MATCH4))
             # 字義改回未核准 → 已核准題目引用未核准教材，建置拒絕
             cp = tmp / 'content' / 'batches' / 'L2' / 'B-L2-000-R01.json'

@@ -117,7 +117,9 @@ export function availability(scope, opts = {}) {
   const byType = {};
   QUIZ_TYPES.forEach(t => {
     let senses = 0, questions = 0, reason = null;
-    if (t.key === 'gsat-mock') {
+    if (t.key === 'gsat-mock' && !bank.mockReady(opts.levels || [...new Set(scope.map(x => x.s.ceecLevel))])) {
+      reason = 'loading';
+    } else if (t.key === 'gsat-mock') {
       const pool = bank.mockPool(diff).filter(q => ids.has(q.senseId));
       questions = pool.length; senses = new Set(pool.map(q => q.senseId)).size;
       if (!questions) reason = bank.mockAll().length && !bank.mockPool('mixed').length ? 'not-reviewed' : 'none';
@@ -142,6 +144,7 @@ export function availability(scope, opts = {}) {
 }
 export const UNAVAILABLE_REASON = {
   'none': '目前範圍內沒有可用題目',
+  'loading': '題庫載入中…',
   'no-speech': '這台裝置沒有英文語音，暫不開放',
   'no-difficulty': '自動練習題沒有可靠的 CEFR 分級，選擇特定難度時只出學測模擬題',
   'not-reviewed': '學測模擬題尚未通過教師審查，暫不開放',
