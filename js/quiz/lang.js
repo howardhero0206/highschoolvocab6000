@@ -181,6 +181,9 @@ export function homophones(a, b) {
   return !!(s && s.has(y));
 }
 
+/* 常見同音字表中與 w 同音的其他字 (Phase 2 derived 組題檢查用) */
+export function homophonesOf(w) { return [...(HOMO.get(normEn(w)) || [])]; }
+
 /* 詞性群組(與字庫篩選一致)；片語另成一組 */
 const VERB = new Set(['v', 'vt', 'vi', 'linking-v', 'pp', 'aux']);
 export function posGroupOfToken(t) {

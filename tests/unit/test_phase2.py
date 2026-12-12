@@ -1,0 +1,314 @@
+"""
+Phase 2 單元測試：試行教材整合、授權紀錄、300 題 authored 題庫、Derived 組題引擎及建置工具
+(python3 -m unittest discover -s tests/unit -p 'test_*.py')
+所有改動都在暫存資料夾的 content/ 副本進行，不會修改 repo。
+"""
+import collections, copy, json, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import v6klib as L  # noqa: E402
+import build_data as B  # noqa: E402
+
+RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
+
+
+def active_docs(content=ROOT / 'content'):
+    docs = [L.load_json(p) for p in sorted((content / 'batches').glob('L*/*.json'))]
+    sup = {b for d in docs for b in d.get('supersedes') or []}
+    return [d for d in docs if d['batchId'] not in sup], docs
+
+
+def run(*cmd, cwd=ROOT):
+    return subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True)
+
+
+def tmp_content():
+    d = Path(tempfile.mkdtemp(prefix='v6k-p2-'))
+    shutil.copytree(ROOT / 'content', d / 'content')
+    return d
+
+
+class PilotContentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.active, cls.all = active_docs()
+
+    def test_counts(self):
+        ents = [e for d in self.active for e in d['entries']]
+        senses = [s for e in ents for s in e['senses']]
+        self.assertEqual(len(self.active), 6)
+        self.assertEqual(len(ents), 100)
+        self.assertEqual(sum(len(e['forms']) for e in ents), 111)
+        self.assertEqual(len(senses), 321)
+        self.assertEqual(sum(len(s.get('examples') or []) for s in senses), 390)
+        self.assertEqual(sum(len(s.get('collocations') or []) for s in senses), 743)
+        self.assertEqual(sum(1 for s in senses if (s.get('officialPosException') or {}).get('decision') == 'include'), 7)
+        self.assertEqual(sum(1 for s in senses if s.get('isRareSense') and s.get('rareSenseStatus') == 'confirmed'), 90)
+        self.assertEqual(sum(1 for s in senses if s.get('rareSenseStatus') == 'rejected'), 30)
+
+    def test_all_pilot_senses_approved_by_howard(self):
+        for d in self.active:
+            for e in d['entries']:
+                self.assertTrue(L.is_approved(e), e['entryId'])
+                for f in e['forms']:
+                    self.assertTrue(L.is_approved(f), f['formId'])
+                for s in e['senses']:
+                    self.assertTrue(L.is_approved(s), s['senseId'])
+                    exc = s.get('officialPosException')
+                    if exc:
+                        self.assertEqual((exc['decision'], exc['decidedBy']), ('include', 'Howard Chang'))
+
+    def test_original_batches_superseded_and_ids_preserved(self):
+        orig = [d for d in self.all if not d['batchId'].endswith('-R01')]
+        self.assertEqual(len(orig), 6)
+        for o in orig:
+            self.assertNotIn(L.status_of(o['entries'][0]), ('approved',))
+        def ids(ds):
+            out = set()
+            for d in ds:
+                for e in d['entries']:
+                    out.add(e['entryId']); out.update(f['formId'] for f in e['forms'])
+                    for s in e['senses']:
+                        out.add(s['senseId']); out.update(x['exampleId'] for x in s.get('examples') or [])
+                        out.update(c['collocationId'] for c in s.get('collocations') or [] if c.get('collocationId'))
+            return out
+        self.assertTrue(ids(orig) <= ids(self.active), '原始 ID 必須全部保留')
+
+    def test_validator_no_errors(self):
+        off = L.official_index(L.load_official())
+        for d in self.active:
+            iss = L.Issues()
+            L.validate_content(d, off, iss)
+            self.assertEqual(iss.errors, [], d['batchId'])
+            # 新增警告只允許：4 項官方詞性例外 + 同中文字義未共用 senseGroupId (跨詞性)
+            self.assertTrue({w['code'] for w in iss.warnings} <= {'pos-outside-official', 'same-meaning-no-group'})
+
+    def test_authorization_record(self):
+        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('字義 321', r.stdout)
+
+    def test_data_built(self):
+        m = L.load_json(ROOT / 'data' / 'manifest.json')
+        self.assertEqual(m['counts']['contentEntries'], 100)
+        self.assertEqual(m['counts']['approvedSenses'], 321)
+        self.assertEqual(m['counts']['approvedQuestions'], 0, '300 題尚未逐題核准，不得出現在學生題庫')
+        self.assertEqual(m['counts']['derivedQuestions'], 0, 'Derived 規則尚未授權')
+        self.assertEqual({k: v['approvedSenses'] for k, v in m['levels'].items()}, {'1': 75, '2': 89, '3': 51, '4': 39, '5': 37, '6': 30})
+        self.assertFalse(list((ROOT / 'data' / 'quiz').glob('L*/*.json')))
+
+
+class AuthoredQuestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.qs = [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+        active, _ = active_docs()
+        cls.cix = L.content_index(active)
+
+    def test_counts_and_balance(self):
+        self.assertEqual(len(self.qs), 300)
+        self.assertEqual(len({q['questionId'] for q in self.qs}), 300)
+        self.assertEqual(collections.Counter(q['questionType'] for q in self.qs),
+                         {'cloze-choice': 100, 'polysemy': 60, 'rare-sense': 40, 'preposition': 50, 'gsat-mock': 50})
+        self.assertEqual(collections.Counter(q['correctOptionKey'] for q in self.qs), {'A': 75, 'B': 75, 'C': 75, 'D': 75})
+
+    def test_still_ai_reviewed(self):
+        self.assertEqual({L.status_of(q) for q in self.qs}, {'ai-reviewed'})
+
+    def test_gsat_mock_length(self):
+        for q in self.qs:
+            if q['questionType'] == 'gsat-mock':
+                self.assertTrue(20 <= L.word_count(q['questionText']) <= 25, q['questionId'])
+                self.assertEqual(q['cefr'], 'B2')
+
+    def test_rare_sense_uses_confirmed(self):
+        for q in self.qs:
+            if q['questionType'] == 'rare-sense':
+                s = self.cix['senses'][q['senseId']][1]
+                self.assertTrue(s.get('isRareSense') and s.get('rareSenseStatus') == 'confirmed', q['questionId'])
+
+    def test_validator_no_errors(self):
+        rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
+        for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')):
+            iss = L.Issues()
+            L.validate_questions(L.load_json(p), self.cix, rules, iss)
+            self.assertEqual(iss.errors, [], p.name)
+
+    def test_runtime_conversion(self):
+        q = next(x for x in self.qs if x['questionType'] == 'polysemy')
+        rt = B.runtime_question(q, self.cix)
+        a, b = rt['spans'][0]
+        self.assertEqual(q['questionText'][a:b].lower(), q['highlight']['text'].lower())
+        self.assertEqual(rt['origin'], 'authored')
+
+
+class DerivedEngineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = sorted((ROOT / 'content' / 'derived').glob('L*/*.json'))
+        cls.qs = [q for p in cls.files for q in L.load_json(p)['questions']]
+        active, _ = active_docs()
+        cls.cix = L.content_index(active)
+
+    def test_up_to_date(self):
+        r = run('node', 'tools/build_derived.mjs', '--check')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_all_eight_types(self):
+        self.assertEqual({q['questionType'] for q in self.qs}, set(L.DERIVED_TYPES))
+        self.assertEqual(len({q['questionId'] for q in self.qs}), len(self.qs))
+
+    def test_validator_no_errors(self):
+        rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
+        for p in self.files:
+            iss = L.Issues()
+            L.validate_questions(L.load_json(p), self.cix, rules, iss)
+            self.assertEqual(iss.errors, [], p.name)
+
+    def test_only_approved_content_and_pending(self):
+        for q in self.qs:
+            self.assertEqual(q['source'], 'derived')
+            self.assertEqual(L.status_of(q), 'pending')
+            for d in q['dependsOn']:
+                self.assertEqual(L.current_revision(self.cix, d['id']), d['revision'])
+            e, s = self.cix['senses'][q['senseId']]
+            self.assertTrue(L.is_approved(s) and L.is_approved(e))
+
+    def test_rules(self):
+        for q in self.qs:
+            t = q['questionType']
+            s = self.cix['senses'][q['senseId']][1]
+            f = self.cix['forms'][q['formId']][1]
+            if t in ('meaning-choice', 'listening', 'matching'):
+                senses = [p['senseId'] for p in q.get('pairs') or []] or [q['senseId']]
+                for sid in senses:
+                    x = self.cix['senses'][sid][1]
+                    self.assertFalse(x.get('isRareSense') and x.get('rareSenseStatus') == 'confirmed', q['questionId'])
+            if t in ('listening', 'listen-spell'):
+                self.assertLessEqual(len({p['ipa'] for p in f['pronunciations']}), 1, q['questionId'])
+            if t in ('spelling', 'listen-spell', 'cloze-typing'):
+                self.assertEqual(q['acceptedAnswers'], [q['correctAnswer']])
+                self.assertTrue(q['hint']['firstLetter'] and q['hint']['letterCount'])
+            if t in ('meaning-choice', 'word-choice', 'listening'):
+                others = [o for o in q['options'] if o['text'] != q['correctAnswer']]
+                self.assertEqual(len(others), 3)
+                for o in others:
+                    oe, os_ = self.cix['senses'][o['senseId']]
+                    self.assertLessEqual(abs(oe['level'] - q['officialLevel']), 1)
+                    self.assertNotEqual(oe['entryId'], q['entryId'])
+            if t == 'pos-choice':
+                self.assertFalse(s.get('officialPosException'))
+            if t == 'matching':
+                self.assertEqual(len(q['pairs']), 4)
+                self.assertEqual(len({p['entryId'] for p in q['pairs']}), 4)
+        # 每個字義最多一組配對
+        sids = [p['senseId'] for q in self.qs if q['questionType'] == 'matching' for p in q['pairs']]
+        self.assertEqual(len(sids), len(set(sids)))
+
+    def test_unapproved_senses_never_used(self):
+        tmp = tmp_content()
+        try:
+            p = tmp / 'content' / 'batches' / 'L1' / 'B-L1-000-R01.json'
+            d = L.load_json(p)
+            target = d['entries'][0]['senses'][0]
+            target['review'] = {'status': 'ai-reviewed', 'aiReviewedBy': 'ChatGPT', 'aiReviewedAt': '2026-12-12T23:21:09+08:00', 'revision': 1}
+            p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            out = tmp / 'derived'
+            r = run('node', 'tools/build_derived.mjs', '--content', str(tmp / 'content'), '--out', str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            blob = ''.join(x.read_text(encoding='utf-8') for x in out.rglob('*.json'))
+            self.assertNotIn(target['senseId'], blob)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_deterministic(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p2d-'))
+        try:
+            run('node', 'tools/build_derived.mjs', '--out', str(tmp / 'a'))
+            run('node', 'tools/build_derived.mjs', '--out', str(tmp / 'b'))
+            fa = sorted(p.relative_to(tmp / 'a') for p in (tmp / 'a').rglob('*.json'))
+            self.assertEqual(fa, sorted(p.relative_to(tmp / 'b') for p in (tmp / 'b').rglob('*.json')))
+            for rel in fa:
+                self.assertEqual((tmp / 'a' / rel).read_bytes(), (tmp / 'b' / rel).read_bytes())
+        finally:
+            shutil.rmtree(tmp)
+
+
+class BuildAuthorizationTests(unittest.TestCase):
+    """實際建置各種核准／授權情境 (暫存 content 副本 → 暫存 data)"""
+
+    def build(self, tmp):
+        out = tmp / 'data'
+        r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(out), '--quiet')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return L.load_json(out / 'manifest.json'), out
+
+    def test_rule_authorization_and_exclusion(self):
+        tmp = tmp_content()
+        try:
+            m, _ = self.build(tmp)
+            self.assertEqual(m['counts']['derivedQuestions'], 0)
+            r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'ChatGPT', '--levels', '1', '--rules', 'R-meaning-choice')
+            self.assertNotEqual(r.returncode, 0, '只有 Howard 可以授權')
+            r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            cand = L.load_json(tmp / 'content' / 'derived' / 'L1' / 'QB-L1-901.json')['questions']
+            m, out = self.build(tmp)
+            self.assertEqual(m['counts']['derivedQuestions'], len(cand))
+            self.assertEqual(m['levels']['1']['derivedQuestions'], len(cand))
+            self.assertEqual(sum(m['levels'][str(n)]['derivedQuestions'] for n in range(2, 7)), 0)
+            qs = L.load_json(out / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
+            self.assertEqual({q['origin'] for q in qs}, {'derived'})
+            # 退回一題
+            r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--exclude', cand[0]['questionId'], '--reason', '測試退回')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            m, _ = self.build(tmp)
+            self.assertEqual(m['counts']['derivedQuestions'], len(cand) - 1)
+            # 規則改版 → 舊授權失效
+            rp = tmp / 'content' / 'quiz-rules.json'
+            rd = L.load_json(rp)
+            for x in rd['rules']:
+                if x['ruleId'] == 'R-meaning-choice':
+                    x['version'] = '1.0.1'
+            rp.write_text(json.dumps(rd, ensure_ascii=False), encoding='utf-8')
+            run('node', 'tools/build_derived.mjs', '--content', str(tmp / 'content'))
+            m, _ = self.build(tmp)
+            self.assertEqual(m['counts']['derivedQuestions'], 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_partial_question_approval(self):
+        tmp = tmp_content()
+        try:
+            p = tmp / 'content' / 'questions' / 'L2' / 'QB-L2-000.json'
+            ids = [q['questionId'] for q in L.load_json(p)['questions']][:3]
+            r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--ids', *ids)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            m, out = self.build(tmp)
+            self.assertEqual(m['counts']['approvedQuestions'], 3)
+            got = [q['questionId'] for f in (out / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions']]
+            self.assertEqual(sorted(got), sorted(ids))
+            # 字義改回未核准 → 已核准題目引用未核准教材，建置拒絕
+            cp = tmp / 'content' / 'batches' / 'L2' / 'B-L2-000-R01.json'
+            d = L.load_json(cp)
+            q0 = L.load_json(p)['questions'][0]
+            for e in d['entries']:
+                for s in e['senses']:
+                    if s['senseId'] == q0['senseId']:
+                        s['review'] = {'status': 'ai-reviewed', 'aiReviewedBy': 'ChatGPT', 'aiReviewedAt': '2026-12-12T23:21:09+08:00', 'revision': s['review']['revision']}
+            cp.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(tmp / 'data2'), '--quiet')
+            self.assertNotEqual(r.returncode, 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_derived_cannot_be_approved_per_question(self):
+        p = ROOT / 'content' / 'derived' / 'L1' / 'QB-L1-901.json'
+        r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--all', '--dry-run')
+        self.assertNotEqual(r.returncode, 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

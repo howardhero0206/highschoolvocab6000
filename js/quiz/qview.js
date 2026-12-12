@@ -97,7 +97,8 @@ export function hintHTML(q) {
     return `<p class="qz-hint">提示：第一個字母是 <strong class="qz-letter">${esc(h.first)}</strong>(${len} 個字母)</p>`;
   }
   const slots = Array.from({ length: h.length }, (_, i) => (i === 0 ? esc(h.first) : '_')).join(' ');
-  return `<p class="qz-hint">提示：<span class="qz-slots" aria-label="第一個字母 ${esc(h.first)}，共 ${h.length} 個字母">${slots}</span>(${h.length} 個字母)</p>`;
+  const dis = h.disambiguationZh ? `<p class="qz-hint">${esc(h.disambiguationZh)}(有同音字)</p>` : '';
+  return `${dis}<p class="qz-hint">提示：<span class="qz-slots" aria-label="第一個字母 ${esc(h.first)}，共 ${h.length} 個字母">${slots}</span>(${h.length} 個字母)</p>`;
 }
 
 export function fmtDuration(ms) {

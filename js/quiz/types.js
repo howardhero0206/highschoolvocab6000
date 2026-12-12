@@ -58,11 +58,11 @@ export const MODE_BY_KEY = Object.fromEntries(QUIZ_MODES.map(m => [m.key, m]));
 
 /* 題目來源(不可把自動產生的練習題標示為學測原題) */
 export const SOURCE_LABEL = {
-  'lexicon-auto': '自動練習題(依字庫字義產生)',
-  'example-auto': '自動練習題(依字庫例句產生)',
+  'lexicon-auto': '程式組題(依已核准教材及教師授權規則)',
+  'example-auto': '程式組題(依已核准例句及教師授權規則)',
   'mock-authored': '學測模擬題(另行撰寫)',
   'teacher-import': '教師匯入題(本機)',
-  'curated': '審查修訂題(依字庫例句修訂)',
+  'curated': '逐題編寫題(經教師核准)',
 };
 export const REVIEW_LABEL = {
   'auto': '自動驗證(未經人工審查)',

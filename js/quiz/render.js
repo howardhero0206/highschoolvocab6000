@@ -22,7 +22,7 @@ export function stemHTML(q, ans, mode, ctx) {
     case 'spelling':
       return `<div class="qz-zh">${esc(q.questionText)}</div>${mode === 'run' ? hintHTML(q) : ''}`;
     case 'listen-spell':
-      return `${audioHTML(q, ans, mode, ctx)}<div class="qz-zh sub">${esc(q.questionText)}</div>`;
+      return `${audioHTML(q, ans, mode, ctx)}<div class="qz-zh sub">${esc(q.questionText)}</div>${mode === 'run' ? hintHTML(q) : ''}`;
     case 'listening':
       return `${audioHTML(q, ans, mode, ctx)}${reveal ? `<div class="qz-word sm" lang="en">${esc(q.audio || '')}${q.partOfSpeech ? ` <span class="qz-pos">${esc(q.partOfSpeech)}</span>` : ''}</div>` : ''}`;
     case 'cloze-choice': case 'preposition': case 'gsat-mock': {
@@ -72,7 +72,7 @@ export function optionsHTML(q, ans, mode, ctx) {
     const lang = /[A-Za-z]/.test(o.text) && !/[一-鿿]/.test(o.text) ? ' lang="en"' : '';
     return `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${chosen === i}" data-opt="${i}" ${reveal ? 'aria-disabled="true"' : ''}>
       <span class="qz-letter-badge" aria-hidden="true">${LETTERS[i]}</span>
-      <span class="qz-opt-text"><span class="t"${lang}>${esc(o.text)}</span>${detail ? `<span class="d">${esc(detail)}</span>` : ''}${lex ? `<span class="d">字庫字義：${esc(lex)}</span>` : (reveal && q.type === 'gsat-mock' && !o.senseId && !isCorrect ? '<span class="d muted">字庫未收錄這個選項的字義</span>' : '')}</span>
+      <span class="qz-opt-text"><span class="t"${lang}>${esc(o.text)}</span>${detail ? `<span class="d">${esc(detail)}</span>` : ''}${reveal && o.rationaleZh && !isCorrect ? `<span class="d">${esc(o.rationaleZh)}</span>` : lex ? `<span class="d">字庫字義：${esc(lex)}</span>` : ''}</span>
       ${reveal && isCorrect ? `<span class="qz-mark ok" aria-label="正確答案">${icon('check')}</span>` : ''}
       ${reveal && chosen === i && !isCorrect ? `<span class="qz-mark bad" aria-label="妳的答案">${icon('x')}</span>` : ''}
     </button>`;
@@ -139,7 +139,7 @@ export function explainHTML(q, ans, ctx, opts = {}) {
     parts.push(`<div class="qz-exp-sec"><div class="qz-exp-h">字庫字義</div>
       <p><strong lang="en">${esc(si.word)}</strong>　${esc(si.text)}　<span class="badge">${esc(si.kindLabel)}</span></p>
       ${showEx ? `<p class="qz-ex" lang="en">${esc(ex.en)}</p>${ex.zh ? `<p class="qz-ex-zh">${esc(ex.zh)}</p>` : ''}` : ''}
-      ${si.source ? `<p class="qz-src-line">學測來源：${esc(si.source)}</p>` : ''}</div>`);
+      ${si.source ? `<p class="qz-src-line">官方級別：${esc(si.source)}</p>` : ''}</div>`);
     if (opts.related !== false) {
       const rel = relatedSenses(data, q.senseId);
       if (rel.length) parts.push(`<details class="qz-related"><summary>查看同一詞條的其他字義(${rel.length})</summary><ul>${rel.map(r => `<li><span class="badge ${r.kind === 'original' ? 'accent' : ''}">${esc(r.kindLabel)}</span> <span lang="en">${esc(r.word)}</span>　${esc(r.text)}${r.year ? `<span class="muted">(${r.year})</span>` : ''}</li>`).join('')}</ul></details>`);

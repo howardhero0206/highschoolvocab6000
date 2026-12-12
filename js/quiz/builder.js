@@ -123,6 +123,11 @@ export function availability(scope, opts = {}) {
       if (!questions) reason = bank.mockAll().length && !bank.mockPool('mixed').length ? 'not-reviewed' : 'none';
     } else if (diff !== 'mixed') {
       reason = 'no-difficulty';
+    } else if (t.key === 'matching' && bank.hasMatchingIndex()) {
+      // 固定 4 組的配對題：4 組字義都在範圍內才可出題 (題數依題庫索引計算)
+      const sets = bank.matchingIndex(ids);
+      questions = sets.length; senses = sets.length * 4;
+      if (!questions) reason = 'matching-scope';
     } else {
       scope.forEach(({ s }) => { if (bank.hasAuto(s.senseId, t.key)) senses++; });
       senses += bank.teacherPool(t.key).filter(q => ids.has(q.senseId)).length;
@@ -140,6 +145,7 @@ export const UNAVAILABLE_REASON = {
   'no-difficulty': '自動練習題沒有可靠的 CEFR 分級，選擇特定難度時只出學測模擬題',
   'not-reviewed': '學測模擬題尚未通過教師審查，暫不開放',
   'auto-not-reviewed': '熟字與僻義的判定需教師審查，通過審查的題目才會開放',
+  'matching-scope': '配對題每題固定 4 組，目前範圍內沒有 4 組字義都在範圍中的題目',
 };
 
 /* 依測驗模式決定實際使用的題型 */
@@ -171,14 +177,14 @@ export function estimateForConfig(cfg, types, n) {
 }
 
 /* ------------------------------ 題目快照 ------------------------------ */
-const KEEP = ['questionId', 'entryId', 'senseId', 'questionType', 'questionText', 'correctAnswer', 'acceptedAnswers', 'explanation', 'translation',
+const KEEP = ['questionId', 'entryId', 'formId', 'senseId', 'origin', 'ruleId', 'ruleVersion', 'dedupeGroup', 'exampleId', 'questionType', 'questionText', 'correctAnswer', 'acceptedAnswers', 'explanation', 'translation',
   'partOfSpeech', 'difficulty', 'source', 'validationStatus', 'reviewStatus', 'reviewBy', 'audio', 'context', 'hint', 'form', 'lemma', 'group',
   'spans', 'highlight', 'multiPos', 'sameWordOptions', 'lookAlike', 'phrase', 'phraseBlank', 'author', 'bankId', 'bankTitle'];
 export function snapshot(q) {
   const out = {};
   KEEP.forEach(k => { if (q[k] !== undefined && q[k] !== null) out[k] = JSON.parse(JSON.stringify(q[k])); });
   out.type = q.questionType;
-  out.options = Array.isArray(q.options) ? q.options.map(o => (typeof o === 'string' ? { text: o } : { text: o.text, ...(o.senseId ? { senseId: o.senseId } : {}) })) : [];
+  out.options = Array.isArray(q.options) ? q.options.map(o => (typeof o === 'string' ? { text: o } : { text: o.text, ...(o.senseId ? { senseId: o.senseId } : {}), ...(o.rationaleZh ? { rationaleZh: o.rationaleZh } : {}) })) : [];
   return out;
 }
 /* 把正確答案放到指定位置(其餘選項以隨機順序排列) */
@@ -211,8 +217,10 @@ const normStem = s => String(s || '').toLowerCase().replace(/[’']/g, "'").repl
 export function stemKeys(q, data) {
   const k = stemKey(q, data);
   const keys = k ? [k] : [];
-  if (q.source === 'curated') {
-    const t = normStem(q.questionText);
+  if (q.source === 'curated' || q.origin) {
+    // Vocabulary 6000 Lab (規格 1.0.1)：authored 與 derived 題都以題幹文字及 dedupeGroup 去重
+    const type = q.type || q.questionType;
+    const t = SENTENCE_TYPES.has(type) || type === 'gsat-mock' ? normStem(q.questionText) : '';
     if (t) keys.push('tx:' + t);
     if (q.dedupeGroup) keys.push('grp:' + q.dedupeGroup);
   }
@@ -293,6 +301,29 @@ export function buildQuiz(plan) {
         if (pass === 0 && usedEntries.has(q.entryId)) continue;
         if (stemTaken(type, q)) continue;
         make(type, q); got++;
+      }
+      return got;
+    }
+    if (type === 'matching' && bank.matchingSets().length) {
+      // Phase 2：固定 4 組的配對題 (建置工具依已授權規則組題)；4 組字義都必須在範圍內且本次測驗尚未使用
+      const rank = new Map(order.map((s, i) => [s, i]));
+      const best = q => Math.min(...q.pairs.map(p => rank.get(p.senseId) ?? 1e9));
+      const pool = shuffle(bank.matchingSets(allowIds), rnd).sort((a, b) => (plan.senseOrder ? best(a) - best(b) : 0));
+      for (const pass of [0, 1]) for (const q of pool) {
+        if (got >= n) return got;
+        if (out.some(x => x.questionId === q.questionId)) continue;
+        if (q.pairs.some(p => used.has(p.senseId))) continue;
+        if (pass === 0 && q.pairs.some(p => usedEntries.has(p.entryId))) continue;
+        const snap = {
+          questionId: q.questionId, type: 'matching', questionType: 'matching', senseId: q.pairs[0].senseId, entryId: q.pairs[0].entryId,
+          source: q.source, origin: q.origin, ruleId: q.ruleId, ruleVersion: q.ruleVersion, reviewStatus: q.reviewStatus, validationStatus: 'passed',
+          questionText: q.questionText, options: [], difficulty: q.difficulty || null,
+          pairs: q.pairs.map(p => ({ senseId: p.senseId, entryId: p.entryId, formId: p.formId, word: p.word, pos: p.pos, meaning: p.meaning, questionId: q.questionId })),
+          meaningOrder: shuffle([0, 1, 2, 3], rnd),
+        };
+        out.push(snap);
+        q.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
+        got++;
       }
       return got;
     }

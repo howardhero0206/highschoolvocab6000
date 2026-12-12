@@ -3,7 +3,7 @@
    端對端情境測試＋響應式＋截圖
    用法：node tests/e2e/scenarios.mjs [--shots <截圖資料夾>] [--partial <data>] [--large <data>]
    情境：
-     empty   ：正式 data/ (目前沒有核准教材)：所有頁面可開啟、統計為 0、詞條顯示「教材建置中」
+     official：正式 data/ (Phase 2：100 個試行詞條已核准)：統計與 manifest 一致、所有頁面可開啟、其他詞條顯示「教材建置中」
      partial ：模擬 150 詞條／201 字義核准：可標記、單字卡、未核准詞條不能學習且不列入統計
      large   ：模擬 6,012 詞條／12,024 字義：開機、字庫、搜尋時間
      mobile  ：手機版 (390×844) 各頁無水平捲動；自我測驗摘要 2×2 小資訊格
@@ -49,18 +49,34 @@ const num = s => Number(String(s).replace(/[^\d]/g, '')) || 0;
 (async () => {
   const browser = await chromium.launch();
 
-  /* ---------- empty ---------- */
+  /* ---------- official (Phase 2：正式 data/ 為 100 個試行詞條；題目未核准、Derived 規則未授權) ---------- */
   await withServer(8781, null, async base => {
     const p = await page(browser, { viewport: { width: 1280, height: 860 } });
     await boot(p, base);
-    ok('[empty] 官方詞條 6,012', num(await txt(p, '[data-content="official"] .stat-value')) === 6012);
-    ok('[empty] 已完成教材詞條 0、已核准字義 0', num(await txt(p, '[data-content="complete"] .stat-value')) === 0 && num(await txt(p, '[data-content="senses"] .stat-value')) === 0);
-    ok('[empty] 可學習範圍顯示尚未開放', (await txt(p, '[data-content="range"] .stat-value')).includes('尚未開放'));
-    for (const r of ROUTES) { p.errs.length = 0; await p.goto(base + '#/' + r); await p.waitForTimeout(500); ok(`[empty] #/${r || ''} 無錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | ')); }
+    const mf = await p.evaluate(async () => (await fetch('/highschoolvocab6000/data/manifest.json')).json());
+    ok('[official] 官方詞條 6,012', num(await txt(p, '[data-content="official"] .stat-value')) === mf.counts.official);
+    ok('[official] 已完成教材詞條、已核准字義與 manifest 一致 (動態計算)', num(await txt(p, '[data-content="complete"] .stat-value')) === mf.counts.completeEntries && num(await txt(p, '[data-content="senses"] .stat-value')) === mf.counts.approvedSenses, `${mf.counts.completeEntries}/${mf.counts.approvedSenses}`);
+    const range = await txt(p, '[data-content="range"] .stat-value');
+    ok('[official] 可學習範圍 Level 1～6', [1, 2, 3, 4, 5, 6].every(n => range.includes('Level ' + n)) || /Level 1.*6/.test(range), range);
+    const counts = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); return { entries: D.entries.length, all: D.allEntries.length, senses: D.entries.reduce((n, e) => n + e.senses.length, 0) }; });
+    ok('[official] 學習引擎只看到核准詞條', counts.entries === mf.counts.contentEntries && counts.all === 6012 && counts.senses === mf.counts.approvedSenses, JSON.stringify(counts));
+    for (const r of ROUTES) { p.errs.length = 0; await p.goto(base + '#/' + r); await p.waitForTimeout(500); ok(`[official] #/${r || ''} 無錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | ')); }
     await p.goto(base + '#/library'); await p.waitForTimeout(800);
     const pend = await p.locator('article.pending, article.entry.pending').count();
-    ok('[empty] 字庫顯示教材建置中詞條', pend > 0 && (await p.locator('main').innerText()).includes('教材建置中'), pend + ' 張');
-    ok('[empty] 未核准詞條沒有熟悉度按鈕', (await p.locator('article.pending [data-act="lv"]').count()) === 0);
+    ok('[official] 字庫顯示教材建置中詞條', pend > 0 && (await p.locator('main').innerText()).includes('教材建置中'), pend + ' 張');
+    ok('[official] 未核准詞條沒有熟悉度按鈕', (await p.locator('article.pending [data-act="lv"]').count()) === 0);
+    // 試行詞條：字庫標記熟悉度 → 單字卡 → 智慧複習
+    await p.locator('input[type=search]').first().fill('ability'); await p.waitForTimeout(900);
+    const lvBtn = p.locator('article:not(.pending) [data-act="lv"][data-v="2"]').first();
+    ok('[official] 試行詞條可標記熟悉度', (await lvBtn.count()) > 0);
+    if (await lvBtn.count()) { await lvBtn.click(); await p.waitForTimeout(500); }
+    await p.goto(base + '#/flashcards'); await p.waitForTimeout(900);
+    const startN = await txt(p, '[data-fc="start"]');
+    ok('[official] 單字卡可用核准字義', /開始練習/.test(startN) && num(startN) > 0 && num(startN) <= mf.counts.approvedSenses, startN.replace(/\s+/g, ' '));
+    await p.goto(base + '#/review'); await p.waitForTimeout(900);
+    ok('[official] 智慧複習頁可開啟', !p.errs.length && (await p.locator('main').innerText()).length > 20);
+    const learned = await p.evaluate(async () => { const S = await import('/highschoolvocab6000/js/store.js'); return S.allSenseRecs().filter(r => r.level > 0).length; });
+    ok('[official] 熟悉度紀錄寫入', learned >= 1, learned);
     await p.context().close();
   });
 
