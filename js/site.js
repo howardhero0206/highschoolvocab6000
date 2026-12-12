@@ -9,12 +9,12 @@ export const SITE = Object.freeze({
   name: 'Vocabulary 6000 Lab',
   shortName: 'Vocab 6000',
   nameZh: '高中英文分級字彙學習平台',
-  /* 網站版本：0.x 為開發階段 (Phase 1 → 0.1.x)，第一批正式教材核准並發布後才進入 1.0.0。
+  /* 網站版本：0.x 為開發及試行階段 (Phase 1 框架 → 0.1.x；Phase 2 Pilot 100 試行 → 0.2.x)，6,012 詞條完整教材正式發布後才進入 1.0.0。
      這是全站唯一的版本來源：sw.js 的快取版本由 tools/build_offline.mjs 從這裡讀取，data/changelog.json 最新版本必須相同。
      資料版本另見 data/manifest.json (dataVersion，以及各級別 contentVersion / questionBankVersion)。 */
-  version: '0.1.0',
-  phase: 'Phase 1 框架移植',
-  releasedAt: '2026-12-12',
+  version: '0.2.0',
+  phase: 'Pilot 100 試行版',
+  releasedAt: '2026-12-13',
   /* 框架來源 (唯讀參考) */
   basedOn: Object.freeze({ name: 'GSAT Vocabulary Lab', version: '8.2.2', commit: '6bf9de1648bf2f34ed380b26879f63d871682235' }),
   intro: '專為臺灣高中生設計的英文分級字彙學習平台。以大考中心高中英文參考詞彙表 (111 學年度起適用) 的全部官方詞條為核心，'

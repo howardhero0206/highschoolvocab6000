@@ -13,7 +13,8 @@
 - content/drafts/ (例 pilot100) 永遠不會被讀取。tests/fixtures/ 的模擬教材只能用 --content 建置到暫存位置，
   不得輸出到 data/ (--out 指向 data/ 時拒絕非 content/ 的來源)。
 - 題庫：authored 題取 content/questions/L{n}/*.json 中已核准、相依教材仍為最新修訂的題目；
-  derived 題由 tools/build_derived.mjs 依 content/quiz-rules.json 的授權產生 (Phase 1 尚無授權)。
+  derived 題取 content/derived/L{n}/*.json (tools/build_derived.mjs 由已核准教材產生的候選題) 中，
+  (級別、ruleId、ruleVersion) 已由 Howard 在 content/quiz-rules.json authorized 授權、且未列在 exclusions 的題目。
 - 所有統計由資料計算後寫入 data/manifest.json，不寫死。
 """
 import argparse
@@ -27,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 DETAIL_CHUNK = 100
-DATA_VERSION = '0.1.0'
+DATA_VERSION = '0.2.0'
 
 
 def dumps(o):
@@ -69,20 +70,78 @@ def detail_sense(s):
 TYPE_ORDER = list(L.TYPE_CODE.keys())
 
 
-def runtime_question(q):
-    """交付格式 → 題庫引擎執行期格式 (欄位名稱沿用 GSAT Vocabulary Lab 題庫)。"""
+def _spans(text, target, occurrence=1):
+    import re
+    pat = re.compile(r'(?<![A-Za-z])' + re.escape(target) + r'(?![A-Za-z])', re.I)
+    ms = list(pat.finditer(text))
+    if len(ms) < occurrence:
+        return None
+    m = ms[occurrence - 1]
+    return [[m.start(), m.end()]]
+
+
+def runtime_question(q, cix=None):
+    """交付格式 → 題庫引擎執行期格式 (欄位名稱沿用 GSAT Vocabulary Lab 題庫)。
+    Phase 2：highlight 物件換算成 spans、hint (firstLetter/letterCount) 換算成 first/length、聽音題加上 audio、
+    配對題 pairs 換算成 word/meaning/pos；題目 ID 及 dedupeGroup 原樣保留。"""
     out = {k: q[k] for k in ('questionId', 'entryId', 'formId', 'senseId', 'questionType', 'questionText', 'correctAnswer',
-                             'acceptedAnswers', 'explanation', 'translation', 'partOfSpeech', 'hint', 'pairs', 'ruleId', 'ruleVersion',
-                             'dedupeGroup', 'collocationId', 'exampleId') if q.get(k) is not None}
+                             'acceptedAnswers', 'explanation', 'translation', 'partOfSpeech', 'ruleId', 'ruleVersion',
+                             'dedupeGroup', 'collocationId', 'exampleId', 'officialLevel') if q.get(k) is not None}
     out['options'] = [{k: o[k] for k in ('text', 'senseId', 'formId', 'rationaleZh') if o.get(k)} for o in q.get('options') or []]
     out['difficulty'] = q.get('cefr')
     out['source'] = 'lexicon-auto' if q.get('source') == 'derived' else 'curated'
+    out['origin'] = 'derived' if q.get('source') == 'derived' else 'authored'
     out['validationStatus'] = 'passed'
     out['reviewStatus'] = 'approved'
     out['revision'] = L.revision_of(q)
-    if q.get('highlight'):
-        out['highlight'] = q['highlight']
+    h = q.get('highlight')
+    if h:
+        sp = _spans(q.get('questionText', ''), h.get('text', ''), int(h.get('occurrence') or 1))
+        out['highlight'] = h.get('text')
+        if sp:
+            out['spans'] = sp
+        if q.get('questionType') == 'meaning-choice' and sp:
+            # Phase 2.1：多義詞形的英翻中附語境句 (執行期沿用 GSAT 引擎的 context 欄位；題幹顯示詞形，例句標示目標字)
+            out['context'] = {'sentence': q.get('questionText'), 'spans': sp}
+            f = cix['forms'].get(q.get('formId')) if cix is not None else None
+            out['questionText'] = f[1].get('text') if f else h.get('text')
+    hint = q.get('hint')
+    if hint:
+        rh = {}
+        if hint.get('firstLetter'):
+            rh['first'] = hint['firstLetter']
+        if hint.get('letterCount'):
+            rh['length'] = hint['letterCount']
+        for k in ('disambiguationZh', 'contextZh', 'variety'):
+            if hint.get(k):
+                rh[k] = hint[k]
+        out['hint'] = rh
+    qt = q.get('questionType')
+    if qt in ('listening', 'listen-spell'):
+        f = cix['forms'].get(q.get('formId')) if cix is not None else None
+        out['audio'] = f[1].get('text') if f else q.get('questionText')
+    if qt == 'matching' and q.get('pairs'):
+        pairs = []
+        for p in q['pairs']:
+            es = cix['senses'].get(p['senseId']) if cix is not None else None
+            pairs.append({'senseId': p['senseId'], 'entryId': p['entryId'], 'formId': p['formId'], 'word': p['en'], 'meaning': p['zh'],
+                          'pos': es[1].get('pos') if es else ''})
+        out['pairs'] = pairs
     return out
+
+
+def rule_authorized(rules, level, rule_id, version, q=None):
+    """(級別、規則、版本) 是否已由 Howard 授權 (content/quiz-rules.json authorized)。
+    授權項目有 questions (逐題授權) 時，只有列出且內容雜湊相同的題目算授權；新增或內容改變的題目不沿用。"""
+    for a in (rules or {}).get('authorized') or []:
+        if (a.get('level') == level and a.get('ruleId') == rule_id and a.get('version') == version
+                and a.get('authorizedBy') in L.APPROVERS and a.get('authorizedAt')):
+            if a.get('questions') is None:
+                return True
+            if q is not None and any(x.get('questionId') == q.get('questionId') and x.get('sha256') == L.question_hash(q)
+                                     for x in a['questions']):
+                return True
+    return False
 
 
 def main():
@@ -213,7 +272,7 @@ def main():
     # ---- 題庫 (authored；derived 依授權) ----
     rules = L.load_json(content_dir / 'quiz-rules.json') if (content_dir / 'quiz-rules.json').exists() else {'rules': [], 'authorized': []}
     cix = L.content_index(approved_docs)
-    quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}}
+    quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}, 'matching': {}}
     from collections import defaultdict
     per_level_type = defaultdict(list)
     for p in sorted((content_dir / 'questions').glob('L*/*.json')):
@@ -225,21 +284,53 @@ def main():
             sys.exit('題庫驗證有錯誤，停止建置。')
         for q in d['questions']:
             if L.is_approved(q):
-                per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q))
-    if rules.get('authorized'):
-        # Derived 題產生器 (沿用 js/quiz/generate.js，加上 1.0.1 答案唯一性限制) 於 Phase 2 以 pilot 教材完整檢查後才實作及啟用。
-        sys.exit('content/quiz-rules.json 已有授權，但 derived 題產生器尚未啟用 (Phase 2 工作項目)。Phase 1 不產生 derived 題。')
+                per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q, cix))
+    # ---- Derived 題：tools/build_derived.mjs 由已核准教材產生的候選題，只輸出 Howard 已授權的 (級別、規則、版本) ----
+    excluded = {x.get('questionId') for x in rules.get('exclusions') or [] if x.get('decidedBy') in L.APPROVERS}
+    derived_stats = {'candidates': 0, 'authorized': 0, 'excluded': 0}
+    approved_ids = set()
+    for d in approved_docs:
+        for e in d.get('entries') or []:
+            if not L.is_approved(e):
+                continue
+            approved_ids.add(e['entryId'])
+            approved_ids.update(f['formId'] for f in e.get('forms') or [] if L.is_approved(f))
+            for s_ in e.get('senses') or []:
+                if L.is_approved(s_):
+                    approved_ids.add(s_['senseId'])
+                    approved_ids.update(x['exampleId'] for x in s_.get('examples') or [])
+    for p in sorted((content_dir / 'derived').glob('L*/*.json')):
+        d = L.load_json(p)
+        issues = L.Issues()
+        L.validate_questions(d, cix, rules, issues)
+        if issues.errors:
+            print(f'✗ {p}：', *[f'  {x["code"]} {x["id"]} {x["message"]}' for x in issues.errors[:5]], sep='\n')
+            sys.exit('Derived 候選題驗證有錯誤 (教材已修訂？請執行 node tools/build_derived.mjs 重新產生)，停止建置。')
+        for q in d['questions']:
+            derived_stats['candidates'] += 1
+            if q.get('source') != 'derived' or not rule_authorized(rules, q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion'), q):
+                continue
+            if q['questionId'] in excluded or L.status_of(q) in ('rejected', 'retired'):
+                derived_stats['excluded'] += 1
+                continue
+            if any(x.get('id') not in approved_ids for x in q.get('dependsOn') or []):
+                sys.exit(f'Derived 題 {q["questionId"]} 引用未核准教材，停止建置。')
+            derived_stats['authorized'] += 1
+            per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q, cix))
     for (n, t), qs in sorted(per_level_type.items()):
         rel = f'quiz/L{n}/{t}.json'
         files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 1, 'level': n, 'type': t, 'questions': qs}).encode()
         levels[n]['quiz'].append(rel)
-        levels[n]['approvedQuestions'] += sum(1 for q in qs if q.get('source') != 'derived')
-        levels[n]['derivedQuestions'] += sum(1 for q in qs if q.get('source') == 'derived')
+        levels[n]['approvedQuestions'] += sum(1 for q in qs if q.get('origin') != 'derived')
+        levels[n]['derivedQuestions'] += sum(1 for q in qs if q.get('origin') == 'derived')
         quiz_index['levels'].setdefault(str(n), []).append(t)
         quiz_index['counts'][f'L{n}/{t}'] = len(qs)
         bit = 1 << TYPE_ORDER.index(t)
         for q in qs:
-            quiz_index['senses'][q['senseId']] = quiz_index['senses'].get(q['senseId'], 0) | bit
+            if q.get('pairs'):
+                quiz_index['matching'][q['questionId']] = [p['senseId'] for p in q['pairs']]
+            for sid in ([p['senseId'] for p in q['pairs']] if q.get('pairs') else [q['senseId']]):
+                quiz_index['senses'][sid] = quiz_index['senses'].get(sid, 0) | bit
     for n in range(1, 7):
         if levels[n]['quiz']:
             levels[n]['questionBankVersion'] = sha(b''.join(files[r] for r in levels[n]['quiz']))[:12]
@@ -253,6 +344,8 @@ def main():
         'approvedSenses': sum(levels[n]['approvedSenses'] for n in levels),
         'approvedQuestions': sum(levels[n]['approvedQuestions'] for n in levels),
         'derivedQuestions': sum(levels[n]['derivedQuestions'] for n in levels),
+        'derivedCandidates': derived_stats['candidates'],
+        'derivedExcluded': derived_stats['excluded'],
     }
     manifest = {
         'format': 'vocab6000-lab/data-manifest', 'formatVersion': 1, 'schemaVersion': L.SPEC_VERSION, 'dataVersion': DATA_VERSION,

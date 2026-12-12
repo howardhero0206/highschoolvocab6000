@@ -1,0 +1,121 @@
+{
+  "format": "vocab6000-lab/derived-holds",
+  "formatVersion": 1,
+  "description": "Derived 候選題審查暫緩清單：列出的題目 ID 不由 tools/build_derived.mjs 產生 (只能少出題，不代表其他候選題已通過)。移除暫緩須 Howard 確認；Howard 正式退回請用 tools/authorize_rules.py --exclude。",
+  "holds": [
+    {
+      "questionId": "Q-CEEC108-L1-0008-S001-CTD01",
+      "reasonZh": "aid：亦可表示提供協助以保護動物；中文及目標詞資訊須在作答前呈現。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0157-S004-CTD01",
+      "reasonZh": "cheque：收銀員給支票雖少見但可能；須提供明確交易與找零語境。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S006-CTD01",
+      "reasonZh": "large：a large meal before a walk亦可成立；中文譯文需顯示或增添餐量線索。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S001-CTD01",
+      "reasonZh": "summer：flowers可在夏季開花；中文提示或季節線索必要。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S003-CTD01",
+      "reasonZh": "stream：fresh water flows from a stream near the path亦合理；須保留泉水中文提示。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S001-CTD01",
+      "reasonZh": "apply / agree：must agree by Friday在特定情境亦可成立；加入填寫申請表線索。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0089-S001-CTD01",
+      "reasonZh": "brief：brief與blunt皆5字、b開頭，原feedback語境可成立；需明示措辭直率甚至令人不舒服。",
+      "flag": "填空語境/目標義待加強",
+      "source": "ChatGPT Phase 2.1 審查 (Derived_review_policy.json priorityHoldCandidates)",
+      "heldAt": "2026-12-13T00:45:21+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0023-S003-CTD01",
+      "reasonZh": "allow/allot 都是 a 開頭、5 字母，均可表預留十分鐘；需換例句或停用，不能只接受 allow。",
+      "flag": "例句填空",
+      "source": "ChatGPT Phase 2.1 候選題審查 (derived_review_policy_phase21b.json holdsRecommended)",
+      "heldAt": "2026-12-13T02:28:26+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S004-CTD01",
+      "reasonZh": "charm／chant 均為 c 開頭、5 字母；recited a magic chant 也可成立，現有中文及提示不足以唯一判定，建議暫緩。",
+      "flag": "例句填空",
+      "source": "ChatGPT Phase 2.1 候選題審查 (derived_review_policy_phase21b.json holdsRecommended)",
+      "heldAt": "2026-12-13T02:28:26+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0575-S002-POD01",
+      "reasonZh": "Neither answer 中 neither 在現代語法常分析為限定詞；目前正解形容詞屬傳統教學分類。若不明示採用的詞性分類，建議暫緩。",
+      "flag": "詞性辨識",
+      "source": "ChatGPT Phase 2.1 候選題審查 (derived_review_policy_phase21b.json holdsRecommended)",
+      "heldAt": "2026-12-13T02:28:26+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S005-CTD01",
+      "reasonZh": "新版例句 (California is a state in the United States…) 含同詞族 States，自動檢查判定洩漏答案，不產生此題；維持暫緩。",
+      "flag": "例句填空",
+      "source": "Phase 2.1 第四輪 (Howard 2026-12-13 修訂 state 例句後重新檢查)",
+      "heldAt": "2026-12-13T02:40:23+08:00"
+    }
+  ],
+  "released": [
+    {
+      "questionId": "Q-CEEC108-L1-0091-S003-CTD01",
+      "reasonZh": "暫緩原因 (例句語境不足) 已由 Howard 2026-12-13 同意的教材修訂 (content/review/phase2-1/content_revision_record.json) 處理；重新產生的候選題仍為 pending，待審查。",
+      "releasedAt": "2026-12-13T02:07:47+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0135-S004-CTD01",
+      "reasonZh": "暫緩原因 (例句語境不足) 已由 Howard 2026-12-13 同意的教材修訂 (content/review/phase2-1/content_revision_record.json) 處理；重新產生的候選題仍為 pending，待審查。",
+      "releasedAt": "2026-12-13T02:07:47+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S004-CTD01",
+      "reasonZh": "Howard 2026-12-13 決定 sprang／sprung 皆可接受；已加入 content/derived-answer-variants.json。",
+      "releasedAt": "2026-12-13T02:40:23+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0819-S005-CTD01",
+      "reasonZh": "Howard 2026-12-13 決定 sprang up／sprung up 皆可接受；已加入 content/derived-answer-variants.json。",
+      "releasedAt": "2026-12-13T02:40:23+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S005-MCD01",
+      "reasonZh": "Howard 2026-12-13 核定 state 新例句；重新產生後通過語境及答案唯一性自動檢查，人工檢視選項無第二答案；仍待規則授權。",
+      "releasedAt": "2026-12-13T02:40:23+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S006-MCD01",
+      "reasonZh": "Howard 2026-12-13 核定 state 新例句；重新產生後通過語境及答案唯一性自動檢查，人工檢視選項無第二答案；仍待規則授權。",
+      "releasedAt": "2026-12-13T02:40:23+08:00"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S006-CTD01",
+      "reasonZh": "Howard 2026-12-13 核定 state 新例句；重新產生後通過語境及答案唯一性自動檢查，人工檢視選項無第二答案；仍待規則授權。",
+      "releasedAt": "2026-12-13T02:40:23+08:00"
+    }
+  ]
+}

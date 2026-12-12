@@ -15,7 +15,7 @@ const typeUrl = (n, t) => `data/quiz/L${n}/${t}.json`;
 
 let index = null, manifest = null, mock = { questions: [] }, overrides = {};
 let basePromise = null;
-const typeCache = new Map();    // type → Map(senseId → question)
+const typeCache = new Map();    // type → Map(senseId → question)；配對題為 Map(questionId → 固定 4 組的題目)
 const typeLoading = new Map();
 
 async function getJSON(url) {
@@ -31,6 +31,9 @@ export function loadBase() {
       const [ix, mf] = await Promise.all([getJSON(INDEX_URL), getJSON(MANIFEST_URL).catch(() => null)]);
       if (!ix || !ix.senses || !Array.isArray(ix.types)) throw new Error('invalid-index');
       index = ix; manifest = mf;
+      // 學測詞彙模擬題沒有「每個字義一題」的索引位元可用 (測驗設定需要題目內容判斷難度及審查狀態)，
+      // 有已核准題目時隨題庫索引一起載入 (Phase 2：試行 50 題，檔案很小)。
+      if (levelsOf('gsat-mock').length) await fetchType('gsat-mock');
       return true;
     })().catch(e => { basePromise = null; throw e; });
   }
@@ -49,23 +52,30 @@ export function getOverrides() { return { ...overrides }; }
 /* 某題型在哪些級別有已核准題目 */
 function levelsOf(t) { return Object.entries((index && index.levels) || {}).filter(([, ts]) => ts.includes(t)).map(([n]) => Number(n)); }
 
+/* 下載一種題型的所有級別檔案並建立查詢表 */
+function fetchType(t) {
+  if (typeCache.has(t)) return Promise.resolve();
+  if (!typeLoading.has(t)) {
+    typeLoading.set(t, Promise.all(levelsOf(t).map(n => getJSON(typeUrl(n, t)))).then(files => {
+      const m = new Map();
+      const all = [];
+      files.forEach(j => (j.questions || []).forEach(q => {
+        all.push(q);
+        const key = t === 'matching' && Array.isArray(q.pairs) ? q.questionId : q.senseId;
+        if (!m.has(key)) m.set(key, q);
+      }));
+      if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: all };
+      typeCache.set(t, m);
+      typeLoading.delete(t);
+    }).catch(e => { typeLoading.delete(t); throw e; }));
+  }
+  return typeLoading.get(t);
+}
 /* 依需要載入題型 (只下載有題目的級別檔案) */
 export async function loadTypes(types) {
   await loadBase();
   const need = [...new Set(types)].filter(t => TYPE_BY_KEY[t] && !typeCache.has(t));
-  await Promise.all(need.map(t => {
-    if (!typeLoading.has(t)) {
-      typeLoading.set(t, Promise.all(levelsOf(t).map(n => getJSON(typeUrl(n, t)))).then(files => {
-        const m = new Map();
-        const all = [];
-        files.forEach(j => (j.questions || []).forEach(q => { all.push(q); if (!m.has(q.senseId)) m.set(q.senseId, q); }));
-        if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: all };
-        typeCache.set(t, m);
-        typeLoading.delete(t);
-      }).catch(e => { typeLoading.delete(t); throw e; }));
-    }
-    return typeLoading.get(t);
-  }));
+  await Promise.all(need.map(fetchType));
 }
 export function typeLoaded(t) { return typeCache.has(t); }
 
@@ -117,6 +127,23 @@ export function autoQuestionsOf(type) {
   return m ? [...m.values()].map(withReview) : [];
 }
 
+/* 題庫索引中的固定配對題 (questionId → 4 個 senseId)；不需下載題目即可計算可出題數 */
+export function matchingIndex(ids = null) {
+  const mi = (index && index.matching) || {};
+  return Object.entries(mi).filter(([, sids]) => !ids || sids.every(s => ids.has(s))).map(([qid]) => qid);
+}
+/* 題型是否已開放：公開題庫任一級別有已核准 (或依已授權規則產生) 的題目，或本機教師題庫有可用題目。
+   未開放的題型仍顯示在測驗設定，但標示「暫未開放」且不能選取，不會組出無效測驗。 */
+export function isTypeOpen(t) { return levelsOf(t).length > 0 || teacherPool(t).length > 0; }
+export function hasMatchingIndex() { return !!(index && index.matching && Object.keys(index.matching).length); }
+/* 配對題 (Phase 2)：每題是建置工具依已授權規則組好的固定 4 組 (pairs 皆記錄 senseId、formId)；
+   ids 為可用字義範圍時，只回傳 4 組字義都在範圍內的題目 */
+export function matchingSets(ids = null) {
+  const m = typeCache.get('matching');
+  if (!m) return [];
+  return [...m.values()].filter(q => Array.isArray(q.pairs) && q.pairs.length === 4 && (!ids || q.pairs.every(p => ids.has(p.senseId))))
+    .map(withReview).filter(q => isUsable(q));
+}
 /* 學測模擬題與本機教師題(全部，含未審查；顯示審查清單用) */
 export function mockAll() { return (mock ? mock.questions : []).map(q => ({ ...withReview(q), bankId: mock.bankId || 'mock-gsat', bankTitle: mock.title || '學測模擬題' })); }
 export function teacherAll() {

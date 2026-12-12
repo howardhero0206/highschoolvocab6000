@@ -1,0 +1,346 @@
+#!/usr/bin/env node
+/* ==========================================================================
+   Phase 2 端對端測試：13 種題型實際作答＋錯題本＋混合測驗＋級別範圍＋截圖
+   用法：node tests/e2e/phase2-quiz.mjs [--shots <截圖資料夾>] [--keep]
+   測試資料 (只建在 /tmp，不寫入 repo 的 data/ 或 content/)：
+     official：正式 data/ (Pilot 100：321 字義、300 題 Authored 經 Howard 正式核准＋4 題逐題授權配對；其餘 7 種 Derived 題型「暫未開放」)
+     partial ：暫存 content 副本中只核准 L1 前 10 題 authored、只授權 L1 英翻中及 L3 配對規則
+     full    ：暫存 content 副本中模擬「全部 300 題核准＋8 種規則全部授權」(只為測試題型引擎，不代表教師核准)
+   ========================================================================== */
+import { createRequire } from 'node:module';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]]) : a), []));
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const SHOTS = args.shots ? resolve(args.shots) : null;
+const TYPES = ['meaning-choice', 'word-choice', 'spelling', 'cloze-choice', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'polysemy', 'rare-sense', 'matching', 'preposition', 'gsat-mock'];
+const results = [];
+const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info: String(info) }); console.log(`${cond ? '✓' : '✗'} ${name}${info !== '' ? ' — ' + info : ''}`); };
+if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+
+function py(...a) { return execFileSync('python3', a, { cwd: ROOT, encoding: 'utf8' }); }
+function makeFixture(name, setup) {
+  const dir = `/tmp/v6k-p2-${name}`;
+  rmSync(dir, { recursive: true, force: true });
+  cpSync(join(ROOT, 'content'), join(dir, 'content'), { recursive: true });
+  setup(join(dir, 'content'));
+  py('tools/build_data.py', '--content', join(dir, 'content'), '--out', join(dir, 'data'), '--quiet');
+  return join(dir, 'data');
+}
+const qfiles = c => readdirSync(join(c, 'questions')).flatMap(l => readdirSync(join(c, 'questions', l)).map(f => join(c, 'questions', l, f)));
+
+async function withServer(port, data, fn) {
+  const a = [join(ROOT, 'tests', 'serve.mjs'), '--port', String(port)];
+  if (data) a.push('--data', data);
+  const srv = spawn('node', a, { stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 600));
+  try { return await fn(`http://localhost:${port}/highschoolvocab6000/`); } finally { srv.kill(); }
+}
+async function page(browser, opts = {}) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', ...opts });
+  const p = await ctx.newPage();
+  p.errs = [];
+  p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
+  p.on('response', r => { if (r.status() >= 400) p.errs.push('http ' + r.status() + ' ' + r.url()); });
+  return p;
+}
+const boot = async (p, url) => { await p.goto(url); await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); };
+const setTheme = (p, t) => p.evaluate(async t => (await import('/highschoolvocab6000/js/settings.js')).setSetting('theme', t), t);
+
+/* 題型選擇器狀態 (自訂題型模式) */
+async function typeChips(p, base) {
+  await p.evaluate(async () => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['meaning-choice'], size: 10, style: 'practice', timing: 'none' }));
+  await p.goto(base + '#/'); await p.goto(base + '#/quiz'); await p.waitForSelector('.qz-type', { timeout: 15000 });
+  return p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type')].map(b => [b.dataset.v, b.getAttribute('aria-disabled') !== 'true'])));
+}
+
+/* 依設定出一份測驗並作答：第一題故意答錯，其餘答對 */
+async function runQuiz(p, base, cfg, { wrongFirst = true, shot = null } = {}) {
+  await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { style: 'practice', timing: 'none', ...cfg });
+  await p.goto(base + '#/'); await p.goto(base + '#/quiz');
+  const start = p.locator('[data-qa="start"]');
+  await start.waitFor({ timeout: 15000 });
+  if (await start.isDisabled()) return { error: 'start-disabled' };
+  await start.click();
+  await p.waitForSelector('.qz-card', { timeout: 15000 });
+  const seen = [];
+  for (let k = 0; k < 120; k++) {
+    const st = await p.evaluate(async () => {
+      const S = await import('/highschoolvocab6000/js/quiz/qstore.js');
+      const d = S.peekDraft(); if (!d) return null;
+      const q = d.questions[d.cur];
+      return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null, dg: q.dedupeGroup || null, origin: q.origin || null, pairs: (q.pairs || []).map(x => x.senseId) };
+    });
+    if (!st) break;
+    if (!seen.some(x => x.cur === st.cur)) seen.push(st);
+    if (shot && st.type === shot.type && !shot.done) { await p.waitForTimeout(150); await p.screenshot({ path: shot.path }); shot.done = true; }
+    const wrong = wrongFirst && st.cur === 0;
+    if (st.type === 'matching') {
+      for (let i = 0; i < 4; i++) {
+        const slot = st.mo.indexOf(wrong ? (i + 1) % 4 : i);
+        await p.click(`[data-mw="${i}"]`); await p.click(`[data-mm="${slot}"]`);
+      }
+    } else if (await p.locator('#qz-input').count()) {
+      await p.fill('#qz-input', wrong ? 'zzzz' : st.ca);
+    } else {
+      const idx = wrong ? (st.ci + 1) % 4 : st.ci;
+      await p.click(`[data-opt="${idx}"]`);
+    }
+    await p.click('[data-qz="check"]');
+    await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+    if (shot && shot.feedback && st.type === shot.type && !shot.fbDone) { await p.waitForTimeout(150); await p.screenshot({ path: shot.feedback }); shot.fbDone = true; }
+    await p.click('[data-qz="next"]');
+    await p.waitForTimeout(120);
+    const done = await p.evaluate(async () => !(await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft());
+    if (done) break;
+  }
+  await p.waitForTimeout(600);
+  const att = await p.evaluate(async () => {
+    const S = await import('/highschoolvocab6000/js/quiz/qstore.js');
+    const a = S.allAttempts()[0];
+    return a ? { id: a.attemptId, n: a.questions.length, correct: a.graded.filter(g => g.correct).length, types: [...new Set(a.questions.map(q => q.type))] } : null;
+  });
+  return { seen, att };
+}
+
+(async () => {
+  const PARTIAL = makeFixture('partial', c => {
+    // 暫存題庫先還原為未核准 (ai-reviewed)，再只核准 L1 前 10 題
+    qfiles(c).forEach(f => execFileSync('python3', ['-c', `import json;p='${f}';d=json.load(open(p))
+for q in d['questions']:
+    r=q['review'];r['status']='ai-reviewed';r.pop('approvedBy',None);r.pop('approvedAt',None)
+json.dump(d,open(p,'w'),ensure_ascii=False)`]));
+    const f = qfiles(c).find(x => x.includes('QB-L1-000'));
+    const ids = JSON.parse(execFileSync('python3', ['-c', `import json;print(json.dumps([q['questionId'] for q in json.load(open('${f}'))['questions']][:10]))`], { encoding: 'utf8' }));
+    py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--ids', ...ids);
+    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice');
+    // 規則 1.1.0 起配對只用單義詞形；Level 1 試行字義都是多義詞形，改授權 Level 3 配對
+    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '3', '--rules', 'R-matching');
+  });
+  const FULL = makeFixture('full', c => {
+    qfiles(c).forEach(f => py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--all'));
+    py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '2', '3', '4', '5', '6', '--all-rules');
+  });
+  const browser = await chromium.launch();
+
+  /* ---------- official：Pilot 100 正式資料 (已核准 300 題＋4 題授權配對；其餘題型暫未開放) ---------- */
+  await withServer(8791, null, async base => {
+    const OPEN = ['cloze-choice', 'gsat-mock', 'matching', 'polysemy', 'preposition', 'rare-sense'];
+    const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
+    const p = await page(browser, { viewport: { width: 1280, height: 860 } });
+    await boot(p, base);
+    const chips = await typeChips(p, base);
+    ok('[official] 13 種題型都顯示在測驗設定', Object.keys(chips).length === 13, Object.keys(chips).length);
+    ok('[official] 只開放已核准的 5 種 Authored 題型及逐題授權的配對題', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
+    const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.querySelector('.qz-avail').textContent])));
+    ok('[official] 未授權的 7 種題型標示「暫未開放」', Object.keys(labels).length === 7 && Object.values(labels).every(t => t.startsWith('暫未開放')), JSON.stringify(labels));
+    await p.click('.qz-type[data-v="spelling"]', { force: true });
+    const picked = await p.evaluate(() => document.querySelector('.qz-type[data-v="spelling"]').getAttribute('aria-checked'));
+    ok('[official] 點選暫未開放題型不會被選取', picked === 'false', picked);
+    const bad = await runQuiz(p, base, { mode: 'custom', types: ['spelling', 'listening'], size: 10 });
+    ok('[official] 只選暫未開放題型時不能開始測驗', bad.error === 'start-disabled', JSON.stringify(bad.error || bad.att));
+    const idx = await p.evaluate(async () => { const r = await fetch('/highschoolvocab6000/data/quiz/index.json'); return r.json(); });
+    const per = {}; Object.entries(idx.counts).forEach(([k, n]) => { const t = k.split('/')[1]; per[t] = (per[t] || 0) + n; });
+    ok('[official] 題庫索引只含已核准及已授權題型 (共 304 題)', Object.keys(per).sort().join() === OPEN.join() && Object.values(per).reduce((a, b) => a + b, 0) === 304 && per.matching === 4, JSON.stringify(per));
+    for (const t of OPEN) {
+      p.errs.length = 0;
+      const r = await runQuiz(p, base, { mode: 'custom', types: [t], size: 5 });
+      const good = r.att && r.att.n >= 1 && r.att.types.join() === t && r.att.correct === r.att.n - 1;
+      ok(`[official] ${t}：正式題目出題、作答、評分 (第 1 題答錯)`, good && (t !== 'matching' || r.seen.every(x => MATCH4.includes(x.qid))), JSON.stringify(r.att || r.error));
+      ok(`[official] ${t}：無頁面錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | '));
+    }
+    const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 30 }, { wrongFirst: false });
+    const mixTypes = [...new Set(mix.seen.map(x => x.type))];
+    ok('[official] 混合測驗只出已開放題型且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => OPEN.includes(t)) && mix.att && mix.att.correct === mix.att.n, mixTypes.join(',') + ' ' + JSON.stringify(mix.att));
+    const err = await p.evaluate(async () => {
+      const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const N = await import('/highschoolvocab6000/js/quiz/notebook.js');
+      const set = N.activeErrorSet(N.bySense(S.allResults()), S.getNotes());
+      return set ? set.size : -1;
+    }).catch(e => 'err ' + e.message);
+    ok('[official] 錯題本收錄答錯字義', typeof err === 'number' && err >= 6, err);
+    const re = await runQuiz(p, base, { mode: 'retest', types: TYPES, size: 10 }, { wrongFirst: false });
+    ok('[official] 錯題重測可出題並計分', re.att && re.att.n >= 1 && re.att.correct === re.att.n, JSON.stringify(re.att || re.error));
+    await p.goto(base + '#/my?tab=errors'); await p.waitForTimeout(900);
+    const ebText = await p.locator('main').innerText();
+    ok('[official] 錯題本頁面顯示錯題', !/目前沒有錯題/.test(ebText) && p.errs.length === 0, ebText.slice(0, 60).replace(/\s+/g, ' '));
+    // FSRS：以正式核准字義評分後產生排程
+    const fs = await p.evaluate(async () => {
+      const E = await import('/highschoolvocab6000/js/srs/engine.js'); const D = (await import('/highschoolvocab6000/js/data.js')).getData();
+      const s = D.entries.find(e => (e.senses || []).length).senses[0];
+      await E.rate({ sid: s.senseId, rating: 'again', logId: 'e2e-pilot-1' });
+      const st = E.getState(s.senseId);
+      return { sid: s.senseId, due: st && st.due, reps: st && st.reps, logs: E.historyFor(s.senseId).length };
+    }).catch(e => ({ error: e.message }));
+    ok('[official] FSRS 以正式字義評分並排程', fs.due && fs.logs >= 1 && /^CEEC108-L\d-\d{4}-S\d{3}$/.test(fs.sid), JSON.stringify(fs));
+    for (const r of ['review', 'analytics']) {
+      p.errs.length = 0; await p.goto(base + '#/' + r); await p.waitForTimeout(900);
+      const txt = await p.locator('main').innerText();
+      ok(`[official] #/${r} 以正式資料顯示且無錯誤`, !p.errs.length && txt.length > 50, p.errs.slice(0, 1).join('') || txt.slice(0, 40).replace(/\s+/g, ' '));
+    }
+    if (SHOTS) { await p.goto(base + '#/quiz'); await p.waitForTimeout(700); await p.screenshot({ path: join(SHOTS, 'official-desktop-quiz-setup.png'), fullPage: true }); }
+    ok('[official] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+    await p.context().close();
+  });
+
+  /* ---------- partial ---------- */
+  await withServer(8792, PARTIAL, async base => {
+    const p = await page(browser, { viewport: { width: 1280, height: 860 } });
+    await boot(p, base);
+    const chips = await typeChips(p, base);
+    const on = Object.entries(chips).filter(([, v]) => v).map(([k]) => k).sort();
+    const m = await p.evaluate(async () => (await fetch('/highschoolvocab6000/data/manifest.json')).json());
+    const authored = await p.evaluate(async () => { const ix = await (await fetch('/highschoolvocab6000/data/quiz/index.json')).json(); return Object.keys(ix.counts).map(k => k.split('/')[1]); });
+    ok('[partial] 只開放已授權 derived 規則及已核准題目的題型', on.includes('meaning-choice') && on.includes('matching') && !on.includes('spelling') && !on.includes('listening') && on.every(t => authored.includes(t)), on.join(','));
+    ok('[partial] 已核准 authored 題數＝10', m.counts.approvedQuestions === 10, m.counts.approvedQuestions);
+    const r = await runQuiz(p, base, { mode: 'custom', types: ['meaning-choice'], size: 10, years: [2] });
+    ok('[partial] Level 2 範圍沒有已授權英翻中題 (只授權 L1)', r.error === 'start-disabled', JSON.stringify(r.error || r.att));
+    await p.context().close();
+  });
+
+  /* ---------- full：13 種題型 ---------- */
+  await withServer(8793, FULL, async base => {
+    const p = await page(browser, { viewport: { width: 1280, height: 860 } });
+    await boot(p, base);
+    const chips = await typeChips(p, base);
+    ok('[full] 13 種題型全部可出題', TYPES.every(t => chips[t]), JSON.stringify(chips));
+    for (const t of TYPES) {
+      p.errs.length = 0;
+      const shot = SHOTS ? { type: t, path: join(SHOTS, `desktop-light-quiz-${t}.png`), feedback: ['matching', 'cloze-typing', 'gsat-mock'].includes(t) ? join(SHOTS, `desktop-light-feedback-${t}.png`) : null } : null;
+      const r = await runQuiz(p, base, { mode: 'custom', types: [t], size: 5 }, { shot });
+      const good = r.att && r.att.n >= 1 && r.att.types.length === 1 && r.att.types[0] === t && r.att.correct === r.att.n - 1;
+      ok(`[full] ${t}：出題、作答、評分 (第 1 題答錯)`, good, JSON.stringify(r.att || r.error));
+      const ids = (r.seen || []).flatMap(x => (x.pairs.length ? x.pairs : [x.sid]));
+      ok(`[full] ${t}：同一字義不重複`, new Set(ids).size === ids.length);
+      ok(`[full] ${t}：無頁面錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | '));
+    }
+    // Phase 2.1 第四輪：spring 例句填空接受 sprang／sprung (實際輸入作答)
+    {
+      await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['cloze-typing'], size: 'custom', customSize: 100, years: [1], style: 'practice', timing: 'none' });
+      await p.goto(base + '#/'); await p.goto(base + '#/quiz');
+      await p.locator('[data-qa="start"]').click();
+      await p.waitForSelector('.qz-card', { timeout: 15000 });
+      const SPRING = ['Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'];
+      const res = {};
+      for (let k = 0; k < 120; k++) {
+        const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { cur: d.cur, qid: d.questions[d.cur].questionId, ca: d.questions[d.cur].correctAnswer } : null; });
+        if (!st) break;
+        await p.fill('#qz-input', SPRING.includes(st.qid) ? 'sprung' : st.ca);
+        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+        if (SPRING.includes(st.qid)) res[st.qid] = await p.evaluate(async i => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); const a = d.answers[i]; return a && a.result ? a.result.correct : null; }, st.cur);
+        await p.click('[data-qz="next"]'); await p.waitForTimeout(80);
+      }
+      ok('[full] spring 例句填空輸入 sprung 判定正確', SPRING.every(id => res[id] === true), JSON.stringify(res));
+      await p.waitForTimeout(400);
+    }
+    // 錯題本：剛才每種題型第 1 題答錯
+    const err = await p.evaluate(async () => {
+      const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const N = await import('/highschoolvocab6000/js/quiz/notebook.js');
+      const set = N.activeErrorSet(N.bySense(S.allResults()), S.getNotes());
+      return set ? set.size : -1;
+    }).catch(e => 'err ' + e.message);
+    ok('[full] 錯題本收錄答錯字義', typeof err === 'number' && err >= 13, err);
+    await p.goto(base + '#/my?tab=errors'); await p.waitForTimeout(900);
+    const ebText = await p.locator('main').innerText();
+    ok('[full] 錯題本頁面顯示錯題', !/目前沒有錯題/.test(ebText) && p.errs.length === 0, ebText.slice(0, 80).replace(/\s+/g, ' '));
+    // Phase 2.1：多義詞形的英翻中附語境句 (作答前標示目標字、不顯示翻譯；作答後顯示翻譯)
+    {
+      await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['meaning-choice'], size: 5, years: [1], style: 'practice', timing: 'none' });
+      await p.goto(base + '#/'); await p.goto(base + '#/quiz');
+      await p.locator('[data-qa="start"]').click();
+      await p.waitForSelector('.qz-card', { timeout: 15000 });
+      const pre = await p.evaluate(async () => {
+        const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft();
+        const ctxIdx = d.questions.findIndex(q => q.context && q.context.sentence);
+        return { ctxIdx, ci: d.questions[0].correctIndex, hasCtx0: !!(d.questions[0].context), hl: !!document.querySelector('.qz-card .qz-sent .qz-hl'), trans: !!document.querySelector('.qz-card .qz-trans') };
+      });
+      ok('[full] 多義詞形英翻中附語境句', pre.ctxIdx >= 0, JSON.stringify(pre));
+      if (pre.hasCtx0) {
+        ok('[full] 語境句作答前標示目標字、不顯示翻譯', pre.hl && !pre.trans, JSON.stringify(pre));
+        if (SHOTS) await p.screenshot({ path: join(SHOTS, 'desktop-light-quiz-meaning-choice-context.png') });
+        await p.click(`[data-opt="${pre.ci}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+        const post = await p.evaluate(() => !!document.querySelector('.qz-card .qz-trans'));
+        ok('[full] 語境句作答後顯示翻譯', post);
+        if (SHOTS) await p.screenshot({ path: join(SHOTS, 'desktop-light-feedback-meaning-choice-context.png') });
+      }
+      // 其餘題目全部答對，完成這份測驗 (不留下未完成的草稿)
+      for (let k = 0; k < 20; k++) {
+        const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { ci: d.questions[d.cur].correctIndex, done: !!d.answers?.[d.cur]?.result } : null; });
+        if (!st) break;
+        if (await p.locator('[data-qz="next"]').count()) { await p.click('[data-qz="next"]'); await p.waitForTimeout(120); continue; }
+        await p.click(`[data-opt="${st.ci}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+      }
+      await p.waitForTimeout(400);
+    }
+    // 混合題型
+    const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 40 }, { wrongFirst: false });
+    const mixTypes = new Set(mix.seen.map(x => x.type));
+    ok('[full] 混合題型測驗涵蓋多種題型', mixTypes.size >= 10, [...mixTypes].join(','));
+    const msids = mix.seen.flatMap(x => (x.pairs.length ? x.pairs : [x.sid]));
+    ok('[full] 混合測驗同一字義不重複', new Set(msids).size === msids.length);
+    const dgs = mix.seen.map(x => x.dg).filter(Boolean);
+    ok('[full] 混合測驗 dedupeGroup 不重複', new Set(dgs).size === dgs.length);
+    ok('[full] 混合測驗全部答對計分正確', mix.att && mix.att.correct === mix.att.n, JSON.stringify(mix.att));
+    // 指定級別範圍 (官方 Level 6)
+    const l6 = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 15, years: [6] }, { wrongFirst: false });
+    const lv = l6.seen.flatMap(x => (x.pairs.length ? x.pairs : [x.sid])).map(s => s.split('-')[1]);
+    ok('[full] 指定 Level 6 範圍只出 Level 6', lv.length > 0 && lv.every(x => x === 'L6'), [...new Set(lv)].join(','));
+    // 熟字僻義範圍：只出 confirmed 字義
+    const rs = await runQuiz(p, base, { mode: 'custom', types: ['rare-sense'], size: 10, kinds: 'extended' }, { wrongFirst: false });
+    const rare = await p.evaluate(async sids => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); return sids.every(s => D.senseById.get(s).kind === 'extended'); }, rs.seen.map(x => x.sid));
+    ok('[full] 熟字僻義題只用已確認熟字僻義字義', rs.seen.length > 0 && rare, rs.seen.length);
+    // 錯題重測 (同一字義重新出題)
+    const wrongIds = await p.evaluate(async () => { const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); return S.allAttempts().filter(a => a.graded.some(g => !g.correct)).flatMap(a => a.questions.filter((q, i) => !a.graded[i].correct).flatMap(q => q.pairs ? q.pairs.map(x => x.senseId) : [q.senseId])); });
+    ok('[full] 有可重測的錯題字義', wrongIds.length >= 13, wrongIds.length);
+    // 備份→清除→還原：測驗紀錄、錯題 (含 derived 題 ID) 都保留
+    const br = await p.evaluate(async () => {
+      const B = await import('/highschoolvocab6000/js/backup.js'); const S = await import('/highschoolvocab6000/js/quiz/qstore.js');
+      const before = { attempts: S.allAttempts().length, results: S.allResults().length };
+      const obj = await B.buildBackup();
+      await S.clearAll();
+      const cleared = S.allAttempts().length;
+      const pp = await B.parseBackup(JSON.parse(JSON.stringify(obj)));
+      if (!pp.ok) return { error: pp.error };
+      await B.applyBackup(pp, 'replace');
+      const ids = S.allAttempts().flatMap(a => a.questions.map(q => q.questionId));
+      return { format: obj.format, before, cleared, after: { attempts: S.allAttempts().length, results: S.allResults().length }, derivedIds: ids.filter(x => /D\d{2}$/.test(x)).length };
+    });
+    ok('[full] 備份還原保留測驗紀錄及題目 ID', br.before && br.cleared === 0 && br.after.attempts === br.before.attempts && br.after.results === br.before.results && br.derivedIds > 0, JSON.stringify(br));
+    // 版面截圖 (深色)
+    if (SHOTS) {
+      await setTheme(p, 'dark');
+      await runQuiz(p, base, { mode: 'custom', types: ['polysemy'], size: 3 }, { shot: { type: 'polysemy', path: join(SHOTS, 'desktop-dark-quiz-polysemy.png'), feedback: join(SHOTS, 'desktop-dark-feedback-polysemy.png') } });
+      await p.goto(base + '#/quiz?tab=history'); await p.waitForTimeout(700); await p.screenshot({ path: join(SHOTS, 'desktop-dark-quiz-history.png') });
+      await setTheme(p, 'light');
+    }
+    await p.context().close();
+
+    /* 手機 (Chromium 模擬 iPhone 13 尺寸；不等於 iPhone 實機) */
+    const m = await page(browser, { ...devices['iPhone 13'] });
+    await boot(m, base);
+    await m.goto(base + '#/quiz'); await m.waitForTimeout(900);
+    const grid = await m.evaluate(() => { const kv = document.querySelector('.qz-summary .fc-sum-kv'); if (!kv) return null; const cs = getComputedStyle(kv); const items = [...kv.children].filter(x => getComputedStyle(x).display !== 'none'); const start = document.querySelector('.qz-summary .fc-start'); const sum = document.querySelector('.qz-summary'); return { cols: cs.gridTemplateColumns.split(' ').length, items: items.length, startW: Math.round(start.getBoundingClientRect().width), sumW: Math.round(sum.getBoundingClientRect().width) }; });
+    ok('[mobile] 有題目時測驗摘要仍為 2×2、全寬主按鈕', grid && grid.cols === 2 && grid.items === 4 && grid.startW >= grid.sumW - 30, JSON.stringify(grid));
+    for (const theme of ['light', 'dark']) {
+      await setTheme(m, theme);
+      for (const t of ['gsat-mock', 'matching', 'listen-spell', 'pos-choice']) {
+        const r = await runQuiz(m, base, { mode: 'custom', types: [t], size: 3 }, { shot: SHOTS ? { type: t, path: join(SHOTS, `phone-${theme}-quiz-${t}.png`), feedback: join(SHOTS, `phone-${theme}-feedback-${t}.png`) } : null });
+        const over = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        ok(`[mobile-${theme}] ${t} 作答完成且無水平捲動`, r.att && over <= 1, `${over}px ${JSON.stringify(r.att)}`);
+      }
+      if (SHOTS) { await m.goto(base + '#/quiz'); await m.waitForTimeout(700); await m.screenshot({ path: join(SHOTS, `phone-${theme}-quiz-setup.png`) }); }
+    }
+    ok('[mobile] 無頁面錯誤', !m.errs.length, m.errs.slice(0, 2).join(' | '));
+    await m.context().close();
+  });
+
+  await browser.close();
+  if (!args.keep) ['partial', 'full'].forEach(n => rmSync(`/tmp/v6k-p2-${n}`, { recursive: true, force: true }));
+  const failed = results.filter(r => !r.pass);
+  writeFileSync('/tmp/v6k-phase2-quiz-results.json', JSON.stringify(results, null, 2));
+  console.log(`\n${results.length - failed.length}/${results.length} 通過`);
+  process.exit(failed.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

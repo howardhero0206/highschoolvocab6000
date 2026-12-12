@@ -1,0 +1,3115 @@
+{
+  "documentType": "question-revision-record",
+  "decidedBy": "Howard Chang",
+  "decidedAt": "2026-12-13T03:03:50+08:00",
+  "basis": "使用者正式同意最新版ee48ca2的300題核准建議及28題修訂內容。",
+  "baseCommit": "ee48ca2",
+  "patchFile": "content/review/phase2-1/final_approved_patch.json",
+  "patchSha256": "e83747260e1205ed0ccb0002dac0246a8eaf791c904296d163be98f5227956f2",
+  "teacherWorkbookSha256": "f87f1d341b2e3d9af8ea15a663a8a7ba02b0987469821ca8b0e18526be5b9fa8",
+  "applied": 28,
+  "conflicts": [],
+  "batches": {
+    "QB-L1-000": {
+      "before": "c5879e9851b5dfd7552dca4df0d65e00d1dabee8602cfe50da5301c3cb154dc3",
+      "after": "790416b3b6067f8c1d7a9b90f7a26ddb57fe726bf82f33f1b57624503affef1a",
+      "applied": 5
+    },
+    "QB-L2-000": {
+      "before": "bddddfd8bdd04f8ee37aac0fd52b7ac0eab458cabe140193e5f9e4f0c3298c39",
+      "after": "c398a6366d0f8953861c88b1264527b605152a758ef301573ca93016b0befbeb",
+      "applied": 7
+    },
+    "QB-L3-000": {
+      "before": "acf65f1f52c9180e58a42c824584711424cae873b9c8187aa5cc75b198186fc7",
+      "after": "15c632413c69f4123f0ae3c4ee351966f97e575ff04fd9cf371a9702fbf3b9c9",
+      "applied": 8
+    },
+    "QB-L4-000": {
+      "before": "89e6cff393b40192a089f8fcf20e0145c915739ab51fef36fe498d1daec4b795",
+      "after": "d5d39830a24d0f6bb9c886af8c5baaa1de6f8fd21400d5dfd63dcd51be591667",
+      "applied": 3
+    },
+    "QB-L5-000": {
+      "before": "987314ca6d9fa5ae0daf9e2c27eb86c7b7067ac7179db9166a48879b9708bde9",
+      "after": "c4568718c85621b65e67e476c28110df4d8b63e95e579c884375003231c6096f",
+      "applied": 3
+    },
+    "QB-L6-000": {
+      "before": "04f223a89affb82ac89a8097724d6dcc39ca4b7daba0b2350f15e3a9d6b1c3af",
+      "after": "6b677ff12c1d73f7832f9c1bc13abe7ff4a66910d535cbfbb1eef335aa943a9b",
+      "applied": 2
+    }
+  },
+  "changes": [
+    {
+      "questionId": "Q-CEEC108-L1-0023-S001-CC01",
+      "batchId": "QB-L1-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "7557fb1dfa6b065b1c5d73b8cf20943d9e3da6bca64ff62ddb6768e7cb61110e",
+      "sha256After": "95da65f96fb521c0238d2d6899fff4eaa0dbda056444b0250ef62af8da33fb43",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "orders不符合本句「允許；准許」的語意或搭配。",
+          "after": "orders表示命令，與if we want to所表示的自主選擇不符。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "forces不符合本句「允許；准許」的語意或搭配。",
+          "after": "forces表示強迫，學生可以自行決定是否借書，並未受到強迫。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "requires不符合本句「允許；准許」的語意或搭配。",
+          "after": "requires表示要求必須做某事，與自由借閱的語境不符。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L1-0023-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L1-0023",
+        "formId": "CEEC108-L1-0023-F01",
+        "senseId": "CEEC108-L1-0023-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "Our school _____ us to borrow books if we want to.",
+        "options": [
+          {
+            "key": "A",
+            "text": "orders",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "orders不符合本句「允許；准許」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "allows",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L1-0023-S001",
+            "formId": "CEEC108-L1-0023-F01"
+          },
+          {
+            "key": "C",
+            "text": "forces",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "forces不符合本句「允許；准許」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "requires",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "requires不符合本句「允許；准許」的語意或搭配。"
+          }
+        ],
+        "correctAnswer": "allows",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "allows"
+        ],
+        "translation": "如果我們想借書，學校允許我們借閱。",
+        "explanation": "allows在此表示「允許；准許」。完整句意：如果我們想借書，學校允許我們借閱。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L1-0023-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0023-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0023-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0023",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S001-CC01",
+      "batchId": "QB-L1-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "ee59dbf27275c388a8be53263c1b314bd984a1ecb61b4cae50a25161f8f765f2",
+      "sha256After": "1ec05ff538c31ba0e106e6d4cc28319529e52dccc0f55a74c01d89050d8f5210",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "pockets不符合本句「手臂」的語意或搭配。",
+          "after": "pockets是口袋，無法表示將小狗抱在胸前的姿勢。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "shoes不符合本句「手臂」的語意或搭配。",
+          "after": "shoes是鞋子，不能表示抱住小狗的身體部位。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "teeth不符合本句「手臂」的語意或搭配。",
+          "after": "teeth是牙齒，不是用來將小狗抱在胸前的部位。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L1-0044-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L1-0044",
+        "formId": "CEEC108-L1-0044-F01",
+        "senseId": "CEEC108-L1-0044-S001",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "She held the little dog against her chest in her _____.",
+        "options": [
+          {
+            "key": "A",
+            "text": "pockets",
+            "partOfSpeech": "n.",
+            "rationaleZh": "pockets不符合本句「手臂」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "shoes",
+            "partOfSpeech": "n.",
+            "rationaleZh": "shoes不符合本句「手臂」的語意或搭配。"
+          },
+          {
+            "key": "C",
+            "text": "teeth",
+            "partOfSpeech": "n.",
+            "rationaleZh": "teeth不符合本句「手臂」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "arms",
+            "partOfSpeech": "n.",
+            "senseId": "CEEC108-L1-0044-S001",
+            "formId": "CEEC108-L1-0044-F01"
+          }
+        ],
+        "correctAnswer": "arms",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "arms"
+        ],
+        "translation": "她用雙臂將小狗抱在胸前。",
+        "explanation": "arms在此表示「手臂」。完整句意：她用雙臂將小狗抱在胸前。",
+        "partOfSpeech": "n.",
+        "dedupeGroup": "DG-CEEC108-L1-0044-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0044-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0044-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0044",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0008-S003-PY01",
+      "batchId": "QB-L1-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "1872f305c88c7bb0f231c581d7886d63bfdfdcdc10a56dacc1161f6b7db98e95",
+      "sha256After": "fc05e6b90cfb853b1f7c60570a38e82a742eb931eb8ac9a388d930f99587703c",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「發表演說」不是本句目標詞在此語境中的意思。",
+          "after": "發表演說是give a speech；act like a child描述舉止像孩子。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「停止活動」不是本句目標詞在此語境中的意思。",
+          "after": "停止活動是stop an activity；本句並未提到停止行動。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「採取法律行動」不是本句目標詞在此語境中的意思。",
+          "after": "採取法律行動通常為take legal action，與會議中的舉止無關。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L1-0008-S003-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L1-0008",
+        "formId": "CEEC108-L1-0008-F01",
+        "senseId": "CEEC108-L1-0008-S003",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "Why did you act like a child at the meeting?",
+        "options": [
+          {
+            "key": "A",
+            "text": "發表演說",
+            "rationaleZh": "「發表演說」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "停止活動",
+            "rationaleZh": "「停止活動」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "表現；行事",
+            "senseId": "CEEC108-L1-0008-S003",
+            "formId": "CEEC108-L1-0008-F01"
+          },
+          {
+            "key": "D",
+            "text": "採取法律行動",
+            "rationaleZh": "「採取法律行動」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "表現；行事",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "表現；行事"
+        ],
+        "translation": "你為什麼在會議上表現得像個小孩？",
+        "explanation": "act like a child指舉止表現；發表演說及法律行動不符。",
+        "partOfSpeech": "vi.",
+        "dedupeGroup": "DG-CEEC108-L1-0008-S003-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L1-0008-S003-EX01",
+        "highlight": {
+          "text": "act",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0008-S003",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0008-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0008",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0008-S003-EX01",
+            "revision": 0,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0044-S003-PY01",
+      "batchId": "QB-L1-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "fb6cde1c648fd9e9e6de71af4a46c9217f7805a4f04bb05a4d21e89d2a06f57c",
+      "sha256After": "f2991bef42d260e210fb631f4d01737c907a3596f1811a9ac82d71f18ed0ce03",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「手指」不是本句目標詞在此語境中的意思。",
+          "after": "手指是finger；the arm of the chair指椅子本身的構造。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「武器」不是本句目標詞在此語境中的意思。",
+          "after": "arm作武器義時常用複數arms；此處是椅子的扶手。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「桌面」不是本句目標詞在此語境中的意思。",
+          "after": "桌面是tabletop；此處of the chair指出是椅子的扶手。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L1-0044-S003-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L1-0044",
+        "formId": "CEEC108-L1-0044-F01",
+        "senseId": "CEEC108-L1-0044-S003",
+        "officialLevel": 1,
+        "cefr": "B2",
+        "questionText": "I placed my hand on the arm of the chair.",
+        "options": [
+          {
+            "key": "A",
+            "text": "手指",
+            "rationaleZh": "「手指」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "武器",
+            "rationaleZh": "「武器」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "扶手；(物體伸出的)臂",
+            "senseId": "CEEC108-L1-0044-S003",
+            "formId": "CEEC108-L1-0044-F01"
+          },
+          {
+            "key": "D",
+            "text": "桌面",
+            "rationaleZh": "「桌面」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "扶手；(物體伸出的)臂",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "扶手；(物體伸出的)臂"
+        ],
+        "translation": "我把手放在椅子的扶手上。",
+        "explanation": "arm of the chair是扶手；手指是身體部位。",
+        "partOfSpeech": "n.",
+        "dedupeGroup": "DG-CEEC108-L1-0044-S003-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L1-0044-S003-EX01",
+        "highlight": {
+          "text": "arm",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0044-S003",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0044-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0044",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0044-S003-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0492-S002-PY01",
+      "batchId": "QB-L1-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "013dbb483de89033d1e7fd697df5b06f43d474cff8f188a69ef1d85cf654c97f",
+      "sha256After": "7421cdbfd41c9cc59be37421fd07bb6f7161a4528d1a04099f1bec23f7b27849",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「明亮的」不是本句目標詞在此語境中的意思。",
+          "after": "light可指明亮，但for a child to carry描述搬運難度，重點是重量。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「深色的」不是本句目標詞在此語境中的意思。",
+          "after": "深色的為dark，與孩童能否搬動袋子無關。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「沉重的」不是本句目標詞在此語境中的意思。",
+          "after": "沉重的為heavy，與孩童能輕易搬動的語境相反。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L1-0492-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L1-0492",
+        "formId": "CEEC108-L1-0492-F01",
+        "senseId": "CEEC108-L1-0492-S002",
+        "officialLevel": 1,
+        "cefr": "A2",
+        "questionText": "This bag is light enough for a child to carry.",
+        "options": [
+          {
+            "key": "A",
+            "text": "明亮的",
+            "rationaleZh": "「明亮的」不是本句目標詞在此語境中的意思。",
+            "senseId": "CEEC108-L1-0492-S004",
+            "formId": "CEEC108-L1-0492-F01"
+          },
+          {
+            "key": "B",
+            "text": "深色的",
+            "rationaleZh": "「深色的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "沉重的",
+            "rationaleZh": "「沉重的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "輕的；重量小的",
+            "senseId": "CEEC108-L1-0492-S002",
+            "formId": "CEEC108-L1-0492-F01"
+          }
+        ],
+        "correctAnswer": "輕的；重量小的",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "輕的；重量小的"
+        ],
+        "translation": "這個袋子很輕，小孩也提得動。",
+        "explanation": "for a child to carry指重量輕，沉重為相反義。",
+        "partOfSpeech": "adj.",
+        "dedupeGroup": "DG-CEEC108-L1-0492-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L1-0492-S002-EX01",
+        "highlight": {
+          "text": "light",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L1-0492-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0492-F01",
+            "revision": 0,
+            "role": "distractor"
+          },
+          {
+            "id": "CEEC108-L1-0492",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L1-0492-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          },
+          {
+            "id": "CEEC108-L1-0492-S004",
+            "revision": 0,
+            "role": "distractor"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S002-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "6ce0d52c948adad6e3cdfbfad89ec844c0f85f034c171d73f6a6a7182f2b32ce",
+      "sha256After": "79e1cd1e11c2c6fb75c2157869bca698a8c1ce31972a8380ceca0f637c71cba2",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「否認」不是本句目標詞在此語境中的意思。",
+          "after": "admit可指承認，但否認是deny；此處為be admitted to場所。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「禁止進入」不是本句目標詞在此語境中的意思。",
+          "after": "只有持有效票的學生獲准入場，並非遭禁止。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「離開」不是本句目標詞在此語境中的意思。",
+          "after": "離開場所為leave；此處to the concert hall表示入場。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0011-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0011",
+        "formId": "CEEC108-L2-0011-F01",
+        "senseId": "CEEC108-L2-0011-S002",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "Only students with valid tickets were admitted to the concert hall.",
+        "options": [
+          {
+            "key": "A",
+            "text": "否認",
+            "rationaleZh": "「否認」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "准許進入；錄取",
+            "senseId": "CEEC108-L2-0011-S002",
+            "formId": "CEEC108-L2-0011-F01"
+          },
+          {
+            "key": "C",
+            "text": "禁止進入",
+            "rationaleZh": "「禁止進入」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "離開",
+            "rationaleZh": "「離開」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "准許進入；錄取",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "准許進入；錄取"
+        ],
+        "translation": "只有持有效票券的學生獲准進入音樂廳。",
+        "explanation": "Only students with valid tickets were admitted指獲准進入；禁止進入為反義。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0011-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0011-S002-EX01",
+        "highlight": {
+          "text": "admitted",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0011-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0011-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0011",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0011-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S002-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "c79ad655fb12aecae4704f770b0cf8a0f2b028bb59bf5aa8dda58ed4e12ac2ed",
+      "sha256After": "c242301f2190b66d440710596b568fe15089816decea10e5ef1506d18e749bbd",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「感染疾病」不是本句目標詞在此語境中的意思。",
+          "after": "感染疾病通常涉及病原或疾病；電影結局及deeply指情緒受到影響。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「假裝」不是本句目標詞在此語境中的意思。",
+          "after": "affect可指假裝某種態度，但電影結局使觀眾受到情感影響，不是裝出表情。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「測量」不是本句目標詞在此語境中的意思。",
+          "after": "測量為measure；電影結局並未量測觀眾。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0016-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0016",
+        "formId": "CEEC108-L2-0016-F01",
+        "senseId": "CEEC108-L2-0016-S002",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "The ending of the film deeply affected everyone in the room.",
+        "options": [
+          {
+            "key": "A",
+            "text": "感染疾病",
+            "rationaleZh": "「感染疾病」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "假裝",
+            "rationaleZh": "「假裝」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "使感動；使情緒受到影響",
+            "senseId": "CEEC108-L2-0016-S002",
+            "formId": "CEEC108-L2-0016-F01"
+          },
+          {
+            "key": "D",
+            "text": "測量",
+            "rationaleZh": "「測量」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "使感動；使情緒受到影響",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "使感動；使情緒受到影響"
+        ],
+        "translation": "電影的結局深深打動了房間裡的每個人。",
+        "explanation": "ending of the film及deeply指情緒影響，不是疾病。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0016-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0016-S002-EX01",
+        "highlight": {
+          "text": "affected",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0016-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0016-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0016",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0016-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S002-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "7aaa7204a077b87329b3e7c68cd664ab590a9e0711ba90153ddf2ea0930fc5f0",
+      "sha256After": "cfb89dfd62834f3bb99c6dc14da669e2a4d5fc399ee6691a5e4a4ad0462eaf7c",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「申請」不是本句目標詞在此語境中的意思。",
+          "after": "申請常用apply for；brush及paint指出是將漆塗到木盒上。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「適用」不是本句目標詞在此語境中的意思。",
+          "after": "適用常用apply to某人或規則適用對象；此處apply的直接受詞是paint。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「收集」不是本句目標詞在此語境中的意思。",
+          "after": "收集為collect；使用刷子將漆均勻塗在木盒上並非收集。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0041-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0041",
+        "formId": "CEEC108-L2-0041-F01",
+        "senseId": "CEEC108-L2-0041-S002",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "Use a small brush to apply the paint evenly to the wooden box.",
+        "options": [
+          {
+            "key": "A",
+            "text": "申請",
+            "rationaleZh": "「申請」不是本句目標詞在此語境中的意思。",
+            "senseId": "CEEC108-L2-0041-S001",
+            "formId": "CEEC108-L2-0041-F01"
+          },
+          {
+            "key": "B",
+            "text": "適用",
+            "rationaleZh": "「適用」不是本句目標詞在此語境中的意思。",
+            "senseId": "CEEC108-L2-0041-S004",
+            "formId": "CEEC108-L2-0041-F01"
+          },
+          {
+            "key": "C",
+            "text": "收集",
+            "rationaleZh": "「收集」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "塗抹；敷用",
+            "senseId": "CEEC108-L2-0041-S002",
+            "formId": "CEEC108-L2-0041-F01"
+          }
+        ],
+        "correctAnswer": "塗抹；敷用",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "塗抹；敷用"
+        ],
+        "translation": "用小刷子將油漆均勻塗在木盒上。",
+        "explanation": "paint evenly to the wooden box指塗抹；規則才適用。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0041-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0041-S002-EX01",
+        "highlight": {
+          "text": "apply",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0041-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0041-F01",
+            "revision": 0,
+            "role": "distractor"
+          },
+          {
+            "id": "CEEC108-L2-0041",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0041-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          },
+          {
+            "id": "CEEC108-L2-0041-S001",
+            "revision": 1,
+            "role": "distractor"
+          },
+          {
+            "id": "CEEC108-L2-0041-S004",
+            "revision": 1,
+            "role": "distractor"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S004-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "d8ad21b64263c6dbebd5928e4681a17e27efab59212c19012ca585307cbbb45a",
+      "sha256After": "229646e86e1dd95b0496959c995c1d1b9d170c014725cb791089abd1b6a0936c",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「接近地點」不是本句目標詞在此語境中的意思。",
+          "after": "接近某地點是approach的一種用法，但此處about teaching a class表示與藝術家商談。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「延後會議」不是本句目標詞在此語境中的意思。",
+          "after": "延後會議是postpone a meeting；句中沒有改期。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「拒絕建議」不是本句目標詞在此語境中的意思。",
+          "after": "拒絕建議是reject a suggestion；主動接洽藝術家不表示拒絕。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0043-S004-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0043",
+        "formId": "CEEC108-L2-0043-F01",
+        "senseId": "CEEC108-L2-0043-S004",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "The club president approached a local artist about teaching a weekend class.",
+        "options": [
+          {
+            "key": "A",
+            "text": "接近地點",
+            "rationaleZh": "「接近地點」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "接洽；找某人商談",
+            "senseId": "CEEC108-L2-0043-S004",
+            "formId": "CEEC108-L2-0043-F01"
+          },
+          {
+            "key": "C",
+            "text": "延後會議",
+            "rationaleZh": "「延後會議」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "拒絕建議",
+            "rationaleZh": "「拒絕建議」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "接洽；找某人商談",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "接洽；找某人商談"
+        ],
+        "translation": "社長找一位當地藝術家商談週末授課的事。",
+        "explanation": "about teaching a weekend class指接洽人商談，不是靠近地點。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0043-S004-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0043-S004-EX01",
+        "highlight": {
+          "text": "approached",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0043-S004",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0043-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0043",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0043-S004-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S005-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "ee5705915269d346bedb2fd045df4b715fc3b97b03cf9d07a07ea3c606ca252b",
+      "sha256After": "9f01c5deffc93a06f56c2e5d1fbd8feaf9d7248dabf43e0a7a991892c42756f3",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「爭吵」不是本句目標詞在此語境中的意思。",
+          "after": "argument可表示爭吵，但argument for the plan及that子句指出支持計畫的理由。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「結論」不是本句目標詞在此語境中的意思。",
+          "after": "結論通常為conclusion；省錢是支持計畫的論據，而非討論的最終結果。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「證據不足」不是本句目標詞在此語境中的意思。",
+          "after": "證據不足是lack of evidence；句中提出的是省錢這項理由。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0044-S005-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0044",
+        "formId": "CEEC108-L2-0044-F02",
+        "senseId": "CEEC108-L2-0044-S005",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "Her strongest argument for the plan was that it would save money.",
+        "options": [
+          {
+            "key": "A",
+            "text": "爭吵",
+            "rationaleZh": "「爭吵」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "結論",
+            "rationaleZh": "「結論」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "論點；理由",
+            "senseId": "CEEC108-L2-0044-S005",
+            "formId": "CEEC108-L2-0044-F02"
+          },
+          {
+            "key": "D",
+            "text": "證據不足",
+            "rationaleZh": "「證據不足」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "論點；理由",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "論點；理由"
+        ],
+        "translation": "她支持這項計畫最有力的論點是它能省錢。",
+        "explanation": "argument for the plan是支持方案的理由；that子句給出理由而非結論。",
+        "partOfSpeech": "n.",
+        "dedupeGroup": "DG-CEEC108-L2-0044-S005-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0044-S005-EX01",
+        "highlight": {
+          "text": "argument",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0044-S005",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0044-F02",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0044",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0044-S005-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S005-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "option-and-rationale",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "選項可能有語意歧義；同步更新個別解析",
+      "sha256Before": "c9949017440b1090ac33bf1ac0c7edd96a84f19b5d94a03c3633b65d93f5b584",
+      "sha256After": "862d3136dc2a992060ff644747517db6eb1838e643f24ff68bc36b7bf89bfe32",
+      "edits": [
+        {
+          "key": "A",
+          "field": "text",
+          "before": "使焦慮",
+          "after": "確認；證實"
+        },
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「使焦慮」不是本句目標詞在此語境中的意思。",
+          "after": "確認、證實通常為confirm；公告涉及計畫參與者，不是證實某項事實。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「關懷」不是本句目標詞在此語境中的意思。",
+          "after": "關懷通常用care about；公告與哪些學生有關，不表示關懷他們。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「安慰」不是本句目標詞在此語境中的意思。",
+          "after": "安慰為comfort；句中沒有提到情緒安撫。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0184-S005-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0184",
+        "formId": "CEEC108-L2-0184-F01",
+        "senseId": "CEEC108-L2-0184-S005",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "This notice concerns all students who plan to join the summer program.",
+        "options": [
+          {
+            "key": "A",
+            "text": "使焦慮",
+            "rationaleZh": "「使焦慮」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "涉及；與……有關",
+            "senseId": "CEEC108-L2-0184-S005",
+            "formId": "CEEC108-L2-0184-F01"
+          },
+          {
+            "key": "C",
+            "text": "關懷",
+            "rationaleZh": "「關懷」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "安慰",
+            "rationaleZh": "「安慰」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "涉及；與……有關",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "涉及；與……有關"
+        ],
+        "translation": "這份公告涉及所有打算參加暑期計畫的學生。",
+        "explanation": "notice concerns all students指與學生有關，不是情感關懷。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0184-S005-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0184-S005-EX01",
+        "highlight": {
+          "text": "concerns",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0184-S005",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0184-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0184",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0184-S005-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S002-PY01",
+      "batchId": "QB-L2-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "d73befbece6ed445a157574d8ab3a23a33082a940d73612c87bd60d0fccef95b",
+      "sha256After": "18e94262cb768ff42585ab6a2db7826cc6f0564296be66bf228a96f10b04fb3d",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「感染」不是本句目標詞在此語境中的意思。",
+          "after": "contract可指罹患疾病，但直接受詞是a local company，後面接to repair the roof，並非疾病。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「使收縮」不是本句目標詞在此語境中的意思。",
+          "after": "contract可指收縮，但委託公司修屋頂不涉及體積變小。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「取消契約」不是本句目標詞在此語境中的意思。",
+          "after": "取消契約通常為cancel a contract；學校是在委託公司施工。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L2-0196-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L2-0196",
+        "formId": "CEEC108-L2-0196-F01",
+        "senseId": "CEEC108-L2-0196-S002",
+        "officialLevel": 2,
+        "cefr": "B1",
+        "questionText": "The school contracted a local company to repair the roof before winter.",
+        "options": [
+          {
+            "key": "A",
+            "text": "感染",
+            "rationaleZh": "「感染」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "使收縮",
+            "rationaleZh": "「使收縮」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "訂約；委託",
+            "senseId": "CEEC108-L2-0196-S002",
+            "formId": "CEEC108-L2-0196-F01"
+          },
+          {
+            "key": "D",
+            "text": "取消契約",
+            "rationaleZh": "「取消契約」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "訂約；委託",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "訂約；委託"
+        ],
+        "translation": "學校委託一家當地公司在冬季前修理屋頂。",
+        "explanation": "contracted a company to repair明示委託修理；取消契約相反。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L2-0196-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L2-0196-S002-EX01",
+        "highlight": {
+          "text": "contracted",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L2-0196-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0196-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0196",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L2-0196-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0014-S001-CC01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "fee579ce5573baf2fe7b2ed3d93d82f99033c502950e5389f741289344324235",
+      "sha256After": "9b6ff00a4d8c6a807a53f3675707d4fa362c391d8944757079e1986cb803ea21",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "refuse不符合本句「負擔得起(金錢或時間)」的語意或搭配。",
+          "after": "refuse表示拒絕；even though指出有需求卻無力購買，而非不肯購買。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "hesitate不符合本句「負擔得起(金錢或時間)」的語意或搭配。",
+          "after": "hesitate表示猶豫；句中重點是購買能力不足，不是遲疑。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "pretend不符合本句「負擔得起(金錢或時間)」的語意或搭配。",
+          "after": "pretend表示假裝；句中沒有假裝購買的語境。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0014-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L3-0014",
+        "formId": "CEEC108-L3-0014-F01",
+        "senseId": "CEEC108-L3-0014-S001",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "Some families cannot _____ to buy new computers, even though their children need them for schoolwork.",
+        "options": [
+          {
+            "key": "A",
+            "text": "refuse",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "refuse不符合本句「負擔得起(金錢或時間)」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "afford",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L3-0014-S001",
+            "formId": "CEEC108-L3-0014-F01"
+          },
+          {
+            "key": "C",
+            "text": "hesitate",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "hesitate不符合本句「負擔得起(金錢或時間)」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "pretend",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "pretend不符合本句「負擔得起(金錢或時間)」的語意或搭配。"
+          }
+        ],
+        "correctAnswer": "afford",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "afford"
+        ],
+        "translation": "有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+        "explanation": "afford在此表示「負擔得起(金錢或時間)」。完整句意：有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L3-0014-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "exampleId": "CEEC108-L3-0014-S001-EX01",
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0014-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0014-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0014",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0014-S001-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0040-S001-CC01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "502785c67b8bf792418bd86ed92868a8bee7178ba72c81105fac90d5a7125794",
+      "sha256After": "1546e094f1fdd37ab5250f7637d8b3206b8ec1a54b7a6f8c391e0cb4300fb57c",
+      "edits": [
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "prove不符合本句「假定；以為」的語意或搭配。",
+          "after": "prove表示證明，需要證據；句中指出資訊不足，不應先假定人人能上網。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "verify不符合本句「假定；以為」的語意或搭配。",
+          "after": "verify表示查證；資訊不足時查證是合理行為，與unwise所指的無根據假設不同。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "demonstrate不符合本句「假定；以為」的語意或搭配。",
+          "after": "demonstrate表示證明或展示；沒有足夠資料時不能據此證明人人能上網。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0040-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L3-0040",
+        "formId": "CEEC108-L3-0040-F01",
+        "senseId": "CEEC108-L3-0040-S001",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "We lack reliable information about students' internet access, so it would be unwise to _____ that everyone can study online.",
+        "options": [
+          {
+            "key": "A",
+            "text": "assume",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L3-0040-S001",
+            "formId": "CEEC108-L3-0040-F01"
+          },
+          {
+            "key": "B",
+            "text": "prove",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "prove不符合本句「假定；以為」的語意或搭配。"
+          },
+          {
+            "key": "C",
+            "text": "verify",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "verify不符合本句「假定；以為」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "demonstrate",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "demonstrate不符合本句「假定；以為」的語意或搭配。"
+          }
+        ],
+        "correctAnswer": "assume",
+        "correctOptionKey": "A",
+        "acceptedAnswers": [
+          "assume"
+        ],
+        "translation": "我們缺乏學生網路使用的可靠資訊，因此假定所有人都能線上學習並不明智。",
+        "explanation": "assume在此表示「假定；以為」。完整句意：我們缺乏學生網路使用的可靠資訊，因此假定所有人都能線上學習並不明智。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L3-0040-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0040-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0040-S002-RS01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "31ef3fabe2a3650ed5b70850f5590d5c89b08a238f62718a9e196ba980fc84da",
+      "sha256After": "29a10d0cd4e4401e7865922a10ae26f4e79dd3d449b1ad5301bc240b734336e4",
+      "edits": [
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「假定」不是本句目標詞在此語境中的意思。",
+          "after": "assume可指假定，但assume responsibility是承擔責任，不是假定某事為真。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「裝出表情」不是本句目標詞在此語境中的意思。",
+          "after": "assume an expression可指裝出表情；此處受詞為responsibility。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「拒絕承擔」不是本句目標詞在此語境中的意思。",
+          "after": "拒絕承擔與agreed to assume responsibility的語意相反。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0040-S002-RS01",
+        "questionType": "rare-sense",
+        "entryId": "CEEC108-L3-0040",
+        "formId": "CEEC108-L3-0040-F01",
+        "senseId": "CEEC108-L3-0040-S002",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "When the club leader moved away, her closest friend agreed to assume responsibility for the remaining activities.",
+        "options": [
+          {
+            "key": "A",
+            "text": "承擔；接任(責任、職務)",
+            "senseId": "CEEC108-L3-0040-S002",
+            "formId": "CEEC108-L3-0040-F01"
+          },
+          {
+            "key": "B",
+            "text": "假定",
+            "rationaleZh": "「假定」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "裝出表情",
+            "rationaleZh": "「裝出表情」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "拒絕承擔",
+            "rationaleZh": "「拒絕承擔」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "承擔；接任(責任、職務)",
+        "correctOptionKey": "A",
+        "acceptedAnswers": [
+          "承擔；接任(責任、職務)"
+        ],
+        "translation": "社團負責人搬走後，她最親近的朋友同意承擔剩餘活動的責任。",
+        "explanation": "agreed to assume responsibility指接下責任；拒絕承擔相反。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L3-0040-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0040-S002-EX01",
+        "highlight": {
+          "text": "assume",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0040-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0040-S004-RS01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "e7b5828d172445d8c30eaf00f810500be5a7bd4a29523da565bf8584f3dd148f",
+      "sha256After": "dee83ca2a7e68ebbe91aa4023cce5a2a650e917188a3bc2b03e3045a57d1171c",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「假定」不是本句目標詞在此語境中的意思。",
+          "after": "assume可指假定，但直接受詞是a cheerful expression，表示裝出愉快表情。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「接任職務」不是本句目標詞在此語境中的意思。",
+          "after": "assume office可指就任；此處沒有職務交接。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「改變形狀」不是本句目標詞在此語境中的意思。",
+          "after": "assume a shape可指呈現某形狀；此處是臉部表情。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0040-S004-RS01",
+        "questionType": "rare-sense",
+        "entryId": "CEEC108-L3-0040",
+        "formId": "CEEC108-L3-0040-F01",
+        "senseId": "CEEC108-L3-0040-S004",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "Not wanting to worry the younger children, she assumed a cheerful expression and continued telling the story.",
+        "options": [
+          {
+            "key": "A",
+            "text": "假定",
+            "rationaleZh": "「假定」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "裝出；假裝具有(表情、身分)",
+            "senseId": "CEEC108-L3-0040-S004",
+            "formId": "CEEC108-L3-0040-F01"
+          },
+          {
+            "key": "C",
+            "text": "接任職務",
+            "rationaleZh": "「接任職務」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "改變形狀",
+            "rationaleZh": "「改變形狀」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "裝出；假裝具有(表情、身分)",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "裝出；假裝具有(表情、身分)"
+        ],
+        "translation": "她不想讓年幼的孩子擔心，於是裝出愉快的表情，繼續說故事。",
+        "explanation": "cheerful expression與not wanting to worry指裝出表情，不是假定。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L3-0040-S004-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0040-S004-EX01",
+        "highlight": {
+          "text": "assumed",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0040-S004",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0040-S004-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0100-S003-RS01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "6f86e5e6ab5551f817bd2b94f28ead53a9441d71db723b5637ebeb86d4f8d8ef",
+      "sha256After": "7735a0f0759edfde0b08f7072f1ae7699cb381b34d4b10e5b30675d743e81f3a",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「接收廣播」不是本句目標詞在此語境中的意思。",
+          "after": "接收廣播是receive a broadcast；此處broadcast是將計畫傳給全班。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「保密」不是本句目標詞在此語境中的意思。",
+          "after": "保密是keep confidential，恰與broadcast my plans相反。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「取消計畫」不是本句目標詞在此語境中的意思。",
+          "after": "取消計畫是cancel plans；說話者尚未作決定，只要求暫勿對外宣揚。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0100-S003-RS01",
+        "questionType": "rare-sense",
+        "entryId": "CEEC108-L3-0100",
+        "formId": "CEEC108-L3-0100-F01",
+        "senseId": "CEEC108-L3-0100-S003",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "Please do not broadcast my plans to the whole class until I have made a final decision.",
+        "options": [
+          {
+            "key": "A",
+            "text": "接收廣播",
+            "rationaleZh": "「接收廣播」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "保密",
+            "rationaleZh": "「保密」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "四處宣揚；廣為散布(消息)",
+            "senseId": "CEEC108-L3-0100-S003",
+            "formId": "CEEC108-L3-0100-F01"
+          },
+          {
+            "key": "D",
+            "text": "取消計畫",
+            "rationaleZh": "「取消計畫」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "四處宣揚；廣為散布(消息)",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "四處宣揚；廣為散布(消息)"
+        ],
+        "translation": "在我做出最後決定之前，請不要把我的計畫告訴全班。",
+        "explanation": "broadcast my plans to the whole class指傳播消息，不是接收。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L3-0100-S003-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0100-S003-EX01",
+        "highlight": {
+          "text": "broadcast",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0100-S003",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0100-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0100",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0100-S003-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0009-S002-PY01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "5fab5af80d08154f623f4adf64f2f30d1cabffaffc0b76948e71b0ad39a769a1",
+      "sha256After": "1c739e1b4355b0b90a7605c26854f2714c777a4ff01f9c561f2a4195db36822e",
+      "edits": [
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「獲得有利條件」不是本句目標詞在此語境中的意思。",
+          "after": "take advantage of也可指善用機會，但受詞是太善良而不懂拒絕的人，指占便宜。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「支持他人」不是本句目標詞在此語境中的意思。",
+          "after": "支持他人是support others；此處利用對方不易拒絕的特質。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「公平對待他人」不是本句目標詞在此語境中的意思。",
+          "after": "公平對待為treat fairly；利用他人的善良與公平對待相反。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0009-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L3-0009",
+        "formId": "CEEC108-L3-0009-F01",
+        "senseId": "CEEC108-L3-0009-S002",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "Some people take advantage of others who are too kind to say no when asked for help.",
+        "options": [
+          {
+            "key": "A",
+            "text": "利用；占便宜(固定用法)",
+            "senseId": "CEEC108-L3-0009-S002",
+            "formId": "CEEC108-L3-0009-F01"
+          },
+          {
+            "key": "B",
+            "text": "獲得有利條件",
+            "rationaleZh": "「獲得有利條件」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "支持他人",
+            "rationaleZh": "「支持他人」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "公平對待他人",
+            "rationaleZh": "「公平對待他人」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "利用；占便宜(固定用法)",
+        "correctOptionKey": "A",
+        "acceptedAnswers": [
+          "利用；占便宜(固定用法)"
+        ],
+        "translation": "有些人會利用那些太善良、在被請求幫忙時不忍拒絕的人。",
+        "explanation": "too kind to say no指利用他人善良，不只是取得有利條件。",
+        "partOfSpeech": "n.",
+        "dedupeGroup": "DG-CEEC108-L3-0009-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0009-S002-EX01",
+        "highlight": {
+          "text": "advantage",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0009-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0009-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0009",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0009-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0131-S003-PY01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "f6184a250bf20dd582befed7a85953e958181d7e30a730fcbda33c6e1703ff98",
+      "sha256After": "ab1e6bfbe44a499938fcd3f23d045d8d83c03efbe020d2c9d747941c22fd3f12",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「正式的」不是本句目標詞在此語境中的意思。",
+          "after": "formal指正式場合或形式；此處修飾工作，重點是只在缺人時受聘。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「永久的」不是本句目標詞在此語境中的意思。",
+          "after": "permanent表示長期固定的，與whenever extra workers were needed不符。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「全職固定的」不是本句目標詞在此語境中的意思。",
+          "after": "固定全職工作具有較穩定的時數或安排，與臨時補人力的語境不符。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0131-S003-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L3-0131",
+        "formId": "CEEC108-L3-0131-F01",
+        "senseId": "CEEC108-L3-0131-S003",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "Several college students took casual jobs during the summer, helping at local events whenever extra workers were needed.",
+        "options": [
+          {
+            "key": "A",
+            "text": "正式的",
+            "rationaleZh": "「正式的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "臨時的；不固定的(工作)",
+            "senseId": "CEEC108-L3-0131-S003",
+            "formId": "CEEC108-L3-0131-F01"
+          },
+          {
+            "key": "C",
+            "text": "永久的",
+            "rationaleZh": "「永久的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "全職固定的",
+            "rationaleZh": "「全職固定的」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "臨時的；不固定的(工作)",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "臨時的；不固定的(工作)"
+        ],
+        "translation": "幾位大學生在暑假從事臨時工作，每當地方活動需要額外人手時便去幫忙。",
+        "explanation": "whenever extra workers were needed指按需臨時工作；全職固定相反。",
+        "partOfSpeech": "adj.",
+        "dedupeGroup": "DG-CEEC108-L3-0131-S003-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0131-S003-EX01",
+        "highlight": {
+          "text": "casual",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0131-S003",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0131-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0131",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0131-S003-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0175-S002-PY01",
+      "batchId": "QB-L3-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "e37fbdc02007dfbe4dbe31c46c68106e80611bb46d9f026a321e5f68d8fb9170",
+      "sha256After": "1f3b918602e4a81e7ee55444b16b12e442e2fb8fb435a0cc9752579c17546ca0",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「合作」不是本句目標詞在此語境中的意思。",
+          "after": "合作是cooperate with；句中將照片與山景的美感作比較，並非合作。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「參賽」不是本句目標詞在此語境中的意思。",
+          "after": "compete可指參賽，但照片與實際山景之間沒有比賽，此處為比得上。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「退出比賽」不是本句目標詞在此語境中的意思。",
+          "after": "退出比賽是withdraw from a competition；句中沒有參賽者退出。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L3-0175-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L3-0175",
+        "formId": "CEEC108-L3-0175-F01",
+        "senseId": "CEEC108-L3-0175-S002",
+        "officialLevel": 3,
+        "cefr": "B1",
+        "questionText": "No picture on a screen can compete with the beauty of the mountains seen from the top.",
+        "options": [
+          {
+            "key": "A",
+            "text": "合作",
+            "rationaleZh": "「合作」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "參賽",
+            "rationaleZh": "「參賽」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "退出比賽",
+            "rationaleZh": "「退出比賽」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "相比；比得上(常用於否定)",
+            "senseId": "CEEC108-L3-0175-S002",
+            "formId": "CEEC108-L3-0175-F01"
+          }
+        ],
+        "correctAnswer": "相比；比得上(常用於否定)",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "相比；比得上(常用於否定)"
+        ],
+        "translation": "螢幕上的任何照片都比不上從山頂看出去的群山之美。",
+        "explanation": "compete with the beauty在否定句中表示比得上，不是退出比賽。",
+        "partOfSpeech": "vi.",
+        "dedupeGroup": "DG-CEEC108-L3-0175-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L3-0175-S002-EX01",
+        "highlight": {
+          "text": "compete",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L3-0175-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0175-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0175",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L3-0175-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S001-CC01",
+      "batchId": "QB-L4-000",
+      "changeType": "option-and-rationale",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "選項可能有語意歧義；同步更新個別解析",
+      "sha256Before": "7a0cee7a9df95466a52eb4dfb3b85e12007266ff183a642fee4c2706c5c062ea",
+      "sha256After": "569963dbd65258c6cffcd0e7af8fc8290bc6f7ea7a7998ea065caa939559dee6",
+      "edits": [
+        {
+          "key": "A",
+          "field": "text",
+          "before": "delay",
+          "after": "pursue"
+        },
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "delay不符合本句「放棄(計畫、希望等)」的語意或搭配。",
+          "after": "pursue表示追求或持續執行；後文指出團隊仍朝同一目標努力，拒絕追求並非此處要表達的堅持。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "announce不符合本句「放棄(計畫、希望等)」的語意或搭配。",
+          "after": "announce表示宣布；句中沒有提到對外公開計畫。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "describe不符合本句「放棄(計畫、希望等)」的語意或搭配。",
+          "after": "describe表示描述；句中重點是遭遇挫折仍不放棄，而非描述計畫。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L4-0001-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L4-0001",
+        "formId": "CEEC108-L4-0001-F01",
+        "senseId": "CEEC108-L4-0001-S001",
+        "officialLevel": 4,
+        "cefr": "B2",
+        "questionText": "Despite repeated setbacks, the group refused to _____ its plan and continued working toward the very same goal.",
+        "options": [
+          {
+            "key": "A",
+            "text": "delay",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "delay不符合本句「放棄(計畫、希望等)」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "announce",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "announce不符合本句「放棄(計畫、希望等)」的語意或搭配。"
+          },
+          {
+            "key": "C",
+            "text": "describe",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "describe不符合本句「放棄(計畫、希望等)」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "abandon",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L4-0001-S001",
+            "formId": "CEEC108-L4-0001-F01"
+          }
+        ],
+        "correctAnswer": "abandon",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "abandon"
+        ],
+        "translation": "儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
+        "explanation": "abandon在此表示「放棄(計畫、希望等)」。完整句意：儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L4-0001-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L4-0001-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0001-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0001",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0069-S001-CC01",
+      "batchId": "QB-L4-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "c4ea709e2b3fb8409773cbbad278a1bef49b4aebcba996cdacef94c3473cea4c",
+      "sha256After": "c0b34692aa646d7ee3a671dfbb22280f7a4e837155f034105d62df52c12eed8e",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "warned不符合本句「向……保證；使……安心」的語意或搭配。",
+          "after": "warned表示警告，通常指出危險；此處說明路線安全，目的是讓遊客安心。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "questioned不符合本句「向……保證；使……安心」的語意或搭配。",
+          "after": "questioned表示詢問或質疑；導遊告知路線已檢查，而非向遊客提問。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "criticized不符合本句「向……保證；使……安心」的語意或搭配。",
+          "after": "criticized表示批評；句中是提供安全保證，而非指責遊客。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L4-0069-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L4-0069",
+        "formId": "CEEC108-L4-0069-F01",
+        "senseId": "CEEC108-L4-0069-S001",
+        "officialLevel": 4,
+        "cefr": "B2",
+        "questionText": "The guide _____ the nervous visitors that the route was safe, explaining that it had been inspected earlier that day.",
+        "options": [
+          {
+            "key": "A",
+            "text": "warned",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "warned不符合本句「向……保證；使……安心」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "assured",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L4-0069-S001",
+            "formId": "CEEC108-L4-0069-F01"
+          },
+          {
+            "key": "C",
+            "text": "questioned",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "questioned不符合本句「向……保證；使……安心」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "criticized",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "criticized不符合本句「向……保證；使……安心」的語意或搭配。"
+          }
+        ],
+        "correctAnswer": "assured",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "assured"
+        ],
+        "translation": "嚮導向緊張的遊客保證路線安全，並說當天稍早已檢查過。",
+        "explanation": "assured在此表示「向……保證；使……安心」。完整句意：嚮導向緊張的遊客保證路線安全，並說當天稍早已檢查過。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L4-0069-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L4-0069-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0069-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0069",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0001-S003-RS01",
+      "batchId": "QB-L4-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "98b95e7121a3c91cb3620f6ab6fec5dc1da2000b82f449c5a6f81dd8ff32bd48",
+      "sha256After": "fa4baf3882d8138b0e43301db7b501276aadca2dc1f506ebb05f68b7f1fa9c1e",
+      "edits": [
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「放棄計畫」不是本句目標詞在此語境中的意思。",
+          "after": "放棄計畫為abandon a plan；with abandon描述跳舞時無拘無束的方式。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「遺棄物品」不是本句目標詞在此語境中的意思。",
+          "after": "遺棄物品是abandon possessions等動詞用法；此處with abandon為名詞片語。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「嚴格自律」不是本句目標詞在此語境中的意思。",
+          "after": "嚴格自律與enjoying their freedom所呈現的放鬆自在相反。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L4-0001-S003-RS01",
+        "questionType": "rare-sense",
+        "entryId": "CEEC108-L4-0001",
+        "formId": "CEEC108-L4-0001-F01",
+        "senseId": "CEEC108-L4-0001-S003",
+        "officialLevel": 4,
+        "cefr": "B2",
+        "questionText": "Once the final exams were over, the students danced with abandon at the school festival, enjoying their freedom.",
+        "options": [
+          {
+            "key": "A",
+            "text": "無拘束；放縱(固定用法)",
+            "senseId": "CEEC108-L4-0001-S003",
+            "formId": "CEEC108-L4-0001-F01"
+          },
+          {
+            "key": "B",
+            "text": "放棄計畫",
+            "rationaleZh": "「放棄計畫」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "遺棄物品",
+            "rationaleZh": "「遺棄物品」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "嚴格自律",
+            "rationaleZh": "「嚴格自律」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "無拘束；放縱(固定用法)",
+        "correctOptionKey": "A",
+        "acceptedAnswers": [
+          "無拘束；放縱(固定用法)"
+        ],
+        "translation": "期末考結束後，學生在校慶活動中盡情跳舞，享受自由。",
+        "explanation": "danced with abandon固定搭配，指無拘束地跳舞。",
+        "partOfSpeech": "n.",
+        "dedupeGroup": "DG-CEEC108-L4-0001-S003-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L4-0001-S003-EX01",
+        "highlight": {
+          "text": "abandon",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L4-0001-S003",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0001-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L4-0001-S003-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0069-S001-CC01",
+      "batchId": "QB-L5-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "c712aac4d3d016aa3e24eb9eeeefe6192fdeb6431aef21896377eceae055d489",
+      "sha256After": "fba867c81017dcfa102acab4079a2c37b5ceaac8afcf09bceda5dd47446b11d8",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "compare不符合本句「將……歸因於……」的語意或搭配。",
+          "after": "compare表示比較；後文指出其他因素也可能促成改善，重點是因果歸屬。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "contrast不符合本句「將……歸因於……」的語意或搭配。",
+          "after": "contrast表示對比，常用contrast A with B；此處不是比較改善與方法的差異。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "expose不符合本句「將……歸因於……」的語意或搭配。",
+          "after": "expose表示揭露或使暴露於；此處說明改善的原因，而非揭露或暴露。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L5-0069-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L5-0069",
+        "formId": "CEEC108-L5-0069-F01",
+        "senseId": "CEEC108-L5-0069-S001",
+        "officialLevel": 5,
+        "cefr": "B2",
+        "questionText": "The researchers refused to _____ the improvement solely to the new method, since other changes might also have contributed to the positive outcome.",
+        "options": [
+          {
+            "key": "A",
+            "text": "compare",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "compare不符合本句「將……歸因於……」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "attribute",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L5-0069-S001",
+            "formId": "CEEC108-L5-0069-F01"
+          },
+          {
+            "key": "C",
+            "text": "contrast",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "contrast不符合本句「將……歸因於……」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "expose",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "expose不符合本句「將……歸因於……」的語意或搭配。"
+          }
+        ],
+        "correctAnswer": "attribute",
+        "correctOptionKey": "B",
+        "acceptedAnswers": [
+          "attribute"
+        ],
+        "translation": "研究人員拒絕僅將進步歸因於新方法，因為其他改變也可能促成正面結果。",
+        "explanation": "attribute在此表示「將……歸因於……」。完整句意：研究人員拒絕僅將進步歸因於新方法，因為其他改變也可能促成正面結果。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L5-0069-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L5-0069-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0069-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0069",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0004-S002-PY01",
+      "batchId": "QB-L5-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "f5336539024263db95d6593dbc5220aa347a4259ae65207465fbaa45eb29fdb4",
+      "sha256After": "7c2fb12b373fde7a3a8adc3f137dfd55cabe0628e1fda82044f86153db73bc1a",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「突然的」不是本句目標詞在此語境中的意思。",
+          "after": "abrupt可形容變化突然，但sounded abrupt on the phone描述說話口吻生硬。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「溫和的」不是本句目標詞在此語境中的意思。",
+          "after": "溫和的為gentle；句中解釋接待人員因忙碌而語氣唐突。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「客氣的」不是本句目標詞在此語境中的意思。",
+          "after": "客氣的為polite；abrupt描述簡短而可能令人感到無禮的語氣。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L5-0004-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L5-0004",
+        "formId": "CEEC108-L5-0004-F01",
+        "senseId": "CEEC108-L5-0004-S002",
+        "officialLevel": 5,
+        "cefr": "B2",
+        "questionText": "Although the receptionist sounded abrupt on the phone, her colleague explained that she had been dealing with a long line of impatient customers.",
+        "options": [
+          {
+            "key": "A",
+            "text": "突然的",
+            "rationaleZh": "「突然的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "溫和的",
+            "rationaleZh": "「溫和的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "唐突的；生硬無禮的",
+            "senseId": "CEEC108-L5-0004-S002",
+            "formId": "CEEC108-L5-0004-F01"
+          },
+          {
+            "key": "D",
+            "text": "客氣的",
+            "rationaleZh": "「客氣的」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "唐突的；生硬無禮的",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "唐突的；生硬無禮的"
+        ],
+        "translation": "雖然接待員在電話中語氣生硬，她的同事解釋，她當時正忙著應付排長隊而不耐煩的顧客。",
+        "explanation": "sounded abrupt on the phone與impatient customers指說話唐突，不是事情突然發生。",
+        "partOfSpeech": "adj.",
+        "dedupeGroup": "DG-CEEC108-L5-0004-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L5-0004-S002-EX01",
+        "highlight": {
+          "text": "abrupt",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L5-0004-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0004-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0004",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0004-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0057-S002-PY01",
+      "batchId": "QB-L5-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "c245687ded91144b07e7c9a60f77abc9b08c0990404fbbdf2e3e1b8a81cd28cf",
+      "sha256After": "4daec887c92b906e88d39fdadd154bc605d05afd0c4378dcf3eb6559d37f7320",
+      "edits": [
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「沉默的」不是本句目標詞在此語境中的意思。",
+          "after": "沉默的為silent；志工清楚地解釋了計畫內容。"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "「含糊不清的」不是本句目標詞在此語境中的意思。",
+          "after": "含糊不清的為unclear或inarticulate；everyone understood指出表達清楚。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「缺乏經驗的」不是本句目標詞在此語境中的意思。",
+          "after": "缺乏經驗是inexperienced，雖然句中提到經驗少，但articulate描述的是表達能力。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L5-0057-S002-PY01",
+        "questionType": "polysemy",
+        "entryId": "CEEC108-L5-0057",
+        "formId": "CEEC108-L5-0057-F01",
+        "senseId": "CEEC108-L5-0057-S002",
+        "officialLevel": 5,
+        "cefr": "B2",
+        "questionText": "Despite having little experience in public speaking, the articulate young volunteer explained the purpose of the project in a way that everyone understood.",
+        "options": [
+          {
+            "key": "A",
+            "text": "善於表達的；口齒清晰的",
+            "senseId": "CEEC108-L5-0057-S002",
+            "formId": "CEEC108-L5-0057-F01"
+          },
+          {
+            "key": "B",
+            "text": "沉默的",
+            "rationaleZh": "「沉默的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "含糊不清的",
+            "rationaleZh": "「含糊不清的」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "D",
+            "text": "缺乏經驗的",
+            "rationaleZh": "「缺乏經驗的」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "善於表達的；口齒清晰的",
+        "correctOptionKey": "A",
+        "acceptedAnswers": [
+          "善於表達的；口齒清晰的"
+        ],
+        "translation": "雖然缺乏公開演說經驗，這位善於表達的年輕志工仍以每個人都能理解的方式解釋計畫目的。",
+        "explanation": "explained ... everyone understood指清楚表達，含糊不清相反。",
+        "partOfSpeech": "adj.",
+        "dedupeGroup": "DG-CEEC108-L5-0057-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L5-0057-S002-EX01",
+        "highlight": {
+          "text": "articulate",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L5-0057-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0057-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0057",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L5-0057-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0033-S001-CC01",
+      "batchId": "QB-L6-000",
+      "changeType": "option-and-rationale",
+      "revisionFrom": 0,
+      "revisionTo": 1,
+      "sourceFrom": "authored",
+      "sourceTo": "revised",
+      "reason": "選項可能有語意歧義；同步更新個別解析",
+      "sha256Before": "333e0fcd5a41bdaed943068294f21b2a2f13f3f04a3e0c8fc0df48caee5c693b",
+      "sha256After": "291776b9da0024f346723cb993e74a6361512384b7b049cb498b7ed429310401",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "confuse不符合本句「使一致；使相符」的語意或搭配。",
+          "after": "confuse A with B表示把A誤認成B，無法確保測驗與學習目標相符。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "replace不符合本句「使一致；使相符」的語意或搭配。",
+          "after": "replace表示取代；學習目標不能直接取代測驗方式。"
+        },
+        {
+          "key": "C",
+          "field": "text",
+          "before": "contrast",
+          "after": "equate"
+        },
+        {
+          "key": "C",
+          "field": "rationaleZh",
+          "before": "contrast不符合本句「使一致；使相符」的語意或搭配。",
+          "after": "equate A with B表示將兩者視為等同；測驗方式與學習目標需相符，但不是同一事物。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L6-0033-S001-CC01",
+        "questionType": "cloze-choice",
+        "entryId": "CEEC108-L6-0033",
+        "formId": "CEEC108-L6-0033-F01",
+        "senseId": "CEEC108-L6-0033-S001",
+        "officialLevel": 6,
+        "cefr": "C1",
+        "questionText": "To ensure that assessments measure the intended skills, teachers must _____ their testing methods with clearly defined learning objectives.",
+        "options": [
+          {
+            "key": "A",
+            "text": "confuse",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "confuse不符合本句「使一致；使相符」的語意或搭配。"
+          },
+          {
+            "key": "B",
+            "text": "replace",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "replace不符合本句「使一致；使相符」的語意或搭配。"
+          },
+          {
+            "key": "C",
+            "text": "contrast",
+            "partOfSpeech": "vt.",
+            "rationaleZh": "contrast不符合本句「使一致；使相符」的語意或搭配。"
+          },
+          {
+            "key": "D",
+            "text": "align",
+            "partOfSpeech": "vt.",
+            "senseId": "CEEC108-L6-0033-S001",
+            "formId": "CEEC108-L6-0033-F01"
+          }
+        ],
+        "correctAnswer": "align",
+        "correctOptionKey": "D",
+        "acceptedAnswers": [
+          "align"
+        ],
+        "translation": "為確保評量測到預期技能，教師必須使測驗方法與明確的學習目標一致。",
+        "explanation": "align在此表示「使一致；使相符」。完整句意：為確保評量測到預期技能，教師必須使測驗方法與明確的學習目標一致。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L6-0033-S001-CTX",
+        "source": "authored",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 0
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L6-0033-S001",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L6-0033-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L6-0033",
+            "revision": 1,
+            "role": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0002-S002-RS01",
+      "batchId": "QB-L6-000",
+      "changeType": "rationale-only",
+      "revisionFrom": 1,
+      "revisionTo": 2,
+      "sourceFrom": "revised",
+      "sourceTo": "revised",
+      "reason": "補足概括式誘答解析；其餘內容不變",
+      "sha256Before": "d86dfede79637173b314daca0b25549e98255282365097a4f303dd603889e594",
+      "sha256After": "a8f682915edac67f5d9cde526c5294f8525e646e13cf8a90fd12ec5525c7406b",
+      "edits": [
+        {
+          "key": "A",
+          "field": "rationaleZh",
+          "before": "「遵守規則」不是本句目標詞在此語境中的意思。",
+          "after": "abide by可指遵守規則，但此處cannot abide people是無法忍受某些人。"
+        },
+        {
+          "key": "B",
+          "field": "rationaleZh",
+          "before": "「接受委託」不是本句目標詞在此語境中的意思。",
+          "after": "接受委託通常為accept an assignment；此處描述對言行不一者的反感。"
+        },
+        {
+          "key": "D",
+          "field": "rationaleZh",
+          "before": "「支持提議」不是本句目標詞在此語境中的意思。",
+          "after": "支持提議通常為support a proposal；此處受詞是令人難以忍受的人。"
+        }
+      ],
+      "before": {
+        "questionId": "Q-CEEC108-L6-0002-S002-RS01",
+        "questionType": "rare-sense",
+        "entryId": "CEEC108-L6-0002",
+        "formId": "CEEC108-L6-0002-F01",
+        "senseId": "CEEC108-L6-0002-S002",
+        "officialLevel": 6,
+        "cefr": "C1",
+        "questionText": "She cannot abide people who promise to help but disappear whenever their friends actually need someone to listen or offer practical support.",
+        "options": [
+          {
+            "key": "A",
+            "text": "遵守規則",
+            "rationaleZh": "「遵守規則」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "B",
+            "text": "接受委託",
+            "rationaleZh": "「接受委託」不是本句目標詞在此語境中的意思。"
+          },
+          {
+            "key": "C",
+            "text": "忍受；容忍(常用於否定)",
+            "senseId": "CEEC108-L6-0002-S002",
+            "formId": "CEEC108-L6-0002-F01"
+          },
+          {
+            "key": "D",
+            "text": "支持提議",
+            "rationaleZh": "「支持提議」不是本句目標詞在此語境中的意思。"
+          }
+        ],
+        "correctAnswer": "忍受；容忍(常用於否定)",
+        "correctOptionKey": "C",
+        "acceptedAnswers": [
+          "忍受；容忍(常用於否定)"
+        ],
+        "translation": "她無法忍受那些承諾幫忙，卻在朋友真正需要傾聽或實際支持時消失的人。",
+        "explanation": "cannot abide people who...指無法容忍某類人；不是接受委託。",
+        "partOfSpeech": "vt.",
+        "dedupeGroup": "DG-CEEC108-L6-0002-S002-CTX",
+        "source": "revised",
+        "review": {
+          "status": "ai-reviewed",
+          "author": "ChatGPT",
+          "aiReviewedBy": "ChatGPT",
+          "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+          "revision": 1,
+          "changeNote": "針對中文選項實義字重疊，補充語境辨識說明。"
+        },
+        "exampleId": "CEEC108-L6-0002-S002-EX01",
+        "highlight": {
+          "text": "abide",
+          "occurrence": 1
+        },
+        "dependsOn": [
+          {
+            "id": "CEEC108-L6-0002-S002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L6-0002-F01",
+            "revision": 0,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L6-0002",
+            "revision": 1,
+            "role": "answer"
+          },
+          {
+            "id": "CEEC108-L6-0002-S002-EX01",
+            "revision": 1,
+            "role": "stem"
+          }
+        ]
+      }
+    }
+  ]
+}

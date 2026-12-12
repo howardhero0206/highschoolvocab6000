@@ -1,0 +1,138 @@
+{
+ "format": "vocab6000-lab/question-bank",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "batchId": "QB-L5-908",
+ "datasetId": "ceec108-vocabulary6000",
+ "contentBatchIds": [
+  "B-L4-000-R01",
+  "B-L5-000-R01",
+  "B-L6-000-R01"
+ ],
+ "level": 5,
+ "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdAt": "2026-12-13T02:41:34+08:00",
+ "notes": [
+  "Derived 候選題：matching (R-matching 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L5-0037-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L5-0037",
+   "formId": "CEEC108-L5-0037-F01",
+   "senseId": "CEEC108-L5-0037-S001",
+   "officialLevel": 5,
+   "cefr": "B2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "allocate=分配；撥給(資源、時間等) / beneficial=有益的；有利的 / criterion=標準；準則(單數) / abundant=豐富的；充裕的",
+   "acceptedAnswers": [
+    "allocate=分配；撥給(資源、時間等) / beneficial=有益的；有利的 / criterion=標準；準則(單數) / abundant=豐富的；充裕的"
+   ],
+   "explanation": "allocate(vt.)：分配；撥給(資源、時間等) / beneficial(adj.)：有益的；有利的 / criterion(n.)：標準；準則(單數) / abundant(adj.)：豐富的；充裕的",
+   "partOfSpeech": "vt.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L5-0037",
+     "formId": "CEEC108-L5-0037-F01",
+     "senseId": "CEEC108-L5-0037-S001",
+     "en": "allocate",
+     "zh": "分配；撥給(資源、時間等)"
+    },
+    {
+     "entryId": "CEEC108-L5-0083",
+     "formId": "CEEC108-L5-0083-F01",
+     "senseId": "CEEC108-L5-0083-S001",
+     "en": "beneficial",
+     "zh": "有益的；有利的"
+    },
+    {
+     "entryId": "CEEC108-L5-0244",
+     "formId": "CEEC108-L5-0244-F01",
+     "senseId": "CEEC108-L5-0244-S001",
+     "en": "criterion",
+     "zh": "標準；準則(單數)"
+    },
+    {
+     "entryId": "CEEC108-L5-0006",
+     "formId": "CEEC108-L5-0006-F01",
+     "senseId": "CEEC108-L5-0006-S001",
+     "en": "abundant",
+     "zh": "豐富的；充裕的"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L5-0037-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L5-0037-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0037-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0037",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0083-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0083-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0083",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0244-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0244-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0244",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0006-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0006-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L5-0006",
+     "revision": 1,
+     "role": "pair"
+    }
+   ]
+  }
+ ]
+}

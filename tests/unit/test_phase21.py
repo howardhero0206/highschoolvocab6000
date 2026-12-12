@@ -1,0 +1,333 @@
+"""
+Phase 2.1 單元測試：Authored 40 題修訂、Derived 規則 1.1.0 (多義詞形語境、配對單義、分詞邊界、審查暫緩)、
+未核准題不進正式資料及離線清單 (python3 -m unittest discover -s tests/unit -p 'test_*.py')
+所有建置都在暫存資料夾進行，不會修改 repo。
+"""
+import collections, json, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import v6klib as L  # noqa: E402
+
+PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
+CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
+RREV = ROOT / 'content' / 'review' / 'phase2-1' / 'rationale_revision_record.json'
+
+
+def run(*cmd, cwd=ROOT):
+    return subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True)
+
+
+def active_docs():
+    docs = [L.load_json(p) for p in sorted((ROOT / 'content' / 'batches').glob('L*/*.json'))]
+    sup = {b for d in docs for b in d.get('supersedes') or []}
+    return [d for d in docs if d['batchId'] not in sup]
+
+
+def authored():
+    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+
+
+FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
+
+
+def before_final():
+    """Pilot 100 最終核准前的狀態：去除核准欄位 (approved → ai-reviewed)，並依 final_patch_record 還原 28 題最終修訂。
+    Phase 2.1 各輪修訂的測試以這個狀態核對；最終修訂及核准另見 test_pilot100.py。"""
+    fin = {c['questionId']: c for c in L.load_json(FINAL)['changes']}
+    out = []
+    for q in authored():
+        q = json.loads(json.dumps(q))
+        r = q['review']
+        if r.get('status') == 'approved':
+            r['status'] = 'ai-reviewed'; r.pop('approvedBy', None); r.pop('approvedAt', None)
+        c = fin.get(q['questionId'])
+        if c:
+            assert L.question_hash(q) == c['sha256After'], q['questionId']
+            q = c['before']
+        out.append(q)
+    return out
+
+
+class AuthoredRevisionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.patch = L.load_json(PATCH)
+        cls.chg = {c['questionId']: c for c in cls.patch['changes']}
+        cls.qs = before_final()
+        cls.rat = {c['questionId']: c for c in L.load_json(RREV)['changes']}
+        cls.depfix = {(u['questionId'], u['dependsOnId']): u['revisionFrom'] for u in L.load_json(CREV)['authoredDependsOnUpdates']}
+
+    def test_single_bank_per_level(self):
+        # 原題庫與修訂題庫不可同時存在 (修訂已就地套用，批次 ID 不變)
+        files = sorted(p.name for p in (ROOT / 'content' / 'questions').glob('L*/*.json'))
+        self.assertEqual(files, [f'QB-L{n}-000.json' for n in range(1, 7)])
+
+    def test_ids_and_revisions(self):
+        ids = [q['questionId'] for q in self.qs]
+        self.assertEqual(len(ids), 300)
+        self.assertEqual(set(ids), set(self.patch['questionIdsProposedForApproval']))
+        self.assertEqual(len(self.chg), 40)
+        for q in self.qs:
+            c = self.chg.get(q['questionId'])
+            rc = self.rat.get(q['questionId'])
+            if q['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01':
+                self.assertEqual((q['source'], q['review']['revision']), ('revised', 1))   # Howard 核定整題修訂
+            elif rc:
+                # 誘答解析修訂：只改誘答 rationaleZh，revision +1，source revised
+                self.assertNotIn(q['questionId'], self.chg)
+                self.assertEqual(q['review']['revision'], rc['revisionFrom'] + 1)
+                self.assertEqual(q['source'], 'revised')
+                o = {x['key']: x for x in q['options']}
+                for e in rc['edits']:
+                    self.assertNotEqual(e['key'], q['correctOptionKey'])
+                    self.assertEqual(o[e['key']]['rationaleZh'], e['after'])
+            elif c:
+                # 教材修訂只更新 dependsOn 修訂號；還原後必須與修訂提案完全相同
+                undo = json.loads(json.dumps(q))
+                for d in undo['dependsOn']:
+                    d['revision'] = self.depfix.get((q['questionId'], d['id']), d['revision'])
+                self.assertEqual(undo, c['replacement'])
+                self.assertEqual(q['review']['revision'], c['expectedRevision'] + 1)
+                self.assertEqual(q['source'], 'revised')
+            else:
+                self.assertEqual(q['review']['revision'], 0)
+                self.assertEqual(q['source'], 'authored')
+            self.assertEqual(q['review']['status'], 'ai-reviewed', '未經 Howard 核准不得改成 approved')
+
+    def test_answer_balance_and_gsat_length(self):
+        self.assertEqual(collections.Counter(q['correctOptionKey'] for q in self.qs), {'A': 75, 'B': 75, 'C': 75, 'D': 75})
+        self.assertEqual(len({q['questionText'] for q in self.qs}), 300)
+        import re
+        for q in self.qs:
+            if q['questionType'] == 'gsat-mock':
+                n = len(re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*|_____", q['questionText']))
+                self.assertTrue(20 <= n <= 25, (q['questionId'], n))
+
+    def test_validator_and_dependencies(self):
+        cix = L.content_index(active_docs())
+        rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
+        for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')):
+            iss = L.Issues()
+            L.validate_questions(L.load_json(p), cix, rules, iss)
+            self.assertEqual(iss.errors, [], p.name)
+        for q in self.qs:
+            for d in q['dependsOn']:
+                self.assertEqual(L.current_revision(cix, d['id']), d['revision'], (q['questionId'], d['id']))
+
+    def test_four_flagged_questions_revised(self):
+        for qid in ('Q-CEEC108-L4-0003-S003-RS01', 'Q-CEEC108-L6-0033-S002-GM01', 'Q-CEEC108-L5-0608-S002-GM01', 'Q-CEEC108-L1-0117-S006-PR01'):
+            self.assertIn(qid, self.chg)
+        q = {x['questionId']: x for x in self.qs}
+        self.assertNotIn('cropped', [o['text'] for o in q['Q-CEEC108-L6-0033-S002-GM01']['options']])
+        self.assertNotIn('minor', [o['text'] for o in q['Q-CEEC108-L5-0608-S002-GM01']['options']])
+        self.assertNotIn('under', [o['text'] for o in q['Q-CEEC108-L1-0117-S006-PR01']['options']])
+
+
+class RationaleRevisionTests(unittest.TestCase):
+    def test_counts_and_holds(self):
+        rr = L.load_json(RREV)
+        self.assertEqual(rr['applied'], 251)
+        self.assertEqual(sum(len(c['edits']) for c in rr['changes']), 753)
+        self.assertEqual(rr['conflicts'], [])
+        self.assertEqual(L.load_json(ROOT / 'content' / 'authored-holds.json')['holds'], [])
+        revs = collections.Counter((x['source'], x['review']['revision']) for x in before_final())
+        self.assertEqual(revs, {('revised', 1): 292, ('authored', 0): 8})
+
+    def test_gm01_revision(self):
+        qr = L.load_json(ROOT / 'content' / 'review' / 'phase2-1' / 'question_revision_record.json')
+        self.assertEqual(qr['decidedBy'], 'Howard Chang')
+        q = next(x for x in before_final() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
+        self.assertEqual(L.question_hash(q), qr['changes'][0]['sha256After'])
+        self.assertEqual([o['text'] for o in q['options']], ['credit', 'license', 'protect', 'appropriate'])
+        self.assertEqual((q['correctOptionKey'], q['correctAnswer']), ('D', 'appropriate'))
+        self.assertTrue(all(o.get('rationaleZh') for o in q['options'] if o['key'] != 'D'))
+        self.assertTrue(q['explanation'].startswith('appropriate'))
+        self.assertEqual(q['review'], {**q['review'], 'status': 'ai-reviewed', 'revision': 1})
+
+    def test_held_question_cannot_be_approved(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p21h-'))
+        try:
+            shutil.copytree(ROOT / 'content', tmp / 'content')
+            hp = tmp / 'content' / 'authored-holds.json'
+            d = L.load_json(hp)
+            d['holds'] = [{'questionId': 'Q-CEEC108-L4-0051-S002-GM01', 'reasonZh': '測試'}]
+            hp.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            p = tmp / 'content' / 'questions' / 'L4' / 'QB-L4-000.json'
+            r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--ids', 'Q-CEEC108-L4-0051-S002-GM01', '--dry-run')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('核准 0 題', r.stdout)
+            self.assertIn('審查暫緩', r.stdout)
+        finally:
+            shutil.rmtree(tmp)
+
+
+class Round4Tests(unittest.TestCase):
+    def test_question_level_authorization_not_inherited(self):
+        """逐題授權：同級別新增或內容改變的配對題不沿用授權"""
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p21m-'))
+        try:
+            shutil.copytree(ROOT / 'content', tmp / 'content')
+            p = tmp / 'content' / 'derived' / 'L6' / 'QB-L6-908.json'
+            d = L.load_json(p)
+            d['questions'][0]['explanation'] += '。'      # 內容改變 (雜湊不同)
+            extra = json.loads(json.dumps(d['questions'][1]))
+            extra['questionId'] = 'Q-CEEC108-L6-0127-S001-MAD01'   # 新增題 (不在授權清單)
+            p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            sys.path.insert(0, str(ROOT / 'tools'))
+            import build_data as B
+            rules = L.load_json(tmp / 'content' / 'quiz-rules.json')
+            self.assertFalse(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', d['questions'][0]))
+            self.assertTrue(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', d['questions'][1]))
+            self.assertFalse(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', extra))
+            self.assertFalse(B.rule_authorized(rules, 4, 'R-matching', '1.1.0', d['questions'][1]))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_spring_variants_accepted(self):
+        qs = {q['questionId']: q for p in (ROOT / 'content' / 'derived').glob('L1/*.json') for q in L.load_json(p)['questions']}
+        js = ("import { checkTyped } from './js/quiz/answer.js';"
+              "const acc = JSON.parse(process.argv[1]);"
+              "console.log(JSON.stringify(['sprang','sprung','Sprung','spring','sprunk'].map(x => checkTyped(x, acc).correct)));")
+        for qid in ('Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'):
+            q = qs[qid]
+            self.assertEqual(q['acceptedAnswers'], ['sprang', 'sprung'])
+            r = run('node', '--input-type=module', '-e', js, json.dumps(q['acceptedAnswers']))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [True, True, True, False, False])
+
+    def test_state_examples(self):
+        rec = L.load_json(ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json')
+        st = {c['senseId']: c for c in rec['changes'] if c['senseId'].startswith('CEEC108-L2-0842')}
+        self.assertEqual(sorted(st), ['CEEC108-L2-0842-S005', 'CEEC108-L2-0842-S006'])
+        ids = {q['questionId'] for p in (ROOT / 'content' / 'derived').glob('L2/*.json') for q in L.load_json(p)['questions']}
+        self.assertIn('Q-CEEC108-L2-0842-S005-MCD01', ids)
+        self.assertIn('Q-CEEC108-L2-0842-S006-MCD01', ids)
+        self.assertIn('Q-CEEC108-L2-0842-S006-CTD01', ids)
+        self.assertNotIn('Q-CEEC108-L2-0842-S005-CTD01', ids, '新例句含 States，自動檢查判定洩漏答案')
+
+
+class ContentRevisionTests(unittest.TestCase):
+    """Howard 同意的 4 項教材修訂：保留 ID、revision +1、重新核准、題目 dependsOn 跟著更新"""
+
+    def test_revisions_applied(self):
+        rec = L.load_json(CREV)
+        self.assertEqual(rec['decidedBy'], 'Howard Chang')
+        prop = L.load_json(ROOT / rec['proposalFile'])['proposals']
+        cix = L.content_index(active_docs())
+        self.assertEqual(len(cix['senses']), 321)
+        for c in rec['changes']:
+            e, s = cix['senses'][c['senseId']]
+            self.assertTrue(L.is_approved(s), c['senseId'])
+            self.assertEqual(s['review']['revision'], c['revisionTo'])
+            self.assertEqual(c['revisionTo'], c['revisionFrom'] + 1)
+            for p in [x for x in prop if x['senseId'] == c['senseId']]:
+                if p['field'] == 'meaningZh':
+                    self.assertEqual(s['meaningZh'], p['suggestedEnOrMeaning'])
+                else:
+                    ex = next(x for x in s['examples'] if x['exampleId'] == f"{c['senseId']}-{p['field']}")
+                    self.assertEqual((ex['en'], ex['zh']), (p['suggestedEnOrMeaning'], p['suggestedZh']))
+        ids = {d['id'] for q in authored() for d in q['dependsOn']}
+        for c in rec['changes']:
+            for q in authored():
+                for d in q['dependsOn']:
+                    if d['id'] == c['senseId'] or d['id'].startswith(c['senseId'] + '-'):
+                        self.assertEqual(d['revision'], c['revisionTo'], (q['questionId'], d['id']))
+        self.assertTrue(ids)
+
+
+class DerivedPolicyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.qs = [q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+        cls.cix = L.content_index(active_docs())
+        groups = collections.defaultdict(set)
+        for sid, (e, s) in cls.cix['senses'].items():
+            if L.is_approved(s):
+                f = cls.cix['forms'][s['formId']][1]
+                groups[f['text'].lower()].add(s.get('senseGroupId') or sid)
+        cls.poly = {w for w, g in groups.items() if len(g) > 1}
+        cls.holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+
+    def word(self, sid):
+        s = self.cix['senses'][sid][1]
+        return self.cix['forms'][s['formId']][1]['text'].lower()
+
+    def test_polysemous_forms_need_context(self):
+        mc = [q for q in self.qs if q['questionType'] == 'meaning-choice']
+        self.assertTrue(mc)
+        for q in mc:
+            if self.word(q['senseId']) in self.poly:
+                self.assertIn('highlight', q, q['questionId'])
+                self.assertIn('exampleId', q, q['questionId'])
+                self.assertIn(q['exampleId'], [d['id'] for d in q['dependsOn']])
+        for q in self.qs:
+            if q['questionType'] == 'listening':
+                self.assertNotIn(self.word(q['senseId']), self.poly, q['questionId'])
+            if q['questionType'] == 'matching':
+                for p in q['pairs']:
+                    self.assertNotIn(p['en'].lower(), self.poly, q['questionId'])
+
+    def test_rule_versions(self):
+        rules = {r['ruleId']: r['version'] for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
+        for rid in ('R-meaning-choice', 'R-listening', 'R-pos-choice', 'R-matching'):
+            self.assertEqual(rules[rid], '1.1.0')
+        auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
+        # 只有 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6)，沒有整級授權
+        self.assertEqual({(a['level'], a['ruleId'], a['version']) for a in auth}, {(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')})
+        self.assertTrue(all(a.get('questions') for a in auth))
+        self.assertEqual(sorted(x['questionId'] for a in auth for x in a['questions']),
+                         ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'])
+        for q in self.qs:
+            self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
+
+    def test_holds_not_generated(self):
+        self.assertEqual(len(self.holds), 11)
+        self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
+
+    def test_participle_boundary(self):
+        js = ("import { participleOfVerb, loadApproved } from './tools/build_derived.mjs';"
+              "const ix = loadApproved('content');"
+              "console.log(JSON.stringify(['interested','building','tired','spring','bed','king','studied'].map(w => participleOfVerb(ix, w))));")
+        r = run('node', '--input-type=module', '-e', js)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [True, True, True, False, False, False, True])
+
+    def test_context_runtime_mapping(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p21-'))
+        try:
+            shutil.copytree(ROOT / 'content', tmp / 'content')
+            r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(tmp / 'data'), '--quiet')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            qs = L.load_json(tmp / 'data' / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
+            ctx = [q for q in qs if q.get('context')]
+            self.assertTrue(ctx)
+            for q in ctx:
+                s, (a, b) = q['context']['sentence'], q['context']['spans'][0]
+                self.assertEqual(s[a:b].lower(), q['highlight'].lower())
+                self.assertNotIn(' ', q['questionText'])
+        finally:
+            shutil.rmtree(tmp)
+
+
+class OfficialDataIsolationTests(unittest.TestCase):
+    def test_no_unapproved_questions_in_data_or_offline(self):
+        m = L.load_json(ROOT / 'data' / 'manifest.json')
+        self.assertEqual(m['counts']['approvedQuestions'], 300)   # Pilot 100：300 題經 Howard 以核准工具正式核准
+        self.assertEqual(m['counts']['derivedQuestions'], 4)
+        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        appr = sorted(q['questionId'] for q in authored() if L.is_approved(q))
+        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
+        holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        self.assertFalse(holds & set(got))
+        sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
+        self.assertNotIn("'content/", sw)
+        self.assertNotIn('"content/', sw)
+        self.assertNotIn('QB-L', sw)
+
+
+if __name__ == '__main__':
+    unittest.main()

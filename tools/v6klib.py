@@ -525,3 +525,9 @@ def write_report(path_md, path_csv, title, stats, issues: Issues, extra_lines=()
         w.writerow(['severity', 'code', 'id', 'field', 'message'])
         for i in issues.items:
             w.writerow([i['severity'], i['code'], i['id'], i['field'], i['message']])
+
+
+def question_hash(q):
+    """題目內容雜湊 (逐題授權用)：題目任何欄位 (含 dependsOn 修訂號) 改變，雜湊就不同，舊授權失效。"""
+    import hashlib as _h
+    return _h.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()

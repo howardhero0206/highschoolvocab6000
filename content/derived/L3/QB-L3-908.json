@@ -1,0 +1,138 @@
+{
+ "format": "vocab6000-lab/question-bank",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "batchId": "QB-L3-908",
+ "datasetId": "ceec108-vocabulary6000",
+ "contentBatchIds": [
+  "B-L2-000-R01",
+  "B-L3-000-R01",
+  "B-L4-000-R01"
+ ],
+ "level": 3,
+ "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdAt": "2026-12-13T02:41:34+08:00",
+ "notes": [
+  "Derived 候選題：matching (R-matching 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L3-0003-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L3-0003",
+   "formId": "CEEC108-L3-0003-F01",
+   "senseId": "CEEC108-L3-0003-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "accurate=準確的；正確的 / achievement=成就；達成 / considerable=相當大的；相當多的；顯著的 / aware=察覺的；知道的；意識到的",
+   "acceptedAnswers": [
+    "accurate=準確的；正確的 / achievement=成就；達成 / considerable=相當大的；相當多的；顯著的 / aware=察覺的；知道的；意識到的"
+   ],
+   "explanation": "accurate(adj.)：準確的；正確的 / achievement(n.)：成就；達成 / considerable(adj.)：相當大的；相當多的；顯著的 / aware(adj.)：察覺的；知道的；意識到的",
+   "partOfSpeech": "adj.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L3-0003",
+     "formId": "CEEC108-L3-0003-F01",
+     "senseId": "CEEC108-L3-0003-S001",
+     "en": "accurate",
+     "zh": "準確的；正確的"
+    },
+    {
+     "entryId": "CEEC108-L3-0005",
+     "formId": "CEEC108-L3-0005-F02",
+     "senseId": "CEEC108-L3-0005-S002",
+     "en": "achievement",
+     "zh": "成就；達成"
+    },
+    {
+     "entryId": "CEEC108-L3-0185",
+     "formId": "CEEC108-L3-0185-F01",
+     "senseId": "CEEC108-L3-0185-S001",
+     "en": "considerable",
+     "zh": "相當大的；相當多的；顯著的"
+    },
+    {
+     "entryId": "CEEC108-L3-0052",
+     "formId": "CEEC108-L3-0052-F01",
+     "senseId": "CEEC108-L3-0052-S001",
+     "en": "aware",
+     "zh": "察覺的；知道的；意識到的"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L3-0003-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0003-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0003-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0005-S002",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0005-F02",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0005",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0185-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0185-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0185",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0052-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0052-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L3-0052",
+     "revision": 1,
+     "role": "pair"
+    }
+   ]
+  }
+ ]
+}

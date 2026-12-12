@@ -37,7 +37,7 @@
 | 級別 | 一批只放一個級別 (根物件 `level` 必填，與 batchId 一致) |
 | 編碼 | UTF-8 (無 BOM)、LF 換行；必須是可直接解析的 JSON (不可有註解、結尾逗號) |
 | 根物件 | 教材 `format = "vocab6000-lab/content"`；題庫 `format = "vocab6000-lab/question-bank"`；`formatVersion = 1`；`schemaVersion = "1.0.1"` (選填) |
-| 批次編號 | 教材 `B-L{n}-{001…}`；題庫 `QB-L{n}-{001…}`，並在 `contentBatchIds` 列出依據的教材批次。**000 保留給試行教材**：pilot100 依級別拆成 B-L1-000～B-L6-000，原始 entryId／senseId 全部保留 |
+| 批次編號 | 教材 `B-L{n}-{001…}`；題庫 `QB-L{n}-{001…}`，並在 `contentBatchIds` 列出依據的教材批次。**000 保留給試行教材**：pilot100 依級別拆成 B-L1-000～B-L6-000，原始 entryId／senseId 全部保留 (Phase 2 修訂版為 B-L{n}-000-R01，supersedes B-L{n}-000)。**題庫 900～999 保留給建置工具產生的 Derived 候選題** (`content/derived/`，QB-L{n}-901～908)，ChatGPT 交付的 authored 題庫請勿使用此號段 |
 | 交付順序 | 先交教材 → Howard 核准 → 才交對應題目 (authored) 或授權 derived 規則 |
 
 批次及修訂管理：
