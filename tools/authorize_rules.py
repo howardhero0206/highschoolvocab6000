@@ -6,9 +6,12 @@
   python3 tools/authorize_rules.py --by "Howard Chang" --levels 1 2 3 4 5 6 --all-rules
   python3 tools/authorize_rules.py --by "Howard Chang" --exclude Q-CEEC108-L1-0002-S001-MCD01 --reason "誘答與正解語意相近"
   python3 tools/authorize_rules.py --by "Howard Chang" --revoke --levels 1 --rules R-spelling
+  python3 tools/authorize_rules.py --by "Howard Chang" --questions Q-CEEC108-L3-0003-S001-MAD01 …   逐題授權 (只開放列出的題目及其目前內容版本)
 
 規則：
 - 授權的是 (級別、ruleId、目前版本)；規則改版後舊授權自動失效 (建置工具比對版本)。
+- --questions 逐題授權：依題目所屬級別及規則建立授權，並記錄每題內容雜湊；建置工具只輸出列出且雜湊相同的題目，
+  同一級別及規則日後新增或內容改變的題目不會沿用授權。
 - --exclude 把個別候選題列為退回，建置工具永遠不輸出；ID 必須存在於 content/derived/。
 - 本工具不產生、不修改任何題目或英文內容。完成後請執行 python3 tools/build_data.py 及 node tools/build_offline.mjs。
 """
@@ -30,6 +33,7 @@ def main():
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--rules', nargs='*', default=[])
     g.add_argument('--all-rules', action='store_true')
+    ap.add_argument('--questions', nargs='*', default=[])
     ap.add_argument('--exclude', nargs='*', default=[])
     ap.add_argument('--reason', default='')
     ap.add_argument('--revoke', action='store_true')
@@ -68,6 +72,35 @@ def main():
                 item['noteZh'] = a.note
             auth.append(item)
             changes.append(f'授權 L{n} {r} {versions[r]}')
+    if a.questions:
+        if a.levels or rules or a.revoke:
+            sys.exit('--questions 不能與 --levels／--rules／--revoke 同時使用。')
+        found = {}
+        for p in (content / 'derived').glob('L*/*.json'):
+            for q in L.load_json(p).get('questions') or []:
+                if q['questionId'] in a.questions:
+                    found[q['questionId']] = q
+        bad = [q for q in a.questions if q not in found]
+        if bad:
+            sys.exit(f'content/derived 中沒有這些題目：{bad[:10]}')
+        groups = {}
+        for qid in a.questions:
+            q = found[qid]
+            if q.get('ruleVersion') != versions.get(q.get('ruleId')):
+                sys.exit(f'{qid} 的規則版本與 quiz-rules.json 不同，請先重新產生候選題。')
+            groups.setdefault((q['officialLevel'], q['ruleId']), []).append({'questionId': qid, 'sha256': L.question_hash(q)})
+        for (n, r), items in sorted(groups.items()):
+            for x in [x for x in auth if x.get('level') == n and x.get('ruleId') == r]:
+                if not x.get('questions'):
+                    sys.exit(f'L{n} {r} 已有整級授權，不能改為逐題授權 (請先 --revoke)。')
+                auth.remove(x)
+                items = x['questions'] + [i for i in items if i['questionId'] not in {y['questionId'] for y in x['questions']}] if x.get('version') == versions[r] else items
+            item = {'level': n, 'ruleId': r, 'version': versions[r], 'authorizedBy': a.by, 'authorizedAt': now,
+                    'questions': sorted(items, key=lambda i: i['questionId'])}
+            if a.note:
+                item['noteZh'] = a.note
+            auth.append(item)
+            changes.append(f'逐題授權 L{n} {r} {versions[r]}：' + '、'.join(i['questionId'] for i in items))
     auth.sort(key=lambda x: (x['level'], x['ruleId']))
     if a.exclude:
         known = set()

@@ -13,6 +13,8 @@ import build_data as B  # noqa: E402
 
 PATCH = ROOT / 'content' / 'review' / 'phase2-1' / 'authored_question_patch.json'
 CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
+MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
+VARIANTS = {v['questionId']: v['text'] for v in L.load_json(ROOT / 'content' / 'derived-answer-variants.json')['variants']}
 RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
 
 
@@ -89,7 +91,8 @@ class PilotContentTests(unittest.TestCase):
 
     def test_authorization_record(self):
         # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
-        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV), '--rationale-revisions', str(CREV.parent / 'rationale_revision_record.json'))
+        r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV), '--rationale-revisions', str(CREV.parent / 'rationale_revision_record.json'),
+                '--question-revisions', str(CREV.parent / 'question_revision_record.json'))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)
         self.assertIn('40 題已套用', r.stdout)
@@ -102,9 +105,10 @@ class PilotContentTests(unittest.TestCase):
         self.assertEqual(m['counts']['contentEntries'], 100)
         self.assertEqual(m['counts']['approvedSenses'], 321)
         self.assertEqual(m['counts']['approvedQuestions'], 0, '300 題尚未逐題核准，不得出現在學生題庫')
-        self.assertEqual(m['counts']['derivedQuestions'], 0, 'Derived 規則尚未授權')
+        self.assertEqual(m['counts']['derivedQuestions'], 4, '只授權 4 組配對題')
         self.assertEqual({k: v['approvedSenses'] for k, v in m['levels'].items()}, {'1': 75, '2': 89, '3': 51, '4': 39, '5': 37, '6': 30})
-        self.assertFalse(list((ROOT / 'data' / 'quiz').glob('L*/*.json')))
+        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        self.assertEqual(got, MATCH4)
 
 
 class AuthoredQuestionTests(unittest.TestCase):
@@ -196,7 +200,8 @@ class DerivedEngineTests(unittest.TestCase):
             if t in ('listening', 'listen-spell'):
                 self.assertLessEqual(len({p['ipa'] for p in f['pronunciations']}), 1, q['questionId'])
             if t in ('spelling', 'listen-spell', 'cloze-typing'):
-                self.assertEqual(q['acceptedAnswers'], [q['correctAnswer']])
+                want = [q['correctAnswer']] + ([VARIANTS[q['questionId']]] if q['questionId'] in VARIANTS else [])
+                self.assertEqual(q['acceptedAnswers'], want, q['questionId'])
                 self.assertTrue(q['hint']['firstLetter'] and q['hint']['letterCount'])
             if t in ('meaning-choice', 'word-choice', 'listening'):
                 others = [o for o in q['options'] if o['text'] != q['correctAnswer']]
@@ -256,23 +261,23 @@ class BuildAuthorizationTests(unittest.TestCase):
         tmp = tmp_content()
         try:
             m, _ = self.build(tmp)
-            self.assertEqual(m['counts']['derivedQuestions'], 0)
+            self.assertEqual(m['counts']['derivedQuestions'], 4)
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'ChatGPT', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertNotEqual(r.returncode, 0, '只有 Howard 可以授權')
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             cand = L.load_json(tmp / 'content' / 'derived' / 'L1' / 'QB-L1-901.json')['questions']
             m, out = self.build(tmp)
-            self.assertEqual(m['counts']['derivedQuestions'], len(cand))
+            self.assertEqual(m['counts']['derivedQuestions'], len(cand) + 4)
             self.assertEqual(m['levels']['1']['derivedQuestions'], len(cand))
-            self.assertEqual(sum(m['levels'][str(n)]['derivedQuestions'] for n in range(2, 7)), 0)
+            self.assertEqual(sum(m['levels'][str(n)]['derivedQuestions'] for n in range(2, 7)), 4)
             qs = L.load_json(out / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
             self.assertEqual({q['origin'] for q in qs}, {'derived'})
             # 退回一題
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--exclude', cand[0]['questionId'], '--reason', '測試退回')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             m, _ = self.build(tmp)
-            self.assertEqual(m['counts']['derivedQuestions'], len(cand) - 1)
+            self.assertEqual(m['counts']['derivedQuestions'], len(cand) + 4 - 1)
             # 規則改版 → 舊授權失效
             rp = tmp / 'content' / 'quiz-rules.json'
             rd = L.load_json(rp)
@@ -282,7 +287,7 @@ class BuildAuthorizationTests(unittest.TestCase):
             rp.write_text(json.dumps(rd, ensure_ascii=False), encoding='utf-8')
             run('node', 'tools/build_derived.mjs', '--content', str(tmp / 'content'))
             m, _ = self.build(tmp)
-            self.assertEqual(m['counts']['derivedQuestions'], 0)
+            self.assertEqual(m['counts']['derivedQuestions'], 4)
         finally:
             shutil.rmtree(tmp)
 
@@ -296,7 +301,7 @@ class BuildAuthorizationTests(unittest.TestCase):
             m, out = self.build(tmp)
             self.assertEqual(m['counts']['approvedQuestions'], 3)
             got = [q['questionId'] for f in (out / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions']]
-            self.assertEqual(sorted(got), sorted(ids))
+            self.assertEqual(sorted(got), sorted(ids + MATCH4))
             # 字義改回未核准 → 已核准題目引用未核准教材，建置拒絕
             cp = tmp / 'content' / 'batches' / 'L2' / 'B-L2-000-R01.json'
             d = L.load_json(cp)

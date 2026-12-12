@@ -11,7 +11,7 @@
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T02:08:50+08:00",
+ "createdAt": "2026-12-13T02:41:34+08:00",
  "notes": [
   "Derived 候選題：meaning-choice (R-meaning-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -5511,6 +5511,226 @@
     },
     {
      "id": "CEEC108-L3-0005-F02",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0842-S005-MCD01",
+   "questionType": "meaning-choice",
+   "entryId": "CEEC108-L2-0842",
+   "formId": "CEEC108-L2-0842-F01",
+   "senseId": "CEEC108-L2-0842-S005",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "California is a state in the United States, not an independent country.",
+   "highlight": {
+    "text": "state",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "彈簧",
+     "senseId": "CEEC108-L1-0819-S002",
+     "formId": "CEEC108-L1-0819-F01"
+    },
+    {
+     "key": "B",
+     "text": "光；光線",
+     "senseId": "CEEC108-L1-0492-S001",
+     "formId": "CEEC108-L1-0492-F01"
+    },
+    {
+     "key": "C",
+     "text": "州；邦",
+     "senseId": "CEEC108-L2-0842-S005",
+     "formId": "CEEC108-L2-0842-F01"
+    },
+    {
+     "key": "D",
+     "text": "河岸",
+     "senseId": "CEEC108-L1-0061-S002",
+     "formId": "CEEC108-L1-0061-F01"
+    }
+   ],
+   "correctAnswer": "州；邦",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "州；邦"
+   ],
+   "translation": "加州是美國的一個州，而非獨立國家。",
+   "explanation": "例句中的 state 是 state(n.)，在本句的意思是「州；邦」。其他選項依序是 bank(n.)、spring(n.)、light(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0842-S005-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0842-S005-MEAN",
+   "source": "derived",
+   "ruleId": "R-meaning-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0842-S005",
+     "revision": 2,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842-S005-EX01",
+     "revision": 2,
+     "role": "stem"
+    },
+    {
+     "id": "CEEC108-L1-0061-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0061-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0492-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0492-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0842-S006-MCD01",
+   "questionType": "meaning-choice",
+   "entryId": "CEEC108-L2-0842",
+   "formId": "CEEC108-L2-0842-F01",
+   "senseId": "CEEC108-L2-0842-S006",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "A sovereign state can make its own laws and sign agreements with other countries.",
+   "highlight": {
+    "text": "state",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "益處；好處",
+     "senseId": "CEEC108-L3-0075-S001",
+     "formId": "CEEC108-L3-0075-F01"
+    },
+    {
+     "key": "B",
+     "text": "協議；約定",
+     "senseId": "CEEC108-L1-0018-S002",
+     "formId": "CEEC108-L1-0018-F02"
+    },
+    {
+     "key": "C",
+     "text": "小心；謹慎",
+     "senseId": "CEEC108-L1-0143-S003",
+     "formId": "CEEC108-L1-0143-F01"
+    },
+    {
+     "key": "D",
+     "text": "國家；政府(作為政治實體)",
+     "senseId": "CEEC108-L2-0842-S006",
+     "formId": "CEEC108-L2-0842-F01"
+    }
+   ],
+   "correctAnswer": "國家；政府(作為政治實體)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "國家；政府(作為政治實體)"
+   ],
+   "translation": "一個主權國家可以制定自己的法律，並與其他國家簽署協議。",
+   "explanation": "例句中的 state 是 state(n.)，在本句的意思是「國家；政府(作為政治實體)」。其他選項依序是 agreement(n.)、care(n.)、benefit(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0842-S006-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0842-S006-MEAN",
+   "source": "derived",
+   "ruleId": "R-meaning-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0842-S006",
+     "revision": 2,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0842-S006-EX01",
+     "revision": 2,
+     "role": "stem"
+    },
+    {
+     "id": "CEEC108-L1-0018-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0018-F02",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0143-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0143-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0075-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0075-F01",
      "revision": 0,
      "role": "distractor"
     }

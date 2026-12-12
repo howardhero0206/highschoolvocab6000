@@ -13,7 +13,8 @@
   "notes": [
     "試行題庫，AI內容審查稿；Howard正式核准及Repository驗證前不得啟用。",
     "Phase 2.1：依 Authored_question_patch.json 修訂 7 題 (原 questionId 保留，revision 0→1)；全部仍 ai-reviewed，未經教師核准。",
-    "Phase 2.1：依 authored_252_rationale_patch.json 補寫 33 題誘答個別化解析 (revision +1)；全部仍 ai-reviewed，未經教師核准。"
+    "Phase 2.1：依 authored_252_rationale_patch.json 補寫 33 題誘答個別化解析 (revision +1)；全部仍 ai-reviewed，未經教師核准。",
+    "Phase 2.1 第四輪：Q-CEEC108-L4-0051-S002-GM01 依 Howard 決定修訂 (revision 0→1)，仍 ai-reviewed。"
   ],
   "questions": [
     {
@@ -2994,25 +2995,25 @@
       "senseId": "CEEC108-L4-0051-S002",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Artists may face serious legal consequences if they _____ another person's original illustrations and present them as their own work without obtaining permission beforehand.",
+      "questionText": "When artists _____ someone else's original illustrations, they take them without permission and falsely claim to have created the images themselves.",
       "options": [
         {
           "key": "A",
           "text": "credit",
           "partOfSpeech": "vt.",
-          "rationaleZh": "credit不符合本句「挪用；擅自取用」所需的語意或搭配。"
+          "rationaleZh": "credit表示歸功於某人或標註來源，與冒稱作品為自己創作的行為相反。"
         },
         {
           "key": "B",
-          "text": "display",
+          "text": "license",
           "partOfSpeech": "vt.",
-          "rationaleZh": "display不符合本句「挪用；擅自取用」所需的語意或搭配。"
+          "rationaleZh": "license表示授權使用，不表示未經許可便擅自取用他人作品。"
         },
         {
           "key": "C",
           "text": "protect",
           "partOfSpeech": "vt.",
-          "rationaleZh": "protect不符合本句「挪用；擅自取用」所需的語意或搭配。"
+          "rationaleZh": "protect表示保護，不表示挪用他人作品。"
         },
         {
           "key": "D",
@@ -3027,17 +3028,18 @@
       "acceptedAnswers": [
         "appropriate"
       ],
-      "translation": "藝術家若未事先獲得許可便擅自取用他人原創插畫，並宣稱是自己作品，可能面臨嚴重法律後果。",
-      "explanation": "without obtaining permission及present them as their own指未經同意取用他人作品。",
+      "translation": "當藝術家擅自挪用他人的原創插圖時，他們未經許可便取用這些作品，並謊稱這些圖像是自己創作的。",
+      "explanation": "appropriate表示擅自取用或挪用，符合without permission及falsely claim所呈現的語境。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0051-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "ai-reviewed",
         "author": "ChatGPT",
         "aiReviewedBy": "ChatGPT",
         "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Phase 2.1 第四輪：Howard 2026-12-13 決定以 license 取代 display，並修訂題幹、翻譯及選項解析 (questionId 及正解位置 D 不變)。"
       },
       "dependsOn": [
         {

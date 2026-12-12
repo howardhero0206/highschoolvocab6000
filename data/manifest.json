@@ -12,8 +12,8 @@
   "completeEntries": 100,
   "approvedSenses": 321,
   "approvedQuestions": 0,
-  "derivedQuestions": 0,
-  "derivedCandidates": 1704,
+  "derivedQuestions": 4,
+  "derivedCandidates": 1709,
   "derivedExcluded": 0
  },
  "levels": {
@@ -47,7 +47,7 @@
    "approvedSenses": 89,
    "approvedQuestions": 0,
    "derivedQuestions": 0,
-   "contentVersion": "ce2ed78f327a",
+   "contentVersion": "f6ffdfc33338",
    "questionBankVersion": null,
    "summary": "levels/L2/summary.json",
    "detail": [
@@ -68,15 +68,17 @@
    "completeEntries": 17,
    "approvedSenses": 51,
    "approvedQuestions": 0,
-   "derivedQuestions": 0,
+   "derivedQuestions": 1,
    "contentVersion": "4c45fbd18752",
-   "questionBankVersion": null,
+   "questionBankVersion": "c26ef424c76d",
    "summary": "levels/L3/summary.json",
    "detail": [
     "levels/L3/detail-01.json",
     "levels/L3/detail-02.json"
    ],
-   "quiz": [],
+   "quiz": [
+    "quiz/L3/matching.json"
+   ],
    "batches": [
     "B-L3-000-R01"
    ]
@@ -110,9 +112,9 @@
    "completeEntries": 16,
    "approvedSenses": 37,
    "approvedQuestions": 0,
-   "derivedQuestions": 0,
+   "derivedQuestions": 1,
    "contentVersion": "aea59e7ce434",
-   "questionBankVersion": null,
+   "questionBankVersion": "35f11c617b1c",
    "summary": "levels/L5/summary.json",
    "detail": [
     "levels/L5/detail-01.json",
@@ -120,7 +122,9 @@
     "levels/L5/detail-06.json",
     "levels/L5/detail-07.json"
    ],
-   "quiz": [],
+   "quiz": [
+    "quiz/L5/matching.json"
+   ],
    "batches": [
     "B-L5-000-R01"
    ]
@@ -132,9 +136,9 @@
    "completeEntries": 17,
    "approvedSenses": 30,
    "approvedQuestions": 0,
-   "derivedQuestions": 0,
+   "derivedQuestions": 2,
    "contentVersion": "a900ee61f3b0",
-   "questionBankVersion": null,
+   "questionBankVersion": "12bd17c787a5",
    "summary": "levels/L6/summary.json",
    "detail": [
     "levels/L6/detail-01.json",
@@ -142,7 +146,9 @@
     "levels/L6/detail-08.json",
     "levels/L6/detail-10.json"
    ],
-   "quiz": [],
+   "quiz": [
+    "quiz/L6/matching.json"
+   ],
    "batches": [
     "B-L6-000-R01"
    ]
@@ -191,13 +197,13 @@
   },
   {
    "path": "levels/L2/detail-09.json",
-   "bytes": 6228,
-   "sha256": "bba49eb9f1e07905014c4548cbe185c0303693e45bef21265195a876814aa898"
+   "bytes": 6254,
+   "sha256": "1b5d19c4ddd4190c133005571023bfccd9093b9826dd206374b9ce10ff518036"
   },
   {
    "path": "levels/L2/summary.json",
-   "bytes": 42105,
-   "sha256": "9aa3e6973c00d7658f7980146c73712b6c8064d578779dd644a188625c683c89"
+   "bytes": 42131,
+   "sha256": "2e4fb47ac019f3d0224bf283cb29df2970af86d19ec8a29d583b17d949c57282"
   },
   {
    "path": "levels/L3/detail-01.json",
@@ -295,9 +301,24 @@
    "sha256": "063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868"
   },
   {
+   "path": "quiz/L3/matching.json",
+   "bytes": 1827,
+   "sha256": "c26ef424c76d6d0dff79482dd10902719062656ab214de6aa2e2b3a31b8220e2"
+  },
+  {
+   "path": "quiz/L5/matching.json",
+   "bytes": 1776,
+   "sha256": "35f11c617b1c5a9a4345291aeaa7eed79443f0af3f831c77713822db019e7c63"
+  },
+  {
+   "path": "quiz/L6/matching.json",
+   "bytes": 3361,
+   "sha256": "12bd17c787a539757eda875fa1c887e4ed67236cd76f7299eab48058c2c79eae"
+  },
+  {
    "path": "quiz/index.json",
-   "bytes": 301,
-   "sha256": "f03e502f51225f2653302cc294756eed3a97707b8e40436cc4f16b609a8aee37"
+   "bytes": 1344,
+   "sha256": "bca36bf0b6859171fcc959351abfc94c7e83d11eea89dc1e38b21f2486b529a4"
   }
  ]
 }

@@ -17,7 +17,8 @@
 - --content-revisions：Howard 同意的教材修訂紀錄 (content-revision-record)。列出的字義先核對「目前內容＝提案值、原始內容＝紀錄的 before」
   且已重新核准，再從比對中排除；題目 dependsOn 依紀錄的 authoredDependsOnUpdates 還原修訂號後再比對。
 - --rationale-revisions：誘答解析修訂紀錄 (rationale-revision-record)。核對目前解析＝紀錄 after、雜湊一致、只改誘答 rationaleZh，
-  再把解析、revision、source 還原後比對 (修訂鏈：原始檔 → 40 題修訂 → 教材修訂 dependsOn → 誘答解析)。
+  再把解析、revision、source 還原後比對 (修訂鏈：原始檔 → 40 題修訂 → 教材修訂 dependsOn → 誘答解析 → 整題修訂)。
+- --question-revisions：Howard 核定的整題修訂紀錄 (question-revision-record)。目前題目雜湊＝紀錄 after，還原為 before 後再比對。
 本工具只讀取，不修改任何檔案。
 """
 import argparse
@@ -71,6 +72,7 @@ def main():
     ap.add_argument('--question-patch', help='Authored 題修訂提案 JSON (phase2-authored-review-proposal)')
     ap.add_argument('--content-revisions', help='Howard 同意的教材修訂紀錄 JSON (content-revision-record)')
     ap.add_argument('--rationale-revisions', help='誘答解析修訂紀錄 JSON (rationale-revision-record)')
+    ap.add_argument('--question-revisions', help='Howard 核定的整題修訂紀錄 JSON (question-revision-record)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
     if rec.get('documentType') != 'teacher-authorization-record':
@@ -100,7 +102,7 @@ def main():
             errs.append(f'{s["senseId"]}：修訂後未重新核准或 revision 不是 {c["revisionTo"]}')
         if orig_s is not None and (orig_s.get('review') or {}).get('revision', 0) != c['revisionFrom']:
             errs.append(f'{s["senseId"]}：原始 revision 與紀錄不符')
-        for pp in cprop.get(s['senseId'], []):
+        for pp in c.get('proposals') or cprop.get(s['senseId'], []):
             if pp['field'] == 'meaningZh':
                 cur, old = s.get('meaningZh'), (orig_s or {}).get('meaningZh')
                 want_old = c['before'].get('meaningZh')
@@ -130,7 +132,25 @@ def main():
     def qhash(q):
         return hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
+    qrev = {}
+    if a.question_revisions:
+        qr = L.load_json(a.question_revisions)
+        if qr.get('documentType') != 'question-revision-record' or qr.get('decidedBy') not in L.APPROVERS:
+            sys.exit('整題修訂紀錄格式不符或不是 Howard 的決定。')
+        qrev = {c['questionId']: c for c in qr.get('changes') or []}
+
+    def undo_question(q):
+        c = qrev.get(q['questionId'])
+        if not c:
+            return q
+        if qhash(q) != c['sha256After'] or qhash(c['before']) != c['sha256Before']:
+            errs.append(f'{q["questionId"]}：與整題修訂紀錄的雜湊不同')
+        if q.get('questionId') != c['before'].get('questionId') or q.get('correctOptionKey') != c['before'].get('correctOptionKey'):
+            errs.append(f'{q["questionId"]}：整題修訂不得改變 questionId 或正解位置')
+        return copy.deepcopy(c['before'])
+
     def undo_rationale(q):
+        q = undo_question(q)
         c = rat.get(q['questionId'])
         if not c:
             return q

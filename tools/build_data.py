@@ -130,12 +130,17 @@ def runtime_question(q, cix=None):
     return out
 
 
-def rule_authorized(rules, level, rule_id, version):
-    """(級別、規則、版本) 是否已由 Howard 授權 (content/quiz-rules.json authorized)。"""
+def rule_authorized(rules, level, rule_id, version, q=None):
+    """(級別、規則、版本) 是否已由 Howard 授權 (content/quiz-rules.json authorized)。
+    授權項目有 questions (逐題授權) 時，只有列出且內容雜湊相同的題目算授權；新增或內容改變的題目不沿用。"""
     for a in (rules or {}).get('authorized') or []:
         if (a.get('level') == level and a.get('ruleId') == rule_id and a.get('version') == version
                 and a.get('authorizedBy') in L.APPROVERS and a.get('authorizedAt')):
-            return True
+            if a.get('questions') is None:
+                return True
+            if q is not None and any(x.get('questionId') == q.get('questionId') and x.get('sha256') == L.question_hash(q)
+                                     for x in a['questions']):
+                return True
     return False
 
 
@@ -303,7 +308,7 @@ def main():
             sys.exit('Derived 候選題驗證有錯誤 (教材已修訂？請執行 node tools/build_derived.mjs 重新產生)，停止建置。')
         for q in d['questions']:
             derived_stats['candidates'] += 1
-            if q.get('source') != 'derived' or not rule_authorized(rules, q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion')):
+            if q.get('source') != 'derived' or not rule_authorized(rules, q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion'), q):
                 continue
             if q['questionId'] in excluded or L.status_of(q) in ('rejected', 'retired'):
                 derived_stats['excluded'] += 1

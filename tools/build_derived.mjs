@@ -536,6 +536,22 @@ export function generate(contentDir) {
   // 審查暫緩 (content/derived-holds.json)：只能「少出題」，列出的候選題不產生；移除暫緩須 Howard 確認
   const holdsPath = join(contentDir, 'derived-holds.json');
   const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
+  // Howard 逐題核定的可接受答案變體 (content/derived-answer-variants.json)
+  const varPath = join(contentDir, 'derived-answer-variants.json');
+  const answerVars = new Map();
+  if (existsSync(varPath)) for (const v of loadJSON(varPath).variants || []) {
+    if (!APPROVERS.has(v.decidedBy)) throw new Error(`答案變體 ${v.questionId} 不是 Howard 核定`);
+    answerVars.set(v.questionId, (answerVars.get(v.questionId) || []).concat(v));
+  }
+  const applyVariants = q => {
+    for (const v of answerVars.get(q.questionId) || []) {
+      const h = q.hint || {};
+      if (h.firstLetter && !v.text.toLowerCase().startsWith(h.firstLetter.toLowerCase())) throw new Error(`答案變體 ${v.text} 與 ${q.questionId} 首字母提示不符`);
+      if (h.letterCount && v.text.replace(/[^A-Za-z]/g, '').length !== h.letterCount) throw new Error(`答案變體 ${v.text} 與 ${q.questionId} 字母數提示不符`);
+      if (!q.acceptedAnswers.includes(v.text)) q.acceptedAnswers.push(v.text);
+      q.answerVariants = (q.answerVariants || []).concat({ text: v.text, variety: v.variety, accepted: true, reasonZh: v.reasonZh });
+    }
+  };
   const byLevel = {};
   const review = [];      // 候選題審查資料
   const skipped = [];     // 略過紀錄
@@ -563,6 +579,7 @@ export function generate(contentDir) {
           continue;
         }
         if (r.q) {
+          applyVariants(r.q);
           const extra = { next: r.q._next }; delete r.q._next;
           byLevel[n][t].push(r.q);
           review.push(reviewRow(r.q, info, r, extra));

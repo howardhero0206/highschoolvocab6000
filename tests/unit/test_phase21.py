@@ -51,7 +51,9 @@ class AuthoredRevisionTests(unittest.TestCase):
         for q in self.qs:
             c = self.chg.get(q['questionId'])
             rc = self.rat.get(q['questionId'])
-            if rc:
+            if q['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01':
+                self.assertEqual((q['source'], q['review']['revision']), ('revised', 1))   # Howard 核定整題修訂
+            elif rc:
                 # 誘答解析修訂：只改誘答 rationaleZh，revision +1，source revised
                 self.assertNotIn(q['questionId'], self.chg)
                 self.assertEqual(q['review']['revision'], rc['revisionFrom'] + 1)
@@ -106,20 +108,31 @@ class RationaleRevisionTests(unittest.TestCase):
     def test_counts_and_holds(self):
         rr = L.load_json(RREV)
         self.assertEqual(rr['applied'], 251)
+        self.assertEqual(sum(len(c['edits']) for c in rr['changes']), 753)
         self.assertEqual(rr['conflicts'], [])
-        held = L.load_json(ROOT / 'content' / 'authored-holds.json')['holds']
-        self.assertEqual([h['questionId'] for h in held], ['Q-CEEC108-L4-0051-S002-GM01'])
-        self.assertEqual(rr['skippedHeld'], ['Q-CEEC108-L4-0051-S002-GM01'])
-        q = next(x for x in authored() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
-        self.assertEqual(q['review']['revision'], 0, '暫緩題目內容維持原樣')
-        self.assertIn('display', [o['text'] for o in q['options']])
+        self.assertEqual(L.load_json(ROOT / 'content' / 'authored-holds.json')['holds'], [])
         revs = collections.Counter((x['source'], x['review']['revision']) for x in authored())
-        self.assertEqual(revs, {('revised', 1): 291, ('authored', 0): 9})
+        self.assertEqual(revs, {('revised', 1): 292, ('authored', 0): 8})
+
+    def test_gm01_revision(self):
+        qr = L.load_json(ROOT / 'content' / 'review' / 'phase2-1' / 'question_revision_record.json')
+        self.assertEqual(qr['decidedBy'], 'Howard Chang')
+        q = next(x for x in authored() if x['questionId'] == 'Q-CEEC108-L4-0051-S002-GM01')
+        self.assertEqual(L.question_hash(q), qr['changes'][0]['sha256After'])
+        self.assertEqual([o['text'] for o in q['options']], ['credit', 'license', 'protect', 'appropriate'])
+        self.assertEqual((q['correctOptionKey'], q['correctAnswer']), ('D', 'appropriate'))
+        self.assertTrue(all(o.get('rationaleZh') for o in q['options'] if o['key'] != 'D'))
+        self.assertTrue(q['explanation'].startswith('appropriate'))
+        self.assertEqual(q['review'], {**q['review'], 'status': 'ai-reviewed', 'revision': 1})
 
     def test_held_question_cannot_be_approved(self):
         tmp = Path(tempfile.mkdtemp(prefix='v6k-p21h-'))
         try:
             shutil.copytree(ROOT / 'content', tmp / 'content')
+            hp = tmp / 'content' / 'authored-holds.json'
+            d = L.load_json(hp)
+            d['holds'] = [{'questionId': 'Q-CEEC108-L4-0051-S002-GM01', 'reasonZh': '測試'}]
+            hp.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
             p = tmp / 'content' / 'questions' / 'L4' / 'QB-L4-000.json'
             r = run(sys.executable, 'tools/approve_batch.py', str(p), '--by', 'Howard Chang', '--ids', 'Q-CEEC108-L4-0051-S002-GM01', '--dry-run')
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -127,6 +140,51 @@ class RationaleRevisionTests(unittest.TestCase):
             self.assertIn('審查暫緩', r.stdout)
         finally:
             shutil.rmtree(tmp)
+
+
+class Round4Tests(unittest.TestCase):
+    def test_question_level_authorization_not_inherited(self):
+        """逐題授權：同級別新增或內容改變的配對題不沿用授權"""
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-p21m-'))
+        try:
+            shutil.copytree(ROOT / 'content', tmp / 'content')
+            p = tmp / 'content' / 'derived' / 'L6' / 'QB-L6-908.json'
+            d = L.load_json(p)
+            d['questions'][0]['explanation'] += '。'      # 內容改變 (雜湊不同)
+            extra = json.loads(json.dumps(d['questions'][1]))
+            extra['questionId'] = 'Q-CEEC108-L6-0127-S001-MAD01'   # 新增題 (不在授權清單)
+            p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            sys.path.insert(0, str(ROOT / 'tools'))
+            import build_data as B
+            rules = L.load_json(tmp / 'content' / 'quiz-rules.json')
+            self.assertFalse(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', d['questions'][0]))
+            self.assertTrue(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', d['questions'][1]))
+            self.assertFalse(B.rule_authorized(rules, 6, 'R-matching', '1.1.0', extra))
+            self.assertFalse(B.rule_authorized(rules, 4, 'R-matching', '1.1.0', d['questions'][1]))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_spring_variants_accepted(self):
+        qs = {q['questionId']: q for p in (ROOT / 'content' / 'derived').glob('L1/*.json') for q in L.load_json(p)['questions']}
+        js = ("import { checkTyped } from './js/quiz/answer.js';"
+              "const acc = JSON.parse(process.argv[1]);"
+              "console.log(JSON.stringify(['sprang','sprung','Sprung','spring','sprunk'].map(x => checkTyped(x, acc).correct)));")
+        for qid in ('Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'):
+            q = qs[qid]
+            self.assertEqual(q['acceptedAnswers'], ['sprang', 'sprung'])
+            r = run('node', '--input-type=module', '-e', js, json.dumps(q['acceptedAnswers']))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [True, True, True, False, False])
+
+    def test_state_examples(self):
+        rec = L.load_json(ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json')
+        st = {c['senseId']: c for c in rec['changes'] if c['senseId'].startswith('CEEC108-L2-0842')}
+        self.assertEqual(sorted(st), ['CEEC108-L2-0842-S005', 'CEEC108-L2-0842-S006'])
+        ids = {q['questionId'] for p in (ROOT / 'content' / 'derived').glob('L2/*.json') for q in L.load_json(p)['questions']}
+        self.assertIn('Q-CEEC108-L2-0842-S005-MCD01', ids)
+        self.assertIn('Q-CEEC108-L2-0842-S006-MCD01', ids)
+        self.assertIn('Q-CEEC108-L2-0842-S006-CTD01', ids)
+        self.assertNotIn('Q-CEEC108-L2-0842-S005-CTD01', ids, '新例句含 States，自動檢查判定洩漏答案')
 
 
 class ContentRevisionTests(unittest.TestCase):
@@ -194,12 +252,17 @@ class DerivedPolicyTests(unittest.TestCase):
         rules = {r['ruleId']: r['version'] for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
         for rid in ('R-meaning-choice', 'R-listening', 'R-pos-choice', 'R-matching'):
             self.assertEqual(rules[rid], '1.1.0')
-        self.assertEqual(L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized'], [], '本輪不得授權規則')
+        auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
+        # 只有 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6)，沒有整級授權
+        self.assertEqual({(a['level'], a['ruleId'], a['version']) for a in auth}, {(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')})
+        self.assertTrue(all(a.get('questions') for a in auth))
+        self.assertEqual(sorted(x['questionId'] for a in auth for x in a['questions']),
+                         ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'])
         for q in self.qs:
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
     def test_holds_not_generated(self):
-        self.assertEqual(len(self.holds), 16)
+        self.assertEqual(len(self.holds), 11)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 
     def test_participle_boundary(self):
@@ -233,8 +296,11 @@ class OfficialDataIsolationTests(unittest.TestCase):
     def test_no_unapproved_questions_in_data_or_offline(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         self.assertEqual(m['counts']['approvedQuestions'], 0)
-        self.assertEqual(m['counts']['derivedQuestions'], 0)
-        self.assertFalse(list((ROOT / 'data' / 'quiz').glob('L*/*.json')))
+        self.assertEqual(m['counts']['derivedQuestions'], 4)
+        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        self.assertEqual(got, ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'])
+        holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        self.assertFalse(holds & set(got))
         sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
         self.assertNotIn("'content/", sw)
         self.assertNotIn('"content/', sw)
