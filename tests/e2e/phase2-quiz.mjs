@@ -146,7 +146,9 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     ok('[official] 只選暫未開放題型時不能開始測驗', bad.error === 'start-disabled', JSON.stringify(bad.error || bad.att));
     const idx = await p.evaluate(async () => { const r = await fetch('/highschoolvocab6000/data/quiz/index.json'); return r.json(); });
     const per = {}; Object.entries(idx.counts).forEach(([k, n]) => { const t = k.split('/')[1]; per[t] = (per[t] || 0) + n; });
-    ok('[official] 題庫索引只含已核准及已授權題型 (共 304 題)', Object.keys(per).sort().join() === OPEN.join() && Object.values(per).reduce((a, b) => a + b, 0) === 304 && per.matching === 4, JSON.stringify(per));
+    const mfc = (await p.evaluate(async () => (await fetch('/highschoolvocab6000/data/manifest.json')).json())).counts;
+    const total = Object.values(per).reduce((a, b) => a + b, 0);
+    ok(`[official] 題庫索引只含已核准及已授權題型 (共 ${total} 題，Pilot 304 題)`, Object.keys(per).sort().join() === OPEN.join() && total === mfc.approvedQuestions + mfc.derivedQuestions && total >= 304 && per.matching === 4, JSON.stringify(per));
     for (const t of OPEN) {
       p.errs.length = 0;
       const r = await runQuiz(p, base, { mode: 'custom', types: [t], size: 5 });
@@ -221,11 +223,13 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     // Phase 2.1 第四輪：spring 例句填空接受 sprang／sprung (實際輸入作答)
     {
       await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['cloze-typing'], size: 'custom', customSize: 100, years: [1], style: 'practice', timing: 'none' });
+      const SPRING = ['Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'];
+      const res = {};
+      // Level 1 題目超過 100 題時一次測驗不一定抽到兩題：最多重做 6 次，直到兩題都實際作答
+      for (let round = 0; round < 6 && !SPRING.every(id => id in res); round++) {
       await p.goto(base + '#/'); await p.goto(base + '#/quiz');
       await p.locator('[data-qa="start"]').click();
       await p.waitForSelector('.qz-card', { timeout: 15000 });
-      const SPRING = ['Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'];
-      const res = {};
       for (let k = 0; k < 120; k++) {
         const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { cur: d.cur, qid: d.questions[d.cur].questionId, ca: d.questions[d.cur].correctAnswer } : null; });
         if (!st) break;
@@ -233,6 +237,8 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
         await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
         if (SPRING.includes(st.qid)) res[st.qid] = await p.evaluate(async i => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); const a = d.answers[i]; return a && a.result ? a.result.correct : null; }, st.cur);
         await p.click('[data-qz="next"]'); await p.waitForTimeout(80);
+      }
+      await p.waitForTimeout(400);
       }
       ok('[full] spring 例句填空輸入 sprung 判定正確', SPRING.every(id => res[id] === true), JSON.stringify(res));
       await p.waitForTimeout(400);

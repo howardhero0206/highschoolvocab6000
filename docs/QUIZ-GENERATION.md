@@ -32,3 +32,14 @@ GSAT Vocabulary Lab 在建置時自動由字庫產生 12 種練習題。Vocabula
 `python3 tools/build_data.py` 輸出：已核准 authored 題＋已授權規則的 derived 題 (排除 exclusions)；任何題目引用的教材修訂號過期或引用未核准教材時停止建置。之後執行 `node tools/build_offline.mjs` 更新離線清單。
 
 完整規格見 `docs/content-import-guide.md` 及 `schema/vocabulary-question.schema.json`。
+
+## Phase 4：已授權 Derived 題目固定 (content/derived-pinned.json)
+
+- `authorize_rules.py` 授權或撤銷後，會把逐題授權題目的完整內容寫入 `content/derived-pinned.json`。
+- 新增教材會改變誘答池或配對分組。此時 `build_derived.mjs` 仍沿用已授權版本，條件是：
+  - 雜湊與授權紀錄相同；
+  - 規則版本仍是目前版本；
+  - dependsOn 修訂號全部仍是目前已核准教材的版本。
+- 這樣已授權題目不會因重新組題而失效。
+- 與固定配對題共用字義的其他配對候選題不產生，維持「每個字義最多一組配對」。
+- 教材修訂或規則改版時，固定版本自動失效，需要重新審查及授權。

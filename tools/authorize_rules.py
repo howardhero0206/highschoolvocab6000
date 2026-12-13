@@ -132,7 +132,31 @@ def main():
     print('\n'.join(changes) if changes else '沒有變更。')
     if changes and not a.dry_run:
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(sync_pins(content, doc))
         print(f'已寫入 {path}。請重新執行 python3 tools/build_data.py 及 node tools/build_offline.mjs。')
+
+
+def sync_pins(content, rules_doc):
+    """Phase 4：把逐題授權題目的完整內容存入 content/derived-pinned.json。
+    之後新增教材使誘答池或配對分組改變時，build_derived 會沿用已授權版本 (只要其 dependsOn 修訂號仍是最新)，
+    已授權題目不會因重新組題而失效；教材修訂時 dependsOn 不符，固定版本自動失效 (需重新審查、授權)。"""
+    pin_path = content / 'derived-pinned.json'
+    old = {q['questionId']: q for q in (L.load_json(pin_path).get('questions') or [])} if pin_path.exists() else {}
+    cur = {}
+    for p in (content / 'derived').glob('L*/*.json'):
+        for q in L.load_json(p).get('questions') or []:
+            cur[q['questionId']] = q
+    pins = []
+    for x in rules_doc.get('authorized') or []:
+        for i in x.get('questions') or []:
+            body = next((q for q in (cur.get(i['questionId']), old.get(i['questionId'])) if q and L.question_hash(q) == i['sha256']), None)
+            if body:
+                pins.append(body)
+    pins.sort(key=lambda q: q['questionId'])
+    pin_path.write_text(json.dumps({'format': 'vocab6000-lab/derived-pinned', 'formatVersion': 1,
+                                    'noteZh': '由 tools/authorize_rules.py 產生：Howard 逐題授權的 Derived 題目完整內容 (雜湊與 quiz-rules.json authorized 相同)。請勿手動修改。',
+                                    'questions': pins}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return f'已更新 {pin_path} (固定 {len(pins)} 題已授權 Derived 題目)。'
 
 
 if __name__ == '__main__':
