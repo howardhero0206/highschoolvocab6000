@@ -2,36 +2,37 @@
  "format": "vocab6000-lab/data-manifest",
  "formatVersion": 1,
  "schemaVersion": "1.0.1",
- "dataVersion": "0.5.0",
+ "dataVersion": "0.6.0",
  "dataset": "ceec108-vocabulary6000",
  "sourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
  "generator": "tools/build_data.py",
  "counts": {
   "official": 6012,
-  "contentEntries": 1300,
-  "completeEntries": 1300,
-  "approvedSenses": 2554,
+  "contentEntries": 1900,
+  "completeEntries": 1900,
+  "approvedSenses": 3689,
   "approvedQuestions": 1368,
   "derivedQuestions": 4,
-  "derivedCandidates": 13985,
+  "derivedCandidates": 20350,
   "derivedExcluded": 0
  },
  "levels": {
   "1": {
    "level": 1,
    "official": 1002,
-   "contentEntries": 217,
-   "completeEntries": 217,
-   "approvedSenses": 551,
+   "contentEntries": 317,
+   "completeEntries": 317,
+   "approvedSenses": 793,
    "approvedQuestions": 265,
    "derivedQuestions": 0,
-   "contentVersion": "03388d99ca70",
+   "contentVersion": "16a62098ef51",
    "questionBankVersion": "dd2129218f4c",
    "summary": "levels/L1/summary.json",
    "detail": [
     "levels/L1/detail-01.json",
     "levels/L1/detail-02.json",
     "levels/L1/detail-03.json",
+    "levels/L1/detail-04.json",
     "levels/L1/detail-05.json",
     "levels/L1/detail-09.json"
    ],
@@ -45,25 +46,27 @@
    "batches": [
     "B-L1-000-R01",
     "B-L1-001",
-    "B-L1-002"
+    "B-L1-002",
+    "B-L1-003"
    ],
    "text": "levels/L1/text.json"
   },
   "2": {
    "level": 2,
    "official": 1002,
-   "contentEntries": 217,
-   "completeEntries": 217,
-   "approvedSenses": 494,
+   "contentEntries": 317,
+   "completeEntries": 317,
+   "approvedSenses": 688,
    "approvedQuestions": 247,
    "derivedQuestions": 0,
-   "contentVersion": "c5a3ce68ea2a",
+   "contentVersion": "8a546ffd6e63",
    "questionBankVersion": "b133cef49232",
    "summary": "levels/L2/summary.json",
    "detail": [
     "levels/L2/detail-01.json",
     "levels/L2/detail-02.json",
     "levels/L2/detail-03.json",
+    "levels/L2/detail-04.json",
     "levels/L2/detail-06.json",
     "levels/L2/detail-09.json"
    ],
@@ -77,25 +80,27 @@
    "batches": [
     "B-L2-000-R01",
     "B-L2-001",
-    "B-L2-002"
+    "B-L2-002",
+    "B-L2-003"
    ],
    "text": "levels/L2/text.json"
   },
   "3": {
    "level": 3,
    "official": 1002,
-   "contentEntries": 217,
-   "completeEntries": 217,
-   "approvedSenses": 423,
+   "contentEntries": 317,
+   "completeEntries": 317,
+   "approvedSenses": 610,
    "approvedQuestions": 230,
    "derivedQuestions": 1,
-   "contentVersion": "ac54bdb56ebd",
+   "contentVersion": "f928c805cc5e",
    "questionBankVersion": "e1d5e5963a95",
    "summary": "levels/L3/summary.json",
    "detail": [
     "levels/L3/detail-01.json",
     "levels/L3/detail-02.json",
-    "levels/L3/detail-03.json"
+    "levels/L3/detail-03.json",
+    "levels/L3/detail-04.json"
    ],
    "quiz": [
     "quiz/L3/cloze-choice.json",
@@ -109,25 +114,27 @@
    "batches": [
     "B-L3-000-R01",
     "B-L3-001",
-    "B-L3-002"
+    "B-L3-002",
+    "B-L3-003"
    ],
    "text": "levels/L3/text.json"
   },
   "4": {
    "level": 4,
    "official": 1002,
-   "contentEntries": 216,
-   "completeEntries": 216,
-   "approvedSenses": 403,
+   "contentEntries": 316,
+   "completeEntries": 316,
+   "approvedSenses": 596,
    "approvedQuestions": 216,
    "derivedQuestions": 0,
-   "contentVersion": "99a1a2661404",
+   "contentVersion": "563fc60c3b9a",
    "questionBankVersion": "69b421271886",
    "summary": "levels/L4/summary.json",
    "detail": [
     "levels/L4/detail-01.json",
     "levels/L4/detail-02.json",
     "levels/L4/detail-03.json",
+    "levels/L4/detail-04.json",
     "levels/L4/detail-06.json",
     "levels/L4/detail-09.json"
    ],
@@ -141,25 +148,27 @@
    "batches": [
     "B-L4-000-R01",
     "B-L4-001",
-    "B-L4-002"
+    "B-L4-002",
+    "B-L4-003"
    ],
    "text": "levels/L4/text.json"
   },
   "5": {
    "level": 5,
    "official": 1002,
-   "contentEntries": 216,
-   "completeEntries": 216,
-   "approvedSenses": 347,
+   "contentEntries": 316,
+   "completeEntries": 316,
+   "approvedSenses": 510,
    "approvedQuestions": 208,
    "derivedQuestions": 1,
-   "contentVersion": "c28e818067a5",
+   "contentVersion": "bd8d1f990150",
    "questionBankVersion": "9656bd9b6130",
    "summary": "levels/L5/summary.json",
    "detail": [
     "levels/L5/detail-01.json",
     "levels/L5/detail-02.json",
     "levels/L5/detail-03.json",
+    "levels/L5/detail-04.json",
     "levels/L5/detail-06.json",
     "levels/L5/detail-07.json"
    ],
@@ -175,25 +184,27 @@
    "batches": [
     "B-L5-000-R01",
     "B-L5-001",
-    "B-L5-002"
+    "B-L5-002",
+    "B-L5-003"
    ],
    "text": "levels/L5/text.json"
   },
   "6": {
    "level": 6,
    "official": 1002,
-   "contentEntries": 217,
-   "completeEntries": 217,
-   "approvedSenses": 336,
+   "contentEntries": 317,
+   "completeEntries": 317,
+   "approvedSenses": 492,
    "approvedQuestions": 202,
    "derivedQuestions": 2,
-   "contentVersion": "fb350641a9c9",
+   "contentVersion": "907fe31f663c",
    "questionBankVersion": "382f25fbb911",
    "summary": "levels/L6/summary.json",
    "detail": [
     "levels/L6/detail-01.json",
     "levels/L6/detail-02.json",
     "levels/L6/detail-03.json",
+    "levels/L6/detail-04.json",
     "levels/L6/detail-08.json",
     "levels/L6/detail-10.json"
    ],
@@ -209,7 +220,8 @@
    "batches": [
     "B-L6-000-R01",
     "B-L6-001",
-    "B-L6-002"
+    "B-L6-002",
+    "B-L6-003"
    ],
    "text": "levels/L6/text.json"
   }
@@ -227,8 +239,13 @@
   },
   {
    "path": "levels/L1/detail-03.json",
-   "bytes": 27683,
-   "sha256": "5fa85767a36be4961df936db1e99b9ebc12b0800554c78599db7a50cbbb9f917"
+   "bytes": 168636,
+   "sha256": "d35cd29d2cf73ccb7fde060e05b28311fa936326775dc9cff900bff801524580"
+  },
+  {
+   "path": "levels/L1/detail-04.json",
+   "bytes": 32778,
+   "sha256": "34c324d31b93e29548316dd4ec72cc3fb2b2237c1230970d80d40322df8b3dbf"
   },
   {
    "path": "levels/L1/detail-05.json",
@@ -242,13 +259,13 @@
   },
   {
    "path": "levels/L1/summary.json",
-   "bytes": 53253,
-   "sha256": "b37b2e5dc057f211870da2f87269116d3cccf10d6e1290a85c9b62fbb68c104b"
+   "bytes": 78285,
+   "sha256": "c064caea501f58eddace714b0489add330165cb37ec5fca358a176c81fe78e06"
   },
   {
    "path": "levels/L1/text.json",
-   "bytes": 97750,
-   "sha256": "1c7a4f05957aab6030232c43b368824e510867a7e39b5ae4125651d0ff471af8"
+   "bytes": 141278,
+   "sha256": "88342825127c82fa9f7f2f84bf58888ff1c37b33999aa264769f04ca355851a2"
   },
   {
    "path": "levels/L2/detail-01.json",
@@ -262,8 +279,13 @@
   },
   {
    "path": "levels/L2/detail-03.json",
-   "bytes": 20801,
-   "sha256": "8bcf7eaf2e5b54485c6620d98eab84556d23305502d0c31c6dc3f9612282fac2"
+   "bytes": 159414,
+   "sha256": "06067c37640e9238fde8d832c63748551480f5beb0917101a9d3ea5287f4a49f"
+  },
+  {
+   "path": "levels/L2/detail-04.json",
+   "bytes": 24374,
+   "sha256": "3579eadbbc4872fbc9a43c770afa4f03be984fe6e8c824fc7352169d3f037b58"
   },
   {
    "path": "levels/L2/detail-06.json",
@@ -277,13 +299,13 @@
   },
   {
    "path": "levels/L2/summary.json",
-   "bytes": 55963,
-   "sha256": "e5a0be0d5f1ef6f07dbcef83e41c2d5a4c357f1ddb5ce5e43b587a3dfd07ad0b"
+   "bytes": 78864,
+   "sha256": "d9d73f452b873ae607c1816dd75884823d3c6c6bcf7dfedd524b160ec573c9af"
   },
   {
    "path": "levels/L2/text.json",
-   "bytes": 106757,
-   "sha256": "4f60aa864dec797c2f2a28cede75f4c64f80b9654911bd5d67544ec0ed8a6991"
+   "bytes": 152632,
+   "sha256": "0097a8d5d0aadbc6048d65ec4cc0e23e92c0bb16ef88d4944fecd9155e5cfe0b"
   },
   {
    "path": "levels/L3/detail-01.json",
@@ -297,18 +319,23 @@
   },
   {
    "path": "levels/L3/detail-03.json",
-   "bytes": 30356,
-   "sha256": "ba8dd13778ad1ee20afa4b1dbeaf21635ed90bcb54c67f75875b82afc9317cca"
+   "bytes": 164985,
+   "sha256": "ec57ed4fea2361d07d69af5a8ba9ae872b202c2efcada23d946ba23fa13c0933"
+  },
+  {
+   "path": "levels/L3/detail-04.json",
+   "bytes": 31698,
+   "sha256": "305b45f828fa12adca9f674ca9a7bfbc4ce639fefd164b8b14d3032b7efd3baa"
   },
   {
    "path": "levels/L3/summary.json",
-   "bytes": 51360,
-   "sha256": "8a8482c9dd320e5d97bd931ba1c2c7870a38cb24c6556e73ac8ba3de3f761f36"
+   "bytes": 73798,
+   "sha256": "726819fd450e52a87265a031e44ddea49d0ccfe009f2839b5accd6b90b28763b"
   },
   {
    "path": "levels/L3/text.json",
-   "bytes": 113397,
-   "sha256": "16197d39bca43f1d382c740afbc9ebf836d3b63eb64591e7bd79f8bb9a915415"
+   "bytes": 164153,
+   "sha256": "2389874a0a1234cc5aa024571ce8068de4635365e347242eba1d3a8a47df2481"
   },
   {
    "path": "levels/L4/detail-01.json",
@@ -322,8 +349,13 @@
   },
   {
    "path": "levels/L4/detail-03.json",
-   "bytes": 24911,
-   "sha256": "e3ace0ff182da359fef36109e9ea4ab9a380c925e348911ec6957a464f4d4dcf"
+   "bytes": 176993,
+   "sha256": "c460d345de5408c59e50ad70fb47c436819b862967d17b9e3b6020cb20c6a978"
+  },
+  {
+   "path": "levels/L4/detail-04.json",
+   "bytes": 24472,
+   "sha256": "9661559256298baa99d5cdc699c76f80aeabc458350c60fb2d7a711c03a7e3ad"
   },
   {
    "path": "levels/L4/detail-06.json",
@@ -337,13 +369,13 @@
   },
   {
    "path": "levels/L4/summary.json",
-   "bytes": 51649,
-   "sha256": "3126966a94719b53a7151f46b49f6de1d0c6cc917dcac89931b367ad0e572081"
+   "bytes": 75082,
+   "sha256": "e7a7ac0761b61b8d8f6d80b0a550b2437b4ea23156e8ff35fb04a37733e03740"
   },
   {
    "path": "levels/L4/text.json",
-   "bytes": 122522,
-   "sha256": "263c7284b01b63205ee808b83e269b0a7651d274a0f28823807dcbfd3ba2ec49"
+   "bytes": 180758,
+   "sha256": "cff7f3f6079d1678b0f99bb4ca41d26b980a298aee5d43c283a56593e9dc258b"
   },
   {
    "path": "levels/L5/detail-01.json",
@@ -357,8 +389,13 @@
   },
   {
    "path": "levels/L5/detail-03.json",
-   "bytes": 23076,
-   "sha256": "7dae0dfbca23638e1b18eb265d67064cbff66c15654dada045d30e813ce48f41"
+   "bytes": 165397,
+   "sha256": "40dd061d1fd4b9c4edcd62e11dec9cb5db0f44ddcd281a44811b76348140b998"
+  },
+  {
+   "path": "levels/L5/detail-04.json",
+   "bytes": 20699,
+   "sha256": "8de45a5325a45ee1cb03152e94093c692a91cafeb7172bc09e7049addaaf0d3d"
   },
   {
    "path": "levels/L5/detail-06.json",
@@ -372,13 +409,13 @@
   },
   {
    "path": "levels/L5/summary.json",
-   "bytes": 46707,
-   "sha256": "6d04baa5c86c5a9dac63398894983304909d4daebedfbee31f3d510533c38065"
+   "bytes": 68334,
+   "sha256": "54e214f62624b05036c6f9e1858b2d843f61f5b70ba4f547013b72c7af95ed59"
   },
   {
    "path": "levels/L5/text.json",
-   "bytes": 123614,
-   "sha256": "5064225f5a8d4546fa0faf8bd365e12c0aaa05cf01e75becd850a12ce135875c"
+   "bytes": 183384,
+   "sha256": "c8b73981bcbfa54736104736cd0a2cecdeb6ed6d11dabe506f2fff4aa89b3728"
   },
   {
    "path": "levels/L6/detail-01.json",
@@ -392,8 +429,13 @@
   },
   {
    "path": "levels/L6/detail-03.json",
-   "bytes": 26239,
-   "sha256": "1fd1027e4a9ad6e3c94f9ad9bc589cb126db99811ac59c3297b348794539d85b"
+   "bytes": 163352,
+   "sha256": "6b7b991ffb8fc1fef755ca44d4faf1220c1db87aed8bfae80f35334ddf04a5bf"
+  },
+  {
+   "path": "levels/L6/detail-04.json",
+   "bytes": 28585,
+   "sha256": "2c8fdb9de1921aa0c2ecf41b4715504d5198ec4bd11308c51ca8510b09298a58"
   },
   {
    "path": "levels/L6/detail-08.json",
@@ -407,13 +449,13 @@
   },
   {
    "path": "levels/L6/summary.json",
-   "bytes": 46112,
-   "sha256": "2fc239a2a945268d3027969c4f4682e9f4e8180e574f8031612e5897f07a8320"
+   "bytes": 67828,
+   "sha256": "595fc06f558372824fd653f6efcce2856d0ac2a0ea8e30332b13f617c41632b3"
   },
   {
    "path": "levels/L6/text.json",
-   "bytes": 125977,
-   "sha256": "cfbe3eaebcce2b39a444e45bfefa5c627b45a3c89a9a98767486e37f139dc3a8"
+   "bytes": 183327,
+   "sha256": "872f26355ec2313924e14d50c6e18fe9cf037964357b5f7dd8c321b5cbaaaf54"
   },
   {
    "path": "official.json",

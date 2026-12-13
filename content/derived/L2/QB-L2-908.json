@@ -8,67 +8,70 @@
   "B-L1-000-R01",
   "B-L1-001",
   "B-L1-002",
+  "B-L1-003",
   "B-L2-000-R01",
   "B-L2-001",
   "B-L2-002",
+  "B-L2-003",
   "B-L3-000-R01",
   "B-L3-001",
-  "B-L3-002"
+  "B-L3-002",
+  "B-L3-003"
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T17:34:57+08:00",
+ "createdAt": "2026-12-13T20:31:46+08:00",
  "notes": [
   "Derived 候選題：matching (R-matching 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
   {
-   "questionId": "Q-CEEC108-L2-0119-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0037-S001-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0119",
-   "formId": "CEEC108-L2-0119-F01",
-   "senseId": "CEEC108-L2-0119-S001",
+   "entryId": "CEEC108-L2-0037",
+   "formId": "CEEC108-L2-0037-F01",
+   "senseId": "CEEC108-L2-0037-S001",
    "officialLevel": 2,
-   "cefr": "B1",
+   "cefr": "A2",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "cabbage=高麗菜；甘藍 / blackboard=黑板 / cockroach=蟑螂 / crisis=危機；緊急關頭",
+   "correctAnswer": "anywhere=任何地方；某處(疑問、否定) / disease=疾病 / enemy=敵人；對手 / conversation=談話；對話",
    "acceptedAnswers": [
-    "cabbage=高麗菜；甘藍 / blackboard=黑板 / cockroach=蟑螂 / crisis=危機；緊急關頭"
+    "anywhere=任何地方；某處(疑問、否定) / disease=疾病 / enemy=敵人；對手 / conversation=談話；對話"
    ],
-   "explanation": "cabbage(n.)：高麗菜；甘藍 / blackboard(n.)：黑板 / cockroach(n.)：蟑螂 / crisis(n.)：危機；緊急關頭",
-   "partOfSpeech": "n.",
+   "explanation": "anywhere(adv.)：任何地方；某處(疑問、否定) / disease(n.)：疾病 / enemy(n.)：敵人；對手 / conversation(n.)：談話；對話",
+   "partOfSpeech": "adv.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0119",
-     "formId": "CEEC108-L2-0119-F01",
-     "senseId": "CEEC108-L2-0119-S001",
-     "en": "cabbage",
-     "zh": "高麗菜；甘藍"
+     "entryId": "CEEC108-L2-0037",
+     "formId": "CEEC108-L2-0037-F01",
+     "senseId": "CEEC108-L2-0037-S001",
+     "en": "anywhere",
+     "zh": "任何地方；某處(疑問、否定)"
     },
     {
-     "entryId": "CEEC108-L2-0095",
-     "formId": "CEEC108-L2-0095-F01",
-     "senseId": "CEEC108-L2-0095-S001",
-     "en": "blackboard",
-     "zh": "黑板"
+     "entryId": "CEEC108-L2-0263",
+     "formId": "CEEC108-L2-0263-F01",
+     "senseId": "CEEC108-L2-0263-S001",
+     "en": "disease",
+     "zh": "疾病"
     },
     {
-     "entryId": "CEEC108-L2-0170",
-     "formId": "CEEC108-L2-0170-F01",
-     "senseId": "CEEC108-L2-0170-S001",
-     "en": "cockroach",
-     "zh": "蟑螂"
+     "entryId": "CEEC108-L2-0308",
+     "formId": "CEEC108-L2-0308-F01",
+     "senseId": "CEEC108-L2-0308-S001",
+     "en": "enemy",
+     "zh": "敵人；對手"
     },
     {
-     "entryId": "CEEC108-L2-0209",
-     "formId": "CEEC108-L2-0209-F01",
-     "senseId": "CEEC108-L2-0209-S001",
-     "en": "crisis",
-     "zh": "危機；緊急關頭"
+     "entryId": "CEEC108-L2-0198",
+     "formId": "CEEC108-L2-0198-F01",
+     "senseId": "CEEC108-L2-0198-S001",
+     "en": "conversation",
+     "zh": "談話；對話"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0119-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0037-S001-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -79,62 +82,534 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0119-S001",
+     "id": "CEEC108-L2-0037-S001",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0119-F01",
+     "id": "CEEC108-L2-0037-F01",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0119",
+     "id": "CEEC108-L2-0037",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0095-S001",
+     "id": "CEEC108-L2-0263-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0095-F01",
+     "id": "CEEC108-L2-0263-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0095",
+     "id": "CEEC108-L2-0263",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0170-S001",
+     "id": "CEEC108-L2-0308-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0170-F01",
+     "id": "CEEC108-L2-0308-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0170",
+     "id": "CEEC108-L2-0308",
      "revision": 0,
      "role": "pair"
     },
+    {
+     "id": "CEEC108-L2-0198-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0198-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0198",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0168-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0168",
+   "formId": "CEEC108-L2-0168-F01",
+   "senseId": "CEEC108-L2-0168-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "coal=煤；煤炭 / dentist=牙醫 / environmental=環境的；與環保有關的 / dove=鴿子(常象徵和平)",
+   "acceptedAnswers": [
+    "coal=煤；煤炭 / dentist=牙醫 / environmental=環境的；與環保有關的 / dove=鴿子(常象徵和平)"
+   ],
+   "explanation": "coal(n.)：煤；煤炭 / dentist(n.)：牙醫 / environmental(adj.)：環境的；與環保有關的 / dove(n.)：鴿子(常象徵和平)",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0168",
+     "formId": "CEEC108-L2-0168-F01",
+     "senseId": "CEEC108-L2-0168-S001",
+     "en": "coal",
+     "zh": "煤；煤炭"
+    },
+    {
+     "entryId": "CEEC108-L2-0236",
+     "formId": "CEEC108-L2-0236-F01",
+     "senseId": "CEEC108-L2-0236-S001",
+     "en": "dentist",
+     "zh": "牙醫"
+    },
+    {
+     "entryId": "CEEC108-L2-0314",
+     "formId": "CEEC108-L2-0314-F01",
+     "senseId": "CEEC108-L2-0314-S001",
+     "en": "environmental",
+     "zh": "環境的；與環保有關的"
+    },
+    {
+     "entryId": "CEEC108-L2-0273",
+     "formId": "CEEC108-L2-0273-F01",
+     "senseId": "CEEC108-L2-0273-S001",
+     "en": "dove",
+     "zh": "鴿子(常象徵和平)"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0168-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0168-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0168-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0168",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0236-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0236-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0236",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0314-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0314-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0314",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0273-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0273-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0273",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0219-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0219",
+   "formId": "CEEC108-L2-0219-F01",
+   "senseId": "CEEC108-L2-0219-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "customer=顧客；客戶 / download=下載 / employer=雇主 / chopsticks=筷子",
+   "acceptedAnswers": [
+    "customer=顧客；客戶 / download=下載 / employer=雇主 / chopsticks=筷子"
+   ],
+   "explanation": "customer(n.)：顧客；客戶 / download(vt.)：下載 / employer(n.)：雇主 / chopsticks(n.)：筷子",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0219",
+     "formId": "CEEC108-L2-0219-F01",
+     "senseId": "CEEC108-L2-0219-S001",
+     "en": "customer",
+     "zh": "顧客；客戶"
+    },
+    {
+     "entryId": "CEEC108-L2-0274",
+     "formId": "CEEC108-L2-0274-F01",
+     "senseId": "CEEC108-L2-0274-S001",
+     "en": "download",
+     "zh": "下載"
+    },
+    {
+     "entryId": "CEEC108-L2-0304",
+     "formId": "CEEC108-L2-0304-F01",
+     "senseId": "CEEC108-L2-0304-S001",
+     "en": "employer",
+     "zh": "雇主"
+    },
+    {
+     "entryId": "CEEC108-L2-0156",
+     "formId": "CEEC108-L2-0156-F02",
+     "senseId": "CEEC108-L2-0156-S002",
+     "en": "chopsticks",
+     "zh": "筷子"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0219-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0219-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0219-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0219",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0274-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0274-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0274",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0304-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0304-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0304",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0156-S002",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0156-F02",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0156",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0102-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0102",
+   "formId": "CEEC108-L2-0102-F01",
+   "senseId": "CEEC108-L2-0102-S001",
+   "officialLevel": 2,
+   "cefr": "A2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "bone=骨頭；骨骼 / dragon=龍 / belief=信念；相信 / billion=十億",
+   "acceptedAnswers": [
+    "bone=骨頭；骨骼 / dragon=龍 / belief=信念；相信 / billion=十億"
+   ],
+   "explanation": "bone(n.)：骨頭；骨骼 / dragon(n.)：龍 / belief(n.)：信念；相信 / billion(n.)：十億",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0102",
+     "formId": "CEEC108-L2-0102-F01",
+     "senseId": "CEEC108-L2-0102-S001",
+     "en": "bone",
+     "zh": "骨頭；骨骼"
+    },
+    {
+     "entryId": "CEEC108-L2-0276",
+     "formId": "CEEC108-L2-0276-F01",
+     "senseId": "CEEC108-L2-0276-S001",
+     "en": "dragon",
+     "zh": "龍"
+    },
+    {
+     "entryId": "CEEC108-L2-0086",
+     "formId": "CEEC108-L2-0086-F01",
+     "senseId": "CEEC108-L2-0086-S001",
+     "en": "belief",
+     "zh": "信念；相信"
+    },
+    {
+     "entryId": "CEEC108-L2-0091",
+     "formId": "CEEC108-L2-0091-F01",
+     "senseId": "CEEC108-L2-0091-S001",
+     "en": "billion",
+     "zh": "十億"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0102-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0102-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0102-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0102",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0276-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0276-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0276",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0086-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0086-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0086",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0091-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0091-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0091",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0209-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0209",
+   "formId": "CEEC108-L2-0209-F01",
+   "senseId": "CEEC108-L2-0209-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "crisis=危機；緊急關頭 / anyplace=任何地方(美式口語) / cowboy=牛仔；牧牛人 / courage=勇氣；膽量",
+   "acceptedAnswers": [
+    "crisis=危機；緊急關頭 / anyplace=任何地方(美式口語) / cowboy=牛仔；牧牛人 / courage=勇氣；膽量"
+   ],
+   "explanation": "crisis(n.)：危機；緊急關頭 / anyplace(adv.)：任何地方(美式口語) / cowboy(n.)：牛仔；牧牛人 / courage(n.)：勇氣；膽量",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0209",
+     "formId": "CEEC108-L2-0209-F01",
+     "senseId": "CEEC108-L2-0209-S001",
+     "en": "crisis",
+     "zh": "危機；緊急關頭"
+    },
+    {
+     "entryId": "CEEC108-L2-0037",
+     "formId": "CEEC108-L2-0037-F02",
+     "senseId": "CEEC108-L2-0037-S002",
+     "en": "anyplace",
+     "zh": "任何地方(美式口語)"
+    },
+    {
+     "entryId": "CEEC108-L2-0204",
+     "formId": "CEEC108-L2-0204-F01",
+     "senseId": "CEEC108-L2-0204-S001",
+     "en": "cowboy",
+     "zh": "牛仔；牧牛人"
+    },
+    {
+     "entryId": "CEEC108-L2-0202",
+     "formId": "CEEC108-L2-0202-F01",
+     "senseId": "CEEC108-L2-0202-S001",
+     "en": "courage",
+     "zh": "勇氣；膽量"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0209-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
     {
      "id": "CEEC108-L2-0209-S001",
      "revision": 0,
-     "role": "pair"
+     "role": "answer"
     },
     {
      "id": "CEEC108-L2-0209-F01",
      "revision": 0,
-     "role": "pair"
+     "role": "answer"
     },
     {
      "id": "CEEC108-L2-0209",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0037-S002",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0037-F02",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0037",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0204-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0204-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0204",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0202-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0202-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0202",
      "revision": 0,
      "role": "pair"
     }
@@ -150,11 +625,11 @@
    "cefr": "A2",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "behave=表現；舉止 / beginner=初學者 / balcony=陽臺；樓座 / beard=鬍鬚；落腮鬍",
+   "correctAnswer": "behave=表現；舉止 / congratulations=恭喜；祝賀(常用複數) / edition=版本；版次 / description=描述；說明",
    "acceptedAnswers": [
-    "behave=表現；舉止 / beginner=初學者 / balcony=陽臺；樓座 / beard=鬍鬚；落腮鬍"
+    "behave=表現；舉止 / congratulations=恭喜；祝賀(常用複數) / edition=版本；版次 / description=描述；說明"
    ],
-   "explanation": "behave(vi.)：表現；舉止 / beginner(n.)：初學者 / balcony(n.)：陽臺；樓座 / beard(n.)：鬍鬚；落腮鬍",
+   "explanation": "behave(vi.)：表現；舉止 / congratulations(n.)：恭喜；祝賀(常用複數) / edition(n.)：版本；版次 / description(n.)：描述；說明",
    "partOfSpeech": "vi.",
    "pairs": [
     {
@@ -165,25 +640,25 @@
      "zh": "表現；舉止"
     },
     {
-     "entryId": "CEEC108-L2-0083",
-     "formId": "CEEC108-L2-0083-F01",
-     "senseId": "CEEC108-L2-0083-S001",
-     "en": "beginner",
-     "zh": "初學者"
+     "entryId": "CEEC108-L2-0189",
+     "formId": "CEEC108-L2-0189-F02",
+     "senseId": "CEEC108-L2-0189-S002",
+     "en": "congratulations",
+     "zh": "恭喜；祝賀(常用複數)"
     },
     {
-     "entryId": "CEEC108-L2-0066",
-     "formId": "CEEC108-L2-0066-F01",
-     "senseId": "CEEC108-L2-0066-S001",
-     "en": "balcony",
-     "zh": "陽臺；樓座"
+     "entryId": "CEEC108-L2-0292",
+     "formId": "CEEC108-L2-0292-F01",
+     "senseId": "CEEC108-L2-0292-S001",
+     "en": "edition",
+     "zh": "版本；版次"
     },
     {
-     "entryId": "CEEC108-L2-0078",
-     "formId": "CEEC108-L2-0078-F01",
-     "senseId": "CEEC108-L2-0078-S001",
-     "en": "beard",
-     "zh": "鬍鬚；落腮鬍"
+     "entryId": "CEEC108-L2-0242",
+     "formId": "CEEC108-L2-0242-F01",
+     "senseId": "CEEC108-L2-0242-S001",
+     "en": "description",
+     "zh": "描述；說明"
     }
    ],
    "dedupeGroup": "DG-CEEC108-L2-0084-S001-MATCH",
@@ -212,679 +687,82 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0083-S001",
+     "id": "CEEC108-L2-0189-S002",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0083-F01",
+     "id": "CEEC108-L2-0189-F02",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0083",
+     "id": "CEEC108-L2-0189",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0066-S001",
+     "id": "CEEC108-L2-0292-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0066-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0066",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0078-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0078-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0078",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0122-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0122",
-   "formId": "CEEC108-L2-0122-F01",
-   "senseId": "CEEC108-L2-0122-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "calendar=日曆；行事曆 / bakery=麵包店；烘焙店 / chopstick=筷子(單支) / corn=玉米",
-   "acceptedAnswers": [
-    "calendar=日曆；行事曆 / bakery=麵包店；烘焙店 / chopstick=筷子(單支) / corn=玉米"
-   ],
-   "explanation": "calendar(n.)：日曆；行事曆 / bakery(n.)：麵包店；烘焙店 / chopstick(n.)：筷子(單支) / corn(n.)：玉米",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0122",
-     "formId": "CEEC108-L2-0122-F01",
-     "senseId": "CEEC108-L2-0122-S001",
-     "en": "calendar",
-     "zh": "日曆；行事曆"
-    },
-    {
-     "entryId": "CEEC108-L2-0064",
-     "formId": "CEEC108-L2-0064-F01",
-     "senseId": "CEEC108-L2-0064-S001",
-     "en": "bakery",
-     "zh": "麵包店；烘焙店"
-    },
-    {
-     "entryId": "CEEC108-L2-0156",
-     "formId": "CEEC108-L2-0156-F01",
-     "senseId": "CEEC108-L2-0156-S001",
-     "en": "chopstick",
-     "zh": "筷子(單支)"
-    },
-    {
-     "entryId": "CEEC108-L2-0199",
-     "formId": "CEEC108-L2-0199-F01",
-     "senseId": "CEEC108-L2-0199-S001",
-     "en": "corn",
-     "zh": "玉米"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0122-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0122-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0122-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0122",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0064-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0064-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0064",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0199-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0199-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0199",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0212-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0212",
-   "formId": "CEEC108-L2-0212-F01",
-   "senseId": "CEEC108-L2-0212-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "cultural=文化的 / avoid=避免；避開 / chess=西洋棋 / cancel=取消",
-   "acceptedAnswers": [
-    "cultural=文化的 / avoid=避免；避開 / chess=西洋棋 / cancel=取消"
-   ],
-   "explanation": "cultural(adj.)：文化的 / avoid(vt.)：避免；避開 / chess(n.)：西洋棋 / cancel(v.)：取消",
-   "partOfSpeech": "adj.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0212",
-     "formId": "CEEC108-L2-0212-F01",
-     "senseId": "CEEC108-L2-0212-S001",
-     "en": "cultural",
-     "zh": "文化的"
-    },
-    {
-     "entryId": "CEEC108-L2-0058",
-     "formId": "CEEC108-L2-0058-F01",
-     "senseId": "CEEC108-L2-0058-S001",
-     "en": "avoid",
-     "zh": "避免；避開"
-    },
-    {
-     "entryId": "CEEC108-L2-0151",
-     "formId": "CEEC108-L2-0151-F01",
-     "senseId": "CEEC108-L2-0151-S001",
-     "en": "chess",
-     "zh": "西洋棋"
-    },
-    {
-     "entryId": "CEEC108-L2-0125",
-     "formId": "CEEC108-L2-0125-F01",
-     "senseId": "CEEC108-L2-0125-S001",
-     "en": "cancel",
-     "zh": "取消"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0212-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0212-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0212-F01",
+     "id": "CEEC108-L2-0292-F01",
      "revision": 1,
-     "role": "answer"
+     "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0212",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0058-S001",
+     "id": "CEEC108-L2-0292",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0058-F01",
+     "id": "CEEC108-L2-0242-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0058",
+     "id": "CEEC108-L2-0242-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0151-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0151-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0151",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0125-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0125-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0125",
+     "id": "CEEC108-L2-0242",
      "revision": 0,
      "role": "pair"
     }
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0202-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0021-S001-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0202",
-   "formId": "CEEC108-L2-0202-F01",
-   "senseId": "CEEC108-L2-0202-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "courage=勇氣；膽量 / artist=藝術家；創作者 / belief=信念；相信 / conversation=談話；對話",
-   "acceptedAnswers": [
-    "courage=勇氣；膽量 / artist=藝術家；創作者 / belief=信念；相信 / conversation=談話；對話"
-   ],
-   "explanation": "courage(n.)：勇氣；膽量 / artist(n.)：藝術家；創作者 / belief(n.)：信念；相信 / conversation(n.)：談話；對話",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0202",
-     "formId": "CEEC108-L2-0202-F01",
-     "senseId": "CEEC108-L2-0202-S001",
-     "en": "courage",
-     "zh": "勇氣；膽量"
-    },
-    {
-     "entryId": "CEEC108-L2-0050",
-     "formId": "CEEC108-L2-0050-F01",
-     "senseId": "CEEC108-L2-0050-S001",
-     "en": "artist",
-     "zh": "藝術家；創作者"
-    },
-    {
-     "entryId": "CEEC108-L2-0086",
-     "formId": "CEEC108-L2-0086-F01",
-     "senseId": "CEEC108-L2-0086-S001",
-     "en": "belief",
-     "zh": "信念；相信"
-    },
-    {
-     "entryId": "CEEC108-L2-0198",
-     "formId": "CEEC108-L2-0198-F01",
-     "senseId": "CEEC108-L2-0198-S001",
-     "en": "conversation",
-     "zh": "談話；對話"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0202-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0202-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0202-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0202",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0050-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0050-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0050",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0086-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0086-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0086",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0198-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0198-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0198",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0154-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0154",
-   "formId": "CEEC108-L2-0154-F01",
-   "senseId": "CEEC108-L2-0154-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "childish=幼稚的；孩子氣的 / among=在……之中；在……之間 / cafe=咖啡館；簡餐店 / arrow=箭；箭頭",
-   "acceptedAnswers": [
-    "childish=幼稚的；孩子氣的 / among=在……之中；在……之間 / cafe=咖啡館；簡餐店 / arrow=箭；箭頭"
-   ],
-   "explanation": "childish(adj.)：幼稚的；孩子氣的 / among(prep.)：在……之中；在……之間 / cafe(n.)：咖啡館；簡餐店 / arrow(n.)：箭；箭頭",
-   "partOfSpeech": "adj.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0154",
-     "formId": "CEEC108-L2-0154-F01",
-     "senseId": "CEEC108-L2-0154-S001",
-     "en": "childish",
-     "zh": "幼稚的；孩子氣的"
-    },
-    {
-     "entryId": "CEEC108-L2-0029",
-     "formId": "CEEC108-L2-0029-F01",
-     "senseId": "CEEC108-L2-0029-S001",
-     "en": "among",
-     "zh": "在……之中；在……之間"
-    },
-    {
-     "entryId": "CEEC108-L2-0120",
-     "formId": "CEEC108-L2-0120-F02",
-     "senseId": "CEEC108-L2-0120-S002",
-     "en": "cafe",
-     "zh": "咖啡館；簡餐店"
-    },
-    {
-     "entryId": "CEEC108-L2-0048",
-     "formId": "CEEC108-L2-0048-F01",
-     "senseId": "CEEC108-L2-0048-S001",
-     "en": "arrow",
-     "zh": "箭；箭頭"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0154-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0154-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0154-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0154",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0029-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0029-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0029",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0120-S002",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0120-F02",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0120",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0048-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0048-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0048",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0160-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0160",
-   "formId": "CEEC108-L2-0160-F01",
-   "senseId": "CEEC108-L2-0160-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "classical=古典的；傳統古典文化的 / camel=駱駝 / childhood=童年；兒童時期 / anywhere=任何地方；某處(疑問、否定)",
-   "acceptedAnswers": [
-    "classical=古典的；傳統古典文化的 / camel=駱駝 / childhood=童年；兒童時期 / anywhere=任何地方；某處(疑問、否定)"
-   ],
-   "explanation": "classical(adj.)：古典的；傳統古典文化的 / camel(n.)：駱駝 / childhood(n.)：童年；兒童時期 / anywhere(adv.)：任何地方；某處(疑問、否定)",
-   "partOfSpeech": "adj.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0160",
-     "formId": "CEEC108-L2-0160-F01",
-     "senseId": "CEEC108-L2-0160-S001",
-     "en": "classical",
-     "zh": "古典的；傳統古典文化的"
-    },
-    {
-     "entryId": "CEEC108-L2-0124",
-     "formId": "CEEC108-L2-0124-F01",
-     "senseId": "CEEC108-L2-0124-S001",
-     "en": "camel",
-     "zh": "駱駝"
-    },
-    {
-     "entryId": "CEEC108-L2-0153",
-     "formId": "CEEC108-L2-0153-F01",
-     "senseId": "CEEC108-L2-0153-S001",
-     "en": "childhood",
-     "zh": "童年；兒童時期"
-    },
-    {
-     "entryId": "CEEC108-L2-0037",
-     "formId": "CEEC108-L2-0037-F01",
-     "senseId": "CEEC108-L2-0037-S001",
-     "en": "anywhere",
-     "zh": "任何地方；某處(疑問、否定)"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0160-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0160-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0160-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0160",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0124-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0124-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0124",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0153-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0153-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0153",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0037-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0037-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0037",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0031-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0031",
-   "formId": "CEEC108-L2-0031-F01",
-   "senseId": "CEEC108-L2-0031-S001",
+   "entryId": "CEEC108-L2-0021",
+   "formId": "CEEC108-L2-0021-F01",
+   "senseId": "CEEC108-L2-0021-S001",
    "officialLevel": 2,
    "cefr": "A2",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "ancient=古代的；古老的 / coal=煤；煤炭 / chart=圖表；表格 / backwards=向後地；倒著",
+   "correctAnswer": "aircraft=航空器；飛機 / castle=城堡 / backwards=向後地；倒著 / balloon=氣球",
    "acceptedAnswers": [
-    "ancient=古代的；古老的 / coal=煤；煤炭 / chart=圖表；表格 / backwards=向後地；倒著"
+    "aircraft=航空器；飛機 / castle=城堡 / backwards=向後地；倒著 / balloon=氣球"
    ],
-   "explanation": "ancient(adj.)：古代的；古老的 / coal(n.)：煤；煤炭 / chart(n.)：圖表；表格 / backwards(adv.)：向後地；倒著",
-   "partOfSpeech": "adj.",
+   "explanation": "aircraft(n.)：航空器；飛機 / castle(n.)：城堡 / backwards(adv.)：向後地；倒著 / balloon(n.)：氣球",
+   "partOfSpeech": "n.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0031",
-     "formId": "CEEC108-L2-0031-F01",
-     "senseId": "CEEC108-L2-0031-S001",
-     "en": "ancient",
-     "zh": "古代的；古老的"
+     "entryId": "CEEC108-L2-0021",
+     "formId": "CEEC108-L2-0021-F01",
+     "senseId": "CEEC108-L2-0021-S001",
+     "en": "aircraft",
+     "zh": "航空器；飛機"
     },
     {
-     "entryId": "CEEC108-L2-0168",
-     "formId": "CEEC108-L2-0168-F01",
-     "senseId": "CEEC108-L2-0168-S001",
-     "en": "coal",
-     "zh": "煤；煤炭"
-    },
-    {
-     "entryId": "CEEC108-L2-0146",
-     "formId": "CEEC108-L2-0146-F01",
-     "senseId": "CEEC108-L2-0146-S001",
-     "en": "chart",
-     "zh": "圖表；表格"
+     "entryId": "CEEC108-L2-0131",
+     "formId": "CEEC108-L2-0131-F01",
+     "senseId": "CEEC108-L2-0131-S001",
+     "en": "castle",
+     "zh": "城堡"
     },
     {
      "entryId": "CEEC108-L2-0061",
@@ -892,9 +770,16 @@
      "senseId": "CEEC108-L2-0061-S002",
      "en": "backwards",
      "zh": "向後地；倒著"
+    },
+    {
+     "entryId": "CEEC108-L2-0067",
+     "formId": "CEEC108-L2-0067-F01",
+     "senseId": "CEEC108-L2-0067-S001",
+     "en": "balloon",
+     "zh": "氣球"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0031-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0021-S001-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -905,47 +790,32 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0031-S001",
+     "id": "CEEC108-L2-0021-S001",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0031-F01",
+     "id": "CEEC108-L2-0021-F01",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0031",
+     "id": "CEEC108-L2-0021",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0168-S001",
+     "id": "CEEC108-L2-0131-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0168-F01",
+     "id": "CEEC108-L2-0131-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0168",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0146-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0146-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0146",
+     "id": "CEEC108-L2-0131",
      "revision": 0,
      "role": "pair"
     },
@@ -963,150 +833,54 @@
      "id": "CEEC108-L2-0061",
      "revision": 0,
      "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0067-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0067-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0067",
+     "revision": 0,
+     "role": "pair"
     }
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0131-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0306-S003-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0131",
-   "formId": "CEEC108-L2-0131-F01",
-   "senseId": "CEEC108-L2-0131-S001",
+   "entryId": "CEEC108-L2-0306",
+   "formId": "CEEC108-L2-0306-F02",
+   "senseId": "CEEC108-L2-0306-S003",
    "officialLevel": 2,
    "cefr": "B1",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "castle=城堡 / album=相簿；專輯 / chopsticks=筷子 / beer=啤酒",
+   "correctAnswer": "encouragement=鼓勵；支持 / create=創造；製作；造成 / biscuit=餅乾(英式)；美式比司吉(柔軟的速發麵包) / cafe=咖啡館；簡餐店",
    "acceptedAnswers": [
-    "castle=城堡 / album=相簿；專輯 / chopsticks=筷子 / beer=啤酒"
+    "encouragement=鼓勵；支持 / create=創造；製作；造成 / biscuit=餅乾(英式)；美式比司吉(柔軟的速發麵包) / cafe=咖啡館；簡餐店"
    ],
-   "explanation": "castle(n.)：城堡 / album(n.)：相簿；專輯 / chopsticks(n.)：筷子 / beer(n.)：啤酒",
+   "explanation": "encouragement(n.)：鼓勵；支持 / create(v.)：創造；製作；造成 / biscuit(n.)：餅乾(英式)；美式比司吉(柔軟的速發麵包) / cafe(n.)：咖啡館；簡餐店",
    "partOfSpeech": "n.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0131",
-     "formId": "CEEC108-L2-0131-F01",
-     "senseId": "CEEC108-L2-0131-S001",
-     "en": "castle",
-     "zh": "城堡"
+     "entryId": "CEEC108-L2-0306",
+     "formId": "CEEC108-L2-0306-F02",
+     "senseId": "CEEC108-L2-0306-S003",
+     "en": "encouragement",
+     "zh": "鼓勵；支持"
     },
     {
-     "entryId": "CEEC108-L2-0023",
-     "formId": "CEEC108-L2-0023-F01",
-     "senseId": "CEEC108-L2-0023-S001",
-     "en": "album",
-     "zh": "相簿；專輯"
-    },
-    {
-     "entryId": "CEEC108-L2-0156",
-     "formId": "CEEC108-L2-0156-F02",
-     "senseId": "CEEC108-L2-0156-S002",
-     "en": "chopsticks",
-     "zh": "筷子"
-    },
-    {
-     "entryId": "CEEC108-L2-0081",
-     "formId": "CEEC108-L2-0081-F01",
-     "senseId": "CEEC108-L2-0081-S001",
-     "en": "beer",
-     "zh": "啤酒"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0131-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0131-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0131-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0131",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0023-S001",
-     "revision": 1,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0023-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0023",
-     "revision": 1,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156-S002",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156-F02",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0156",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0081-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0081-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0081",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0008-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0008",
-   "formId": "CEEC108-L2-0008-F01",
-   "senseId": "CEEC108-L2-0008-S001",
-   "officialLevel": 2,
-   "cefr": "A2",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "actual=實際的；真實的 / biscuit=餅乾(英式)；美式比司吉(柔軟的速發麵包) / ankle=腳踝 / businessman=商人；企業家",
-   "acceptedAnswers": [
-    "actual=實際的；真實的 / biscuit=餅乾(英式)；美式比司吉(柔軟的速發麵包) / ankle=腳踝 / businessman=商人；企業家"
-   ],
-   "explanation": "actual(adj.)：實際的；真實的 / biscuit(n.)：餅乾(英式)；美式比司吉(柔軟的速發麵包) / ankle(n.)：腳踝 / businessman(n.)：商人；企業家",
-   "partOfSpeech": "adj.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0008",
-     "formId": "CEEC108-L2-0008-F01",
-     "senseId": "CEEC108-L2-0008-S001",
-     "en": "actual",
-     "zh": "實際的；真實的"
+     "entryId": "CEEC108-L2-0207",
+     "formId": "CEEC108-L2-0207-F01",
+     "senseId": "CEEC108-L2-0207-S001",
+     "en": "create",
+     "zh": "創造；製作；造成"
     },
     {
      "entryId": "CEEC108-L2-0093",
@@ -1116,21 +890,14 @@
      "zh": "餅乾(英式)；美式比司吉(柔軟的速發麵包)"
     },
     {
-     "entryId": "CEEC108-L2-0034",
-     "formId": "CEEC108-L2-0034-F01",
-     "senseId": "CEEC108-L2-0034-S001",
-     "en": "ankle",
-     "zh": "腳踝"
-    },
-    {
-     "entryId": "CEEC108-L2-0118",
-     "formId": "CEEC108-L2-0118-F01",
-     "senseId": "CEEC108-L2-0118-S001",
-     "en": "businessman",
-     "zh": "商人；企業家"
+     "entryId": "CEEC108-L2-0120",
+     "formId": "CEEC108-L2-0120-F02",
+     "senseId": "CEEC108-L2-0120-S002",
+     "en": "cafe",
+     "zh": "咖啡館；簡餐店"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0008-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0306-S003-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -1141,19 +908,34 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0008-S001",
+     "id": "CEEC108-L2-0306-S003",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0008-F01",
+     "id": "CEEC108-L2-0306-F02",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0306",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0008",
+     "id": "CEEC108-L2-0207-S001",
      "revision": 0,
-     "role": "answer"
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0207-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0207",
+     "revision": 0,
+     "role": "pair"
     },
     {
      "id": "CEEC108-L2-0093-S001",
@@ -1171,768 +953,45 @@
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0034-S001",
+     "id": "CEEC108-L2-0120-S002",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0034-F01",
+     "id": "CEEC108-L2-0120-F02",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0034",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0118-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0118-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0118",
+     "id": "CEEC108-L2-0120",
      "revision": 0,
      "role": "pair"
     }
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0174-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0293-S001-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0174",
-   "formId": "CEEC108-L2-0174-F01",
-   "senseId": "CEEC108-L2-0174-S001",
+   "entryId": "CEEC108-L2-0293",
+   "formId": "CEEC108-L2-0293-F01",
+   "senseId": "CEEC108-L2-0293-S001",
    "officialLevel": 2,
    "cefr": "B1",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "college=大學；學院 / roach=蟑螂(非正式) / badminton=羽球 / clothing=衣物；服裝",
+   "correctAnswer": "education=教育 / congratulation=祝賀；恭喜 / effort=努力；付出 / cockroach=蟑螂",
    "acceptedAnswers": [
-    "college=大學；學院 / roach=蟑螂(非正式) / badminton=羽球 / clothing=衣物；服裝"
+    "education=教育 / congratulation=祝賀；恭喜 / effort=努力；付出 / cockroach=蟑螂"
    ],
-   "explanation": "college(n.)：大學；學院 / roach(n.)：蟑螂(非正式) / badminton(n.)：羽球 / clothing(n.)：衣物；服裝",
+   "explanation": "education(n.)：教育 / congratulation(n.)：祝賀；恭喜 / effort(n.)：努力；付出 / cockroach(n.)：蟑螂",
    "partOfSpeech": "n.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0174",
-     "formId": "CEEC108-L2-0174-F01",
-     "senseId": "CEEC108-L2-0174-S001",
-     "en": "college",
-     "zh": "大學；學院"
-    },
-    {
-     "entryId": "CEEC108-L2-0170",
-     "formId": "CEEC108-L2-0170-F02",
-     "senseId": "CEEC108-L2-0170-S002",
-     "en": "roach",
-     "zh": "蟑螂(非正式)"
-    },
-    {
-     "entryId": "CEEC108-L2-0062",
-     "formId": "CEEC108-L2-0062-F01",
-     "senseId": "CEEC108-L2-0062-S001",
-     "en": "badminton",
-     "zh": "羽球"
-    },
-    {
-     "entryId": "CEEC108-L2-0166",
-     "formId": "CEEC108-L2-0166-F01",
-     "senseId": "CEEC108-L2-0166-S001",
-     "en": "clothing",
-     "zh": "衣物；服裝"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0174-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0174-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0174-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0174",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0170-S002",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0170-F02",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0170",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0062-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0062-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0062",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0166-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0166-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0166",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0162-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0162",
-   "formId": "CEEC108-L2-0162-F01",
-   "senseId": "CEEC108-L2-0162-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "clever=聰明的；巧妙的 / centimeter=公分；厘米 / comics=漫畫；連環漫畫 / cancer=癌症",
-   "acceptedAnswers": [
-    "clever=聰明的；巧妙的 / centimeter=公分；厘米 / comics=漫畫；連環漫畫 / cancer=癌症"
-   ],
-   "explanation": "clever(adj.)：聰明的；巧妙的 / centimeter(n.)：公分；厘米 / comics(n.)：漫畫；連環漫畫 / cancer(n.)：癌症",
-   "partOfSpeech": "adj.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0162",
-     "formId": "CEEC108-L2-0162-F01",
-     "senseId": "CEEC108-L2-0162-S001",
-     "en": "clever",
-     "zh": "聰明的；巧妙的"
-    },
-    {
-     "entryId": "CEEC108-L2-0135",
-     "formId": "CEEC108-L2-0135-F01",
-     "senseId": "CEEC108-L2-0135-S001",
-     "en": "centimeter",
-     "zh": "公分；厘米"
-    },
-    {
-     "entryId": "CEEC108-L2-0177",
-     "formId": "CEEC108-L2-0177-F02",
-     "senseId": "CEEC108-L2-0177-S003",
-     "en": "comics",
-     "zh": "漫畫；連環漫畫"
-    },
-    {
-     "entryId": "CEEC108-L2-0126",
-     "formId": "CEEC108-L2-0126-F01",
-     "senseId": "CEEC108-L2-0126-S001",
-     "en": "cancer",
-     "zh": "癌症"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0162-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0162-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0162-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0162",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0135-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0135-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0135",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0177-S003",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0177-F02",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0177",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0126-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0126-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0126",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0127-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0127",
-   "formId": "CEEC108-L2-0127-F01",
-   "senseId": "CEEC108-L2-0127-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "candle=蠟燭 / advice=建議；忠告 / bake=烘烤；烘焙 / aloud=出聲地",
-   "acceptedAnswers": [
-    "candle=蠟燭 / advice=建議；忠告 / bake=烘烤；烘焙 / aloud=出聲地"
-   ],
-   "explanation": "candle(n.)：蠟燭 / advice(n.)：建議；忠告 / bake(vt.)：烘烤；烘焙 / aloud(adv.)：出聲地",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0127",
-     "formId": "CEEC108-L2-0127-F01",
-     "senseId": "CEEC108-L2-0127-S001",
-     "en": "candle",
-     "zh": "蠟燭"
-    },
-    {
-     "entryId": "CEEC108-L2-0014",
-     "formId": "CEEC108-L2-0014-F01",
-     "senseId": "CEEC108-L2-0014-S001",
-     "en": "advice",
-     "zh": "建議；忠告"
-    },
-    {
-     "entryId": "CEEC108-L2-0063",
-     "formId": "CEEC108-L2-0063-F01",
-     "senseId": "CEEC108-L2-0063-S001",
-     "en": "bake",
-     "zh": "烘烤；烘焙"
-    },
-    {
-     "entryId": "CEEC108-L2-0027",
-     "formId": "CEEC108-L2-0027-F01",
-     "senseId": "CEEC108-L2-0027-S001",
-     "en": "aloud",
-     "zh": "出聲地"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0127-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0127-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0127-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0127",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0014-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0014-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0014",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0063-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0063-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0063",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0027-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0027-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0027",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0169-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0169",
-   "formId": "CEEC108-L2-0169-F01",
-   "senseId": "CEEC108-L2-0169-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "coast=海岸；沿岸 / crayon=蠟筆 / combine=結合；混合 / century=世紀；一百年",
-   "acceptedAnswers": [
-    "coast=海岸；沿岸 / crayon=蠟筆 / combine=結合；混合 / century=世紀；一百年"
-   ],
-   "explanation": "coast(n.)：海岸；沿岸 / crayon(n.)：蠟筆 / combine(v.)：結合；混合 / century(n.)：世紀；一百年",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0169",
-     "formId": "CEEC108-L2-0169-F01",
-     "senseId": "CEEC108-L2-0169-S001",
-     "en": "coast",
-     "zh": "海岸；沿岸"
-    },
-    {
-     "entryId": "CEEC108-L2-0205",
-     "formId": "CEEC108-L2-0205-F01",
-     "senseId": "CEEC108-L2-0205-S001",
-     "en": "crayon",
-     "zh": "蠟筆"
-    },
-    {
-     "entryId": "CEEC108-L2-0176",
-     "formId": "CEEC108-L2-0176-F01",
-     "senseId": "CEEC108-L2-0176-S001",
-     "en": "combine",
-     "zh": "結合；混合"
-    },
-    {
-     "entryId": "CEEC108-L2-0137",
-     "formId": "CEEC108-L2-0137-F01",
-     "senseId": "CEEC108-L2-0137-S001",
-     "en": "century",
-     "zh": "世紀；一百年"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0169-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0169-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0169-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0169",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0205-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0205-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0205",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0176-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0176-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0176",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0137-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0137-F01",
-     "revision": 1,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0137",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0204-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0204",
-   "formId": "CEEC108-L2-0204-F01",
-   "senseId": "CEEC108-L2-0204-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "cowboy=牛仔；牧牛人 / ape=類人猿；無尾猿 / basic=基本的；基礎的 / bookstore=書店",
-   "acceptedAnswers": [
-    "cowboy=牛仔；牧牛人 / ape=類人猿；無尾猿 / basic=基本的；基礎的 / bookstore=書店"
-   ],
-   "explanation": "cowboy(n.)：牛仔；牧牛人 / ape(n.)：類人猿；無尾猿 / basic(adj.)：基本的；基礎的 / bookstore(n.)：書店",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0204",
-     "formId": "CEEC108-L2-0204-F01",
-     "senseId": "CEEC108-L2-0204-S001",
-     "en": "cowboy",
-     "zh": "牛仔；牧牛人"
-    },
-    {
-     "entryId": "CEEC108-L2-0038",
-     "formId": "CEEC108-L2-0038-F01",
-     "senseId": "CEEC108-L2-0038-S001",
-     "en": "ape",
-     "zh": "類人猿；無尾猿"
-    },
-    {
-     "entryId": "CEEC108-L2-0073",
-     "formId": "CEEC108-L2-0073-F01",
-     "senseId": "CEEC108-L2-0073-S001",
-     "en": "basic",
-     "zh": "基本的；基礎的"
-    },
-    {
-     "entryId": "CEEC108-L2-0103",
-     "formId": "CEEC108-L2-0103-F01",
-     "senseId": "CEEC108-L2-0103-S001",
-     "en": "bookstore",
-     "zh": "書店"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0204-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0204-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0204-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0204",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0038-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0038-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0038",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0073-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0073-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0073",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0103-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0103-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0103",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0208-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0208",
-   "formId": "CEEC108-L2-0208-F01",
-   "senseId": "CEEC108-L2-0208-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "crime=犯罪；罪行 / aircraft=航空器；飛機 / congratulations=恭喜；祝賀(常用複數) / barber=理髮師",
-   "acceptedAnswers": [
-    "crime=犯罪；罪行 / aircraft=航空器；飛機 / congratulations=恭喜；祝賀(常用複數) / barber=理髮師"
-   ],
-   "explanation": "crime(n.)：犯罪；罪行 / aircraft(n.)：航空器；飛機 / congratulations(n.)：恭喜；祝賀(常用複數) / barber(n.)：理髮師",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0208",
-     "formId": "CEEC108-L2-0208-F01",
-     "senseId": "CEEC108-L2-0208-S001",
-     "en": "crime",
-     "zh": "犯罪；罪行"
-    },
-    {
-     "entryId": "CEEC108-L2-0021",
-     "formId": "CEEC108-L2-0021-F01",
-     "senseId": "CEEC108-L2-0021-S001",
-     "en": "aircraft",
-     "zh": "航空器；飛機"
-    },
-    {
-     "entryId": "CEEC108-L2-0189",
-     "formId": "CEEC108-L2-0189-F02",
-     "senseId": "CEEC108-L2-0189-S002",
-     "en": "congratulations",
-     "zh": "恭喜；祝賀(常用複數)"
-    },
-    {
-     "entryId": "CEEC108-L2-0070",
-     "formId": "CEEC108-L2-0070-F01",
-     "senseId": "CEEC108-L2-0070-S001",
-     "en": "barber",
-     "zh": "理髮師"
-    }
-   ],
-   "dedupeGroup": "DG-CEEC108-L2-0208-S001-MATCH",
-   "source": "derived",
-   "ruleId": "R-matching",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0208-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0208-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0208",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0021-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0021-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0021",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0189-S002",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0189-F02",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0189",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0070-S001",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0070-F01",
-     "revision": 0,
-     "role": "pair"
-    },
-    {
-     "id": "CEEC108-L2-0070",
-     "revision": 0,
-     "role": "pair"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L2-0155-S001-MAD01",
-   "questionType": "matching",
-   "entryId": "CEEC108-L2-0155",
-   "formId": "CEEC108-L2-0155-F01",
-   "senseId": "CEEC108-L2-0155-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "配對英文字詞與中文字義",
-   "options": [],
-   "correctAnswer": "china=瓷器；瓷製餐具 / congratulation=祝賀；恭喜 / classmate=同班同學 / crow=烏鴉",
-   "acceptedAnswers": [
-    "china=瓷器；瓷製餐具 / congratulation=祝賀；恭喜 / classmate=同班同學 / crow=烏鴉"
-   ],
-   "explanation": "china(n.)：瓷器；瓷製餐具 / congratulation(n.)：祝賀；恭喜 / classmate(n.)：同班同學 / crow(n.)：烏鴉",
-   "partOfSpeech": "n.",
-   "pairs": [
-    {
-     "entryId": "CEEC108-L2-0155",
-     "formId": "CEEC108-L2-0155-F01",
-     "senseId": "CEEC108-L2-0155-S001",
-     "en": "china",
-     "zh": "瓷器；瓷製餐具"
+     "entryId": "CEEC108-L2-0293",
+     "formId": "CEEC108-L2-0293-F01",
+     "senseId": "CEEC108-L2-0293-S001",
+     "en": "education",
+     "zh": "教育"
     },
     {
      "entryId": "CEEC108-L2-0189",
@@ -1942,21 +1001,21 @@
      "zh": "祝賀；恭喜"
     },
     {
-     "entryId": "CEEC108-L2-0161",
-     "formId": "CEEC108-L2-0161-F01",
-     "senseId": "CEEC108-L2-0161-S001",
-     "en": "classmate",
-     "zh": "同班同學"
+     "entryId": "CEEC108-L2-0296",
+     "formId": "CEEC108-L2-0296-F01",
+     "senseId": "CEEC108-L2-0296-S001",
+     "en": "effort",
+     "zh": "努力；付出"
     },
     {
-     "entryId": "CEEC108-L2-0210",
-     "formId": "CEEC108-L2-0210-F01",
-     "senseId": "CEEC108-L2-0210-S001",
-     "en": "crow",
-     "zh": "烏鴉"
+     "entryId": "CEEC108-L2-0170",
+     "formId": "CEEC108-L2-0170-F01",
+     "senseId": "CEEC108-L2-0170-S001",
+     "en": "cockroach",
+     "zh": "蟑螂"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0155-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0293-S001-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -1967,17 +1026,17 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0155-S001",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0155-F01",
+     "id": "CEEC108-L2-0293-S001",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0155",
+     "id": "CEEC108-L2-0293-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0293",
      "revision": 0,
      "role": "answer"
     },
@@ -1997,32 +1056,150 @@
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0161-S001",
+     "id": "CEEC108-L2-0296-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0161-F01",
+     "id": "CEEC108-L2-0296-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0161",
+     "id": "CEEC108-L2-0296",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0210-S001",
+     "id": "CEEC108-L2-0170-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0210-F01",
+     "id": "CEEC108-L2-0170-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0210",
+     "id": "CEEC108-L2-0170",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0146-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0146",
+   "formId": "CEEC108-L2-0146-F01",
+   "senseId": "CEEC108-L2-0146-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "chart=圖表；表格 / coast=海岸；沿岸 / anytime=隨時；任何時候 / department=部門；科系",
+   "acceptedAnswers": [
+    "chart=圖表；表格 / coast=海岸；沿岸 / anytime=隨時；任何時候 / department=部門；科系"
+   ],
+   "explanation": "chart(n.)：圖表；表格 / coast(n.)：海岸；沿岸 / anytime(adv.)：隨時；任何時候 / department(n.)：部門；科系",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0146",
+     "formId": "CEEC108-L2-0146-F01",
+     "senseId": "CEEC108-L2-0146-S001",
+     "en": "chart",
+     "zh": "圖表；表格"
+    },
+    {
+     "entryId": "CEEC108-L2-0169",
+     "formId": "CEEC108-L2-0169-F01",
+     "senseId": "CEEC108-L2-0169-S001",
+     "en": "coast",
+     "zh": "海岸；沿岸"
+    },
+    {
+     "entryId": "CEEC108-L2-0035",
+     "formId": "CEEC108-L2-0035-F01",
+     "senseId": "CEEC108-L2-0035-S001",
+     "en": "anytime",
+     "zh": "隨時；任何時候"
+    },
+    {
+     "entryId": "CEEC108-L2-0238",
+     "formId": "CEEC108-L2-0238-F01",
+     "senseId": "CEEC108-L2-0238-S001",
+     "en": "department",
+     "zh": "部門；科系"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0146-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0146-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0146-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0146",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0169-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0169-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0169",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0035-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0035-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0035",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0238-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0238-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0238",
      "revision": 0,
      "role": "pair"
     }
@@ -2038,11 +1215,11 @@
    "cefr": "B1",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "confident=有信心的；確信的 / basics=基本知識；基本要素 / beg=乞求；懇求 / billion=十億",
+   "correctAnswer": "confident=有信心的；確信的 / anger=憤怒；怒氣 / roach=蟑螂(非正式) / disagreement=意見分歧；爭執",
    "acceptedAnswers": [
-    "confident=有信心的；確信的 / basics=基本知識；基本要素 / beg=乞求；懇求 / billion=十億"
+    "confident=有信心的；確信的 / anger=憤怒；怒氣 / roach=蟑螂(非正式) / disagreement=意見分歧；爭執"
    ],
-   "explanation": "confident(adj.)：有信心的；確信的 / basics(n.)：基本知識；基本要素 / beg(v.)：乞求；懇求 / billion(n.)：十億",
+   "explanation": "confident(adj.)：有信心的；確信的 / anger(n.)：憤怒；怒氣 / roach(n.)：蟑螂(非正式) / disagreement(n.)：意見分歧；爭執",
    "partOfSpeech": "adj.",
    "pairs": [
     {
@@ -2053,25 +1230,25 @@
      "zh": "有信心的；確信的"
     },
     {
-     "entryId": "CEEC108-L2-0074",
-     "formId": "CEEC108-L2-0074-F01",
-     "senseId": "CEEC108-L2-0074-S001",
-     "en": "basics",
-     "zh": "基本知識；基本要素"
+     "entryId": "CEEC108-L2-0032",
+     "formId": "CEEC108-L2-0032-F01",
+     "senseId": "CEEC108-L2-0032-S001",
+     "en": "anger",
+     "zh": "憤怒；怒氣"
     },
     {
-     "entryId": "CEEC108-L2-0082",
-     "formId": "CEEC108-L2-0082-F01",
-     "senseId": "CEEC108-L2-0082-S001",
-     "en": "beg",
-     "zh": "乞求；懇求"
+     "entryId": "CEEC108-L2-0170",
+     "formId": "CEEC108-L2-0170-F02",
+     "senseId": "CEEC108-L2-0170-S002",
+     "en": "roach",
+     "zh": "蟑螂(非正式)"
     },
     {
-     "entryId": "CEEC108-L2-0091",
-     "formId": "CEEC108-L2-0091-F01",
-     "senseId": "CEEC108-L2-0091-S001",
-     "en": "billion",
-     "zh": "十億"
+     "entryId": "CEEC108-L2-0257",
+     "formId": "CEEC108-L2-0257-F02",
+     "senseId": "CEEC108-L2-0257-S002",
+     "en": "disagreement",
+     "zh": "意見分歧；爭執"
     }
    ],
    "dedupeGroup": "DG-CEEC108-L2-0187-S001-MATCH",
@@ -2100,99 +1277,99 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0074-S001",
+     "id": "CEEC108-L2-0032-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0074-F01",
+     "id": "CEEC108-L2-0032-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0074",
+     "id": "CEEC108-L2-0032",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0082-S001",
+     "id": "CEEC108-L2-0170-S002",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0082-F01",
+     "id": "CEEC108-L2-0170-F02",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0082",
+     "id": "CEEC108-L2-0170",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0091-S001",
+     "id": "CEEC108-L2-0257-S002",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0091-F01",
-     "revision": 0,
+     "id": "CEEC108-L2-0257-F02",
+     "revision": 1,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0091",
+     "id": "CEEC108-L2-0257",
      "revision": 0,
      "role": "pair"
     }
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0067-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0210-S001-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0067",
-   "formId": "CEEC108-L2-0067-F01",
-   "senseId": "CEEC108-L2-0067-S001",
+   "entryId": "CEEC108-L2-0210",
+   "formId": "CEEC108-L2-0210-F01",
+   "senseId": "CEEC108-L2-0210-S001",
    "officialLevel": 2,
-   "cefr": "A2",
+   "cefr": "B1",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "balloon=氣球 / cola=可樂 / anyplace=任何地方(美式口語) / asleep=睡著的",
+   "correctAnswer": "crow=烏鴉 / eagle=鷹 / beer=啤酒 / comics=漫畫；連環漫畫",
    "acceptedAnswers": [
-    "balloon=氣球 / cola=可樂 / anyplace=任何地方(美式口語) / asleep=睡著的"
+    "crow=烏鴉 / eagle=鷹 / beer=啤酒 / comics=漫畫；連環漫畫"
    ],
-   "explanation": "balloon(n.)：氣球 / cola(n.)：可樂 / anyplace(adv.)：任何地方(美式口語) / asleep(adj.)：睡著的",
+   "explanation": "crow(n.)：烏鴉 / eagle(n.)：鷹 / beer(n.)：啤酒 / comics(n.)：漫畫；連環漫畫",
    "partOfSpeech": "n.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0067",
-     "formId": "CEEC108-L2-0067-F01",
-     "senseId": "CEEC108-L2-0067-S001",
-     "en": "balloon",
-     "zh": "氣球"
+     "entryId": "CEEC108-L2-0210",
+     "formId": "CEEC108-L2-0210-F01",
+     "senseId": "CEEC108-L2-0210-S001",
+     "en": "crow",
+     "zh": "烏鴉"
     },
     {
-     "entryId": "CEEC108-L2-0173",
-     "formId": "CEEC108-L2-0173-F01",
-     "senseId": "CEEC108-L2-0173-S001",
-     "en": "cola",
-     "zh": "可樂"
+     "entryId": "CEEC108-L2-0285",
+     "formId": "CEEC108-L2-0285-F01",
+     "senseId": "CEEC108-L2-0285-S001",
+     "en": "eagle",
+     "zh": "鷹"
     },
     {
-     "entryId": "CEEC108-L2-0037",
-     "formId": "CEEC108-L2-0037-F02",
-     "senseId": "CEEC108-L2-0037-S002",
-     "en": "anyplace",
-     "zh": "任何地方(美式口語)"
+     "entryId": "CEEC108-L2-0081",
+     "formId": "CEEC108-L2-0081-F01",
+     "senseId": "CEEC108-L2-0081-S001",
+     "en": "beer",
+     "zh": "啤酒"
     },
     {
-     "entryId": "CEEC108-L2-0051",
-     "formId": "CEEC108-L2-0051-F01",
-     "senseId": "CEEC108-L2-0051-S001",
-     "en": "asleep",
-     "zh": "睡著的"
+     "entryId": "CEEC108-L2-0177",
+     "formId": "CEEC108-L2-0177-F02",
+     "senseId": "CEEC108-L2-0177-S003",
+     "en": "comics",
+     "zh": "漫畫；連環漫畫"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0067-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0210-S001-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -2203,97 +1380,104 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0067-S001",
+     "id": "CEEC108-L2-0210-S001",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0067-F01",
+     "id": "CEEC108-L2-0210-F01",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0067",
+     "id": "CEEC108-L2-0210",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0173-S001",
+     "id": "CEEC108-L2-0285-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0173-F01",
+     "id": "CEEC108-L2-0285-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0173",
+     "id": "CEEC108-L2-0285",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0037-S002",
+     "id": "CEEC108-L2-0081-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0037-F02",
+     "id": "CEEC108-L2-0081-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0037",
+     "id": "CEEC108-L2-0081",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0051-S001",
+     "id": "CEEC108-L2-0177-S003",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0051-F01",
+     "id": "CEEC108-L2-0177-F02",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0051",
+     "id": "CEEC108-L2-0177",
      "revision": 0,
      "role": "pair"
     }
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0207-S001-MAD01",
+   "questionId": "Q-CEEC108-L2-0281-S001-MAD01",
    "questionType": "matching",
-   "entryId": "CEEC108-L2-0207",
-   "formId": "CEEC108-L2-0207-F01",
-   "senseId": "CEEC108-L2-0207-S001",
+   "entryId": "CEEC108-L2-0281",
+   "formId": "CEEC108-L2-0281-F01",
+   "senseId": "CEEC108-L2-0281-S001",
    "officialLevel": 2,
    "cefr": "B1",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "create=創造；製作；造成 / Coke=可口可樂(品牌) / countryside=鄉村；鄉間 / anger=憤怒；怒氣",
+   "correctAnswer": "dryer=烘乾機；吹風機 / data=資料；數據 / chess=西洋棋 / countryside=鄉村；鄉間",
    "acceptedAnswers": [
-    "create=創造；製作；造成 / Coke=可口可樂(品牌) / countryside=鄉村；鄉間 / anger=憤怒；怒氣"
+    "dryer=烘乾機；吹風機 / data=資料；數據 / chess=西洋棋 / countryside=鄉村；鄉間"
    ],
-   "explanation": "create(v.)：創造；製作；造成 / Coke(n.)：可口可樂(品牌) / countryside(n.)：鄉村；鄉間 / anger(n.)：憤怒；怒氣",
-   "partOfSpeech": "v.",
+   "explanation": "dryer(n.)：烘乾機；吹風機 / data(n.)：資料；數據 / chess(n.)：西洋棋 / countryside(n.)：鄉村；鄉間",
+   "partOfSpeech": "n.",
    "pairs": [
     {
-     "entryId": "CEEC108-L2-0207",
-     "formId": "CEEC108-L2-0207-F01",
-     "senseId": "CEEC108-L2-0207-S001",
-     "en": "create",
-     "zh": "創造；製作；造成"
+     "entryId": "CEEC108-L2-0281",
+     "formId": "CEEC108-L2-0281-F01",
+     "senseId": "CEEC108-L2-0281-S001",
+     "en": "dryer",
+     "zh": "烘乾機；吹風機"
     },
     {
-     "entryId": "CEEC108-L2-0173",
-     "formId": "CEEC108-L2-0173-F02",
-     "senseId": "CEEC108-L2-0173-S002",
-     "en": "Coke",
-     "zh": "可口可樂(品牌)"
+     "entryId": "CEEC108-L2-0225",
+     "formId": "CEEC108-L2-0225-F01",
+     "senseId": "CEEC108-L2-0225-S001",
+     "en": "data",
+     "zh": "資料；數據"
+    },
+    {
+     "entryId": "CEEC108-L2-0151",
+     "formId": "CEEC108-L2-0151-F01",
+     "senseId": "CEEC108-L2-0151-S001",
+     "en": "chess",
+     "zh": "西洋棋"
     },
     {
      "entryId": "CEEC108-L2-0200",
@@ -2301,16 +1485,9 @@
      "senseId": "CEEC108-L2-0200-S001",
      "en": "countryside",
      "zh": "鄉村；鄉間"
-    },
-    {
-     "entryId": "CEEC108-L2-0032",
-     "formId": "CEEC108-L2-0032-F01",
-     "senseId": "CEEC108-L2-0032-S001",
-     "en": "anger",
-     "zh": "憤怒；怒氣"
     }
    ],
-   "dedupeGroup": "DG-CEEC108-L2-0207-S001-MATCH",
+   "dedupeGroup": "DG-CEEC108-L2-0281-S001-MATCH",
    "source": "derived",
    "ruleId": "R-matching",
    "ruleVersion": "1.1.0",
@@ -2321,32 +1498,47 @@
    },
    "dependsOn": [
     {
-     "id": "CEEC108-L2-0207-S001",
+     "id": "CEEC108-L2-0281-S001",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0207-F01",
+     "id": "CEEC108-L2-0281-F01",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0207",
+     "id": "CEEC108-L2-0281",
      "revision": 0,
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0173-S002",
+     "id": "CEEC108-L2-0225-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0173-F02",
+     "id": "CEEC108-L2-0225-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0173",
+     "id": "CEEC108-L2-0225",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0151-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0151-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0151",
      "revision": 0,
      "role": "pair"
     },
@@ -2364,19 +1556,2246 @@
      "id": "CEEC108-L2-0200",
      "revision": 0,
      "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0195-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0195",
+   "formId": "CEEC108-L2-0195-F01",
+   "senseId": "CEEC108-L2-0195-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "continue=繼續；持續 / drawer=抽屜 / basic=基本的；基礎的 / earring=耳環",
+   "acceptedAnswers": [
+    "continue=繼續；持續 / drawer=抽屜 / basic=基本的；基礎的 / earring=耳環"
+   ],
+   "explanation": "continue(v.)：繼續；持續 / drawer(n.)：抽屜 / basic(adj.)：基本的；基礎的 / earring(n.)：耳環",
+   "partOfSpeech": "v.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0195",
+     "formId": "CEEC108-L2-0195-F01",
+     "senseId": "CEEC108-L2-0195-S001",
+     "en": "continue",
+     "zh": "繼續；持續"
     },
     {
-     "id": "CEEC108-L2-0032-S001",
+     "entryId": "CEEC108-L2-0278",
+     "formId": "CEEC108-L2-0278-F01",
+     "senseId": "CEEC108-L2-0278-S001",
+     "en": "drawer",
+     "zh": "抽屜"
+    },
+    {
+     "entryId": "CEEC108-L2-0073",
+     "formId": "CEEC108-L2-0073-F01",
+     "senseId": "CEEC108-L2-0073-S001",
+     "en": "basic",
+     "zh": "基本的；基礎的"
+    },
+    {
+     "entryId": "CEEC108-L2-0287",
+     "formId": "CEEC108-L2-0287-F01",
+     "senseId": "CEEC108-L2-0287-S001",
+     "en": "earring",
+     "zh": "耳環"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0195-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0195-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0195-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0195",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0278-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0032-F01",
+     "id": "CEEC108-L2-0278-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0032",
+     "id": "CEEC108-L2-0278",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0073-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0073-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0073",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0287-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0287-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0287",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0223-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0223",
+   "formId": "CEEC108-L2-0223-F01",
+   "senseId": "CEEC108-L2-0223-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "dancer=舞者 / blackboard=黑板 / electrical=與電力有關的；電氣的 / album=相簿；專輯",
+   "acceptedAnswers": [
+    "dancer=舞者 / blackboard=黑板 / electrical=與電力有關的；電氣的 / album=相簿；專輯"
+   ],
+   "explanation": "dancer(n.)：舞者 / blackboard(n.)：黑板 / electrical(adj.)：與電力有關的；電氣的 / album(n.)：相簿；專輯",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0223",
+     "formId": "CEEC108-L2-0223-F01",
+     "senseId": "CEEC108-L2-0223-S001",
+     "en": "dancer",
+     "zh": "舞者"
+    },
+    {
+     "entryId": "CEEC108-L2-0095",
+     "formId": "CEEC108-L2-0095-F01",
+     "senseId": "CEEC108-L2-0095-S001",
+     "en": "blackboard",
+     "zh": "黑板"
+    },
+    {
+     "entryId": "CEEC108-L2-0299",
+     "formId": "CEEC108-L2-0299-F01",
+     "senseId": "CEEC108-L2-0299-S001",
+     "en": "electrical",
+     "zh": "與電力有關的；電氣的"
+    },
+    {
+     "entryId": "CEEC108-L2-0023",
+     "formId": "CEEC108-L2-0023-F01",
+     "senseId": "CEEC108-L2-0023-S001",
+     "en": "album",
+     "zh": "相簿；專輯"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0223-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0223-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0223-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0223",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0095-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0095-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0095",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0299-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0299-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0299",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0023-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0023-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0023",
+     "revision": 1,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0248-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0248",
+   "formId": "CEEC108-L2-0248-F01",
+   "senseId": "CEEC108-L2-0248-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "dialogue=對話；交流 / asleep=睡著的 / bookstore=書店 / beginner=初學者",
+   "acceptedAnswers": [
+    "dialogue=對話；交流 / asleep=睡著的 / bookstore=書店 / beginner=初學者"
+   ],
+   "explanation": "dialogue(n.)：對話；交流 / asleep(adj.)：睡著的 / bookstore(n.)：書店 / beginner(n.)：初學者",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0248",
+     "formId": "CEEC108-L2-0248-F01",
+     "senseId": "CEEC108-L2-0248-S001",
+     "en": "dialogue",
+     "zh": "對話；交流"
+    },
+    {
+     "entryId": "CEEC108-L2-0051",
+     "formId": "CEEC108-L2-0051-F01",
+     "senseId": "CEEC108-L2-0051-S001",
+     "en": "asleep",
+     "zh": "睡著的"
+    },
+    {
+     "entryId": "CEEC108-L2-0103",
+     "formId": "CEEC108-L2-0103-F01",
+     "senseId": "CEEC108-L2-0103-S001",
+     "en": "bookstore",
+     "zh": "書店"
+    },
+    {
+     "entryId": "CEEC108-L2-0083",
+     "formId": "CEEC108-L2-0083-F01",
+     "senseId": "CEEC108-L2-0083-S001",
+     "en": "beginner",
+     "zh": "初學者"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0248-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0248-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0248-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0248",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0051-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0051-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0051",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0103-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0103-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0103",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0083-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0083-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0083",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0173-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0173",
+   "formId": "CEEC108-L2-0173-F01",
+   "senseId": "CEEC108-L2-0173-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "cola=可樂 / ape=類人猿；無尾猿 / corn=玉米 / crime=犯罪；罪行",
+   "acceptedAnswers": [
+    "cola=可樂 / ape=類人猿；無尾猿 / corn=玉米 / crime=犯罪；罪行"
+   ],
+   "explanation": "cola(n.)：可樂 / ape(n.)：類人猿；無尾猿 / corn(n.)：玉米 / crime(n.)：犯罪；罪行",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0173",
+     "formId": "CEEC108-L2-0173-F01",
+     "senseId": "CEEC108-L2-0173-S001",
+     "en": "cola",
+     "zh": "可樂"
+    },
+    {
+     "entryId": "CEEC108-L2-0038",
+     "formId": "CEEC108-L2-0038-F01",
+     "senseId": "CEEC108-L2-0038-S001",
+     "en": "ape",
+     "zh": "類人猿；無尾猿"
+    },
+    {
+     "entryId": "CEEC108-L2-0199",
+     "formId": "CEEC108-L2-0199-F01",
+     "senseId": "CEEC108-L2-0199-S001",
+     "en": "corn",
+     "zh": "玉米"
+    },
+    {
+     "entryId": "CEEC108-L2-0208",
+     "formId": "CEEC108-L2-0208-F01",
+     "senseId": "CEEC108-L2-0208-S001",
+     "en": "crime",
+     "zh": "犯罪；罪行"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0173-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0173-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0173-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0173",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0038-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0038-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0038",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0199-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0199-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0199",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0208-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0208-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0208",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0302-S003-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0302",
+   "formId": "CEEC108-L2-0302-F02",
+   "senseId": "CEEC108-L2-0302-S003",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "employment=工作；就業；雇用 / badminton=羽球 / camel=駱駝 / disappear=消失；不見",
+   "acceptedAnswers": [
+    "employment=工作；就業；雇用 / badminton=羽球 / camel=駱駝 / disappear=消失；不見"
+   ],
+   "explanation": "employment(n.)：工作；就業；雇用 / badminton(n.)：羽球 / camel(n.)：駱駝 / disappear(vi.)：消失；不見",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0302",
+     "formId": "CEEC108-L2-0302-F02",
+     "senseId": "CEEC108-L2-0302-S003",
+     "en": "employment",
+     "zh": "工作；就業；雇用"
+    },
+    {
+     "entryId": "CEEC108-L2-0062",
+     "formId": "CEEC108-L2-0062-F01",
+     "senseId": "CEEC108-L2-0062-S001",
+     "en": "badminton",
+     "zh": "羽球"
+    },
+    {
+     "entryId": "CEEC108-L2-0124",
+     "formId": "CEEC108-L2-0124-F01",
+     "senseId": "CEEC108-L2-0124-S001",
+     "en": "camel",
+     "zh": "駱駝"
+    },
+    {
+     "entryId": "CEEC108-L2-0258",
+     "formId": "CEEC108-L2-0258-F01",
+     "senseId": "CEEC108-L2-0258-S001",
+     "en": "disappear",
+     "zh": "消失；不見"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0302-S003-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0302-S003",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0302-F02",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0302",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0062-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0062-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0062",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0124-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0124-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0124",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0258-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0258-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0258",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0261-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0261",
+   "formId": "CEEC108-L2-0261-F01",
+   "senseId": "CEEC108-L2-0261-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "discuss=討論；商議 / emphasize=強調；著重 / china=瓷器；瓷製餐具 / ending=結尾；結局",
+   "acceptedAnswers": [
+    "discuss=討論；商議 / emphasize=強調；著重 / china=瓷器；瓷製餐具 / ending=結尾；結局"
+   ],
+   "explanation": "discuss(vt.)：討論；商議 / emphasize(vt.)：強調；著重 / china(n.)：瓷器；瓷製餐具 / ending(n.)：結尾；結局",
+   "partOfSpeech": "vt.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0261",
+     "formId": "CEEC108-L2-0261-F01",
+     "senseId": "CEEC108-L2-0261-S001",
+     "en": "discuss",
+     "zh": "討論；商議"
+    },
+    {
+     "entryId": "CEEC108-L2-0301",
+     "formId": "CEEC108-L2-0301-F01",
+     "senseId": "CEEC108-L2-0301-S001",
+     "en": "emphasize",
+     "zh": "強調；著重"
+    },
+    {
+     "entryId": "CEEC108-L2-0155",
+     "formId": "CEEC108-L2-0155-F01",
+     "senseId": "CEEC108-L2-0155-S001",
+     "en": "china",
+     "zh": "瓷器；瓷製餐具"
+    },
+    {
+     "entryId": "CEEC108-L2-0307",
+     "formId": "CEEC108-L2-0307-F01",
+     "senseId": "CEEC108-L2-0307-S001",
+     "en": "ending",
+     "zh": "結尾；結局"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0261-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0261-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0261-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0261",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0301-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0301-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0301",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0155-S001",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0155-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0155",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0307-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0307-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0307",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0228-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0228",
+   "formId": "CEEC108-L2-0228-F01",
+   "senseId": "CEEC108-L2-0228-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "debt=債務；欠款 / danger=危險；危害 / disagree=不同意；意見不合 / centimeter=公分；厘米",
+   "acceptedAnswers": [
+    "debt=債務；欠款 / danger=危險；危害 / disagree=不同意；意見不合 / centimeter=公分；厘米"
+   ],
+   "explanation": "debt(n.)：債務；欠款 / danger(n.)：危險；危害 / disagree(vi.)：不同意；意見不合 / centimeter(n.)：公分；厘米",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0228",
+     "formId": "CEEC108-L2-0228-F01",
+     "senseId": "CEEC108-L2-0228-S001",
+     "en": "debt",
+     "zh": "債務；欠款"
+    },
+    {
+     "entryId": "CEEC108-L2-0224",
+     "formId": "CEEC108-L2-0224-F01",
+     "senseId": "CEEC108-L2-0224-S001",
+     "en": "danger",
+     "zh": "危險；危害"
+    },
+    {
+     "entryId": "CEEC108-L2-0257",
+     "formId": "CEEC108-L2-0257-F01",
+     "senseId": "CEEC108-L2-0257-S001",
+     "en": "disagree",
+     "zh": "不同意；意見不合"
+    },
+    {
+     "entryId": "CEEC108-L2-0135",
+     "formId": "CEEC108-L2-0135-F01",
+     "senseId": "CEEC108-L2-0135-S001",
+     "en": "centimeter",
+     "zh": "公分；厘米"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0228-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0228-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0228-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0228",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0224-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0224-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0224",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0257-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0257-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0257",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0135-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0135-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0135",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0173-S002-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0173",
+   "formId": "CEEC108-L2-0173-F02",
+   "senseId": "CEEC108-L2-0173-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "Coke=可口可樂(品牌) / difficulty=困難；難題 / clothing=衣物；服裝 / combine=結合；混合",
+   "acceptedAnswers": [
+    "Coke=可口可樂(品牌) / difficulty=困難；難題 / clothing=衣物；服裝 / combine=結合；混合"
+   ],
+   "explanation": "Coke(n.)：可口可樂(品牌) / difficulty(n.)：困難；難題 / clothing(n.)：衣物；服裝 / combine(v.)：結合；混合",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0173",
+     "formId": "CEEC108-L2-0173-F02",
+     "senseId": "CEEC108-L2-0173-S002",
+     "en": "Coke",
+     "zh": "可口可樂(品牌)"
+    },
+    {
+     "entryId": "CEEC108-L2-0253",
+     "formId": "CEEC108-L2-0253-F01",
+     "senseId": "CEEC108-L2-0253-S001",
+     "en": "difficulty",
+     "zh": "困難；難題"
+    },
+    {
+     "entryId": "CEEC108-L2-0166",
+     "formId": "CEEC108-L2-0166-F01",
+     "senseId": "CEEC108-L2-0166-S001",
+     "en": "clothing",
+     "zh": "衣物；服裝"
+    },
+    {
+     "entryId": "CEEC108-L2-0176",
+     "formId": "CEEC108-L2-0176-F01",
+     "senseId": "CEEC108-L2-0176-S001",
+     "en": "combine",
+     "zh": "結合；混合"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0173-S002-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0173-S002",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0173-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0173",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0253-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0253-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0253",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0166-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0166-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0166",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0176-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0176-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0176",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0014-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0014",
+   "formId": "CEEC108-L2-0014-F01",
+   "senseId": "CEEC108-L2-0014-S001",
+   "officialLevel": 2,
+   "cefr": "A2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "advice=建議；忠告 / delicious=美味的；好吃的 / bakery=麵包店；烘焙店 / cultural=文化的",
+   "acceptedAnswers": [
+    "advice=建議；忠告 / delicious=美味的；好吃的 / bakery=麵包店；烘焙店 / cultural=文化的"
+   ],
+   "explanation": "advice(n.)：建議；忠告 / delicious(adj.)：美味的；好吃的 / bakery(n.)：麵包店；烘焙店 / cultural(adj.)：文化的",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0014",
+     "formId": "CEEC108-L2-0014-F01",
+     "senseId": "CEEC108-L2-0014-S001",
+     "en": "advice",
+     "zh": "建議；忠告"
+    },
+    {
+     "entryId": "CEEC108-L2-0233",
+     "formId": "CEEC108-L2-0233-F01",
+     "senseId": "CEEC108-L2-0233-S001",
+     "en": "delicious",
+     "zh": "美味的；好吃的"
+    },
+    {
+     "entryId": "CEEC108-L2-0064",
+     "formId": "CEEC108-L2-0064-F01",
+     "senseId": "CEEC108-L2-0064-S001",
+     "en": "bakery",
+     "zh": "麵包店；烘焙店"
+    },
+    {
+     "entryId": "CEEC108-L2-0212",
+     "formId": "CEEC108-L2-0212-F01",
+     "senseId": "CEEC108-L2-0212-S001",
+     "en": "cultural",
+     "zh": "文化的"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0014-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0014-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0014-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0014",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0233-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0233-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0233",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0064-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0064-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0064",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0212-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0212-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0212",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0082-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0082",
+   "formId": "CEEC108-L2-0082-F01",
+   "senseId": "CEEC108-L2-0082-S001",
+   "officialLevel": 2,
+   "cefr": "A2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "beg=乞求；懇求 / beard=鬍鬚；落腮鬍 / calendar=日曆；行事曆 / crayon=蠟筆",
+   "acceptedAnswers": [
+    "beg=乞求；懇求 / beard=鬍鬚；落腮鬍 / calendar=日曆；行事曆 / crayon=蠟筆"
+   ],
+   "explanation": "beg(v.)：乞求；懇求 / beard(n.)：鬍鬚；落腮鬍 / calendar(n.)：日曆；行事曆 / crayon(n.)：蠟筆",
+   "partOfSpeech": "v.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0082",
+     "formId": "CEEC108-L2-0082-F01",
+     "senseId": "CEEC108-L2-0082-S001",
+     "en": "beg",
+     "zh": "乞求；懇求"
+    },
+    {
+     "entryId": "CEEC108-L2-0078",
+     "formId": "CEEC108-L2-0078-F01",
+     "senseId": "CEEC108-L2-0078-S001",
+     "en": "beard",
+     "zh": "鬍鬚；落腮鬍"
+    },
+    {
+     "entryId": "CEEC108-L2-0122",
+     "formId": "CEEC108-L2-0122-F01",
+     "senseId": "CEEC108-L2-0122-S001",
+     "en": "calendar",
+     "zh": "日曆；行事曆"
+    },
+    {
+     "entryId": "CEEC108-L2-0205",
+     "formId": "CEEC108-L2-0205-F01",
+     "senseId": "CEEC108-L2-0205-S001",
+     "en": "crayon",
+     "zh": "蠟筆"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0082-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0082-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0082-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0082",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0078-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0078-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0078",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0122-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0122-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0122",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0205-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0205-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0205",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0154-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0154",
+   "formId": "CEEC108-L2-0154-F01",
+   "senseId": "CEEC108-L2-0154-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "childish=幼稚的；孩子氣的 / deer=鹿 / discovery=發現；新發現的事物 / aloud=出聲地",
+   "acceptedAnswers": [
+    "childish=幼稚的；孩子氣的 / deer=鹿 / discovery=發現；新發現的事物 / aloud=出聲地"
+   ],
+   "explanation": "childish(adj.)：幼稚的；孩子氣的 / deer(n.)：鹿 / discovery(n.)：發現；新發現的事物 / aloud(adv.)：出聲地",
+   "partOfSpeech": "adj.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0154",
+     "formId": "CEEC108-L2-0154-F01",
+     "senseId": "CEEC108-L2-0154-S001",
+     "en": "childish",
+     "zh": "幼稚的；孩子氣的"
+    },
+    {
+     "entryId": "CEEC108-L2-0230",
+     "formId": "CEEC108-L2-0230-F01",
+     "senseId": "CEEC108-L2-0230-S001",
+     "en": "deer",
+     "zh": "鹿"
+    },
+    {
+     "entryId": "CEEC108-L2-0260",
+     "formId": "CEEC108-L2-0260-F01",
+     "senseId": "CEEC108-L2-0260-S001",
+     "en": "discovery",
+     "zh": "發現；新發現的事物"
+    },
+    {
+     "entryId": "CEEC108-L2-0027",
+     "formId": "CEEC108-L2-0027-F01",
+     "senseId": "CEEC108-L2-0027-S001",
+     "en": "aloud",
+     "zh": "出聲地"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0154-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0154-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0154-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0154",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0230-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0230-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0230",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0260-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0260-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0260",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0027-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0027-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0027",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0246-S004-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0246",
+   "formId": "CEEC108-L2-0246-F02",
+   "senseId": "CEEC108-L2-0246-S004",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "development=發展；開發 / entire=全部的；完整的 / ankle=腳踝 / ancient=古代的；古老的",
+   "acceptedAnswers": [
+    "development=發展；開發 / entire=全部的；完整的 / ankle=腳踝 / ancient=古代的；古老的"
+   ],
+   "explanation": "development(n.)：發展；開發 / entire(adj.)：全部的；完整的 / ankle(n.)：腳踝 / ancient(adj.)：古代的；古老的",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0246",
+     "formId": "CEEC108-L2-0246-F02",
+     "senseId": "CEEC108-L2-0246-S004",
+     "en": "development",
+     "zh": "發展；開發"
+    },
+    {
+     "entryId": "CEEC108-L2-0311",
+     "formId": "CEEC108-L2-0311-F01",
+     "senseId": "CEEC108-L2-0311-S001",
+     "en": "entire",
+     "zh": "全部的；完整的"
+    },
+    {
+     "entryId": "CEEC108-L2-0034",
+     "formId": "CEEC108-L2-0034-F01",
+     "senseId": "CEEC108-L2-0034-S001",
+     "en": "ankle",
+     "zh": "腳踝"
+    },
+    {
+     "entryId": "CEEC108-L2-0031",
+     "formId": "CEEC108-L2-0031-F01",
+     "senseId": "CEEC108-L2-0031-S001",
+     "en": "ancient",
+     "zh": "古代的；古老的"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0246-S004-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0246-S004",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0246-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0246",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0311-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0311-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0311",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0034-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0034-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0034",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0031-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0031-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0031",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0259-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0259",
+   "formId": "CEEC108-L2-0259-F01",
+   "senseId": "CEEC108-L2-0259-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "discover=發現；找到 / balcony=陽臺；樓座 / earthquake=地震 / decision=決定；決策",
+   "acceptedAnswers": [
+    "discover=發現；找到 / balcony=陽臺；樓座 / earthquake=地震 / decision=決定；決策"
+   ],
+   "explanation": "discover(vt.)：發現；找到 / balcony(n.)：陽臺；樓座 / earthquake(n.)：地震 / decision(n.)：決定；決策",
+   "partOfSpeech": "vt.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0259",
+     "formId": "CEEC108-L2-0259-F01",
+     "senseId": "CEEC108-L2-0259-S001",
+     "en": "discover",
+     "zh": "發現；找到"
+    },
+    {
+     "entryId": "CEEC108-L2-0066",
+     "formId": "CEEC108-L2-0066-F01",
+     "senseId": "CEEC108-L2-0066-S001",
+     "en": "balcony",
+     "zh": "陽臺；樓座"
+    },
+    {
+     "entryId": "CEEC108-L2-0288",
+     "formId": "CEEC108-L2-0288-F01",
+     "senseId": "CEEC108-L2-0288-S001",
+     "en": "earthquake",
+     "zh": "地震"
+    },
+    {
+     "entryId": "CEEC108-L2-0229",
+     "formId": "CEEC108-L2-0229-F01",
+     "senseId": "CEEC108-L2-0229-S001",
+     "en": "decision",
+     "zh": "決定；決策"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0259-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0259-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0259-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0259",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0066-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0066-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0066",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0288-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0288-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0288",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0229-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0229-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0229",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0156-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0156",
+   "formId": "CEEC108-L2-0156-F01",
+   "senseId": "CEEC108-L2-0156-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "chopstick=筷子(單支) / barber=理髮師 / candle=蠟燭 / college=大學；學院",
+   "acceptedAnswers": [
+    "chopstick=筷子(單支) / barber=理髮師 / candle=蠟燭 / college=大學；學院"
+   ],
+   "explanation": "chopstick(n.)：筷子(單支) / barber(n.)：理髮師 / candle(n.)：蠟燭 / college(n.)：大學；學院",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0156",
+     "formId": "CEEC108-L2-0156-F01",
+     "senseId": "CEEC108-L2-0156-S001",
+     "en": "chopstick",
+     "zh": "筷子(單支)"
+    },
+    {
+     "entryId": "CEEC108-L2-0070",
+     "formId": "CEEC108-L2-0070-F01",
+     "senseId": "CEEC108-L2-0070-S001",
+     "en": "barber",
+     "zh": "理髮師"
+    },
+    {
+     "entryId": "CEEC108-L2-0127",
+     "formId": "CEEC108-L2-0127-F01",
+     "senseId": "CEEC108-L2-0127-S001",
+     "en": "candle",
+     "zh": "蠟燭"
+    },
+    {
+     "entryId": "CEEC108-L2-0174",
+     "formId": "CEEC108-L2-0174-F01",
+     "senseId": "CEEC108-L2-0174-S001",
+     "en": "college",
+     "zh": "大學；學院"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0156-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0156-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0156-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0156",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0070-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0070-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0070",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0127-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0127-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0127",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0174-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0174-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0174",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0050-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0050",
+   "formId": "CEEC108-L2-0050-F01",
+   "senseId": "CEEC108-L2-0050-S001",
+   "officialLevel": 2,
+   "cefr": "A2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "artist=藝術家；創作者 / among=在……之中；在……之間 / clever=聰明的；巧妙的 / describe=描述；形容",
+   "acceptedAnswers": [
+    "artist=藝術家；創作者 / among=在……之中；在……之間 / clever=聰明的；巧妙的 / describe=描述；形容"
+   ],
+   "explanation": "artist(n.)：藝術家；創作者 / among(prep.)：在……之中；在……之間 / clever(adj.)：聰明的；巧妙的 / describe(vt.)：描述；形容",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0050",
+     "formId": "CEEC108-L2-0050-F01",
+     "senseId": "CEEC108-L2-0050-S001",
+     "en": "artist",
+     "zh": "藝術家；創作者"
+    },
+    {
+     "entryId": "CEEC108-L2-0029",
+     "formId": "CEEC108-L2-0029-F01",
+     "senseId": "CEEC108-L2-0029-S001",
+     "en": "among",
+     "zh": "在……之中；在……之間"
+    },
+    {
+     "entryId": "CEEC108-L2-0162",
+     "formId": "CEEC108-L2-0162-F01",
+     "senseId": "CEEC108-L2-0162-S001",
+     "en": "clever",
+     "zh": "聰明的；巧妙的"
+    },
+    {
+     "entryId": "CEEC108-L2-0241",
+     "formId": "CEEC108-L2-0241-F01",
+     "senseId": "CEEC108-L2-0241-S001",
+     "en": "describe",
+     "zh": "描述；形容"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0050-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0050-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0050-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0050",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0029-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0029-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0029",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0162-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0162-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0162",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0241-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0241-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0241",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0125-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0125",
+   "formId": "CEEC108-L2-0125-F01",
+   "senseId": "CEEC108-L2-0125-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "cancel=取消 / childhood=童年；兒童時期 / diary=日記；日誌 / cabbage=高麗菜；甘藍",
+   "acceptedAnswers": [
+    "cancel=取消 / childhood=童年；兒童時期 / diary=日記；日誌 / cabbage=高麗菜；甘藍"
+   ],
+   "explanation": "cancel(v.)：取消 / childhood(n.)：童年；兒童時期 / diary(n.)：日記；日誌 / cabbage(n.)：高麗菜；甘藍",
+   "partOfSpeech": "v.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0125",
+     "formId": "CEEC108-L2-0125-F01",
+     "senseId": "CEEC108-L2-0125-S001",
+     "en": "cancel",
+     "zh": "取消"
+    },
+    {
+     "entryId": "CEEC108-L2-0153",
+     "formId": "CEEC108-L2-0153-F01",
+     "senseId": "CEEC108-L2-0153-S001",
+     "en": "childhood",
+     "zh": "童年；兒童時期"
+    },
+    {
+     "entryId": "CEEC108-L2-0250",
+     "formId": "CEEC108-L2-0250-F01",
+     "senseId": "CEEC108-L2-0250-S001",
+     "en": "diary",
+     "zh": "日記；日誌"
+    },
+    {
+     "entryId": "CEEC108-L2-0119",
+     "formId": "CEEC108-L2-0119-F01",
+     "senseId": "CEEC108-L2-0119-S001",
+     "en": "cabbage",
+     "zh": "高麗菜；甘藍"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0125-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0125-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0125-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0125",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0153-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0153-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0153",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0250-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0250-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0250",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0119-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0119-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0119",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0290-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0290",
+   "formId": "CEEC108-L2-0290-F01",
+   "senseId": "CEEC108-L2-0290-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "eastern=東方的；東部的 / cancer=癌症 / century=世紀；一百年 / classical=古典的；傳統古典文化的",
+   "acceptedAnswers": [
+    "eastern=東方的；東部的 / cancer=癌症 / century=世紀；一百年 / classical=古典的；傳統古典文化的"
+   ],
+   "explanation": "eastern(adj.)：東方的；東部的 / cancer(n.)：癌症 / century(n.)：世紀；一百年 / classical(adj.)：古典的；傳統古典文化的",
+   "partOfSpeech": "adj.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0290",
+     "formId": "CEEC108-L2-0290-F01",
+     "senseId": "CEEC108-L2-0290-S001",
+     "en": "eastern",
+     "zh": "東方的；東部的"
+    },
+    {
+     "entryId": "CEEC108-L2-0126",
+     "formId": "CEEC108-L2-0126-F01",
+     "senseId": "CEEC108-L2-0126-S001",
+     "en": "cancer",
+     "zh": "癌症"
+    },
+    {
+     "entryId": "CEEC108-L2-0137",
+     "formId": "CEEC108-L2-0137-F01",
+     "senseId": "CEEC108-L2-0137-S001",
+     "en": "century",
+     "zh": "世紀；一百年"
+    },
+    {
+     "entryId": "CEEC108-L2-0160",
+     "formId": "CEEC108-L2-0160-F01",
+     "senseId": "CEEC108-L2-0160-S001",
+     "en": "classical",
+     "zh": "古典的；傳統古典文化的"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0290-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0290-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0290-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0290",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0126-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0126-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0126",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0137-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0137-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0137",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0160-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0160-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0160",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0118-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0118",
+   "formId": "CEEC108-L2-0118-F01",
+   "senseId": "CEEC108-L2-0118-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "businessman=商人；企業家 / employee=員工；受雇者 / actual=實際的；真實的 / bake=烘烤；烘焙",
+   "acceptedAnswers": [
+    "businessman=商人；企業家 / employee=員工；受雇者 / actual=實際的；真實的 / bake=烘烤；烘焙"
+   ],
+   "explanation": "businessman(n.)：商人；企業家 / employee(n.)：員工；受雇者 / actual(adj.)：實際的；真實的 / bake(vt.)：烘烤；烘焙",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0118",
+     "formId": "CEEC108-L2-0118-F01",
+     "senseId": "CEEC108-L2-0118-S001",
+     "en": "businessman",
+     "zh": "商人；企業家"
+    },
+    {
+     "entryId": "CEEC108-L2-0303",
+     "formId": "CEEC108-L2-0303-F01",
+     "senseId": "CEEC108-L2-0303-S001",
+     "en": "employee",
+     "zh": "員工；受雇者"
+    },
+    {
+     "entryId": "CEEC108-L2-0008",
+     "formId": "CEEC108-L2-0008-F01",
+     "senseId": "CEEC108-L2-0008-S001",
+     "en": "actual",
+     "zh": "實際的；真實的"
+    },
+    {
+     "entryId": "CEEC108-L2-0063",
+     "formId": "CEEC108-L2-0063-F01",
+     "senseId": "CEEC108-L2-0063-S001",
+     "en": "bake",
+     "zh": "烘烤；烘焙"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0118-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0118-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0118-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0118",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0303-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0303-F01",
+     "revision": 1,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0303",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0008-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0008-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0008",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0063-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0063-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0063",
+     "revision": 0,
+     "role": "pair"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0074-S001-MAD01",
+   "questionType": "matching",
+   "entryId": "CEEC108-L2-0074",
+   "formId": "CEEC108-L2-0074-F01",
+   "senseId": "CEEC108-L2-0074-S001",
+   "officialLevel": 2,
+   "cefr": "A2",
+   "questionText": "配對英文字詞與中文字義",
+   "options": [],
+   "correctAnswer": "basics=基本知識；基本要素 / discussion=討論；商議 / emotion=情緒；情感 / arrow=箭；箭頭",
+   "acceptedAnswers": [
+    "basics=基本知識；基本要素 / discussion=討論；商議 / emotion=情緒；情感 / arrow=箭；箭頭"
+   ],
+   "explanation": "basics(n.)：基本知識；基本要素 / discussion(n.)：討論；商議 / emotion(n.)：情緒；情感 / arrow(n.)：箭；箭頭",
+   "partOfSpeech": "n.",
+   "pairs": [
+    {
+     "entryId": "CEEC108-L2-0074",
+     "formId": "CEEC108-L2-0074-F01",
+     "senseId": "CEEC108-L2-0074-S001",
+     "en": "basics",
+     "zh": "基本知識；基本要素"
+    },
+    {
+     "entryId": "CEEC108-L2-0262",
+     "formId": "CEEC108-L2-0262-F01",
+     "senseId": "CEEC108-L2-0262-S001",
+     "en": "discussion",
+     "zh": "討論；商議"
+    },
+    {
+     "entryId": "CEEC108-L2-0300",
+     "formId": "CEEC108-L2-0300-F01",
+     "senseId": "CEEC108-L2-0300-S001",
+     "en": "emotion",
+     "zh": "情緒；情感"
+    },
+    {
+     "entryId": "CEEC108-L2-0048",
+     "formId": "CEEC108-L2-0048-F01",
+     "senseId": "CEEC108-L2-0048-S001",
+     "en": "arrow",
+     "zh": "箭；箭頭"
+    }
+   ],
+   "dedupeGroup": "DG-CEEC108-L2-0074-S001-MATCH",
+   "source": "derived",
+   "ruleId": "R-matching",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0074-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0074-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0074",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0262-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0262-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0262",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0300-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0300-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0300",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0048-S001",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0048-F01",
+     "revision": 0,
+     "role": "pair"
+    },
+    {
+     "id": "CEEC108-L2-0048",
      "revision": 0,
      "role": "pair"
     }
@@ -2392,11 +3811,11 @@
    "cefr": "A2",
    "questionText": "配對英文字詞與中文字義",
    "options": [],
-   "correctAnswer": "activity=活動；行動 / anytime=隨時；任何時候 / continue=繼續；持續 / bone=骨頭；骨骼",
+   "correctAnswer": "activity=活動；行動 / avoid=避免；避開 / earrings=耳環(複數) / classmate=同班同學",
    "acceptedAnswers": [
-    "activity=活動；行動 / anytime=隨時；任何時候 / continue=繼續；持續 / bone=骨頭；骨骼"
+    "activity=活動；行動 / avoid=避免；避開 / earrings=耳環(複數) / classmate=同班同學"
    ],
-   "explanation": "activity(n.)：活動；行動 / anytime(adv.)：隨時；任何時候 / continue(v.)：繼續；持續 / bone(n.)：骨頭；骨骼",
+   "explanation": "activity(n.)：活動；行動 / avoid(vt.)：避免；避開 / earrings(n.)：耳環(複數) / classmate(n.)：同班同學",
    "partOfSpeech": "n.",
    "pairs": [
     {
@@ -2407,25 +3826,25 @@
      "zh": "活動；行動"
     },
     {
-     "entryId": "CEEC108-L2-0035",
-     "formId": "CEEC108-L2-0035-F01",
-     "senseId": "CEEC108-L2-0035-S001",
-     "en": "anytime",
-     "zh": "隨時；任何時候"
+     "entryId": "CEEC108-L2-0058",
+     "formId": "CEEC108-L2-0058-F01",
+     "senseId": "CEEC108-L2-0058-S001",
+     "en": "avoid",
+     "zh": "避免；避開"
     },
     {
-     "entryId": "CEEC108-L2-0195",
-     "formId": "CEEC108-L2-0195-F01",
-     "senseId": "CEEC108-L2-0195-S001",
-     "en": "continue",
-     "zh": "繼續；持續"
+     "entryId": "CEEC108-L2-0287",
+     "formId": "CEEC108-L2-0287-F02",
+     "senseId": "CEEC108-L2-0287-S002",
+     "en": "earrings",
+     "zh": "耳環(複數)"
     },
     {
-     "entryId": "CEEC108-L2-0102",
-     "formId": "CEEC108-L2-0102-F01",
-     "senseId": "CEEC108-L2-0102-S001",
-     "en": "bone",
-     "zh": "骨頭；骨骼"
+     "entryId": "CEEC108-L2-0161",
+     "formId": "CEEC108-L2-0161-F01",
+     "senseId": "CEEC108-L2-0161-S001",
+     "en": "classmate",
+     "zh": "同班同學"
     }
    ],
    "dedupeGroup": "DG-CEEC108-L2-0007-S001-MATCH",
@@ -2454,47 +3873,47 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0035-S001",
+     "id": "CEEC108-L2-0058-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0035-F01",
+     "id": "CEEC108-L2-0058-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0035",
+     "id": "CEEC108-L2-0058",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0195-S001",
+     "id": "CEEC108-L2-0287-S002",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0195-F01",
+     "id": "CEEC108-L2-0287-F02",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0195",
+     "id": "CEEC108-L2-0287",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0102-S001",
+     "id": "CEEC108-L2-0161-S001",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0102-F01",
+     "id": "CEEC108-L2-0161-F01",
      "revision": 0,
      "role": "pair"
     },
     {
-     "id": "CEEC108-L2-0102",
+     "id": "CEEC108-L2-0161",
      "revision": 0,
      "role": "pair"
     }

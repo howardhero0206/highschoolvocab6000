@@ -1,0 +1,104 @@
+{
+ "format": "vocab6000-lab/import-record",
+ "formatVersion": 1,
+ "importId": "IMP-20261213-R3",
+ "stagedAt": "2026-12-13T20:31:44+08:00",
+ "status": "promoted",
+ "sources": [
+  {
+   "name": "B-L1-003.json",
+   "kind": "content",
+   "batchId": "B-L1-003",
+   "sha256": "df297fa6d4359d6fe64880baa957670dcbc4276565572bef0373f4a13cd9b85b",
+   "bytes": 487153
+  },
+  {
+   "name": "B-L2-003.json",
+   "kind": "content",
+   "batchId": "B-L2-003",
+   "sha256": "fda8015f1ba20f084d2e82a1ef5955e2ef9338b5abc445734eddc3501bb6f7b9",
+   "bytes": 435094
+  },
+  {
+   "name": "B-L3-003.json",
+   "kind": "content",
+   "batchId": "B-L3-003",
+   "sha256": "7d32723d2e6a9927da2a734bf2dfddb2136b4579569d80d93da3db9faebbca1b",
+   "bytes": 431935
+  },
+  {
+   "name": "B-L4-003.json",
+   "kind": "content",
+   "batchId": "B-L4-003",
+   "sha256": "af847229ecb2aba4dbee6653603c4f61f99624d2af13c37db936b938507113d4",
+   "bytes": 447885
+  },
+  {
+   "name": "B-L5-003.json",
+   "kind": "content",
+   "batchId": "B-L5-003",
+   "sha256": "364bc0f1bd11268da8ade128c78b393dd62c2a4d4cd7d046820f4f1d95e02f30",
+   "bytes": 404521
+  },
+  {
+   "name": "B-L6-003.json",
+   "kind": "content",
+   "batchId": "B-L6-003",
+   "sha256": "4aeb279750ad8e64c2ca31069cd94400454c679be2daf3663a33ab400db14902",
+   "bytes": 407168
+  }
+ ],
+ "stagedFiles": {
+  "batches/L1/B-L1-003.json": "df297fa6d4359d6fe64880baa957670dcbc4276565572bef0373f4a13cd9b85b",
+  "batches/L2/B-L2-003.json": "fda8015f1ba20f084d2e82a1ef5955e2ef9338b5abc445734eddc3501bb6f7b9",
+  "batches/L3/B-L3-003.json": "7d32723d2e6a9927da2a734bf2dfddb2136b4579569d80d93da3db9faebbca1b",
+  "batches/L4/B-L4-003.json": "af847229ecb2aba4dbee6653603c4f61f99624d2af13c37db936b938507113d4",
+  "batches/L5/B-L5-003.json": "364bc0f1bd11268da8ade128c78b393dd62c2a4d4cd7d046820f4f1d95e02f30",
+  "batches/L6/B-L6-003.json": "4aeb279750ad8e64c2ca31069cd94400454c679be2daf3663a33ab400db14902"
+ },
+ "check": {
+  "errors": 0,
+  "warnings": 6
+ },
+ "stats": {
+  "entries": 600,
+  "senses": 1135,
+  "examples": 1135,
+  "collocations": 2270,
+  "questions": 0
+ },
+ "lock": {
+  "by": "Howard Chang",
+  "at": "2026-12-13T20:31:53+08:00",
+  "files": {
+   "batches/L1/B-L1-003.json": "ddd8bfde118a34ccb3790adc89b6e33fa713b099e7096f64041ac26873146309",
+   "batches/L2/B-L2-003.json": "e19a2463a80babcf2c650ebe61a85b5064a1ab95397ed3bb1fb6ff1659f3591c",
+   "batches/L3/B-L3-003.json": "429381cab055b57d3a637e67e4bbfc83a8546158bcf37d637453274535e43257",
+   "batches/L4/B-L4-003.json": "0aba7689a206c7a4f1e55dfc95f1e030c561337b20017fd820765382a224bbae",
+   "batches/L5/B-L5-003.json": "8b18a3b32c469d3068845074953f9bb6ad01f1eb243d628e9f60dec02f3a8aa2",
+   "batches/L6/B-L6-003.json": "483cb8a4b1e898f7a91a77734cd48eeb9e513fa1389bcb1bf88e0b534edc807a"
+  },
+  "approved": {
+   "entries": 600,
+   "senses": 1135,
+   "questions": 0
+  }
+ },
+ "promotedAt": "2026-12-13T20:42:49+08:00",
+ "promotedBy": "Howard Chang",
+ "log": [
+  "複製 batches/L1/B-L1-003.json",
+  "複製 batches/L2/B-L2-003.json",
+  "複製 batches/L3/B-L3-003.json",
+  "複製 batches/L4/B-L4-003.json",
+  "複製 batches/L5/B-L5-003.json",
+  "複製 batches/L6/B-L6-003.json",
+  "✓ 產生 Derived 候選題 (待審，不授權)",
+  "✓ 建置學生 runtime (只含已核准；含重建驗證)",
+  "✓ 更新離線清單",
+  "✓ 檢查 runtime 一致",
+  "✓ 檢查 Derived 一致",
+  "✓ 檢查離線清單",
+  "✓ 回歸測試 (單元測試)"
+ ]
+}
