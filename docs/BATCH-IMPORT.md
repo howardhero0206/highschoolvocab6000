@@ -73,3 +73,22 @@ Derived 授權不會自動延伸到新教材：`authorize_rules.py --levels/--ru
 ## 6. 測試
 
 `python3 tests/batch/test_import_batch.py` 在暫存的 repo 複本中測試 16 種情境：dry-run、正常單批、多批 (ZIP 教材＋題庫)、重複批次、部分重複 ID、Schema 錯誤、官方詞條錯誤、修訂衝突、dependsOn 不符、未核准教材／題目、部分核准、鎖定後修改、重建、失敗還原、中斷復原、重新執行、模擬資料污染。
+
+## 7. 停用已上線字義 (retired) 的資料相容性標準
+
+Phase 4 第二輪 (chest S003 併入 S002) 起適用於所有教材修訂。把曾經上線的字義改為 `retired` 時：
+
+1. 保留原始 senseId、revision 及內容，不刪除、不重新編號，不把學生紀錄強制遷移到其他字義。
+2. 學生端 (data/) 不再包含該字義：不進入新的單字卡、複習排程、測驗範圍、錯題重測及題庫；引用它的題目由 dependsOn 擋下或移除，Derived 候選重建後自動排除。
+3. 學生既有紀錄 (熟悉度、收藏、FSRS 排程及評價紀錄、測驗作答、錯題筆記、自訂單字本項目、個人筆記、標籤、學習分析快照、備份) 一律原樣保留；統計只計有效字義 (既有規則)。
+4. promote 後、建立 PR 前必須執行永久回歸測試：
+
+```
+node tests/e2e/retired-sense.mjs                          # 只差在停用這件事：舊批次核准版本 → 停用 (自動找出所有曾上線後停用的字義)
+node tests/e2e/retired-sense.mjs --old-ref origin/main    # 實際升級：上一個正式版本 (程式＋資料) → 目前版本
+node tests/e2e/retired-sense.mjs --site _site             # 部署產物
+```
+
+測試在舊版網站 (Service Worker 已安裝) 建立上述各類紀錄，換成新版並完成 Service Worker 更新後，檢查 IndexedDB／localStorage 逐筆保留、
+各頁面無錯誤或空白、新流程不含停用字義、未完成的舊複習回合可繼續 (停用字義卡片提示「已不在目前的字庫中」並可跳過)、統計、備份匯出及新裝置匯入、離線重新開啟。
+任何一項失敗即停止合併及部署。

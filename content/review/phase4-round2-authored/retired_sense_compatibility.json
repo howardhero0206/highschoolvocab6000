@@ -1,0 +1,919 @@
+{
+ "documentType": "retired-sense-compatibility-test-record",
+ "date": "2026-12-13",
+ "retiredSenses": [
+  "CEEC108-L3-0140-S003"
+ ],
+ "test": "tests/e2e/retired-sense.mjs",
+ "standard": "docs/BATCH-IMPORT.md §7",
+ "runs": {
+  "retirementOnly": {
+   "command": "node tests/e2e/retired-sense.mjs",
+   "oldSite": "目前網站，只把 chest S003 還原為 B-L3-002 的核准版本",
+   "passed": 58,
+   "total": 58
+  },
+  "upgradeFromV070": {
+   "command": "node tests/e2e/retired-sense.mjs --old-ref origin/main",
+   "oldSite": "v0.7.0 (main 4ca6a46，程式＋資料)",
+   "passed": 58,
+   "total": 58
+  },
+  "deployArtifact": {
+   "command": "node tests/e2e/retired-sense.mjs --site <build_site 產物>",
+   "oldSite": "部署產物，只還原停用字義",
+   "passed": 58,
+   "total": 58
+  }
+ },
+ "results": {
+  "retirementOnly": {
+   "passed": 58,
+   "total": 58,
+   "results": [
+    {
+     "name": "[舊版] 停用字義在舊版字庫中 (曾經上線)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S003；CEEC108-L3-0140 字義 CEEC108-L3-0140-S001/CEEC108-L3-0140-S002/CEEC108-L3-0140-S003"
+    },
+    {
+     "name": "[舊版] 建立停用字義的熟悉度、收藏、複習排程、測驗錯題、筆記、單字本、標籤、未完成回合",
+     "pass": true,
+     "info": "{\"logs\":2,\"results\":1,\"tag\":\"T-essay\"}"
+    },
+    {
+     "name": "[舊版] 建立過去一天的學習分析快照",
+     "pass": true,
+     "info": "2026-12-12 順序 09fcba83-4592"
+    },
+    {
+     "name": "[舊版] 舊版備份含停用字義",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 偵測到新版 Service Worker",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 升級後無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 停用字義不在新版字庫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 同詞條其他有效字義正常",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001/CEEC108-L3-0140-S002"
+    },
+    {
+     "name": "[字庫] 字義總數＝舊版減停用字義數",
+     "pass": true,
+     "info": "4592 → 4591"
+    },
+    {
+     "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
+     "pass": true,
+     "info": "0.8.0 vocab6000-lab-0.8.0-347017d36024 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+    },
+    {
+     "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
+     "pass": true,
+     "info": "entryStates 1、meta 14、quizResults 16、reviewLogs 3、reviewStates 2、senseStates 3、studyPlans 0、wordLists 2"
+    },
+    {
+     "name": "[紀錄] 舊紀錄內容未被改寫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] localStorage 舊紀錄沒有遺失",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 含停用字義的紀錄筆數不減少",
+     "pass": true,
+     "info": "17 → 17"
+    },
+    {
+     "name": "[備份] 新版備份仍含停用字義的全部歷史紀錄",
+     "pass": true,
+     "info": "14 → 14 處 (不含今天的分析快照)"
+    },
+    {
+     "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
+     "pass": true,
+     "info": "2026-12-12 09fcba83-4592"
+    },
+    {
+     "name": "[紀錄] 熟悉度、收藏可讀取",
+     "pass": true,
+     "info": "熟悉度 1"
+    },
+    {
+     "name": "[紀錄] 複習排程及評價紀錄保留",
+     "pass": true,
+     "info": "排程 learning；評價 2"
+    },
+    {
+     "name": "[紀錄] 測驗作答、錯題筆記保留",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 自訂單字本項目、個人筆記、標籤保留",
+     "pass": true,
+     "info": "[\"CEEC108-L3-0140-S003\",\"CEEC108-L3-0140-S001\"]"
+    },
+    {
+     "name": "[頁面] #/ 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/library 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/flashcards 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review?resume=1 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=weak 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=history 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXLZT7KH 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXLZT7KH&view=paper 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=lists 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXLZT81OGI2FHO 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXLZT81O58YHVY 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=notes 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=tags 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=errors 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/planner 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=levels 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=trends 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=diag 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=report 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/tools 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/settings 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 停用字義的中文字義不再顯示於學習頁面",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 字庫詞條只顯示有效字義",
+     "pass": true,
+     "info": "chest"
+    },
+    {
+     "name": "[流程] 單字本字義清單不含停用字義 (紀錄仍保留)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 單字卡牌組 (單字本、收藏) 不含停用字義",
+     "pass": true,
+     "info": "3 張"
+    },
+    {
+     "name": "[流程] 今日複習排程不含停用字義 (即使已到期)",
+     "pass": true,
+     "info": "51 張"
+    },
+    {
+     "name": "[流程] 測驗範圍 (錯題、收藏、到期) 不含停用字義",
+     "pass": true,
+     "info": "6 字義"
+    },
+    {
+     "name": "[流程] 未完成的舊複習回合可繼續：停用字義卡片提示已不在字庫並可跳過",
+     "pass": true,
+     "info": "{\"rv0\":{\"pos\":0,\"cur\":\"CEEC108-L3-0140-S003\"},\"missingMsg\":1,\"rv\":{\"pos\":1,\"cur\":\"CEEC108-L3-0140-S001\",\"total\":3,\"skipped\":\"skip\"}} "
+    },
+    {
+     "name": "[流程] 跳過後接著顯示有效字義卡片",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 開始今日複習：回合不含停用字義",
+     "pass": true,
+     "info": "{\"kind\":\"today\",\"n\":16,\"has\":false} "
+    },
+    {
+     "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
+     "pass": true,
+     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+    },
+    {
+     "name": "[統計] 與舊版相比只少停用字義",
+     "pass": true,
+     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+    },
+    {
+     "name": "[備份] 匯入新裝置：停用字義紀錄完整",
+     "pass": true,
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797175366289,\"firstStudiedAt\":1797175366289,\"lastStudiedAt\":1797175366896,\"updatedAt\":17971753"
+    },
+    {
+     "name": "[備份] 匯入後各頁面無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[離線] 離線重新開啟為新版、紀錄仍在",
+     "pass": true,
+     "info": "{\"level\":1,\"has\":false,\"v\":\"0.8.0\"} "
+    }
+   ]
+  },
+  "upgradeFromV070": {
+   "passed": 58,
+   "total": 58,
+   "results": [
+    {
+     "name": "[舊版] 停用字義在舊版字庫中 (曾經上線)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S003；CEEC108-L3-0140 字義 CEEC108-L3-0140-S001/CEEC108-L3-0140-S002/CEEC108-L3-0140-S003"
+    },
+    {
+     "name": "[舊版] 建立停用字義的熟悉度、收藏、複習排程、測驗錯題、筆記、單字本、標籤、未完成回合",
+     "pass": true,
+     "info": "{\"logs\":2,\"results\":1,\"tag\":\"T-essay\"}"
+    },
+    {
+     "name": "[舊版] 建立過去一天的學習分析快照",
+     "pass": true,
+     "info": "2026-12-12 順序 09fcba83-4592"
+    },
+    {
+     "name": "[舊版] 舊版備份含停用字義",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 偵測到新版 Service Worker",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 升級後無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 停用字義不在新版字庫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 同詞條其他有效字義正常",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001/CEEC108-L3-0140-S002"
+    },
+    {
+     "name": "[字庫] 字義總數＝舊版減停用字義數",
+     "pass": true,
+     "info": "4592 → 4591"
+    },
+    {
+     "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
+     "pass": true,
+     "info": "0.7.0 vocab6000-lab-0.7.0-e02e14ca3ba1 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+    },
+    {
+     "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
+     "pass": true,
+     "info": "entryStates 1、meta 14、quizResults 16、reviewLogs 3、reviewStates 2、senseStates 3、studyPlans 0、wordLists 2"
+    },
+    {
+     "name": "[紀錄] 舊紀錄內容未被改寫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] localStorage 舊紀錄沒有遺失",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 含停用字義的紀錄筆數不減少",
+     "pass": true,
+     "info": "17 → 17"
+    },
+    {
+     "name": "[備份] 新版備份仍含停用字義的全部歷史紀錄",
+     "pass": true,
+     "info": "14 → 14 處 (不含今天的分析快照)"
+    },
+    {
+     "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
+     "pass": true,
+     "info": "2026-12-12 09fcba83-4592"
+    },
+    {
+     "name": "[紀錄] 熟悉度、收藏可讀取",
+     "pass": true,
+     "info": "熟悉度 1"
+    },
+    {
+     "name": "[紀錄] 複習排程及評價紀錄保留",
+     "pass": true,
+     "info": "排程 learning；評價 2"
+    },
+    {
+     "name": "[紀錄] 測驗作答、錯題筆記保留",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 自訂單字本項目、個人筆記、標籤保留",
+     "pass": true,
+     "info": "[\"CEEC108-L3-0140-S003\",\"CEEC108-L3-0140-S001\"]"
+    },
+    {
+     "name": "[頁面] #/ 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/library 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/flashcards 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review?resume=1 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=weak 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=history 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXLZU8JZ 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXLZU8JZ&view=paper 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=lists 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXLZU916JDVZU8 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXLZU916ZY8ELD 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=notes 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=tags 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=errors 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/planner 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=levels 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=trends 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=diag 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=report 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/tools 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/settings 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 停用字義的中文字義不再顯示於學習頁面",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 字庫詞條只顯示有效字義",
+     "pass": true,
+     "info": "chest"
+    },
+    {
+     "name": "[流程] 單字本字義清單不含停用字義 (紀錄仍保留)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 單字卡牌組 (單字本、收藏) 不含停用字義",
+     "pass": true,
+     "info": "3 張"
+    },
+    {
+     "name": "[流程] 今日複習排程不含停用字義 (即使已到期)",
+     "pass": true,
+     "info": "51 張"
+    },
+    {
+     "name": "[流程] 測驗範圍 (錯題、收藏、到期) 不含停用字義",
+     "pass": true,
+     "info": "6 字義"
+    },
+    {
+     "name": "[流程] 未完成的舊複習回合可繼續：停用字義卡片提示已不在字庫並可跳過",
+     "pass": true,
+     "info": "{\"rv0\":{\"pos\":0,\"cur\":\"CEEC108-L3-0140-S003\"},\"missingMsg\":1,\"rv\":{\"pos\":1,\"cur\":\"CEEC108-L3-0140-S001\",\"total\":3,\"skipped\":\"skip\"}} "
+    },
+    {
+     "name": "[流程] 跳過後接著顯示有效字義卡片",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 開始今日複習：回合不含停用字義",
+     "pass": true,
+     "info": "{\"kind\":\"today\",\"n\":16,\"has\":false} "
+    },
+    {
+     "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
+     "pass": true,
+     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+    },
+    {
+     "name": "[統計] 與舊版相比只少停用字義",
+     "pass": true,
+     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+    },
+    {
+     "name": "[備份] 匯入新裝置：停用字義紀錄完整",
+     "pass": true,
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797175414223,\"firstStudiedAt\":1797175414223,\"lastStudiedAt\":1797175414831,\"updatedAt\":17971754"
+    },
+    {
+     "name": "[備份] 匯入後各頁面無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[離線] 離線重新開啟為新版、紀錄仍在",
+     "pass": true,
+     "info": "{\"level\":1,\"has\":false,\"v\":\"0.8.0\"} "
+    }
+   ]
+  },
+  "deployArtifact": {
+   "passed": 58,
+   "total": 58,
+   "results": [
+    {
+     "name": "[舊版] 停用字義在舊版字庫中 (曾經上線)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S003；CEEC108-L3-0140 字義 CEEC108-L3-0140-S001/CEEC108-L3-0140-S002/CEEC108-L3-0140-S003"
+    },
+    {
+     "name": "[舊版] 建立停用字義的熟悉度、收藏、複習排程、測驗錯題、筆記、單字本、標籤、未完成回合",
+     "pass": true,
+     "info": "{\"logs\":2,\"results\":1,\"tag\":\"T-essay\"}"
+    },
+    {
+     "name": "[舊版] 建立過去一天的學習分析快照",
+     "pass": true,
+     "info": "2026-12-12 順序 09fcba83-4592"
+    },
+    {
+     "name": "[舊版] 舊版備份含停用字義",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 偵測到新版 Service Worker",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[升級] 升級後無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 停用字義不在新版字庫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[字庫] 同詞條其他有效字義正常",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001/CEEC108-L3-0140-S002"
+    },
+    {
+     "name": "[字庫] 字義總數＝舊版減停用字義數",
+     "pass": true,
+     "info": "4592 → 4591"
+    },
+    {
+     "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
+     "pass": true,
+     "info": "0.8.0 vocab6000-lab-0.8.0-347017d36024 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+    },
+    {
+     "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
+     "pass": true,
+     "info": "entryStates 1、meta 14、quizResults 16、reviewLogs 3、reviewStates 2、senseStates 3、studyPlans 0、wordLists 2"
+    },
+    {
+     "name": "[紀錄] 舊紀錄內容未被改寫",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] localStorage 舊紀錄沒有遺失",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 含停用字義的紀錄筆數不減少",
+     "pass": true,
+     "info": "17 → 17"
+    },
+    {
+     "name": "[備份] 新版備份仍含停用字義的全部歷史紀錄",
+     "pass": true,
+     "info": "14 → 14 處 (不含今天的分析快照)"
+    },
+    {
+     "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
+     "pass": true,
+     "info": "2026-12-12 09fcba83-4592"
+    },
+    {
+     "name": "[紀錄] 熟悉度、收藏可讀取",
+     "pass": true,
+     "info": "熟悉度 1"
+    },
+    {
+     "name": "[紀錄] 複習排程及評價紀錄保留",
+     "pass": true,
+     "info": "排程 learning；評價 2"
+    },
+    {
+     "name": "[紀錄] 測驗作答、錯題筆記保留",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[紀錄] 自訂單字本項目、個人筆記、標籤保留",
+     "pass": true,
+     "info": "[\"CEEC108-L3-0140-S003\",\"CEEC108-L3-0140-S001\"]"
+    },
+    {
+     "name": "[頁面] #/ 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/library 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/flashcards 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/review?resume=1 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=weak 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?tab=history 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXM093I0 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/quiz?result=E2ERSAMXM093I0&view=paper 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=lists 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXM093Z87EE4HP 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=list&id=LMXM093Z9EKFULZ 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=notes 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=tags 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/my?tab=errors 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/planner 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=levels 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=trends 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=diag 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/analytics?tab=report 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/tools 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] #/settings 無錯誤、無空白",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 停用字義的中文字義不再顯示於學習頁面",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[頁面] 字庫詞條只顯示有效字義",
+     "pass": true,
+     "info": "chest"
+    },
+    {
+     "name": "[流程] 單字本字義清單不含停用字義 (紀錄仍保留)",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 單字卡牌組 (單字本、收藏) 不含停用字義",
+     "pass": true,
+     "info": "3 張"
+    },
+    {
+     "name": "[流程] 今日複習排程不含停用字義 (即使已到期)",
+     "pass": true,
+     "info": "51 張"
+    },
+    {
+     "name": "[流程] 測驗範圍 (錯題、收藏、到期) 不含停用字義",
+     "pass": true,
+     "info": "6 字義"
+    },
+    {
+     "name": "[流程] 未完成的舊複習回合可繼續：停用字義卡片提示已不在字庫並可跳過",
+     "pass": true,
+     "info": "{\"rv0\":{\"pos\":0,\"cur\":\"CEEC108-L3-0140-S003\"},\"missingMsg\":1,\"rv\":{\"pos\":1,\"cur\":\"CEEC108-L3-0140-S001\",\"total\":3,\"skipped\":\"skip\"}} "
+    },
+    {
+     "name": "[流程] 跳過後接著顯示有效字義卡片",
+     "pass": true,
+     "info": "CEEC108-L3-0140-S001"
+    },
+    {
+     "name": "[流程] 開始今日複習：回合不含停用字義",
+     "pass": true,
+     "info": "{\"kind\":\"today\",\"n\":16,\"has\":false} "
+    },
+    {
+     "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
+     "pass": true,
+     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+    },
+    {
+     "name": "[統計] 與舊版相比只少停用字義",
+     "pass": true,
+     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+    },
+    {
+     "name": "[備份] 匯入新裝置：停用字義紀錄完整",
+     "pass": true,
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797176107512,\"firstStudiedAt\":1797176107512,\"lastStudiedAt\":1797176108119,\"updatedAt\":17971761"
+    },
+    {
+     "name": "[備份] 匯入後各頁面無錯誤",
+     "pass": true,
+     "info": ""
+    },
+    {
+     "name": "[離線] 離線重新開啟為新版、紀錄仍在",
+     "pass": true,
+     "info": "{\"level\":1,\"has\":false,\"v\":\"0.8.0\"} "
+    }
+   ]
+  }
+ }
+}

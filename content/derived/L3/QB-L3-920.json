@@ -7,12 +7,12 @@
  "contentBatchIds": [
   "B-L2-000-R01",
   "B-L2-001",
-  "B-L2-002",
+  "B-L2-002-R01",
   "B-L2-003",
   "B-L2-004",
   "B-L3-000-R01",
   "B-L3-001",
-  "B-L3-002",
+  "B-L3-002-R01",
   "B-L3-003",
   "B-L3-004",
   "B-L4-000-R01",
@@ -23,114 +23,11 @@
  ],
  "level": 3,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T22:24:31+08:00",
+ "createdAt": "2026-12-13T23:02:20+08:00",
  "notes": [
   "Derived 候選題：word-choice (R-word-choice 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
-  {
-   "questionId": "Q-CEEC108-L3-0265-S001-WCD01",
-   "questionType": "word-choice",
-   "entryId": "CEEC108-L3-0265",
-   "formId": "CEEC108-L3-0265-F01",
-   "senseId": "CEEC108-L3-0265-S001",
-   "officialLevel": 3,
-   "cefr": "B1",
-   "questionText": "adj. 喝醉的",
-   "options": [
-    {
-     "key": "A",
-     "text": "drunk",
-     "partOfSpeech": "adj.",
-     "senseId": "CEEC108-L3-0265-S001",
-     "formId": "CEEC108-L3-0265-F01"
-    },
-    {
-     "key": "B",
-     "text": "exact",
-     "partOfSpeech": "adj.",
-     "senseId": "CEEC108-L2-0322-S001",
-     "formId": "CEEC108-L2-0322-F01"
-    },
-    {
-     "key": "C",
-     "text": "brief",
-     "partOfSpeech": "adj.",
-     "senseId": "CEEC108-L2-0109-S001",
-     "formId": "CEEC108-L2-0109-F01"
-    },
-    {
-     "key": "D",
-     "text": "comic",
-     "partOfSpeech": "adj.",
-     "senseId": "CEEC108-L2-0177-S001",
-     "formId": "CEEC108-L2-0177-F01"
-    }
-   ],
-   "correctAnswer": "drunk",
-   "correctOptionKey": "A",
-   "acceptedAnswers": [
-    "drunk"
-   ],
-   "explanation": "「喝醉的」(adj.)對應的英文是 drunk。其他選項：comic(adj. 滑稽的；喜劇的)、exact(adj. 確切的；精確的)、brief(adj. 簡短的；短暫的)。",
-   "partOfSpeech": "adj.",
-   "dedupeGroup": "DG-CEEC108-L3-0265-S001-WORD",
-   "source": "derived",
-   "ruleId": "R-word-choice",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L3-0265-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L3-0265-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L3-0265",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0177-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0177-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0322-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0322-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0109-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0109-F01",
-     "revision": 0,
-     "role": "distractor"
-    }
-   ]
-  },
   {
    "questionId": "Q-CEEC108-L3-0265-S002-WCD01",
    "questionType": "word-choice",
@@ -768,24 +665,24 @@
     },
     {
      "key": "B",
-     "text": "disaster",
+     "text": "dialogue",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0294-S001",
-     "formId": "CEEC108-L4-0294-F01"
+     "senseId": "CEEC108-L2-0248-S001",
+     "formId": "CEEC108-L2-0248-F01"
     },
     {
      "key": "C",
-     "text": "collapse",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0154-S002",
-     "formId": "CEEC108-L4-0154-F01"
-    },
-    {
-     "key": "D",
      "text": "employee",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0303-S001",
      "formId": "CEEC108-L2-0303-F01"
+    },
+    {
+     "key": "D",
+     "text": "collapse",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0154-S002",
+     "formId": "CEEC108-L4-0154-F01"
     }
    ],
    "correctAnswer": "dumpling",
@@ -793,7 +690,7 @@
    "acceptedAnswers": [
     "dumpling"
    ],
-   "explanation": "「餃子；麵糰製食品」(n.)對應的英文是 dumpling。其他選項：disaster(n. 災難；災害)、employee(n. 員工；受雇者)、collapse(n. 倒塌；崩潰；瓦解)。",
+   "explanation": "「餃子；麵糰製食品」(n.)對應的英文是 dumpling。其他選項：employee(n. 員工；受雇者)、collapse(n. 倒塌；崩潰；瓦解)、dialogue(n. 對話；交流)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0268-S001-WORD",
    "source": "derived",
@@ -821,16 +718,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L4-0294-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0294-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0303-S001",
      "revision": 0,
      "role": "distractor"
@@ -847,6 +734,16 @@
     },
     {
      "id": "CEEC108-L4-0154-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0248-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0248-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4469,39 +4366,39 @@
    "options": [
     {
      "key": "A",
+     "text": "attachment",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0074-S004",
+     "formId": "CEEC108-L4-0074-F02"
+    },
+    {
+     "key": "B",
      "text": "engagement",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0290-S006",
      "formId": "CEEC108-L3-0290-F02"
     },
     {
-     "key": "B",
-     "text": "greenhouse",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0370-S001",
-     "formId": "CEEC108-L3-0370-F01"
-    },
-    {
      "key": "C",
-     "text": "creativity",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0234-S001",
-     "formId": "CEEC108-L4-0234-F01"
-    },
-    {
-     "key": "D",
      "text": "background",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0055-S001",
      "formId": "CEEC108-L3-0055-F01"
+    },
+    {
+     "key": "D",
+     "text": "bridegroom",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0106-S001",
+     "formId": "CEEC108-L4-0106-F01"
     }
    ],
    "correctAnswer": "engagement",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "engagement"
    ],
-   "explanation": "「約定；應酬；工作安排」(n.)對應的英文是 engagement。其他選項：greenhouse(n. 溫室)、background(n. 背景；後方的景物)、creativity(n. 創造力)。",
+   "explanation": "「約定；應酬；工作安排」(n.)對應的英文是 engagement。其他選項：attachment(n. 附件；附加物)、bridegroom(n. 新郎)、background(n. 背景；後方的景物)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0290-S006-WORD",
    "source": "derived",
@@ -4529,12 +4426,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0370-S001",
+     "id": "CEEC108-L4-0074-S004",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-F01",
+     "id": "CEEC108-L4-0074-F02",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L4-0106-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L4-0106-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -4545,16 +4452,6 @@
     },
     {
      "id": "CEEC108-L3-0055-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0234-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0234-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4778,39 +4675,39 @@
    "options": [
     {
      "key": "A",
+     "text": "clown",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0159-S001",
+     "formId": "CEEC108-L3-0159-F01"
+    },
+    {
+     "key": "B",
      "text": "entry",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0292-S002",
      "formId": "CEEC108-L3-0292-F01"
     },
     {
-     "key": "B",
-     "text": "crush",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0242-S003",
-     "formId": "CEEC108-L4-0242-F01"
-    },
-    {
      "key": "C",
-     "text": "basin",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0088-S001",
-     "formId": "CEEC108-L4-0088-F01"
-    },
-    {
-     "key": "D",
      "text": "grape",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0411-S001",
      "formId": "CEEC108-L2-0411-F01"
+    },
+    {
+     "key": "D",
+     "text": "brick",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0098-S001",
+     "formId": "CEEC108-L3-0098-F01"
     }
    ],
    "correctAnswer": "entry",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "entry"
    ],
-   "explanation": "「參賽作品；參賽項目」(n.)對應的英文是 entry。其他選項：grape(n. 葡萄)、basin(n. 盆；洗手盆)、crush(n. 迷戀；暗戀的對象)。",
+   "explanation": "「參賽作品；參賽項目」(n.)對應的英文是 entry。其他選項：grape(n. 葡萄)、clown(n. 小丑)、brick(n. 磚塊)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0292-S002-WORD",
    "source": "derived",
@@ -4848,22 +4745,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0088-S001",
+     "id": "CEEC108-L3-0159-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0088-F01",
+     "id": "CEEC108-L3-0159-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0242-S003",
-     "revision": 1,
+     "id": "CEEC108-L3-0098-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0242-F01",
+     "id": "CEEC108-L3-0098-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -6632,39 +6529,39 @@
    "options": [
     {
      "key": "A",
-     "text": "gallon",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0349-S001",
-     "formId": "CEEC108-L3-0349-F01"
-    },
-    {
-     "key": "B",
      "text": "carpet",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0127-S001",
      "formId": "CEEC108-L3-0127-F01"
     },
     {
+     "key": "B",
+     "text": "empire",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0344-S001",
+     "formId": "CEEC108-L4-0344-F01"
+    },
+    {
      "key": "C",
+     "text": "faucet",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0316-S001",
+     "formId": "CEEC108-L3-0316-F01"
+    },
+    {
+     "key": "D",
      "text": "export",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0302-S001",
      "formId": "CEEC108-L3-0302-F01"
-    },
-    {
-     "key": "D",
-     "text": "extent",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0381-S001",
-     "formId": "CEEC108-L4-0381-F01"
     }
    ],
    "correctAnswer": "export",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "export"
    ],
-   "explanation": "「出口商品；出口」(n.)對應的英文是 export。其他選項：extent(n. 程度；範圍)、carpet(n. 地毯)、gallon(n. 加侖)。",
+   "explanation": "「出口商品；出口」(n.)對應的英文是 export。其他選項：faucet(n. 水龍頭(美式用法))、carpet(n. 地毯)、empire(n. 帝國)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0302-S001-WORD",
    "source": "derived",
@@ -6692,12 +6589,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L4-0381-S001",
+     "id": "CEEC108-L3-0316-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0381-F01",
+     "id": "CEEC108-L3-0316-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -6712,12 +6609,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0349-S001",
+     "id": "CEEC108-L4-0344-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0349-F01",
+     "id": "CEEC108-L4-0344-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -8692,10 +8589,10 @@
    "options": [
     {
      "key": "A",
-     "text": "bang",
+     "text": "fake",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0062-S001",
-     "formId": "CEEC108-L3-0062-F01"
+     "senseId": "CEEC108-L3-0310-S003",
+     "formId": "CEEC108-L3-0310-F01"
     },
     {
      "key": "B",
@@ -8706,25 +8603,25 @@
     },
     {
      "key": "C",
-     "text": "fake",
+     "text": "clay",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0310-S003",
-     "formId": "CEEC108-L3-0310-F01"
+     "senseId": "CEEC108-L3-0152-S001",
+     "formId": "CEEC108-L3-0152-F01"
     },
     {
      "key": "D",
-     "text": "code",
+     "text": "bang",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0153-S001",
-     "formId": "CEEC108-L4-0153-F01"
+     "senseId": "CEEC108-L3-0062-S001",
+     "formId": "CEEC108-L3-0062-F01"
     }
    ],
    "correctAnswer": "fake",
-   "correctOptionKey": "C",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "fake"
    ],
-   "explanation": "「假貨；偽造品」(n.)對應的英文是 fake。其他選項：bang(n. 砰的一聲；巨響)、cola(n. 可樂)、code(n. 密碼；代碼)。",
+   "explanation": "「假貨；偽造品」(n.)對應的英文是 fake。其他選項：bang(n. 砰的一聲；巨響)、cola(n. 可樂)、clay(n. 黏土；陶土)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0310-S003-WORD",
    "source": "derived",
@@ -8772,12 +8669,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0153-S001",
+     "id": "CEEC108-L3-0152-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0153-F01",
+     "id": "CEEC108-L3-0152-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -18477,39 +18374,39 @@
    "options": [
     {
      "key": "A",
-     "text": "context",
+     "text": "hallway",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0204-S001",
-     "formId": "CEEC108-L4-0204-F01"
+     "senseId": "CEEC108-L3-0376-S001",
+     "formId": "CEEC108-L3-0376-F01"
     },
     {
      "key": "B",
-     "text": "elastic",
+     "text": "comment",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0334-S002",
-     "formId": "CEEC108-L4-0334-F01"
+     "senseId": "CEEC108-L4-0159-S001",
+     "formId": "CEEC108-L4-0159-F01"
     },
     {
      "key": "C",
-     "text": "honesty",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0408-S001",
-     "formId": "CEEC108-L3-0408-F01"
-    },
-    {
-     "key": "D",
      "text": "grocery",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0372-S001",
      "formId": "CEEC108-L3-0372-F01"
+    },
+    {
+     "key": "D",
+     "text": "exhaust",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0370-S002",
+     "formId": "CEEC108-L4-0370-F01"
     }
    ],
    "correctAnswer": "grocery",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "grocery"
    ],
-   "explanation": "「食品雜貨店；食品雜貨(複數)」(n.)對應的英文是 grocery。其他選項：honesty(n. 誠實)、context(n. 語境；背景；情境)、elastic(n. 鬆緊帶；彈性材料)。",
+   "explanation": "「食品雜貨店；食品雜貨(複數)」(n.)對應的英文是 grocery。其他選項：exhaust(n. 排放的廢氣)、comment(n. 評論；意見)、hallway(n. 走廊)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0372-S001-WORD",
    "source": "derived",
@@ -18537,32 +18434,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0408-S001",
+     "id": "CEEC108-L4-0370-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L4-0370-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0408-F01",
+     "id": "CEEC108-L4-0159-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0204-S001",
+     "id": "CEEC108-L4-0159-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0204-F01",
+     "id": "CEEC108-L3-0376-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0334-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0334-F01",
+     "id": "CEEC108-L3-0376-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -20228,39 +20125,39 @@
    "options": [
     {
      "key": "A",
-     "text": "biscuit",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0093-S001",
-     "formId": "CEEC108-L2-0093-F01"
-    },
-    {
-     "key": "B",
      "text": "harvest",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0385-S001",
      "formId": "CEEC108-L3-0385-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "bowling",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0090-S001",
      "formId": "CEEC108-L3-0090-F01"
     },
     {
-     "key": "D",
-     "text": "feather",
+     "key": "C",
+     "text": "biscuit",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0318-S001",
-     "formId": "CEEC108-L3-0318-F01"
+     "senseId": "CEEC108-L2-0093-S001",
+     "formId": "CEEC108-L2-0093-F01"
+    },
+    {
+     "key": "D",
+     "text": "dentist",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0236-S001",
+     "formId": "CEEC108-L2-0236-F01"
     }
    ],
    "correctAnswer": "harvest",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "harvest"
    ],
-   "explanation": "「收成；收穫」(n.)對應的英文是 harvest。其他選項：bowling(n. 保齡球運動)、biscuit(n. 餅乾(英式)；美式比司吉(柔軟的速發麵包))、feather(n. 羽毛)。",
+   "explanation": "「收成；收穫」(n.)對應的英文是 harvest。其他選項：bowling(n. 保齡球運動)、biscuit(n. 餅乾(英式)；美式比司吉(柔軟的速發麵包))、dentist(n. 牙醫)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0385-S001-WORD",
    "source": "derived",
@@ -20308,12 +20205,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0318-S001",
+     "id": "CEEC108-L2-0236-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0318-F01",
+     "id": "CEEC108-L2-0236-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -22906,39 +22803,39 @@
    "options": [
     {
      "key": "A",
-     "text": "charge",
+     "text": "holder",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0145-S001",
-     "formId": "CEEC108-L2-0145-F01"
+     "senseId": "CEEC108-L3-0403-S001",
+     "formId": "CEEC108-L3-0403-F01"
     },
     {
      "key": "B",
+     "text": "freeze",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0341-S002",
+     "formId": "CEEC108-L3-0341-F01"
+    },
+    {
+     "key": "C",
      "text": "cereal",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0138-S001",
      "formId": "CEEC108-L2-0138-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "almond",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L3-0019-S001",
      "formId": "CEEC108-L3-0019-F01"
-    },
-    {
-     "key": "D",
-     "text": "holder",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0403-S001",
-     "formId": "CEEC108-L3-0403-F01"
     }
    ],
    "correctAnswer": "holder",
-   "correctOptionKey": "D",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "holder"
    ],
-   "explanation": "「持有者；容器」(n.)對應的英文是 holder。其他選項：almond(n. 杏仁)、cereal(n. 早餐穀片)、charge(n. 費用；收費)。",
+   "explanation": "「持有者；容器」(n.)對應的英文是 holder。其他選項：almond(n. 杏仁)、cereal(n. 早餐穀片)、freeze(n. 凍結；暫停)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L3-0403-S001-WORD",
    "source": "derived",
@@ -22986,12 +22883,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0145-S001",
-     "revision": 0,
+     "id": "CEEC108-L3-0341-S002",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0145-F01",
+     "id": "CEEC108-L3-0341-F01",
      "revision": 0,
      "role": "distractor"
     }

@@ -54,4 +54,5 @@ node tests/e2e/phase3.mjs --site /tmp/v6k-deploy/site
 node tests/e2e/scenarios.mjs --site /tmp/v6k-deploy/site
 node tests/e2e/phase2-quiz.mjs --site /tmp/v6k-deploy/site
 node tests/e2e/isolation.mjs --site /tmp/v6k-deploy/site --gsat <GSAT lab 資料夾>
+node tests/e2e/retired-sense.mjs --site /tmp/v6k-deploy/site   # 有停用已上線字義時
 ```

@@ -7,18 +7,18 @@
  "contentBatchIds": [
   "B-L1-000-R01",
   "B-L1-001",
-  "B-L1-002",
+  "B-L1-002-R01",
   "B-L1-003",
   "B-L1-004",
   "B-L2-000-R01",
   "B-L2-001",
-  "B-L2-002",
+  "B-L2-002-R01",
   "B-L2-003",
   "B-L2-004"
  ],
  "level": 1,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T22:24:31+08:00",
+ "createdAt": "2026-12-13T23:02:20+08:00",
  "notes": [
   "Derived 候選題：meaning-choice (R-meaning-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -17206,7 +17206,7 @@
     },
     {
      "id": "CEEC108-L2-0126-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -36482,21 +36482,21 @@
    "options": [
     {
      "key": "A",
+     "text": "足夠；適用",
+     "senseId": "CEEC108-L1-0231-S005",
+     "formId": "CEEC108-L1-0231-F01"
+    },
+    {
+     "key": "B",
      "text": "關閉；結束",
      "senseId": "CEEC108-L1-0175-S005",
      "formId": "CEEC108-L1-0175-F01"
     },
     {
-     "key": "B",
-     "text": "發表(演講)；提供(服務)",
-     "senseId": "CEEC108-L2-0234-S002",
-     "formId": "CEEC108-L2-0234-F01"
-    },
-    {
      "key": "C",
-     "text": "感覺；覺得",
-     "senseId": "CEEC108-L1-0302-S001",
-     "formId": "CEEC108-L1-0302-F01"
+     "text": "感染；罹患(疾病)",
+     "senseId": "CEEC108-L2-0196-S004",
+     "formId": "CEEC108-L2-0196-F01"
     },
     {
      "key": "D",
@@ -36506,12 +36506,12 @@
     }
    ],
    "correctAnswer": "關閉；結束",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "關閉；結束"
    ],
    "translation": "今天離開房間前請關窗。",
-   "explanation": "例句中的 close 是 close(v.)，在本句的意思是「關閉；結束」。其他選項依序是 feel(v.)、best(vt.)、deliver(vt.) 的字義。",
+   "explanation": "例句中的 close 是 close(v.)，在本句的意思是「關閉；結束」。其他選項依序是 best(vt.)、do(vi.)、contract(vt.) 的字義。",
    "partOfSpeech": "v.",
    "exampleId": "CEEC108-L1-0175-S005-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0175-S005-MEAN",
@@ -36545,16 +36545,6 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L1-0302-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0302-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0089-S004",
      "revision": 1,
      "role": "distractor"
@@ -36565,12 +36555,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0234-S002",
+     "id": "CEEC108-L1-0231-S005",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0231-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0234-F01",
+     "id": "CEEC108-L2-0196-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0196-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -36911,36 +36911,36 @@
    "options": [
     {
      "key": "A",
-     "text": "短文；論說文",
-     "senseId": "CEEC108-L2-0318-S001",
-     "formId": "CEEC108-L2-0318-F01"
-    },
-    {
-     "key": "B",
-     "text": "卡通；動畫片",
-     "senseId": "CEEC108-L2-0129-S001",
-     "formId": "CEEC108-L2-0129-F01"
-    },
-    {
-     "key": "C",
-     "text": "書桌；辦公桌",
-     "senseId": "CEEC108-L1-0222-S001",
-     "formId": "CEEC108-L1-0222-F01"
-    },
-    {
-     "key": "D",
      "text": "社團；俱樂部",
      "senseId": "CEEC108-L1-0178-S001",
      "formId": "CEEC108-L1-0178-F01"
+    },
+    {
+     "key": "B",
+     "text": "聯絡人；人脈",
+     "senseId": "CEEC108-L2-0193-S002",
+     "formId": "CEEC108-L2-0193-F01"
+    },
+    {
+     "key": "C",
+     "text": "哭聲；喊叫聲",
+     "senseId": "CEEC108-L1-0205-S003",
+     "formId": "CEEC108-L1-0205-F01"
+    },
+    {
+     "key": "D",
+     "text": "警報；警報器",
+     "senseId": "CEEC108-L2-0022-S001",
+     "formId": "CEEC108-L2-0022-F01"
     }
    ],
    "correctAnswer": "社團；俱樂部",
-   "correctOptionKey": "D",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "社團；俱樂部"
    ],
    "translation": "我妹妹和朋友一起加入了學校音樂社。",
-   "explanation": "例句中的 club 是 club(n.)，在本句的意思是「社團；俱樂部」。其他選項依序是 cartoon(n.)、desk(n.)、essay(n.) 的字義。",
+   "explanation": "例句中的 club 是 club(n.)，在本句的意思是「社團；俱樂部」。其他選項依序是 cry(n.)、contact(n.)、alarm(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0178-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0178-S001-MEAN",
@@ -36974,33 +36974,33 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0129-S001",
+     "id": "CEEC108-L1-0205-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0129-F01",
+     "id": "CEEC108-L1-0205-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0222-S001",
+     "id": "CEEC108-L2-0193-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0222-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0318-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0318-F01",
+     "id": "CEEC108-L2-0193-F01",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0022-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0022-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -37021,36 +37021,36 @@
    "options": [
     {
      "key": "A",
-     "text": "爭論；爭吵",
-     "senseId": "CEEC108-L2-0044-S002",
-     "formId": "CEEC108-L2-0044-F02"
-    },
-    {
-     "key": "B",
-     "text": "相簿；專輯",
-     "senseId": "CEEC108-L2-0023-S001",
-     "formId": "CEEC108-L2-0023-F01"
-    },
-    {
-     "key": "C",
      "text": "棍棒；球桿",
      "senseId": "CEEC108-L1-0178-S002",
      "formId": "CEEC108-L1-0178-F01"
     },
     {
+     "key": "B",
+     "text": "生意；商業",
+     "senseId": "CEEC108-L1-0127-S001",
+     "formId": "CEEC108-L1-0127-F01"
+    },
+    {
+     "key": "C",
+     "text": "板子；木板",
+     "senseId": "CEEC108-L2-0100-S003",
+     "formId": "CEEC108-L2-0100-F01"
+    },
+    {
      "key": "D",
-     "text": "下降；減少",
-     "senseId": "CEEC108-L1-0291-S006",
-     "formId": "CEEC108-L1-0291-F01"
+     "text": "出現；露面",
+     "senseId": "CEEC108-L2-0039-S002",
+     "formId": "CEEC108-L2-0039-F01"
     }
    ],
    "correctAnswer": "棍棒；球桿",
-   "correctOptionKey": "C",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "棍棒；球桿"
    ],
    "translation": "他在第一次高爾夫課前買了一支新球桿。",
-   "explanation": "例句中的 club 是 club(n.)，在本句的意思是「棍棒；球桿」。其他選項依序是 album(n.)、fall(n.)、argument(n.) 的字義。",
+   "explanation": "例句中的 club 是 club(n.)，在本句的意思是「棍棒；球桿」。其他選項依序是 board(n.)、business(n.)、appearance(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0178-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0178-S002-MEAN",
@@ -37084,32 +37084,32 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0023-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0023-F01",
+     "id": "CEEC108-L2-0100-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0291-S006",
+     "id": "CEEC108-L2-0100-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0291-F01",
+     "id": "CEEC108-L1-0127-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0044-S002",
-     "revision": 1,
+     "id": "CEEC108-L1-0127-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0044-F02",
+     "id": "CEEC108-L2-0039-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0039-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -37123,7 +37123,7 @@
    "senseId": "CEEC108-L1-0178-S003",
    "officialLevel": 1,
    "cefr": "A2",
-   "questionText": "The angry man tried to club the guard but missed.",
+   "questionText": "The batter tried to club the ball over the fence.",
    "highlight": {
     "text": "club",
     "occurrence": 1
@@ -37131,36 +37131,36 @@
    "options": [
     {
      "key": "A",
-     "text": "掉落；使落下",
-     "senseId": "CEEC108-L1-0245-S001",
-     "formId": "CEEC108-L1-0245-F01"
+     "text": "主張；提出理由說明",
+     "senseId": "CEEC108-L2-0044-S003",
+     "formId": "CEEC108-L2-0044-F01"
     },
     {
      "key": "B",
-     "text": "用棍棒擊打",
+     "text": "用棍棒擊打；(運動)用力擊球",
      "senseId": "CEEC108-L1-0178-S003",
      "formId": "CEEC108-L1-0178-F01"
     },
     {
      "key": "C",
-     "text": "費心；特地做",
-     "senseId": "CEEC108-L2-0105-S002",
-     "formId": "CEEC108-L2-0105-F01"
+     "text": "使變成褐色；煎至金黃",
+     "senseId": "CEEC108-L1-0123-S003",
+     "formId": "CEEC108-L1-0123-F01"
     },
     {
      "key": "D",
-     "text": "釋放；使自由",
-     "senseId": "CEEC108-L1-0328-S002",
-     "formId": "CEEC108-L1-0328-F01"
+     "text": "使感動；使情緒受到影響",
+     "senseId": "CEEC108-L2-0016-S002",
+     "formId": "CEEC108-L2-0016-F01"
     }
    ],
-   "correctAnswer": "用棍棒擊打",
+   "correctAnswer": "用棍棒擊打；(運動)用力擊球",
    "correctOptionKey": "B",
    "acceptedAnswers": [
-    "用棍棒擊打"
+    "用棍棒擊打；(運動)用力擊球"
    ],
-   "translation": "那個憤怒的男人試圖用棍棒打警衛，卻沒打中。",
-   "explanation": "例句中的 club 是 club(v.)，在本句的意思是「用棍棒擊打」。其他選項依序是 bother(vi.)、drop(v.)、free(vt.) 的字義。",
+   "translation": "打擊者試著用力擊球越過圍欄。",
+   "explanation": "例句中的 club 是 club(v.)，在本句的意思是「用棍棒擊打；(運動)用力擊球」。其他選項依序是 brown(v.)、affect(vt.)、argue(vt.) 的字義。",
    "partOfSpeech": "v.",
    "exampleId": "CEEC108-L1-0178-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0178-S003-MEAN",
@@ -37175,7 +37175,7 @@
    "dependsOn": [
     {
      "id": "CEEC108-L1-0178-S003",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -37190,36 +37190,36 @@
     },
     {
      "id": "CEEC108-L1-0178-S003-EX01",
-     "revision": 0,
+     "revision": 1,
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0105-S002",
+     "id": "CEEC108-L1-0123-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0123-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0105-F01",
+     "id": "CEEC108-L2-0016-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0016-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0245-S001",
-     "revision": 0,
+     "id": "CEEC108-L2-0044-S003",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0245-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0328-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0328-F01",
+     "id": "CEEC108-L2-0044-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -45513,9 +45513,9 @@
    "options": [
     {
      "key": "A",
-     "text": "蓋子",
-     "senseId": "CEEC108-L1-0140-S002",
-     "formId": "CEEC108-L1-0140-F01"
+     "text": "蠟燭",
+     "senseId": "CEEC108-L2-0127-S001",
+     "formId": "CEEC108-L2-0127-F01"
     },
     {
      "key": "B",
@@ -45525,15 +45525,15 @@
     },
     {
      "key": "C",
-     "text": "機場",
-     "senseId": "CEEC108-L1-0021-S001",
-     "formId": "CEEC108-L1-0021-F01"
+     "text": "蓋子",
+     "senseId": "CEEC108-L1-0140-S002",
+     "formId": "CEEC108-L1-0140-F01"
     },
     {
      "key": "D",
-     "text": "籃球(球)",
-     "senseId": "CEEC108-L1-0064-S002",
-     "formId": "CEEC108-L1-0064-F01"
+     "text": "機場",
+     "senseId": "CEEC108-L1-0021-S001",
+     "formId": "CEEC108-L1-0021-F01"
     }
    ],
    "correctAnswer": "日期",
@@ -45542,7 +45542,7 @@
     "日期"
    ],
    "translation": "請在作業頁面上方寫下日期。",
-   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「日期」。其他選項依序是 cap(n.)、airport(n.)、basketball(n.) 的字義。",
+   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「日期」。其他選項依序是 cap(n.)、airport(n.)、candle(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0212-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0212-S001-MEAN",
@@ -45596,12 +45596,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0064-S002",
+     "id": "CEEC108-L2-0127-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0064-F01",
+     "id": "CEEC108-L2-0127-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -45623,36 +45623,36 @@
    "options": [
     {
      "key": "A",
-     "text": "入口",
-     "senseId": "CEEC108-L2-0312-S001",
-     "formId": "CEEC108-L2-0312-F01"
+     "text": "歷史",
+     "senseId": "CEEC108-L1-0400-S001",
+     "formId": "CEEC108-L1-0400-F01"
     },
     {
      "key": "B",
-     "text": "約會",
-     "senseId": "CEEC108-L1-0212-S002",
-     "formId": "CEEC108-L1-0212-F01"
-    },
-    {
-     "key": "C",
      "text": "船首",
      "senseId": "CEEC108-L1-0111-S005",
      "formId": "CEEC108-L1-0111-F01"
     },
     {
+     "key": "C",
+     "text": "約會",
+     "senseId": "CEEC108-L1-0212-S002",
+     "formId": "CEEC108-L1-0212-F01"
+    },
+    {
      "key": "D",
-     "text": "菱形",
-     "senseId": "CEEC108-L2-0249-S002",
+     "text": "鑽石",
+     "senseId": "CEEC108-L2-0249-S001",
      "formId": "CEEC108-L2-0249-F01"
     }
    ],
    "correctAnswer": "約會",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "約會"
    ],
    "translation": "他買了一些花，準備和Lisa第一次約會。",
-   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「約會」。其他選項依序是 diamond(n.)、bow(n.)、entrance(n.) 的字義。",
+   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「約會」。其他選項依序是 history(n.)、diamond(n.)、bow(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0212-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0212-S002-MEAN",
@@ -45686,8 +45686,18 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0249-S002",
+     "id": "CEEC108-L1-0400-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0400-F01",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0249-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
@@ -45703,16 +45713,6 @@
     {
      "id": "CEEC108-L1-0111-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0312-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0312-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -45733,36 +45733,36 @@
    "options": [
     {
      "key": "A",
-     "text": "博士",
-     "senseId": "CEEC108-L1-0232-S002",
-     "formId": "CEEC108-L1-0232-F01"
+     "text": "蠟筆",
+     "senseId": "CEEC108-L2-0205-S001",
+     "formId": "CEEC108-L2-0205-F01"
     },
     {
      "key": "B",
-     "text": "飼料",
-     "senseId": "CEEC108-L1-0301-S003",
-     "formId": "CEEC108-L1-0301-F01"
-    },
-    {
-     "key": "C",
-     "text": "樂趣",
-     "senseId": "CEEC108-L1-0337-S001",
-     "formId": "CEEC108-L1-0337-F01"
-    },
-    {
-     "key": "D",
      "text": "椰棗",
      "senseId": "CEEC108-L1-0212-S003",
      "formId": "CEEC108-L1-0212-F01"
+    },
+    {
+     "key": "C",
+     "text": "醫師",
+     "senseId": "CEEC108-L1-0232-S001",
+     "formId": "CEEC108-L1-0232-F01"
+    },
+    {
+     "key": "D",
+     "text": "筷子",
+     "senseId": "CEEC108-L2-0156-S002",
+     "formId": "CEEC108-L2-0156-F02"
     }
    ],
    "correctAnswer": "椰棗",
-   "correctOptionKey": "D",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "椰棗"
    ],
    "translation": "她今天下午喝茶時吃了一顆甜椰棗。",
-   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「椰棗」。其他選項依序是 doctor(n.)、fun(n.)、feed(n.) 的字義。",
+   "explanation": "例句中的 date 是 date(n.)，在本句的意思是「椰棗」。其他選項依序是 doctor(n.)、chopsticks(n.)、crayon(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0212-S003-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0212-S003-MEAN",
@@ -45796,7 +45796,7 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L1-0232-S002",
+     "id": "CEEC108-L1-0232-S001",
      "revision": 0,
      "role": "distractor"
     },
@@ -45806,22 +45806,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0337-S001",
+     "id": "CEEC108-L2-0156-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0337-F01",
+     "id": "CEEC108-L2-0156-F02",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0301-S003",
+     "id": "CEEC108-L2-0205-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0301-F01",
+     "id": "CEEC108-L2-0205-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -46162,36 +46162,36 @@
    "options": [
     {
      "key": "A",
+     "text": "細節；詳情",
+     "senseId": "CEEC108-L2-0245-S001",
+     "formId": "CEEC108-L2-0245-F01"
+    },
+    {
+     "key": "B",
      "text": "一天；日子",
      "senseId": "CEEC108-L1-0214-S001",
      "formId": "CEEC108-L1-0214-F01"
     },
     {
-     "key": "B",
-     "text": "生意；商業",
-     "senseId": "CEEC108-L1-0127-S001",
-     "formId": "CEEC108-L1-0127-F01"
-    },
-    {
      "key": "C",
-     "text": "分隔；鴻溝",
-     "senseId": "CEEC108-L2-0267-S003",
-     "formId": "CEEC108-L2-0267-F01"
+     "text": "平靜；寧靜",
+     "senseId": "CEEC108-L2-0123-S005",
+     "formId": "CEEC108-L2-0123-F01"
     },
     {
      "key": "D",
-     "text": "演說；致詞",
-     "senseId": "CEEC108-L2-0010-S003",
-     "formId": "CEEC108-L2-0010-F01"
+     "text": "哥哥；弟弟",
+     "senseId": "CEEC108-L1-0122-S001",
+     "formId": "CEEC108-L1-0122-F01"
     }
    ],
    "correctAnswer": "一天；日子",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "一天；日子"
    ],
    "translation": "我們花了一整天參觀城裡的博物館。",
-   "explanation": "例句中的 day 是 day(n.)，在本句的意思是「一天；日子」。其他選項依序是 address(n.)、business(n.)、divide(n.) 的字義。",
+   "explanation": "例句中的 day 是 day(n.)，在本句的意思是「一天；日子」。其他選項依序是 brother(n.)、detail(n.)、calm(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0214-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0214-S001-MEAN",
@@ -46216,7 +46216,7 @@
     },
     {
      "id": "CEEC108-L1-0214",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -46225,32 +46225,32 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0010-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0010-F01",
+     "id": "CEEC108-L1-0122-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0127-S001",
+     "id": "CEEC108-L1-0122-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0127-F01",
+     "id": "CEEC108-L2-0245-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0267-S003",
-     "revision": 1,
+     "id": "CEEC108-L2-0245-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0267-F01",
+     "id": "CEEC108-L2-0123-S005",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0123-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -46272,36 +46272,36 @@
    "options": [
     {
      "key": "A",
-     "text": "眼鏡",
-     "senseId": "CEEC108-L1-0351-S001",
-     "formId": "CEEC108-L1-0351-F01"
+     "text": "(供記錄或收存物品的)冊；簿",
+     "senseId": "CEEC108-L1-0102-S003",
+     "formId": "CEEC108-L1-0102-F01"
     },
     {
      "key": "B",
-     "text": "紙鈔",
-     "senseId": "CEEC108-L2-0090-S002",
-     "formId": "CEEC108-L2-0090-F01"
+     "text": "前夕",
+     "senseId": "CEEC108-L2-0319-S001",
+     "formId": "CEEC108-L2-0319-F01"
     },
     {
      "key": "C",
-     "text": "電腦",
-     "senseId": "CEEC108-L1-0187-S001",
-     "formId": "CEEC108-L1-0187-F01"
-    },
-    {
-     "key": "D",
      "text": "白天",
      "senseId": "CEEC108-L1-0214-S002",
      "formId": "CEEC108-L1-0214-F01"
+    },
+    {
+     "key": "D",
+     "text": "未來",
+     "senseId": "CEEC108-L1-0339-S001",
+     "formId": "CEEC108-L1-0339-F01"
     }
    ],
    "correctAnswer": "白天",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "白天"
    ],
    "translation": "這條街白天繁忙，晚上卻很安靜。",
-   "explanation": "例句中的 day 是 day(n.)，在本句的意思是「白天」。其他選項依序是 bill(n.)、glasses(n.)、computer(n.) 的字義。",
+   "explanation": "例句中的 day 是 day(n.)，在本句的意思是「白天」。其他選項依序是 eve(n.)、book(n.)、future(n.) 的字義。",
    "partOfSpeech": "n.",
    "exampleId": "CEEC108-L1-0214-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0214-S002-MEAN",
@@ -46326,7 +46326,7 @@
     },
     {
      "id": "CEEC108-L1-0214",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -46335,32 +46335,32 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0090-S002",
+     "id": "CEEC108-L2-0319-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0090-F01",
+     "id": "CEEC108-L2-0319-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0351-S001",
+     "id": "CEEC108-L1-0102-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0351-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0187-S001",
+     "id": "CEEC108-L1-0102-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0187-F01",
+     "id": "CEEC108-L1-0339-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0339-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -48450,36 +48450,36 @@
    "options": [
     {
      "key": "A",
-     "text": "算出；理解",
-     "senseId": "CEEC108-L2-0353-S005",
-     "formId": "CEEC108-L2-0353-F01"
-    },
-    {
-     "key": "B",
      "text": "存在；位於",
      "senseId": "CEEC108-L1-0068-S002",
      "formId": "CEEC108-L1-0068-F01"
     },
     {
-     "key": "C",
-     "text": "命令；指揮",
-     "senseId": "CEEC108-L2-0178-S003",
-     "formId": "CEEC108-L2-0178-F01"
+     "key": "B",
+     "text": "穿越；橫越",
+     "senseId": "CEEC108-L1-0204-S002",
+     "formId": "CEEC108-L1-0204-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "死亡；去世",
      "senseId": "CEEC108-L1-0224-S001",
      "formId": "CEEC108-L1-0224-F01"
+    },
+    {
+     "key": "D",
+     "text": "分割；分成",
+     "senseId": "CEEC108-L2-0267-S001",
+     "formId": "CEEC108-L2-0267-F01"
     }
    ],
    "correctAnswer": "死亡；去世",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "死亡；去世"
    ],
    "translation": "如果你好幾週忘記澆水，植物可能會死掉。",
-   "explanation": "例句中的 die 是 die(vi.)，在本句的意思是「死亡；去世」。其他選項依序是 figure(vt.)、command(v.)、be(vi.) 的字義。",
+   "explanation": "例句中的 die 是 die(vi.)，在本句的意思是「死亡；去世」。其他選項依序是 cross(v.)、divide(vt.)、be(vi.) 的字義。",
    "partOfSpeech": "vi.",
    "exampleId": "CEEC108-L1-0224-S001-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0224-S001-MEAN",
@@ -48513,22 +48513,22 @@
      "role": "stem"
     },
     {
-     "id": "CEEC108-L2-0353-S005",
+     "id": "CEEC108-L1-0204-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0353-F01",
+     "id": "CEEC108-L1-0204-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0178-S003",
+     "id": "CEEC108-L2-0267-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0178-F01",
+     "id": "CEEC108-L2-0267-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -52768,9 +52768,9 @@
     },
     {
      "key": "B",
-     "text": "迅速低頭；彎身躲避",
-     "senseId": "CEEC108-L1-0248-S002",
-     "formId": "CEEC108-L1-0248-F01"
+     "text": "使變成褐色；煎至金黃",
+     "senseId": "CEEC108-L1-0123-S003",
+     "formId": "CEEC108-L1-0123-F01"
     },
     {
      "key": "C",
@@ -52780,9 +52780,9 @@
     },
     {
      "key": "D",
-     "text": "使變成褐色；煎至金黃",
-     "senseId": "CEEC108-L1-0123-S003",
-     "formId": "CEEC108-L1-0123-F01"
+     "text": "用棍棒擊打；(運動)用力擊球",
+     "senseId": "CEEC108-L1-0178-S003",
+     "formId": "CEEC108-L1-0178-F01"
     }
    ],
    "correctAnswer": "迫使；使某人進入某種狀態",
@@ -52791,7 +52791,7 @@
     "迫使；使某人進入某種狀態"
    ],
    "translation": "夜間的巨大噪音可能會把鄰居逼瘋。",
-   "explanation": "例句中的 drive 是 drive(vt.)，在本句的意思是「迫使；使某人進入某種狀態」。其他選項依序是 email(vt.)、brown(v.)、duck(v.) 的字義。",
+   "explanation": "例句中的 drive 是 drive(vt.)，在本句的意思是「迫使；使某人進入某種狀態」。其他選項依序是 email(vt.)、club(v.)、brown(v.) 的字義。",
    "partOfSpeech": "vt.",
    "exampleId": "CEEC108-L1-0243-S002-EX01",
    "dedupeGroup": "DG-CEEC108-L1-0243-S002-MEAN",
@@ -52835,22 +52835,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L1-0178-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0178-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0123-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0123-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0248-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0248-F01",
      "revision": 0,
      "role": "distractor"
     }

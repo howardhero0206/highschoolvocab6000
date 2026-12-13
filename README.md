@@ -39,6 +39,7 @@ python3 tests/fixtures/make_mock_content.py partial /tmp/v6k-mock-partial
 python3 tools/build_data.py --content /tmp/v6k-mock-partial --out /tmp/v6k-mock-partial/data
 node tests/e2e/scenarios.mjs
 node tests/e2e/isolation.mjs --gsat <GSAT Vocabulary Lab 的 lab 資料夾>
+node tests/e2e/retired-sense.mjs              # 教材有已上線字義改為 retired 時必跑 (docs/BATCH-IMPORT.md §7)
 ```
 
 規格見 [docs/content-import-guide.md](docs/content-import-guide.md)。

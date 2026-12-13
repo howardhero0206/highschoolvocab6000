@@ -7,18 +7,18 @@
  "contentBatchIds": [
   "B-L1-000-R01",
   "B-L1-001",
-  "B-L1-002",
+  "B-L1-002-R01",
   "B-L1-003",
   "B-L1-004",
   "B-L2-000-R01",
   "B-L2-001",
-  "B-L2-002",
+  "B-L2-002-R01",
   "B-L2-003",
   "B-L2-004"
  ],
  "level": 1,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T22:24:31+08:00",
+ "createdAt": "2026-12-13T23:02:20+08:00",
  "notes": [
   "Derived 候選題：word-choice (R-word-choice 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -35,39 +35,39 @@
    "options": [
     {
      "key": "A",
-     "text": "express",
+     "text": "article",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0332-S004",
-     "formId": "CEEC108-L2-0332-F01"
+     "senseId": "CEEC108-L2-0049-S001",
+     "formId": "CEEC108-L2-0049-F01"
     },
     {
      "key": "B",
+     "text": "factory",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0289-S001",
+     "formId": "CEEC108-L1-0289-F01"
+    },
+    {
+     "key": "C",
+     "text": "expense",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0330-S001",
+     "formId": "CEEC108-L2-0330-F01"
+    },
+    {
+     "key": "D",
      "text": "ability",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0002-S001",
      "formId": "CEEC108-L1-0002-F01"
-    },
-    {
-     "key": "C",
-     "text": "failure",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0337-S001",
-     "formId": "CEEC108-L2-0337-F01"
-    },
-    {
-     "key": "D",
-     "text": "example",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0276-S001",
-     "formId": "CEEC108-L1-0276-F01"
     }
    ],
    "correctAnswer": "ability",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "ability"
    ],
-   "explanation": "「能力；本領」(n.)對應的英文是 ability。其他選項：example(n. 例子；實例)、express(n. 特快列車)、failure(n. 失敗；失靈)。",
+   "explanation": "「能力；本領」(n.)對應的英文是 ability。其他選項：factory(n. 工廠)、article(n. 文章；報導)、expense(n. 費用；開銷)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0002-S001-WORD",
    "source": "derived",
@@ -95,32 +95,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0276-S001",
+     "id": "CEEC108-L1-0289-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0276-F01",
+     "id": "CEEC108-L1-0289-F01",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0049-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0332-S004",
+     "id": "CEEC108-L2-0049-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0332-F01",
+     "id": "CEEC108-L2-0330-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0337-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0337-F01",
+     "id": "CEEC108-L2-0330-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1175,10 +1175,10 @@
     },
     {
      "key": "B",
-     "text": "condition",
+     "text": "furniture",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0186-S001",
-     "formId": "CEEC108-L2-0186-F01"
+     "senseId": "CEEC108-L2-0387-S001",
+     "formId": "CEEC108-L2-0387-F01"
     },
     {
      "key": "C",
@@ -1189,10 +1189,10 @@
     },
     {
      "key": "D",
-     "text": "character",
+     "text": "condition",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0144-S001",
-     "formId": "CEEC108-L2-0144-F01"
+     "senseId": "CEEC108-L2-0186-S001",
+     "formId": "CEEC108-L2-0186-F01"
     }
    ],
    "correctAnswer": "agreement",
@@ -1200,7 +1200,7 @@
    "acceptedAnswers": [
     "agreement"
    ],
-   "explanation": "「協議；約定」(n.)對應的英文是 agreement。其他選項：character(n. 角色；人物)、condition(n. 狀況；狀態)、cellphone(n. 手機)。",
+   "explanation": "「協議；約定」(n.)對應的英文是 agreement。其他選項：condition(n. 狀況；狀態)、cellphone(n. 手機)、furniture(n. 家具)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0018-S002-WORD",
    "source": "derived",
@@ -1228,16 +1228,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0144-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0144-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0186-S001",
      "revision": 0,
      "role": "distractor"
@@ -1254,6 +1244,16 @@
     },
     {
      "id": "CEEC108-L1-0151-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0387-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0387-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3569,7 +3569,7 @@
    "acceptedAnswers": [
     "bear"
    ],
-   "explanation": "「結出(果實)」(vt.)對應的英文是 bear。其他選項：club(v. 用棍棒擊打)、ease(vt. 減輕；緩解)、even(vt. 使平坦；使均衡)。",
+   "explanation": "「結出(果實)」(vt.)對應的英文是 bear。其他選項：club(v. 用棍棒擊打；(運動)用力擊球)、ease(vt. 減輕；緩解)、even(vt. 使平坦；使均衡)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L1-0071-S006-WORD",
    "source": "derived",
@@ -3598,7 +3598,7 @@
     },
     {
      "id": "CEEC108-L1-0178-S003",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -9408,39 +9408,39 @@
    "options": [
     {
      "key": "A",
-     "text": "cup",
+     "text": "bar",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0206-S001",
-     "formId": "CEEC108-L1-0206-F01"
+     "senseId": "CEEC108-L2-0068-S001",
+     "formId": "CEEC108-L2-0068-F01"
     },
     {
      "key": "B",
-     "text": "ape",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0038-S001",
-     "formId": "CEEC108-L2-0038-F01"
-    },
-    {
-     "key": "C",
-     "text": "fog",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0366-S001",
-     "formId": "CEEC108-L2-0366-F01"
-    },
-    {
-     "key": "D",
      "text": "age",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0016-S001",
      "formId": "CEEC108-L1-0016-F01"
+    },
+    {
+     "key": "C",
+     "text": "bun",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0114-S001",
+     "formId": "CEEC108-L2-0114-F01"
+    },
+    {
+     "key": "D",
+     "text": "end",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0262-S001",
+     "formId": "CEEC108-L1-0262-F01"
     }
    ],
    "correctAnswer": "age",
-   "correctOptionKey": "D",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "age"
    ],
-   "explanation": "「年齡」(n.)對應的英文是 age。其他選項：fog(n. 霧)、ape(n. 類人猿；無尾猿)、cup(n. 杯子；一杯)。",
+   "explanation": "「年齡」(n.)對應的英文是 age。其他選項：end(n. 末端；結尾)、bun(n. 小圓麵包)、bar(n. 長條；棒；柵欄)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0016-S001-WORD",
    "source": "derived",
@@ -9468,32 +9468,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0366-S001",
+     "id": "CEEC108-L1-0262-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0366-F01",
+     "id": "CEEC108-L1-0262-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0038-S001",
+     "id": "CEEC108-L2-0114-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0038-F01",
+     "id": "CEEC108-L2-0114-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0206-S001",
+     "id": "CEEC108-L2-0068-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0206-F01",
+     "id": "CEEC108-L2-0068-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9511,39 +9511,39 @@
    "options": [
     {
      "key": "A",
-     "text": "aim",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0020-S001",
-     "formId": "CEEC108-L2-0020-F01"
-    },
-    {
-     "key": "B",
-     "text": "age",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0016-S002",
-     "formId": "CEEC108-L1-0016-F01"
-    },
-    {
-     "key": "C",
      "text": "bow",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0111-S001",
      "formId": "CEEC108-L1-0111-F01"
     },
     {
-     "key": "D",
-     "text": "fee",
+     "key": "B",
+     "text": "hen",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0347-S001",
-     "formId": "CEEC108-L2-0347-F01"
+     "senseId": "CEEC108-L1-0395-S001",
+     "formId": "CEEC108-L1-0395-F01"
+    },
+    {
+     "key": "C",
+     "text": "age",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0016-S002",
+     "formId": "CEEC108-L1-0016-F01"
+    },
+    {
+     "key": "D",
+     "text": "eve",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0319-S001",
+     "formId": "CEEC108-L2-0319-F01"
     }
    ],
    "correctAnswer": "age",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "age"
    ],
-   "explanation": "「時代；時期」(n.)對應的英文是 age。其他選項：bow(n. 弓)、fee(n. 費用)、aim(n. 目標；目的)。",
+   "explanation": "「時代；時期」(n.)對應的英文是 age。其他選項：hen(n. 母雞)、eve(n. 前夕)、bow(n. 弓)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0016-S002-WORD",
    "source": "derived",
@@ -9571,6 +9571,26 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L1-0395-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0395-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0319-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0319-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0111-S001",
      "revision": 0,
      "role": "distractor"
@@ -9578,26 +9598,6 @@
     {
      "id": "CEEC108-L1-0111-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0347-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0347-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0020-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0020-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -16522,24 +16522,24 @@
     },
     {
      "key": "B",
-     "text": "good",
+     "text": "fall",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0355-S003",
-     "formId": "CEEC108-L1-0355-F01"
+     "senseId": "CEEC108-L1-0291-S004",
+     "formId": "CEEC108-L1-0291-F01"
     },
     {
      "key": "C",
-     "text": "bone",
+     "text": "dish",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0102-S001",
-     "formId": "CEEC108-L2-0102-F01"
+     "senseId": "CEEC108-L1-0230-S001",
+     "formId": "CEEC108-L1-0230-F01"
     },
     {
      "key": "D",
-     "text": "clap",
+     "text": "boil",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0158-S002",
-     "formId": "CEEC108-L2-0158-F01"
+     "senseId": "CEEC108-L2-0101-S003",
+     "formId": "CEEC108-L2-0101-F01"
     }
    ],
    "correctAnswer": "ball",
@@ -16547,7 +16547,7 @@
    "acceptedAnswers": [
     "ball"
    ],
-   "explanation": "「正式舞會」(n.)對應的英文是 ball。其他選項：bone(n. 骨頭；骨骼)、good(n. 益處；善)、clap(n. 拍手聲；拍擊聲)。",
+   "explanation": "「正式舞會」(n.)對應的英文是 ball。其他選項：boil(n. 癤；皮膚膿腫)、fall(n. 跌倒；落下)、dish(n. 盤子；碟子)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0058-S002-WORD",
    "source": "derived",
@@ -16575,32 +16575,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0102-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0102-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0355-S003",
+     "id": "CEEC108-L2-0101-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0355-F01",
+     "id": "CEEC108-L2-0101-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0158-S002",
+     "id": "CEEC108-L1-0291-S004",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0158-F01",
+     "id": "CEEC108-L1-0291-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0230-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0230-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -21768,39 +21768,39 @@
    "options": [
     {
      "key": "A",
-     "text": "clap",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0158-S002",
-     "formId": "CEEC108-L2-0158-F01"
-    },
-    {
-     "key": "B",
      "text": "best",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0089-S003",
      "formId": "CEEC108-L1-0089-F01"
     },
     {
-     "key": "C",
-     "text": "heat",
+     "key": "B",
+     "text": "coal",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0389-S001",
-     "formId": "CEEC108-L1-0389-F01"
+     "senseId": "CEEC108-L2-0168-S001",
+     "formId": "CEEC108-L2-0168-F01"
+    },
+    {
+     "key": "C",
+     "text": "firm",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0356-S001",
+     "formId": "CEEC108-L2-0356-F01"
     },
     {
      "key": "D",
-     "text": "exit",
+     "text": "cool",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0329-S001",
-     "formId": "CEEC108-L2-0329-F01"
+     "senseId": "CEEC108-L1-0191-S005",
+     "formId": "CEEC108-L1-0191-F01"
     }
    ],
    "correctAnswer": "best",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "best"
    ],
-   "explanation": "「最佳表現；最大努力」(n.)對應的英文是 best。其他選項：exit(n. 出口)、heat(n. 熱；高溫)、clap(n. 拍手聲；拍擊聲)。",
+   "explanation": "「最佳表現；最大努力」(n.)對應的英文是 best。其他選項：firm(n. 公司；商號)、cool(n. 涼爽；陰涼)、coal(n. 煤；煤炭)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0089-S003-WORD",
    "source": "derived",
@@ -21828,32 +21828,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0329-S001",
+     "id": "CEEC108-L2-0356-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0356-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0329-F01",
+     "id": "CEEC108-L1-0191-S005",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0389-S001",
+     "id": "CEEC108-L1-0191-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0389-F01",
+     "id": "CEEC108-L2-0168-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0158-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0158-F01",
+     "id": "CEEC108-L2-0168-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -23860,7 +23860,7 @@
    "acceptedAnswers": [
     "blow"
    ],
-   "explanation": "「吹；(風)颳」(vi.)對應的英文是 blow。其他選項：earn(vt. 賺得；獲得報酬)、foot(vt. 支付(帳單))、club(v. 用棍棒擊打)。",
+   "explanation": "「吹；(風)颳」(vi.)對應的英文是 blow。其他選項：earn(vt. 賺得；獲得報酬)、foot(vt. 支付(帳單))、club(v. 用棍棒擊打；(運動)用力擊球)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L1-0098-S001-WORD",
    "source": "derived",
@@ -23909,7 +23909,7 @@
     },
     {
      "id": "CEEC108-L1-0178-S003",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -30604,7 +30604,7 @@
     },
     {
      "id": "CEEC108-L2-0126-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -31830,7 +31830,7 @@
     },
     {
      "id": "CEEC108-L2-0126-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -35776,39 +35776,39 @@
    "options": [
     {
      "key": "A",
+     "text": "advice",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0014-S001",
+     "formId": "CEEC108-L2-0014-F01"
+    },
+    {
+     "key": "B",
      "text": "garlic",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0392-S001",
      "formId": "CEEC108-L2-0392-F01"
     },
     {
-     "key": "B",
-     "text": "affair",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0015-S001",
-     "formId": "CEEC108-L2-0015-F01"
-    },
-    {
      "key": "C",
-     "text": "cowboy",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0204-S001",
-     "formId": "CEEC108-L2-0204-F01"
-    },
-    {
-     "key": "D",
      "text": "chance",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0156-S001",
      "formId": "CEEC108-L1-0156-F01"
+    },
+    {
+     "key": "D",
+     "text": "branch",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0107-S001",
+     "formId": "CEEC108-L2-0107-F01"
     }
    ],
    "correctAnswer": "chance",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "chance"
    ],
-   "explanation": "「機會」(n.)對應的英文是 chance。其他選項：garlic(n. 大蒜)、cowboy(n. 牛仔；牧牛人)、affair(n. 事務；事件)。",
+   "explanation": "「機會」(n.)對應的英文是 chance。其他選項：garlic(n. 大蒜)、advice(n. 建議；忠告)、branch(n. 樹枝；枝條)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0156-S001-WORD",
    "source": "derived",
@@ -35846,22 +35846,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0204-S001",
+     "id": "CEEC108-L2-0014-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0204-F01",
+     "id": "CEEC108-L2-0014-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0015-S001",
+     "id": "CEEC108-L2-0107-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0015-F01",
+     "id": "CEEC108-L2-0107-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -37321,39 +37321,39 @@
    "options": [
     {
      "key": "A",
-     "text": "chopstick",
+     "text": "apartment",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0156-S001",
-     "formId": "CEEC108-L2-0156-F01"
+     "senseId": "CEEC108-L1-0040-S001",
+     "formId": "CEEC108-L1-0040-F01"
     },
     {
      "key": "B",
-     "text": "cockroach",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0170-S001",
-     "formId": "CEEC108-L2-0170-F01"
-    },
-    {
-     "key": "C",
      "text": "cellphone",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0151-S001",
      "formId": "CEEC108-L1-0151-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "chocolate",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0163-S001",
      "formId": "CEEC108-L1-0163-F01"
+    },
+    {
+     "key": "D",
+     "text": "badminton",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0062-S001",
+     "formId": "CEEC108-L2-0062-F01"
     }
    ],
    "correctAnswer": "chocolate",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "chocolate"
    ],
-   "explanation": "「巧克力」(n.)對應的英文是 chocolate。其他選項：cellphone(n. 手機)、cockroach(n. 蟑螂)、chopstick(n. 筷子(單支))。",
+   "explanation": "「巧克力」(n.)對應的英文是 chocolate。其他選項：cellphone(n. 手機)、badminton(n. 羽球)、apartment(n. 公寓；公寓住宅)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0163-S001-WORD",
    "source": "derived",
@@ -37391,22 +37391,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0170-S001",
+     "id": "CEEC108-L2-0062-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0170-F01",
+     "id": "CEEC108-L2-0062-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0156-S001",
+     "id": "CEEC108-L1-0040-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0156-F01",
+     "id": "CEEC108-L1-0040-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -37733,39 +37733,39 @@
    "options": [
     {
      "key": "A",
+     "text": "danger",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0224-S001",
+     "formId": "CEEC108-L2-0224-F01"
+    },
+    {
+     "key": "B",
      "text": "church",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0166-S001",
      "formId": "CEEC108-L1-0166-F01"
     },
     {
-     "key": "B",
-     "text": "dancer",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0223-S001",
-     "formId": "CEEC108-L2-0223-F01"
-    },
-    {
      "key": "C",
-     "text": "escape",
+     "text": "damage",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0316-S002",
-     "formId": "CEEC108-L2-0316-F01"
+     "senseId": "CEEC108-L2-0222-S001",
+     "formId": "CEEC108-L2-0222-F01"
     },
     {
      "key": "D",
-     "text": "barber",
+     "text": "bother",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0070-S001",
-     "formId": "CEEC108-L2-0070-F01"
+     "senseId": "CEEC108-L2-0105-S003",
+     "formId": "CEEC108-L2-0105-F01"
     }
    ],
    "correctAnswer": "church",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "church"
    ],
-   "explanation": "「教堂；教會」(n.)對應的英文是 church。其他選項：escape(n. 逃脫；逃離)、barber(n. 理髮師)、dancer(n. 舞者)。",
+   "explanation": "「教堂；教會」(n.)對應的英文是 church。其他選項：bother(n. 麻煩；困擾)、danger(n. 危險；危害)、damage(n. 損害；損傷)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0166-S001-WORD",
    "source": "derived",
@@ -37793,32 +37793,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0316-S002",
+     "id": "CEEC108-L2-0105-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0316-F01",
+     "id": "CEEC108-L2-0105-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0070-S001",
+     "id": "CEEC108-L2-0224-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0070-F01",
+     "id": "CEEC108-L2-0224-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0223-S001",
+     "id": "CEEC108-L2-0222-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0223-F01",
+     "id": "CEEC108-L2-0222-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -41128,28 +41128,28 @@
    "senseId": "CEEC108-L1-0178-S003",
    "officialLevel": 1,
    "cefr": "A2",
-   "questionText": "v. 用棍棒擊打",
+   "questionText": "v. 用棍棒擊打；(運動)用力擊球",
    "options": [
     {
      "key": "A",
-     "text": "fool",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L1-0321-S002",
-     "formId": "CEEC108-L1-0321-F01"
+     "text": "hope",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L1-0409-S001",
+     "formId": "CEEC108-L1-0409-F01"
     },
     {
      "key": "B",
-     "text": "gray",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L1-0361-S003",
-     "formId": "CEEC108-L1-0361-F01"
+     "text": "free",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L1-0328-S002",
+     "formId": "CEEC108-L1-0328-F01"
     },
     {
      "key": "C",
-     "text": "drop",
+     "text": "camp",
      "partOfSpeech": "v.",
-     "senseId": "CEEC108-L1-0245-S001",
-     "formId": "CEEC108-L1-0245-F01"
+     "senseId": "CEEC108-L1-0138-S002",
+     "formId": "CEEC108-L1-0138-F01"
     },
     {
      "key": "D",
@@ -41164,7 +41164,7 @@
    "acceptedAnswers": [
     "club"
    ],
-   "explanation": "「用棍棒擊打」(v.)對應的英文是 club。其他選項：gray(vi. 變灰白)、fool(vt. 愚弄；欺騙)、drop(v. 掉落；使落下)。",
+   "explanation": "「用棍棒擊打；(運動)用力擊球」(v.)對應的英文是 club。其他選項：free(vt. 釋放；使自由)、camp(v. 露營)、hope(v. 希望)。",
    "partOfSpeech": "v.",
    "dedupeGroup": "DG-CEEC108-L1-0178-S003-WORD",
    "source": "derived",
@@ -41178,7 +41178,7 @@
    "dependsOn": [
     {
      "id": "CEEC108-L1-0178-S003",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -41192,32 +41192,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0361-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0361-F01",
+     "id": "CEEC108-L1-0328-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0321-S002",
+     "id": "CEEC108-L1-0328-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0321-F01",
+     "id": "CEEC108-L1-0138-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0245-S001",
+     "id": "CEEC108-L1-0138-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0245-F01",
+     "id": "CEEC108-L1-0409-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0409-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -42606,7 +42606,7 @@
    "acceptedAnswers": [
     "come"
    ],
-   "explanation": "「來；到達」(v.)對應的英文是 come。其他選項：bark(vi. 吠叫)、drum(v. 有節奏地敲打)、club(v. 用棍棒擊打)。",
+   "explanation": "「來；到達」(v.)對應的英文是 come。其他選項：bark(vi. 吠叫)、drum(v. 有節奏地敲打)、club(v. 用棍棒擊打；(運動)用力擊球)。",
    "partOfSpeech": "v.",
    "dedupeGroup": "DG-CEEC108-L1-0184-S001-WORD",
    "source": "derived",
@@ -42655,7 +42655,7 @@
     },
     {
      "id": "CEEC108-L1-0178-S003",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -44538,24 +44538,24 @@
     },
     {
      "key": "B",
-     "text": "face",
+     "text": "exam",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0287-S001",
-     "formId": "CEEC108-L1-0287-F01"
+     "senseId": "CEEC108-L2-0323-S002",
+     "formId": "CEEC108-L2-0323-F02"
     },
     {
      "key": "C",
-     "text": "heat",
+     "text": "game",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0389-S001",
-     "formId": "CEEC108-L1-0389-F01"
+     "senseId": "CEEC108-L1-0340-S001",
+     "formId": "CEEC108-L1-0340-F01"
     },
     {
      "key": "D",
-     "text": "deal",
+     "text": "beer",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0216-S001",
-     "formId": "CEEC108-L1-0216-F01"
+     "senseId": "CEEC108-L2-0081-S001",
+     "formId": "CEEC108-L2-0081-F01"
     }
    ],
    "correctAnswer": "cool",
@@ -44563,7 +44563,7 @@
    "acceptedAnswers": [
     "cool"
    ],
-   "explanation": "「冷靜；鎮定」(n.)對應的英文是 cool。其他選項：face(n. 臉；面孔)、heat(n. 熱；高溫)、deal(n. 交易；協議)。",
+   "explanation": "「冷靜；鎮定」(n.)對應的英文是 cool。其他選項：exam(n. 考試(簡稱))、game(n. 遊戲)、beer(n. 啤酒)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0191-S006-WORD",
    "source": "derived",
@@ -44591,32 +44591,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0287-S001",
+     "id": "CEEC108-L2-0323-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0287-F01",
+     "id": "CEEC108-L2-0323-F02",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0389-S001",
+     "id": "CEEC108-L1-0340-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0389-F01",
+     "id": "CEEC108-L1-0340-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0216-S001",
+     "id": "CEEC108-L2-0081-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0216-F01",
+     "id": "CEEC108-L2-0081-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -49887,39 +49887,39 @@
    "options": [
     {
      "key": "A",
+     "text": "body",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0101-S001",
+     "formId": "CEEC108-L1-0101-F01"
+    },
+    {
+     "key": "B",
      "text": "baby",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0054-S001",
      "formId": "CEEC108-L1-0054-F01"
     },
     {
-     "key": "B",
-     "text": "girl",
+     "key": "C",
+     "text": "gift",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0347-S001",
-     "formId": "CEEC108-L1-0347-F01"
+     "senseId": "CEEC108-L1-0346-S001",
+     "formId": "CEEC108-L1-0346-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "date",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0212-S002",
      "formId": "CEEC108-L1-0212-F01"
-    },
-    {
-     "key": "D",
-     "text": "brow",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0335-S002",
-     "formId": "CEEC108-L2-0335-F02"
     }
    ],
    "correctAnswer": "date",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "date"
    ],
-   "explanation": "「約會」(n.)對應的英文是 date。其他選項：girl(n. 女孩)、brow(n. 眉毛；前額)、baby(n. 嬰兒)。",
+   "explanation": "「約會」(n.)對應的英文是 date。其他選項：gift(n. 禮物)、baby(n. 嬰兒)、body(n. 身體；軀體)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0212-S002-WORD",
    "source": "derived",
@@ -49947,22 +49947,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0347-S001",
+     "id": "CEEC108-L1-0346-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0347-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0335-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0335-F02",
+     "id": "CEEC108-L1-0346-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -49973,6 +49963,16 @@
     },
     {
      "id": "CEEC108-L1-0054-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0101-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0101-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -49990,39 +49990,39 @@
    "options": [
     {
      "key": "A",
-     "text": "bill",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0090-S001",
-     "formId": "CEEC108-L2-0090-F01"
-    },
-    {
-     "key": "B",
-     "text": "date",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0212-S003",
-     "formId": "CEEC108-L1-0212-F01"
-    },
-    {
-     "key": "C",
      "text": "case",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0147-S001",
      "formId": "CEEC108-L1-0147-F01"
     },
     {
-     "key": "D",
-     "text": "fate",
+     "key": "B",
+     "text": "hope",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0341-S001",
-     "formId": "CEEC108-L2-0341-F01"
+     "senseId": "CEEC108-L1-0409-S002",
+     "formId": "CEEC108-L1-0409-F01"
+    },
+    {
+     "key": "C",
+     "text": "date",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0212-S003",
+     "formId": "CEEC108-L1-0212-F01"
+    },
+    {
+     "key": "D",
+     "text": "foot",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0322-S001",
+     "formId": "CEEC108-L1-0322-F01"
     }
    ],
    "correctAnswer": "date",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "date"
    ],
-   "explanation": "「椰棗」(n.)對應的英文是 date。其他選項：case(n. 情況；例子)、bill(n. 帳單；費用清單)、fate(n. 命運)。",
+   "explanation": "「椰棗」(n.)對應的英文是 date。其他選項：hope(n. 希望)、foot(n. 腳)、case(n. 情況；例子)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0212-S003-WORD",
    "source": "derived",
@@ -50050,32 +50050,32 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L1-0409-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0409-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0322-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0322-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0147-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0147-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0090-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0090-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0341-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0341-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -50561,7 +50561,7 @@
     },
     {
      "id": "CEEC108-L1-0214",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -50615,17 +50615,17 @@
     },
     {
      "key": "B",
-     "text": "dog",
+     "text": "fog",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0233-S001",
-     "formId": "CEEC108-L1-0233-F01"
+     "senseId": "CEEC108-L2-0366-S001",
+     "formId": "CEEC108-L2-0366-F01"
     },
     {
      "key": "C",
-     "text": "end",
+     "text": "fry",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0262-S001",
-     "formId": "CEEC108-L1-0262-F01"
+     "senseId": "CEEC108-L2-0385-S002",
+     "formId": "CEEC108-L2-0385-F01"
     },
     {
      "key": "D",
@@ -50640,7 +50640,7 @@
    "acceptedAnswers": [
     "day"
    ],
-   "explanation": "「白天」(n.)對應的英文是 day。其他選項：cow(n. 母牛；牛)、dog(n. 狗)、end(n. 末端；結尾)。",
+   "explanation": "「白天」(n.)對應的英文是 day。其他選項：cow(n. 母牛；牛)、fog(n. 霧)、fry(n. 一根薯條)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0214-S002-WORD",
    "source": "derived",
@@ -50664,7 +50664,7 @@
     },
     {
      "id": "CEEC108-L1-0214",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -50678,22 +50678,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0233-S001",
+     "id": "CEEC108-L2-0366-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0233-F01",
+     "id": "CEEC108-L2-0366-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0262-S001",
+     "id": "CEEC108-L2-0385-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0262-F01",
+     "id": "CEEC108-L2-0385-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -50917,39 +50917,39 @@
    "options": [
     {
      "key": "A",
+     "text": "dove",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0273-S001",
+     "formId": "CEEC108-L2-0273-F01"
+    },
+    {
+     "key": "B",
      "text": "boat",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0100-S001",
      "formId": "CEEC108-L1-0100-F01"
     },
     {
-     "key": "B",
+     "key": "C",
      "text": "deal",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0216-S001",
      "formId": "CEEC108-L1-0216-F01"
     },
     {
-     "key": "C",
-     "text": "good",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0355-S003",
-     "formId": "CEEC108-L1-0355-F01"
-    },
-    {
      "key": "D",
-     "text": "edge",
+     "text": "hand",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0291-S001",
-     "formId": "CEEC108-L2-0291-F01"
+     "senseId": "CEEC108-L1-0374-S001",
+     "formId": "CEEC108-L1-0374-F01"
     }
    ],
    "correctAnswer": "deal",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "deal"
    ],
-   "explanation": "「交易；協議」(n.)對應的英文是 deal。其他選項：boat(n. 小船；船)、edge(n. 邊緣；邊界)、good(n. 益處；善)。",
+   "explanation": "「交易；協議」(n.)對應的英文是 deal。其他選項：boat(n. 小船；船)、hand(n. 手)、dove(n. 鴿子(常象徵和平))。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0216-S001-WORD",
    "source": "derived",
@@ -50987,22 +50987,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0291-S001",
+     "id": "CEEC108-L1-0374-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0291-F01",
+     "id": "CEEC108-L1-0374-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0355-S003",
-     "revision": 1,
+     "id": "CEEC108-L2-0273-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0355-F01",
+     "id": "CEEC108-L2-0273-F01",
      "revision": 0,
      "role": "distractor"
     }

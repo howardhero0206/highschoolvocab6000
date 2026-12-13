@@ -7,23 +7,23 @@
  "contentBatchIds": [
   "B-L1-000-R01",
   "B-L1-001",
-  "B-L1-002",
+  "B-L1-002-R01",
   "B-L1-003",
   "B-L1-004",
   "B-L2-000-R01",
   "B-L2-001",
-  "B-L2-002",
+  "B-L2-002-R01",
   "B-L2-003",
   "B-L2-004",
   "B-L3-000-R01",
   "B-L3-001",
-  "B-L3-002",
+  "B-L3-002-R01",
   "B-L3-003",
   "B-L3-004"
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T22:24:31+08:00",
+ "createdAt": "2026-12-13T23:02:20+08:00",
  "notes": [
   "Derived 候選題：listening (R-listening 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -46,25 +46,25 @@
     },
     {
      "key": "B",
-     "text": "老闆；上司",
-     "senseId": "CEEC108-L1-0107-S001",
-     "formId": "CEEC108-L1-0107-F01"
-    },
-    {
-     "key": "C",
      "text": "活動；行動",
      "senseId": "CEEC108-L2-0007-S001",
      "formId": "CEEC108-L2-0007-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "警衛；守衛",
      "senseId": "CEEC108-L2-0414-S001",
      "formId": "CEEC108-L2-0414-F01"
+    },
+    {
+     "key": "D",
+     "text": "老闆；上司",
+     "senseId": "CEEC108-L1-0107-S001",
+     "formId": "CEEC108-L1-0107-F01"
     }
    ],
    "correctAnswer": "活動；行動",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "活動；行動"
    ],
@@ -238,9 +238,9 @@
    "options": [
     {
      "key": "A",
-     "text": "輔助工具",
-     "senseId": "CEEC108-L2-0019-S002",
-     "formId": "CEEC108-L2-0019-F01"
+     "text": "掌握；精通",
+     "senseId": "CEEC108-L2-0178-S002",
+     "formId": "CEEC108-L2-0178-F01"
     },
     {
      "key": "B",
@@ -250,19 +250,19 @@
     },
     {
      "key": "C",
-     "text": "掌握；精通",
-     "senseId": "CEEC108-L2-0178-S002",
-     "formId": "CEEC108-L2-0178-F01"
-    },
-    {
-     "key": "D",
      "text": "建議；忠告",
      "senseId": "CEEC108-L2-0014-S001",
      "formId": "CEEC108-L2-0014-F01"
+    },
+    {
+     "key": "D",
+     "text": "輔助工具",
+     "senseId": "CEEC108-L2-0019-S002",
+     "formId": "CEEC108-L2-0019-F01"
     }
    ],
    "correctAnswer": "建議；忠告",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "建議；忠告"
    ],
@@ -337,35 +337,35 @@
    "options": [
     {
      "key": "A",
-     "text": "動物的毛皮",
-     "senseId": "CEEC108-L1-0179-S004",
-     "formId": "CEEC108-L1-0179-F01"
+     "text": "利用；占便宜(固定用法)",
+     "senseId": "CEEC108-L3-0009-S002",
+     "formId": "CEEC108-L3-0009-F01"
     },
     {
      "key": "B",
-     "text": "商人；企業家",
-     "senseId": "CEEC108-L2-0118-S001",
-     "formId": "CEEC108-L2-0118-F01"
-    },
-    {
-     "key": "C",
      "text": "航空器；飛機",
      "senseId": "CEEC108-L2-0021-S001",
      "formId": "CEEC108-L2-0021-F01"
     },
     {
+     "key": "C",
+     "text": "動物的毛皮",
+     "senseId": "CEEC108-L3-0348-S001",
+     "formId": "CEEC108-L3-0348-F01"
+    },
+    {
      "key": "D",
-     "text": "利用；占便宜(固定用法)",
-     "senseId": "CEEC108-L3-0009-S002",
-     "formId": "CEEC108-L3-0009-F01"
+     "text": "商人；企業家",
+     "senseId": "CEEC108-L2-0118-S001",
+     "formId": "CEEC108-L2-0118-F01"
     }
    ],
    "correctAnswer": "航空器；飛機",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "航空器；飛機"
    ],
-   "explanation": "播放的字是 aircraft(n.)，意思是「航空器；飛機」。其他選項依序是 businessman(n.)、coat(n.)、advantage(n.) 的字義。",
+   "explanation": "播放的字是 aircraft(n.)，意思是「航空器；飛機」。其他選項依序是 businessman(n.)、fur(n.)、advantage(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0021-S001-LISTEN",
    "source": "derived",
@@ -403,12 +403,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0179-S004",
+     "id": "CEEC108-L3-0348-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0179-F01",
+     "id": "CEEC108-L3-0348-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -436,35 +436,35 @@
    "options": [
     {
      "key": "A",
+     "text": "短跑；猛衝",
+     "senseId": "CEEC108-L3-0216-S002",
+     "formId": "CEEC108-L3-0216-F01"
+    },
+    {
+     "key": "B",
      "text": "平衡；均衡",
      "senseId": "CEEC108-L2-0065-S001",
      "formId": "CEEC108-L2-0065-F01"
     },
     {
-     "key": "B",
-     "text": "焦點；重點",
-     "senseId": "CEEC108-L2-0365-S001",
-     "formId": "CEEC108-L2-0365-F01"
-    },
-    {
      "key": "C",
-     "text": "罐子；罐頭",
-     "senseId": "CEEC108-L1-0139-S004",
-     "formId": "CEEC108-L1-0139-F01"
-    },
-    {
-     "key": "D",
      "text": "相簿；專輯",
      "senseId": "CEEC108-L2-0023-S001",
      "formId": "CEEC108-L2-0023-F01"
+    },
+    {
+     "key": "D",
+     "text": "焦點；重點",
+     "senseId": "CEEC108-L2-0365-S001",
+     "formId": "CEEC108-L2-0365-F01"
     }
    ],
    "correctAnswer": "相簿；專輯",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "相簿；專輯"
    ],
-   "explanation": "播放的字是 album(n.)，意思是「相簿；專輯」。其他選項依序是 focus(n.)、balance(n.)、can(n.) 的字義。",
+   "explanation": "播放的字是 album(n.)，意思是「相簿；專輯」。其他選項依序是 dash(n.)、focus(n.)、balance(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0023-S001-LISTEN",
    "source": "derived",
@@ -492,6 +492,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0216-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0216-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0365-S001",
      "revision": 0,
      "role": "distractor"
@@ -508,16 +518,6 @@
     },
     {
      "id": "CEEC108-L2-0065-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0139-S004",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0139-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -634,35 +634,35 @@
    "options": [
     {
      "key": "A",
-     "text": "溝渠；水溝",
-     "senseId": "CEEC108-L3-0248-S001",
-     "formId": "CEEC108-L3-0248-F01"
-    },
-    {
-     "key": "B",
      "text": "憤怒；怒氣",
      "senseId": "CEEC108-L2-0032-S001",
      "formId": "CEEC108-L2-0032-F01"
     },
     {
+     "key": "B",
+     "text": "戰士；鬥士",
+     "senseId": "CEEC108-L3-0320-S001",
+     "formId": "CEEC108-L3-0320-F01"
+    },
+    {
      "key": "C",
-     "text": "碰撞；撞擊",
-     "senseId": "CEEC108-L3-0111-S001",
-     "formId": "CEEC108-L3-0111-F01"
+     "text": "灰塵；粉塵",
+     "senseId": "CEEC108-L3-0269-S001",
+     "formId": "CEEC108-L3-0269-F01"
     },
     {
      "key": "D",
-     "text": "收集；收取",
-     "senseId": "CEEC108-L3-0166-S002",
-     "formId": "CEEC108-L3-0166-F01"
+     "text": "潛水；俯衝",
+     "senseId": "CEEC108-L3-0249-S001",
+     "formId": "CEEC108-L3-0249-F01"
     }
    ],
    "correctAnswer": "憤怒；怒氣",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "憤怒；怒氣"
    ],
-   "explanation": "播放的字是 anger(n.)，意思是「憤怒；怒氣」。其他選項依序是 ditch(n.)、bump(n.)、collection(n.) 的字義。",
+   "explanation": "播放的字是 anger(n.)，意思是「憤怒；怒氣」。其他選項依序是 dive(n.)、dust(n.)、fighter(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0032-S001-LISTEN",
    "source": "derived",
@@ -690,32 +690,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0248-S001",
+     "id": "CEEC108-L3-0249-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0248-F01",
+     "id": "CEEC108-L3-0249-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0111-S001",
+     "id": "CEEC108-L3-0269-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0111-F01",
+     "id": "CEEC108-L3-0269-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0166-S002",
+     "id": "CEEC108-L3-0320-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0166-F01",
+     "id": "CEEC108-L3-0320-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -733,35 +733,35 @@
    "options": [
     {
      "key": "A",
-     "text": "大象",
-     "senseId": "CEEC108-L1-0259-S001",
-     "formId": "CEEC108-L1-0259-F01"
+     "text": "頭痛",
+     "senseId": "CEEC108-L1-0384-S001",
+     "formId": "CEEC108-L1-0384-F01"
     },
     {
      "key": "B",
-     "text": "點擊",
-     "senseId": "CEEC108-L2-0163-S003",
-     "formId": "CEEC108-L2-0163-F01"
-    },
-    {
-     "key": "C",
      "text": "腳踝",
      "senseId": "CEEC108-L2-0034-S001",
      "formId": "CEEC108-L2-0034-F01"
     },
     {
+     "key": "C",
+     "text": "大象",
+     "senseId": "CEEC108-L1-0259-S001",
+     "formId": "CEEC108-L1-0259-F01"
+    },
+    {
      "key": "D",
-     "text": "頭痛",
-     "senseId": "CEEC108-L1-0384-S001",
-     "formId": "CEEC108-L1-0384-F01"
+     "text": "加侖",
+     "senseId": "CEEC108-L3-0349-S001",
+     "formId": "CEEC108-L3-0349-F01"
     }
    ],
    "correctAnswer": "腳踝",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "腳踝"
    ],
-   "explanation": "播放的字是 ankle(n.)，意思是「腳踝」。其他選項依序是 elephant(n.)、headache(n.)、click(n.) 的字義。",
+   "explanation": "播放的字是 ankle(n.)，意思是「腳踝」。其他選項依序是 elephant(n.)、gallon(n.)、headache(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0034-S001-LISTEN",
    "source": "derived",
@@ -799,6 +799,16 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0349-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0349-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0384-S001",
      "revision": 0,
      "role": "distractor"
@@ -806,16 +816,6 @@
     {
      "id": "CEEC108-L1-0384-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0163-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0163-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -1129,21 +1129,21 @@
    "options": [
     {
      "key": "A",
-     "text": "寒意；一陣發冷",
-     "senseId": "CEEC108-L3-0141-S001",
-     "formId": "CEEC108-L3-0141-F01"
+     "text": "方法；處理方式",
+     "senseId": "CEEC108-L2-0043-S001",
+     "formId": "CEEC108-L2-0043-F01"
     },
     {
      "key": "B",
-     "text": "類人猿；無尾猿",
-     "senseId": "CEEC108-L2-0038-S001",
-     "formId": "CEEC108-L2-0038-F01"
-    },
-    {
-     "key": "C",
      "text": "飲料；一杯飲品",
      "senseId": "CEEC108-L1-0242-S003",
      "formId": "CEEC108-L1-0242-F01"
+    },
+    {
+     "key": "C",
+     "text": "類人猿；無尾猿",
+     "senseId": "CEEC108-L2-0038-S001",
+     "formId": "CEEC108-L2-0038-F01"
     },
     {
      "key": "D",
@@ -1153,11 +1153,11 @@
     }
    ],
    "correctAnswer": "類人猿；無尾猿",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "類人猿；無尾猿"
    ],
-   "explanation": "播放的字是 ape(n.)，意思是「類人猿；無尾猿」。其他選項依序是 drink(n.)、chill(n.)、dig(n.) 的字義。",
+   "explanation": "播放的字是 ape(n.)，意思是「類人猿；無尾猿」。其他選項依序是 drink(n.)、dig(n.)、approach(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0038-S001-LISTEN",
    "source": "derived",
@@ -1195,22 +1195,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0141-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0141-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0227-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0227-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0043-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0043-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1240,9 +1240,9 @@
     },
     {
      "key": "C",
-     "text": "音樂會",
-     "senseId": "CEEC108-L3-0178-S001",
-     "formId": "CEEC108-L3-0178-F01"
+     "text": "嗡嗡聲",
+     "senseId": "CEEC108-L3-0116-S001",
+     "formId": "CEEC108-L3-0116-F01"
     },
     {
      "key": "D",
@@ -1256,7 +1256,7 @@
    "acceptedAnswers": [
     "箭；箭頭"
    ],
-   "explanation": "播放的字是 arrow(n.)，意思是「箭；箭頭」。其他選項依序是 case(n.)、giraffe(n.)、concert(n.) 的字義。",
+   "explanation": "播放的字是 arrow(n.)，意思是「箭；箭頭」。其他選項依序是 case(n.)、giraffe(n.)、buzz(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0048-S001-LISTEN",
    "source": "derived",
@@ -1304,12 +1304,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0178-S001",
+     "id": "CEEC108-L3-0116-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0178-F01",
+     "id": "CEEC108-L3-0116-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1327,31 +1327,31 @@
    "options": [
     {
      "key": "A",
-     "text": "藝術家；創作者",
-     "senseId": "CEEC108-L2-0050-S001",
-     "formId": "CEEC108-L2-0050-F01"
-    },
-    {
-     "key": "B",
-     "text": "豆子；豆類種子",
-     "senseId": "CEEC108-L1-0070-S001",
-     "formId": "CEEC108-L1-0070-F01"
-    },
-    {
-     "key": "C",
      "text": "野獸；大型動物",
      "senseId": "CEEC108-L3-0072-S001",
      "formId": "CEEC108-L3-0072-F01"
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "觀點；切入角度",
      "senseId": "CEEC108-L2-0033-S002",
      "formId": "CEEC108-L2-0033-F01"
+    },
+    {
+     "key": "C",
+     "text": "藝術家；創作者",
+     "senseId": "CEEC108-L2-0050-S001",
+     "formId": "CEEC108-L2-0050-F01"
+    },
+    {
+     "key": "D",
+     "text": "豆子；豆類種子",
+     "senseId": "CEEC108-L1-0070-S001",
+     "formId": "CEEC108-L1-0070-F01"
     }
    ],
    "correctAnswer": "藝術家；創作者",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "藝術家；創作者"
    ],
@@ -1723,35 +1723,35 @@
    "options": [
     {
      "key": "A",
-     "text": "抽屜",
-     "senseId": "CEEC108-L2-0278-S001",
-     "formId": "CEEC108-L2-0278-F01"
-    },
-    {
-     "key": "B",
      "text": "血液",
      "senseId": "CEEC108-L2-0099-S001",
      "formId": "CEEC108-L2-0099-F01"
     },
     {
+     "key": "B",
+     "text": "抽屜",
+     "senseId": "CEEC108-L2-0278-S001",
+     "formId": "CEEC108-L2-0278-F01"
+    },
+    {
      "key": "C",
-     "text": "羽球",
-     "senseId": "CEEC108-L2-0062-S001",
-     "formId": "CEEC108-L2-0062-F01"
+     "text": "走廊",
+     "senseId": "CEEC108-L3-0376-S001",
+     "formId": "CEEC108-L3-0376-F01"
     },
     {
      "key": "D",
-     "text": "運氣",
-     "senseId": "CEEC108-L3-0338-S002",
-     "formId": "CEEC108-L3-0338-F01"
+     "text": "羽球",
+     "senseId": "CEEC108-L2-0062-S001",
+     "formId": "CEEC108-L2-0062-F01"
     }
    ],
    "correctAnswer": "羽球",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "羽球"
    ],
-   "explanation": "播放的字是 badminton(n.)，意思是「羽球」。其他選項依序是 blood(n.)、drawer(n.)、fortune(n.) 的字義。",
+   "explanation": "播放的字是 badminton(n.)，意思是「羽球」。其他選項依序是 blood(n.)、hallway(n.)、drawer(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0062-S001-LISTEN",
    "source": "derived",
@@ -1789,22 +1789,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0376-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0376-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0278-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0278-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0338-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0338-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1921,35 +1921,35 @@
    "options": [
     {
      "key": "A",
+     "text": "撞擊；撞車事故",
+     "senseId": "CEEC108-L3-0198-S001",
+     "formId": "CEEC108-L3-0198-F01"
+    },
+    {
+     "key": "B",
+     "text": "財富；一大筆錢",
+     "senseId": "CEEC108-L3-0338-S001",
+     "formId": "CEEC108-L3-0338-F01"
+    },
+    {
+     "key": "C",
      "text": "麵包店；烘焙店",
      "senseId": "CEEC108-L2-0064-S001",
      "formId": "CEEC108-L2-0064-F01"
     },
     {
-     "key": "B",
-     "text": "醉漢；醉酒的人(可能具貶義)",
-     "senseId": "CEEC108-L3-0265-S002",
-     "formId": "CEEC108-L3-0265-F01"
-    },
-    {
-     "key": "C",
-     "text": "程式錯誤；故障",
-     "senseId": "CEEC108-L1-0124-S002",
-     "formId": "CEEC108-L1-0124-F01"
-    },
-    {
      "key": "D",
-     "text": "身體不適；病症",
-     "senseId": "CEEC108-L3-0177-S002",
-     "formId": "CEEC108-L3-0177-F01"
+     "text": "垃圾場；堆置場",
+     "senseId": "CEEC108-L3-0267-S003",
+     "formId": "CEEC108-L3-0267-F01"
     }
    ],
    "correctAnswer": "麵包店；烘焙店",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "麵包店；烘焙店"
    ],
-   "explanation": "播放的字是 bakery(n.)，意思是「麵包店；烘焙店」。其他選項依序是 complaint(n.)、drunk(n.)、bug(n.) 的字義。",
+   "explanation": "播放的字是 bakery(n.)，意思是「麵包店；烘焙店」。其他選項依序是 fortune(n.)、crash(n.)、dump(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0064-S001-LISTEN",
    "source": "derived",
@@ -1977,32 +1977,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0177-S002",
+     "id": "CEEC108-L3-0338-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0177-F01",
+     "id": "CEEC108-L3-0338-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0265-S002",
+     "id": "CEEC108-L3-0198-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0265-F01",
+     "id": "CEEC108-L3-0198-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0124-S002",
+     "id": "CEEC108-L3-0267-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0124-F01",
+     "id": "CEEC108-L3-0267-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -2020,15 +2020,15 @@
    "options": [
     {
      "key": "A",
-     "text": "改變；變化",
-     "senseId": "CEEC108-L1-0157-S003",
-     "formId": "CEEC108-L1-0157-F01"
-    },
-    {
-     "key": "B",
      "text": "陽臺；樓座",
      "senseId": "CEEC108-L2-0066-S001",
      "formId": "CEEC108-L2-0066-F01"
+    },
+    {
+     "key": "B",
+     "text": "機艙；船艙",
+     "senseId": "CEEC108-L3-0117-S002",
+     "formId": "CEEC108-L3-0117-F01"
     },
     {
      "key": "C",
@@ -2038,13 +2038,13 @@
     },
     {
      "key": "D",
-     "text": "機艙；船艙",
-     "senseId": "CEEC108-L3-0117-S002",
-     "formId": "CEEC108-L3-0117-F01"
+     "text": "改變；變化",
+     "senseId": "CEEC108-L1-0157-S003",
+     "formId": "CEEC108-L1-0157-F01"
     }
    ],
    "correctAnswer": "陽臺；樓座",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "陽臺；樓座"
    ],
@@ -2119,31 +2119,31 @@
    "options": [
     {
      "key": "A",
-     "text": "公克",
-     "senseId": "CEEC108-L2-0409-S001",
-     "formId": "CEEC108-L2-0409-F01"
-    },
-    {
-     "key": "B",
      "text": "嗜好",
      "senseId": "CEEC108-L1-0402-S001",
      "formId": "CEEC108-L1-0402-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "電流",
      "senseId": "CEEC108-L2-0216-S003",
      "formId": "CEEC108-L2-0216-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "氣球",
      "senseId": "CEEC108-L2-0067-S001",
      "formId": "CEEC108-L2-0067-F01"
+    },
+    {
+     "key": "D",
+     "text": "公克",
+     "senseId": "CEEC108-L2-0409-S001",
+     "formId": "CEEC108-L2-0409-F01"
     }
    ],
    "correctAnswer": "氣球",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "氣球"
    ],
@@ -2218,31 +2218,31 @@
    "options": [
     {
      "key": "A",
-     "text": "天花板",
-     "senseId": "CEEC108-L2-0133-S001",
-     "formId": "CEEC108-L2-0133-F01"
-    },
-    {
-     "key": "B",
      "text": "理髮師",
      "senseId": "CEEC108-L2-0070-S001",
      "formId": "CEEC108-L2-0070-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "初學者",
      "senseId": "CEEC108-L2-0083-S001",
      "formId": "CEEC108-L2-0083-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "塊；積木",
      "senseId": "CEEC108-L1-0097-S001",
      "formId": "CEEC108-L1-0097-F01"
+    },
+    {
+     "key": "D",
+     "text": "天花板",
+     "senseId": "CEEC108-L2-0133-S001",
+     "formId": "CEEC108-L2-0133-F01"
     }
    ],
    "correctAnswer": "理髮師",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "理髮師"
    ],
@@ -2416,35 +2416,35 @@
    "options": [
     {
      "key": "A",
-     "text": "顧問；提供建議的人",
-     "senseId": "CEEC108-L3-0013-S001",
-     "formId": "CEEC108-L3-0013-F01"
+     "text": "資訊動態；更新串流",
+     "senseId": "CEEC108-L1-0301-S004",
+     "formId": "CEEC108-L1-0301-F01"
     },
     {
      "key": "B",
-     "text": "民主制度；民主國家",
-     "senseId": "CEEC108-L3-0227-S001",
-     "formId": "CEEC108-L3-0227-F01"
-    },
-    {
-     "key": "C",
      "text": "基本知識；基本要素",
      "senseId": "CEEC108-L2-0074-S001",
      "formId": "CEEC108-L2-0074-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "情感負擔；過往包袱",
      "senseId": "CEEC108-L3-0059-S002",
      "formId": "CEEC108-L3-0059-F01"
+    },
+    {
+     "key": "D",
+     "text": "顧問；提供建議的人",
+     "senseId": "CEEC108-L3-0013-S001",
+     "formId": "CEEC108-L3-0013-F01"
     }
    ],
    "correctAnswer": "基本知識；基本要素",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "基本知識；基本要素"
    ],
-   "explanation": "播放的字是 basics(n.)，意思是「基本知識；基本要素」。其他選項依序是 adviser(n.)、democracy(n.)、baggage(n.) 的字義。",
+   "explanation": "播放的字是 basics(n.)，意思是「基本知識；基本要素」。其他選項依序是 adviser(n.)、baggage(n.)、feed(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0074-S001-LISTEN",
    "source": "derived",
@@ -2482,22 +2482,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0227-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0227-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0059-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0059-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0301-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0301-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -2515,35 +2515,35 @@
    "options": [
     {
      "key": "A",
-     "text": "珠子；小圓粒",
-     "senseId": "CEEC108-L3-0070-S001",
-     "formId": "CEEC108-L3-0070-F01"
-    },
-    {
-     "key": "B",
      "text": "鬍鬚；落腮鬍",
      "senseId": "CEEC108-L2-0078-S001",
      "formId": "CEEC108-L2-0078-F01"
     },
     {
+     "key": "B",
+     "text": "珠子；小圓粒",
+     "senseId": "CEEC108-L3-0070-S001",
+     "formId": "CEEC108-L3-0070-F01"
+    },
+    {
      "key": "C",
-     "text": "灌木；矮樹叢",
-     "senseId": "CEEC108-L3-0115-S001",
-     "formId": "CEEC108-L3-0115-F01"
+     "text": "安全帽；頭盔",
+     "senseId": "CEEC108-L3-0397-S001",
+     "formId": "CEEC108-L3-0397-F01"
     },
     {
      "key": "D",
-     "text": "發源地；搖籃(比喻)",
-     "senseId": "CEEC108-L3-0196-S003",
-     "formId": "CEEC108-L3-0196-F01"
+     "text": "灌木；矮樹叢",
+     "senseId": "CEEC108-L3-0115-S001",
+     "formId": "CEEC108-L3-0115-F01"
     }
    ],
    "correctAnswer": "鬍鬚；落腮鬍",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "鬍鬚；落腮鬍"
    ],
-   "explanation": "播放的字是 beard(n.)，意思是「鬍鬚；落腮鬍」。其他選項依序是 cradle(n.)、bush(n.)、bead(n.) 的字義。",
+   "explanation": "播放的字是 beard(n.)，意思是「鬍鬚；落腮鬍」。其他選項依序是 helmet(n.)、bush(n.)、bead(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0078-S001-LISTEN",
    "source": "derived",
@@ -2571,12 +2571,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0196-S003",
-     "revision": 1,
+     "id": "CEEC108-L3-0397-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0196-F01",
+     "id": "CEEC108-L3-0397-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -2614,31 +2614,31 @@
    "options": [
     {
      "key": "A",
-     "text": "微風",
-     "senseId": "CEEC108-L3-0097-S001",
-     "formId": "CEEC108-L3-0097-F01"
+     "text": "前夕",
+     "senseId": "CEEC108-L2-0319-S001",
+     "formId": "CEEC108-L2-0319-F01"
     },
     {
      "key": "B",
-     "text": "沙漠",
-     "senseId": "CEEC108-L2-0243-S001",
-     "formId": "CEEC108-L2-0243-F01"
-    },
-    {
-     "key": "C",
      "text": "啤酒",
      "senseId": "CEEC108-L2-0081-S001",
      "formId": "CEEC108-L2-0081-F01"
     },
     {
+     "key": "C",
+     "text": "微風",
+     "senseId": "CEEC108-L3-0097-S001",
+     "formId": "CEEC108-L3-0097-F01"
+    },
+    {
      "key": "D",
-     "text": "前夕",
-     "senseId": "CEEC108-L2-0319-S001",
-     "formId": "CEEC108-L2-0319-F01"
+     "text": "沙漠",
+     "senseId": "CEEC108-L2-0243-S001",
+     "formId": "CEEC108-L2-0243-F01"
     }
    ],
    "correctAnswer": "啤酒",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "啤酒"
    ],
@@ -2812,35 +2812,35 @@
    "options": [
     {
      "key": "A",
-     "text": "桶；圓桶",
-     "senseId": "CEEC108-L3-0067-S001",
-     "formId": "CEEC108-L3-0067-F01"
-    },
-    {
-     "key": "B",
-     "text": "初學者",
-     "senseId": "CEEC108-L2-0083-S001",
-     "formId": "CEEC108-L2-0083-F01"
-    },
-    {
-     "key": "C",
      "text": "夢；夢境",
      "senseId": "CEEC108-L1-0240-S001",
      "formId": "CEEC108-L1-0240-F01"
     },
     {
+     "key": "B",
+     "text": "桶；圓桶",
+     "senseId": "CEEC108-L3-0067-S001",
+     "formId": "CEEC108-L3-0067-F01"
+    },
+    {
+     "key": "C",
+     "text": "初學者",
+     "senseId": "CEEC108-L2-0083-S001",
+     "formId": "CEEC108-L2-0083-F01"
+    },
+    {
      "key": "D",
-     "text": "美髮師",
-     "senseId": "CEEC108-L3-0375-S001",
-     "formId": "CEEC108-L3-0375-F01"
+     "text": "理髮師",
+     "senseId": "CEEC108-L2-0070-S001",
+     "formId": "CEEC108-L2-0070-F01"
     }
    ],
    "correctAnswer": "初學者",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "初學者"
    ],
-   "explanation": "播放的字是 beginner(n.)，意思是「初學者」。其他選項依序是 hairdresser(n.)、barrel(n.)、dream(n.) 的字義。",
+   "explanation": "播放的字是 beginner(n.)，意思是「初學者」。其他選項依序是 barrel(n.)、dream(n.)、barber(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0083-S001-LISTEN",
    "source": "derived",
@@ -2868,16 +2868,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0375-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0375-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0067-S001",
      "revision": 1,
      "role": "distractor"
@@ -2894,6 +2884,16 @@
     },
     {
      "id": "CEEC108-L1-0240-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0070-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0070-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3010,35 +3010,35 @@
    "options": [
     {
      "key": "A",
-     "text": "結尾；終點",
-     "senseId": "CEEC108-L1-0312-S002",
-     "formId": "CEEC108-L1-0312-F01"
-    },
-    {
-     "key": "B",
      "text": "鼓勵；支持",
      "senseId": "CEEC108-L2-0306-S003",
      "formId": "CEEC108-L2-0306-F02"
     },
     {
-     "key": "C",
-     "text": "摺痕；褶皺",
-     "senseId": "CEEC108-L3-0334-S002",
-     "formId": "CEEC108-L3-0334-F01"
+     "key": "B",
+     "text": "人群；群眾",
+     "senseId": "CEEC108-L2-0211-S001",
+     "formId": "CEEC108-L2-0211-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "信念；相信",
      "senseId": "CEEC108-L2-0086-S001",
      "formId": "CEEC108-L2-0086-F01"
+    },
+    {
+     "key": "D",
+     "text": "結尾；終點",
+     "senseId": "CEEC108-L1-0312-S002",
+     "formId": "CEEC108-L1-0312-F01"
     }
    ],
    "correctAnswer": "信念；相信",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "信念；相信"
    ],
-   "explanation": "播放的字是 belief(n.)，意思是「信念；相信」。其他選項依序是 fold(n.)、encouragement(n.)、finish(n.) 的字義。",
+   "explanation": "播放的字是 belief(n.)，意思是「信念；相信」。其他選項依序是 encouragement(n.)、finish(n.)、crowd(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0086-S001-LISTEN",
    "source": "derived",
@@ -3066,16 +3066,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0334-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0334-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0306-S003",
      "revision": 0,
      "role": "distractor"
@@ -3094,6 +3084,16 @@
      "id": "CEEC108-L1-0312-F01",
      "revision": 0,
      "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0211-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0211-F01",
+     "revision": 0,
+     "role": "distractor"
     }
    ]
   },
@@ -3109,31 +3109,31 @@
    "options": [
     {
      "key": "A",
-     "text": "十億",
-     "senseId": "CEEC108-L2-0091-S001",
-     "formId": "CEEC108-L2-0091-F01"
-    },
-    {
-     "key": "B",
-     "text": "微風",
-     "senseId": "CEEC108-L3-0097-S001",
-     "formId": "CEEC108-L3-0097-F01"
-    },
-    {
-     "key": "C",
      "text": "一層(塗料等)",
      "senseId": "CEEC108-L1-0179-S002",
      "formId": "CEEC108-L1-0179-F01"
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "將軍",
      "senseId": "CEEC108-L2-0394-S002",
      "formId": "CEEC108-L2-0394-F01"
+    },
+    {
+     "key": "C",
+     "text": "微風",
+     "senseId": "CEEC108-L3-0097-S001",
+     "formId": "CEEC108-L3-0097-F01"
+    },
+    {
+     "key": "D",
+     "text": "十億",
+     "senseId": "CEEC108-L2-0091-S001",
+     "formId": "CEEC108-L2-0091-F01"
     }
    ],
    "correctAnswer": "十億",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "十億"
    ],
@@ -3208,35 +3208,35 @@
    "options": [
     {
      "key": "A",
+     "text": "汽車",
+     "senseId": "CEEC108-L3-0047-S001",
+     "formId": "CEEC108-L3-0047-F01"
+    },
+    {
+     "key": "B",
+     "text": "子彈",
+     "senseId": "CEEC108-L3-0110-S001",
+     "formId": "CEEC108-L3-0110-F01"
+    },
+    {
+     "key": "C",
      "text": "黑板",
      "senseId": "CEEC108-L2-0095-S001",
      "formId": "CEEC108-L2-0095-F01"
     },
     {
-     "key": "B",
-     "text": "訂婚",
-     "senseId": "CEEC108-L3-0290-S004",
-     "formId": "CEEC108-L3-0290-F02"
-    },
-    {
-     "key": "C",
-     "text": "圍籬",
-     "senseId": "CEEC108-L3-0319-S001",
-     "formId": "CEEC108-L3-0319-F01"
-    },
-    {
      "key": "D",
-     "text": "汽車",
-     "senseId": "CEEC108-L3-0047-S001",
-     "formId": "CEEC108-L3-0047-F01"
+     "text": "紙鈔",
+     "senseId": "CEEC108-L2-0090-S002",
+     "formId": "CEEC108-L2-0090-F01"
     }
    ],
    "correctAnswer": "黑板",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "黑板"
    ],
-   "explanation": "播放的字是 blackboard(n.)，意思是「黑板」。其他選項依序是 automobile(n.)、engagement(n.)、fence(n.) 的字義。",
+   "explanation": "播放的字是 blackboard(n.)，意思是「黑板」。其他選項依序是 automobile(n.)、bill(n.)、bullet(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0095-S001-LISTEN",
    "source": "derived",
@@ -3274,22 +3274,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0290-S004",
+     "id": "CEEC108-L2-0090-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0290-F02",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0319-S001",
+     "id": "CEEC108-L2-0090-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0319-F01",
+     "id": "CEEC108-L3-0110-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0110-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3313,21 +3313,21 @@
     },
     {
      "key": "B",
-     "text": "效果；影響",
-     "senseId": "CEEC108-L2-0294-S001",
-     "formId": "CEEC108-L2-0294-F01"
-    },
-    {
-     "key": "C",
      "text": "跌倒；落下",
      "senseId": "CEEC108-L1-0291-S004",
      "formId": "CEEC108-L1-0291-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "水桶；桶子",
      "senseId": "CEEC108-L3-0103-S001",
      "formId": "CEEC108-L3-0103-F01"
+    },
+    {
+     "key": "D",
+     "text": "效果；影響",
+     "senseId": "CEEC108-L2-0294-S001",
+     "formId": "CEEC108-L2-0294-F01"
     }
    ],
    "correctAnswer": "骨頭；骨骼",
@@ -3406,35 +3406,35 @@
    "options": [
     {
      "key": "A",
+     "text": "飛機",
+     "senseId": "CEEC108-L1-0020-S001",
+     "formId": "CEEC108-L1-0020-F01"
+    },
+    {
+     "key": "B",
+     "text": "蚱蜢",
+     "senseId": "CEEC108-L3-0367-S001",
+     "formId": "CEEC108-L3-0367-F01"
+    },
+    {
+     "key": "C",
      "text": "書店",
      "senseId": "CEEC108-L2-0103-S001",
      "formId": "CEEC108-L2-0103-F01"
     },
     {
-     "key": "B",
+     "key": "D",
      "text": "下午",
      "senseId": "CEEC108-L1-0014-S001",
      "formId": "CEEC108-L1-0014-F01"
-    },
-    {
-     "key": "C",
-     "text": "自由",
-     "senseId": "CEEC108-L2-0382-S001",
-     "formId": "CEEC108-L2-0382-F01"
-    },
-    {
-     "key": "D",
-     "text": "飛機",
-     "senseId": "CEEC108-L1-0020-S001",
-     "formId": "CEEC108-L1-0020-F01"
     }
    ],
    "correctAnswer": "書店",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "書店"
    ],
-   "explanation": "播放的字是 bookstore(n.)，意思是「書店」。其他選項依序是 airplane(n.)、afternoon(n.)、freedom(n.) 的字義。",
+   "explanation": "播放的字是 bookstore(n.)，意思是「書店」。其他選項依序是 airplane(n.)、grasshopper(n.)、afternoon(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0103-S001-LISTEN",
    "source": "derived",
@@ -3472,22 +3472,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0367-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0367-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0014-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0014-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0382-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0382-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3505,35 +3505,35 @@
    "options": [
     {
      "key": "A",
-     "text": "男性消防員",
-     "senseId": "CEEC108-L2-0355-S001",
-     "formId": "CEEC108-L2-0355-F01"
+     "text": "珠子；小圓粒",
+     "senseId": "CEEC108-L3-0070-S001",
+     "formId": "CEEC108-L3-0070-F01"
     },
     {
      "key": "B",
-     "text": "外遇；婚外情",
-     "senseId": "CEEC108-L2-0015-S002",
-     "formId": "CEEC108-L2-0015-F01"
+     "text": "洋芋片(美式)；薯條(英式)",
+     "senseId": "CEEC108-L3-0145-S003",
+     "formId": "CEEC108-L3-0145-F01"
     },
     {
      "key": "C",
-     "text": "商人；企業家",
-     "senseId": "CEEC108-L2-0118-S001",
-     "formId": "CEEC108-L2-0118-F01"
+     "text": "動物的毛皮",
+     "senseId": "CEEC108-L3-0348-S001",
+     "formId": "CEEC108-L3-0348-F01"
     },
     {
      "key": "D",
-     "text": "大箱子；櫃子",
-     "senseId": "CEEC108-L3-0140-S002",
-     "formId": "CEEC108-L3-0140-F01"
+     "text": "商人；企業家",
+     "senseId": "CEEC108-L2-0118-S001",
+     "formId": "CEEC108-L2-0118-F01"
     }
    ],
    "correctAnswer": "商人；企業家",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "商人；企業家"
    ],
-   "explanation": "播放的字是 businessman(n.)，意思是「商人；企業家」。其他選項依序是 chest(n.)、fireman(n.)、affair(n.) 的字義。",
+   "explanation": "播放的字是 businessman(n.)，意思是「商人；企業家」。其他選項依序是 fur(n.)、bead(n.)、chip(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0118-S001-LISTEN",
    "source": "derived",
@@ -3561,32 +3561,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0140-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0140-F01",
+     "id": "CEEC108-L3-0348-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0355-S001",
+     "id": "CEEC108-L3-0348-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0355-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0015-S002",
+     "id": "CEEC108-L3-0070-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0015-F01",
+     "id": "CEEC108-L3-0070-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0145-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0145-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3604,35 +3604,35 @@
    "options": [
     {
      "key": "A",
+     "text": "州長；統治者",
+     "senseId": "CEEC108-L3-0363-S001",
+     "formId": "CEEC108-L3-0363-F01"
+    },
+    {
+     "key": "B",
      "text": "短文；論說文",
      "senseId": "CEEC108-L2-0318-S001",
      "formId": "CEEC108-L2-0318-F01"
     },
     {
-     "key": "B",
-     "text": "管家；房務員",
-     "senseId": "CEEC108-L3-0415-S001",
-     "formId": "CEEC108-L3-0415-F01"
-    },
-    {
      "key": "C",
-     "text": "玩偶；洋娃娃",
-     "senseId": "CEEC108-L1-0234-S001",
-     "formId": "CEEC108-L1-0234-F01"
-    },
-    {
-     "key": "D",
      "text": "高麗菜；甘藍",
      "senseId": "CEEC108-L2-0119-S001",
      "formId": "CEEC108-L2-0119-F01"
+    },
+    {
+     "key": "D",
+     "text": "客戶；委託人",
+     "senseId": "CEEC108-L3-0154-S001",
+     "formId": "CEEC108-L3-0154-F01"
     }
    ],
    "correctAnswer": "高麗菜；甘藍",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "高麗菜；甘藍"
    ],
-   "explanation": "播放的字是 cabbage(n.)，意思是「高麗菜；甘藍」。其他選項依序是 housekeeper(n.)、essay(n.)、doll(n.) 的字義。",
+   "explanation": "播放的字是 cabbage(n.)，意思是「高麗菜；甘藍」。其他選項依序是 governor(n.)、client(n.)、essay(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0119-S001-LISTEN",
    "source": "derived",
@@ -3660,13 +3660,23 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0415-S001",
+     "id": "CEEC108-L3-0363-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0415-F01",
-     "revision": 1,
+     "id": "CEEC108-L3-0363-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0154-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0154-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
@@ -3677,16 +3687,6 @@
     {
      "id": "CEEC108-L2-0318-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0234-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0234-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -3709,21 +3709,21 @@
     },
     {
      "key": "B",
-     "text": "女性消防員",
-     "senseId": "CEEC108-L2-0355-S002",
-     "formId": "CEEC108-L2-0355-F02"
-    },
-    {
-     "key": "C",
      "text": "建築物；大樓",
      "senseId": "CEEC108-L2-0113-S001",
      "formId": "CEEC108-L2-0113-F01"
     },
     {
+     "key": "C",
+     "text": "女性消防員",
+     "senseId": "CEEC108-L2-0355-S002",
+     "formId": "CEEC108-L2-0355-F02"
+    },
+    {
      "key": "D",
-     "text": "假貨；偽造品",
-     "senseId": "CEEC108-L3-0310-S003",
-     "formId": "CEEC108-L3-0310-F01"
+     "text": "交通費；票價",
+     "senseId": "CEEC108-L3-0313-S001",
+     "formId": "CEEC108-L3-0313-F01"
     }
    ],
    "correctAnswer": "日曆；行事曆",
@@ -3731,7 +3731,7 @@
    "acceptedAnswers": [
     "日曆；行事曆"
    ],
-   "explanation": "播放的字是 calendar(n.)，意思是「日曆；行事曆」。其他選項依序是 fake(n.)、building(n.)、firewoman(n.) 的字義。",
+   "explanation": "播放的字是 calendar(n.)，意思是「日曆；行事曆」。其他選項依序是 fare(n.)、building(n.)、firewoman(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0122-S001-LISTEN",
    "source": "derived",
@@ -3759,12 +3759,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0310-S003",
+     "id": "CEEC108-L3-0313-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0310-F01",
+     "id": "CEEC108-L3-0313-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -3802,9 +3802,9 @@
    "options": [
     {
      "key": "A",
-     "text": "溫室",
-     "senseId": "CEEC108-L3-0370-S001",
-     "formId": "CEEC108-L3-0370-F01"
+     "text": "山羊",
+     "senseId": "CEEC108-L2-0401-S001",
+     "formId": "CEEC108-L2-0401-F01"
     },
     {
      "key": "B",
@@ -3814,9 +3814,9 @@
     },
     {
      "key": "C",
-     "text": "山羊",
-     "senseId": "CEEC108-L2-0401-S001",
-     "formId": "CEEC108-L2-0401-F01"
+     "text": "(動植物的)群體",
+     "senseId": "CEEC108-L3-0167-S002",
+     "formId": "CEEC108-L3-0167-F01"
     },
     {
      "key": "D",
@@ -3830,7 +3830,7 @@
    "acceptedAnswers": [
     "駱駝"
    ],
-   "explanation": "播放的字是 camel(n.)，意思是「駱駝」。其他選項依序是 bacon(n.)、goat(n.)、greenhouse(n.) 的字義。",
+   "explanation": "播放的字是 camel(n.)，意思是「駱駝」。其他選項依序是 bacon(n.)、goat(n.)、colony(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0124-S001-LISTEN",
    "source": "derived",
@@ -3878,12 +3878,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-S001",
-     "revision": 0,
+     "id": "CEEC108-L3-0167-S002",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-F01",
+     "id": "CEEC108-L3-0167-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4000,35 +4000,35 @@
    "options": [
     {
      "key": "A",
+     "text": "總部",
+     "senseId": "CEEC108-L3-0391-S001",
+     "formId": "CEEC108-L3-0391-F01"
+    },
+    {
+     "key": "B",
+     "text": "舞者",
+     "senseId": "CEEC108-L2-0223-S001",
+     "formId": "CEEC108-L2-0223-F01"
+    },
+    {
+     "key": "C",
      "text": "醫師(非正式)",
      "senseId": "CEEC108-L1-0232-S003",
      "formId": "CEEC108-L1-0232-F02"
     },
     {
-     "key": "B",
-     "text": "搖籃",
-     "senseId": "CEEC108-L3-0196-S001",
-     "formId": "CEEC108-L3-0196-F01"
-    },
-    {
-     "key": "C",
+     "key": "D",
      "text": "癌症",
      "senseId": "CEEC108-L2-0126-S001",
      "formId": "CEEC108-L2-0126-F01"
-    },
-    {
-     "key": "D",
-     "text": "舞者",
-     "senseId": "CEEC108-L2-0223-S001",
-     "formId": "CEEC108-L2-0223-F01"
     }
    ],
    "correctAnswer": "癌症",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "癌症"
    ],
-   "explanation": "播放的字是 cancer(n.)，意思是「癌症」。其他選項依序是 doc(n.)、dancer(n.)、cradle(n.) 的字義。",
+   "explanation": "播放的字是 cancer(n.)，意思是「癌症」。其他選項依序是 headquarters(n.)、doc(n.)、dancer(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0126-S001-LISTEN",
    "source": "derived",
@@ -4042,7 +4042,7 @@
    "dependsOn": [
     {
      "id": "CEEC108-L2-0126-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -4054,6 +4054,16 @@
      "id": "CEEC108-L2-0126",
      "revision": 0,
      "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0391-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0391-F01",
+     "revision": 0,
+     "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0232-S003",
@@ -4074,16 +4084,6 @@
      "id": "CEEC108-L2-0223-F01",
      "revision": 0,
      "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0196-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0196-F01",
-     "revision": 0,
-     "role": "distractor"
     }
    ]
   },
@@ -4099,35 +4099,35 @@
    "options": [
     {
      "key": "A",
+     "text": "柱子",
+     "senseId": "CEEC108-L3-0169-S001",
+     "formId": "CEEC108-L3-0169-F01"
+    },
+    {
+     "key": "B",
+     "text": "地毯",
+     "senseId": "CEEC108-L3-0127-S001",
+     "formId": "CEEC108-L3-0127-F01"
+    },
+    {
+     "key": "C",
      "text": "蠟燭",
      "senseId": "CEEC108-L2-0127-S001",
      "formId": "CEEC108-L2-0127-F01"
     },
     {
-     "key": "B",
-     "text": "(動植物的)群體",
-     "senseId": "CEEC108-L3-0167-S002",
-     "formId": "CEEC108-L3-0167-F01"
-    },
-    {
-     "key": "C",
-     "text": "走廊",
-     "senseId": "CEEC108-L3-0376-S001",
-     "formId": "CEEC108-L3-0376-F01"
-    },
-    {
      "key": "D",
-     "text": "地毯",
-     "senseId": "CEEC108-L3-0127-S001",
-     "formId": "CEEC108-L3-0127-F01"
+     "text": "鐵鎚",
+     "senseId": "CEEC108-L3-0377-S001",
+     "formId": "CEEC108-L3-0377-F01"
     }
    ],
    "correctAnswer": "蠟燭",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "蠟燭"
    ],
-   "explanation": "播放的字是 candle(n.)，意思是「蠟燭」。其他選項依序是 carpet(n.)、hallway(n.)、colony(n.) 的字義。",
+   "explanation": "播放的字是 candle(n.)，意思是「蠟燭」。其他選項依序是 carpet(n.)、hammer(n.)、column(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0127-S001-LISTEN",
    "source": "derived",
@@ -4165,22 +4165,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0376-S001",
+     "id": "CEEC108-L3-0377-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0376-F01",
+     "id": "CEEC108-L3-0377-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0167-S002",
-     "revision": 1,
+     "id": "CEEC108-L3-0169-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0167-F01",
+     "id": "CEEC108-L3-0169-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4198,31 +4198,31 @@
    "options": [
     {
      "key": "A",
-     "text": "考試(簡稱)",
-     "senseId": "CEEC108-L2-0323-S002",
-     "formId": "CEEC108-L2-0323-F02"
-    },
-    {
-     "key": "B",
      "text": "城堡",
      "senseId": "CEEC108-L2-0131-S001",
      "formId": "CEEC108-L2-0131-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "眼鏡",
      "senseId": "CEEC108-L1-0351-S001",
      "formId": "CEEC108-L1-0351-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "課程",
      "senseId": "CEEC108-L1-0199-S001",
      "formId": "CEEC108-L1-0199-F01"
+    },
+    {
+     "key": "D",
+     "text": "考試(簡稱)",
+     "senseId": "CEEC108-L2-0323-S002",
+     "formId": "CEEC108-L2-0323-F02"
     }
    ],
    "correctAnswer": "城堡",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "城堡"
    ],
@@ -4297,35 +4297,35 @@
    "options": [
     {
      "key": "A",
-     "text": "頭髮；毛髮",
-     "senseId": "CEEC108-L1-0371-S001",
-     "formId": "CEEC108-L1-0371-F01"
+     "text": "王冠；皇冠",
+     "senseId": "CEEC108-L3-0209-S001",
+     "formId": "CEEC108-L3-0209-F01"
     },
     {
      "key": "B",
-     "text": "一批；一群(同時出現的人或事物)",
-     "senseId": "CEEC108-L3-0208-S003",
-     "formId": "CEEC108-L3-0208-F01"
-    },
-    {
-     "key": "C",
      "text": "部門；科系",
      "senseId": "CEEC108-L2-0238-S001",
      "formId": "CEEC108-L2-0238-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "公分；厘米",
      "senseId": "CEEC108-L2-0135-S001",
      "formId": "CEEC108-L2-0135-F01"
+    },
+    {
+     "key": "D",
+     "text": "閃光；一瞬",
+     "senseId": "CEEC108-L3-0324-S001",
+     "formId": "CEEC108-L3-0324-F01"
     }
    ],
    "correctAnswer": "公分；厘米",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "公分；厘米"
    ],
-   "explanation": "播放的字是 centimeter(n.)，意思是「公分；厘米」。其他選項依序是 department(n.)、crop(n.)、hair(n.) 的字義。",
+   "explanation": "播放的字是 centimeter(n.)，意思是「公分；厘米」。其他選項依序是 department(n.)、crown(n.)、flash(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0135-S001-LISTEN",
    "source": "derived",
@@ -4363,22 +4363,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0208-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0208-F01",
+     "id": "CEEC108-L3-0209-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0371-S001",
+     "id": "CEEC108-L3-0209-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0371-F01",
+     "id": "CEEC108-L3-0324-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0324-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4396,9 +4396,9 @@
    "options": [
     {
      "key": "A",
-     "text": "吸引力；魅力",
-     "senseId": "CEEC108-L3-0031-S004",
-     "formId": "CEEC108-L3-0031-F01"
+     "text": "主管；領導者",
+     "senseId": "CEEC108-L1-0383-S003",
+     "formId": "CEEC108-L1-0383-F01"
     },
     {
      "key": "B",
@@ -4408,19 +4408,19 @@
     },
     {
      "key": "C",
-     "text": "主管；領導者",
-     "senseId": "CEEC108-L1-0383-S003",
-     "formId": "CEEC108-L1-0383-F01"
-    },
-    {
-     "key": "D",
      "text": "世紀；一百年",
      "senseId": "CEEC108-L2-0137-S001",
      "formId": "CEEC108-L2-0137-F01"
+    },
+    {
+     "key": "D",
+     "text": "吸引力；魅力",
+     "senseId": "CEEC108-L3-0031-S004",
+     "formId": "CEEC108-L3-0031-F01"
     }
    ],
    "correctAnswer": "世紀；一百年",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "世紀；一百年"
    ],
@@ -4501,25 +4501,25 @@
     },
     {
      "key": "B",
+     "text": "可口可樂(品牌)",
+     "senseId": "CEEC108-L2-0173-S002",
+     "formId": "CEEC108-L2-0173-F02"
+    },
+    {
+     "key": "C",
      "text": "老闆；上司",
      "senseId": "CEEC108-L1-0107-S001",
      "formId": "CEEC108-L1-0107-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "圖表；表格",
      "senseId": "CEEC108-L2-0146-S001",
      "formId": "CEEC108-L2-0146-F01"
-    },
-    {
-     "key": "D",
-     "text": "可口可樂(品牌)",
-     "senseId": "CEEC108-L2-0173-S002",
-     "formId": "CEEC108-L2-0173-F02"
     }
    ],
    "correctAnswer": "圖表；表格",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "圖表；表格"
    ],
@@ -4699,21 +4699,21 @@
     },
     {
      "key": "B",
-     "text": "背景；經歷；出身",
-     "senseId": "CEEC108-L3-0055-S002",
-     "formId": "CEEC108-L3-0055-F01"
+     "text": "高爾夫球運動",
+     "senseId": "CEEC108-L3-0361-S001",
+     "formId": "CEEC108-L3-0361-F01"
     },
     {
      "key": "C",
-     "text": "主體；主要部分",
-     "senseId": "CEEC108-L1-0101-S002",
-     "formId": "CEEC108-L1-0101-F01"
+     "text": "不喜歡；厭惡感",
+     "senseId": "CEEC108-L3-0247-S002",
+     "formId": "CEEC108-L3-0247-F01"
     },
     {
      "key": "D",
-     "text": "類人猿；無尾猿",
-     "senseId": "CEEC108-L2-0038-S001",
-     "formId": "CEEC108-L2-0038-F01"
+     "text": "背景；經歷；出身",
+     "senseId": "CEEC108-L3-0055-S002",
+     "formId": "CEEC108-L3-0055-F01"
     }
    ],
    "correctAnswer": "童年；兒童時期",
@@ -4721,7 +4721,7 @@
    "acceptedAnswers": [
     "童年；兒童時期"
    ],
-   "explanation": "播放的字是 childhood(n.)，意思是「童年；兒童時期」。其他選項依序是 background(n.)、body(n.)、ape(n.) 的字義。",
+   "explanation": "播放的字是 childhood(n.)，意思是「童年；兒童時期」。其他選項依序是 golf(n.)、dislike(n.)、background(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0153-S001-LISTEN",
    "source": "derived",
@@ -4749,32 +4749,32 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0361-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0361-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0247-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0247-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L3-0055-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0055-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0101-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0101-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0038-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0038-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4897,21 +4897,21 @@
     },
     {
      "key": "B",
-     "text": "建造；建築工程",
-     "senseId": "CEEC108-L2-0113-S002",
-     "formId": "CEEC108-L2-0113-F01"
-    },
-    {
-     "key": "C",
      "text": "非法藥物；毒品",
      "senseId": "CEEC108-L2-0280-S002",
      "formId": "CEEC108-L2-0280-F01"
     },
     {
+     "key": "C",
+     "text": "極端；極端情況",
+     "senseId": "CEEC108-L3-0304-S002",
+     "formId": "CEEC108-L3-0304-F01"
+    },
+    {
      "key": "D",
-     "text": "擁護者；倡導者",
-     "senseId": "CEEC108-L3-0134-S002",
-     "formId": "CEEC108-L3-0134-F01"
+     "text": "建造；建築工程",
+     "senseId": "CEEC108-L2-0113-S002",
+     "formId": "CEEC108-L2-0113-F01"
     }
    ],
    "correctAnswer": "瓷器；瓷製餐具",
@@ -4919,7 +4919,7 @@
    "acceptedAnswers": [
     "瓷器；瓷製餐具"
    ],
-   "explanation": "播放的字是 china(n.)，意思是「瓷器；瓷製餐具」。其他選項依序是 drug(n.)、building(n.)、champion(n.) 的字義。",
+   "explanation": "播放的字是 china(n.)，意思是「瓷器；瓷製餐具」。其他選項依序是 drug(n.)、extreme(n.)、building(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0155-S001-LISTEN",
    "source": "derived",
@@ -4957,22 +4957,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0304-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0304-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0113-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0113-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0134-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0134-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4990,35 +4990,35 @@
    "options": [
     {
      "key": "A",
-     "text": "手帕",
-     "senseId": "CEEC108-L3-0379-S001",
-     "formId": "CEEC108-L3-0379-F01"
+     "text": "洪水",
+     "senseId": "CEEC108-L3-0330-S001",
+     "formId": "CEEC108-L3-0330-F01"
     },
     {
      "key": "B",
-     "text": "空氣",
-     "senseId": "CEEC108-L1-0019-S001",
-     "formId": "CEEC108-L1-0019-F01"
-    },
-    {
-     "key": "C",
-     "text": "麵粉",
-     "senseId": "CEEC108-L3-0331-S001",
-     "formId": "CEEC108-L3-0331-F01"
-    },
-    {
-     "key": "D",
      "text": "筷子(單支)",
      "senseId": "CEEC108-L2-0156-S001",
      "formId": "CEEC108-L2-0156-F01"
+    },
+    {
+     "key": "C",
+     "text": "小丑",
+     "senseId": "CEEC108-L3-0159-S001",
+     "formId": "CEEC108-L3-0159-F01"
+    },
+    {
+     "key": "D",
+     "text": "空氣",
+     "senseId": "CEEC108-L1-0019-S001",
+     "formId": "CEEC108-L1-0019-F01"
     }
    ],
    "correctAnswer": "筷子(單支)",
-   "correctOptionKey": "D",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "筷子(單支)"
    ],
-   "explanation": "播放的字是 chopstick(n.)，意思是「筷子(單支)」。其他選項依序是 air(n.)、handkerchief(n.)、flour(n.) 的字義。",
+   "explanation": "播放的字是 chopstick(n.)，意思是「筷子(單支)」。其他選項依序是 air(n.)、clown(n.)、flood(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0156-S001-LISTEN",
    "source": "derived",
@@ -5056,22 +5056,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0379-S001",
+     "id": "CEEC108-L3-0159-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0379-F01",
+     "id": "CEEC108-L3-0159-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0331-S001",
+     "id": "CEEC108-L3-0330-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0331-F01",
+     "id": "CEEC108-L3-0330-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5095,15 +5095,15 @@
     },
     {
      "key": "B",
-     "text": "手肘",
-     "senseId": "CEEC108-L3-0277-S001",
-     "formId": "CEEC108-L3-0277-F01"
-    },
-    {
-     "key": "C",
      "text": "筷子",
      "senseId": "CEEC108-L2-0156-S002",
      "formId": "CEEC108-L2-0156-F02"
+    },
+    {
+     "key": "C",
+     "text": "年齡",
+     "senseId": "CEEC108-L1-0016-S001",
+     "formId": "CEEC108-L1-0016-F01"
     },
     {
      "key": "D",
@@ -5113,11 +5113,11 @@
     }
    ],
    "correctAnswer": "筷子",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "筷子"
    ],
-   "explanation": "播放的字是 chopsticks(n.)，意思是「筷子」。其他選項依序是 girl(n.)、elbow(n.)、butterfly(n.) 的字義。",
+   "explanation": "播放的字是 chopsticks(n.)，意思是「筷子」。其他選項依序是 girl(n.)、butterfly(n.)、age(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0156-S002-LISTEN",
    "source": "derived",
@@ -5155,22 +5155,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0277-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0277-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0131-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0131-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0016-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0016-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5287,31 +5287,31 @@
    "options": [
     {
      "key": "A",
-     "text": "同班同學",
-     "senseId": "CEEC108-L2-0161-S001",
-     "formId": "CEEC108-L2-0161-F01"
-    },
-    {
-     "key": "B",
      "text": "家庭；家人",
      "senseId": "CEEC108-L1-0292-S001",
      "formId": "CEEC108-L1-0292-F01"
     },
     {
-     "key": "C",
-     "text": "寒冷；低溫",
-     "senseId": "CEEC108-L1-0181-S004",
-     "formId": "CEEC108-L1-0181-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "樂趣；享受",
      "senseId": "CEEC108-L1-0264-S002",
      "formId": "CEEC108-L1-0264-F02"
+    },
+    {
+     "key": "C",
+     "text": "同班同學",
+     "senseId": "CEEC108-L2-0161-S001",
+     "formId": "CEEC108-L2-0161-F01"
+    },
+    {
+     "key": "D",
+     "text": "寒冷；低溫",
+     "senseId": "CEEC108-L1-0181-S004",
+     "formId": "CEEC108-L1-0181-F01"
     }
    ],
    "correctAnswer": "同班同學",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "同班同學"
    ],
@@ -5596,15 +5596,15 @@
     },
     {
      "key": "C",
-     "text": "冷凍庫",
-     "senseId": "CEEC108-L3-0342-S001",
-     "formId": "CEEC108-L3-0342-F01"
+     "text": "棉；棉布",
+     "senseId": "CEEC108-L3-0191-S001",
+     "formId": "CEEC108-L3-0191-F01"
     },
     {
      "key": "D",
-     "text": "電影院",
-     "senseId": "CEEC108-L3-0148-S001",
-     "formId": "CEEC108-L3-0148-F01"
+     "text": "交易所",
+     "senseId": "CEEC108-L3-0296-S003",
+     "formId": "CEEC108-L3-0296-F01"
     }
    ],
    "correctAnswer": "煤；煤炭",
@@ -5612,7 +5612,7 @@
    "acceptedAnswers": [
     "煤；煤炭"
    ],
-   "explanation": "播放的字是 coal(n.)，意思是「煤；煤炭」。其他選項依序是 cinema(n.)、freezer(n.)、athlete(n.) 的字義。",
+   "explanation": "播放的字是 coal(n.)，意思是「煤；煤炭」。其他選項依序是 cotton(n.)、exchange(n.)、athlete(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0168-S001-LISTEN",
    "source": "derived",
@@ -5640,22 +5640,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0148-S001",
+     "id": "CEEC108-L3-0191-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0148-F01",
+     "id": "CEEC108-L3-0191-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0342-S001",
+     "id": "CEEC108-L3-0296-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0342-F01",
+     "id": "CEEC108-L3-0296-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -5689,25 +5689,25 @@
     },
     {
      "key": "B",
-     "text": "外表；外觀",
-     "senseId": "CEEC108-L2-0039-S001",
-     "formId": "CEEC108-L2-0039-F01"
-    },
-    {
-     "key": "C",
      "text": "海岸；沿岸",
      "senseId": "CEEC108-L2-0169-S001",
      "formId": "CEEC108-L2-0169-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "水流；氣流",
      "senseId": "CEEC108-L2-0216-S002",
      "formId": "CEEC108-L2-0216-F01"
+    },
+    {
+     "key": "D",
+     "text": "外表；外觀",
+     "senseId": "CEEC108-L2-0039-S001",
+     "formId": "CEEC108-L2-0039-F01"
     }
    ],
    "correctAnswer": "海岸；沿岸",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "海岸；沿岸"
    ],
@@ -5782,35 +5782,35 @@
    "options": [
     {
      "key": "A",
+     "text": "玉米",
+     "senseId": "CEEC108-L2-0199-S001",
+     "formId": "CEEC108-L2-0199-F01"
+    },
+    {
+     "key": "B",
      "text": "眼鏡",
      "senseId": "CEEC108-L1-0351-S001",
      "formId": "CEEC108-L1-0351-F01"
     },
     {
-     "key": "B",
-     "text": "蟑螂",
-     "senseId": "CEEC108-L2-0170-S001",
-     "formId": "CEEC108-L2-0170-F01"
-    },
-    {
      "key": "C",
-     "text": "罪犯",
-     "senseId": "CEEC108-L3-0206-S002",
-     "formId": "CEEC108-L3-0206-F01"
+     "text": "走廊",
+     "senseId": "CEEC108-L3-0376-S001",
+     "formId": "CEEC108-L3-0376-F01"
     },
     {
      "key": "D",
-     "text": "溫室",
-     "senseId": "CEEC108-L3-0370-S001",
-     "formId": "CEEC108-L3-0370-F01"
+     "text": "蟑螂",
+     "senseId": "CEEC108-L2-0170-S001",
+     "formId": "CEEC108-L2-0170-F01"
     }
    ],
    "correctAnswer": "蟑螂",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "蟑螂"
    ],
-   "explanation": "播放的字是 cockroach(n.)，意思是「蟑螂」。其他選項依序是 glasses(n.)、criminal(n.)、greenhouse(n.) 的字義。",
+   "explanation": "播放的字是 cockroach(n.)，意思是「蟑螂」。其他選項依序是 glasses(n.)、hallway(n.)、corn(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0170-S001-LISTEN",
    "source": "derived",
@@ -5848,22 +5848,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0206-S002",
+     "id": "CEEC108-L3-0376-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0206-F01",
+     "id": "CEEC108-L3-0376-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-S001",
+     "id": "CEEC108-L2-0199-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-F01",
+     "id": "CEEC108-L2-0199-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5881,31 +5881,31 @@
    "options": [
     {
      "key": "A",
-     "text": "黑暗",
-     "senseId": "CEEC108-L1-0211-S002",
-     "formId": "CEEC108-L1-0211-F01"
-    },
-    {
-     "key": "B",
-     "text": "子彈",
-     "senseId": "CEEC108-L3-0110-S001",
-     "formId": "CEEC108-L3-0110-F01"
-    },
-    {
-     "key": "C",
      "text": "校園",
      "senseId": "CEEC108-L3-0120-S001",
      "formId": "CEEC108-L3-0120-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "黑暗",
+     "senseId": "CEEC108-L1-0211-S002",
+     "formId": "CEEC108-L1-0211-F01"
+    },
+    {
+     "key": "C",
      "text": "蟑螂(非正式)",
      "senseId": "CEEC108-L2-0170-S002",
      "formId": "CEEC108-L2-0170-F02"
+    },
+    {
+     "key": "D",
+     "text": "子彈",
+     "senseId": "CEEC108-L3-0110-S001",
+     "formId": "CEEC108-L3-0110-F01"
     }
    ],
    "correctAnswer": "蟑螂(非正式)",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "蟑螂(非正式)"
    ],
@@ -5980,35 +5980,35 @@
    "options": [
     {
      "key": "A",
-     "text": "一瞥",
-     "senseId": "CEEC108-L3-0357-S001",
-     "formId": "CEEC108-L3-0357-F01"
+     "text": "中心(場所或機構)",
+     "senseId": "CEEC108-L1-0153-S002",
+     "formId": "CEEC108-L1-0153-F01"
     },
     {
      "key": "B",
-     "text": "角度",
-     "senseId": "CEEC108-L2-0033-S001",
-     "formId": "CEEC108-L2-0033-F01"
-    },
-    {
-     "key": "C",
      "text": "可樂",
      "senseId": "CEEC108-L2-0173-S001",
      "formId": "CEEC108-L2-0173-F01"
     },
     {
+     "key": "C",
+     "text": "角度",
+     "senseId": "CEEC108-L2-0033-S001",
+     "formId": "CEEC108-L2-0033-F01"
+    },
+    {
      "key": "D",
-     "text": "中心(場所或機構)",
-     "senseId": "CEEC108-L1-0153-S002",
-     "formId": "CEEC108-L1-0153-F01"
+     "text": "榮耀",
+     "senseId": "CEEC108-L3-0359-S001",
+     "formId": "CEEC108-L3-0359-F01"
     }
    ],
    "correctAnswer": "可樂",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "可樂"
    ],
-   "explanation": "播放的字是 cola(n.)，意思是「可樂」。其他選項依序是 glance(n.)、center(n.)、angle(n.) 的字義。",
+   "explanation": "播放的字是 cola(n.)，意思是「可樂」。其他選項依序是 glory(n.)、center(n.)、angle(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0173-S001-LISTEN",
    "source": "derived",
@@ -6036,12 +6036,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0357-S001",
+     "id": "CEEC108-L3-0359-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0357-F01",
+     "id": "CEEC108-L3-0359-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -6079,35 +6079,35 @@
    "options": [
     {
      "key": "A",
-     "text": "結尾；終點",
-     "senseId": "CEEC108-L1-0312-S002",
-     "formId": "CEEC108-L1-0312-F01"
-    },
-    {
-     "key": "B",
      "text": "特快列車",
      "senseId": "CEEC108-L2-0332-S004",
      "formId": "CEEC108-L2-0332-F01"
     },
     {
-     "key": "C",
-     "text": "要素；成分",
-     "senseId": "CEEC108-L3-0283-S001",
-     "formId": "CEEC108-L3-0283-F01"
+     "key": "B",
+     "text": "水壩；堤壩",
+     "senseId": "CEEC108-L3-0213-S001",
+     "formId": "CEEC108-L3-0213-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "可口可樂(品牌)",
      "senseId": "CEEC108-L2-0173-S002",
      "formId": "CEEC108-L2-0173-F02"
+    },
+    {
+     "key": "D",
+     "text": "結尾；終點",
+     "senseId": "CEEC108-L1-0312-S002",
+     "formId": "CEEC108-L1-0312-F01"
     }
    ],
    "correctAnswer": "可口可樂(品牌)",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "可口可樂(品牌)"
    ],
-   "explanation": "播放的字是 Coke(n.)，意思是「可口可樂(品牌)」。其他選項依序是 element(n.)、express(n.)、finish(n.) 的字義。",
+   "explanation": "播放的字是 Coke(n.)，意思是「可口可樂(品牌)」。其他選項依序是 express(n.)、finish(n.)、dam(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0173-S002-LISTEN",
    "source": "derived",
@@ -6135,16 +6135,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0283-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0283-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0332-S004",
      "revision": 0,
      "role": "distractor"
@@ -6161,6 +6151,16 @@
     },
     {
      "id": "CEEC108-L1-0312-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0213-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0213-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -6184,9 +6184,9 @@
     },
     {
      "key": "B",
-     "text": "大學；學院",
-     "senseId": "CEEC108-L2-0174-S001",
-     "formId": "CEEC108-L2-0174-F01"
+     "text": "上訴；申訴",
+     "senseId": "CEEC108-L3-0031-S006",
+     "formId": "CEEC108-L3-0031-F01"
     },
     {
      "key": "C",
@@ -6196,13 +6196,13 @@
     },
     {
      "key": "D",
-     "text": "上訴；申訴",
-     "senseId": "CEEC108-L3-0031-S006",
-     "formId": "CEEC108-L3-0031-F01"
+     "text": "大學；學院",
+     "senseId": "CEEC108-L2-0174-S001",
+     "formId": "CEEC108-L2-0174-F01"
     }
    ],
    "correctAnswer": "大學；學院",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "大學；學院"
    ],
@@ -6376,9 +6376,9 @@
    "options": [
     {
      "key": "A",
-     "text": "麵包店；烘焙店",
-     "senseId": "CEEC108-L2-0064-S001",
-     "formId": "CEEC108-L2-0064-F01"
+     "text": "照相機；攝影機",
+     "senseId": "CEEC108-L1-0137-S001",
+     "formId": "CEEC108-L1-0137-F01"
     },
     {
      "key": "B",
@@ -6388,15 +6388,15 @@
     },
     {
      "key": "C",
-     "text": "進入；入場資格",
-     "senseId": "CEEC108-L2-0312-S002",
-     "formId": "CEEC108-L2-0312-F01"
+     "text": "麵包店；烘焙店",
+     "senseId": "CEEC108-L2-0064-S001",
+     "formId": "CEEC108-L2-0064-F01"
     },
     {
      "key": "D",
-     "text": "照相機；攝影機",
-     "senseId": "CEEC108-L1-0137-S001",
-     "formId": "CEEC108-L1-0137-F01"
+     "text": "進入；入場資格",
+     "senseId": "CEEC108-L2-0312-S002",
+     "formId": "CEEC108-L2-0312-F01"
     }
    ],
    "correctAnswer": "漫畫；連環漫畫",
@@ -6574,31 +6574,31 @@
    "options": [
     {
      "key": "A",
-     "text": "莓果；漿果",
-     "senseId": "CEEC108-L3-0076-S001",
-     "formId": "CEEC108-L3-0076-F01"
-    },
-    {
-     "key": "B",
-     "text": "經典作品",
-     "senseId": "CEEC108-L2-0159-S002",
-     "formId": "CEEC108-L2-0159-F01"
-    },
-    {
-     "key": "C",
      "text": "大道；大街",
      "senseId": "CEEC108-L3-0048-S001",
      "formId": "CEEC108-L3-0048-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "莓果；漿果",
+     "senseId": "CEEC108-L3-0076-S001",
+     "formId": "CEEC108-L3-0076-F01"
+    },
+    {
+     "key": "C",
      "text": "祝賀；恭喜",
      "senseId": "CEEC108-L2-0189-S001",
      "formId": "CEEC108-L2-0189-F01"
+    },
+    {
+     "key": "D",
+     "text": "經典作品",
+     "senseId": "CEEC108-L2-0159-S002",
+     "formId": "CEEC108-L2-0159-F01"
     }
    ],
    "correctAnswer": "祝賀；恭喜",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "祝賀；恭喜"
    ],
@@ -6673,31 +6673,31 @@
    "options": [
     {
      "key": "A",
-     "text": "義務；職責",
-     "senseId": "CEEC108-L2-0284-S001",
-     "formId": "CEEC108-L2-0284-F01"
+     "text": "結尾；結束",
+     "senseId": "CEEC108-L3-0179-S002",
+     "formId": "CEEC108-L3-0179-F01"
     },
     {
      "key": "B",
-     "text": "考慮；斟酌",
-     "senseId": "CEEC108-L2-0192-S001",
-     "formId": "CEEC108-L2-0192-F01"
-    },
-    {
-     "key": "C",
      "text": "恭喜；祝賀(常用複數)",
      "senseId": "CEEC108-L2-0189-S002",
      "formId": "CEEC108-L2-0189-F02"
     },
     {
+     "key": "C",
+     "text": "義務；職責",
+     "senseId": "CEEC108-L2-0284-S001",
+     "formId": "CEEC108-L2-0284-F01"
+    },
+    {
      "key": "D",
-     "text": "結論；推論",
-     "senseId": "CEEC108-L3-0179-S001",
-     "formId": "CEEC108-L3-0179-F01"
+     "text": "考慮；斟酌",
+     "senseId": "CEEC108-L2-0192-S001",
+     "formId": "CEEC108-L2-0192-F01"
     }
    ],
    "correctAnswer": "恭喜；祝賀(常用複數)",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "恭喜；祝賀(常用複數)"
    ],
@@ -6749,8 +6749,8 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0179-S001",
-     "revision": 0,
+     "id": "CEEC108-L3-0179-S002",
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -6877,29 +6877,29 @@
     },
     {
      "key": "B",
-     "text": "敵人；對手",
-     "senseId": "CEEC108-L2-0308-S001",
-     "formId": "CEEC108-L2-0308-F01"
-    },
-    {
-     "key": "C",
      "text": "談話；對話",
      "senseId": "CEEC108-L2-0198-S001",
      "formId": "CEEC108-L2-0198-F01"
     },
     {
+     "key": "C",
+     "text": "市場崩盤",
+     "senseId": "CEEC108-L3-0198-S004",
+     "formId": "CEEC108-L3-0198-F01"
+    },
+    {
      "key": "D",
-     "text": "潛水；俯衝",
-     "senseId": "CEEC108-L3-0249-S001",
-     "formId": "CEEC108-L3-0249-F01"
+     "text": "敵人；對手",
+     "senseId": "CEEC108-L2-0308-S001",
+     "formId": "CEEC108-L2-0308-F01"
     }
    ],
    "correctAnswer": "談話；對話",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "談話；對話"
    ],
-   "explanation": "播放的字是 conversation(n.)，意思是「談話；對話」。其他選項依序是 clothing(n.)、enemy(n.)、dive(n.) 的字義。",
+   "explanation": "播放的字是 conversation(n.)，意思是「談話；對話」。其他選項依序是 clothing(n.)、crash(n.)、enemy(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0198-S001-LISTEN",
    "source": "derived",
@@ -6937,22 +6937,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0198-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0198-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0308-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0308-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0249-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0249-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -6970,9 +6970,9 @@
    "options": [
     {
      "key": "A",
-     "text": "恐龍",
-     "senseId": "CEEC108-L3-0241-S001",
-     "formId": "CEEC108-L3-0241-F01"
+     "text": "鬼魂",
+     "senseId": "CEEC108-L1-0344-S001",
+     "formId": "CEEC108-L1-0344-F01"
     },
     {
      "key": "B",
@@ -6982,23 +6982,23 @@
     },
     {
      "key": "C",
-     "text": "鬼魂",
-     "senseId": "CEEC108-L1-0344-S001",
-     "formId": "CEEC108-L1-0344-F01"
-    },
-    {
-     "key": "D",
      "text": "玉米",
      "senseId": "CEEC108-L2-0199-S001",
      "formId": "CEEC108-L2-0199-F01"
+    },
+    {
+     "key": "D",
+     "text": "逗號",
+     "senseId": "CEEC108-L3-0171-S001",
+     "formId": "CEEC108-L3-0171-F01"
     }
    ],
    "correctAnswer": "玉米",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "玉米"
    ],
-   "explanation": "播放的字是 corn(n.)，意思是「玉米」。其他選項依序是 dinosaur(n.)、fish(n.)、ghost(n.) 的字義。",
+   "explanation": "播放的字是 corn(n.)，意思是「玉米」。其他選項依序是 comma(n.)、fish(n.)、ghost(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0199-S001-LISTEN",
    "source": "derived",
@@ -7026,12 +7026,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0241-S001",
+     "id": "CEEC108-L3-0171-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0241-F01",
+     "id": "CEEC108-L3-0171-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -7069,35 +7069,35 @@
    "options": [
     {
      "key": "A",
+     "text": "板球運動",
+     "senseId": "CEEC108-L3-0205-S002",
+     "formId": "CEEC108-L3-0205-F01"
+    },
+    {
+     "key": "B",
+     "text": "展覽；展示",
+     "senseId": "CEEC108-L3-0297-S001",
+     "formId": "CEEC108-L3-0297-F01"
+    },
+    {
+     "key": "C",
      "text": "路線；方向",
      "senseId": "CEEC108-L1-0199-S002",
      "formId": "CEEC108-L1-0199-F01"
     },
     {
-     "key": "B",
+     "key": "D",
      "text": "鄉村；鄉間",
      "senseId": "CEEC108-L2-0200-S001",
      "formId": "CEEC108-L2-0200-F01"
-    },
-    {
-     "key": "C",
-     "text": "家庭作業",
-     "senseId": "CEEC108-L1-0406-S001",
-     "formId": "CEEC108-L1-0406-F01"
-    },
-    {
-     "key": "D",
-     "text": "壁櫥；衣櫃",
-     "senseId": "CEEC108-L3-0157-S001",
-     "formId": "CEEC108-L3-0157-F01"
     }
    ],
    "correctAnswer": "鄉村；鄉間",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "鄉村；鄉間"
    ],
-   "explanation": "播放的字是 countryside(n.)，意思是「鄉村；鄉間」。其他選項依序是 course(n.)、closet(n.)、homework(n.) 的字義。",
+   "explanation": "播放的字是 countryside(n.)，意思是「鄉村；鄉間」。其他選項依序是 exhibition(n.)、course(n.)、cricket(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0200-S001-LISTEN",
    "source": "derived",
@@ -7125,6 +7125,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0297-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0297-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0199-S002",
      "revision": 0,
      "role": "distractor"
@@ -7135,22 +7145,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0157-S001",
+     "id": "CEEC108-L3-0205-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0157-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0406-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0406-F01",
+     "id": "CEEC108-L3-0205-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7168,21 +7168,21 @@
    "options": [
     {
      "key": "A",
-     "text": "點；小圓點",
-     "senseId": "CEEC108-L2-0270-S001",
-     "formId": "CEEC108-L2-0270-F01"
-    },
-    {
-     "key": "B",
      "text": "勇氣；膽量",
      "senseId": "CEEC108-L2-0202-S001",
      "formId": "CEEC108-L2-0202-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "文字；字符",
      "senseId": "CEEC108-L2-0144-S003",
      "formId": "CEEC108-L2-0144-F01"
+    },
+    {
+     "key": "C",
+     "text": "點；小圓點",
+     "senseId": "CEEC108-L2-0270-S001",
+     "formId": "CEEC108-L2-0270-F01"
     },
     {
      "key": "D",
@@ -7192,7 +7192,7 @@
     }
    ],
    "correctAnswer": "勇氣；膽量",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "勇氣；膽量"
    ],
@@ -7267,15 +7267,15 @@
    "options": [
     {
      "key": "A",
-     "text": "仙女；小精靈",
-     "senseId": "CEEC108-L3-0308-S001",
-     "formId": "CEEC108-L3-0308-F01"
-    },
-    {
-     "key": "B",
      "text": "牛仔；牧牛人",
      "senseId": "CEEC108-L2-0204-S001",
      "formId": "CEEC108-L2-0204-F01"
+    },
+    {
+     "key": "B",
+     "text": "電風扇；扇子",
+     "senseId": "CEEC108-L1-0294-S002",
+     "formId": "CEEC108-L1-0294-F01"
     },
     {
      "key": "C",
@@ -7285,17 +7285,17 @@
     },
     {
      "key": "D",
-     "text": "一群人；幫派",
-     "senseId": "CEEC108-L3-0351-S001",
-     "formId": "CEEC108-L3-0351-F01"
+     "text": "農作物；收成",
+     "senseId": "CEEC108-L3-0208-S001",
+     "formId": "CEEC108-L3-0208-F01"
     }
    ],
    "correctAnswer": "牛仔；牧牛人",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "牛仔；牧牛人"
    ],
-   "explanation": "播放的字是 cowboy(n.)，意思是「牛仔；牧牛人」。其他選項依序是 fairy(n.)、gang(n.)、bowling(n.) 的字義。",
+   "explanation": "播放的字是 cowboy(n.)，意思是「牛仔；牧牛人」。其他選項依序是 bowling(n.)、crop(n.)、fan(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0204-S001-LISTEN",
    "source": "derived",
@@ -7323,32 +7323,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0308-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0308-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0351-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0351-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0090-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0208-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0208-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0294-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0294-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7366,31 +7366,31 @@
    "options": [
     {
      "key": "A",
-     "text": "出口",
-     "senseId": "CEEC108-L2-0329-S001",
-     "formId": "CEEC108-L2-0329-F01"
-    },
-    {
-     "key": "B",
-     "text": "蠟筆",
-     "senseId": "CEEC108-L2-0205-S001",
-     "formId": "CEEC108-L2-0205-F01"
-    },
-    {
-     "key": "C",
      "text": "筷子(單支)",
      "senseId": "CEEC108-L2-0156-S001",
      "formId": "CEEC108-L2-0156-F01"
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "蜂蜜",
      "senseId": "CEEC108-L1-0408-S001",
      "formId": "CEEC108-L1-0408-F01"
+    },
+    {
+     "key": "C",
+     "text": "出口",
+     "senseId": "CEEC108-L2-0329-S001",
+     "formId": "CEEC108-L2-0329-F01"
+    },
+    {
+     "key": "D",
+     "text": "蠟筆",
+     "senseId": "CEEC108-L2-0205-S001",
+     "formId": "CEEC108-L2-0205-F01"
     }
    ],
    "correctAnswer": "蠟筆",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "蠟筆"
    ],
@@ -7570,21 +7570,21 @@
     },
     {
      "key": "B",
-     "text": "氣泡；泡泡",
-     "senseId": "CEEC108-L3-0102-S001",
-     "formId": "CEEC108-L3-0102-F01"
+     "text": "歷史學家",
+     "senseId": "CEEC108-L3-0401-S001",
+     "formId": "CEEC108-L3-0401-F01"
     },
     {
      "key": "C",
-     "text": "租用；雇用",
-     "senseId": "CEEC108-L3-0400-S002",
-     "formId": "CEEC108-L3-0400-F01"
+     "text": "參與；投入",
+     "senseId": "CEEC108-L3-0290-S005",
+     "formId": "CEEC108-L3-0290-F02"
     },
     {
      "key": "D",
-     "text": "比較；對照",
-     "senseId": "CEEC108-L3-0174-S001",
-     "formId": "CEEC108-L3-0174-F01"
+     "text": "氣泡；泡泡",
+     "senseId": "CEEC108-L3-0102-S001",
+     "formId": "CEEC108-L3-0102-F01"
     }
    ],
    "correctAnswer": "犯罪；罪行",
@@ -7592,7 +7592,7 @@
    "acceptedAnswers": [
     "犯罪；罪行"
    ],
-   "explanation": "播放的字是 crime(n.)，意思是「犯罪；罪行」。其他選項依序是 hire(n.)、bubble(n.)、comparison(n.) 的字義。",
+   "explanation": "播放的字是 crime(n.)，意思是「犯罪；罪行」。其他選項依序是 historian(n.)、engagement(n.)、bubble(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0208-S001-LISTEN",
    "source": "derived",
@@ -7620,13 +7620,23 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0400-S002",
+     "id": "CEEC108-L3-0401-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0400-F01",
+     "id": "CEEC108-L3-0401-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0290-S005",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0290-F02",
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -7636,16 +7646,6 @@
     },
     {
      "id": "CEEC108-L3-0102-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0174-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0174-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7663,21 +7663,21 @@
    "options": [
     {
      "key": "A",
-     "text": "醉漢；醉酒的人(可能具貶義)",
-     "senseId": "CEEC108-L3-0265-S002",
-     "formId": "CEEC108-L3-0265-F01"
-    },
-    {
-     "key": "B",
      "text": "瓷器；瓷製餐具",
      "senseId": "CEEC108-L2-0155-S001",
      "formId": "CEEC108-L2-0155-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "垃圾場；堆置場",
      "senseId": "CEEC108-L3-0267-S003",
      "formId": "CEEC108-L3-0267-F01"
+    },
+    {
+     "key": "C",
+     "text": "高點；最高紀錄",
+     "senseId": "CEEC108-L1-0398-S003",
+     "formId": "CEEC108-L1-0398-F01"
     },
     {
      "key": "D",
@@ -7691,7 +7691,7 @@
    "acceptedAnswers": [
     "危機；緊急關頭"
    ],
-   "explanation": "播放的字是 crisis(n.)，意思是「危機；緊急關頭」。其他選項依序是 dump(n.)、china(n.)、drunk(n.) 的字義。",
+   "explanation": "播放的字是 crisis(n.)，意思是「危機；緊急關頭」。其他選項依序是 china(n.)、dump(n.)、high(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0209-S001-LISTEN",
    "source": "derived",
@@ -7719,16 +7719,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0267-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0267-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0155-S001",
      "revision": 1,
      "role": "distractor"
@@ -7739,12 +7729,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0265-S002",
+     "id": "CEEC108-L3-0267-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0265-F01",
+     "id": "CEEC108-L3-0267-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0398-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0398-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7762,35 +7762,35 @@
    "options": [
     {
      "key": "A",
-     "text": "山羊",
-     "senseId": "CEEC108-L2-0401-S001",
-     "formId": "CEEC108-L2-0401-F01"
+     "text": "河岸",
+     "senseId": "CEEC108-L1-0061-S002",
+     "formId": "CEEC108-L1-0061-F01"
     },
     {
      "key": "B",
-     "text": "蜻蜓",
-     "senseId": "CEEC108-L3-0259-S001",
-     "formId": "CEEC108-L3-0259-F01"
-    },
-    {
-     "key": "C",
      "text": "嘗試",
      "senseId": "CEEC108-L1-0353-S003",
      "formId": "CEEC108-L1-0353-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "烏鴉",
      "senseId": "CEEC108-L2-0210-S001",
      "formId": "CEEC108-L2-0210-F01"
+    },
+    {
+     "key": "D",
+     "text": "山羊",
+     "senseId": "CEEC108-L2-0401-S001",
+     "formId": "CEEC108-L2-0401-F01"
     }
    ],
    "correctAnswer": "烏鴉",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "烏鴉"
    ],
-   "explanation": "播放的字是 crow(n.)，意思是「烏鴉」。其他選項依序是 goat(n.)、dragonfly(n.)、go(n.) 的字義。",
+   "explanation": "播放的字是 crow(n.)，意思是「烏鴉」。其他選項依序是 goat(n.)、go(n.)、bank(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0210-S001-LISTEN",
    "source": "derived",
@@ -7828,22 +7828,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0259-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0259-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0353-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0353-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0061-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0061-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7972,15 +7972,15 @@
     },
     {
      "key": "C",
-     "text": "祝賀；恭喜",
-     "senseId": "CEEC108-L2-0189-S001",
-     "formId": "CEEC108-L2-0189-F01"
-    },
-    {
-     "key": "D",
      "text": "邊緣；飾邊",
      "senseId": "CEEC108-L2-0104-S002",
      "formId": "CEEC108-L2-0104-F01"
+    },
+    {
+     "key": "D",
+     "text": "祝賀；恭喜",
+     "senseId": "CEEC108-L2-0189-S001",
+     "formId": "CEEC108-L2-0189-F01"
     }
    ],
    "correctAnswer": "顧客；客戶",
@@ -8059,35 +8059,35 @@
    "options": [
     {
      "key": "A",
-     "text": "駱駝",
-     "senseId": "CEEC108-L2-0124-S001",
-     "formId": "CEEC108-L2-0124-F01"
+     "text": "膠水",
+     "senseId": "CEEC108-L2-0399-S001",
+     "formId": "CEEC108-L2-0399-F01"
     },
     {
      "key": "B",
-     "text": "火焰",
-     "senseId": "CEEC108-L3-0323-S001",
-     "formId": "CEEC108-L3-0323-F01"
-    },
-    {
-     "key": "C",
      "text": "帳單(美式餐廳)",
      "senseId": "CEEC108-L1-0159-S005",
      "formId": "CEEC108-L1-0159-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "舞者",
      "senseId": "CEEC108-L2-0223-S001",
      "formId": "CEEC108-L2-0223-F01"
+    },
+    {
+     "key": "D",
+     "text": "駱駝",
+     "senseId": "CEEC108-L2-0124-S001",
+     "formId": "CEEC108-L2-0124-F01"
     }
    ],
    "correctAnswer": "舞者",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "舞者"
    ],
-   "explanation": "播放的字是 dancer(n.)，意思是「舞者」。其他選項依序是 flame(n.)、check(n.)、camel(n.) 的字義。",
+   "explanation": "播放的字是 dancer(n.)，意思是「舞者」。其他選項依序是 check(n.)、camel(n.)、glue(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0223-S001-LISTEN",
    "source": "derived",
@@ -8115,16 +8115,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0323-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0323-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0159-S005",
      "revision": 0,
      "role": "distractor"
@@ -8143,6 +8133,16 @@
      "id": "CEEC108-L2-0124-F01",
      "revision": 0,
      "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0399-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0399-F01",
+     "revision": 0,
+     "role": "distractor"
     }
    ]
   },
@@ -8158,31 +8158,31 @@
    "options": [
     {
      "key": "A",
-     "text": "棒球運動",
-     "senseId": "CEEC108-L1-0062-S001",
-     "formId": "CEEC108-L1-0062-F01"
-    },
-    {
-     "key": "B",
      "text": "危險；危害",
      "senseId": "CEEC108-L2-0224-S001",
      "formId": "CEEC108-L2-0224-F01"
     },
     {
-     "key": "C",
-     "text": "藥物；藥品",
-     "senseId": "CEEC108-L2-0280-S001",
-     "formId": "CEEC108-L2-0280-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "法令；法律",
      "senseId": "CEEC108-L1-0008-S006",
      "formId": "CEEC108-L1-0008-F01"
+    },
+    {
+     "key": "C",
+     "text": "棒球運動",
+     "senseId": "CEEC108-L1-0062-S001",
+     "formId": "CEEC108-L1-0062-F01"
+    },
+    {
+     "key": "D",
+     "text": "藥物；藥品",
+     "senseId": "CEEC108-L2-0280-S001",
+     "formId": "CEEC108-L2-0280-F01"
     }
    ],
    "correctAnswer": "危險；危害",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "危險；危害"
    ],
@@ -8257,35 +8257,35 @@
    "options": [
     {
      "key": "A",
-     "text": "節拍；拍子",
-     "senseId": "CEEC108-L2-0079-S004",
-     "formId": "CEEC108-L2-0079-F01"
-    },
-    {
-     "key": "B",
      "text": "下降；減少",
      "senseId": "CEEC108-L1-0291-S006",
      "formId": "CEEC108-L1-0291-F01"
     },
     {
+     "key": "B",
+     "text": "冒險之舉",
+     "senseId": "CEEC108-L3-0350-S001",
+     "formId": "CEEC108-L3-0350-F01"
+    },
+    {
      "key": "C",
-     "text": "資料；數據",
-     "senseId": "CEEC108-L2-0225-S001",
-     "formId": "CEEC108-L2-0225-F01"
+     "text": "節拍；拍子",
+     "senseId": "CEEC108-L2-0079-S004",
+     "formId": "CEEC108-L2-0079-F01"
     },
     {
      "key": "D",
-     "text": "圓盤；磁碟",
-     "senseId": "CEEC108-L3-0246-S001",
-     "formId": "CEEC108-L3-0246-F01"
+     "text": "資料；數據",
+     "senseId": "CEEC108-L2-0225-S001",
+     "formId": "CEEC108-L2-0225-F01"
     }
    ],
    "correctAnswer": "資料；數據",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "資料；數據"
    ],
-   "explanation": "播放的字是 data(n.)，意思是「資料；數據」。其他選項依序是 fall(n.)、beat(n.)、disk(n.) 的字義。",
+   "explanation": "播放的字是 data(n.)，意思是「資料；數據」。其他選項依序是 fall(n.)、beat(n.)、gamble(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0225-S001-LISTEN",
    "source": "derived",
@@ -8333,12 +8333,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0246-S001",
+     "id": "CEEC108-L3-0350-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0246-F01",
+     "id": "CEEC108-L3-0350-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -8356,35 +8356,35 @@
    "options": [
     {
      "key": "A",
+     "text": "起源；創立",
+     "senseId": "CEEC108-L2-0092-S002",
+     "formId": "CEEC108-L2-0092-F01"
+    },
+    {
+     "key": "B",
      "text": "原因；緣故(固定用法)",
      "senseId": "CEEC108-L2-0005-S006",
      "formId": "CEEC108-L2-0005-F01"
     },
     {
-     "key": "B",
-     "text": "債務；欠款",
-     "senseId": "CEEC108-L2-0228-S001",
-     "formId": "CEEC108-L2-0228-F01"
-    },
-    {
      "key": "C",
-     "text": "竹子；竹材",
-     "senseId": "CEEC108-L3-0061-S001",
-     "formId": "CEEC108-L3-0061-F01"
+     "text": "減少；下降",
+     "senseId": "CEEC108-L3-0223-S002",
+     "formId": "CEEC108-L3-0223-F01"
     },
     {
      "key": "D",
-     "text": "起源；創立",
-     "senseId": "CEEC108-L2-0092-S002",
-     "formId": "CEEC108-L2-0092-F01"
+     "text": "債務；欠款",
+     "senseId": "CEEC108-L2-0228-S001",
+     "formId": "CEEC108-L2-0228-F01"
     }
    ],
    "correctAnswer": "債務；欠款",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "債務；欠款"
    ],
-   "explanation": "播放的字是 debt(n.)，意思是「債務；欠款」。其他選項依序是 account(n.)、birth(n.)、bamboo(n.) 的字義。",
+   "explanation": "播放的字是 debt(n.)，意思是「債務；欠款」。其他選項依序是 decrease(n.)、account(n.)、birth(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0228-S001-LISTEN",
    "source": "derived",
@@ -8412,6 +8412,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0223-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0223-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0005-S006",
      "revision": 1,
      "role": "distractor"
@@ -8428,16 +8438,6 @@
     },
     {
      "id": "CEEC108-L2-0092-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0061-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0061-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -8653,35 +8653,35 @@
    "options": [
     {
      "key": "A",
-     "text": "成績",
-     "senseId": "CEEC108-L1-0357-S003",
-     "formId": "CEEC108-L1-0357-F01"
-    },
-    {
-     "key": "B",
      "text": "導演",
      "senseId": "CEEC108-L2-0256-S002",
      "formId": "CEEC108-L2-0256-F01"
     },
     {
-     "key": "C",
-     "text": "沙發",
-     "senseId": "CEEC108-L1-0196-S001",
-     "formId": "CEEC108-L1-0196-F01"
+     "key": "B",
+     "text": "成績",
+     "senseId": "CEEC108-L1-0357-S003",
+     "formId": "CEEC108-L1-0357-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "牙醫",
      "senseId": "CEEC108-L2-0236-S001",
      "formId": "CEEC108-L2-0236-F01"
+    },
+    {
+     "key": "D",
+     "text": "晶片",
+     "senseId": "CEEC108-L3-0145-S002",
+     "formId": "CEEC108-L3-0145-F01"
     }
    ],
    "correctAnswer": "牙醫",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "牙醫"
    ],
-   "explanation": "播放的字是 dentist(n.)，意思是「牙醫」。其他選項依序是 grade(n.)、director(n.)、couch(n.) 的字義。",
+   "explanation": "播放的字是 dentist(n.)，意思是「牙醫」。其他選項依序是 chip(n.)、grade(n.)、director(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0236-S001-LISTEN",
    "source": "derived",
@@ -8709,6 +8709,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0145-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0145-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0357-S003",
      "revision": 0,
      "role": "distractor"
@@ -8726,16 +8736,6 @@
     {
      "id": "CEEC108-L2-0256-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0196-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0196-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -9049,9 +9049,9 @@
    "options": [
     {
      "key": "A",
-     "text": "發展；開發",
-     "senseId": "CEEC108-L2-0246-S004",
-     "formId": "CEEC108-L2-0246-F02"
+     "text": "形式；種類",
+     "senseId": "CEEC108-L2-0374-S003",
+     "formId": "CEEC108-L2-0374-F01"
     },
     {
      "key": "B",
@@ -9061,23 +9061,23 @@
     },
     {
      "key": "C",
-     "text": "結尾；結束",
-     "senseId": "CEEC108-L3-0179-S002",
-     "formId": "CEEC108-L3-0179-F01"
-    },
-    {
-     "key": "D",
      "text": "顏色；色彩",
      "senseId": "CEEC108-L1-0183-S001",
      "formId": "CEEC108-L1-0183-F01"
+    },
+    {
+     "key": "D",
+     "text": "發展；開發",
+     "senseId": "CEEC108-L2-0246-S004",
+     "formId": "CEEC108-L2-0246-F02"
     }
    ],
    "correctAnswer": "發展；開發",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "發展；開發"
    ],
-   "explanation": "播放的字是 development(n.)，意思是「發展；開發」。其他選項依序是 ambition(n.)、conclusion(n.)、color(n.) 的字義。",
+   "explanation": "播放的字是 development(n.)，意思是「發展；開發」。其他選項依序是 ambition(n.)、color(n.)、form(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0246-S004-LISTEN",
    "source": "derived",
@@ -9115,22 +9115,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0179-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0179-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0183-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0183-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0374-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0374-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9148,31 +9148,31 @@
    "options": [
     {
      "key": "A",
-     "text": "對話；交流",
-     "senseId": "CEEC108-L2-0248-S001",
-     "formId": "CEEC108-L2-0248-F01"
-    },
-    {
-     "key": "B",
-     "text": "大批人群",
-     "senseId": "CEEC108-L2-0045-S002",
-     "formId": "CEEC108-L2-0045-F01"
-    },
-    {
-     "key": "C",
      "text": "一束；一串",
      "senseId": "CEEC108-L3-0112-S001",
      "formId": "CEEC108-L3-0112-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "對話；交流",
+     "senseId": "CEEC108-L2-0248-S001",
+     "formId": "CEEC108-L2-0248-F01"
+    },
+    {
+     "key": "C",
      "text": "死亡；去世",
      "senseId": "CEEC108-L1-0218-S001",
      "formId": "CEEC108-L1-0218-F01"
+    },
+    {
+     "key": "D",
+     "text": "大批人群",
+     "senseId": "CEEC108-L2-0045-S002",
+     "formId": "CEEC108-L2-0045-F01"
     }
    ],
    "correctAnswer": "對話；交流",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "對話；交流"
    ],
@@ -9346,35 +9346,35 @@
    "options": [
     {
      "key": "A",
-     "text": "水壩；堤壩",
-     "senseId": "CEEC108-L3-0213-S001",
-     "formId": "CEEC108-L3-0213-F01"
-    },
-    {
-     "key": "B",
      "text": "展示；陳列",
      "senseId": "CEEC108-L2-0264-S001",
      "formId": "CEEC108-L2-0264-F01"
     },
     {
-     "key": "C",
-     "text": "傑出人物",
-     "senseId": "CEEC108-L1-0362-S002",
-     "formId": "CEEC108-L1-0362-F01"
+     "key": "B",
+     "text": "敵人；對手",
+     "senseId": "CEEC108-L2-0308-S001",
+     "formId": "CEEC108-L2-0308-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "困難；難題",
      "senseId": "CEEC108-L2-0253-S001",
      "formId": "CEEC108-L2-0253-F01"
+    },
+    {
+     "key": "D",
+     "text": "傑出人物",
+     "senseId": "CEEC108-L1-0362-S002",
+     "formId": "CEEC108-L1-0362-F01"
     }
    ],
    "correctAnswer": "困難；難題",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "困難；難題"
    ],
-   "explanation": "播放的字是 difficulty(n.)，意思是「困難；難題」。其他選項依序是 dam(n.)、great(n.)、display(n.) 的字義。",
+   "explanation": "播放的字是 difficulty(n.)，意思是「困難；難題」。其他選項依序是 great(n.)、display(n.)、enemy(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0253-S001-LISTEN",
    "source": "derived",
@@ -9402,16 +9402,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0213-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0213-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0362-S002",
      "revision": 1,
      "role": "distractor"
@@ -9428,6 +9418,16 @@
     },
     {
      "id": "CEEC108-L2-0264-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0308-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0308-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9544,35 +9544,35 @@
    "options": [
     {
      "key": "A",
-     "text": "高爾夫球運動",
-     "senseId": "CEEC108-L3-0361-S001",
-     "formId": "CEEC108-L3-0361-F01"
+     "text": "手推車；購物車",
+     "senseId": "CEEC108-L3-0129-S001",
+     "formId": "CEEC108-L3-0129-F01"
     },
     {
      "key": "B",
-     "text": "危機；緊急關頭",
-     "senseId": "CEEC108-L2-0209-S001",
-     "formId": "CEEC108-L2-0209-F01"
-    },
-    {
-     "key": "C",
      "text": "意見分歧；爭執",
      "senseId": "CEEC108-L2-0257-S002",
      "formId": "CEEC108-L2-0257-F02"
     },
     {
+     "key": "C",
+     "text": "財富；一大筆錢",
+     "senseId": "CEEC108-L3-0338-S001",
+     "formId": "CEEC108-L3-0338-F01"
+    },
+    {
      "key": "D",
-     "text": "手推車；購物車",
-     "senseId": "CEEC108-L3-0129-S001",
-     "formId": "CEEC108-L3-0129-F01"
+     "text": "危機；緊急關頭",
+     "senseId": "CEEC108-L2-0209-S001",
+     "formId": "CEEC108-L2-0209-F01"
     }
    ],
    "correctAnswer": "意見分歧；爭執",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "意見分歧；爭執"
    ],
-   "explanation": "播放的字是 disagreement(n.)，意思是「意見分歧；爭執」。其他選項依序是 crisis(n.)、golf(n.)、cart(n.) 的字義。",
+   "explanation": "播放的字是 disagreement(n.)，意思是「意見分歧；爭執」。其他選項依序是 crisis(n.)、fortune(n.)、cart(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0257-S002-LISTEN",
    "source": "derived",
@@ -9610,12 +9610,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0361-S001",
-     "revision": 0,
+     "id": "CEEC108-L3-0338-S001",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0361-F01",
+     "id": "CEEC108-L3-0338-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -9841,21 +9841,21 @@
    "options": [
     {
      "key": "A",
-     "text": "地獄；極痛苦的經歷",
-     "senseId": "CEEC108-L3-0396-S001",
-     "formId": "CEEC108-L3-0396-F01"
-    },
-    {
-     "key": "B",
      "text": "烤肉聚會；烤肉設備",
      "senseId": "CEEC108-L2-0069-S001",
      "formId": "CEEC108-L2-0069-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "情感負擔；過往包袱",
      "senseId": "CEEC108-L3-0059-S002",
      "formId": "CEEC108-L3-0059-F01"
+    },
+    {
+     "key": "C",
+     "text": "顧問；提供建議的人",
+     "senseId": "CEEC108-L3-0013-S001",
+     "formId": "CEEC108-L3-0013-F01"
     },
     {
      "key": "D",
@@ -9869,7 +9869,7 @@
    "acceptedAnswers": [
     "發現；新發現的事物"
    ],
-   "explanation": "播放的字是 discovery(n.)，意思是「發現；新發現的事物」。其他選項依序是 hell(n.)、baggage(n.)、barbecue(n.) 的字義。",
+   "explanation": "播放的字是 discovery(n.)，意思是「發現；新發現的事物」。其他選項依序是 baggage(n.)、barbecue(n.)、adviser(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0260-S001-LISTEN",
    "source": "derived",
@@ -9897,16 +9897,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0396-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0396-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0059-S002",
      "revision": 1,
      "role": "distractor"
@@ -9923,6 +9913,16 @@
     },
     {
      "id": "CEEC108-L2-0069-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0013-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0013-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -10039,9 +10039,9 @@
    "options": [
     {
      "key": "A",
-     "text": "討論；商議",
-     "senseId": "CEEC108-L2-0262-S001",
-     "formId": "CEEC108-L2-0262-F01"
+     "text": "中心；中央",
+     "senseId": "CEEC108-L1-0153-S001",
+     "formId": "CEEC108-L1-0153-F01"
     },
     {
      "key": "B",
@@ -10051,19 +10051,19 @@
     },
     {
      "key": "C",
-     "text": "中心；中央",
-     "senseId": "CEEC108-L1-0153-S001",
-     "formId": "CEEC108-L1-0153-F01"
-    },
-    {
-     "key": "D",
      "text": "接近；來臨",
      "senseId": "CEEC108-L2-0043-S006",
      "formId": "CEEC108-L2-0043-F01"
+    },
+    {
+     "key": "D",
+     "text": "討論；商議",
+     "senseId": "CEEC108-L2-0262-S001",
+     "formId": "CEEC108-L2-0262-F01"
     }
    ],
    "correctAnswer": "討論；商議",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "討論；商議"
    ],
@@ -10138,31 +10138,31 @@
    "options": [
     {
      "key": "A",
-     "text": "樂趣",
-     "senseId": "CEEC108-L1-0337-S001",
-     "formId": "CEEC108-L1-0337-F01"
+     "text": "旅館",
+     "senseId": "CEEC108-L1-0413-S001",
+     "formId": "CEEC108-L1-0413-F01"
     },
     {
      "key": "B",
-     "text": "傻瓜",
-     "senseId": "CEEC108-L1-0321-S001",
-     "formId": "CEEC108-L1-0321-F01"
-    },
-    {
-     "key": "C",
      "text": "疾病",
      "senseId": "CEEC108-L2-0263-S001",
      "formId": "CEEC108-L2-0263-F01"
     },
     {
+     "key": "C",
+     "text": "傻瓜",
+     "senseId": "CEEC108-L1-0321-S001",
+     "formId": "CEEC108-L1-0321-F01"
+    },
+    {
      "key": "D",
-     "text": "旅館",
-     "senseId": "CEEC108-L1-0413-S001",
-     "formId": "CEEC108-L1-0413-F01"
+     "text": "樂趣",
+     "senseId": "CEEC108-L1-0337-S001",
+     "formId": "CEEC108-L1-0337-F01"
     }
    ],
    "correctAnswer": "疾病",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "疾病"
    ],
@@ -10243,25 +10243,25 @@
     },
     {
      "key": "B",
+     "text": "洞穴",
+     "senseId": "CEEC108-L3-0133-S001",
+     "formId": "CEEC108-L3-0133-F01"
+    },
+    {
+     "key": "C",
      "text": "鴿子(常象徵和平)",
      "senseId": "CEEC108-L2-0273-S001",
      "formId": "CEEC108-L2-0273-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "目標",
      "senseId": "CEEC108-L2-0400-S001",
      "formId": "CEEC108-L2-0400-F01"
-    },
-    {
-     "key": "D",
-     "text": "洞穴",
-     "senseId": "CEEC108-L3-0133-S001",
-     "formId": "CEEC108-L3-0133-F01"
     }
    ],
    "correctAnswer": "鴿子(常象徵和平)",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "鴿子(常象徵和平)"
    ],
@@ -10447,9 +10447,9 @@
     },
     {
      "key": "C",
-     "text": "鼓",
-     "senseId": "CEEC108-L1-0246-S001",
-     "formId": "CEEC108-L1-0246-F01"
+     "text": "鶴",
+     "senseId": "CEEC108-L3-0197-S002",
+     "formId": "CEEC108-L3-0197-F01"
     },
     {
      "key": "D",
@@ -10463,7 +10463,7 @@
    "acceptedAnswers": [
     "龍"
    ],
-   "explanation": "播放的字是 dragon(n.)，意思是「龍」。其他選項依序是 degree(n.)、bowl(n.)、drum(n.) 的字義。",
+   "explanation": "播放的字是 dragon(n.)，意思是「龍」。其他選項依序是 crane(n.)、degree(n.)、bowl(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0276-S001-LISTEN",
    "source": "derived",
@@ -10491,6 +10491,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0197-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0197-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0231-S001",
      "revision": 0,
      "role": "distractor"
@@ -10509,16 +10519,6 @@
      "id": "CEEC108-L1-0112-F01",
      "revision": 0,
      "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0246-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0246-F01",
-     "revision": 0,
-     "role": "distractor"
     }
    ]
   },
@@ -10534,31 +10534,31 @@
    "options": [
     {
      "key": "A",
-     "text": "嘗試",
-     "senseId": "CEEC108-L1-0353-S003",
-     "formId": "CEEC108-L1-0353-F01"
-    },
-    {
-     "key": "B",
      "text": "抽屜",
      "senseId": "CEEC108-L2-0278-S001",
      "formId": "CEEC108-L2-0278-F01"
     },
     {
-     "key": "C",
-     "text": "沙發",
-     "senseId": "CEEC108-L1-0196-S001",
-     "formId": "CEEC108-L1-0196-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "磚塊",
      "senseId": "CEEC108-L3-0098-S001",
      "formId": "CEEC108-L3-0098-F01"
+    },
+    {
+     "key": "C",
+     "text": "嘗試",
+     "senseId": "CEEC108-L1-0353-S003",
+     "formId": "CEEC108-L1-0353-F01"
+    },
+    {
+     "key": "D",
+     "text": "沙發",
+     "senseId": "CEEC108-L1-0196-S001",
+     "formId": "CEEC108-L1-0196-F01"
     }
    ],
    "correctAnswer": "抽屜",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "抽屜"
    ],
@@ -10633,15 +10633,15 @@
    "options": [
     {
      "key": "A",
-     "text": "烘乾機；吹風機",
-     "senseId": "CEEC108-L2-0281-S001",
-     "formId": "CEEC108-L2-0281-F01"
-    },
-    {
-     "key": "B",
      "text": "漫畫；諷刺漫畫",
      "senseId": "CEEC108-L2-0129-S002",
      "formId": "CEEC108-L2-0129-F01"
+    },
+    {
+     "key": "B",
+     "text": "觸感；感覺；氛圍",
+     "senseId": "CEEC108-L1-0302-S004",
+     "formId": "CEEC108-L1-0302-F01"
     },
     {
      "key": "C",
@@ -10651,13 +10651,13 @@
     },
     {
      "key": "D",
-     "text": "觸感；感覺；氛圍",
-     "senseId": "CEEC108-L1-0302-S004",
-     "formId": "CEEC108-L1-0302-F01"
+     "text": "烘乾機；吹風機",
+     "senseId": "CEEC108-L2-0281-S001",
+     "formId": "CEEC108-L2-0281-F01"
     }
    ],
    "correctAnswer": "烘乾機；吹風機",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "烘乾機；吹風機"
    ],
@@ -10831,9 +10831,9 @@
    "options": [
     {
      "key": "A",
-     "text": "溫室",
-     "senseId": "CEEC108-L3-0370-S001",
-     "formId": "CEEC108-L3-0370-F01"
+     "text": "磚塊",
+     "senseId": "CEEC108-L3-0098-S001",
+     "formId": "CEEC108-L3-0098-F01"
     },
     {
      "key": "B",
@@ -10859,7 +10859,7 @@
    "acceptedAnswers": [
     "耳環"
    ],
-   "explanation": "播放的字是 earring(n.)，意思是「耳環」。其他選項依序是 canyon(n.)、greenhouse(n.)、honey(n.) 的字義。",
+   "explanation": "播放的字是 earring(n.)，意思是「耳環」。其他選項依序是 canyon(n.)、honey(n.)、brick(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0287-S001-LISTEN",
    "source": "derived",
@@ -10897,22 +10897,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0370-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0370-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0408-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0408-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0098-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0098-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -10930,35 +10930,35 @@
    "options": [
     {
      "key": "A",
-     "text": "興奮",
-     "senseId": "CEEC108-L2-0325-S002",
-     "formId": "CEEC108-L2-0325-F02"
-    },
-    {
-     "key": "B",
      "text": "耳環(複數)",
      "senseId": "CEEC108-L2-0287-S002",
      "formId": "CEEC108-L2-0287-F02"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "清潔(一次)",
      "senseId": "CEEC108-L1-0170-S004",
      "formId": "CEEC108-L1-0170-F01"
     },
     {
+     "key": "C",
+     "text": "手帕",
+     "senseId": "CEEC108-L3-0379-S001",
+     "formId": "CEEC108-L3-0379-F01"
+    },
+    {
      "key": "D",
-     "text": "一副(紙牌)",
-     "senseId": "CEEC108-L3-0221-S002",
-     "formId": "CEEC108-L3-0221-F01"
+     "text": "興奮",
+     "senseId": "CEEC108-L2-0325-S002",
+     "formId": "CEEC108-L2-0325-F02"
     }
    ],
    "correctAnswer": "耳環(複數)",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "耳環(複數)"
    ],
-   "explanation": "播放的字是 earrings(n.)，意思是「耳環(複數)」。其他選項依序是 clean(n.)、excitement(n.)、deck(n.) 的字義。",
+   "explanation": "播放的字是 earrings(n.)，意思是「耳環(複數)」。其他選項依序是 clean(n.)、excitement(n.)、handkerchief(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0287-S002-LISTEN",
    "source": "derived",
@@ -11006,12 +11006,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0221-S002",
+     "id": "CEEC108-L3-0379-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0221-F01",
+     "id": "CEEC108-L3-0379-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -11029,21 +11029,21 @@
    "options": [
     {
      "key": "A",
-     "text": "細菌(複數)",
-     "senseId": "CEEC108-L3-0057-S001",
-     "formId": "CEEC108-L3-0057-F01"
-    },
-    {
-     "key": "B",
      "text": "地震",
      "senseId": "CEEC108-L2-0288-S001",
      "formId": "CEEC108-L2-0288-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "馬車",
      "senseId": "CEEC108-L3-0128-S001",
      "formId": "CEEC108-L3-0128-F01"
+    },
+    {
+     "key": "C",
+     "text": "細菌(複數)",
+     "senseId": "CEEC108-L3-0057-S001",
+     "formId": "CEEC108-L3-0057-F01"
     },
     {
      "key": "D",
@@ -11053,7 +11053,7 @@
     }
    ],
    "correctAnswer": "地震",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "地震"
    ],
@@ -11233,21 +11233,21 @@
     },
     {
      "key": "B",
-     "text": "袋子；包包",
-     "senseId": "CEEC108-L1-0057-S001",
-     "formId": "CEEC108-L1-0057-F01"
-    },
-    {
-     "key": "C",
      "text": "勇氣；膽量",
      "senseId": "CEEC108-L2-0202-S001",
      "formId": "CEEC108-L2-0202-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "一群；許多(非正式)",
      "senseId": "CEEC108-L3-0112-S002",
      "formId": "CEEC108-L3-0112-F01"
+    },
+    {
+     "key": "D",
+     "text": "袋子；包包",
+     "senseId": "CEEC108-L1-0057-S001",
+     "formId": "CEEC108-L1-0057-F01"
     }
    ],
    "correctAnswer": "版本；版次",
@@ -11326,35 +11326,35 @@
    "options": [
     {
      "key": "A",
-     "text": "香蕉",
-     "senseId": "CEEC108-L1-0059-S001",
-     "formId": "CEEC108-L1-0059-F01"
-    },
-    {
-     "key": "B",
      "text": "教育",
      "senseId": "CEEC108-L2-0293-S001",
      "formId": "CEEC108-L2-0293-F01"
     },
     {
-     "key": "C",
-     "text": "訂婚",
-     "senseId": "CEEC108-L3-0290-S004",
-     "formId": "CEEC108-L3-0290-F02"
+     "key": "B",
+     "text": "香蕉",
+     "senseId": "CEEC108-L1-0059-S001",
+     "formId": "CEEC108-L1-0059-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "球場",
      "senseId": "CEEC108-L2-0203-S002",
      "formId": "CEEC108-L2-0203-F01"
+    },
+    {
+     "key": "D",
+     "text": "帳單(美式餐廳)",
+     "senseId": "CEEC108-L1-0159-S005",
+     "formId": "CEEC108-L1-0159-F01"
     }
    ],
    "correctAnswer": "教育",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "教育"
    ],
-   "explanation": "播放的字是 education(n.)，意思是「教育」。其他選項依序是 banana(n.)、engagement(n.)、court(n.) 的字義。",
+   "explanation": "播放的字是 education(n.)，意思是「教育」。其他選項依序是 banana(n.)、court(n.)、check(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0293-S001-LISTEN",
    "source": "derived",
@@ -11392,22 +11392,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0290-S004",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0290-F02",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0203-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0203-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0159-S005",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0159-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -11437,23 +11437,23 @@
     },
     {
      "key": "C",
-     "text": "溝渠；水溝",
-     "senseId": "CEEC108-L3-0248-S001",
-     "formId": "CEEC108-L3-0248-F01"
-    },
-    {
-     "key": "D",
      "text": "努力；付出",
      "senseId": "CEEC108-L2-0296-S001",
      "formId": "CEEC108-L2-0296-F01"
+    },
+    {
+     "key": "D",
+     "text": "潛水；俯衝",
+     "senseId": "CEEC108-L3-0249-S001",
+     "formId": "CEEC108-L3-0249-F01"
     }
    ],
    "correctAnswer": "努力；付出",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "努力；付出"
    ],
-   "explanation": "播放的字是 effort(n.)，意思是「努力；付出」。其他選項依序是 ditch(n.)、face(n.)、college(n.) 的字義。",
+   "explanation": "播放的字是 effort(n.)，意思是「努力；付出」。其他選項依序是 dive(n.)、face(n.)、college(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0296-S001-LISTEN",
    "source": "derived",
@@ -11481,12 +11481,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0248-S001",
+     "id": "CEEC108-L3-0249-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0248-F01",
+     "id": "CEEC108-L3-0249-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -11623,9 +11623,9 @@
    "options": [
     {
      "key": "A",
-     "text": "抱怨；不滿(非正式)",
-     "senseId": "CEEC108-L1-0078-S002",
-     "formId": "CEEC108-L1-0078-F01"
+     "text": "首都；首府",
+     "senseId": "CEEC108-L2-0128-S001",
+     "formId": "CEEC108-L2-0128-F01"
     },
     {
      "key": "B",
@@ -11635,9 +11635,9 @@
     },
     {
      "key": "C",
-     "text": "首都；首府",
-     "senseId": "CEEC108-L2-0128-S001",
-     "formId": "CEEC108-L2-0128-F01"
+     "text": "抱怨；不滿(非正式)",
+     "senseId": "CEEC108-L1-0078-S002",
+     "formId": "CEEC108-L1-0078-F01"
     },
     {
      "key": "D",
@@ -11821,35 +11821,35 @@
    "options": [
     {
      "key": "A",
-     "text": "工作；就業；雇用",
-     "senseId": "CEEC108-L2-0302-S003",
-     "formId": "CEEC108-L2-0302-F02"
+     "text": "豆子；豆類種子",
+     "senseId": "CEEC108-L1-0070-S001",
+     "formId": "CEEC108-L1-0070-F01"
     },
     {
      "key": "B",
-     "text": "撞擊；撞車事故",
-     "senseId": "CEEC108-L3-0198-S001",
-     "formId": "CEEC108-L3-0198-F01"
-    },
-    {
-     "key": "C",
      "text": "店員；文書職員",
      "senseId": "CEEC108-L1-0172-S001",
      "formId": "CEEC108-L1-0172-F01"
     },
     {
+     "key": "C",
+     "text": "露臺；木製平台",
+     "senseId": "CEEC108-L3-0221-S003",
+     "formId": "CEEC108-L3-0221-F01"
+    },
+    {
      "key": "D",
-     "text": "豆子；豆類種子",
-     "senseId": "CEEC108-L1-0070-S001",
-     "formId": "CEEC108-L1-0070-F01"
+     "text": "工作；就業；雇用",
+     "senseId": "CEEC108-L2-0302-S003",
+     "formId": "CEEC108-L2-0302-F02"
     }
    ],
    "correctAnswer": "工作；就業；雇用",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "工作；就業；雇用"
    ],
-   "explanation": "播放的字是 employment(n.)，意思是「工作；就業；雇用」。其他選項依序是 bean(n.)、crash(n.)、clerk(n.) 的字義。",
+   "explanation": "播放的字是 employment(n.)，意思是「工作；就業；雇用」。其他選項依序是 deck(n.)、bean(n.)、clerk(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0302-S003-LISTEN",
    "source": "derived",
@@ -11877,22 +11877,22 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0221-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0221-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0070-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0070-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0198-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0198-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -11926,21 +11926,21 @@
     },
     {
      "key": "B",
+     "text": "石膏固定模",
+     "senseId": "CEEC108-L3-0130-S005",
+     "formId": "CEEC108-L3-0130-F01"
+    },
+    {
+     "key": "C",
      "text": "煞車；制動器",
      "senseId": "CEEC108-L3-0091-S001",
      "formId": "CEEC108-L3-0091-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "底部；最下方",
      "senseId": "CEEC108-L1-0110-S001",
      "formId": "CEEC108-L1-0110-F01"
-    },
-    {
-     "key": "D",
-     "text": "石膏固定模",
-     "senseId": "CEEC108-L3-0130-S005",
-     "formId": "CEEC108-L3-0130-F01"
     }
    ],
    "correctAnswer": "員工；受雇者",
@@ -12019,35 +12019,35 @@
    "options": [
     {
      "key": "A",
+     "text": "煙火",
+     "senseId": "CEEC108-L3-0321-S001",
+     "formId": "CEEC108-L3-0321-F01"
+    },
+    {
+     "key": "B",
      "text": "雇主",
      "senseId": "CEEC108-L2-0304-S001",
      "formId": "CEEC108-L2-0304-F01"
     },
     {
-     "key": "B",
-     "text": "國家",
-     "senseId": "CEEC108-L1-0198-S001",
-     "formId": "CEEC108-L1-0198-F01"
-    },
-    {
      "key": "C",
-     "text": "傻瓜",
-     "senseId": "CEEC108-L1-0321-S001",
-     "formId": "CEEC108-L1-0321-F01"
-    },
-    {
-     "key": "D",
      "text": "沙漠",
      "senseId": "CEEC108-L2-0243-S001",
      "formId": "CEEC108-L2-0243-F01"
+    },
+    {
+     "key": "D",
+     "text": "國家",
+     "senseId": "CEEC108-L1-0198-S001",
+     "formId": "CEEC108-L1-0198-F01"
     }
    ],
    "correctAnswer": "雇主",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "雇主"
    ],
-   "explanation": "播放的字是 employer(n.)，意思是「雇主」。其他選項依序是 desert(n.)、country(n.)、fool(n.) 的字義。",
+   "explanation": "播放的字是 employer(n.)，意思是「雇主」。其他選項依序是 desert(n.)、firework(n.)、country(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0304-S001-LISTEN",
    "source": "derived",
@@ -12085,22 +12085,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0321-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0321-F01",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0198-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0198-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0321-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0321-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -12118,21 +12118,21 @@
    "options": [
     {
      "key": "A",
-     "text": "鼓勵；支持",
-     "senseId": "CEEC108-L2-0306-S003",
-     "formId": "CEEC108-L2-0306-F02"
-    },
-    {
-     "key": "B",
-     "text": "押金；訂金",
-     "senseId": "CEEC108-L3-0229-S001",
-     "formId": "CEEC108-L3-0229-F01"
-    },
-    {
-     "key": "C",
      "text": "打鬥；爭執",
      "senseId": "CEEC108-L1-0305-S003",
      "formId": "CEEC108-L1-0305-F01"
+    },
+    {
+     "key": "B",
+     "text": "談話；對話",
+     "senseId": "CEEC108-L2-0198-S001",
+     "formId": "CEEC108-L2-0198-F01"
+    },
+    {
+     "key": "C",
+     "text": "鼓勵；支持",
+     "senseId": "CEEC108-L2-0306-S003",
+     "formId": "CEEC108-L2-0306-F02"
     },
     {
      "key": "D",
@@ -12142,11 +12142,11 @@
     }
    ],
    "correctAnswer": "鼓勵；支持",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "鼓勵；支持"
    ],
-   "explanation": "播放的字是 encouragement(n.)，意思是「鼓勵；支持」。其他選項依序是 cost(n.)、deposit(n.)、fight(n.) 的字義。",
+   "explanation": "播放的字是 encouragement(n.)，意思是「鼓勵；支持」。其他選項依序是 cost(n.)、fight(n.)、conversation(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0306-S003-LISTEN",
    "source": "derived",
@@ -12184,22 +12184,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0229-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0229-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0305-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0305-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0198-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0198-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -12322,15 +12322,15 @@
     },
     {
      "key": "B",
-     "text": "責任；責備",
-     "senseId": "CEEC108-L2-0096-S002",
-     "formId": "CEEC108-L2-0096-F01"
-    },
-    {
-     "key": "C",
      "text": "敵人；對手",
      "senseId": "CEEC108-L2-0308-S001",
      "formId": "CEEC108-L2-0308-F01"
+    },
+    {
+     "key": "C",
+     "text": "一批；一群(同時出現的人或事物)",
+     "senseId": "CEEC108-L3-0208-S003",
+     "formId": "CEEC108-L3-0208-F01"
     },
     {
      "key": "D",
@@ -12340,11 +12340,11 @@
     }
    ],
    "correctAnswer": "敵人；對手",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "敵人；對手"
    ],
-   "explanation": "播放的字是 enemy(n.)，意思是「敵人；對手」。其他選項依序是 difference(n.)、choice(n.)、blame(n.) 的字義。",
+   "explanation": "播放的字是 enemy(n.)，意思是「敵人；對手」。其他選項依序是 difference(n.)、choice(n.)、crop(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0308-S001-LISTEN",
    "source": "derived",
@@ -12392,12 +12392,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0096-S002",
-     "revision": 0,
+     "id": "CEEC108-L3-0208-S003",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0096-F01",
+     "id": "CEEC108-L3-0208-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -12712,35 +12712,35 @@
    "options": [
     {
      "key": "A",
+     "text": "生物；存在者",
+     "senseId": "CEEC108-L2-0085-S001",
+     "formId": "CEEC108-L2-0085-F01"
+    },
+    {
+     "key": "B",
      "text": "短文；論說文",
      "senseId": "CEEC108-L2-0318-S001",
      "formId": "CEEC108-L2-0318-F01"
     },
     {
-     "key": "B",
-     "text": "培養物；菌種",
-     "senseId": "CEEC108-L2-0213-S002",
-     "formId": "CEEC108-L2-0213-F01"
-    },
-    {
      "key": "C",
-     "text": "一打；十二個",
-     "senseId": "CEEC108-L1-0238-S001",
-     "formId": "CEEC108-L1-0238-F01"
+     "text": "假貨；偽造品",
+     "senseId": "CEEC108-L3-0310-S003",
+     "formId": "CEEC108-L3-0310-F01"
     },
     {
      "key": "D",
-     "text": "生物；存在者",
-     "senseId": "CEEC108-L2-0085-S001",
-     "formId": "CEEC108-L2-0085-F01"
+     "text": "一打；十二個",
+     "senseId": "CEEC108-L1-0238-S001",
+     "formId": "CEEC108-L1-0238-F01"
     }
    ],
    "correctAnswer": "短文；論說文",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "短文；論說文"
    ],
-   "explanation": "播放的字是 essay(n.)，意思是「短文；論說文」。其他選項依序是 dozen(n.)、being(n.)、culture(n.) 的字義。",
+   "explanation": "播放的字是 essay(n.)，意思是「短文；論說文」。其他選項依序是 dozen(n.)、fake(n.)、being(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0318-S001-LISTEN",
    "source": "derived",
@@ -12778,22 +12778,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0310-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0310-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0085-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0085-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0213-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0213-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -12811,31 +12811,31 @@
    "options": [
     {
      "key": "A",
-     "text": "膠水",
-     "senseId": "CEEC108-L2-0399-S001",
-     "formId": "CEEC108-L2-0399-F01"
-    },
-    {
-     "key": "B",
      "text": "前夕",
      "senseId": "CEEC108-L2-0319-S001",
      "formId": "CEEC108-L2-0319-F01"
     },
     {
-     "key": "C",
-     "text": "蝴蝶",
-     "senseId": "CEEC108-L1-0131-S001",
-     "formId": "CEEC108-L1-0131-F01"
+     "key": "B",
+     "text": "膠水",
+     "senseId": "CEEC108-L2-0399-S001",
+     "formId": "CEEC108-L2-0399-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "考量(固定用法)",
      "senseId": "CEEC108-L2-0005-S005",
      "formId": "CEEC108-L2-0005-F01"
+    },
+    {
+     "key": "D",
+     "text": "蝴蝶",
+     "senseId": "CEEC108-L1-0131-S001",
+     "formId": "CEEC108-L1-0131-F01"
     }
    ],
    "correctAnswer": "前夕",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "前夕"
    ],
@@ -13021,19 +13021,19 @@
     },
     {
      "key": "C",
-     "text": "犯罪；罪行",
-     "senseId": "CEEC108-L2-0208-S001",
-     "formId": "CEEC108-L2-0208-F01"
-    },
-    {
-     "key": "D",
      "text": "考試；檢查",
      "senseId": "CEEC108-L2-0323-S001",
      "formId": "CEEC108-L2-0323-F01"
+    },
+    {
+     "key": "D",
+     "text": "犯罪；罪行",
+     "senseId": "CEEC108-L2-0208-S001",
+     "formId": "CEEC108-L2-0208-F01"
     }
    ],
    "correctAnswer": "考試；檢查",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "考試；檢查"
    ],
@@ -13108,35 +13108,35 @@
    "options": [
     {
      "key": "A",
-     "text": "青蛙",
-     "senseId": "CEEC108-L1-0332-S001",
-     "formId": "CEEC108-L1-0332-F01"
-    },
-    {
-     "key": "B",
-     "text": "考試(簡稱)",
-     "senseId": "CEEC108-L2-0323-S002",
-     "formId": "CEEC108-L2-0323-F02"
-    },
-    {
-     "key": "C",
      "text": "女神",
      "senseId": "CEEC108-L1-0354-S002",
      "formId": "CEEC108-L1-0354-F02"
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "蛋糕",
      "senseId": "CEEC108-L1-0135-S001",
      "formId": "CEEC108-L1-0135-F01"
+    },
+    {
+     "key": "C",
+     "text": "抓取",
+     "senseId": "CEEC108-L3-0364-S002",
+     "formId": "CEEC108-L3-0364-F01"
+    },
+    {
+     "key": "D",
+     "text": "考試(簡稱)",
+     "senseId": "CEEC108-L2-0323-S002",
+     "formId": "CEEC108-L2-0323-F02"
     }
    ],
    "correctAnswer": "考試(簡稱)",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "考試(簡稱)"
    ],
-   "explanation": "播放的字是 exam(n.)，意思是「考試(簡稱)」。其他選項依序是 cake(n.)、goddess(n.)、frog(n.) 的字義。",
+   "explanation": "播放的字是 exam(n.)，意思是「考試(簡稱)」。其他選項依序是 grab(n.)、cake(n.)、goddess(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0323-S002-LISTEN",
    "source": "derived",
@@ -13164,6 +13164,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0364-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0364-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0135-S001",
      "revision": 0,
      "role": "distractor"
@@ -13180,16 +13190,6 @@
     },
     {
      "id": "CEEC108-L1-0354-F02",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0332-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0332-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -13405,35 +13405,35 @@
    "options": [
     {
      "key": "A",
-     "text": "薯條",
-     "senseId": "CEEC108-L2-0384-S001",
-     "formId": "CEEC108-L2-0384-F01"
+     "text": "案件",
+     "senseId": "CEEC108-L1-0147-S003",
+     "formId": "CEEC108-L1-0147-F01"
     },
     {
      "key": "B",
-     "text": "火焰",
-     "senseId": "CEEC108-L3-0323-S001",
-     "formId": "CEEC108-L3-0323-F01"
-    },
-    {
-     "key": "C",
      "text": "興奮",
      "senseId": "CEEC108-L2-0325-S002",
      "formId": "CEEC108-L2-0325-F02"
     },
     {
+     "key": "C",
+     "text": "抓取",
+     "senseId": "CEEC108-L3-0364-S002",
+     "formId": "CEEC108-L3-0364-F01"
+    },
+    {
      "key": "D",
-     "text": "案件",
-     "senseId": "CEEC108-L1-0147-S003",
-     "formId": "CEEC108-L1-0147-F01"
+     "text": "蚱蜢",
+     "senseId": "CEEC108-L3-0367-S001",
+     "formId": "CEEC108-L3-0367-F01"
     }
    ],
    "correctAnswer": "興奮",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "興奮"
    ],
-   "explanation": "播放的字是 excitement(n.)，意思是「興奮」。其他選項依序是 case(n.)、flame(n.)、fries(n.) 的字義。",
+   "explanation": "播放的字是 excitement(n.)，意思是「興奮」。其他選項依序是 grab(n.)、case(n.)、grasshopper(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0325-S002-LISTEN",
    "source": "derived",
@@ -13461,6 +13461,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0364-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0364-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0147-S003",
      "revision": 0,
      "role": "distractor"
@@ -13471,22 +13481,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0323-S001",
+     "id": "CEEC108-L3-0367-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0323-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0384-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0384-F01",
+     "id": "CEEC108-L3-0367-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -13603,21 +13603,21 @@
    "options": [
     {
      "key": "A",
+     "text": "品格；性格",
+     "senseId": "CEEC108-L2-0144-S002",
+     "formId": "CEEC108-L2-0144-F01"
+    },
+    {
+     "key": "B",
      "text": "水牛；野牛",
      "senseId": "CEEC108-L3-0106-S001",
      "formId": "CEEC108-L3-0106-F01"
     },
     {
-     "key": "B",
+     "key": "C",
      "text": "存在；生存",
      "senseId": "CEEC108-L2-0328-S001",
      "formId": "CEEC108-L2-0328-F01"
-    },
-    {
-     "key": "C",
-     "text": "品格；性格",
-     "senseId": "CEEC108-L2-0144-S002",
-     "formId": "CEEC108-L2-0144-F01"
     },
     {
      "key": "D",
@@ -13627,7 +13627,7 @@
     }
    ],
    "correctAnswer": "存在；生存",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "存在；生存"
    ],
@@ -13702,21 +13702,21 @@
    "options": [
     {
      "key": "A",
-     "text": "人群；群眾",
-     "senseId": "CEEC108-L2-0211-S001",
-     "formId": "CEEC108-L2-0211-F01"
-    },
-    {
-     "key": "B",
      "text": "小巷；窄巷",
      "senseId": "CEEC108-L3-0018-S001",
      "formId": "CEEC108-L3-0018-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "費用；開銷",
      "senseId": "CEEC108-L2-0330-S001",
      "formId": "CEEC108-L2-0330-F01"
+    },
+    {
+     "key": "C",
+     "text": "人群；群眾",
+     "senseId": "CEEC108-L2-0211-S001",
+     "formId": "CEEC108-L2-0211-F01"
     },
     {
      "key": "D",
@@ -13726,7 +13726,7 @@
     }
    ],
    "correctAnswer": "費用；開銷",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "費用；開銷"
    ],
@@ -13807,9 +13807,9 @@
     },
     {
      "key": "B",
-     "text": "幫助",
-     "senseId": "CEEC108-L1-0393-S002",
-     "formId": "CEEC108-L1-0393-F01"
+     "text": "馬車",
+     "senseId": "CEEC108-L3-0128-S001",
+     "formId": "CEEC108-L3-0128-F01"
     },
     {
      "key": "C",
@@ -13819,9 +13819,9 @@
     },
     {
      "key": "D",
-     "text": "馬車",
-     "senseId": "CEEC108-L3-0128-S001",
-     "formId": "CEEC108-L3-0128-F01"
+     "text": "幫助",
+     "senseId": "CEEC108-L1-0393-S002",
+     "formId": "CEEC108-L1-0393-F01"
     }
    ],
    "correctAnswer": "眉毛",
@@ -13900,21 +13900,21 @@
    "options": [
     {
      "key": "A",
-     "text": "短暫下降",
-     "senseId": "CEEC108-L3-0242-S003",
-     "formId": "CEEC108-L3-0242-F01"
-    },
-    {
-     "key": "B",
      "text": "辯論；討論",
      "senseId": "CEEC108-L2-0227-S001",
      "formId": "CEEC108-L2-0227-F01"
     },
     {
-     "key": "C",
-     "text": "舒適；安逸",
-     "senseId": "CEEC108-L3-0170-S001",
+     "key": "B",
+     "text": "安慰；慰藉",
+     "senseId": "CEEC108-L3-0170-S002",
      "formId": "CEEC108-L3-0170-F01"
+    },
+    {
+     "key": "C",
+     "text": "魔鬼；惡魔",
+     "senseId": "CEEC108-L3-0237-S001",
+     "formId": "CEEC108-L3-0237-F01"
     },
     {
      "key": "D",
@@ -13928,7 +13928,7 @@
    "acceptedAnswers": [
     "眉毛；前額"
    ],
-   "explanation": "播放的字是 brow(n.)，意思是「眉毛；前額」。其他選項依序是 debate(n.)、dip(n.)、comfort(n.) 的字義。",
+   "explanation": "播放的字是 brow(n.)，意思是「眉毛；前額」。其他選項依序是 debate(n.)、comfort(n.)、devil(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0335-S002-LISTEN",
    "source": "derived",
@@ -13966,22 +13966,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0242-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0242-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0170-S001",
+     "id": "CEEC108-L3-0170-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0170-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0237-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0237-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -14005,25 +14005,25 @@
     },
     {
      "key": "B",
-     "text": "入口",
-     "senseId": "CEEC108-L2-0312-S001",
-     "formId": "CEEC108-L2-0312-F01"
-    },
-    {
-     "key": "C",
      "text": "因素",
      "senseId": "CEEC108-L2-0336-S001",
      "formId": "CEEC108-L2-0336-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "耳環",
      "senseId": "CEEC108-L2-0287-S001",
      "formId": "CEEC108-L2-0287-F01"
+    },
+    {
+     "key": "D",
+     "text": "入口",
+     "senseId": "CEEC108-L2-0312-S001",
+     "formId": "CEEC108-L2-0312-F01"
     }
    ],
    "correctAnswer": "因素",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "因素"
    ],
@@ -14098,31 +14098,31 @@
    "options": [
     {
      "key": "A",
-     "text": "休息；暫停",
-     "senseId": "CEEC108-L1-0117-S002",
-     "formId": "CEEC108-L1-0117-F01"
-    },
-    {
-     "key": "B",
      "text": "球根；鱗莖",
      "senseId": "CEEC108-L3-0108-S002",
      "formId": "CEEC108-L3-0108-F01"
     },
     {
-     "key": "C",
-     "text": "大道；大街",
-     "senseId": "CEEC108-L3-0048-S001",
-     "formId": "CEEC108-L3-0048-F01"
+     "key": "B",
+     "text": "休息；暫停",
+     "senseId": "CEEC108-L1-0117-S002",
+     "formId": "CEEC108-L1-0117-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "失敗；失靈",
      "senseId": "CEEC108-L2-0337-S001",
      "formId": "CEEC108-L2-0337-F01"
+    },
+    {
+     "key": "D",
+     "text": "大道；大街",
+     "senseId": "CEEC108-L3-0048-S001",
+     "formId": "CEEC108-L3-0048-F01"
     }
    ],
    "correctAnswer": "失敗；失靈",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "失敗；失靈"
    ],
@@ -14296,15 +14296,15 @@
    "options": [
     {
      "key": "A",
-     "text": "命運",
-     "senseId": "CEEC108-L2-0341-S001",
-     "formId": "CEEC108-L2-0341-F01"
-    },
-    {
-     "key": "B",
      "text": "正面",
      "senseId": "CEEC108-L1-0334-S003",
      "formId": "CEEC108-L1-0334-F01"
+    },
+    {
+     "key": "B",
+     "text": "命運",
+     "senseId": "CEEC108-L2-0341-S001",
+     "formId": "CEEC108-L2-0341-F01"
     },
     {
      "key": "C",
@@ -14320,7 +14320,7 @@
     }
    ],
    "correctAnswer": "命運",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "命運"
    ],
@@ -14395,9 +14395,9 @@
    "options": [
     {
      "key": "A",
-     "text": "面積",
-     "senseId": "CEEC108-L1-0043-S002",
-     "formId": "CEEC108-L1-0043-F01"
+     "text": "雇主",
+     "senseId": "CEEC108-L2-0304-S001",
+     "formId": "CEEC108-L2-0304-F01"
     },
     {
      "key": "B",
@@ -14407,9 +14407,9 @@
     },
     {
      "key": "C",
-     "text": "雇主",
-     "senseId": "CEEC108-L2-0304-S001",
-     "formId": "CEEC108-L2-0304-F01"
+     "text": "面積",
+     "senseId": "CEEC108-L1-0043-S002",
+     "formId": "CEEC108-L1-0043-F01"
     },
     {
      "key": "D",
@@ -14494,35 +14494,35 @@
    "options": [
     {
      "key": "A",
-     "text": "輔助工具",
-     "senseId": "CEEC108-L2-0019-S002",
-     "formId": "CEEC108-L2-0019-F01"
-    },
-    {
-     "key": "B",
-     "text": "碼頭；船塢",
-     "senseId": "CEEC108-L3-0251-S001",
-     "formId": "CEEC108-L3-0251-F01"
-    },
-    {
-     "key": "C",
      "text": "服務櫃檯",
      "senseId": "CEEC108-L1-0222-S002",
      "formId": "CEEC108-L1-0222-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "輔助工具",
+     "senseId": "CEEC108-L2-0019-S002",
+     "formId": "CEEC108-L2-0019-F01"
+    },
+    {
+     "key": "C",
      "text": "感覺；情感",
      "senseId": "CEEC108-L2-0348-S001",
      "formId": "CEEC108-L2-0348-F01"
+    },
+    {
+     "key": "D",
+     "text": "黏土；陶土",
+     "senseId": "CEEC108-L3-0152-S001",
+     "formId": "CEEC108-L3-0152-F01"
     }
    ],
    "correctAnswer": "感覺；情感",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "感覺；情感"
    ],
-   "explanation": "播放的字是 feeling(n.)，意思是「感覺；情感」。其他選項依序是 aid(n.)、desk(n.)、dock(n.) 的字義。",
+   "explanation": "播放的字是 feeling(n.)，意思是「感覺；情感」。其他選項依序是 aid(n.)、desk(n.)、clay(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0348-S001-LISTEN",
    "source": "derived",
@@ -14570,12 +14570,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0251-S001",
+     "id": "CEEC108-L3-0152-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0251-F01",
+     "id": "CEEC108-L3-0152-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -14593,15 +14593,15 @@
    "options": [
     {
      "key": "A",
-     "text": "同伴；男子",
-     "senseId": "CEEC108-L2-0349-S001",
-     "formId": "CEEC108-L2-0349-F01"
+     "text": "服裝；衣著",
+     "senseId": "CEEC108-L1-0241-S002",
+     "formId": "CEEC108-L1-0241-F01"
     },
     {
      "key": "B",
-     "text": "出現；露面",
-     "senseId": "CEEC108-L2-0039-S002",
-     "formId": "CEEC108-L2-0039-F01"
+     "text": "同伴；男子",
+     "senseId": "CEEC108-L2-0349-S001",
+     "formId": "CEEC108-L2-0349-F01"
     },
     {
      "key": "C",
@@ -14611,13 +14611,13 @@
     },
     {
      "key": "D",
-     "text": "服裝；衣著",
-     "senseId": "CEEC108-L1-0241-S002",
-     "formId": "CEEC108-L1-0241-F01"
+     "text": "出現；露面",
+     "senseId": "CEEC108-L2-0039-S002",
+     "formId": "CEEC108-L2-0039-F01"
     }
    ],
    "correctAnswer": "同伴；男子",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "同伴；男子"
    ],
@@ -14692,35 +14692,35 @@
    "options": [
     {
      "key": "A",
-     "text": "發燒",
-     "senseId": "CEEC108-L2-0351-S001",
-     "formId": "CEEC108-L2-0351-F01"
+     "text": "煙火",
+     "senseId": "CEEC108-L3-0321-S001",
+     "formId": "CEEC108-L3-0321-F01"
     },
     {
      "key": "B",
+     "text": "感冒",
+     "senseId": "CEEC108-L1-0181-S003",
+     "formId": "CEEC108-L1-0181-F01"
+    },
+    {
+     "key": "C",
      "text": "黑暗",
      "senseId": "CEEC108-L1-0211-S002",
      "formId": "CEEC108-L1-0211-F01"
     },
     {
-     "key": "C",
-     "text": "逮捕",
-     "senseId": "CEEC108-L3-0035-S001",
-     "formId": "CEEC108-L3-0035-F01"
-    },
-    {
      "key": "D",
-     "text": "感冒",
-     "senseId": "CEEC108-L1-0181-S003",
-     "formId": "CEEC108-L1-0181-F01"
+     "text": "發燒",
+     "senseId": "CEEC108-L2-0351-S001",
+     "formId": "CEEC108-L2-0351-F01"
     }
    ],
    "correctAnswer": "發燒",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "發燒"
    ],
-   "explanation": "播放的字是 fever(n.)，意思是「發燒」。其他選項依序是 dark(n.)、cold(n.)、arrest(n.) 的字義。",
+   "explanation": "播放的字是 fever(n.)，意思是「發燒」。其他選項依序是 dark(n.)、cold(n.)、firework(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0351-S001-LISTEN",
    "source": "derived",
@@ -14768,13 +14768,13 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0035-S001",
+     "id": "CEEC108-L3-0321-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0035-F01",
-     "revision": 0,
+     "id": "CEEC108-L3-0321-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -14791,35 +14791,35 @@
    "options": [
     {
      "key": "A",
-     "text": "博覽會；市集",
-     "senseId": "CEEC108-L2-0338-S002",
-     "formId": "CEEC108-L2-0338-F01"
-    },
-    {
-     "key": "B",
-     "text": "車庫；修車廠",
-     "senseId": "CEEC108-L3-0353-S001",
-     "formId": "CEEC108-L3-0353-F01"
-    },
-    {
-     "key": "C",
      "text": "年長者；長老",
      "senseId": "CEEC108-L2-0297-S001",
      "formId": "CEEC108-L2-0297-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "小水珠；汗珠",
+     "senseId": "CEEC108-L3-0070-S002",
+     "formId": "CEEC108-L3-0070-F01"
+    },
+    {
+     "key": "C",
      "text": "男性消防員",
      "senseId": "CEEC108-L2-0355-S001",
      "formId": "CEEC108-L2-0355-F01"
+    },
+    {
+     "key": "D",
+     "text": "博覽會；市集",
+     "senseId": "CEEC108-L2-0338-S002",
+     "formId": "CEEC108-L2-0338-F01"
     }
    ],
    "correctAnswer": "男性消防員",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "男性消防員"
    ],
-   "explanation": "播放的字是 fireman(n.)，意思是「男性消防員」。其他選項依序是 fair(n.)、elder(n.)、garage(n.) 的字義。",
+   "explanation": "播放的字是 fireman(n.)，意思是「男性消防員」。其他選項依序是 fair(n.)、elder(n.)、bead(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0355-S001-LISTEN",
    "source": "derived",
@@ -14867,13 +14867,13 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0353-S001",
-     "revision": 0,
+     "id": "CEEC108-L3-0070-S002",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0353-F01",
-     "revision": 1,
+     "id": "CEEC108-L3-0070-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -14890,21 +14890,21 @@
    "options": [
     {
      "key": "A",
-     "text": "建築物；大樓",
-     "senseId": "CEEC108-L2-0113-S001",
-     "formId": "CEEC108-L2-0113-F01"
-    },
-    {
-     "key": "B",
-     "text": "診所；門診部",
-     "senseId": "CEEC108-L3-0155-S001",
-     "formId": "CEEC108-L3-0155-F01"
-    },
-    {
-     "key": "C",
      "text": "鮮奶油；乳脂",
      "senseId": "CEEC108-L2-0206-S001",
      "formId": "CEEC108-L2-0206-F01"
+    },
+    {
+     "key": "B",
+     "text": "夾子；迴紋針",
+     "senseId": "CEEC108-L3-0156-S001",
+     "formId": "CEEC108-L3-0156-F01"
+    },
+    {
+     "key": "C",
+     "text": "建築物；大樓",
+     "senseId": "CEEC108-L2-0113-S001",
+     "formId": "CEEC108-L2-0113-F01"
     },
     {
      "key": "D",
@@ -14918,7 +14918,7 @@
    "acceptedAnswers": [
     "女性消防員"
    ],
-   "explanation": "播放的字是 firewoman(n.)，意思是「女性消防員」。其他選項依序是 cream(n.)、clinic(n.)、building(n.) 的字義。",
+   "explanation": "播放的字是 firewoman(n.)，意思是「女性消防員」。其他選項依序是 cream(n.)、clip(n.)、building(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0355-S002-LISTEN",
    "source": "derived",
@@ -14956,12 +14956,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0155-S001",
+     "id": "CEEC108-L3-0156-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0155-F01",
+     "id": "CEEC108-L3-0156-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -14995,29 +14995,29 @@
     },
     {
      "key": "B",
-     "text": "嗜好",
-     "senseId": "CEEC108-L1-0402-S001",
-     "formId": "CEEC108-L1-0402-F01"
-    },
-    {
-     "key": "C",
      "text": "漁夫",
      "senseId": "CEEC108-L2-0357-S001",
      "formId": "CEEC108-L2-0357-F01"
     },
     {
+     "key": "C",
+     "text": "手肘",
+     "senseId": "CEEC108-L3-0277-S001",
+     "formId": "CEEC108-L3-0277-F01"
+    },
+    {
      "key": "D",
-     "text": "嬰兒",
-     "senseId": "CEEC108-L1-0054-S001",
-     "formId": "CEEC108-L1-0054-F01"
+     "text": "嗜好",
+     "senseId": "CEEC108-L1-0402-S001",
+     "formId": "CEEC108-L1-0402-F01"
     }
    ],
    "correctAnswer": "漁夫",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "漁夫"
    ],
-   "explanation": "播放的字是 fisherman(n.)，意思是「漁夫」。其他選項依序是 exam(n.)、hobby(n.)、baby(n.) 的字義。",
+   "explanation": "播放的字是 fisherman(n.)，意思是「漁夫」。其他選項依序是 exam(n.)、hobby(n.)、elbow(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0357-S001-LISTEN",
    "source": "derived",
@@ -15065,12 +15065,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0054-S001",
+     "id": "CEEC108-L3-0277-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0054-F01",
+     "id": "CEEC108-L3-0277-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -15094,29 +15094,29 @@
     },
     {
      "key": "B",
-     "text": "差距",
-     "senseId": "CEEC108-L3-0352-S002",
-     "formId": "CEEC108-L3-0352-F01"
+     "text": "園丁",
+     "senseId": "CEEC108-L2-0391-S001",
+     "formId": "CEEC108-L2-0391-F01"
     },
     {
      "key": "C",
-     "text": "旗幟",
-     "senseId": "CEEC108-L2-0360-S001",
-     "formId": "CEEC108-L2-0360-F01"
-    },
-    {
-     "key": "D",
      "text": "街區",
      "senseId": "CEEC108-L1-0097-S002",
      "formId": "CEEC108-L1-0097-F01"
+    },
+    {
+     "key": "D",
+     "text": "旗幟",
+     "senseId": "CEEC108-L2-0360-S001",
+     "formId": "CEEC108-L2-0360-F01"
     }
    ],
    "correctAnswer": "旗幟",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "旗幟"
    ],
-   "explanation": "播放的字是 flag(n.)，意思是「旗幟」。其他選項依序是 spring(n.)、gap(n.)、block(n.) 的字義。",
+   "explanation": "播放的字是 flag(n.)，意思是「旗幟」。其他選項依序是 spring(n.)、block(n.)、gardener(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0360-S001-LISTEN",
    "source": "derived",
@@ -15154,22 +15154,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0352-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0352-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0097-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0097-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0391-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0391-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -15187,21 +15187,21 @@
    "options": [
     {
      "key": "A",
-     "text": "作者；著作人",
-     "senseId": "CEEC108-L2-0055-S001",
-     "formId": "CEEC108-L2-0055-F01"
-    },
-    {
-     "key": "B",
      "text": "洋裝；連身裙",
      "senseId": "CEEC108-L1-0241-S001",
      "formId": "CEEC108-L1-0241-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "流行性感冒",
      "senseId": "CEEC108-L2-0364-S001",
      "formId": "CEEC108-L2-0364-F01"
+    },
+    {
+     "key": "C",
+     "text": "作者；著作人",
+     "senseId": "CEEC108-L2-0055-S001",
+     "formId": "CEEC108-L2-0055-F01"
     },
     {
      "key": "D",
@@ -15211,7 +15211,7 @@
     }
    ],
    "correctAnswer": "流行性感冒",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "流行性感冒"
    ],
@@ -15286,35 +15286,35 @@
    "options": [
     {
      "key": "A",
+     "text": "榮譽；尊敬",
+     "senseId": "CEEC108-L3-0409-S001",
+     "formId": "CEEC108-L3-0409-F01"
+    },
+    {
+     "key": "B",
+     "text": "魚餌；誘餌",
+     "senseId": "CEEC108-L3-0060-S001",
+     "formId": "CEEC108-L3-0060-F01"
+    },
+    {
+     "key": "C",
      "text": "影響；改變",
      "senseId": "CEEC108-L2-0252-S002",
      "formId": "CEEC108-L2-0252-F01"
     },
     {
-     "key": "B",
+     "key": "D",
      "text": "人們；民眾",
      "senseId": "CEEC108-L2-0367-S001",
      "formId": "CEEC108-L2-0367-F01"
-    },
-    {
-     "key": "C",
-     "text": "市場崩盤",
-     "senseId": "CEEC108-L3-0198-S004",
-     "formId": "CEEC108-L3-0198-F01"
-    },
-    {
-     "key": "D",
-     "text": "魚餌；誘餌",
-     "senseId": "CEEC108-L3-0060-S001",
-     "formId": "CEEC108-L3-0060-F01"
     }
    ],
    "correctAnswer": "人們；民眾",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "人們；民眾"
    ],
-   "explanation": "播放的字是 folk(n.)，意思是「人們；民眾」。其他選項依序是 difference(n.)、bait(n.)、crash(n.) 的字義。",
+   "explanation": "播放的字是 folk(n.)，意思是「人們；民眾」。其他選項依序是 difference(n.)、bait(n.)、honor(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0367-S001-LISTEN",
    "source": "derived",
@@ -15362,12 +15362,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0198-S004",
-     "revision": 1,
+     "id": "CEEC108-L3-0409-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0198-F01",
+     "id": "CEEC108-L3-0409-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -15484,15 +15484,15 @@
    "options": [
     {
      "key": "A",
-     "text": "烘乾機；吹風機",
-     "senseId": "CEEC108-L2-0281-S001",
-     "formId": "CEEC108-L2-0281-F01"
-    },
-    {
-     "key": "B",
      "text": "足球；美式足球",
      "senseId": "CEEC108-L2-0370-S001",
      "formId": "CEEC108-L2-0370-F01"
+    },
+    {
+     "key": "B",
+     "text": "童年；兒童時期",
+     "senseId": "CEEC108-L2-0153-S001",
+     "formId": "CEEC108-L2-0153-F01"
     },
     {
      "key": "C",
@@ -15502,17 +15502,17 @@
     },
     {
      "key": "D",
-     "text": "童年；兒童時期",
-     "senseId": "CEEC108-L2-0153-S001",
-     "formId": "CEEC108-L2-0153-F01"
+     "text": "出口商品；出口",
+     "senseId": "CEEC108-L3-0302-S001",
+     "formId": "CEEC108-L3-0302-F01"
     }
    ],
    "correctAnswer": "足球；美式足球",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "足球；美式足球"
    ],
-   "explanation": "播放的字是 football(n.)，意思是「足球；美式足球」。其他選項依序是 childhood(n.)、café(n.)、dryer(n.) 的字義。",
+   "explanation": "播放的字是 football(n.)，意思是「足球；美式足球」。其他選項依序是 export(n.)、childhood(n.)、café(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0370-S001-LISTEN",
    "source": "derived",
@@ -15540,6 +15540,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0302-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0302-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L2-0153-S001",
      "revision": 0,
      "role": "distractor"
@@ -15556,16 +15566,6 @@
     },
     {
      "id": "CEEC108-L2-0120-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0281-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0281-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -15589,25 +15589,25 @@
     },
     {
      "key": "B",
-     "text": "背部",
-     "senseId": "CEEC108-L1-0055-S003",
-     "formId": "CEEC108-L1-0055-F01"
-    },
-    {
-     "key": "C",
      "text": "上限",
      "senseId": "CEEC108-L2-0133-S002",
      "formId": "CEEC108-L2-0133-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "森林",
      "senseId": "CEEC108-L2-0372-S001",
      "formId": "CEEC108-L2-0372-F01"
+    },
+    {
+     "key": "D",
+     "text": "背部",
+     "senseId": "CEEC108-L1-0055-S003",
+     "formId": "CEEC108-L1-0055-F01"
     }
    ],
    "correctAnswer": "森林",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "森林"
    ],
@@ -16183,29 +16183,29 @@
     },
     {
      "key": "B",
-     "text": "皇帝",
-     "senseId": "CEEC108-L3-0287-S001",
-     "formId": "CEEC108-L3-0287-F01"
+     "text": "傷害",
+     "senseId": "CEEC108-L3-0383-S001",
+     "formId": "CEEC108-L3-0383-F01"
     },
     {
      "key": "C",
-     "text": "榮耀",
-     "senseId": "CEEC108-L3-0359-S001",
-     "formId": "CEEC108-L3-0359-F01"
-    },
-    {
-     "key": "D",
      "text": "狐狸",
      "senseId": "CEEC108-L2-0381-S001",
      "formId": "CEEC108-L2-0381-F01"
+    },
+    {
+     "key": "D",
+     "text": "訂婚",
+     "senseId": "CEEC108-L3-0290-S004",
+     "formId": "CEEC108-L3-0290-F02"
     }
    ],
    "correctAnswer": "狐狸",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "狐狸"
    ],
-   "explanation": "播放的字是 fox(n.)，意思是「狐狸」。其他選項依序是 glory(n.)、dentist(n.)、emperor(n.) 的字義。",
+   "explanation": "播放的字是 fox(n.)，意思是「狐狸」。其他選項依序是 dentist(n.)、engagement(n.)、harm(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0381-S001-LISTEN",
    "source": "derived",
@@ -16233,16 +16233,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0359-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0359-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0236-S001",
      "revision": 0,
      "role": "distractor"
@@ -16253,13 +16243,23 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0287-S001",
+     "id": "CEEC108-L3-0290-S004",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0287-F01",
+     "id": "CEEC108-L3-0290-F02",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0383-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0383-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -16276,31 +16276,31 @@
    "options": [
     {
      "key": "A",
-     "text": "自由",
-     "senseId": "CEEC108-L2-0382-S001",
-     "formId": "CEEC108-L2-0382-F01"
-    },
-    {
-     "key": "B",
      "text": "嘗試",
      "senseId": "CEEC108-L1-0353-S003",
      "formId": "CEEC108-L1-0353-F01"
     },
     {
-     "key": "C",
-     "text": "燈泡",
-     "senseId": "CEEC108-L3-0108-S001",
-     "formId": "CEEC108-L3-0108-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "麵包",
      "senseId": "CEEC108-L1-0116-S001",
      "formId": "CEEC108-L1-0116-F01"
+    },
+    {
+     "key": "C",
+     "text": "自由",
+     "senseId": "CEEC108-L2-0382-S001",
+     "formId": "CEEC108-L2-0382-F01"
+    },
+    {
+     "key": "D",
+     "text": "燈泡",
+     "senseId": "CEEC108-L3-0108-S001",
+     "formId": "CEEC108-L3-0108-F01"
     }
    ],
    "correctAnswer": "自由",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "自由"
    ],
@@ -16375,21 +16375,21 @@
    "options": [
     {
      "key": "A",
-     "text": "十年",
-     "senseId": "CEEC108-L3-0220-S001",
-     "formId": "CEEC108-L3-0220-F01"
-    },
-    {
-     "key": "B",
-     "text": "友誼",
-     "senseId": "CEEC108-L2-0383-S001",
-     "formId": "CEEC108-L2-0383-F01"
-    },
-    {
-     "key": "C",
      "text": "公克",
      "senseId": "CEEC108-L2-0409-S001",
      "formId": "CEEC108-L2-0409-F01"
+    },
+    {
+     "key": "B",
+     "text": "甲板",
+     "senseId": "CEEC108-L3-0221-S001",
+     "formId": "CEEC108-L3-0221-F01"
+    },
+    {
+     "key": "C",
+     "text": "友誼",
+     "senseId": "CEEC108-L2-0383-S001",
+     "formId": "CEEC108-L2-0383-F01"
     },
     {
      "key": "D",
@@ -16399,11 +16399,11 @@
     }
    ],
    "correctAnswer": "友誼",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "友誼"
    ],
-   "explanation": "播放的字是 friendship(n.)，意思是「友誼」。其他選項依序是 plane(n.)、gram(n.)、decade(n.) 的字義。",
+   "explanation": "播放的字是 friendship(n.)，意思是「友誼」。其他選項依序是 plane(n.)、gram(n.)、deck(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0383-S001-LISTEN",
    "source": "derived",
@@ -16451,13 +16451,13 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0220-S001",
+     "id": "CEEC108-L3-0221-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0220-F01",
-     "revision": 1,
+     "id": "CEEC108-L3-0221-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -16474,15 +16474,15 @@
    "options": [
     {
      "key": "A",
-     "text": "拳頭",
-     "senseId": "CEEC108-L3-0322-S001",
-     "formId": "CEEC108-L3-0322-F01"
-    },
-    {
-     "key": "B",
      "text": "男孩",
      "senseId": "CEEC108-L1-0114-S001",
      "formId": "CEEC108-L1-0114-F01"
+    },
+    {
+     "key": "B",
+     "text": "火焰",
+     "senseId": "CEEC108-L3-0323-S001",
+     "formId": "CEEC108-L3-0323-F01"
     },
     {
      "key": "C",
@@ -16502,7 +16502,7 @@
    "acceptedAnswers": [
     "薯條"
    ],
-   "explanation": "播放的字是 fries(n.)，意思是「薯條」。其他選項依序是 here(n.)、fist(n.)、boy(n.) 的字義。",
+   "explanation": "播放的字是 fries(n.)，意思是「薯條」。其他選項依序是 here(n.)、flame(n.)、boy(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0384-S001-LISTEN",
    "source": "derived",
@@ -16540,12 +16540,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0322-S001",
+     "id": "CEEC108-L3-0323-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0322-F01",
+     "id": "CEEC108-L3-0323-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -16573,15 +16573,15 @@
    "options": [
     {
      "key": "A",
-     "text": "菱形",
-     "senseId": "CEEC108-L2-0249-S002",
-     "formId": "CEEC108-L2-0249-F01"
+     "text": "手帕",
+     "senseId": "CEEC108-L3-0379-S001",
+     "formId": "CEEC108-L3-0379-F01"
     },
     {
      "key": "B",
-     "text": "牢房",
-     "senseId": "CEEC108-L2-0134-S002",
-     "formId": "CEEC108-L2-0134-F01"
+     "text": "菱形",
+     "senseId": "CEEC108-L2-0249-S002",
+     "formId": "CEEC108-L2-0249-F01"
     },
     {
      "key": "C",
@@ -16601,7 +16601,7 @@
    "acceptedAnswers": [
     "家具"
    ],
-   "explanation": "播放的字是 furniture(n.)，意思是「家具」。其他選項依序是 diamond(n.)、habit(n.)、cell(n.) 的字義。",
+   "explanation": "播放的字是 furniture(n.)，意思是「家具」。其他選項依序是 diamond(n.)、handkerchief(n.)、habit(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0387-S001-LISTEN",
    "source": "derived",
@@ -16639,22 +16639,22 @@
      "role": "distractor"
     },
     {
+     "id": "CEEC108-L3-0379-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0379-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0370-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0370-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0134-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0134-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -16672,21 +16672,21 @@
    "options": [
     {
      "key": "A",
-     "text": "加法",
-     "senseId": "CEEC108-L2-0009-S002",
-     "formId": "CEEC108-L2-0009-F01"
-    },
-    {
-     "key": "B",
      "text": "垃圾",
      "senseId": "CEEC108-L2-0390-S001",
      "formId": "CEEC108-L2-0390-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "進球",
      "senseId": "CEEC108-L2-0400-S002",
      "formId": "CEEC108-L2-0400-F01"
+    },
+    {
+     "key": "C",
+     "text": "加法",
+     "senseId": "CEEC108-L2-0009-S002",
+     "formId": "CEEC108-L2-0009-F01"
     },
     {
      "key": "D",
@@ -16696,7 +16696,7 @@
     }
    ],
    "correctAnswer": "垃圾",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "垃圾"
    ],
@@ -16777,21 +16777,21 @@
     },
     {
      "key": "B",
-     "text": "訂婚",
-     "senseId": "CEEC108-L3-0290-S004",
-     "formId": "CEEC108-L3-0290-F02"
-    },
-    {
-     "key": "C",
      "text": "手機",
      "senseId": "CEEC108-L1-0151-S001",
      "formId": "CEEC108-L1-0151-F01"
     },
     {
+     "key": "C",
+     "text": "汽車",
+     "senseId": "CEEC108-L3-0047-S001",
+     "formId": "CEEC108-L3-0047-F01"
+    },
+    {
      "key": "D",
-     "text": "折扣",
-     "senseId": "CEEC108-L3-0244-S001",
-     "formId": "CEEC108-L3-0244-F01"
+     "text": "年級",
+     "senseId": "CEEC108-L1-0357-S001",
+     "formId": "CEEC108-L1-0357-F01"
     }
    ],
    "correctAnswer": "園丁",
@@ -16799,7 +16799,7 @@
    "acceptedAnswers": [
     "園丁"
    ],
-   "explanation": "播放的字是 gardener(n.)，意思是「園丁」。其他選項依序是 engagement(n.)、cellphone(n.)、discount(n.) 的字義。",
+   "explanation": "播放的字是 gardener(n.)，意思是「園丁」。其他選項依序是 cellphone(n.)、automobile(n.)、grade(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0391-S001-LISTEN",
    "source": "derived",
@@ -16827,16 +16827,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0290-S004",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0290-F02",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0151-S001",
      "revision": 0,
      "role": "distractor"
@@ -16847,12 +16837,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0244-S001",
+     "id": "CEEC108-L3-0047-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0244-F01",
+     "id": "CEEC108-L3-0047-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0357-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0357-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -16876,29 +16876,29 @@
     },
     {
      "key": "B",
-     "text": "嘗試",
-     "senseId": "CEEC108-L1-0353-S003",
-     "formId": "CEEC108-L1-0353-F01"
-    },
-    {
-     "key": "C",
      "text": "大蒜",
      "senseId": "CEEC108-L2-0392-S001",
      "formId": "CEEC108-L2-0392-F01"
     },
     {
+     "key": "C",
+     "text": "嘗試",
+     "senseId": "CEEC108-L1-0353-S003",
+     "formId": "CEEC108-L1-0353-F01"
+    },
+    {
      "key": "D",
-     "text": "位元(資訊單位)",
-     "senseId": "CEEC108-L2-0094-S003",
-     "formId": "CEEC108-L2-0094-F01"
+     "text": "甜筒",
+     "senseId": "CEEC108-L3-0180-S002",
+     "formId": "CEEC108-L3-0180-F01"
     }
    ],
    "correctAnswer": "大蒜",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "大蒜"
    ],
-   "explanation": "播放的字是 garlic(n.)，意思是「大蒜」。其他選項依序是 go(n.)、clock(n.)、bit(n.) 的字義。",
+   "explanation": "播放的字是 garlic(n.)，意思是「大蒜」。其他選項依序是 cone(n.)、go(n.)、clock(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0392-S001-LISTEN",
    "source": "derived",
@@ -16926,6 +16926,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0180-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0180-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0353-S003",
      "revision": 1,
      "role": "distractor"
@@ -16942,16 +16952,6 @@
     },
     {
      "id": "CEEC108-L1-0174-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0094-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0094-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -17272,9 +17272,9 @@
     },
     {
      "key": "B",
-     "text": "農業；農耕",
-     "senseId": "CEEC108-L3-0016-S001",
-     "formId": "CEEC108-L3-0016-F01"
+     "text": "渴望；願望",
+     "senseId": "CEEC108-L3-0232-S001",
+     "formId": "CEEC108-L3-0232-F01"
     },
     {
      "key": "C",
@@ -17284,9 +17284,9 @@
     },
     {
      "key": "D",
-     "text": "影響；改變",
-     "senseId": "CEEC108-L2-0252-S002",
-     "formId": "CEEC108-L2-0252-F01"
+     "text": "農業；農耕",
+     "senseId": "CEEC108-L3-0016-S001",
+     "formId": "CEEC108-L3-0016-F01"
     }
    ],
    "correctAnswer": "紳士；先生",
@@ -17294,7 +17294,7 @@
    "acceptedAnswers": [
     "紳士；先生"
    ],
-   "explanation": "播放的字是 gentleman(n.)，意思是「紳士；先生」。其他選項依序是 agriculture(n.)、condition(n.)、difference(n.) 的字義。",
+   "explanation": "播放的字是 gentleman(n.)，意思是「紳士；先生」。其他選項依序是 desire(n.)、agriculture(n.)、condition(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0397-S001-LISTEN",
    "source": "derived",
@@ -17322,6 +17322,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0232-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0232-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L3-0016-S001",
      "revision": 0,
      "role": "distractor"
@@ -17340,16 +17350,6 @@
      "id": "CEEC108-L2-0186-F01",
      "revision": 0,
      "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0252-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0252-F01",
-     "revision": 1,
-     "role": "distractor"
     }
    ]
   },
@@ -17365,35 +17365,35 @@
    "options": [
     {
      "key": "A",
-     "text": "大腦；腦",
-     "senseId": "CEEC108-L2-0106-S001",
-     "formId": "CEEC108-L2-0106-F01"
+     "text": "畢業生",
+     "senseId": "CEEC108-L3-0365-S001",
+     "formId": "CEEC108-L3-0365-F01"
     },
     {
      "key": "B",
-     "text": "漫畫書",
-     "senseId": "CEEC108-L2-0177-S002",
-     "formId": "CEEC108-L2-0177-F01"
+     "text": "咧嘴笑",
+     "senseId": "CEEC108-L3-0371-S001",
+     "formId": "CEEC108-L3-0371-F01"
     },
     {
      "key": "C",
-     "text": "長頸鹿",
-     "senseId": "CEEC108-L2-0398-S001",
-     "formId": "CEEC108-L2-0398-F01"
+     "text": "殖民地",
+     "senseId": "CEEC108-L3-0167-S001",
+     "formId": "CEEC108-L3-0167-F01"
     },
     {
      "key": "D",
-     "text": "雞尾酒",
-     "senseId": "CEEC108-L3-0163-S001",
-     "formId": "CEEC108-L3-0163-F01"
+     "text": "長頸鹿",
+     "senseId": "CEEC108-L2-0398-S001",
+     "formId": "CEEC108-L2-0398-F01"
     }
    ],
    "correctAnswer": "長頸鹿",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "長頸鹿"
    ],
-   "explanation": "播放的字是 giraffe(n.)，意思是「長頸鹿」。其他選項依序是 comic(n.)、brain(n.)、cocktail(n.) 的字義。",
+   "explanation": "播放的字是 giraffe(n.)，意思是「長頸鹿」。其他選項依序是 graduate(n.)、colony(n.)、grin(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0398-S001-LISTEN",
    "source": "derived",
@@ -17421,32 +17421,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0177-S002",
+     "id": "CEEC108-L3-0365-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0177-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0106-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0106-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0163-S001",
+     "id": "CEEC108-L3-0365-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0163-F01",
+     "id": "CEEC108-L3-0167-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0167-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0371-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0371-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -17464,35 +17464,35 @@
    "options": [
     {
      "key": "A",
-     "text": "折扣",
-     "senseId": "CEEC108-L3-0244-S001",
-     "formId": "CEEC108-L3-0244-F01"
+     "text": "牙醫",
+     "senseId": "CEEC108-L2-0236-S001",
+     "formId": "CEEC108-L2-0236-F01"
     },
     {
      "key": "B",
-     "text": "籃子",
-     "senseId": "CEEC108-L1-0063-S001",
-     "formId": "CEEC108-L1-0063-F01"
-    },
-    {
-     "key": "C",
      "text": "玉米",
      "senseId": "CEEC108-L2-0199-S001",
      "formId": "CEEC108-L2-0199-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "山羊",
      "senseId": "CEEC108-L2-0401-S001",
      "formId": "CEEC108-L2-0401-F01"
+    },
+    {
+     "key": "D",
+     "text": "籃子",
+     "senseId": "CEEC108-L1-0063-S001",
+     "formId": "CEEC108-L1-0063-F01"
     }
    ],
    "correctAnswer": "山羊",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "山羊"
    ],
-   "explanation": "播放的字是 goat(n.)，意思是「山羊」。其他選項依序是 corn(n.)、discount(n.)、basket(n.) 的字義。",
+   "explanation": "播放的字是 goat(n.)，意思是「山羊」。其他選項依序是 corn(n.)、basket(n.)、dentist(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0401-S001-LISTEN",
    "source": "derived",
@@ -17530,22 +17530,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0244-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0244-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0063-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0063-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0236-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0236-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -17662,31 +17662,31 @@
    "options": [
     {
      "key": "A",
-     "text": "鵝",
-     "senseId": "CEEC108-L2-0404-S001",
-     "formId": "CEEC108-L2-0404-F01"
-    },
-    {
-     "key": "B",
-     "text": "分(貨幣單位)",
-     "senseId": "CEEC108-L1-0152-S001",
-     "formId": "CEEC108-L1-0152-F01"
-    },
-    {
-     "key": "C",
      "text": "雲",
      "senseId": "CEEC108-L1-0177-S001",
      "formId": "CEEC108-L1-0177-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "鵝",
+     "senseId": "CEEC108-L2-0404-S001",
+     "formId": "CEEC108-L2-0404-F01"
+    },
+    {
+     "key": "C",
      "text": "橋",
      "senseId": "CEEC108-L1-0119-S001",
      "formId": "CEEC108-L1-0119-F01"
+    },
+    {
+     "key": "D",
+     "text": "分(貨幣單位)",
+     "senseId": "CEEC108-L1-0152-S001",
+     "formId": "CEEC108-L1-0152-F01"
     }
    ],
    "correctAnswer": "鵝",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "鵝"
    ],
@@ -17860,31 +17860,31 @@
    "options": [
     {
      "key": "A",
-     "text": "梳子",
-     "senseId": "CEEC108-L2-0175-S001",
-     "formId": "CEEC108-L2-0175-F01"
-    },
-    {
-     "key": "B",
      "text": "黑暗",
      "senseId": "CEEC108-L1-0211-S002",
      "formId": "CEEC108-L1-0211-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "政府",
      "senseId": "CEEC108-L2-0406-S001",
      "formId": "CEEC108-L2-0406-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "公司",
      "senseId": "CEEC108-L2-0180-S001",
      "formId": "CEEC108-L2-0180-F01"
+    },
+    {
+     "key": "D",
+     "text": "梳子",
+     "senseId": "CEEC108-L2-0175-S001",
+     "formId": "CEEC108-L2-0175-F01"
     }
    ],
    "correctAnswer": "政府",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "政府"
    ],
@@ -18058,31 +18058,31 @@
    "options": [
     {
      "key": "A",
-     "text": "建議；忠告",
-     "senseId": "CEEC108-L2-0014-S001",
-     "formId": "CEEC108-L2-0014-F01"
-    },
-    {
-     "key": "B",
      "text": "失敗；失靈",
      "senseId": "CEEC108-L2-0337-S001",
      "formId": "CEEC108-L2-0337-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "穀物；顆粒",
      "senseId": "CEEC108-L2-0408-S001",
      "formId": "CEEC108-L2-0408-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "遞送；交貨",
      "senseId": "CEEC108-L2-0235-S001",
      "formId": "CEEC108-L2-0235-F01"
+    },
+    {
+     "key": "D",
+     "text": "建議；忠告",
+     "senseId": "CEEC108-L2-0014-S001",
+     "formId": "CEEC108-L2-0014-F01"
     }
    ],
    "correctAnswer": "穀物；顆粒",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "穀物；顆粒"
    ],
@@ -18157,9 +18157,9 @@
    "options": [
     {
      "key": "A",
-     "text": "蜂蜜",
-     "senseId": "CEEC108-L1-0408-S001",
-     "formId": "CEEC108-L1-0408-F01"
+     "text": "銀行",
+     "senseId": "CEEC108-L1-0061-S001",
+     "formId": "CEEC108-L1-0061-F01"
     },
     {
      "key": "B",
@@ -18169,15 +18169,15 @@
     },
     {
      "key": "C",
-     "text": "銀行",
-     "senseId": "CEEC108-L1-0061-S001",
-     "formId": "CEEC108-L1-0061-F01"
-    },
-    {
-     "key": "D",
      "text": "鈕扣",
      "senseId": "CEEC108-L1-0132-S001",
      "formId": "CEEC108-L1-0132-F01"
+    },
+    {
+     "key": "D",
+     "text": "蜂蜜",
+     "senseId": "CEEC108-L1-0408-S001",
+     "formId": "CEEC108-L1-0408-F01"
     }
    ],
    "correctAnswer": "公克",
@@ -18361,29 +18361,29 @@
     },
     {
      "key": "B",
-     "text": "園丁",
-     "senseId": "CEEC108-L2-0391-S001",
-     "formId": "CEEC108-L2-0391-F01"
+     "text": "小丑",
+     "senseId": "CEEC108-L3-0159-S001",
+     "formId": "CEEC108-L3-0159-F01"
     },
     {
      "key": "C",
-     "text": "河岸",
-     "senseId": "CEEC108-L1-0061-S002",
-     "formId": "CEEC108-L1-0061-F01"
-    },
-    {
-     "key": "D",
      "text": "葡萄",
      "senseId": "CEEC108-L2-0411-S001",
      "formId": "CEEC108-L2-0411-F01"
+    },
+    {
+     "key": "D",
+     "text": "園丁",
+     "senseId": "CEEC108-L2-0391-S001",
+     "formId": "CEEC108-L2-0391-F01"
     }
    ],
    "correctAnswer": "葡萄",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "葡萄"
    ],
-   "explanation": "播放的字是 grape(n.)，意思是「葡萄」。其他選項依序是 air(n.)、gardener(n.)、bank(n.) 的字義。",
+   "explanation": "播放的字是 grape(n.)，意思是「葡萄」。其他選項依序是 air(n.)、gardener(n.)、clown(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0411-S001-LISTEN",
    "source": "derived",
@@ -18431,12 +18431,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0061-S002",
-     "revision": 2,
+     "id": "CEEC108-L3-0159-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0061-F01",
+     "id": "CEEC108-L3-0159-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -18553,35 +18553,35 @@
    "options": [
     {
      "key": "A",
-     "text": "成長；增長",
-     "senseId": "CEEC108-L2-0413-S001",
-     "formId": "CEEC108-L2-0413-F01"
+     "text": "基金；資金",
+     "senseId": "CEEC108-L3-0347-S001",
+     "formId": "CEEC108-L3-0347-F01"
     },
     {
      "key": "B",
-     "text": "實驗；試驗",
-     "senseId": "CEEC108-L3-0299-S001",
-     "formId": "CEEC108-L3-0299-F01"
-    },
-    {
-     "key": "C",
      "text": "節慶；慶典",
      "senseId": "CEEC108-L1-0303-S001",
      "formId": "CEEC108-L1-0303-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "農業；農耕",
      "senseId": "CEEC108-L3-0016-S001",
      "formId": "CEEC108-L3-0016-F01"
+    },
+    {
+     "key": "D",
+     "text": "成長；增長",
+     "senseId": "CEEC108-L2-0413-S001",
+     "formId": "CEEC108-L2-0413-F01"
     }
    ],
    "correctAnswer": "成長；增長",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "成長；增長"
    ],
-   "explanation": "播放的字是 growth(n.)，意思是「成長；增長」。其他選項依序是 agriculture(n.)、experiment(n.)、festival(n.) 的字義。",
+   "explanation": "播放的字是 growth(n.)，意思是「成長；增長」。其他選項依序是 agriculture(n.)、fund(n.)、festival(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0413-S001-LISTEN",
    "source": "derived",
@@ -18619,12 +18619,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0299-S001",
+     "id": "CEEC108-L3-0347-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0299-F01",
+     "id": "CEEC108-L3-0347-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -18652,9 +18652,9 @@
    "options": [
     {
      "key": "A",
-     "text": "外遇；婚外情",
-     "senseId": "CEEC108-L2-0015-S002",
-     "formId": "CEEC108-L2-0015-F01"
+     "text": "刻度盤；旋鈕",
+     "senseId": "CEEC108-L2-0247-S001",
+     "formId": "CEEC108-L2-0247-F01"
     },
     {
      "key": "B",
@@ -18664,15 +18664,15 @@
     },
     {
      "key": "C",
-     "text": "熱可可飲料",
-     "senseId": "CEEC108-L2-0171-S002",
-     "formId": "CEEC108-L2-0171-F01"
+     "text": "外遇；婚外情",
+     "senseId": "CEEC108-L2-0015-S002",
+     "formId": "CEEC108-L2-0015-F01"
     },
     {
      "key": "D",
-     "text": "刻度盤；旋鈕",
-     "senseId": "CEEC108-L2-0247-S001",
-     "formId": "CEEC108-L2-0247-F01"
+     "text": "熱可可飲料",
+     "senseId": "CEEC108-L2-0171-S002",
+     "formId": "CEEC108-L2-0171-F01"
     }
    ],
    "correctAnswer": "芭樂；番石榴",
