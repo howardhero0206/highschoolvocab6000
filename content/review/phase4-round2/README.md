@@ -6,6 +6,6 @@
   - 熟字僻義：194 筆候選逐一判定，確認 167、否決 27 (`rare_sense_review_record.json`)。否決者沿用第一輪格式 isRareSense=false、rareSenseStatus=rejected，字義保留。
   - 音標：32 個詞形更正 (`pronunciation_check_record.json`)。
   - 其他修訂 23 項：例句 5、搭配詞 10、中文字義 1、字義群組 1、重複文法說明 2、語域標籤 2、重複衍生字 2。
-- 暫緩：教材 0 筆。建議暫緩命題 5 個字義 (`assessment_holds_proposed.json`，待 Howard 確認，工具未強制)。
+- 暫緩：教材 0 筆。暫不開放出題 5 個字義 (`assessment_holds.json`，Howard 2026-12-13 確認；保留在教材字庫，工具未強制)。
 - 題庫：本輪未新增 Authored 題；Derived 候選題依既有規則重建，授權範圍不變 (只 4 題配對)。
 - 驗證警告 3 筆 (same-meaning-no-group：chat、cough、caution 的名詞／動詞字義中文相同)，因詞性不同維持分開。
