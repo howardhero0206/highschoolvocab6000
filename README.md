@@ -21,7 +21,8 @@ A free, personalized English vocabulary learning platform based on the CEEC Leve
 | `schema/` | 教材及題庫 JSON Schema (規格 1.0.1) 與範例 |
 | `tools/` | 驗證、核准、建置及離線清單工具 |
 | `tests/` | 靜態檢查、單元測試、端對端測試 |
-| `docs/` | 匯入規格、學生使用指南、儲存及 PWA 說明 |
+| `docs/` | 匯入規格、學生使用指南、儲存及 PWA 說明、發布 (DEPLOY.md) |
+| `.github/workflows/pages.yml` | GitHub Pages 發布：只部署白名單檔案，只在 main 部署 |
 
 ## 常用指令
 
@@ -29,6 +30,7 @@ A free, personalized English vocabulary learning platform based on the CEEC Leve
 python3 tools/validate_content.py content <教材檔> --out <報告資料夾>
 python3 tools/approve_batch.py <教材檔> --by "Howard Chang" --all     # 只有 Howard
 python3 tools/build_data.py && node tools/build_offline.mjs
+node tools/build_site.mjs --out _site          # 建立並驗證部署產物 (GitHub Actions 同樣執行)
 
 node tests/check-ui-text.mjs && node tests/check-isolation.mjs
 node --test tests/unit/*.test.mjs

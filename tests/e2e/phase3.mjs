@@ -13,7 +13,7 @@
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execSync } from 'node:child_process';
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,9 +30,19 @@ const results = [];
 const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info: String(info) }); console.log(`${cond ? '✓' : '✗'} ${name}${info !== '' ? ' — ' + info : ''}`); };
 const sha = b => createHash('sha256').update(b).digest('hex');
 
+const SITE = args.site ? resolve(args.site) : null; // 部署產物測試：「目前版本」改用 tools/build_site.mjs 的輸出
 function copySite(dst) {
   mkdirSync(dst, { recursive: true });
+  if (SITE) { cpSync(SITE, dst, { recursive: true }); return; }
   execSync(`tar -C "${ROOT}" --exclude=.git --exclude=content --exclude=tests --exclude=node_modules -cf - . | tar -C "${dst}" -xf -`);
+}
+/* 在網站副本重建 sw.js 清單；部署產物沒有 tools/，暫時放入 build_offline.mjs 後移除 */
+function rebuildOffline(site) {
+  const tool = join(site, 'tools', 'build_offline.mjs');
+  const temp = !existsSync(tool);
+  if (temp) { mkdirSync(join(site, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools', 'build_offline.mjs'), tool); }
+  execSync(`node "${tool}"`, { stdio: 'ignore' });
+  if (temp) rmSync(join(site, 'tools'), { recursive: true, force: true });
 }
 /* 改動一個級別檔案 (內容相同、排版不同 → 雜湊不同) 並同步 manifest，產生「新版」網站 */
 function bumpLevelFile(site, rel) {
@@ -46,7 +56,7 @@ function bumpLevelFile(site, rel) {
   f.sha256 = sha(buf); f.bytes = buf.length;
   writeFileSync(mp, JSON.stringify(mf));
   writeFileSync(join(site, 'css', 'app.css'), readFileSync(join(site, 'css', 'app.css'), 'utf8') + '\n/* e2e phase3 next */\n');
-  execSync(`node "${join(site, 'tools', 'build_offline.mjs')}"`, { stdio: 'ignore' });
+  rebuildOffline(site);
 }
 function prepare() {
   rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP, { recursive: true });

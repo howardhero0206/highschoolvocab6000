@@ -29,7 +29,10 @@ const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info 
 function prepare() {
   rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP, { recursive: true });
   const skip = new Set(['.git', 'node_modules', 'content', 'tests', 'docs', 'schema']);
-  const copySite = dst => { cpSync(ROOT, dst, { recursive: true, filter: s => !skip.has(s.slice(ROOT.length + 1).split('/')[0]) || s === ROOT }); mkdirSync(join(dst, 'tests'), { recursive: true }); };
+  // --site：本站改用部署產物 (tools/build_site.mjs 的輸出)，另放入 build_offline.mjs 以便換成模擬字庫後重建清單
+  const copySite = args.site
+    ? dst => { cpSync(resolve(args.site), dst, { recursive: true }); mkdirSync(join(dst, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools', 'build_offline.mjs'), join(dst, 'tools', 'build_offline.mjs')); mkdirSync(join(dst, 'tests'), { recursive: true }); }
+    : dst => { cpSync(ROOT, dst, { recursive: true, filter: s => !skip.has(s.slice(ROOT.length + 1).split('/')[0]) || s === ROOT }); mkdirSync(join(dst, 'tests'), { recursive: true }); };
   for (const v of ['a', 'b']) {
     const d = join(TMP, 'v6k-' + v); copySite(d);
     rmSync(join(d, 'data', 'levels'), { recursive: true, force: true });
