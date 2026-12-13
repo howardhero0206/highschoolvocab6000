@@ -284,6 +284,7 @@ async function boot() {
   });
 
   await store.init();
+  bootMark('store');
   renderSaveStatus();
   store.subscribe(evt => {
     renderSaveStatus(evt);
@@ -292,6 +293,7 @@ async function boot() {
 
   try {
     await loadData();
+    bootMark('data');
   } catch (err) {
     console.error(err);
     currentKey = 'home';
@@ -305,24 +307,32 @@ async function boot() {
   try {
     await srsSession.load();
     await srs.init(getData());
+    bootMark('srs');
   } catch (err) {
     console.error('[srs] init failed', err);
   }
   srs.subscribe(evt => { if (evt.type !== 'rate' && evt.type !== 'undo') renderNav(); else renderNavSoon(); });
   /* Phase 5：自我測驗紀錄(測驗歷史、作答結果、錯題本)；失敗時不影響其他功能 */
   try { await qstore.init(); } catch (err) { console.error('[quiz] init failed', err); }
+  bootMark('quiz');
   /* Phase 6：學習計畫(只讀取既有紀錄計算進度；計畫資料存在 studyPlans 與 meta planDay:*)；失敗時不影響其他功能 */
   try { await planner.init(getData()); } catch (err) { console.error('[planner] init failed', err); }
+  bootMark('planner');
   /* Phase 7：學習分析(由既有紀錄即時計算；只另外記錄每日熟悉度快照 meta analyticsDay:*)；失敗時不影響其他功能 */
   try { await analytics.init(getData()); } catch (err) { console.error('[analytics] init failed', err); }
+  bootMark('analytics');
   /* Phase 8：個人單字本、筆記、標籤(IndexedDB wordLists＋meta；失敗時不影響其他功能)與智慧單字本 */
   try { await mine.init(getData()); } catch (err) { console.error('[mine] init failed', err); }
   try { smart.init(getData()); } catch (err) { console.error('[smart] init failed', err); }
+  bootMark('mine');
   window.addEventListener('hashchange', mount);
   mount();
+  bootMark('mount');
   window.__v6kBooted = true;
   pwa.afterBoot();
 }
+/* Phase 3.3：開機各階段效能標記 (只寫入本頁 performance timeline) */
+function bootMark(n) { try { performance.mark('v6k-boot-' + n); } catch (e) { /* noop */ } }
 let navTimer = null;
 function renderNavSoon() { clearTimeout(navTimer); navTimer = setTimeout(renderNav, 400); }
 

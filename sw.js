@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.2.0';
-const BUILD = 'e762de42cd4c';
+const BUILD = '6fec3ad856c9';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -51,7 +51,7 @@ const CORE = [
   ["js/analytics/range.js","a3d2d625f185a06a5e4ab236c169704969dbff4b696d4caf37a3d30417520ca8",5123],
   ["js/analytics/report.js","e46742a80bd17eaef915f819cc038a20eb2b9838e7cbff2cd5680d80f4a5ea6f",11686],
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
-  ["js/app.js","da9bbdbd330c40b5166a7d38fee2351bd654b49aeba3c7d4668b10635321f499",17699],
+  ["js/app.js","1f0cb6fc52065fd7d33ca424cc5830d5190771c970c7de8814545b67bf59a4d7",18050],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
   ["js/data.js","8ff7520e0c188ea21c47d5f987f76e0140c0b2c3a9fe31cb6d776b5079adbaf6",17513],
   ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
@@ -92,7 +92,7 @@ const CORE = [
   ["js/quiz/lang.js","b9fd1e38053e574d601fde55d7f1377c63efd8c244e39c5152e528cee8cb9934",10144],
   ["js/quiz/notebook.js","c3ef7d5357f838c64f6695b81d682b8e0c0b7458bb9de4931684f697e6e4bf0f",10036],
   ["js/quiz/qsettings.js","fb6c2acca6cd15c3d1875c3b6a6eec17aea04e1a017c4afaa01502c8ff0ddb0a",3465],
-  ["js/quiz/qstore.js","f27b2a6df22eb39e792bd8c33f908c257e765f6862a133d46282c47b3d439dc6",25086],
+  ["js/quiz/qstore.js","116ffe8c1ab8ec8d444e8fe781af0189075111740622a56fde73e239cf074438",28916],
   ["js/quiz/qview.js","efcbccb8bdca352aab6989c5961cd46342577b300e8705bd9f4092d5a3f2da5d",6264],
   ["js/quiz/render.js","3631d9dfa23313c3ffbcbeed1f6cf3694d556ed597cafceb8da26b3ff0439dbc",12615],
   ["js/quiz/results.js","50cb4184b1e6c34fe7390b79cdfedfd693d16eb24eb6476e4889e6a672ab930e",16871],
@@ -292,7 +292,7 @@ async function install() {
     if (created) await caches.delete(CACHE);
     throw new Error(`install-failed: level update ${badMust.length} file(s): ${badMust.slice(0, 3).map(b => b.err && b.err.message).join('; ')}`);
   }
-  for (const lv of marked) await setMark(cache, lv, marked.get(lv));
+  for (const [lv, info] of marked) await setMark(cache, lv, info);
   /* 其他分級檔案(第一次使用時自動快取的)：之前已有的才更新；雜湊相同直接沿用；失敗不影響安裝 (之後需要時再從網路取得) */
   await pool(extra.filter(([, it]) => !marked.has(it.lv)), 3, async ([url, it]) => {
     if (await cache.match(url)) return;

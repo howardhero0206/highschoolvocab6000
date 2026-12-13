@@ -175,10 +175,26 @@ async function seedRecords(p, kind) {
     const p = await newPage(browser);
     await p.goto(BASE); await booted(p);
     await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller || false, null, { timeout: 90000 }).catch(() => out.notes.push('Service Worker 未在 90 秒內控制頁面'));
-    if (RECORDS !== 'none') { const r = await seedRecords(p, RECORDS); put('records.seed', r); await p.reload(); await booted(p); }
+    if (RECORDS !== 'none') {
+      const r = await seedRecords(p, RECORDS); put('records.seed', r);
+      await p.reload(); await booted(p);
+      const t = Date.now(); await p.reload(); await booted(p); put('warmBoot.firstAfterImport.ms', Date.now() - t);   // 讀取快取尚未建立 (逐筆讀取)
+      await p.waitForTimeout(12000);   // 讓背景重建作答結果讀取快取 (4 秒後於閒置時寫入)
+    }
     const tBootRec = [];
     for (let i = 0; i < Math.min(3, RUNS); i++) { const t = Date.now(); await p.reload(); await booted(p); tBootRec.push(Date.now() - t); }
     put('warmBoot.withRecords.ms', stats(tBootRec));
+    put('warmBoot.phases.ms', await p.evaluate(() => { const ms = performance.getEntriesByType('mark').filter(m => m.name.startsWith('v6k-boot-')); let prev = 0; const o = {}; ms.forEach(m => { o[m.name.slice(9)] = Math.round(m.startTime - prev); prev = m.startTime; }); return o; }));
+    if (want('diag')) put('diag.idbRead', await p.evaluate(async M => {
+      const S = await import(M + 'store.js'); const db = S.getDB(); const o = {};
+      for (const name of [...db.objectStoreNames]) {
+        const t0 = performance.now();
+        const all = await new Promise((res, rej) => { const r = db.transaction(name, 'readonly').objectStore(name).getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+        o[name] = { n: all.length, getAllMs: Math.round(performance.now() - t0) };
+      }
+      const Q = await import(M + 'quiz/qstore.js'); const t1 = performance.now(); await Q.init(); o.qstoreInitMs = Math.round(performance.now() - t1);
+      return o;
+    }, M));
     put('heap.afterBoot', await heap(p));
 
     const words = await p.evaluate(async M => {

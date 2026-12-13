@@ -117,14 +117,70 @@ async function metaPut(key, value) {
   t.objectStore('meta').put({ key, value, updatedAt: Date.now() });
   await txDone(t);
 }
+/* ---- Phase 3.2：作答結果讀取快取 (可重建；正式資料仍是 quizResults 每筆一個紀錄) ----
+   作答結果很多時 (例如 10 萬筆)，IndexedDB 逐筆讀取要數秒。快取把全部結果壓成一個字串存在 meta，開機只讀一筆。
+   - 任何寫入 quizResults 的交易都會同時刪除快取，快取的筆數也必須等於 quizResults 目前筆數，否則改為逐筆讀取並重建。
+   - 只在記憶體內容確定與資料庫一致時重建 (逐筆讀取或本頁寫入成功之後；寫入失敗後停用到下次逐筆讀取)。
+   - 快取寫入失敗 (例如容量不足) 不影響任何學習紀錄；備份、匯出、錯題本仍以正式紀錄為準。 */
+const META_RCACHE = 'quizResultsCache';
+const RCACHE_VERSION = 1;
+const RCACHE_MIN = 2000;
+const RFIELDS = ['resultId', 'at', 'attemptId', 'qIndex', 'pair', 'questionId', 'type', 'senseId', 'entryId', 'outcome', 'answer', 'correctAnswer', 'chosenSenseId', 'verdict', 'autoReason', 'mode', 'quizMode', 'elapsedMs', 'source'];
+let memTrusted = false;
+let cacheTimer = null;
+export function packResults(list) { return JSON.stringify(list.map(r => RFIELDS.map(k => (r[k] === undefined ? null : r[k])))); }
+export function unpackResults(json) {
+  return JSON.parse(json).map(a => ({
+    resultId: a[0], v: RESULT_VERSION, at: a[1], attemptId: a[2], qIndex: a[3], pair: a[4], questionId: a[5], type: a[6],
+    senseId: a[7], entryId: a[8], correct: a[9] === 'correct', outcome: a[9],
+    answer: a[10], correctAnswer: a[11], chosenSenseId: a[12], verdict: a[13], autoReason: a[14],
+    mode: a[15], quizMode: a[16], elapsedMs: a[17], source: a[18],
+  }));
+}
+function scheduleCache() {
+  if (!memTrusted || results.size < RCACHE_MIN || !db()) return;
+  clearTimeout(cacheTimer);
+  cacheTimer = setTimeout(() => {
+    const run = () => writeCache().catch(() => { /* 只是快取 */ });
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 10000 }); else run();
+  }, 4000);
+}
+async function writeCache() {
+  const d = db();
+  if (!d || !memTrusted || results.size < RCACHE_MIN) return;
+  const list = [...results.values()];
+  const json = packResults(list);
+  await new Promise((resolve, reject) => {
+    const t = d.transaction([RESULT_STORE, 'meta'], 'readwrite');
+    const c = t.objectStore(RESULT_STORE).count();
+    c.onsuccess = () => {
+      if (c.result !== list.length || !memTrusted) return;     // 其他分頁剛寫入：不寫快取，下次開機逐筆讀取
+      t.objectStore('meta').put({ key: META_RCACHE, value: { v: RCACHE_VERSION, count: list.length, savedAt: Date.now(), json }, updatedAt: Date.now() });
+    };
+    t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); t.onabort = () => reject(t.error || new Error('aborted'));
+  });
+}
+export function resultsCacheInfo() { return { trusted: memTrusted, min: RCACHE_MIN, version: RCACHE_VERSION }; }
 async function loadIDB() {
   const d = db();
   const t = d.transaction([RESULT_STORE, 'meta'], 'readonly');
-  const rs = await req2p(t.objectStore(RESULT_STORE).getAll());
   const metas = await req2p(t.objectStore('meta').getAll());
-  (rs || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r)); sortedResults = null;
+  const count = await req2p(t.objectStore(RESULT_STORE).count());
+  const cm = (metas || []).find(m => m && m.key === META_RCACHE);
+  const cv = cm && cm.value;
+  let fromCache = false;
+  if (cv && cv.v === RCACHE_VERSION && cv.count === count && typeof cv.json === 'string') {
+    try { const list = unpackResults(cv.json); if (list.length === count) { list.forEach(r => results.set(r.resultId, r)); fromCache = true; } } catch (e) { results.clear(); }
+  }
+  if (!fromCache) {
+    const rs = await req2p(t.objectStore(RESULT_STORE).getAll());
+    (rs || []).map(cleanResult).filter(Boolean).forEach(r => results.set(r.resultId, r));
+  }
+  sortedResults = null;
+  memTrusted = true;
+  if (!fromCache) scheduleCache();
   (metas || []).forEach(m => {
-    if (!m || typeof m.key !== 'string') return;
+    if (!m || typeof m.key !== 'string' || m.key === META_RCACHE) return;
     if (m.key.startsWith(ATTEMPT_PREFIX)) { const a = cleanAttempt(m.value); if (a) attempts.set(a.attemptId, a); }
     else if (m.key === META_NOTES && m.value && typeof m.value === 'object') notes = m.value;
     else if (m.key === META_LISTS && Array.isArray(m.value)) lists = m.value;
@@ -186,6 +242,7 @@ async function writeAll() {
   const d = db(); if (!d) { saveLS(); return; }
   const t = d.transaction([RESULT_STORE, 'meta'], 'readwrite');
   const rs = t.objectStore(RESULT_STORE), ms = t.objectStore('meta');
+  ms.delete(META_RCACHE);
   results.forEach(r => rs.put(r));
   attempts.forEach(a => ms.put({ key: ATTEMPT_PREFIX + a.attemptId, value: a, updatedAt: Date.now() }));
   ms.put({ key: META_NOTES, value: notes, updatedAt: Date.now() });
@@ -193,7 +250,8 @@ async function writeAll() {
   ms.put({ key: META_BANKS, value: banks, updatedAt: Date.now() });
   ms.put({ key: META_REVIEWS, value: reviews, updatedAt: Date.now() });
   ms.put({ key: META_REPORTS, value: reports, updatedAt: Date.now() });
-  await txDone(t);
+  try { await txDone(t); } catch (e) { memTrusted = false; throw e; }
+  scheduleCache();
 }
 
 /* ------------------------------ 讀取 ------------------------------ */
@@ -237,6 +295,7 @@ export async function submitAttempt(attempt, resultList) {
           const cur = g.result && g.result.value;
           if (cur && cur.status === 'submitted') { aborted = true; t.abort(); return; }
           ms.put({ key: ATTEMPT_PREFIX + a.attemptId, value: a, updatedAt: Date.now() });
+          ms.delete(META_RCACHE);
           rs.forEach(r => rstore.put(r));
           const dg = ms.get(META_DRAFT);
           dg.onsuccess = () => { const dv = dg.result && dg.result.value; if (dv && dv.attemptId === a.attemptId) ms.delete(META_DRAFT); };
@@ -248,6 +307,7 @@ export async function submitAttempt(attempt, resultList) {
     } catch (e) {
       if (e && e.code === 'already-submitted') { await reload('submit'); return { ok: false, reason: 'already-submitted', attempt: attempts.get(a.attemptId) || null }; }
       console.error('[quiz] submit failed', e);
+      memTrusted = false;
       if (!getStatus().ls) return { ok: false, reason: 'storage' };
     }
   }
@@ -256,6 +316,7 @@ export async function submitAttempt(attempt, resultList) {
   saveLS();
   const dr = peekDraft();
   if (dr && dr.attemptId === a.attemptId) clearDraftLS();
+  scheduleCache();
   notify({ type: 'submit', attemptId: a.attemptId });
   broadcast('submit');
   return { ok: true, attempt: a, results: rs.length };
@@ -269,10 +330,12 @@ export async function deleteAttempt(id) {
   if (d) {
     const t = d.transaction([RESULT_STORE, 'meta'], 'readwrite');
     t.objectStore('meta').delete(ATTEMPT_PREFIX + id);
+    t.objectStore('meta').delete(META_RCACHE);
     rids.forEach(r => t.objectStore(RESULT_STORE).delete(r));
-    await txDone(t);
+    try { await txDone(t); } catch (e) { memTrusted = false; throw e; }
   }
   attempts.delete(id); rids.forEach(r => results.delete(r)); sortedResults = null;
+  scheduleCache();
   saveLS();
   notify({ type: 'delete', attemptId: id }); broadcast('delete');
   return rids.length;
@@ -440,7 +503,7 @@ export async function applyQuizImport(p, mode) {
     t.objectStore(RESULT_STORE).clear();
     const ms = t.objectStore('meta');
     const keys = await req2p(ms.getAllKeys());
-    (keys || []).forEach(k => { if (typeof k === 'string' && (k.startsWith(ATTEMPT_PREFIX) || k === META_DRAFT)) ms.delete(k); });
+    (keys || []).forEach(k => { if (typeof k === 'string' && (k.startsWith(ATTEMPT_PREFIX) || k === META_DRAFT || k === META_RCACHE)) ms.delete(k); });
     await txDone(t);
     clearDraftLS();
   }
@@ -460,9 +523,9 @@ export async function clearAll() {
       t.objectStore(RESULT_STORE).clear();
       const ms = t.objectStore('meta');
       const keys = await req2p(ms.getAllKeys());
-      (keys || []).forEach(k => { if (typeof k === 'string' && (k.startsWith(ATTEMPT_PREFIX) || [META_DRAFT, META_NOTES, META_LISTS, META_REPORTS].includes(k))) ms.delete(k); });
+      (keys || []).forEach(k => { if (typeof k === 'string' && (k.startsWith(ATTEMPT_PREFIX) || [META_DRAFT, META_NOTES, META_LISTS, META_REPORTS, META_RCACHE].includes(k))) ms.delete(k); });
       await txDone(t);
-    } catch (e) { console.error(e); }
+    } catch (e) { console.error(e); memTrusted = false; }
   }
   clearDraftLS();
   try { localStorage.removeItem(LS_DATA); } catch (e) { /* noop */ }
