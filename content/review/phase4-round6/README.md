@@ -9,7 +9,7 @@
   - 內容修訂：搭配詞 35 個字義、例句 12、中文字義 11、可數性 2、同義字 1 (narrow 移除 slim)、用法說明 1、易混淆字補官方 ID 3 (mine、laboratory/lab、medium)。
   - 多義字補強新增 4 個字義 (revision 0，author Claude)：or conj.「否則」(L1-0611-S002)、manner n.「禮貌 (manners)」(L2-0524-S002)、particular adj.「挑剔的」(L2-0614-S002，熟字僻義)、mount n.「山 (山名)」(L5-0554-S005)。
   - 字義原為 draft、詞條及詞形原為 pending，Claude 複核完成後改為 ai-reviewed 再核准 (只改審查狀態)。
-- 暫緩：教材 0 筆。建議暫不出題 17 個字義 (`assessment_holds.json`，status proposed，待 Howard 確認後加入 `content/review/assessment_holds_index.json`；保留在教材字庫，工具未強制)。
+- 暫緩：教材 0 筆。暫不出題 17 個字義 (`assessment_holds.json`，Howard 2026-12-14 正式核准第六輪複核結果時一併確認；保留在教材字庫，工具未強制)，已加入 `content/review/assessment_holds_index.json`。
 - 音標後續複核：479 個多音節詞形的重音未經權威美式字典逐筆確認，列於 `pronunciation_followup.json` (優先 A 105、B 54、C 320)，不阻擋部署。
 - 題庫：本輪未新增 Authored 題；Derived 候選題依既有規則重建，授權範圍不變 (只 4 題配對)。
 - 驗證警告 14 筆 (same-meaning-no-group：order、manage、mention、nod、murder、nap、impact、insult、invest、lag、manufacture、massage、moan、patrol 不同詞性字義中文相同)，因詞性不同維持分開。
