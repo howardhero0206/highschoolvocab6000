@@ -12,5 +12,5 @@
 - 官方詞性缺口 2 個 (initiate adj.、initiative adj.)：現代英文罕見，不補字義，只於詞條備註說明，待 Howard 確認 (`content_revision_record_r5.json` 的 officialPosGaps)。
 - 暫緩：教材 0 筆。暫不出題提案 22 個字義 (`assessment_holds.json`，status proposed，待 Howard 確認後併入 `content/review/assessment_holds_index.json`；保留在教材字庫，工具未強制)。
 - 音標後續複核：431 個多音節詞形的重音未經權威美式字典逐筆確認，列於 `pronunciation_followup.json` (優先 A 135、B 47、C 249)，不阻擋部署。
-- 題庫：本輪未新增 Authored 題 (第五輪 Authored 題庫由 ChatGPT 負責)；Derived 候選題依既有規則重建 (31,347 題)，授權範圍不變 (只 4 題配對)。
+- 題庫：本輪未新增 Authored 題 (第五輪 Authored 題庫由 ChatGPT 負責)；Derived 候選題依既有規則重建 (31,338 題)，授權範圍不變 (只 4 題配對)。
 - 驗證警告 4 筆 (same-meaning-no-group：jump、kiss、hurry、jog 不同詞性字義中文相同)，因詞性不同維持分開。
