@@ -8,17 +8,17 @@
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
-  "B-L5-003",
+  "B-L5-003-R01",
   "B-L5-004-R01",
   "B-L6-000-R01",
   "B-L6-001",
   "B-L6-002",
-  "B-L6-003",
+  "B-L6-003-R01",
   "B-L6-004-R01"
  ],
  "level": 6,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T23:11:23+08:00",
+ "createdAt": "2026-12-13T23:52:32+08:00",
  "notes": [
   "Derived 候選題：meaning-choice (R-meaning-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -4050,35 +4050,35 @@
    "options": [
     {
      "key": "A",
+     "text": "事先；預先",
+     "senseId": "CEEC108-L6-0082-S001",
+     "formId": "CEEC108-L6-0082-F01"
+    },
+    {
+     "key": "B",
      "text": "因此；相應地",
      "senseId": "CEEC108-L6-0011-S001",
      "formId": "CEEC108-L6-0011-F01"
     },
     {
-     "key": "B",
-     "text": "迷路；誤入歧途",
-     "senseId": "CEEC108-L6-0061-S001",
-     "formId": "CEEC108-L6-0061-F01"
-    },
-    {
      "key": "C",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
+     "text": "(棒球)打成界外地",
+     "senseId": "CEEC108-L5-0394-S004",
+     "formId": "CEEC108-L5-0394-F01"
     },
     {
      "key": "D",
-     "text": "事先；預先",
-     "senseId": "CEEC108-L6-0082-S001",
-     "formId": "CEEC108-L6-0082-F01"
+     "text": "迷路；誤入歧途",
+     "senseId": "CEEC108-L6-0061-S001",
+     "formId": "CEEC108-L6-0061-F01"
     }
    ],
    "correctAnswer": "因此；相應地",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "因此；相應地"
    ],
-   "explanation": "accordingly(adv.)的意思是「因此；相應地」。其他選項依序是 downwards(adv.)、beforehand(adv.)、astray(adv.) 的字義。",
+   "explanation": "accordingly(adv.)的意思是「因此；相應地」。其他選項依序是 beforehand(adv.)、astray(adv.)、foul(adv.) 的字義。",
    "partOfSpeech": "adv.",
    "dedupeGroup": "DG-CEEC108-L6-0011-S001-MEAN",
    "source": "derived",
@@ -4106,16 +4106,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L6-0082-S001",
      "revision": 0,
      "role": "distractor"
@@ -4132,6 +4122,16 @@
     },
     {
      "id": "CEEC108-L6-0061-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0394-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0394-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9433,31 +9433,31 @@
    "options": [
     {
      "key": "A",
-     "text": "極度地；非常(固定用法)",
-     "senseId": "CEEC108-L5-0254-S002",
-     "formId": "CEEC108-L5-0254-F01"
-    },
-    {
-     "key": "B",
      "text": "迷路；誤入歧途",
      "senseId": "CEEC108-L6-0061-S001",
      "formId": "CEEC108-L6-0061-F01"
     },
     {
-     "key": "C",
-     "text": "因此；相應地",
-     "senseId": "CEEC108-L6-0011-S001",
-     "formId": "CEEC108-L6-0011-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "(棒球)打成界外地",
      "senseId": "CEEC108-L5-0394-S004",
      "formId": "CEEC108-L5-0394-F01"
+    },
+    {
+     "key": "C",
+     "text": "極度地；非常(固定用法)",
+     "senseId": "CEEC108-L5-0254-S002",
+     "formId": "CEEC108-L5-0254-F01"
+    },
+    {
+     "key": "D",
+     "text": "因此；相應地",
+     "senseId": "CEEC108-L6-0011-S001",
+     "formId": "CEEC108-L6-0011-F01"
     }
    ],
    "correctAnswer": "迷路；誤入歧途",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "迷路；誤入歧途"
    ],
@@ -10562,9 +10562,9 @@
    "options": [
     {
      "key": "A",
-     "text": "事先；預先",
-     "senseId": "CEEC108-L6-0082-S001",
-     "formId": "CEEC108-L6-0082-F01"
+     "text": "向下；往低處",
+     "senseId": "CEEC108-L6-0279-S001",
+     "formId": "CEEC108-L6-0279-F01"
     },
     {
      "key": "B",
@@ -10574,23 +10574,23 @@
     },
     {
      "key": "C",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
-    },
-    {
-     "key": "D",
      "text": "一會兒；片刻",
      "senseId": "CEEC108-L6-0072-S001",
      "formId": "CEEC108-L6-0072-F01"
+    },
+    {
+     "key": "D",
+     "text": "事先；預先",
+     "senseId": "CEEC108-L6-0082-S001",
+     "formId": "CEEC108-L6-0082-F01"
     }
    ],
    "correctAnswer": "一會兒；片刻",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "一會兒；片刻"
    ],
-   "explanation": "awhile(adv.)的意思是「一會兒；片刻」。其他選項依序是 downwards(adv.)、deadly(adv.)、beforehand(adv.) 的字義。",
+   "explanation": "awhile(adv.)的意思是「一會兒；片刻」。其他選項依序是 deadly(adv.)、downward(adv.)、beforehand(adv.) 的字義。",
    "partOfSpeech": "adv.",
    "dedupeGroup": "DG-CEEC108-L6-0072-S001-MEAN",
    "source": "derived",
@@ -10618,22 +10618,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0254-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L5-0254-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0279-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0279-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -12620,34 +12620,34 @@
     {
      "key": "A",
      "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
+     "senseId": "CEEC108-L6-0279-S001",
+     "formId": "CEEC108-L6-0279-F01"
     },
     {
      "key": "B",
-     "text": "迷路；誤入歧途",
-     "senseId": "CEEC108-L6-0061-S001",
-     "formId": "CEEC108-L6-0061-F01"
-    },
-    {
-     "key": "C",
      "text": "在旁邊",
      "senseId": "CEEC108-L5-0039-S002",
      "formId": "CEEC108-L5-0039-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "事先；預先",
      "senseId": "CEEC108-L6-0082-S001",
      "formId": "CEEC108-L6-0082-F01"
+    },
+    {
+     "key": "D",
+     "text": "迷路；誤入歧途",
+     "senseId": "CEEC108-L6-0061-S001",
+     "formId": "CEEC108-L6-0061-F01"
     }
    ],
    "correctAnswer": "事先；預先",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "事先；預先"
    ],
-   "explanation": "beforehand(adv.)的意思是「事先；預先」。其他選項依序是 downwards(adv.)、alongside(adv.)、astray(adv.) 的字義。",
+   "explanation": "beforehand(adv.)的意思是「事先；預先」。其他選項依序是 alongside(adv.)、downward(adv.)、astray(adv.) 的字義。",
    "partOfSpeech": "adv.",
    "dedupeGroup": "DG-CEEC108-L6-0082-S001-MEAN",
    "source": "derived",
@@ -12675,22 +12675,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0039-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L5-0039-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0279-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0279-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -14031,9 +14031,9 @@
    "options": [
     {
      "key": "A",
-     "text": "極度地；非常(固定用法)",
-     "senseId": "CEEC108-L5-0254-S002",
-     "formId": "CEEC108-L5-0254-F01"
+     "text": "向下；往低處",
+     "senseId": "CEEC108-L6-0279-S001",
+     "formId": "CEEC108-L6-0279-F01"
     },
     {
      "key": "B",
@@ -14049,9 +14049,9 @@
     },
     {
      "key": "D",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S001",
-     "formId": "CEEC108-L6-0279-F01"
+     "text": "極度地；非常(固定用法)",
+     "senseId": "CEEC108-L5-0254-S002",
+     "formId": "CEEC108-L5-0254-F01"
     }
    ],
    "correctAnswer": "整個身體地；整體地",
@@ -23591,15 +23591,15 @@
     },
     {
      "key": "C",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S001",
-     "formId": "CEEC108-L6-0279-F01"
-    },
-    {
-     "key": "D",
      "text": "事先；預先",
      "senseId": "CEEC108-L6-0082-S001",
      "formId": "CEEC108-L6-0082-F01"
+    },
+    {
+     "key": "D",
+     "text": "向下；往低處",
+     "senseId": "CEEC108-L6-0279-S001",
+     "formId": "CEEC108-L6-0279-F01"
     }
    ],
    "correctAnswer": "順時針地",
@@ -40870,7 +40870,7 @@
     },
     {
      "id": "CEEC108-L6-0279",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -40905,105 +40905,6 @@
     },
     {
      "id": "CEEC108-L6-0082-F01",
-     "revision": 0,
-     "role": "distractor"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L6-0279-S002-MCD01",
-   "questionType": "meaning-choice",
-   "entryId": "CEEC108-L6-0279",
-   "formId": "CEEC108-L6-0279-F02",
-   "senseId": "CEEC108-L6-0279-S002",
-   "officialLevel": 6,
-   "cefr": "C1",
-   "questionText": "downwards",
-   "options": [
-    {
-     "key": "A",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
-    },
-    {
-     "key": "B",
-     "text": "事先；預先",
-     "senseId": "CEEC108-L6-0082-S001",
-     "formId": "CEEC108-L6-0082-F01"
-    },
-    {
-     "key": "C",
-     "text": "迷路；誤入歧途",
-     "senseId": "CEEC108-L6-0061-S001",
-     "formId": "CEEC108-L6-0061-F01"
-    },
-    {
-     "key": "D",
-     "text": "極度地；非常(固定用法)",
-     "senseId": "CEEC108-L5-0254-S002",
-     "formId": "CEEC108-L5-0254-F01"
-    }
-   ],
-   "correctAnswer": "向下；往低處",
-   "correctOptionKey": "A",
-   "acceptedAnswers": [
-    "向下；往低處"
-   ],
-   "explanation": "downwards(adv.)的意思是「向下；往低處」。其他選項依序是 deadly(adv.)、beforehand(adv.)、astray(adv.) 的字義。",
-   "partOfSpeech": "adv.",
-   "dedupeGroup": "DG-CEEC108-L6-0279-S002-MEAN",
-   "source": "derived",
-   "ruleId": "R-meaning-choice",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L6-0279",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L5-0254-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0254-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0082-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0082-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0061-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0061-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -52433,6 +52334,105 @@
     },
     {
      "id": "CEEC108-L5-0262-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0363-S001-MCD01",
+   "questionType": "meaning-choice",
+   "entryId": "CEEC108-L6-0363",
+   "formId": "CEEC108-L6-0363-F01",
+   "senseId": "CEEC108-L6-0363-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "fragrance",
+   "options": [
+    {
+     "key": "A",
+     "text": "香氣；香水",
+     "senseId": "CEEC108-L6-0363-S001",
+     "formId": "CEEC108-L6-0363-F01"
+    },
+    {
+     "key": "B",
+     "text": "轉換；改造",
+     "senseId": "CEEC108-L5-0223-S001",
+     "formId": "CEEC108-L5-0223-F01"
+    },
+    {
+     "key": "C",
+     "text": "堅定信念",
+     "senseId": "CEEC108-L5-0226-S001",
+     "formId": "CEEC108-L5-0226-F01"
+    },
+    {
+     "key": "D",
+     "text": "大量；體積",
+     "senseId": "CEEC108-L5-0108-S002",
+     "formId": "CEEC108-L5-0108-F01"
+    }
+   ],
+   "correctAnswer": "香氣；香水",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "香氣；香水"
+   ],
+   "explanation": "fragrance(n.)的意思是「香氣；香水」。其他選項依序是 bulk(n.)、conviction(n.)、conversion(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L6-0363-S001-MEAN",
+   "source": "derived",
+   "ruleId": "R-meaning-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0363-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0363-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0363",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0108-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0108-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0226-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0226-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0223-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0223-F01",
      "revision": 0,
      "role": "distractor"
     }
