@@ -68,9 +68,27 @@ async function runQuiz(p, base, cfg, { wrongFirst = true, shot = null } = {}) {
   if (await start.isDisabled()) return { error: 'start-disabled' };
   await start.click();
   await p.waitForSelector('.qz-card', { timeout: 15000 });
+  return answerAll(p, { wrongFirst, shot });
+}
+async function answerAll(p, { wrongFirst = true, shot = null } = {}) {
   const seen = [];
   for (let k = 0; k < 120; k++) {
-    const st = await p.evaluate(async () => {
+    const st = await p.evaluate/* 第三輪 Authored (v0.9.0)：學習計畫指定字義出題 (queueQuiz mode plan)，全部答對並確認作答紀錄 */
+async function planQuiz(p, base, senseIds, types) {
+  await p.goto(base + '#/'); await p.waitForTimeout(200);
+  await p.evaluate(async ([ids, ty]) => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: ids, size: ids.length, ...(ty ? { types: ty } : {}), label: 'e2e 指定字義' }), [senseIds, types || null]);
+  const how = await Promise.race([
+    p.waitForSelector('.qz-card', { timeout: 15000 }).then(() => 'card'),
+    p.waitForSelector('.toast-stack .toast', { timeout: 15000 }).then(async el => 'toast:' + (await el.textContent())),
+  ]).catch(() => 'timeout');
+  if (how !== 'card') return { error: how };
+  const qs = await p.evaluate(async () => (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft().questions.map(q => ({ sid: q.senseId, qid: q.questionId, type: q.type })));
+  const r = await answerAll(p, { wrongFirst: false });
+  const rec = await p.evaluate(async ids => { const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const got = new Set(S.allResults().map(x => x.senseId || x.sid)); return ids.filter(i => got.has(i)).length; }, senseIds);
+  return { qs, att: r.att, recorded: rec };
+}
+
+(async () => {
       const S = await import('/highschoolvocab6000/js/quiz/qstore.js');
       const d = S.peekDraft(); if (!d) return null;
       const q = d.questions[d.cur];
@@ -159,6 +177,15 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 30 }, { wrongFirst: false });
     const mixTypes = [...new Set(mix.seen.map(x => x.type))];
     ok('[official] 混合測驗只出已開放題型且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => OPEN.includes(t)) && mix.att && mix.att.correct === mix.att.n, mixTypes.join(',') + ' ' + JSON.stringify(mix.att));
+    // v0.9.0：第三輪 Authored 新題可依指定字義 (學習計畫) 出題、作答並記錄
+    {
+      const R3 = { 'CEEC108-L4-0236-S001': 'Q-CEEC108-L4-0236-S001-PY01', 'CEEC108-L6-0255-S005': 'Q-CEEC108-L6-0255-S005-RS01', 'CEEC108-L5-0263-S001': 'Q-CEEC108-L5-0263-S001-CC01', 'CEEC108-L6-0219-S001': 'Q-CEEC108-L6-0219-S001-PR01', 'CEEC108-L1-0232-S002': 'Q-CEEC108-L1-0232-S002-PY01' };
+      const r = await planQuiz(p, base, Object.keys(R3));
+      ok('[official] 第三輪新題依指定字義出題並全部答對', r.qs && r.qs.length === 5 && r.qs.every(q => R3[q.sid] === q.qid) && r.att && r.att.correct === 5, JSON.stringify(r.error || r.qs));
+      ok('[official] 第三輪新題作答寫入學習紀錄', r.recorded === 5, r.recorded);
+      const one = await planQuiz(p, base, ['CEEC108-L4-0236-S001'], ['polysemy']);
+      ok('[official] 指定字義＋指定題型 (多義辨識) 出第三輪新題', one.qs && one.qs.length === 1 && one.qs[0].qid === R3['CEEC108-L4-0236-S001'], JSON.stringify(one.error || one.qs));
+    }
     const err = await p.evaluate(async () => {
       const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const N = await import('/highschoolvocab6000/js/quiz/notebook.js');
       const set = N.activeErrorSet(N.bySense(S.allResults()), S.getNotes());
@@ -243,6 +270,13 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
       }
       ok('[full] spring 例句填空輸入 sprung 判定正確', SPRING.every(id => res[id] === true), JSON.stringify(res));
       await p.waitForTimeout(400);
+    }
+    // 第三輪待查：做過 13 種題型及大量例句填空後，學習計畫指定 spring S004 例句填空仍可出題 (v0.9.0 起常駐回歸)
+    {
+      const r = await planQuiz(p, base, ['CEEC108-L1-0819-S004'], ['cloze-typing']);
+      ok('[full] 大量作答後指定 spring S004 例句填空可出題', r.qs && r.qs.length === 1 && r.qs[0].qid === 'Q-CEEC108-L1-0819-S004-CTD01', JSON.stringify(r.error || r.qs));
+      const r2 = await planQuiz(p, base, ['CEEC108-L4-0236-S001', 'CEEC108-L6-0255-S005', 'CEEC108-L3-0256-S001']);
+      ok('[full] 大量作答後指定第三輪字義 (混合題型) 可出題', r2.qs && r2.qs.length === 3 && r2.att && r2.att.correct === 3, JSON.stringify(r2.error || r2.qs));
     }
     // 錯題本：剛才每種題型第 1 題答錯
     const err = await p.evaluate(async () => {
