@@ -521,7 +521,61 @@ def validate_questions(doc, cix, rules, issues: Issues):
                 issues.err('approved-question-content-not-approved', qid, '題目已核准，但所引用的字義或詞條尚未核准 (先核准教材，再開放題庫)。')
         elif st == 'approved':
             issues.err('approved-without-approver', qid, 'approved 必須由核准者寫入 approvedBy 及 approvedAt。')
+    authored_quality_checks(doc, issues)
     return stats
+
+
+# 共同命題品質規範 (docs/AUTHORED-QUESTION-QUALITY.md)：只發警告，不擋匯入
+_AN_EXCEPT = ('hour', 'honest', 'honor', 'honour', 'heir', 'herb')
+_A_EXCEPT = ('uni', 'use', 'usu', 'uti', 'uto', 'ura', 'ure', 'euro', 'eul', 'one', 'once', 'ewe')
+
+
+def _wants_an(word):
+    w = (word or '').strip().lower()
+    if not w:
+        return None
+    if w.startswith(_AN_EXCEPT):
+        return True
+    if w.startswith(_A_EXCEPT):
+        return False
+    return w[0] in 'aeiou'
+
+
+def authored_quality_checks(doc, issues: Issues):
+    rat_count = {}
+    for q in doc.get('questions') or []:
+        if q.get('source') not in ('authored', 'revised'):
+            continue
+        qid = q.get('questionId', '')
+        qt = q.get('questionType')
+        opts = q.get('options') or []
+        stem = q.get('questionText') or ''
+        ck = q.get('correctOptionKey')
+        if '_____' in stem and opts:
+            m = re.search(r'(?<![A-Za-z])(a|an)\s+_____', stem, re.I)
+            if m:
+                want = m.group(1).lower() == 'an'
+                bad = [o.get('text') for o in opts if _wants_an(o.get('text')) not in (None, want)]
+                if bad:
+                    issues.warn('quality-article', qid, f'空格前為 {m.group(1)}，選項 {"、".join(bad)} 與冠詞發音不符 (可直接刪去或洩題)。')
+            if stem.lstrip().startswith('_____'):
+                caps = {(o.get('text') or ' ')[:1].isupper() for o in opts}
+                if len(caps) > 1:
+                    issues.warn('quality-initial-case', qid, '空格在句首，但選項首字大小寫不一致。')
+        if qt in ('polysemy', 'rare-sense'):
+            cor = next((o.get('text') or '' for o in opts if o.get('key') == ck), '')
+            parts = [x.strip() for x in cor.split('；') if x.strip()]
+            if len(parts) > 1:
+                for o in opts:
+                    if o.get('key') != ck and (o.get('text') or '').strip() in parts:
+                        issues.warn('quality-option-overlap', qid, f'誘答「{o.get("text")}」是正解「{cor}」的一部分。')
+        for o in opts:
+            r = (o.get('rationaleZh') or '').strip()
+            if r and o.get('key') != ck:
+                rat_count.setdefault(r, []).append(qid)
+    for r, ids in rat_count.items():
+        if len(ids) >= 5:
+            issues.warn('quality-rationale-template', ids[0], f'誘答解析「{r[:40]}」在本批出現 {len(ids)} 次，疑為模板：{"、".join(ids[:5])}…')
 
 
 # =============================== 報告 ===============================
