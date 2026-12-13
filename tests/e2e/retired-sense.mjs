@@ -18,7 +18,7 @@
      5. 學習統計只計有效字義 (與既有規則一致)
      6. 備份匯出仍含停用字義的歷史紀錄，匯入到新裝置不遺失
      7. 離線重新開啟正常，舊版快取已清除
-   網站副本都在 /tmp/v6k-rs；repo 不會被修改。
+   網站副本都在 /tmp/v6k-rs-<port>；repo 不會被修改。
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execSync, execFileSync } from 'node:child_process';
@@ -30,7 +30,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(args.port || 8786);
-const TMP = '/tmp/v6k-rs';
+const TMP = '/tmp/v6k-rs-' + PORT;   // 依連接埠分開，可同時執行多個情境
 const BASE = `http://localhost:${PORT}/highschoolvocab6000/`;
 const M = '/highschoolvocab6000/js/';
 const SITE = args.site ? resolve(args.site) : null;
@@ -150,7 +150,7 @@ const stable = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !
 /* 啟動時會自動更新的執行狀態 (不是學習紀錄)：
    quizResultsCache＝作答結果讀取快取 (會重建)；analyticsDay:<今天>＝今天的熟悉度快照 (隨目前字庫重算；過去日期不得改變)；
    quizDraft＝作答中草稿 (已交卷的草稿啟動時清除，下方另外檢查) */
-const today = () => { const d = new Date(); const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);   // 網站的「一天」固定以 Asia/Taipei (UTC+8) 計 (js/srs/time.js)
 const volatileMeta = k => k === 'quizResultsCache' || k === 'quizDraft' || k === 'analyticsDay:' + today();
 
 (async () => {
@@ -238,7 +238,7 @@ const volatileMeta = k => k === 'quizResultsCache' || k === 'quizDraft' || k ===
     await p.goto(BASE + '#/analytics'); await p.waitForTimeout(2500);
     const yday = await ev(p, async M => {
       const store = await import(M + 'store.js'); const A = await import(M + 'analytics/astore.js'); const db = store.getDB();
-      const d = new Date(Date.now() - 86400000); const pd = x => String(x).padStart(2, '0'); const y = `${d.getFullYear()}-${pd(d.getMonth() + 1)}-${pd(d.getDate())}`;
+      const T = await import(M + 'srs/time.js'); const y = T.dayKey(Date.now() - 86400000);
       const all = await new Promise(r => { const t = db.transaction('meta', 'readonly'); const q = t.objectStore('meta').getAll(); q.onsuccess = () => r(q.result); });
       const cur = all.find(x => x.key.startsWith(A.DAY_PREFIX));
       if (!cur) return null;

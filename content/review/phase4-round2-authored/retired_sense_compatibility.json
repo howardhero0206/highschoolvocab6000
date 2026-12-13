@@ -13,14 +13,14 @@
    "passed": 58,
    "total": 58
   },
-  "upgradeFromV070": {
+  "upgradeFromV071": {
    "command": "node tests/e2e/retired-sense.mjs --old-ref origin/main",
-   "oldSite": "v0.7.0 (main 4ca6a46，程式＋資料)",
+   "oldSite": "v0.7.1 (main 941e905，程式＋資料)",
    "passed": 58,
    "total": 58
   },
   "deployArtifact": {
-   "command": "node tests/e2e/retired-sense.mjs --site <build_site 產物>",
+   "command": "node tests/e2e/retired-sense.mjs --site <build_site 產物> --port 8787",
    "oldSite": "部署產物，只還原停用字義",
    "passed": 58,
    "total": 58
@@ -44,7 +44,7 @@
     {
      "name": "[舊版] 建立過去一天的學習分析快照",
      "pass": true,
-     "info": "2026-12-12 順序 09fcba83-4592"
+     "info": "2026-12-13 順序 69d2eb32-4597"
     },
     {
      "name": "[舊版] 舊版備份含停用字義",
@@ -74,12 +74,12 @@
     {
      "name": "[字庫] 字義總數＝舊版減停用字義數",
      "pass": true,
-     "info": "4592 → 4591"
+     "info": "4597 → 4596"
     },
     {
      "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
      "pass": true,
-     "info": "0.8.0 vocab6000-lab-0.8.0-347017d36024 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+     "info": "0.8.0 vocab6000-lab-0.8.0-59a758214ed2 → 0.8.0 vocab6000-lab-0.8.0-1734291d5e7e"
     },
     {
      "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
@@ -109,7 +109,7 @@
     {
      "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
      "pass": true,
-     "info": "2026-12-12 09fcba83-4592"
+     "info": "2026-12-13 69d2eb32-4597"
     },
     {
      "name": "[紀錄] 熟悉度、收藏可讀取",
@@ -172,12 +172,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXLZT7KH 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM1AXBV 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXLZT7KH&view=paper 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM1AXBV&view=paper 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -187,12 +187,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXLZT81OGI2FHO 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM1AXT0ST4IQ4 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXLZT81O58YHVY 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM1AXT1Z0ER39 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -299,17 +299,17 @@
     {
      "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
      "pass": true,
-     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+     "info": "{\"senses\":4596,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
     },
     {
      "name": "[統計] 與舊版相比只少停用字義",
      "pass": true,
-     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+     "info": "已學 3→2、收藏 2→1、字義 4597→4596"
     },
     {
      "name": "[備份] 匯入新裝置：停用字義紀錄完整",
      "pass": true,
-     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797175366289,\"firstStudiedAt\":1797175366289,\"lastStudiedAt\":1797175366896,\"updatedAt\":17971753"
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797177872443,\"firstStudiedAt\":1797177872443,\"lastStudiedAt\":1797177873050,\"updatedAt\":17971778"
     },
     {
      "name": "[備份] 匯入後各頁面無錯誤",
@@ -323,7 +323,7 @@
     }
    ]
   },
-  "upgradeFromV070": {
+  "upgradeFromV071": {
    "passed": 58,
    "total": 58,
    "results": [
@@ -340,7 +340,7 @@
     {
      "name": "[舊版] 建立過去一天的學習分析快照",
      "pass": true,
-     "info": "2026-12-12 順序 09fcba83-4592"
+     "info": "2026-12-13 順序 69d2eb32-4597"
     },
     {
      "name": "[舊版] 舊版備份含停用字義",
@@ -370,12 +370,12 @@
     {
      "name": "[字庫] 字義總數＝舊版減停用字義數",
      "pass": true,
-     "info": "4592 → 4591"
+     "info": "4597 → 4596"
     },
     {
      "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
      "pass": true,
-     "info": "0.7.0 vocab6000-lab-0.7.0-e02e14ca3ba1 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+     "info": "0.7.1 vocab6000-lab-0.7.1-b27e2ec12800 → 0.8.0 vocab6000-lab-0.8.0-1734291d5e7e"
     },
     {
      "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
@@ -405,7 +405,7 @@
     {
      "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
      "pass": true,
-     "info": "2026-12-12 09fcba83-4592"
+     "info": "2026-12-13 69d2eb32-4597"
     },
     {
      "name": "[紀錄] 熟悉度、收藏可讀取",
@@ -468,12 +468,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXLZU8JZ 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM16TTH 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXLZU8JZ&view=paper 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM16TTH&view=paper 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -483,12 +483,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXLZU916JDVZU8 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM16UAR984Y8S 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXLZU916ZY8ELD 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM16UAS4VMVZF 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -595,17 +595,17 @@
     {
      "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
      "pass": true,
-     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+     "info": "{\"senses\":4596,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
     },
     {
      "name": "[統計] 與舊版相比只少停用字義",
      "pass": true,
-     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+     "info": "已學 3→2、收藏 2→1、字義 4597→4596"
     },
     {
      "name": "[備份] 匯入新裝置：停用字義紀錄完整",
      "pass": true,
-     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797175414223,\"firstStudiedAt\":1797175414223,\"lastStudiedAt\":1797175414831,\"updatedAt\":17971754"
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797177681269,\"firstStudiedAt\":1797177681269,\"lastStudiedAt\":1797177681877,\"updatedAt\":17971776"
     },
     {
      "name": "[備份] 匯入後各頁面無錯誤",
@@ -636,7 +636,7 @@
     {
      "name": "[舊版] 建立過去一天的學習分析快照",
      "pass": true,
-     "info": "2026-12-12 順序 09fcba83-4592"
+     "info": "2026-12-13 順序 69d2eb32-4597"
     },
     {
      "name": "[舊版] 舊版備份含停用字義",
@@ -666,12 +666,12 @@
     {
      "name": "[字庫] 字義總數＝舊版減停用字義數",
      "pass": true,
-     "info": "4592 → 4591"
+     "info": "4597 → 4596"
     },
     {
      "name": "[PWA] 新版 Service Worker 接手、舊版快取已清除",
      "pass": true,
-     "info": "0.8.0 vocab6000-lab-0.8.0-347017d36024 → 0.8.0 vocab6000-lab-0.8.0-5f71d1f46754"
+     "info": "0.8.0 vocab6000-lab-0.8.0-59a758214ed2 → 0.8.0 vocab6000-lab-0.8.0-1734291d5e7e"
     },
     {
      "name": "[紀錄] IndexedDB 舊紀錄沒有任何遺失",
@@ -701,7 +701,7 @@
     {
      "name": "[備份] 過去的學習分析快照及舊字庫順序保留",
      "pass": true,
-     "info": "2026-12-12 09fcba83-4592"
+     "info": "2026-12-13 69d2eb32-4597"
     },
     {
      "name": "[紀錄] 熟悉度、收藏可讀取",
@@ -764,12 +764,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXM093I0 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM1AZ1W 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/quiz?result=E2ERSAMXM093I0&view=paper 無錯誤、無空白",
+     "name": "[頁面] #/quiz?result=E2ERSAMXM1AZ1W&view=paper 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -779,12 +779,12 @@
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXM093Z87EE4HP 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM1AZJ3VGTN1A 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
     {
-     "name": "[頁面] #/my?tab=list&id=LMXM093Z9EKFULZ 無錯誤、無空白",
+     "name": "[頁面] #/my?tab=list&id=LMXM1AZJ4E3STTC 無錯誤、無空白",
      "pass": true,
      "info": ""
     },
@@ -891,17 +891,17 @@
     {
      "name": "[統計] 已學、收藏、精熟只計有效字義 (依既有規則)",
      "pass": true,
-     "info": "{\"senses\":4591,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
+     "info": "{\"senses\":4596,\"learned\":2,\"fav\":1,\"mastered\":1,\"expLearned\":2,\"expFav\":1,\"expMastered\":1,\"retiredRec\":1}"
     },
     {
      "name": "[統計] 與舊版相比只少停用字義",
      "pass": true,
-     "info": "已學 3→2、收藏 2→1、字義 4592→4591"
+     "info": "已學 3→2、收藏 2→1、字義 4597→4596"
     },
     {
      "name": "[備份] 匯入新裝置：停用字義紀錄完整",
      "pass": true,
-     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797176107512,\"firstStudiedAt\":1797176107512,\"lastStudiedAt\":1797176108119,\"updatedAt\":17971761"
+     "info": "{\"errors\":[],\"rec\":{\"id\":\"CEEC108-L3-0140-S003\",\"entryId\":\"CEEC108-L3-0140\",\"level\":1,\"fav\":true,\"favAt\":1797177874677,\"firstStudiedAt\":1797177874677,\"lastStudiedAt\":1797177875285,\"updatedAt\":17971778"
     },
     {
      "name": "[備份] 匯入後各頁面無錯誤",
@@ -915,5 +915,6 @@
     }
    ]
   }
- }
+ },
+ "earlierRunsOnV070": "以 main 4ca6a46 (v0.7.0) 為基準時三種情境亦全數 58/58 通過"
 }
