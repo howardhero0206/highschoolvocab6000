@@ -1,0 +1,756 @@
+{
+ "format": "vocab6000-lab/question-bank",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "batchId": "QB-L2-921",
+ "datasetId": "ceec108-vocabulary6000",
+ "contentBatchIds": [
+  "B-L1-000-R01",
+  "B-L1-001",
+  "B-L1-002-R01",
+  "B-L1-003-R01",
+  "B-L1-004-R01",
+  "B-L1-008",
+  "B-L2-000-R01",
+  "B-L2-001",
+  "B-L2-002-R01",
+  "B-L2-003-R01",
+  "B-L2-004-R01",
+  "B-L2-008",
+  "B-L3-000-R01",
+  "B-L3-001",
+  "B-L3-002-R01",
+  "B-L3-003-R01",
+  "B-L3-004-R01",
+  "B-L3-008"
+ ],
+ "level": 2,
+ "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdAt": "2026-12-14T01:14:10+08:00",
+ "notes": [
+  "Derived 候選題：word-choice (R-word-choice 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L2-0812-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0812",
+   "formId": "CEEC108-L2-0812-F01",
+   "senseId": "CEEC108-L2-0812-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "n. 肥皂",
+   "options": [
+    {
+     "key": "A",
+     "text": "bill",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0090-S001",
+     "formId": "CEEC108-L2-0090-F01"
+    },
+    {
+     "key": "B",
+     "text": "hand",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0374-S001",
+     "formId": "CEEC108-L1-0374-F01"
+    },
+    {
+     "key": "C",
+     "text": "soap",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0812-S001",
+     "formId": "CEEC108-L2-0812-F01"
+    },
+    {
+     "key": "D",
+     "text": "frog",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0332-S001",
+     "formId": "CEEC108-L1-0332-F01"
+    }
+   ],
+   "correctAnswer": "soap",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "soap"
+   ],
+   "explanation": "「肥皂」(n.)對應的英文是 soap。其他選項：frog(n. 青蛙)、hand(n. 手)、bill(n. 帳單；費用清單)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L2-0812-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0812-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0812-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0812",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0332-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0332-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0374-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0374-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0812-S002-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0812",
+   "formId": "CEEC108-L2-0812-F01",
+   "senseId": "CEEC108-L2-0812-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "vt. 塗肥皂",
+   "options": [
+    {
+     "key": "A",
+     "text": "buzz",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L3-0116-S003",
+     "formId": "CEEC108-L3-0116-F01"
+    },
+    {
+     "key": "B",
+     "text": "soap",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0812-S002",
+     "formId": "CEEC108-L2-0812-F01"
+    },
+    {
+     "key": "C",
+     "text": "deny",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0237-S001",
+     "formId": "CEEC108-L2-0237-F01"
+    },
+    {
+     "key": "D",
+     "text": "book",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L1-0102-S002",
+     "formId": "CEEC108-L1-0102-F01"
+    }
+   ],
+   "correctAnswer": "soap",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "soap"
+   ],
+   "explanation": "「塗肥皂」(vt.)對應的英文是 soap。其他選項：deny(vt. 否認)、book(vt. 預訂；預約)、buzz(vi. 發出嗡嗡聲)。",
+   "partOfSpeech": "vt.",
+   "dedupeGroup": "DG-CEEC108-L2-0812-S002-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0812-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0812-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0812",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0237-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0237-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0102-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0102-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0116-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0116-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0813-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0813",
+   "formId": "CEEC108-L2-0813-F01",
+   "senseId": "CEEC108-L2-0813-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "n. 足球",
+   "options": [
+    {
+     "key": "A",
+     "text": "soccer",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0813-S001",
+     "formId": "CEEC108-L2-0813-F01"
+    },
+    {
+     "key": "B",
+     "text": "runner",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0742-S001",
+     "formId": "CEEC108-L2-0742-F01"
+    },
+    {
+     "key": "C",
+     "text": "hammer",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0377-S001",
+     "formId": "CEEC108-L3-0377-F01"
+    },
+    {
+     "key": "D",
+     "text": "choice",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0164-S001",
+     "formId": "CEEC108-L1-0164-F01"
+    }
+   ],
+   "correctAnswer": "soccer",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "soccer"
+   ],
+   "explanation": "「足球」(n.)對應的英文是 soccer。其他選項：runner(n. 跑者)、choice(n. 選擇；選項)、hammer(n. 鐵鎚)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L2-0813-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0813-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0813-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0813",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0742-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0742-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0164-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0164-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0377-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0377-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0814-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0814",
+   "formId": "CEEC108-L2-0814-F01",
+   "senseId": "CEEC108-L2-0814-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "adj. 社交的；社會的",
+   "options": [
+    {
+     "key": "A",
+     "text": "social",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0814-S001",
+     "formId": "CEEC108-L2-0814-F01"
+    },
+    {
+     "key": "B",
+     "text": "scared",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0754-S001",
+     "formId": "CEEC108-L2-0754-F01"
+    },
+    {
+     "key": "C",
+     "text": "either",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L1-0258-S003",
+     "formId": "CEEC108-L1-0258-F01"
+    },
+    {
+     "key": "D",
+     "text": "secret",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0763-S001",
+     "formId": "CEEC108-L2-0763-F01"
+    }
+   ],
+   "correctAnswer": "social",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "social"
+   ],
+   "explanation": "「社交的；社會的」(adj.)對應的英文是 social。其他選項：either(adj. 兩者中任一的)、scared(adj. 害怕的)、secret(adj. 秘密的)。",
+   "partOfSpeech": "adj.",
+   "dedupeGroup": "DG-CEEC108-L2-0814-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0814-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0814-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0814",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0258-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0258-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0754-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0754-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0763-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0763-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0815-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0815",
+   "formId": "CEEC108-L2-0815-F01",
+   "senseId": "CEEC108-L2-0815-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "n. 社會",
+   "options": [
+    {
+     "key": "A",
+     "text": "society",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0815-S001",
+     "formId": "CEEC108-L2-0815-F01"
+    },
+    {
+     "key": "B",
+     "text": "giraffe",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0398-S001",
+     "formId": "CEEC108-L2-0398-F01"
+    },
+    {
+     "key": "C",
+     "text": "article",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0049-S001",
+     "formId": "CEEC108-L2-0049-F01"
+    },
+    {
+     "key": "D",
+     "text": "soldier",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0800-S001",
+     "formId": "CEEC108-L1-0800-F01"
+    }
+   ],
+   "correctAnswer": "society",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "society"
+   ],
+   "explanation": "「社會」(n.)對應的英文是 society。其他選項：article(n. 文章；報導)、soldier(n. 士兵)、giraffe(n. 長頸鹿)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L2-0815-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0815-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0815-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0815",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0049-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0049-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0800-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0800-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0398-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0398-F01",
+     "revision": 1,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0816-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0816",
+   "formId": "CEEC108-L2-0816-F01",
+   "senseId": "CEEC108-L2-0816-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "n. 襪子",
+   "options": [
+    {
+     "key": "A",
+     "text": "flat",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0361-S003",
+     "formId": "CEEC108-L2-0361-F01"
+    },
+    {
+     "key": "B",
+     "text": "echo",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0271-S001",
+     "formId": "CEEC108-L3-0271-F01"
+    },
+    {
+     "key": "C",
+     "text": "sock",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0816-S001",
+     "formId": "CEEC108-L2-0816-F01"
+    },
+    {
+     "key": "D",
+     "text": "rope",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0726-S001",
+     "formId": "CEEC108-L1-0726-F01"
+    }
+   ],
+   "correctAnswer": "sock",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "sock"
+   ],
+   "explanation": "「襪子」(n.)對應的英文是 sock。其他選項：echo(n. 回音；回聲)、rope(n. 繩索)、flat(n. 公寓(英式))。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L2-0816-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0816-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0816-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0816",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0271-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0271-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0726-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0726-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0361-S003",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0361-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0816-S002-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L2-0816",
+   "formId": "CEEC108-L2-0816-F02",
+   "senseId": "CEEC108-L2-0816-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "n. 襪子(複數)",
+   "options": [
+    {
+     "key": "A",
+     "text": "faint",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0306-S004",
+     "formId": "CEEC108-L3-0306-F01"
+    },
+    {
+     "key": "B",
+     "text": "socks",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0816-S002",
+     "formId": "CEEC108-L2-0816-F02"
+    },
+    {
+     "key": "C",
+     "text": "goose",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0404-S001",
+     "formId": "CEEC108-L2-0404-F01"
+    },
+    {
+     "key": "D",
+     "text": "apple",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0042-S001",
+     "formId": "CEEC108-L1-0042-F01"
+    }
+   ],
+   "correctAnswer": "socks",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "socks"
+   ],
+   "explanation": "「襪子(複數)」(n.)對應的英文是 socks。其他選項：faint(n. 昏厥(常見固定片語))、apple(n. 蘋果)、goose(n. 鵝)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L2-0816-S002-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0816-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0816-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0816",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0306-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0306-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0404-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0404-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  }
+ ]
+}
