@@ -1,0 +1,104 @@
+{
+ "format": "vocab6000-lab/import-record",
+ "formatVersion": 1,
+ "importId": "IMP-20261213-Q2",
+ "stagedAt": "2026-12-13T23:09:12+08:00",
+ "status": "promoted",
+ "sources": [
+  {
+   "name": "QB-L1-002.json",
+   "kind": "questions",
+   "batchId": "QB-L1-002",
+   "sha256": "9070795e64ee85cdebc4b0294c4e1e7297871096c8aa6f2f0683a5012ef19987",
+   "bytes": 521029
+  },
+  {
+   "name": "QB-L2-002.json",
+   "kind": "questions",
+   "batchId": "QB-L2-002",
+   "sha256": "833d8e63d76ea3b0c02b19bb9c8489fe0b2ec81d1081f23cc80ac89e778026e8",
+   "bytes": 440112
+  },
+  {
+   "name": "QB-L3-002.json",
+   "kind": "questions",
+   "batchId": "QB-L3-002",
+   "sha256": "9a9eb9f05fa44c45837e93ade9849dd1da736734a159a7defdb84a1ce6d37ac0",
+   "bytes": 433732
+  },
+  {
+   "name": "QB-L4-002.json",
+   "kind": "questions",
+   "batchId": "QB-L4-002",
+   "sha256": "d8a9974af53f63e0ff0e7350ae73c0c6e99ffb9bd4f4ab48a73a8968513ab27d",
+   "bytes": 402133
+  },
+  {
+   "name": "QB-L5-002.json",
+   "kind": "questions",
+   "batchId": "QB-L5-002",
+   "sha256": "b7dfddd1318249cc455d2c65a336b4c50c2d8979b83510641487f006f1d9e6b5",
+   "bytes": 357723
+  },
+  {
+   "name": "QB-L6-002.json",
+   "kind": "questions",
+   "batchId": "QB-L6-002",
+   "sha256": "994867696fda18b2df19e3efa1540c03f9ecf21cc177163ceae0b02e27fe3c48",
+   "bytes": 379588
+  }
+ ],
+ "stagedFiles": {
+  "questions/L1/QB-L1-002.json": "9070795e64ee85cdebc4b0294c4e1e7297871096c8aa6f2f0683a5012ef19987",
+  "questions/L2/QB-L2-002.json": "833d8e63d76ea3b0c02b19bb9c8489fe0b2ec81d1081f23cc80ac89e778026e8",
+  "questions/L3/QB-L3-002.json": "9a9eb9f05fa44c45837e93ade9849dd1da736734a159a7defdb84a1ce6d37ac0",
+  "questions/L4/QB-L4-002.json": "d8a9974af53f63e0ff0e7350ae73c0c6e99ffb9bd4f4ab48a73a8968513ab27d",
+  "questions/L5/QB-L5-002.json": "b7dfddd1318249cc455d2c65a336b4c50c2d8979b83510641487f006f1d9e6b5",
+  "questions/L6/QB-L6-002.json": "994867696fda18b2df19e3efa1540c03f9ecf21cc177163ceae0b02e27fe3c48"
+ },
+ "check": {
+  "errors": 0,
+  "warnings": 0
+ },
+ "stats": {
+  "entries": 0,
+  "senses": 0,
+  "examples": 0,
+  "collocations": 0,
+  "questions": 1159
+ },
+ "lock": {
+  "by": "Howard Chang",
+  "at": "2026-12-13T23:09:31+08:00",
+  "files": {
+   "questions/L1/QB-L1-002.json": "9226cb6780548c20cd46d59a13db7398f1ea551ad98c5efc0e0cac7ae2e3d4b9",
+   "questions/L2/QB-L2-002.json": "c85d0ebe76632f1b04d440d745fed550273f2a1e5429da044043f6f3284bf3c4",
+   "questions/L3/QB-L3-002.json": "9b3a8ddea031991484f01947e0aced91a542e58f0a04c97f170427a8c8323df5",
+   "questions/L4/QB-L4-002.json": "1bd164917fcaa9343d4808d45ca83644e46f7e02589d26991362ef188d5b240f",
+   "questions/L5/QB-L5-002.json": "11cc3250b2f77a359ac79eb74889808f4963fcb1d6cb4e62b0d34caac01073e8",
+   "questions/L6/QB-L6-002.json": "082452267f1117f36f8405b176ce611b7ec7ffd162975890ec734a4a14a67d63"
+  },
+  "approved": {
+   "entries": 0,
+   "senses": 0,
+   "questions": 1159
+  }
+ },
+ "promotedAt": "2026-12-13T23:15:55+08:00",
+ "promotedBy": "Howard Chang",
+ "log": [
+  "複製 questions/L1/QB-L1-002.json",
+  "複製 questions/L2/QB-L2-002.json",
+  "複製 questions/L3/QB-L3-002.json",
+  "複製 questions/L4/QB-L4-002.json",
+  "複製 questions/L5/QB-L5-002.json",
+  "複製 questions/L6/QB-L6-002.json",
+  "✓ 產生 Derived 候選題 (待審，不授權)",
+  "✓ 建置學生 runtime (只含已核准；含重建驗證)",
+  "✓ 更新離線清單",
+  "✓ 檢查 runtime 一致",
+  "✓ 檢查 Derived 一致",
+  "✓ 檢查離線清單",
+  "✓ 回歸測試 (單元測試)"
+ ]
+}

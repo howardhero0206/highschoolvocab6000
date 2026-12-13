@@ -2,7 +2,7 @@
  "format": "vocab6000-lab/data-manifest",
  "formatVersion": 1,
  "schemaVersion": "1.0.1",
- "dataVersion": "0.7.1",
+ "dataVersion": "0.8.0",
  "dataset": "ceec108-vocabulary6000",
  "sourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
  "generator": "tools/build_data.py",
@@ -10,10 +10,10 @@
   "official": 6012,
   "contentEntries": 2500,
   "completeEntries": 2500,
-  "approvedSenses": 4597,
-  "approvedQuestions": 1368,
+  "approvedSenses": 4596,
+  "approvedQuestions": 2527,
   "derivedQuestions": 4,
-  "derivedCandidates": 25861,
+  "derivedCandidates": 25856,
   "derivedExcluded": 0
  },
  "levels": {
@@ -23,10 +23,10 @@
    "contentEntries": 417,
    "completeEntries": 417,
    "approvedSenses": 973,
-   "approvedQuestions": 265,
+   "approvedQuestions": 514,
    "derivedQuestions": 0,
-   "contentVersion": "cc7b6fc75a57",
-   "questionBankVersion": "dd2129218f4c",
+   "contentVersion": "f15c8d65cd2d",
+   "questionBankVersion": "a11c425adae2",
    "summary": "levels/L1/summary.json",
    "detail": [
     "levels/L1/detail-01.json",
@@ -46,7 +46,7 @@
    "batches": [
     "B-L1-000-R01",
     "B-L1-001",
-    "B-L1-002",
+    "B-L1-002-R01",
     "B-L1-003",
     "B-L1-004-R01"
    ],
@@ -58,10 +58,10 @@
    "contentEntries": 417,
    "completeEntries": 417,
    "approvedSenses": 855,
-   "approvedQuestions": 247,
+   "approvedQuestions": 455,
    "derivedQuestions": 0,
-   "contentVersion": "65fd1f7487a9",
-   "questionBankVersion": "b133cef49232",
+   "contentVersion": "93b44a8d5c96",
+   "questionBankVersion": "2362cf342b54",
    "summary": "levels/L2/summary.json",
    "detail": [
     "levels/L2/detail-01.json",
@@ -82,7 +82,7 @@
    "batches": [
     "B-L2-000-R01",
     "B-L2-001",
-    "B-L2-002",
+    "B-L2-002-R01",
     "B-L2-003",
     "B-L2-004-R01"
    ],
@@ -93,11 +93,11 @@
    "official": 1002,
    "contentEntries": 417,
    "completeEntries": 417,
-   "approvedSenses": 756,
-   "approvedQuestions": 230,
+   "approvedSenses": 755,
+   "approvedQuestions": 430,
    "derivedQuestions": 1,
-   "contentVersion": "446f8400f6a4",
-   "questionBankVersion": "e1d5e5963a95",
+   "contentVersion": "70db5322b810",
+   "questionBankVersion": "04777729d1a5",
    "summary": "levels/L3/summary.json",
    "detail": [
     "levels/L3/detail-01.json",
@@ -118,7 +118,7 @@
    "batches": [
     "B-L3-000-R01",
     "B-L3-001",
-    "B-L3-002",
+    "B-L3-002-R01",
     "B-L3-003",
     "B-L3-004-R01"
    ],
@@ -130,10 +130,10 @@
    "contentEntries": 416,
    "completeEntries": 416,
    "approvedSenses": 733,
-   "approvedQuestions": 216,
+   "approvedQuestions": 397,
    "derivedQuestions": 0,
    "contentVersion": "26d74568661e",
-   "questionBankVersion": "69b421271886",
+   "questionBankVersion": "4f2511e508d4",
    "summary": "levels/L4/summary.json",
    "detail": [
     "levels/L4/detail-01.json",
@@ -166,10 +166,10 @@
    "contentEntries": 416,
    "completeEntries": 416,
    "approvedSenses": 647,
-   "approvedQuestions": 208,
+   "approvedQuestions": 364,
    "derivedQuestions": 1,
-   "contentVersion": "11edcb77806d",
-   "questionBankVersion": "9656bd9b6130",
+   "contentVersion": "dd27d6ccde37",
+   "questionBankVersion": "5ed668e376f9",
    "summary": "levels/L5/summary.json",
    "detail": [
     "levels/L5/detail-01.json",
@@ -192,7 +192,7 @@
    "batches": [
     "B-L5-000-R01",
     "B-L5-001",
-    "B-L5-002",
+    "B-L5-002-R01",
     "B-L5-003",
     "B-L5-004-R01"
    ],
@@ -204,10 +204,10 @@
    "contentEntries": 417,
    "completeEntries": 417,
    "approvedSenses": 633,
-   "approvedQuestions": 202,
+   "approvedQuestions": 367,
    "derivedQuestions": 2,
    "contentVersion": "d52582658f60",
-   "questionBankVersion": "2e4427c68c9f",
+   "questionBankVersion": "2663b370b685",
    "summary": "levels/L6/summary.json",
    "detail": [
     "levels/L6/detail-01.json",
@@ -245,13 +245,13 @@
   },
   {
    "path": "levels/L1/detail-02.json",
-   "bytes": 187268,
-   "sha256": "9d219225df466c9057e3a8037614be855a94f16e77118f7fa2d3661d335624f8"
+   "bytes": 187219,
+   "sha256": "643742b2c9c1f64b358eca5361204ace1f9a658e9ffa6a2d8da9d64456d0b830"
   },
   {
    "path": "levels/L1/detail-03.json",
-   "bytes": 168636,
-   "sha256": "d35cd29d2cf73ccb7fde060e05b28311fa936326775dc9cff900bff801524580"
+   "bytes": 168460,
+   "sha256": "74fa8e042c64cd8c5ae64597bf90d3eaae75e7d12ab1d3ee19765464d7b387e4"
   },
   {
    "path": "levels/L1/detail-04.json",
@@ -270,13 +270,13 @@
   },
   {
    "path": "levels/L1/summary.json",
-   "bytes": 97089,
-   "sha256": "35df93467870afe31122bf00f4fbda281e0526d699e696099bac0e1ec6d7e179"
+   "bytes": 97120,
+   "sha256": "4ae9b817e73ac40deb99b6044c1ef09b489564d34f777270ef090d18dd0ddba8"
   },
   {
    "path": "levels/L1/text.json",
-   "bytes": 172447,
-   "sha256": "9af44d404e1bfc0b3f339303ede344580b4f7f6de2825b6d4514a590842a0970"
+   "bytes": 172416,
+   "sha256": "2f6b63a455e662cc935731897cb4de46fc8c4e683e22b2852e8354f70dcc1222"
   },
   {
    "path": "levels/L2/detail-01.json",
@@ -285,8 +285,8 @@
   },
   {
    "path": "levels/L2/detail-02.json",
-   "bytes": 184011,
-   "sha256": "8c32fcebe413f97677d464ca2c95919b98dc6568376f0e2c1eb83eaf6d256b81"
+   "bytes": 184044,
+   "sha256": "80cf52a6b00ccbac63978f7003429ae28712433fb2b3e49b1fc143563c22d75b"
   },
   {
    "path": "levels/L2/detail-03.json",
@@ -315,13 +315,13 @@
   },
   {
    "path": "levels/L2/summary.json",
-   "bytes": 98439,
-   "sha256": "bf7a8a71e321498f79289af94f6863051a2d68499aa271c551f676b75a1bd6ca"
+   "bytes": 98447,
+   "sha256": "b0306c9fc8f5a4ec28d1b7ba07709610b9389b56c5a62884c1477bfbaed8d79f"
   },
   {
    "path": "levels/L2/text.json",
-   "bytes": 188841,
-   "sha256": "3f6f798e1bf3be5ff936fb1ff697483903317a0f1be45300d90784d20205e2d7"
+   "bytes": 188874,
+   "sha256": "00be3e0d6be0a8c41572d8bb748f61c1f49f6da72e2746128656f7dd151d2551"
   },
   {
    "path": "levels/L3/detail-01.json",
@@ -330,8 +330,8 @@
   },
   {
    "path": "levels/L3/detail-02.json",
-   "bytes": 179175,
-   "sha256": "fab806b5958f01fb8f0dc2b4b581dd4dd539030eb568eff6eeae105ff85ebaf1"
+   "bytes": 179123,
+   "sha256": "e11f6a9a68b1f1071ccf0555752fb71fa7ff60e0234083b7dc7c2db209dd6b36"
   },
   {
    "path": "levels/L3/detail-03.json",
@@ -350,13 +350,13 @@
   },
   {
    "path": "levels/L3/summary.json",
-   "bytes": 91975,
-   "sha256": "32a24ff4c76eaebfecbfad95d4e5a5daeec2d299aa3add94725bc133a51e5fae"
+   "bytes": 91890,
+   "sha256": "4c7db0ab997ac682557c98eb60bef273898745c7e01cf63576ae1435fa709a58"
   },
   {
    "path": "levels/L3/text.json",
-   "bytes": 200825,
-   "sha256": "2f14940bc5a8c700590f2e536fd5acf57f7d370366bfa0af01f73db17af3e101"
+   "bytes": 200613,
+   "sha256": "ded8be76c1d7c3baa88c6b6ee958183ded635a487c77907d918422c52749ba65"
   },
   {
    "path": "levels/L4/detail-01.json",
@@ -410,8 +410,8 @@
   },
   {
    "path": "levels/L5/detail-02.json",
-   "bytes": 162621,
-   "sha256": "d41441d43d5a4102479e984aee7e6f9c212835618fb833364cc19a9d5f109cc4"
+   "bytes": 162977,
+   "sha256": "f9273b179004c8bb793ce12c734e38f4dcf17554eed7e6688ece19d91341b48b"
   },
   {
    "path": "levels/L5/detail-03.json",
@@ -441,12 +441,12 @@
   {
    "path": "levels/L5/summary.json",
    "bytes": 86752,
-   "sha256": "56d042169caeb526ce2ecbb4fc25e16b62c6329afb9424af29c99fd9f8c5ae37"
+   "sha256": "7005490aace93e7b05ddeb54d9424e376390e12190cd1cfd431a627cbd40b2b5"
   },
   {
    "path": "levels/L5/text.json",
-   "bytes": 231003,
-   "sha256": "0bbf9b1d7b1a9c9883399ee139f892c75ad5773b00cbf15380920ba75f3b7d6b"
+   "bytes": 230988,
+   "sha256": "9b3e6c8961e1e8af8cb534fd82814cbf5728fd52e046532f9995e28c144ed8ed"
   },
   {
    "path": "levels/L6/detail-01.json",
@@ -500,63 +500,63 @@
   },
   {
    "path": "quiz/L1/cloze-choice.json",
-   "bytes": 84392,
-   "sha256": "a47625564da414cd680f53a0a7d590d6f3d58cb16d7c5bfd1724745d394cb9b7"
+   "bytes": 115285,
+   "sha256": "142ba2aa93525747ce52e9838acb9d8df04439a55929032f1b093470b71b7cd9"
   },
   {
    "path": "quiz/L1/gsat-mock.json",
-   "bytes": 58057,
-   "sha256": "470029465ca425f2f372fd703983a1a5a9bd618e44b419f58c5cc2d9acc8ef61"
+   "bytes": 61601,
+   "sha256": "c87855d81f0b14eb3dc2c9109736b892fccdda1abdaf35535d0d4a7fab06e570"
   },
   {
    "path": "quiz/L1/polysemy.json",
-   "bytes": 50998,
-   "sha256": "e4d17c71693e4c26d0ab2b2a5e8e3a3ba5c3decb7d9297d6c044b747f8431e5f"
+   "bytes": 253464,
+   "sha256": "593bc9373c50628f377205c2d0f05802d517e0307ab4143cc428fd57cfb076d4"
   },
   {
    "path": "quiz/L1/preposition.json",
-   "bytes": 20249,
-   "sha256": "89dd7732b713cbf0638f98898d394d12009174b5276e1191b749ef6d608df4ef"
+   "bytes": 23170,
+   "sha256": "5413522de9c2b59b05adb3231f145bb526bc4173b43c346ebb9c5bc14a823445"
   },
   {
    "path": "quiz/L1/rare-sense.json",
-   "bytes": 37235,
-   "sha256": "6f2a8ce5b804f488ba23f166a5610fef561ea6d7e661c98b71061048c8e661e7"
+   "bytes": 62294,
+   "sha256": "9066b40a75c201ace16d4f9c36587fc991f6b37478a411649a3750ad317b953d"
   },
   {
    "path": "quiz/L2/cloze-choice.json",
-   "bytes": 75731,
-   "sha256": "ae170d421eceda440daa6bb506d7a3895193cee18d688372929ec45a602f51a6"
+   "bytes": 118740,
+   "sha256": "a4f764a0c42e49207685223c3aeb6a0acfff004a26fb143699346eeaeebdcf54"
   },
   {
    "path": "quiz/L2/gsat-mock.json",
-   "bytes": 58968,
-   "sha256": "17db50522d37a0796409367b95abf7625fc655ed0a44d70f02455f452a7b892e"
+   "bytes": 62424,
+   "sha256": "f8fda0f6592a2f07960b057fe707081f17e6531c5a0efbf7e64d873edc764def"
   },
   {
    "path": "quiz/L2/polysemy.json",
-   "bytes": 67897,
-   "sha256": "8bf2ee137cb500f82413ae7d77b1ee3d8ab20cdef8233bcd5db24d846c17cb50"
+   "bytes": 213745,
+   "sha256": "8c34fb6cf9546b153d83f742e9dc1b376d2f33d6142d4855f6d9861107758f96"
   },
   {
    "path": "quiz/L2/preposition.json",
-   "bytes": 8644,
-   "sha256": "2bd493fe359f9df6e80a8b1b6d6b4195dfe213527b09a67ba1de4297cecc67ba"
+   "bytes": 11336,
+   "sha256": "c2fc87d50ef30896a265cb443dc9f4dd9ce5a0612a6a3a0a3998dc7038c2a8ca"
   },
   {
    "path": "quiz/L2/rare-sense.json",
-   "bytes": 36994,
-   "sha256": "19832e3329f097dd3bb39f1ea11c7e21f093c2dd4da6bb4611125daf4c8a9199"
+   "bytes": 69055,
+   "sha256": "046d10866abfef6d8d6ca13c5e1910f589128512eab78b4793bc9750cb88e1e2"
   },
   {
    "path": "quiz/L3/cloze-choice.json",
-   "bytes": 88440,
-   "sha256": "5c8311aaafacc16c51126b00fdc555047bbcd46eee326cff05d2ccb951225fba"
+   "bytes": 137509,
+   "sha256": "f0b8118795f9f7dd4a4327632aa602ab2b957c7cc591361d01e2ab2f27fde8cb"
   },
   {
    "path": "quiz/L3/gsat-mock.json",
-   "bytes": 58275,
-   "sha256": "074bc54113ac9e241a8b09f24be340ded7db5efd933f0a2e3d69aba2809c733f"
+   "bytes": 61562,
+   "sha256": "3c391599685de13867faa723dfb3c208b503eb4de95d20634ed9d17da57a4fe2"
   },
   {
    "path": "quiz/L3/lex.json",
@@ -570,53 +570,53 @@
   },
   {
    "path": "quiz/L3/polysemy.json",
-   "bytes": 49605,
-   "sha256": "0e3d12ac8b60aeaedc10b22994c8d1db3eff9e278ec5e5dfc4d7f7e245ba5d05"
+   "bytes": 164852,
+   "sha256": "60fc06e8d5065e60caebf66bd893580e6d60012c333cf79c9be69d869b938eef"
   },
   {
    "path": "quiz/L3/preposition.json",
-   "bytes": 7395,
-   "sha256": "838ba86e71dea2873c6dfe87bb64a67aa09e2e7612fd8875378fba9090254825"
+   "bytes": 10217,
+   "sha256": "ed6222eeef1983ece1b1c2aa1e49f08c63136e4f9c7e97e89e3f69637c0b279b"
   },
   {
    "path": "quiz/L3/rare-sense.json",
-   "bytes": 28246,
-   "sha256": "9814d8103c0b22d6763751749f1c143e8f9fa3882bc5e29fb5cb2ffeec82fd91"
+   "bytes": 83293,
+   "sha256": "fe8f23b8c44fc6ad007062251077aebfa196baff6c58773e4cda0f21334174c1"
   },
   {
    "path": "quiz/L4/cloze-choice.json",
-   "bytes": 90871,
-   "sha256": "52e27cb6c6154f3cb48d5a6d64b16c0dbc2bc015afe3a6b4536e50cf2d2a6b93"
+   "bytes": 143508,
+   "sha256": "cb540aa66255cc424ab6e4a0cd4bdeaccaf2534a07900ae81307552cd398dd3f"
   },
   {
    "path": "quiz/L4/gsat-mock.json",
-   "bytes": 58346,
-   "sha256": "fe2668c5bb3fae8eaf812c7749778f3f590e1c131ebd72abad61c152e6d66146"
+   "bytes": 61739,
+   "sha256": "a0585245c12e494c7ab67410a8ae986b8277f54f98afd01dc8b245daf089e94d"
   },
   {
    "path": "quiz/L4/polysemy.json",
-   "bytes": 42672,
-   "sha256": "b78cca7e2ef8462b1ef4ca52a01561bdfa6a612a3293ff45ea56b705a4381061"
+   "bytes": 168026,
+   "sha256": "4d087a1f95a4dacad37947816e92115d55b1e4d6b38b737b959baac9f561905f"
   },
   {
    "path": "quiz/L4/preposition.json",
-   "bytes": 7514,
-   "sha256": "c3553bf0715b01affa98443b5175b3591bca0304562ded1a978c155f4cd489ff"
+   "bytes": 10639,
+   "sha256": "095447ad3b017ff11a01f680e01d8d8e83289a57280ac50127277ca29eb350f6"
   },
   {
    "path": "quiz/L4/rare-sense.json",
-   "bytes": 23898,
-   "sha256": "ee95935f033768814535309d1fd0905e7cba44cb66c56f98ff8a56724400e30d"
+   "bytes": 59210,
+   "sha256": "f64e4012f5f33e65fda4e8fc8c0e37d3a780b4b9a072223bfc99d2230449a712"
   },
   {
    "path": "quiz/L5/cloze-choice.json",
-   "bytes": 117664,
-   "sha256": "4f971abca1c2ce0ff5e57f309404aedb7b3b24f2fbdbc3e64cef367c4a1d4b12"
+   "bytes": 201662,
+   "sha256": "89767fb53bca099037a7bb20015b47575696feb89db8f6ca26d0b1525031f1f3"
   },
   {
    "path": "quiz/L5/gsat-mock.json",
-   "bytes": 57399,
-   "sha256": "5c74a67a0d9dd357d87c8e44f670cef577b842efd0f6db910566aec2b8cd9be9"
+   "bytes": 60985,
+   "sha256": "df4c01f42577fe9e15c214b5812dca2206dbcf55293dd3dd379b247b252e1d33"
   },
   {
    "path": "quiz/L5/lex.json",
@@ -630,28 +630,28 @@
   },
   {
    "path": "quiz/L5/polysemy.json",
-   "bytes": 16533,
-   "sha256": "a33a427ab5413e2f90ff76b89b93be8caec97325d18684643cb0b32025396c75"
+   "bytes": 104161,
+   "sha256": "24c7dba213d85648b10d18caad4e056e0bc2fdf4f17eaee7ddb38555bdfd2fd0"
   },
   {
    "path": "quiz/L5/preposition.json",
-   "bytes": 6114,
-   "sha256": "d12c2668e3c0548334122caad064a9f240fd021f66c74332036e38589c0ed770"
+   "bytes": 8986,
+   "sha256": "33975e7b1ff291aff8a41a7a3b6a5368959996a1aeb365b95b4be36ebe81a723"
   },
   {
    "path": "quiz/L5/rare-sense.json",
-   "bytes": 18428,
-   "sha256": "3ac93723f82e0ad5e598c73c86b1d6d0afd0eb388cf32aaf24847920746c3fdb"
+   "bytes": 39031,
+   "sha256": "1f26a3a62842090fbc679ad019330905079c02034818a81b3865eb2ea21ea9d4"
   },
   {
    "path": "quiz/L6/cloze-choice.json",
-   "bytes": 84529,
-   "sha256": "4b2d84333893d2e6ba5853c9850bb23aa1fd6f082e7956529cd843b46b768c68"
+   "bytes": 171157,
+   "sha256": "8006e0e8e33bd0585afc5c83379566033948980cf9ba67481bd887e5a6577365"
   },
   {
    "path": "quiz/L6/gsat-mock.json",
-   "bytes": 57809,
-   "sha256": "14bfb634f09780e8e8f8d2a3f62ec353a2c558966ae5a050301fcabdfc63d1d3"
+   "bytes": 61416,
+   "sha256": "ab8e19d312ed12e55db35414157ee6917b5a76325792910d214becc1de5e9157"
   },
   {
    "path": "quiz/L6/lex.json",
@@ -665,23 +665,23 @@
   },
   {
    "path": "quiz/L6/polysemy.json",
-   "bytes": 57249,
-   "sha256": "125b841e9d5b481178d885df5a0a2458f46b976285b086f736edb013196de11c"
+   "bytes": 153166,
+   "sha256": "e6e951e7eb51cd19b29ae2cbca6f5472ce4610e0238534eade58b2f3626d669f"
   },
   {
    "path": "quiz/L6/preposition.json",
-   "bytes": 7921,
-   "sha256": "b5aeeade9aae0f87665c4577189a33a231600a80fc40f36b4b1e6ba01dd19533"
+   "bytes": 10927,
+   "sha256": "c45e4bf3502c2c4d5bd45645f7190746f48f94ab9e4af698f993739254579983"
   },
   {
    "path": "quiz/L6/rare-sense.json",
-   "bytes": 7504,
-   "sha256": "1dad9360162fc7e55c44cd41be712653af586e59c802375118b812655e6ba466"
+   "bytes": 32747,
+   "sha256": "d458513da6f7f3cf6c503eb60f5f8c3b29aac9d55be9ab7f0e039d631cef42a2"
   },
   {
    "path": "quiz/index.json",
-   "bytes": 28332,
-   "sha256": "656f591bfe100e581a61c9c19133c8e10348ecf339273735a62db463f9a95855"
+   "bytes": 58123,
+   "sha256": "5bcbd28b9631968d0e58d03097741f14ab52bbcdda5606247c67b66ef7bf8896"
   }
  ]
 }

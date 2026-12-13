@@ -1,0 +1,80 @@
+{
+ "format": "vocab6000-lab/teacher-authorization-record",
+ "formatVersion": 1,
+ "purpose": "Separate teacher authorization record; not an importable content batch.",
+ "teacherAuthorization": {
+  "teacher": "Howard Chang",
+  "date": "2026-12-13",
+  "explicitUserMessage": "我確認並同意Phase 4 Round 2 Authored補強版的完整複核結果。正式授權你以Howard Chang的名義，核准全部1,159道已完成獨立複核及修訂的Authored題目，以及四份教材修訂批次。……chest S003依既定決策停用(retired)，保留原始ID、revision、歷史資料及學生既有學習紀錄，不刪除、不強制遷移至S002。先完成教材修訂及核准，再匯入依賴新版revision的條件式補題。……如果所有正式驗證及回歸測試均通過，且無任何阻擋問題，我授權你直接建立PR、確認CI通過、合併至main並完成GitHub Pages部署。",
+  "scope": "Phase 4 第二輪 Authored 補強版 1,159 題 (QB-L1-002～QB-L6-002，含 Claude 修訂 8 題) 及四份教材修訂批次 (B-L1/2/3/5-002-R01)。不變更 Derived 授權、正式 assessment holds 或學生學習紀錄。",
+  "authoredQuestionsAuthorized": 1159,
+  "questionsHeld": 0,
+  "contentRevisionBatches": 4,
+  "retiredSenses": [
+   "CEEC108-L3-0140-S003"
+  ],
+  "derivedRulesAuthorized": 0,
+  "publicationAuthorized": true
+ },
+ "imports": [
+  {
+   "importId": "IMP-20261213-R2R01",
+   "order": 1,
+   "record": "content/review/imports/IMP-20261213-R2R01.json",
+   "kind": "content-revision"
+  },
+  {
+   "importId": "IMP-20261213-Q2",
+   "order": 2,
+   "record": "content/review/imports/IMP-20261213-Q2.json",
+   "kind": "authored-questions",
+   "note": "教材修訂 promote 後才匯入；3 題條件式補題 (L2-0126-S001-CC01、L3-0140-S002-RS01、L5-0115-S002-RS01) 依新版 revision 通過 dependsOn 檢查"
+  }
+ ],
+ "source": {
+  "remediatedZipReviewed": "Vocabulary6000_Round2_Authored_Remediated_Claude_Reviewed.zip",
+  "remediatedZipSha256": "5f99566b414cf9d3918b7488497e08e0b87183c03200889c116cb947b8397d51"
+ },
+ "files": [
+  {
+   "file": "content/questions/L1/QB-L1-002.json",
+   "sha256": "9226cb6780548c20cd46d59a13db7398f1ea551ad98c5efc0e0cac7ae2e3d4b9"
+  },
+  {
+   "file": "content/questions/L2/QB-L2-002.json",
+   "sha256": "c85d0ebe76632f1b04d440d745fed550273f2a1e5429da044043f6f3284bf3c4"
+  },
+  {
+   "file": "content/questions/L3/QB-L3-002.json",
+   "sha256": "9b3a8ddea031991484f01947e0aced91a542e58f0a04c97f170427a8c8323df5"
+  },
+  {
+   "file": "content/questions/L4/QB-L4-002.json",
+   "sha256": "1bd164917fcaa9343d4808d45ca83644e46f7e02589d26991362ef188d5b240f"
+  },
+  {
+   "file": "content/questions/L5/QB-L5-002.json",
+   "sha256": "11cc3250b2f77a359ac79eb74889808f4963fcb1d6cb4e62b0d34caac01073e8"
+  },
+  {
+   "file": "content/questions/L6/QB-L6-002.json",
+   "sha256": "082452267f1117f36f8405b176ce611b7ec7ffd162975890ec734a4a14a67d63"
+  },
+  {
+   "file": "content/batches/L1/B-L1-002-R01.json",
+   "sha256": "739bce30d41bbb04494ee006aea1fdfd9c81e31ff034d875eff55e4e930d3767"
+  },
+  {
+   "file": "content/batches/L2/B-L2-002-R01.json",
+   "sha256": "4c4bb3950ffaf602b78ea40e7e32f6094d3f471c8cacb91014dc64d39e1c80e9"
+  },
+  {
+   "file": "content/batches/L3/B-L3-002-R01.json",
+   "sha256": "3bfbf94a8013585d58b333e7152f5f61119180a3ec8095f53da31bc3cd53d054"
+  },
+  {
+   "file": "content/batches/L5/B-L5-002-R01.json",
+   "sha256": "2e8ac0489b8df393f2ccd8e7b7064b39f4aa4c048952ceb5f78c33537bafc9cb"
+  }
+ ]
+}
