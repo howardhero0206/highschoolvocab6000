@@ -1,0 +1,84 @@
+# GitHub Pages 發布 (Phase 3 起)：只部署學生網站需要的檔案 (tools/build_site.mjs 白名單)。
+# - pull_request：只執行檢查並建立產物，不上傳、不部署，不會覆蓋正式網站。
+# - push 到 main、或在 main 手動執行 (workflow_dispatch)：檢查通過後才部署。
+# - Pages 來源仍是「Deploy from a branch」時自動略過部署 (切換順序見 docs/DEPLOY.md)。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 檢查資料與離線清單
+        run: |
+          python3 tools/build_data.py --check
+          node tools/build_derived.mjs --check
+          node tools/build_offline.mjs --check
+      - name: 靜態檢查與單元測試
+        run: |
+          node tests/check-ui-text.mjs
+          node tests/check-isolation.mjs
+          node --test tests/unit/*.test.mjs
+          python3 -m unittest discover -s tests/unit -p 'test_*.py'
+      - name: 建立並驗證部署產物 (白名單)
+        run: node tools/build_site.mjs --out _site --report site-report.json
+      - name: 是否部署
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deploy=false
+          if [ "$GITHUB_EVENT_NAME" != "pull_request" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || echo unknown)
+            if [ "$type" = "legacy" ]; then
+              echo "::notice::Pages 來源仍是 Deploy from a branch，本次只檢查不部署。切換到 GitHub Actions 後在 main 手動執行此工作流程。"
+            else
+              deploy=true
+            fi
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+          cat site-report.json
+      - if: steps.gate.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.gate.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

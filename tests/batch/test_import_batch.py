@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""
+Phase 3.4 批次匯入操作測試 (全部在暫存的 repo 複本中執行，正式 content/ 及 data/ 不會被修改)。
+
+  python3 tests/batch/test_import_batch.py            # 約 2～3 分鐘
+測試批次以 Pilot 已核准教材為版型、替換到尚未開始的官方詞條 (createdBy=MOCK)，只用來驗證流程，不是教材。
+"""
+import copy
+import hashlib
+import json
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'tools'))
+sys.path.insert(0, str(REPO / 'tests' / 'fixtures'))
+import v6klib as L  # noqa: E402
+import make_scale_content as M  # noqa: E402
+
+NOW = '2026-12-12T12:00:00+08:00'
+IGNORE = shutil.ignore_patterns('.git', 'node_modules', '__pycache__', 'staging')
+
+
+def pending(obj):
+    for x in [obj] + (obj.get('forms') or []) + (obj.get('senses') or []):
+        x['review'] = {'status': 'ai-reviewed', 'author': 'MOCK', 'aiReviewedBy': 'MOCK', 'aiReviewedAt': NOW, 'revision': 0}
+    return obj
+
+
+def tree_hash(root, rels):
+    h = hashlib.sha256()
+    for rel in rels:
+        p = root / rel
+        files = sorted(x for x in p.rglob('*') if x.is_file()) if p.is_dir() else ([p] if p.exists() else [])
+        for f in files:
+            h.update(str(f.relative_to(root)).encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+class Sandbox:
+    def __init__(self):
+        self.dir = Path(tempfile.mkdtemp(prefix='v6k-batch-test-'))
+        self.root = self.dir / 'repo'
+        shutil.copytree(REPO, self.root, ignore=IGNORE)
+        (self.root / '.v6k-test-sandbox').write_text('batch import test sandbox\n')
+        self.inbox = self.dir / 'inbox'
+        self.inbox.mkdir()
+
+    def run(self, *args, tool='tools/import_batch.py', check=None):
+        r = subprocess.run([sys.executable, tool, *map(str, args)], cwd=str(self.root), capture_output=True, text=True)
+        out = r.stdout + r.stderr
+        if check is not None:
+            assert (r.returncode == 0) == check, f'exit {r.returncode}：{out[-3000:]}'
+        return r.returncode, out
+
+    def write(self, name, doc):
+        p = self.inbox / name
+        p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
+        return p
+
+    def runtime_ids(self):
+        return {q['questionId']: L.question_hash(q) for q in L.runtime_questions(self.root / 'data')}
+
+    def summary_entries(self, level):
+        m = L.load_json(self.root / 'data' / 'manifest.json')
+        return m['levels'][str(level)]['entries'] if isinstance(m['levels'], dict) else None
+
+
+class BatchImportTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.S = Sandbox()
+        cls.official = L.load_official(L.OFFICIAL_PATH)
+        owned = set()
+        for p in (REPO / 'content' / 'batches').glob('L*/*.json'):
+            owned |= {e['entryId'] for e in L.load_json(p)['entries']}
+        cls.owned = owned
+        tpls, qtpls = M.load_templates()
+        rnd = random.Random(7)
+        sc = M.SCEN['full']
+        cls.fresh = []
+        for i, e in enumerate(x for x in cls.official['entries'] if x['level'] == 1 and x['entryId'] not in owned):
+            x = M.make_entry(e, rnd, sc, tpls, i)
+            if x and len(x['senses']) >= 2:
+                cls.fresh.append((x, M.make_authored(x, qtpls, 3, rnd, i)))
+            if len(cls.fresh) >= 40:
+                break
+        cls.before_304 = cls.S.runtime_ids()
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.S.dir, ignore_errors=True)
+
+    # ---------------------------------------------------------- 產生測試批次
+    def content_doc(self, bid, items):
+        return {'format': 'vocab6000-lab/content', 'formatVersion': 1, 'schemaVersion': L.SPEC_VERSION, 'batchId': bid,
+                'datasetId': self.official['datasetId'], 'officialSourceSha256': self.official['sourceSha256'], 'level': 1,
+                'createdBy': 'MOCK batch-import test', 'createdAt': NOW, 'notes': ['測試流程用模擬批次'],
+                'entries': [pending(copy.deepcopy(e)) for e, _ in items]}
+
+    def question_doc(self, bid, cbid, items):
+        qs = []
+        for _, q in items:
+            for x in copy.deepcopy(q):
+                x['review'] = {'status': 'ai-reviewed', 'author': 'MOCK', 'aiReviewedBy': 'MOCK', 'aiReviewedAt': NOW, 'revision': 0}
+                qs.append(x)
+        return {'format': 'vocab6000-lab/question-bank', 'formatVersion': 1, 'schemaVersion': L.SPEC_VERSION, 'batchId': bid,
+                'datasetId': self.official['datasetId'], 'contentBatchIds': [cbid], 'level': 1, 'createdBy': 'MOCK batch-import test',
+                'createdAt': NOW, 'notes': ['測試流程用模擬題目'], 'questions': qs}
+
+    def staged_path(self, imp, rel):
+        return self.S.root / 'content' / 'staging' / imp / rel
+
+    def approve(self, imp, rel, *ids):
+        args = ['--ids', *ids] if ids else ['--all']
+        return self.S.run(self.staged_path(imp, rel), '--by', 'Howard Chang', *args, tool='tools/approve_batch.py', check=True)
+
+    # ---------------------------------------------------------- 情境
+    def test_01_dry_run_writes_nothing(self):
+        p = self.S.write('B-L1-001.json', self.content_doc('B-L1-001', self.fresh[0:5]))
+        h = tree_hash(self.S.root, ['content', 'data'])
+        code, out = self.S.run('stage', p, '--dry-run', '--import-id', 'T01')
+        self.assertEqual(code, 0, out)
+        self.assertIn('dry-run', out)
+        self.assertEqual(h, tree_hash(self.S.root, ['content', 'data']))
+        self.assertFalse((self.S.root / 'content' / 'staging' / 'T01').exists())
+
+    def test_02_normal_single_batch(self):
+        p = self.S.write('B-L1-001.json', self.content_doc('B-L1-001', self.fresh[0:5]))
+        self.S.run('stage', p, '--import-id', 'T02', check=True)
+        self.assertTrue((self.S.root / 'content' / 'staging' / 'T02' / 'review-summary.md').exists())
+        # 尚未核准就鎖定 → 拒絕；尚未鎖定就 promote → 拒絕
+        self.assertNotEqual(self.S.run('lock', 'T02', '--by', 'Howard Chang')[0], 0)
+        self.assertNotEqual(self.S.run('promote', 'T02', '--by', 'Howard Chang')[0], 0)
+        self.assertNotEqual(self.S.run('lock', 'T02', '--by', 'ChatGPT')[0], 0)    # 只有 Howard
+        self.approve('T02', 'batches/L1/B-L1-001.json')
+        self.S.run('lock', 'T02', '--by', 'Howard Chang', check=True)
+        self.S.run('promote', 'T02', '--by', 'Howard Chang', '--dry-run', check=True)
+        self.assertFalse((self.S.root / 'content' / 'batches' / 'L1' / 'B-L1-001.json').exists())
+        code, out = self.S.run('promote', 'T02', '--by', 'Howard Chang')
+        self.assertEqual(code, 0, out)
+        self.assertTrue((self.S.root / 'content' / 'batches' / 'L1' / 'B-L1-001.json').exists())
+        self.assertTrue((self.S.root / 'content' / 'review' / 'imports' / 'T02.json').exists())
+        lv1 = L.load_json(self.S.root / 'content' / 'batches' / 'L1' / 'B-L1-001.json')
+        self.assertTrue(all(L.is_approved(e) for e in lv1['entries']))
+        # 既有 304 題逐題不變；新詞條只產生待審 Derived 候選題，不會自動授權
+        after = self.S.runtime_ids()
+        for qid, h in self.before_304.items():
+            self.assertEqual(after.get(qid), h, qid)
+        self.assertEqual(len(after), len(self.before_304))
+        new_ids = {e['entryId'] for e, _ in self.fresh[0:5]}
+        cand = [q for p in (self.S.root / 'content' / 'derived').glob('L1/*.json') for q in L.load_json(p)['questions'] if q['entryId'] in new_ids]
+        self.assertTrue(cand)
+        self.assertTrue(all(q['review']['status'] == 'pending' for q in cand))
+        # 重新執行同一批 promote → 拒絕
+        self.assertNotEqual(self.S.run('promote', 'T02', '--by', 'Howard Chang')[0], 0)
+
+    def test_03_duplicate_batch_and_entries(self):
+        # 同批次 ID 重複匯入
+        p = self.S.write('dup.json', self.content_doc('B-L1-001', self.fresh[0:5]))
+        code, out = self.S.run('stage', p, '--import-id', 'T03a')
+        self.assertNotEqual(code, 0)
+        self.assertIn('batch-exists', out)
+        # 新批次 ID 但部分詞條已完成 (含 Pilot 100 詞條)
+        pilot = next(L.load_json(x) for x in sorted((REPO / 'content' / 'batches' / 'L1').glob('*-R*.json')))
+        doc = self.content_doc('B-L1-002', self.fresh[0:1] + self.fresh[10:12])
+        e = pending(copy.deepcopy(pilot['entries'][0]))
+        doc['entries'].append(e)
+        code, out = self.S.run('stage', self.S.write('partial.json', doc), '--import-id', 'T03b')
+        self.assertNotEqual(code, 0)
+        self.assertIn(self.fresh[0][0]['entryId'], out)
+        self.assertIn(e['entryId'], out)
+        self.assertFalse((self.S.root / 'content' / 'staging' / 'T03b').exists())
+
+    def test_04_schema_and_official_errors(self):
+        doc = self.content_doc('B-L1-003', self.fresh[12:14])
+        del doc['entries'][0]['senses'][0]['meaningZh']
+        code, out = self.S.run('stage', self.S.write('schema.json', doc), '--import-id', 'T04a')
+        self.assertNotEqual(code, 0)
+        self.assertIn('schema', out)
+        doc = self.content_doc('B-L1-003', self.fresh[12:14])
+        doc['entries'][0]['officialHeadword'] = 'notaword'
+        doc['entries'][1]['entryId'] = 'CEEC108-L1-1003'
+        code, out = self.S.run('stage', self.S.write('official.json', doc), '--import-id', 'T04b')
+        self.assertNotEqual(code, 0)
+        self.assertIn('CEEC108-L1-1003', out)
+        doc = self.content_doc('B-L1-003', self.fresh[12:14])
+        doc['level'] = 2
+        code, out = self.S.run('stage', self.S.write('level.json', doc), '--import-id', 'T04c')
+        self.assertNotEqual(code, 0)
+        self.assertIn('batch-level-mismatch', out)
+        # 無效 JSON、ZIP 路徑穿越
+        bad = self.S.inbox / 'bad.json'
+        bad.write_text('{"format": ', encoding='utf-8')
+        z = self.S.inbox / 'evil.zip'
+        with zipfile.ZipFile(z, 'w') as f:
+            f.writestr('../../escape.json', '{}')
+        code, out = self.S.run('stage', bad, z, '--import-id', 'T04d')
+        self.assertNotEqual(code, 0)
+        self.assertIn('json', out)
+        self.assertIn('路徑穿越', out)
+
+    def test_05_revision_conflicts(self):
+        base = REPO / 'content' / 'batches' / 'L1'
+        pilot_r = sorted(base.glob('*-R*.json'))[-1]
+        d = L.load_json(pilot_r)
+        m = L.BATCH_RE.match(d['batchId'])
+        nxt = f'B-L1-{m.group(2)}-R{int(m.group(3) or 0) + 1:02d}'
+        rev = copy.deepcopy(d)
+        rev['batchId'] = nxt
+        rev['supersedes'] = [d['batchId']]
+        s = rev['entries'][0]['senses'][0]
+        s['meaningZh'] = s['meaningZh'] + '(修訂)'          # 內容改了但 revision 沒加
+        code, out = self.S.run('stage', self.S.write('rev.json', rev), '--import-id', 'T05a')
+        self.assertNotEqual(code, 0)
+        self.assertIn('revision-not-incremented', out)
+        rev2 = copy.deepcopy(rev)
+        rev2.pop('supersedes')
+        code, out = self.S.run('stage', self.S.write('rev2.json', rev2), '--import-id', 'T05b')
+        self.assertNotEqual(code, 0)
+        self.assertIn('revision-without-supersedes', out)
+        rev3 = copy.deepcopy(rev)
+        rev3['entries'][0]['senses'] = rev3['entries'][0]['senses'][1:] or rev3['entries'][0]['senses']
+        rev3['entries'][0]['senses'][0]['review']['revision'] = L.revision_of(rev3['entries'][0]['senses'][0])
+        if len(d['entries'][0]['senses']) > 1:
+            code, out = self.S.run('stage', self.S.write('rev3.json', rev3), '--import-id', 'T05c')
+            self.assertNotEqual(code, 0)
+            self.assertIn('id-removed', out)
+
+    def test_06_content_and_questions_partial_approval(self):
+        items = self.fresh[20:24]
+        c = self.content_doc('B-L1-004', items)
+        q = self.question_doc('QB-L1-004', 'B-L1-004', items)
+        self.assertTrue(q['questions'])
+        z = self.S.inbox / 'chatgpt-delivery.zip'
+        with zipfile.ZipFile(z, 'w') as f:
+            f.writestr('delivery/B-L1-004.json', json.dumps(c, ensure_ascii=False))
+            f.writestr('delivery/QB-L1-004.json', json.dumps(q, ensure_ascii=False))
+            f.writestr('delivery/readme.txt', '略過非 JSON 檔')
+        code, out = self.S.run('stage', z, '--import-id', 'T06', '--report-dir', self.S.dir / 'reports')
+        self.assertEqual(code, 0, out)
+        self.assertTrue((self.S.dir / 'reports' / 'review-T06.md').exists())
+        rec = L.load_json(self.staged_path('T06', 'import-record.json'))
+        self.assertTrue(all(s['zip']['sha256'] for s in rec['sources']))
+        # 教材只核准前 3 個詞條；題目只核准指定的 ID，並暫緩 1 題
+        eids = [e['entryId'] for e, _ in items]
+        self.approve('T06', 'batches/L1/B-L1-004.json', *eids[:3])
+        qids = [x['questionId'] for x in q['questions'] if x['entryId'] in eids[:3]]
+        self.assertGreaterEqual(len(qids), 2)
+        self.approve('T06', 'questions/L1/QB-L1-004.json', *qids)
+        held = qids[0]
+        self.S.run('lock', 'T06', '--by', 'Howard Chang', '--hold', held, '--reason', '測試暫緩', check=True)
+        # 鎖定後修改待審檔 → promote 拒絕；重新鎖定後可移入
+        p = self.staged_path('T06', 'questions/L1/QB-L1-004.json')
+        orig = p.read_bytes()
+        p.write_text(orig.decode().replace('"notes": [', '"notes": ["changed", ', 1), encoding='utf-8')
+        code, out = self.S.run('promote', 'T06', '--by', 'Howard Chang')
+        self.assertNotEqual(code, 0)
+        self.assertIn('鎖定後被修改', out)
+        p.write_bytes(orig)
+        code, out = self.S.run('promote', 'T06', '--by', 'Howard Chang', '--skip-tests')
+        self.assertEqual(code, 0, out)
+        rt = self.S.runtime_ids()
+        self.assertNotIn(held, rt)
+        for x in qids[1:]:
+            self.assertIn(x, rt)
+        unapproved_q = [x['questionId'] for x in q['questions'] if x['entryId'] not in eids[:3]]
+        for x in unapproved_q:
+            self.assertNotIn(x, rt)
+        holds = L.load_json(self.S.root / 'content' / 'authored-holds.json')['holds']
+        self.assertIn(held, {h['questionId'] for h in holds})
+        # 未核准詞條不進入學生字庫
+        summ = (self.S.root / 'data' / 'levels' / 'L1').glob('*.json')
+        txt = ''.join(x.read_text(encoding='utf-8') for x in summ)
+        self.assertNotIn(f'"{eids[3]}-S001"', txt)
+
+    def test_07_dependson_mismatch_and_unapproved(self):
+        items = self.fresh[30:32]
+        c = self.content_doc('B-L1-005', items)
+        q = self.question_doc('QB-L1-005', 'B-L1-005', items)
+        q['questions'][0]['dependsOn'][0]['revision'] = 5
+        code, out = self.S.run('stage', self.S.write('c5.json', c), self.S.write('q5.json', q), '--import-id', 'T07')
+        self.assertNotEqual(code, 0)
+        self.assertIn('dependency-stale', out)
+        # 題庫批次號 900 段保留給 Derived；Authored 批次不得含 derived 題
+        q2 = self.question_doc('QB-L1-905', 'B-L1-005', items)
+        code, out = self.S.run('stage', self.S.write('c5.json', c), self.S.write('q905.json', q2), '--import-id', 'T07b')
+        self.assertNotEqual(code, 0)
+        self.assertIn('batch-number-reserved', out)
+
+    def test_08_failure_rolls_back(self):
+        items = self.fresh[33:35]
+        p = self.S.write('B-L1-006.json', self.content_doc('B-L1-006', items))
+        self.S.run('stage', p, '--import-id', 'T08', check=True)
+        self.approve('T08', 'batches/L1/B-L1-006.json')
+        self.S.run('lock', 'T08', '--by', 'Howard Chang', check=True)
+        h = tree_hash(self.S.root, L_TX)
+        code, out = self.S.run('promote', 'T08', '--by', 'Howard Chang', '--fail-at', '更新離線清單')
+        self.assertNotEqual(code, 0)
+        self.assertIn('已完整還原', out)
+        self.assertEqual(h, tree_hash(self.S.root, L_TX))
+        # 模擬程序在複製後被中斷 → 下一次任何指令先依交易紀錄還原
+        code, out = self.S.run('promote', 'T08', '--by', 'Howard Chang', '--crash-at', 'copy')
+        self.assertNotEqual(code, 0)
+        self.assertTrue((self.S.root / 'content' / 'staging' / '.transaction.json').exists())
+        self.assertNotEqual(h, tree_hash(self.S.root, L_TX))
+        code, out = self.S.run('list')
+        self.assertIn('已依交易紀錄還原', out)
+        self.assertEqual(h, tree_hash(self.S.root, L_TX))
+        self.assertFalse(any(x.name.startswith('v6k-tx-') for x in (self.S.root / 'content' / 'staging').iterdir()))
+        # 還原後可重新執行並成功
+        code, out = self.S.run('promote', 'T08', '--by', 'Howard Chang', '--skip-tests')
+        self.assertEqual(code, 0, out)
+
+    def test_09_discard_and_cross_staging_conflict(self):
+        items = self.fresh[36:38]
+        p = self.S.write('B-L1-007.json', self.content_doc('B-L1-007', items))
+        self.S.run('stage', p, '--import-id', 'T09a', check=True)
+        p2 = self.S.write('B-L1-008.json', self.content_doc('B-L1-008', items))
+        code, out = self.S.run('stage', p2, '--import-id', 'T09b')
+        self.assertNotEqual(code, 0)          # 詞條已在另一個待審批次
+        self.assertIn('T09a', out)
+        self.S.run('discard', 'T09a', check=True)
+        self.S.run('stage', p2, '--import-id', 'T09b', check=True)
+
+    def test_10_mock_refused_in_real_repo(self):
+        p = self.S.write('mock.json', self.content_doc('B-L1-099', self.fresh[38:39]))
+        h = tree_hash(REPO, ['content', 'data'])
+        r = subprocess.run([sys.executable, 'tools/import_batch.py', 'stage', str(p), '--dry-run'], cwd=str(REPO), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('mock-batch', r.stdout + r.stderr)
+        self.assertEqual(h, tree_hash(REPO, ['content', 'data']))
+        self.assertFalse((REPO / 'content' / 'staging').exists())
+
+    def test_11_full_checks_after_imports(self):
+        for cmd in (['tools/build_data.py', '--check'],):
+            self.S.run(*cmd[1:], tool=cmd[0], check=True)
+        r = subprocess.run(['node', 'tools/build_derived.mjs', '--check'], cwd=str(self.S.root), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = subprocess.run(['node', 'tools/build_offline.mjs', '--check'], cwd=str(self.S.root), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        after = self.S.runtime_ids()
+        for qid, h in self.before_304.items():
+            self.assertEqual(after.get(qid), h, qid)
+
+
+L_TX = ['content/batches', 'content/questions', 'content/derived', 'content/authored-holds.json', 'data', 'sw.js']
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

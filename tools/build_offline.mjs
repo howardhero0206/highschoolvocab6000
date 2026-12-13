@@ -36,7 +36,7 @@ const INCLUDE = [
   /^data\/quiz\/index\.json$/, /^data\/levels\/L[1-6]\/summary\.json$/,
   /^assets\/.+\.(svg|png)$/,
 ];
-const EXTRA_RE = /^data\/(?:levels\/L([1-6])\/detail-\d+|quiz\/L([1-6])\/[\w-]+)\.json$/;
+const EXTRA_RE = /^data\/(?:levels\/L([1-6])\/(?:detail-\d+|text)|quiz\/L([1-6])\/[\w-]+)\.json$/;
 const files = walk(LAB).map(rel).filter(p => !SKIP.some(d => p.startsWith(d)) && !p.endsWith('.md') && p !== 'sw.js').sort();
 const core = files.filter(p => INCLUDE.some(re => re.test(p)));
 const extra = files.filter(p => EXTRA_RE.test(p));

@@ -42,6 +42,14 @@ const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'clo
 const RULE_OF = Object.fromEntries(DERIVED.map(t => [t, 'R-' + t]));
 /* 每個 (級別、題型) 一個批次：QB-L{n}-901 … 908 (900 號段保留給 derived，不與 ChatGPT 交付的 authored 批次重疊) */
 const BATCH_NO = Object.fromEntries(DERIVED.map((t, i) => [t, 901 + i]));
+/* Phase 3.4：每個題庫檔最多 500 題 (schema 上限)。超過時同題型依序分檔：第 1 檔沿用 901～908，
+   第 k+1 檔 (k = 1～11) 為 909 + 題型序號×11 + (k−1)，每級每題型最多 12 檔 (6,000 題)，編號不超過 996。 */
+const MAX_PER_FILE = 500;
+function batchNo(t, k) {
+  if (k === 0) return BATCH_NO[t];
+  if (k > 11) throw new Error(`${t} 候選題超過每級 6,000 題，請擴充批次編號規則`);
+  return 909 + DERIVED.indexOf(t) * 11 + (k - 1);
+}
 const LEVEL_CEFR = { 1: 'A2', 2: 'A2', 3: 'B1', 4: 'B1', 5: 'B2', 6: 'B2' };
 const POS_ENUM = new Set(['n.', 'v.', 'vt.', 'vi.', 'adj.', 'adv.', 'prep.', 'conj.', 'pron.', 'art.', 'aux.', 'det.']);
 const GROUP_LABEL = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞' };
@@ -136,6 +144,7 @@ export function loadApproved(contentDir) {
     }
   }
   const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs };
+  buildScaleIndexes(ix);
   infos.forEach(x => {
     // 正解「已知字義」集合：同拼字的所有已核准字義＋本字義的同義字及詞條易混淆字的中文 (含這些字在教材中的已核准字義)
     const list = (glossesOf.get(x.tnorm) || []).slice();
@@ -151,6 +160,52 @@ export function loadApproved(contentDir) {
 }
 
 /*
+  Phase 3.4 大型字庫效能：以下索引只把「一定會被排除」的候選字跳過，保留原本的掃描順序及排除統計，
+  產生結果與逐一掃描全部字義完全相同 (node tools/build_derived.mjs --check 驗證)。
+  - 誘答池：只掃描相鄰級別 (±1) 且同詞性群的字義；「級別不相鄰」「詞性群不同」的排除數以計數補上。
+  - 拼字提示唯一性：依 (首字母、字母數) 分組；填空其他合理答案：依 (詞性群、首字母) 分組；同義群：依 senseGroupId 分組。
+*/
+const letterKey = w => `${w[0]}|${w.replace(/[^a-z]/g, '').length}`;
+function pushTo(map, k, v) { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); }
+function buildScaleIndexes(ix) {
+  ix.infos.forEach((x, i) => { x.idx = i; });
+  ix.bySpell = new Map(); ix.byGroupFirst = new Map(); ix.byGroupId = new Map();
+  for (const c of ix.infos) {
+    pushTo(ix.bySpell, letterKey(c.tnorm), c);
+    pushTo(ix.byGroupFirst, `${c.group}|${c.tnorm[0]}`, c);
+    if (c.groupId) pushTo(ix.byGroupId, c.groupId, c);
+  }
+  ix.poolCache = new Map();
+}
+/* (級別、詞性群) 的候選字義 (原順序) 及兩種結構性排除的數量與第一次出現位置 (維持 excl 物件的鍵順序) */
+function poolBase(ix, info) {
+  const k = `${info.level}|${info.group}`;
+  let b = ix.poolCache.get(k);
+  if (!b) {
+    b = { list: [], notAdj: 0, notAdjFirst: -1, grp: 0, grpFirst: -1 };
+    ix.infos.forEach((c, i) => {
+      if (Math.abs(c.level - info.level) > 1) { b.notAdj++; if (b.notAdjFirst < 0) b.notAdjFirst = i; }
+      else if (c.group !== info.group) { b.grp++; if (b.grpFirst < 0) b.grpFirst = i; }
+      else b.list.push(c);
+    });
+    ix.poolCache.set(k, b);
+  }
+  return b;
+}
+/* 依第一次出現的位置組成排除統計 (與逐一掃描時 tally 的鍵順序相同) */
+function orderedExcl(b, firsts, counts) {
+  const keys = [];
+  if (b.notAdj) keys.push([b.notAdjFirst, 'level-not-adjacent', b.notAdj]);
+  if (b.grp) keys.push([b.grpFirst, 'pos-group-differs', b.grp]);
+  for (const [r, i] of firsts) keys.push([i, r, counts[r]]);
+  keys.sort((x, y) => x[0] - y[0]);
+  return Object.fromEntries(keys.map(([, r, n]) => [r, n]));
+}
+function tallyAt(st, reason, i) { if (!(reason in st.counts)) { st.counts[reason] = 0; st.firsts.push([reason, i]); } st.counts[reason]++; }
+let KEEP_POOLS = false;
+export function keepPools(v) { KEEP_POOLS = !!v; }
+
+/*
   拼字／填空的「另一個合理答案」判斷用：比 zhOverlap (共用任一實義字即算重疊) 嚴格，
   只在字義項目相同或互相包含、或共用兩個連續實義字時視為意思相近 (例：「同意；一致」與「同意接受」)。
   誘答排除 (英翻中、中翻英、配對) 仍用較保守的 zhOverlap。
@@ -161,12 +216,18 @@ function meaningClose(a, b) {
     if (x === y) return true;
     if (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x))) return true;
   }
-  const bi = g => { const t = [...String(g).replace(/\([^)]*\)/g, '')].filter(ch => /[\u3400-\u9fff]/.test(ch)); const o = new Set(); for (let i = 0; i + 1 < t.length; i++) o.add(t[i] + t[i + 1]); return o; };
-  const ba = bi(a), bb = bi(b);
+  const ba = bigrams(a), bb = bigrams(b);
   for (const x of ba) if (bb.has(x)) return true;
   return false;
 }
 
+const BIGRAMS = new Map();
+function bigrams(g) {
+  const k = String(g);
+  let o = BIGRAMS.get(k);
+  if (!o) { const t = [...k.replace(/\([^)]*\)/g, '')].filter(ch => /[\u3400-\u9fff]/.test(ch)); o = new Set(); for (let i = 0; i + 1 < t.length; i++) o.add(t[i] + t[i + 1]); BIGRAMS.set(k, o); }
+  return o;
+}
 const known = (ix, word) => unionSig(ix.glossesOf.get(normEn(word)) || []);
 
 /* ------------------------------ 誘答選擇 ------------------------------ */
@@ -189,22 +250,22 @@ const coreLen = g => String(g).replace(/\([^)]*\)/g, '').replace(/[…\s；、�
 
 /* 英翻中／聽音辨義的候選誘答 (中文字義) */
 function meaningPool(ix, info, listening) {
-  const excl = {};
+  const st = { counts: {}, firsts: [] };
   const pool = [];
-  for (const c of ix.infos) {
+  const b = poolBase(ix, info);
+  for (const c of b.list) {
     if (c === info) continue;
-    if (Math.abs(c.level - info.level) > 1) { tally(excl, 'level-not-adjacent'); continue; }
-    if (c.group !== info.group) { tally(excl, 'pos-group-differs'); continue; }
-    if (c.entryId === info.entryId || c.tnorm === info.tnorm) { tally(excl, 'same-entry-or-spelling'); continue; }
-    if (info.groupId && c.groupId === info.groupId) { tally(excl, 'same-sense-group'); continue; }
-    if (!c.clean) { tally(excl, 'gloss-not-clean'); continue; }
-    if (sameFamily(c.target, info.target)) { tally(excl, 'same-word-family'); continue; }
-    if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tally(excl, 'synonym-or-confusable'); continue; }
-    if (sigOverlap(glossSig(c.gloss), info.knownSig)) { tally(excl, 'gloss-overlaps-target-meanings'); continue; }
-    if (listening && homophones(c.target, info.target)) { tally(excl, 'homophone'); continue; }
+    const i = c.idx;
+    if (c.entryId === info.entryId || c.tnorm === info.tnorm) { tallyAt(st, 'same-entry-or-spelling', i); continue; }
+    if (info.groupId && c.groupId === info.groupId) { tallyAt(st, 'same-sense-group', i); continue; }
+    if (!c.clean) { tallyAt(st, 'gloss-not-clean', i); continue; }
+    if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
+    if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
+    if (sigOverlap(glossSig(c.gloss), info.knownSig)) { tallyAt(st, 'gloss-overlaps-target-meanings', i); continue; }
+    if (listening && homophones(c.target, info.target)) { tallyAt(st, 'homophone', i); continue; }
     pool.push(c);
   }
-  return { pool, excl };
+  return { pool, excl: orderedExcl(b, st.firsts, st.counts) };
 }
 const glossMutual = (a, b) => !zhOverlap(a.gloss, b.gloss) && a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) && a.gloss !== b.gloss;
 
@@ -309,23 +370,24 @@ function genWordChoice(ix, info, rules) {
   if (!info.clean) return { skip: 'gloss-not-clean' };
   if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
   const rnd = rngFor(type + info.senseId);
-  const excl = {}; const pool = []; const seen = new Set();
+  const st = { counts: {}, firsts: [] }; const pool = []; const seen = new Set();
   const tsig = glossSig(info.gloss);
-  for (const c of ix.infos) {
+  const b = poolBase(ix, info);
+  for (const c of b.list) {
     if (c === info) continue;
-    if (Math.abs(c.level - info.level) > 1) { tally(excl, 'level-not-adjacent'); continue; }
-    if (c.group !== info.group) { tally(excl, 'pos-group-differs'); continue; }
-    if (c.entryId === info.entryId || c.tnorm === info.tnorm) { tally(excl, 'same-entry-or-spelling'); continue; }
-    if (info.groupId && c.groupId === info.groupId) { tally(excl, 'same-sense-group'); continue; }
-    if (seen.has(c.tnorm)) { tally(excl, 'duplicate-word'); continue; }
-    if (!SINGLE.test(c.target)) { tally(excl, 'not-single-word'); continue; }
-    if (sameFamily(c.target, info.target)) { tally(excl, 'same-word-family'); continue; }
-    if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tally(excl, 'synonym-or-confusable'); continue; }
+    const i = c.idx;
+    if (c.entryId === info.entryId || c.tnorm === info.tnorm) { tallyAt(st, 'same-entry-or-spelling', i); continue; }
+    if (info.groupId && c.groupId === info.groupId) { tallyAt(st, 'same-sense-group', i); continue; }
+    if (seen.has(c.tnorm)) { tallyAt(st, 'duplicate-word', i); continue; }
+    if (!SINGLE.test(c.target)) { tallyAt(st, 'not-single-word', i); continue; }
+    if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
+    if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
     // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊 → 可能也是正解
-    if (sigOverlap(tsig, c.knownSig)) { tally(excl, 'word-has-overlapping-meaning'); continue; }
+    if (sigOverlap(tsig, c.knownSig)) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
     seen.add(c.tnorm);
     pool.push(c);
   }
+  const excl = orderedExcl(b, st.firsts, st.counts);
   const picked = pick(pool, 3, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: (a, b) => a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) });
   if (!picked) return { skip: 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.target, true), picked.map(c => optOf(c, c.target, true)), rnd);
@@ -343,13 +405,13 @@ function spellClash(ix, info) {
   const w = info.tnorm, first = w[0], n = w.replace(/[^a-z]/g, '').length;
   const same = x => x && x[0] === first && x.replace(/[^a-z]/g, '').length === n && x !== w;
   // (1) 教材中任何已核准字義：同首字母、同字母數、中文字義重疊
-  const hit = ix.infos.find(c => c.tnorm !== w && same(c.tnorm) && meaningClose(c.gloss, info.gloss));
+  const hit = (ix.bySpell.get(letterKey(w)) || []).find(c => c.tnorm !== w && same(c.tnorm) && meaningClose(c.gloss, info.gloss));
   if (hit) return `${hit.target} (${hit.senseId})`;
   // (2) 本字義的同義字、同義群其他詞形 (易混淆字多為形近字，字義不同，不影響唯一答案)
   const near = [...info.synWords].find(same);
   if (near) return near;
   if (info.groupId) {
-    const sib = ix.infos.find(c => c.groupId === info.groupId && c.tnorm !== w && same(c.tnorm));
+    const sib = (ix.byGroupId.get(info.groupId) || []).find(c => c.groupId === info.groupId && c.tnorm !== w && same(c.tnorm));
     if (sib) return `${sib.target} (同義群)`;
   }
   return null;
@@ -387,7 +449,8 @@ function genSpelling(ix, info, rules, listening) {
 function altAnswer(ix, info, surface, tag) {
   const first = surface[0].toLowerCase();
   const alts = new Set([...info.synWords]);
-  ix.infos.forEach(c => { if (c.tnorm !== info.tnorm && c.group === info.group && meaningClose(c.gloss, info.gloss)) alts.add(c.tnorm); });
+  // 只有首字母相同的字才可能被選為其他合理答案 (下方迴圈會跳過其他字)，因此只掃描 (詞性群、首字母) 相同的字義
+  (ix.byGroupFirst.get(`${info.group}|${first}`) || []).forEach(c => { if (c.tnorm !== info.tnorm && c.group === info.group && meaningClose(c.gloss, info.gloss)) alts.add(c.tnorm); });
   for (const a of alts) {
     if (!a || a[0] !== first || a === info.tnorm) continue;
     if (!tag) return a;
@@ -573,7 +636,8 @@ export function generate(contentDir) {
       for (const [t, fn] of runs) {
         const r = fn();
         if (r.pool) poolStats.push({ level: n, type: t, senseId: info.senseId, target: info.target, eligible: r.pool.length, excluded: r.excl,
-          eligibleWords: r.pool.map(c => `${c.target}:${c.senseId.slice(8)}`) });
+          ...(KEEP_POOLS ? { eligibleWords: r.pool.map(c => `${c.target}:${c.senseId.slice(8)}`) } : {}) });
+        if (!KEEP_POOLS && r.pool) r.pool = { length: r.pool.length };   // 大型字庫：不保留每題的完整誘答池
         if (r.q && holds.has(r.q.questionId)) {
           skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: 'review-hold', note: holds.get(r.q.questionId).reasonZh || '' });
           continue;
@@ -599,9 +663,11 @@ export function generate(contentDir) {
   const files = {};
   for (const n of levels) {
     for (const t of DERIVED) {
-      const qs = byLevel[n][t];
-      if (!qs.length) continue;
-      const bid = `QB-L${n}-${BATCH_NO[t]}`;
+      const all = byLevel[n][t];
+      if (!all.length) continue;
+      for (let k = 0; k * MAX_PER_FILE < all.length; k++) {
+      const qs = all.slice(k * MAX_PER_FILE, (k + 1) * MAX_PER_FILE);
+      const bid = `QB-L${n}-${batchNo(t, k)}`;
       const contentBatchIds = [...new Set([n - 1, n, n + 1].flatMap(l => [...(ix.batchOfLevel[l] || [])]))].sort();
       files[`L${n}/${bid}.json`] = JSON.stringify({
         format: 'vocab6000-lab/question-bank', formatVersion: 1, schemaVersion: '1.0.1', batchId: bid, datasetId: 'ceec108-vocabulary6000',
@@ -609,6 +675,7 @@ export function generate(contentDir) {
         notes: [`Derived 候選題：${t} (${RULE_OF[t]} ${rules[RULE_OF[t]]})。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。`],
         questions: qs,
       }, null, 1) + '\n';
+      }
     }
   }
   return { files, review, skipped, poolStats, ix, levels };
@@ -632,6 +699,7 @@ function csv(rows, cols) {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
+  keepPools(!!args.report);
   const g = generate(CONTENT);
   if (args.check) {
     const bad = [];

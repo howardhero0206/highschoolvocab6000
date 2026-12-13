@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 DETAIL_CHUNK = 100
-DATA_VERSION = '0.2.0'
+DATA_VERSION = '0.3.0'
 
 
 def dumps(o):
@@ -60,6 +60,45 @@ def summary_sense(s, rev):
     if rev:
         out['rev'] = rev
     return out
+
+
+def split_summary(sum_entries):
+    """Phase 3.2：級別摘要拆成「核心」(開機載入：詞形、字義、詞性、中文、狀態) 與「文字包」(第一句例句及搭配詞，需要時才載入)。
+    核心以陣列表示並省略可由 entryId 推得的 ID (formId = entryId-Fnn、senseId = entryId-Snnn)；js/data.js 還原成與 v1 相同的摘要物件。
+    核心每個詞條：[官方序號, complete, [[詞形序號, 文字, formType, ipa[], kk[]]...], [[字義序號, 詞形序號, 詞性, 中文, 其他欄位{}]...]]
+    其他欄位：g 義群序號、rare、labels、grammar、rev、x 例句數 (沒有時省略)。"""
+    core, text = [], {}
+    for se in sum_entries:
+        eid = se['entryId']
+        forms = []
+        for f in se['forms']:
+            assert f['formId'].startswith(eid + '-F')
+            forms.append([int(f['formId'][-2:]), f['text'], f['formType'], f['ipa'], f['kk']])
+        senses = []
+        for x in se['senses']:
+            assert x['senseId'].startswith(eid + '-S') and x['formId'].startswith(eid + '-F')
+            o = {}
+            if x.get('groupId'):
+                assert x['groupId'].startswith(eid + '-G')
+                o['g'] = int(x['groupId'][-2:])
+            for k in ('rare', 'labels', 'grammar', 'rev'):
+                if x.get(k):
+                    o[k] = x[k]
+            if x.get('exCount'):
+                o['x'] = x['exCount']
+            row = [int(x['senseId'][-3:]), int(x['formId'][-2:]), x['pos'], x['meaningZh']]
+            if o:
+                row.append(o)
+            senses.append(row)
+            t = []
+            if x.get('ex'):
+                ex = x['ex']
+                assert ex['id'].startswith(x['senseId'] + '-EX')
+                t = [int(ex['id'][-2:]), ex['en'], ex['zh'], ex.get('target')]
+            if x.get('col') or t:
+                text[x['senseId']] = [t, x.get('col') or []]
+        core.append([int(eid[-4:]), 1 if se['complete'] else 0, forms, senses])
+    return core, text
 
 
 def detail_sense(s):
@@ -130,6 +169,164 @@ def runtime_question(q, cix=None):
     return out
 
 
+# ---------------------------------------------------------------------------
+# Phase 3.1：Derived 題「引用式」執行期格式 (derived-ref)；重建器 js/quiz/derived-ref.js、驗證 tools/verify_runtime.mjs
+# ---------------------------------------------------------------------------
+REF_SUPPORTED = {'meaning-choice': {'1.1.0'}, 'listening': {'1.1.0'}, 'word-choice': {'1.0.0'}, 'spelling': {'1.0.0'},
+                 'listen-spell': {'1.0.0'}, 'cloze-typing': {'1.0.0'}, 'pos-choice': {'1.1.0'}, 'matching': {'1.1.0'}}
+DERIVED_LEVEL_CEFR = {1: 'A2', 2: 'A2', 3: 'B1', 4: 'B1', 5: 'B2', 6: 'B2'}   # 與 tools/build_derived.mjs 相同
+POS_OPTION_TEXT = ['名詞(n.)', '動詞(v.)', '形容詞(adj.)', '副詞(adv.)']
+POS_GROUP_INDEX = {'n': 0, 'v': 1, 'vt': 1, 'vi': 1, 'adj': 2, 'adv': 3}
+
+
+class Lex:
+    """同級 derived 題共用的引用表 (data/quiz/L{n}/lex.json)：只收錄題目實際引用的已核准詞形、字義及例句。"""
+    def __init__(self, cix):
+        self.cix = cix
+        self.forms, self.fi = [], {}
+        self.senses, self.si = [], {}
+        self.examples, self.xi = [], {}
+
+    def form(self, fid):
+        if fid not in self.fi:
+            f = self.cix['forms'][fid][1]
+            self.fi[fid] = len(self.forms)
+            self.forms.append([fid, f['text'], L.revision_of(f)])
+        return self.fi[fid]
+
+    def sense(self, sid):
+        if sid not in self.si:
+            e, x = self.cix['senses'][sid]
+            fi = self.form(x['formId'])
+            self.si[sid] = len(self.senses)
+            self.senses.append([sid, fi, x['pos'], x['meaningZh'], x.get('cefr') or DERIVED_LEVEL_CEFR[e['level']],
+                                L.revision_of(x), L.revision_of(e)])
+        return self.si[sid]
+
+    def example(self, xid):
+        if xid not in self.xi:
+            _, _, x = self.cix['examples'][xid]
+            self.xi[xid] = len(self.examples)
+            self.examples.append([xid, x['en'], x['zh'], (x.get('target') or {}).get('text')])
+        return self.xi[xid]
+
+    def doc(self, level):
+        return {'format': 'vocab6000-lab/quiz-lexicon', 'formatVersion': 1, 'level': level,
+                'forms': self.forms, 'senses': self.senses, 'examples': self.examples}
+
+
+def _perm(option_ids, order_ids):
+    return ''.join(str(order_ids.index(x)) for x in option_ids)
+
+
+def encode_derived(q, lex, file_version):
+    """一題 derived 候選題 → 引用列。無法表示時回傳 {'full': 執行期題目, 'src': 原始題目} (不遺失內容)。"""
+    t = q.get('questionType')
+    if q.get('ruleVersion') != file_version or q.get('ruleVersion') not in REF_SUPPORTED.get(t, ()):
+        return None
+    s = lex.sense(q['senseId'])
+    ds = [d['id'] for d in q.get('dependsOn') or [] if d.get('role') == 'distractor' and L.SENSE_RE.match(d['id'])]
+    if t in ('meaning-choice', 'listening', 'word-choice'):
+        if len(ds) != 3:
+            return None
+        row = [s] + [lex.sense(x) for x in ds] + [_perm([o.get('senseId') for o in q['options']], [q['senseId']] + ds)]
+        if t == 'meaning-choice' and q.get('exampleId'):
+            row.append(lex.example(q['exampleId']))
+    elif t == 'spelling':
+        row = [s]
+    elif t == 'listen-spell':
+        row = [s, 1 if (q.get('hint') or {}).get('disambiguationZh') else 0]
+    elif t == 'cloze-typing':
+        row = [s, lex.example(q['exampleId'])]
+    elif t == 'pos-choice':
+        g = POS_GROUP_INDEX.get(L.pos_token(lex.cix['senses'][q['senseId']][1].get('pos')))
+        if g is None:
+            return None
+        order = [POS_OPTION_TEXT[g]] + [x for i, x in enumerate(POS_OPTION_TEXT) if i != g]
+        row = [s, lex.example(q['exampleId']), _perm([o.get('text') for o in q['options']], order)]
+    elif t == 'matching':
+        ps = q.get('pairs') or []
+        if len(ps) != 4 or ps[0].get('senseId') != q['senseId']:
+            return None
+        row = [s] + [lex.sense(p['senseId']) for p in ps[1:]]
+    else:
+        return None
+    extra = {}
+    if q.get('acceptedAnswers') != [q.get('correctAnswer')]:
+        extra['acc'] = q.get('acceptedAnswers')
+    if q.get('answerVariants'):
+        extra['av'] = q['answerVariants']
+    if extra:
+        row.append(extra)
+    return row
+
+
+AUTHORED_DEFAULT_KEYS = ('questionType', 'officialLevel', 'source', 'origin', 'validationStatus', 'reviewStatus', 'difficulty', 'revision')
+
+
+def compact_authored(qs):
+    """Authored 題：完整保留 ChatGPT 編寫的題幹、選項、解析；只把「整個檔案每題都相同」的欄位移到 defaults (無損)。"""
+    defaults = {}
+    for k in AUTHORED_DEFAULT_KEYS:
+        vals = {json.dumps(q.get(k), ensure_ascii=False) for q in qs if k in q}
+        if len(vals) == 1 and all(k in q for q in qs):
+            defaults[k] = qs[0][k]
+    return defaults, [{k: v for k, v in q.items() if k not in defaults} for q in qs]
+
+
+def authorized_hash(rules, q):
+    for a in (rules or {}).get('authorized') or []:
+        for x in a.get('questions') or []:
+            if x.get('questionId') == q.get('questionId'):
+                return x.get('sha256')
+    return None
+
+
+def verify_runtime(files, expected, all_candidates, cix, rules, a):
+    """Phase 3.1 前後一致性：以網站相同的重建器 (js/quiz/derived-ref.js) 重建每一題，逐題比對優化前格式
+    (runtime_question) 及內容雜湊；另對全部 derived 候選題 (含未授權) 做可重建性檢查 (不輸出、不授權)。"""
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='v6k-verify-') as td:
+        td = Path(td)
+        for rel, b in files.items():
+            if rel.startswith('quiz/'):
+                (td / rel).parent.mkdir(parents=True, exist_ok=True)
+                (td / rel).write_bytes(b)
+        # 全部候選題 (含未授權)：另建一份只供驗證的引用檔
+        cand_expected = []
+        cand_dir = td / 'candidates'
+        cand_dir.mkdir(parents=True, exist_ok=True)
+        lexes = {}
+        for (n, t), qs in sorted(all_candidates.items()):
+            lex = lexes.setdefault(n, Lex(cix))
+            fv = qs[0].get('ruleVersion')
+            rows = []
+            for q in qs:
+                row = encode_derived(q, lex, fv)
+                rq = runtime_question(q, cix)
+                rows.append(row if row is not None else {'full': rq, 'src': q})
+                cand_expected.append({'file': f'quiz/L{n}/{t}.json', 'questionId': q['questionId'], 'runtime': rq, 'sha256': L.question_hash(q)})
+            pth = cand_dir / f'quiz/L{n}/{t}.json'
+            pth.parent.mkdir(parents=True, exist_ok=True)
+            pth.write_text(dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 2, 'encoding': 'derived-ref', 'encodingVersion': 1,
+                                  'level': n, 'type': t, 'ruleId': qs[0].get('ruleId'), 'ruleVersion': fv, 'lex': f'quiz/L{n}/lex.json',
+                                  'count': len(rows), 'rows': rows}), encoding='utf-8')
+        for n, lex in lexes.items():
+            (cand_dir / f'quiz/L{n}/lex.json').write_text(dumps(lex.doc(n)), encoding='utf-8')
+        (td / 'expected.json').write_text(dumps(expected), encoding='utf-8')
+        (cand_dir / 'expected.json').write_text(dumps(cand_expected), encoding='utf-8')
+        cmd = ['node', str(L.ROOT / 'tools' / 'verify_runtime.mjs'), '--data', str(td), '--expected', str(td / 'expected.json'),
+               '--candidates', str(cand_dir), '--candidates-expected', str(cand_dir / 'expected.json')]
+        if a.size_report:
+            cmd += ['--size-report', str(Path(a.size_report).resolve())]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(r.stdout[-4000:], r.stderr[-4000:])
+            sys.exit('執行期題庫重建驗證失敗 (優化前後不一致)，停止建置。')
+        if not a.quiet:
+            print(r.stdout.strip())
+
+
 def rule_authorized(rules, level, rule_id, version, q=None):
     """(級別、規則、版本) 是否已由 Howard 授權 (content/quiz-rules.json authorized)。
     授權項目有 questions (逐題授權) 時，只有列出且內容雜湊相同的題目算授權；新增或內容改變的題目不沿用。"""
@@ -137,7 +334,9 @@ def rule_authorized(rules, level, rule_id, version, q=None):
         if (a.get('level') == level and a.get('ruleId') == rule_id and a.get('version') == version
                 and a.get('authorizedBy') in L.APPROVERS and a.get('authorizedAt')):
             if a.get('questions') is None:
-                return True
+                # 沒有逐題清單的舊式整批授權：只有明確標示 scope=all-future-content 才適用 (目前只用於模擬資料量測)，
+                # 避免新增教材或重新組題後默默繼承授權 (Phase 3.4)
+                return a.get('scope') == 'all-future-content'
             if q is not None and any(x.get('questionId') == q.get('questionId') and x.get('sha256') == L.question_hash(q)
                                      for x in a['questions']):
                 return True
@@ -150,6 +349,7 @@ def main():
     ap.add_argument('--out', default=str(L.ROOT / 'data'))
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--size-report', help='Phase 3：輸出優化前後執行期題庫容量統計 (JSON)')
     a = ap.parse_args()
     content_dir = Path(a.content).resolve()
     out_dir = Path(a.out).resolve()
@@ -189,7 +389,8 @@ def main():
     active = [(p, d) for p, d in batch_docs if d.get('batchId') not in superseded]
     if out_dir == official_data_dir:
         mock = [p for p, d in batch_docs if str(d.get('createdBy', '')).upper().startswith('MOCK')]
-        if mock:
+        sandbox = (L.ROOT / '.v6k-test-sandbox').exists() and not (L.ROOT / '.git').exists()   # 批次匯入測試用的 repo 複本
+        if mock and not sandbox:
             sys.exit(f'拒絕：{len(mock)} 個模擬批次 (createdBy 以 MOCK 開頭) 不得建置到正式 data/。')
     owners = {}
     failed = []
@@ -257,17 +458,21 @@ def main():
                 **{k: e[k] for k in ('derivatives', 'confusables', 'usageNotes') if e.get(k)},
                 'examLinks': [x for x in e.get('examLinks') or [] if x.get('matchLevel') != 'sense' or x.get('verifiedBy') in L.APPROVERS],
             }
-        files[f'levels/L{n}/summary.json'] = dumps({'format': 'vocab6000-lab/level-summary', 'formatVersion': 1, 'level': n, 'entries': sum_entries}).encode()
+        core, text = split_summary(sum_entries)
+        files[f'levels/L{n}/summary.json'] = dumps({'format': 'vocab6000-lab/level-summary', 'formatVersion': 2, 'level': n,
+                                                    'encoding': 'compact-core', 'text': f'levels/L{n}/text.json', 'entries': core}).encode()
+        files[f'levels/L{n}/text.json'] = dumps({'format': 'vocab6000-lab/level-text', 'formatVersion': 1, 'level': n, 'senses': text}).encode()
         for c, obj in sorted(chunks.items()):
             rel = f'levels/L{n}/detail-{c:02d}.json'
             files[rel] = dumps({'format': 'vocab6000-lab/level-detail', 'formatVersion': 1, 'level': n, 'chunk': c, 'entries': obj}).encode()
             levels[n]['detail'].append(rel)
         st = levels[n]
         st['summary'] = f'levels/L{n}/summary.json'
+        st['text'] = f'levels/L{n}/text.json'
         st['contentEntries'] = len(lst)
         st['completeEntries'] = sum(1 for x in lst if x[3])
         st['approvedSenses'] = sum(len(x[2]) for x in lst)
-        st['contentVersion'] = sha(files[st['summary']] + b''.join(files[r] for r in st['detail']))[:12]
+        st['contentVersion'] = sha(files[st['summary']] + files[st['text']] + b''.join(files[r] for r in st['detail']))[:12]
 
     # ---- 題庫 (authored；derived 依授權) ----
     rules = L.load_json(content_dir / 'quiz-rules.json') if (content_dir / 'quiz-rules.json').exists() else {'rules': [], 'authorized': []}
@@ -275,6 +480,8 @@ def main():
     quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}, 'matching': {}}
     from collections import defaultdict
     per_level_type = defaultdict(list)
+    derived_src = defaultdict(list)       # (級別, 題型) → 已授權的 derived 原始題目 (輸出為引用式)
+    all_candidates = defaultdict(list)    # 全部候選題 (只做可重建性檢查，不輸出)
     for p in sorted((content_dir / 'questions').glob('L*/*.json')):
         d = L.load_json(p)
         issues = L.Issues()
@@ -308,6 +515,7 @@ def main():
             sys.exit('Derived 候選題驗證有錯誤 (教材已修訂？請執行 node tools/build_derived.mjs 重新產生)，停止建置。')
         for q in d['questions']:
             derived_stats['candidates'] += 1
+            all_candidates[(q['officialLevel'], q['questionType'])].append(q)
             if q.get('source') != 'derived' or not rule_authorized(rules, q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion'), q):
                 continue
             if q['questionId'] in excluded or L.status_of(q) in ('rejected', 'retired'):
@@ -317,9 +525,30 @@ def main():
                 sys.exit(f'Derived 題 {q["questionId"]} 引用未核准教材，停止建置。')
             derived_stats['authorized'] += 1
             per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q, cix))
+            derived_src[(q['officialLevel'], q['questionType'])].append(q)
+    expected = []        # 逐題重建驗證 (tools/verify_runtime.mjs)
+    lexes = {}
     for (n, t), qs in sorted(per_level_type.items()):
         rel = f'quiz/L{n}/{t}.json'
-        files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 1, 'level': n, 'type': t, 'questions': qs}).encode()
+        if (n, t) in derived_src:
+            srcs = derived_src[(n, t)]
+            lex = lexes.setdefault(n, Lex(cix))
+            fv = srcs[0].get('ruleVersion')
+            rows = []
+            for q, rq in zip(srcs, qs):
+                row = encode_derived(q, lex, fv)
+                rows.append(row if row is not None else {'full': rq, 'src': q})
+                expected.append({'file': rel, 'questionId': q['questionId'], 'runtime': rq, 'sha256': L.question_hash(q),
+                                 'authorizedSha256': authorized_hash(rules, q)})
+            files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 2, 'encoding': 'derived-ref', 'encodingVersion': 1,
+                                'level': n, 'type': t, 'ruleId': srcs[0].get('ruleId'), 'ruleVersion': fv,
+                                'lex': f'quiz/L{n}/lex.json', 'count': len(rows), 'rows': rows}).encode()
+        else:
+            defaults, compact = compact_authored(qs)
+            for rq in qs:
+                expected.append({'file': rel, 'questionId': rq['questionId'], 'runtime': rq})
+            files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 2, 'encoding': 'defaults', 'level': n, 'type': t,
+                                'count': len(compact), 'defaults': defaults, 'questions': compact}).encode()
         levels[n]['quiz'].append(rel)
         levels[n]['approvedQuestions'] += sum(1 for q in qs if q.get('origin') != 'derived')
         levels[n]['derivedQuestions'] += sum(1 for q in qs if q.get('origin') == 'derived')
@@ -331,6 +560,11 @@ def main():
                 quiz_index['matching'][q['questionId']] = [p['senseId'] for p in q['pairs']]
             for sid in ([p['senseId'] for p in q['pairs']] if q.get('pairs') else [q['senseId']]):
                 quiz_index['senses'][sid] = quiz_index['senses'].get(sid, 0) | bit
+    for n, lex in sorted(lexes.items()):
+        rel = f'quiz/L{n}/lex.json'
+        files[rel] = dumps(lex.doc(n)).encode()
+        levels[n]['quiz'].append(rel)
+    verify_runtime(files, expected, all_candidates, cix, rules, a)
     for n in range(1, 7):
         if levels[n]['quiz']:
             levels[n]['questionBankVersion'] = sha(b''.join(files[r] for r in levels[n]['quiz']))[:12]

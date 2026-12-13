@@ -30,6 +30,7 @@ if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 async function withServer(port, data, fn) {
   const a = [join(ROOT, 'tests', 'serve.mjs'), '--port', String(port)];
   if (data) a.push('--data', data);
+  if (args.site) a.push('--root', resolve(args.site)); // 部署產物測試 (tools/build_site.mjs 的輸出)
   const srv = spawn('node', a, { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 500));
   try { return await fn(`http://localhost:${port}/highschoolvocab6000/`); } finally { srv.kill(); }

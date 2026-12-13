@@ -118,6 +118,8 @@ export function createTeacherPanel(root, hooks) {
   let rvFilter = 'pending', rvBank = 'all';
   let rareLoaded = bank.typeLoaded('rare-sense');
   let destroyed = false;
+  // Phase 3.2：教師審查頁列出全部級別的學測詞彙模擬題 (學生測驗只載入範圍內的級別)
+  if (!bank.mockReady([1, 2, 3, 4, 5, 6])) bank.loadTypes(['gsat-mock']).then(() => { if (!destroyed) render(); }).catch(e => console.error(e));
 
   function reviewItems() {
     const items = [];

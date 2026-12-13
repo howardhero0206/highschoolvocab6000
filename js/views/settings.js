@@ -80,6 +80,8 @@ export function createSettingsView(root) {
   let off = null;         // 離線檔案狀態
   let log = null;         // 版本更新紀錄
   let busyOffline = '';
+  const dlProgress = {};     // 級別 → 下載進度
+  const dlFailed = {};       // 級別 → 上次下載未完成
   let destroyed = false;
   function srsText() {
     const ps = srsSession.peek();
@@ -156,19 +158,40 @@ export function createSettingsView(root) {
     </dl>${lowStorage(ov) ? `<div class="notice warn" data-k="low-storage">${icon('info')}<span>瀏覽器可用空間不多(剩約 ${fmtBytes(ov.quota - ov.usage)})。請先匯出備份，必要時可在「離線與 App」移除不需要的級別離線檔案；空間不足時新的紀錄可能無法寫入。</span></div>` : ''}`;
   }
   function lowStorage(o) { return !!(o && o.quota && o.usage != null && (o.quota - o.usage < 50 * 1048576 || o.usage / o.quota > 0.9)); }
-  function levelOfflineHTML(st) {
+  /* Phase 3：各級別離線資源 (預估容量、下載進度、已下載版本、需要更新、取消、重試、移除) */
+  function levelOffline(lv) {
     const items = (off && off.extra && off.extra.items) || [];
+    const its = items.filter(x => x.lv === lv);
+    const got = its.filter(x => x.cached);
+    const mark = off && off.levels ? off.levels[lv] : null;
+    const bytes = its.reduce((n, x) => n + x.n, 0);
+    const gotBytes = got.reduce((n, x) => n + x.n, 0);
+    const state = !its.length ? 'none' : mark && got.length === its.length ? 'done' : mark ? 'update' : got.length ? 'partial' : 'todo';
+    return { its, got, mark, bytes, gotBytes, state };
+  }
+  function levelOfflineHTML(st) {
+    const mf = data.manifest && data.manifest.levels ? data.manifest.levels : {};
+    let siteBytes = 0;
     const rows = LEVELS.map(lv => {
-      const its = items.filter(x => x.lv === lv);
-      const got = its.filter(x => x.cached);
-      const bytes = its.reduce((n, x) => n + x.n, 0);
+      const x = levelOffline(lv);
+      siteBytes += x.gotBytes;
       const ready = (data.levelStats && data.levelStats[lv] && data.levelStats[lv].approvedSenses) || 0;
-      const desc = !its.length ? (ready ? '這個級別沒有額外的離線檔案' : '教材建置中，尚無可下載的離線檔案')
-        : `${fmtNum(got.length)} / ${fmtNum(its.length)} 個檔案已下載(共約 ${fmtBytes(bytes)})`;
-      return `<div class="setting" data-level-offline="${lv}"><div class="setting-text"><div class="setting-title">${esc(ceecLabel(lv))}</div><div class="setting-desc">${desc}</div></div>
-        <div class="setting-actions wrap">${its.length && got.length < its.length ? `<button type="button" class="btn sm" data-act="dl-level" data-lv="${lv}" ${busyOffline || !st.online ? 'disabled' : ''}>${icon('download')}${busyOffline === 'L' + lv ? '下載中…' : '下載'}</button>` : ''}${got.length ? `<button type="button" class="btn sm ghost" data-act="rm-level" data-lv="${lv}" ${busyOffline ? 'disabled' : ''}>${icon('trash')}移除</button>` : ''}</div></div>`;
+      const ver = mf[lv] && mf[lv].contentVersion ? `教材版本 ${esc(mf[lv].contentVersion.slice(0, 7))}${mf[lv].questionBankVersion ? `、題庫版本 ${esc(mf[lv].questionBankVersion.slice(0, 7))}` : ''}` : '';
+      const prog = dlProgress[lv];
+      const busy = busyOffline === 'L' + lv;
+      const desc = !x.its.length ? (ready ? '這個級別沒有額外的離線檔案' : '教材建置中，尚無可下載的離線檔案')
+        : busy && prog ? `下載中：${fmtNum(prog.done)} / ${fmtNum(prog.total)} 個檔案(${fmtBytes(prog.bytes)} / ${fmtBytes(prog.totalBytes)})`
+        : x.state === 'done' ? `已下載(網站 v${esc(x.mark.version || '')}，${fmtNum(x.its.length)} 個檔案，約 ${fmtBytes(x.bytes)})`
+        : x.state === 'update' ? `需要更新：${fmtNum(x.its.length - x.got.length)} 個新檔案尚未下載(已下載 ${fmtBytes(x.gotBytes)}，全部約 ${fmtBytes(x.bytes)})`
+        : x.state === 'partial' ? `部分檔案已在使用時自動快取：${fmtNum(x.got.length)} / ${fmtNum(x.its.length)} 個；完整下載約 ${fmtBytes(x.bytes)}`
+        : `尚未下載，預估約 ${fmtBytes(x.bytes)}(實際傳輸量經壓縮後通常較小)`;
+      const pct = busy && prog && prog.totalBytes ? Math.round(prog.bytes / prog.totalBytes * 100) : null;
+      return `<div class="setting" data-level-offline="${lv}" data-state="${x.state}"><div class="setting-text"><div class="setting-title">${esc(ceecLabel(lv))}</div><div class="setting-desc">${desc}${ver && x.its.length ? `<br><span class="muted">${ver}</span>` : ''}</div>${pct != null ? `<div class="dl-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="height:6px;border-radius:3px;background:var(--border);margin-top:6px;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--accent)"></div></div>` : ''}</div>
+        <div class="setting-actions wrap">${busy ? `<button type="button" class="btn sm ghost" data-act="cancel-level" data-lv="${lv}">取消</button>` : ''}${!busy && x.its.length && x.state !== 'done' ? `<button type="button" class="btn sm" data-act="dl-level" data-lv="${lv}" ${busyOffline || !st.online ? 'disabled' : ''}>${icon('download')}${x.state === 'update' ? '更新' : x.state === 'partial' && dlFailed[lv] ? '重試' : '下載'}</button>` : ''}${!busy && x.got.length ? `<button type="button" class="btn sm ghost" data-act="rm-level" data-lv="${lv}" ${busyOffline ? 'disabled' : ''}>${icon('trash')}移除</button>` : ''}</div></div>`;
     }).join('');
-    return `<h3 class="about-subhead">分級離線檔案</h3><p class="section-note">核心檔案(網站程式、官方詞條清單)會自動下載；各級別的詳細教材與題庫可依需要先下載或移除。移除只會刪除本站該級別的離線檔案，不會刪除學習紀錄。</p>${rows}`;
+    const free = ov && ov.quota && ov.usage != null ? ov.quota - ov.usage : null;
+    return `<h3 class="about-subhead">分級離線檔案</h3><p class="section-note">核心檔案(網站程式、官方詞條清單、字義摘要)會自動下載；各級別的例句、詳細教材與題庫可依需要先下載或移除。下載中斷或取消時，已驗證的檔案會保留，可再按「下載」繼續。移除只會刪除本站該級別的離線檔案，不會刪除學習紀錄。</p>
+      <p class="section-note" data-k="site-offline-bytes">本站已下載的分級離線檔案約 ${fmtBytes(siteBytes)}${free != null ? `；瀏覽器回報此網域剩餘空間約 ${fmtBytes(free)}(與同網域其他網站共用，僅供參考)` : ''}。</p>${rows}`;
   }
   function safetyHTML() {
     if (!safety) return '<p class="section-note">目前沒有匯入前安全備份(匯入學習紀錄時會自動建立)。</p>';
@@ -573,7 +596,26 @@ export function createSettingsView(root) {
       try { await navigator.clipboard.writeText(txt); copied = true; } catch (err) { copied = false; }
       await modal({ title: '問題回報資訊', html: `<p>${copied ? '已複製到剪貼簿。' : '請手動選取並複製以下文字。'}內容不會自動傳送。</p><textarea class="input diag-text" rows="8" readonly aria-label="問題回報資訊">${esc(txt)}</textarea>`, actions: [{ label: '關閉', kind: 'primary', value: true }] });
     }
-    if (act === 'dl-level') { const lv = Number(a.dataset.lv); runOffline('L' + lv, () => pwa.downloadLevel(lv), `已下載 ${ceecLabel(lv)} 的離線檔案`); }
+    if (act === 'dl-level') {
+      const lv = Number(a.dataset.lv);
+      const x = levelOffline(lv);
+      const need = x.bytes - x.gotBytes;
+      const free = ov && ov.quota && ov.usage != null ? ov.quota - ov.usage : null;
+      if (free != null && need > free * 0.8) {
+        const go = await modal({ title: '可用空間可能不足', html: `<p>${esc(ceecLabel(lv))} 還需要約 ${fmtBytes(need)}，瀏覽器回報的剩餘空間約 ${fmtBytes(free)}。建議先移除不需要的級別離線檔案再下載。<strong>學習紀錄不會因此被刪除。</strong></p>`, actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '仍要下載', kind: 'primary', value: 'ok' }] });
+        if (go !== 'ok') return;
+      }
+      dlProgress[lv] = { done: x.got.length, total: x.its.length, bytes: x.gotBytes, totalBytes: x.bytes };
+      busyOffline = 'L' + lv; paintAsync();
+      let r = null;
+      try { r = await pwa.downloadLevel(lv, p => { dlProgress[lv] = p; if (busyOffline === 'L' + lv) paintAsync(); }); }
+      catch (err) { r = { ok: false, error: err && err.message }; }
+      busyOffline = ''; delete dlProgress[lv];
+      dlFailed[lv] = !(r && r.ok);
+      toast(r && r.ok ? `已下載 ${ceecLabel(lv)} 的離線檔案` : r && r.cancelled ? '已取消下載；已完成的檔案會保留，可稍後繼續' : r && r.quota ? '空間不足，無法完成下載。請移除不需要的級別離線檔案後再試(學習紀錄不受影響)。' : `有 ${fmtNum((r && r.failed) || 0)} 個檔案沒有完成，請確認網路後按「重試」`, { duration: 5000 });
+      await refreshAsync();
+    }
+    if (act === 'cancel-level') { const lv = Number(a.dataset.lv); a.disabled = true; try { await pwa.cancelLevel(lv); } catch (err) { /* noop */ } }
     if (act === 'rm-level') {
       const lv = Number(a.dataset.lv);
       const ok = await modal({ title: `移除 ${ceecLabel(lv)} 離線檔案？`, html: '<p>只會移除本站這個級別的詳細教材與題庫離線檔案，之後連上網路使用時會再自動下載。<strong>學習紀錄不會被刪除</strong>，也不會影響其他級別或其他網站。</p>', actions: [{ label: '取消', kind: 'ghost', value: null }, { label: '移除', kind: 'danger-solid', value: 'ok' }] });

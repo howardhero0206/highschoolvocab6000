@@ -79,9 +79,13 @@ def main():
 def approve_questions(p, doc, a):
     """題庫批次核准：題目必須逐題指定 (--ids)；--all 只在 Howard 明確核准整批時使用。"""
     content_root = p.resolve().parents[2]          # content/questions/L{n}/x.json → content/
+    staged = []
+    if content_root.parent.name == 'staging':      # content/staging/<importId>/questions/L{n}/x.json
+        staged = [L.load_json(x) for x in sorted((content_root / 'batches').glob('L*/*.json'))]
+        content_root = content_root.parents[1]
     docs = [L.load_json(x) for x in sorted((content_root / 'batches').glob('L*/*.json'))]
-    sup = {b for d in docs for b in d.get('supersedes') or []}
-    active = [d for d in docs if d.get('batchId') not in sup]
+    sup = {b for d in docs + staged for b in d.get('supersedes') or []}
+    active = [d for d in docs if d.get('batchId') not in sup] + staged
     rules = L.load_json(content_root / 'quiz-rules.json')
     cix = L.content_index(active)
     issues = L.Issues()

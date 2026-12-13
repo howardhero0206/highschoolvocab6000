@@ -15,10 +15,12 @@
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
 import { LEVELS, ceecLabel, entryOf } from './ids.js';
+import { fetchDataJSON, fetchRaw, verifyRaw, setDataManifest } from './datafetch.js';
 
 export const MANIFEST_URL = 'data/manifest.json';
 export const OFFICIAL_URL = 'data/official.json';
 export const summaryUrl = n => `data/levels/L${n}/summary.json`;
+export const textUrl = n => `data/levels/L${n}/text.json`;
 export const detailUrl = (n, chunk) => `data/levels/L${n}/detail-${String(chunk).padStart(2, '0')}.json`;
 export const DETAIL_CHUNK = 100;   // 每個詳細教材檔涵蓋官方編號連續的 100 個詞條 (切分固定，避免小修改牽動大量檔案)
 /* 相容舊程式：字庫主要檔案 */
@@ -67,22 +69,78 @@ const CJK_RE = /[　-〿㐀-鿿豈-﫿＀-￯]/g;
 let DATA = null;
 export function getData() { return DATA; }
 
-async function getJSON(url) {
-  let res;
-  try { res = await fetch(url, { cache: 'no-cache' }); }
-  catch (err) { const e = new Error('fetch-failed'); e.detail = err && err.message; e.url = url; throw e; }
-  if (!res.ok) { const e = new Error('http-' + res.status); e.status = res.status; e.url = url; throw e; }
-  return res.json();
-}
+const getJSON = url => fetchDataJSON(url);
 
 export async function loadData() {
-  const [manifest, official] = await Promise.all([getJSON(MANIFEST_URL), getJSON(OFFICIAL_URL)]);
+  const [manifest, offRaw] = await Promise.all([fetchDataJSON(MANIFEST_URL, null), fetchRaw(OFFICIAL_URL)]);
+  setDataManifest(manifest);
+  const official = await verifyRaw(offRaw);
   const levels = (manifest && manifest.levels) || {};
   const ready = LEVELS.filter(n => levels[n] && levels[n].approvedSenses > 0 && levels[n].summary);
   const summaries = await Promise.all(ready.map(n => getJSON(summaryUrl(n))));
-  DATA = build(official, summaries, manifest);
+  DATA = build(official, summaries.map(expandSummary), manifest);
+  textState.clear();
+  // v1 摘要已含例句及搭配詞 (測試資料)：視為文字已載入
+  summaries.forEach((sum, i) => { if (!sum || sum.formatVersion !== 2) { const p = Promise.resolve(true); p.done = true; textState.set(ready[i], p); } });
   return DATA;
 }
+
+/* ------------------------------ Phase 3.2：摘要核心＋文字包 ------------------------------ */
+const pad = (n, w) => String(n).padStart(w, '0');
+/* formatVersion 2 精簡核心 → 與 v1 相同的摘要物件 (ID 依官方 entryId 還原) */
+export function expandSummary(sum) {
+  if (!sum || sum.formatVersion !== 2) return sum;
+  const n = sum.level;
+  return {
+    ...sum, formatVersion: 1,
+    entries: (sum.entries || []).map(([no, complete, forms, senses]) => {
+      const eid = `CEEC108-L${n}-${pad(no, 4)}`;
+      return {
+        entryId: eid, complete: !!complete, detail: true,
+        forms: forms.map(([fn, text, formType, ipa, kk]) => ({ formId: `${eid}-F${pad(fn, 2)}`, text, formType, ipa: ipa || [], kk: kk || [] })),
+        senses: senses.map(([sn, fn, pos, meaningZh, o = {}]) => {
+          const x = { senseId: `${eid}-S${pad(sn, 3)}`, formId: `${eid}-F${pad(fn, 2)}`, pos, meaningZh };
+          if (o.g) x.groupId = `${eid}-G${pad(o.g, 2)}`;
+          ['rare', 'labels', 'grammar', 'rev'].forEach(k => { if (o[k]) x[k] = o[k]; });
+          if (o.x) x.exCount = o.x;
+          return x;
+        }),
+      };
+    }),
+  };
+}
+/* 文字包 (第一句例句、搭配詞)：需要顯示例句的頁面才載入；同一級別只請求一次，失敗可重試 */
+const textState = new Map();      // level → Promise<boolean>
+function applyText(d, pack) {
+  Object.entries((pack && pack.senses) || {}).forEach(([sid, [t, cols]]) => {
+    const s = d.senseById.get(sid);
+    if (!s) return;
+    s.example = t && t.length ? { en: t[1], zh: t[2], exampleId: `${sid}-EX${pad(t[0], 2)}`, target: t[3] || null } : null;
+    s.collocations = Array.isArray(cols) && cols.length ? cols.slice() : null;
+    s._.hay.en = normalizeForMatch(String(s.formText || '') + ' ' + (s.collocations || []).join(' '));
+    s._.hay.ex = normalizeForMatch((s.example && s.example.en) || '');
+    s._.hay.exzh = normalizeForMatch((s.example && s.example.zh) || '');
+  });
+}
+export function textLoaded(level) { return textState.has(level) && textState.get(level).done === true; }
+/* levels 未指定＝全部可學習級別。回傳 { ok, failed:[級別] }；離線且未快取時不拋出錯誤 (頁面照常顯示，只是沒有例句) */
+export async function ensureLevelText(levels = null) {
+  const d = DATA;
+  if (!d) return { ok: true, failed: [] };
+  const want = (levels || d.readyLevels).filter(n => d.readyLevels.includes(n));
+  const failed = [];
+  await Promise.all(want.map(async n => {
+    if (!textState.has(n)) {
+      const lv = (d.manifest && d.manifest.levels && d.manifest.levels[n]) || {};
+      const p = getJSON(lv.text ? 'data/' + lv.text : textUrl(n)).then(pack => { applyText(d, pack); p.done = true; return true; })
+        .catch(err => { textState.delete(n); throw err; });
+      textState.set(n, p);
+    }
+    try { await textState.get(n); } catch (e) { failed.push(n); }
+  }));
+  return { ok: !failed.length, failed };
+}
+export function allTextLoaded() { const d = DATA; return !d || d.readyLevels.every(textLoaded); }
 
 function sortKey(w) { return normalizeForMatch(w).replace(/^[^a-z0-9]+/, ''); }
 export function cmpAlpha(a, b) {
@@ -192,7 +250,7 @@ function build(official, summaries, manifest) {
       senseToEntry.set(s.senseId, e.entryId);
       sids.push(s.senseId);
       senseTotal++;
-      if (s.example) exampleTotal++;
+      if (s.exampleCount) exampleTotal++;
       const posTokens = s.pos;
       s._ = {
         entryId: e.entryId, source: null, year: e.ceecLevel, part: null, origin: null,
@@ -209,7 +267,7 @@ function build(official, summaries, manifest) {
     });
     senseIdsByEntry.set(e.entryId, sids);
     const st = levelStats[e.ceecLevel];
-    if (st && e.senses.length) { st.contentEntries++; st.approvedSenses += e.senses.length; st.examples += e.senses.filter(s => s.example).length; }
+    if (st && e.senses.length) { st.contentEntries++; st.approvedSenses += e.senses.length; st.examples += e.senses.filter(s => s.exampleCount).length; }
     if (st && e.contentStatus === 'approved') st.completeEntries++;
     const posForCount = new Set(e.senses.length ? e.senses.flatMap(s => s.pos.map(p => VERB_TOKENS.has(p) ? 'v' : p)) : e.pos.map(p => VERB_TOKENS.has(p) ? 'v' : p));
     const alpha = sortKey(e.variants[0] || e.headword);

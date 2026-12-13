@@ -521,6 +521,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 | `quizBanks` | 本機教師題庫：`[{ bankId, title, fileName, importedAt, format, formatVersion, questions }]` |
 | `quizReviews` | 本機審查決定：`{ questionId: { reviewStatus, note, reviewer:"local", reviewedAt } }` |
 | `quizReports` | 題目問題回報（預留，目前介面未使用） |
+| `quizResultsCache` | (v0.3.0) `quizResults` 讀取快取：`{ v:1, count, savedAt, json }` (欄式壓縮)。只在作答紀錄 ≥ 2,000 筆時於閒置時建立；任何寫入 `quizResults` 的交易都會同時刪除它；筆數不符就不用。只是可重建的快取，不進入備份，刪除不影響紀錄。 |
 
 ### 7.4 localStorage
 

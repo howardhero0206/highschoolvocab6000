@@ -15,7 +15,7 @@ MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEE
 
 
 def authored():
-    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions']]
 
 
 def unapproved(q):
@@ -99,9 +99,13 @@ class ReleaseDataTests(unittest.TestCase):
     def test_data_only_approved(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         c = m['counts']
-        self.assertEqual((c['official'], c['contentEntries'], c['approvedSenses'], c['approvedQuestions'], c['derivedQuestions']), (6012, 100, 321, 300, 4))
-        got = [q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions']]
-        self.assertEqual(sorted(got), sorted([q['questionId'] for q in authored()] + MATCH4))
+        got = [q['questionId'] for q in L.runtime_questions(ROOT / 'data')]
+        pilot_only = all(p.name.startswith(f'B-{p.parent.name}-000') for p in (ROOT / 'content' / 'batches').glob('L*/*.json'))
+        if pilot_only:
+            self.assertEqual((c['official'], c['contentEntries'], c['approvedSenses'], c['approvedQuestions'], c['derivedQuestions']), (6012, 100, 321, 300, 4))
+            self.assertEqual(sorted(got), sorted([q['questionId'] for q in authored()] + MATCH4))
+        else:                    # 已匯入其他正式批次：Pilot 題目全部保留
+            self.assertTrue(set([q['questionId'] for q in authored()] + MATCH4) <= set(got))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         holds |= {h['questionId'] for h in L.load_json(ROOT / 'content' / 'authored-holds.json')['holds']}
         self.assertFalse(holds & set(got))

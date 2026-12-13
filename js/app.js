@@ -3,7 +3,7 @@
    載入順序：主題與字體 → 學習紀錄(IndexedDB／localStorage)→ 字庫 JSON → 路由
    ========================================================================== */
 import * as store from './store.js';
-import { loadData, getData } from './data.js';
+import { loadData, getData, ensureLevelText, allTextLoaded } from './data.js';
 import { applyTheme, applyFontScale, applyMotion, getSettings, setSetting, onSettings } from './settings.js';
 import { esc, icon, fmtNum, fmtTime, toast, createDrawer } from './ui.js';
 import { ROUTES, ROUTE_ALIASES } from './nav.js';
@@ -162,9 +162,24 @@ function createPlaceholderView(root, r) {
   return { destroy() {} };
 }
 
+/* Phase 3.2：需要顯示例句、搭配詞的頁面在第一次進入前載入各級文字包 (開機只載入摘要核心) */
+const TEXT_ROUTES = new Set(['library', 'my', 'flashcards', 'review', 'quiz', 'tools']);
+let mountSeq = 0;
 function mount() {
   const path = currentPath();
   const r = routeFor(path);
+  const seq = ++mountSeq;
+  if (r.ready && TEXT_ROUTES.has(r.key) && !allTextLoaded()) {
+    main.innerHTML = '<div class="loading" role="status"><div class="spinner"></div><p>正在載入例句…</p></div>';
+    ensureLevelText().then(res => {
+      if (!res.ok) toast('部分級別的例句暫時無法載入(離線且尚未下載)，其他功能照常使用。', { duration: 5000 });
+      if (seq === mountSeq) mountNow(path, r);
+    });
+    return;
+  }
+  mountNow(path, r);
+}
+function mountNow(path, r) {
   const prevHash = lastHash;
   rememberScroll(prevHash);
   lastHash = location.hash || '#/';
@@ -229,6 +244,8 @@ function showError(err) {
 }
 
 async function boot() {
+  /* Phase 3：資料版本不一致 (另一個分頁已更新網站或網站剛部署新版) → 不混用新舊資料，提示重新整理 */
+  window.addEventListener('v6k-data-mismatch', () => toast('網站資料已更新，請重新整理頁面後再繼續(學習紀錄不受影響)。', { duration: 10000 }));
   applyTheme();
   applyFontScale();
   applyMotion();
@@ -267,6 +284,7 @@ async function boot() {
   });
 
   await store.init();
+  bootMark('store');
   renderSaveStatus();
   store.subscribe(evt => {
     renderSaveStatus(evt);
@@ -275,6 +293,7 @@ async function boot() {
 
   try {
     await loadData();
+    bootMark('data');
   } catch (err) {
     console.error(err);
     currentKey = 'home';
@@ -288,24 +307,32 @@ async function boot() {
   try {
     await srsSession.load();
     await srs.init(getData());
+    bootMark('srs');
   } catch (err) {
     console.error('[srs] init failed', err);
   }
   srs.subscribe(evt => { if (evt.type !== 'rate' && evt.type !== 'undo') renderNav(); else renderNavSoon(); });
   /* Phase 5：自我測驗紀錄(測驗歷史、作答結果、錯題本)；失敗時不影響其他功能 */
   try { await qstore.init(); } catch (err) { console.error('[quiz] init failed', err); }
+  bootMark('quiz');
   /* Phase 6：學習計畫(只讀取既有紀錄計算進度；計畫資料存在 studyPlans 與 meta planDay:*)；失敗時不影響其他功能 */
   try { await planner.init(getData()); } catch (err) { console.error('[planner] init failed', err); }
+  bootMark('planner');
   /* Phase 7：學習分析(由既有紀錄即時計算；只另外記錄每日熟悉度快照 meta analyticsDay:*)；失敗時不影響其他功能 */
   try { await analytics.init(getData()); } catch (err) { console.error('[analytics] init failed', err); }
+  bootMark('analytics');
   /* Phase 8：個人單字本、筆記、標籤(IndexedDB wordLists＋meta；失敗時不影響其他功能)與智慧單字本 */
   try { await mine.init(getData()); } catch (err) { console.error('[mine] init failed', err); }
   try { smart.init(getData()); } catch (err) { console.error('[smart] init failed', err); }
+  bootMark('mine');
   window.addEventListener('hashchange', mount);
   mount();
+  bootMark('mount');
   window.__v6kBooted = true;
   pwa.afterBoot();
 }
+/* Phase 3.3：開機各階段效能標記 (只寫入本頁 performance timeline) */
+function bootMark(n) { try { performance.mark('v6k-boot-' + n); } catch (e) { /* noop */ } }
 let navTimer = null;
 function renderNavSoon() { clearTimeout(navTimer); navTimer = setTimeout(renderNav, 400); }
 

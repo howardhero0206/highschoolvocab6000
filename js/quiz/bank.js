@@ -8,6 +8,8 @@
 import { TYPE_BY_KEY, AUTO_TYPES } from './types.js';
 import { isUsable } from './validate.js';
 import * as qstore from './qstore.js';
+import { decodeQuizFileLazy } from './runtime-format.js';
+import { fetchDataJSON } from '../datafetch.js';
 
 export const INDEX_URL = 'data/quiz/index.json';
 export const MANIFEST_URL = 'data/manifest.json';
@@ -16,13 +18,12 @@ const typeUrl = (n, t) => `data/quiz/L${n}/${t}.json`;
 let index = null, manifest = null, mock = { questions: [] }, overrides = {};
 let basePromise = null;
 const typeCache = new Map();    // type → Map(senseId → question)；配對題為 Map(questionId → 固定 4 組的題目)
-const typeLoading = new Map();
+const typeLevels = new Map();   // type → Set(已載入的級別)
+const fileCache = new Map();    // url → Promise<題目陣列>：同一檔案只發送一次請求 (失敗時移除，可重試)
+const lexCache = new Map();     // derived 引用表 url → Promise<lex>
+const mockByLevel = new Map();  // 級別 → 學測詞彙模擬題 (依檔案順序)
 
-async function getJSON(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`http-${res.status} ${url}`);
-  return res.json();
-}
+const getJSON = url => fetchDataJSON(url, url === MANIFEST_URL ? null : undefined);
 
 /* 讀取題庫索引 (各級別、各題型已核准題數；建置工具依資料計算) */
 export function loadBase() {
@@ -31,9 +32,8 @@ export function loadBase() {
       const [ix, mf] = await Promise.all([getJSON(INDEX_URL), getJSON(MANIFEST_URL).catch(() => null)]);
       if (!ix || !ix.senses || !Array.isArray(ix.types)) throw new Error('invalid-index');
       index = ix; manifest = mf;
-      // 學測詞彙模擬題沒有「每個字義一題」的索引位元可用 (測驗設定需要題目內容判斷難度及審查狀態)，
-      // 有已核准題目時隨題庫索引一起載入 (Phase 2：試行 50 題，檔案很小)。
-      if (levelsOf('gsat-mock').length) await fetchType('gsat-mock');
+      // Phase 3.2：學測詞彙模擬題 (測驗設定需要題目內容判斷難度及審查狀態) 不再隨索引載入全部級別，
+      // 改由測驗設定依目前範圍的級別載入 (ensureMock)，教師審查頁才載入全部級別。
       return true;
     })().catch(e => { basePromise = null; throw e; });
   }
@@ -52,32 +52,55 @@ export function getOverrides() { return { ...overrides }; }
 /* 某題型在哪些級別有已核准題目 */
 function levelsOf(t) { return Object.entries((index && index.levels) || {}).filter(([, ts]) => ts.includes(t)).map(([n]) => Number(n)); }
 
-/* 下載一種題型的所有級別檔案並建立查詢表 */
-function fetchType(t) {
-  if (typeCache.has(t)) return Promise.resolve();
-  if (!typeLoading.has(t)) {
-    typeLoading.set(t, Promise.all(levelsOf(t).map(n => getJSON(typeUrl(n, t)))).then(files => {
-      const m = new Map();
-      const all = [];
-      files.forEach(j => (j.questions || []).forEach(q => {
-        all.push(q);
-        const key = t === 'matching' && Array.isArray(q.pairs) ? q.questionId : q.senseId;
-        if (!m.has(key)) m.set(key, q);
-      }));
-      if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: all };
-      typeCache.set(t, m);
-      typeLoading.delete(t);
-    }).catch(e => { typeLoading.delete(t); throw e; }));
-  }
-  return typeLoading.get(t);
+/* Phase 3.2：題庫依「級別 × 題型」分檔載入。同一檔案只請求一次；derived 引用式題庫另載入同級 lex.json 重建。 */
+function getLex(rel) {
+  const url = 'data/' + rel;
+  if (!lexCache.has(url)) lexCache.set(url, getJSON(url).catch(e => { lexCache.delete(url); throw e; }));
+  return lexCache.get(url);
 }
-/* 依需要載入題型 (只下載有題目的級別檔案) */
-export async function loadTypes(types) {
+function fetchFile(n, t) {
+  const url = typeUrl(n, t);
+  if (!fileCache.has(url)) fileCache.set(url, getJSON(url).then(j => decodeQuizFileLazy(j, getLex)).catch(e => { fileCache.delete(url); throw e; }));
+  return fileCache.get(url);
+}
+/* 載入一種題型在指定級別 (未指定＝全部有題目的級別) 的題庫並合併到查詢表 */
+async function fetchType(t, levels = null) {
+  const want = levelsOf(t).filter(n => !levels || levels.includes(n));
+  const have = typeLevels.get(t) || new Set();
+  const need = want.filter(n => !have.has(n));
+  if (!need.length) { if (!typeCache.has(t)) typeCache.set(t, new Map()); return; }
+  const lists = await Promise.all(need.map(n => fetchFile(n, t)));
+  const m = typeCache.get(t) || new Map();
+  const done = typeLevels.get(t) || new Set();
+  need.forEach((n, i) => {
+    if (done.has(n)) return;        // 同時發出的另一個載入已合併
+    done.add(n);
+    lists[i].forEach(q => {
+      const key = t === 'matching' && Array.isArray(q.pairs) ? q.questionId : q.senseId;
+      if (!m.has(key)) m.set(key, q);
+      if (t === 'gsat-mock') { if (!mockByLevel.has(n)) mockByLevel.set(n, []); mockByLevel.get(n).push(q); }
+    });
+  });
+  if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: [...mockByLevel.keys()].sort((a, b) => a - b).flatMap(k => mockByLevel.get(k)) };
+  typeLevels.set(t, done);
+  typeCache.set(t, m);
+}
+/* 依需要載入題型；levels：測驗範圍實際包含的級別 (跨級混合測驗只下載選取的級別，未指定＝全部) */
+export async function loadTypes(types, levels = null) {
   await loadBase();
-  const need = [...new Set(types)].filter(t => TYPE_BY_KEY[t] && !typeCache.has(t));
-  await Promise.all(need.map(fetchType));
+  const lv = Array.isArray(levels) && levels.length ? [...new Set(levels)] : null;
+  const need = [...new Set(types)].filter(t => TYPE_BY_KEY[t]);
+  await Promise.all(need.map(t => fetchType(t, lv)));
 }
-export function typeLoaded(t) { return typeCache.has(t); }
+/* 學測詞彙模擬題：指定級別是否都已載入 (沒有模擬題的級別視為已載入) */
+export function mockReady(levels) {
+  const have = typeLevels.get('gsat-mock') || new Set();
+  const withMock = new Set(levelsOf('gsat-mock'));
+  return [...new Set(levels || [])].every(n => !withMock.has(n) || have.has(n));
+}
+export function typeLoaded(t, level = null) { return level ? !!(typeLevels.get(t) && typeLevels.get(t).has(level)) : typeCache.has(t); }
+/* 測試及效能報告用：已請求過的題庫檔案 */
+export function loadedFiles() { return [...fileCache.keys()]; }
 
 /* ------------------------------ 審查狀態 ------------------------------ */
 /* 實際採用的審查狀態：本機審查決定 ＞ 已發布的審查決定 ＞ 題庫檔案內的狀態 */
@@ -102,7 +125,10 @@ export function hasAuto(senseId, type) {
   const bit = index.types.indexOf(type);
   if (bit < 0) return false;
   // 已發布的題目都已核准；教師可在本機以審查決定標記為「不通過」，不再出題
-  if (maskOf(senseId) & (1 << bit)) { const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected'; }
+  if (maskOf(senseId) & (1 << bit)) {
+    if (!hasDecisions()) return true;       // 沒有任何審查決定時不必解碼題目 (延遲解碼)
+    const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected';
+  }
   const pend = index.pending[type];
   if (pend && pend.includes(senseId)) return reviewOf({ questionId: `${type}:${senseId}`, reviewStatus: 'pending' }).status === 'approved';
   return false;
@@ -116,15 +142,22 @@ export function pendingAuto() {
   return out;
 }
 
+function hasDecisions() { return qstore.reviewCount() > 0 || Object.keys(overrides).length > 0; }
+/* 延遲解碼的題目在第一次取用時重建並取代 (Phase 3.3：降低記憶體用量) */
+function real(m, key) {
+  const v = m.get(key);
+  if (v && typeof v.get === 'function' && !v.questionId) { const q = v.get(); m.set(key, q); return q; }
+  return v;
+}
 /* 取得一題自動題(需先 loadTypes) */
 export function autoQuestion(type, senseId) {
   const m = typeCache.get(type);
-  const q = m && m.get(senseId);
+  const q = m && real(m, senseId);
   return q ? withReview(q) : null;
 }
 export function autoQuestionsOf(type) {
   const m = typeCache.get(type);
-  return m ? [...m.values()].map(withReview) : [];
+  return m ? [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview) : [];
 }
 
 /* 題庫索引中的固定配對題 (questionId → 4 個 senseId)；不需下載題目即可計算可出題數 */

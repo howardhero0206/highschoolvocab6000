@@ -27,6 +27,8 @@ import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
 import * as mine from '../mine/mstore.js';
 import { SMART, smartCounts, resolve as resolveList, baseFor as wlBase } from '../mine/smart.js';
+/* Phase 3.3：效能量測標記 (只寫入本頁 performance timeline，不傳送任何資料) */
+const perfMark = n => { try { performance.mark(n); } catch (e) { /* noop */ } };
 
 const TABS = [
   { key: 'start', label: '開始測驗', icon: 'target' },
@@ -119,8 +121,15 @@ export function createQuizView(root) {
       wrong: ps.wrongEver, due: ps.due, leech: ps.leech, list: list ? new Set(list.senseIds) : null,
     };
   }
+  let mockLoading = null;
   function preview(c) {
     const scope = scopeSenses(data, c, scopeCtx(c));
+    // Phase 3.2：學測詞彙模擬題依範圍級別載入；載入完成後重新顯示設定 (同一級別不重複請求)
+    const lvls = [...new Set(scope.map(x => x.s.ceecLevel))];
+    if (!bank.mockReady(lvls) && !mockLoading) {
+      mockLoading = bank.loadTypes(['gsat-mock'], lvls).then(() => { mockLoading = null; if (!destroyed && screen === 'setup') { const y = window.scrollY; renderSetup(); window.scrollTo(0, y); } })
+        .catch(e => { mockLoading = null; console.error(e); });
+    }
     const avail = availability(scope, { speech: speechOK, difficulty: c.difficulty });
     const types = typesFor(c, avail);
     const cap = capacity(c, avail, scope);
@@ -392,11 +401,14 @@ export function createQuizView(root) {
     const types = p.types;
     if (!types.length || !p.n) { toast('目前範圍沒有可用題目'); return; }
     showLoading('正在準備題目…');
-    try { await bank.loadTypes(types.filter(t => t !== 'gsat-mock')); }
+    perfMark('v6k-quiz-start');
+    try { await bank.loadTypes(types, [...new Set(p.scope.map(x => x.s.ceecLevel))]); }
     catch (e) { console.error(e); toast('題庫載入失敗，請確認網路連線後再試一次。'); renderTab(); return; }
     if (destroyed) return;
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
+    perfMark('v6k-quiz-loaded');
     const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, onlyOrdered: plan.onlyOrdered });
+    perfMark('v6k-quiz-built');
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
     // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
     const want = Math.min(p.n, built.target || p.n);

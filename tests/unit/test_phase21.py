@@ -19,14 +19,14 @@ def run(*cmd, cwd=ROOT):
     return subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True)
 
 
-def active_docs():
-    docs = [L.load_json(p) for p in sorted((ROOT / 'content' / 'batches').glob('L*/*.json'))]
+def active_docs(pilot=True):
+    docs = [L.load_json(p) for p in sorted((ROOT / 'content' / 'batches').glob('L*/B-L?-000*.json' if pilot else 'L*/*.json'))]
     sup = {b for d in docs for b in d.get('supersedes') or []}
     return [d for d in docs if d['batchId'] not in sup]
 
 
 def authored():
-    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+    return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions']]
 
 
 FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
@@ -61,7 +61,7 @@ class AuthoredRevisionTests(unittest.TestCase):
 
     def test_single_bank_per_level(self):
         # 原題庫與修訂題庫不可同時存在 (修訂已就地套用，批次 ID 不變)
-        files = sorted(p.name for p in (ROOT / 'content' / 'questions').glob('L*/*.json'))
+        files = sorted(p.name for p in (ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json'))
         self.assertEqual(files, [f'QB-L{n}-000.json' for n in range(1, 7)])
 
     def test_ids_and_revisions(self):
@@ -108,7 +108,7 @@ class AuthoredRevisionTests(unittest.TestCase):
     def test_validator_and_dependencies(self):
         cix = L.content_index(active_docs())
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
-        for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')):
+        for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')):
             iss = L.Issues()
             L.validate_questions(L.load_json(p), cix, rules, iss)
             self.assertEqual(iss.errors, [], p.name)
@@ -241,7 +241,7 @@ class DerivedPolicyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.qs = [q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']]
-        cls.cix = L.content_index(active_docs())
+        cls.cix = L.content_index(active_docs(pilot=False))
         groups = collections.defaultdict(set)
         for sid, (e, s) in cls.cix['senses'].items():
             if L.is_approved(s):
@@ -302,7 +302,7 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(tmp / 'data'), '--quiet')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            qs = L.load_json(tmp / 'data' / 'quiz' / 'L1' / 'meaning-choice.json')['questions']
+            qs = L.load_runtime_quiz(tmp / 'data')['quiz/L1/meaning-choice.json']
             ctx = [q for q in qs if q.get('context')]
             self.assertTrue(ctx)
             for q in ctx:
@@ -318,7 +318,7 @@ class OfficialDataIsolationTests(unittest.TestCase):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
         self.assertEqual(m['counts']['approvedQuestions'], 300)   # Pilot 100：300 題經 Howard 以核准工具正式核准
         self.assertEqual(m['counts']['derivedQuestions'], 4)
-        got = sorted(q['questionId'] for f in (ROOT / 'data' / 'quiz').glob('L*/*.json') for q in L.load_json(f)['questions'])
+        got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
         appr = sorted(q['questionId'] for q in authored() if L.is_approved(q))
         self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}

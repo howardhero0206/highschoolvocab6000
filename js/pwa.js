@@ -61,12 +61,16 @@ export function state() {
 }
 
 /* ------------------------------ 與 Service Worker 溝通 ------------------------------ */
-function ask(worker, msg, timeout = 5000) {
+function ask(worker, msg, timeout = 5000, onProgress = null) {
   return new Promise((resolve, reject) => {
     if (!worker) { reject(new Error('no-worker')); return; }
     const ch = new MessageChannel();
-    const t = setTimeout(() => reject(new Error('timeout')), timeout);
-    ch.port1.onmessage = e => { clearTimeout(t); resolve(e.data); };
+    let t = setTimeout(() => reject(new Error('timeout')), timeout);
+    ch.port1.onmessage = e => {
+      // Phase 3：下載進度 (不結束等待；每次進度重新計時，大型級別不會因總時間過長而逾時)
+      if (e.data && e.data.progress) { clearTimeout(t); t = setTimeout(() => reject(new Error('timeout')), timeout); if (onProgress) onProgress(e.data); return; }
+      clearTimeout(t); resolve(e.data);
+    };
     try { worker.postMessage(msg, [ch.port2]); } catch (e) { clearTimeout(t); reject(e); }
   });
 }
@@ -84,10 +88,15 @@ export async function downloadExtras(only) {
   return ask(r.active, { type: 'CACHE_EXTRA', only: only || null }, 180000);
 }
 /* 依級別下載／移除分級離線檔案(只動本站目前版本的快取) */
-export async function downloadLevel(level) {
+export async function downloadLevel(level, onProgress = null) {
   const r = reg || await navigator.serviceWorker.getRegistration('./');
   if (!r || !r.active) throw new Error('not-ready');
-  return ask(r.active, { type: 'CACHE_EXTRA', level: Number(level) }, 180000);
+  return ask(r.active, { type: 'CACHE_EXTRA', level: Number(level), progress: !!onProgress }, 60000, onProgress);
+}
+export async function cancelLevel(level) {
+  const r = reg || await navigator.serviceWorker.getRegistration('./');
+  if (!r || !r.active) return { ok: false };
+  return ask(r.active, { type: 'CANCEL_EXTRA', level: Number(level) }, 5000);
 }
 export async function removeLevel(level) {
   const r = reg || await navigator.serviceWorker.getRegistration('./');
