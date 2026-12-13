@@ -6,7 +6,7 @@
                                          題幹、選項、正解、翻譯、個別化誘答解析全部原樣保存。
      encoding "derived-ref" (derived) ：每題只存引用，內容由同級 lex.json 重建 (js/quiz/derived-ref.js)。
    ========================================================================== */
-import { decodeFile } from './derived-ref.js';
+import { decodeFile, lazyFile } from './derived-ref.js';
 
 export function expandAuthored(file) {
   const d = file.defaults || {};
@@ -25,4 +25,15 @@ export async function decodeQuizFile(file, getLex) {
     return qs;
   }
   throw new Error('unknown-quiz-encoding');
+}
+
+/* 網站載入用：derived-ref (配對題除外) 回傳延遲解碼項目 { senseId, get() }，其他格式回傳完整題目 */
+export async function decodeQuizFileLazy(file, getLex) {
+  if (file && file.encoding === 'derived-ref' && file.type !== 'matching') {
+    const lex = await getLex(file.lex);
+    const qs = lazyFile(file, lex);
+    if (typeof file.count === 'number' && qs.length !== file.count) throw new Error('quiz-file-count-mismatch');
+    return qs;
+  }
+  return decodeQuizFile(file, getLex);
 }

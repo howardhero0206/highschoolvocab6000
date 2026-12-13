@@ -270,6 +270,7 @@ export function getNote(senseId) { return cleanNote(notes[senseId]) || cleanNote
 export function getLists() { return lists.slice(); }
 export function getBanks() { return banks.slice(); }
 export function getReviews() { return { ...reviews }; }
+export function reviewCount() { let n = 0; for (const k in reviews) if (Object.prototype.hasOwnProperty.call(reviews, k)) n++; return n; }
 export function getReports() { return reports.slice(); }
 export function counts() { return { attempts: attempts.size, results: results.size, notes: Object.keys(notes).length, lists: lists.length, banks: banks.length, reports: reports.length }; }
 

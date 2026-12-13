@@ -210,6 +210,31 @@ export function decodeFile(file, lex) {
   }
   return out;
 }
+/* Phase 3.3：延遲解碼 (網站用)。每題只在第一次被取用時重建，避免一次把整個級別的題目展開成物件 (記憶體)。
+   回傳 [{ senseId, get() }]；get() 的結果與 decodeFile 相同。配對題 (以 questionId 為鍵) 請用 decodeFile。 */
+const SHARED = new WeakMap();     // 同一個 lex (同一級別) 的所有題型共用一份查詢表
+function sharedTables(lex) {
+  let T = SHARED.get(lex);
+  if (!T) { T = lexTables(lex); T.formById = new Map(T.forms.map(f => [f.formId, f])); T.senseById = new Map(T.senses.map(s => [s.senseId, s])); SHARED.set(lex, T); }
+  return T;
+}
+class LazyQ {
+  constructor(senseId, row, ctx) { this.senseId = senseId; this.row = row; this.ctx = ctx; }
+  get() { const c = this.ctx; const src = decodeSource(this.row, c.type, c.ruleVersion, c.level, c.T); return src ? toRuntime(src, c.T) : null; }
+}
+class FullQ {
+  constructor(q) { this.senseId = q.senseId; this.q = q; }
+  get() { return this.q; }
+}
+export function lazyFile(file, lex) {
+  const T = sharedTables(lex);
+  const ctx = { type: file.type, ruleVersion: file.ruleVersion, level: file.level, T };
+  return (file.rows || []).map(row => {
+    if (!Array.isArray(row)) return row && row.full ? new FullQ(row.full) : null;
+    const s = T.senses[row[0]];
+    return new LazyQ(s && s.senseId, row, ctx);
+  }).filter(Boolean);
+}
 export function decodeSources(file, lex) {
   const T = lexTables(lex);
   return (file.rows || []).map(row => (!Array.isArray(row) && row && row.src) ? row.src : decodeSource(row, file.type, file.ruleVersion, file.level, T));

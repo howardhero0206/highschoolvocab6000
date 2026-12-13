@@ -8,7 +8,7 @@
 import { TYPE_BY_KEY, AUTO_TYPES } from './types.js';
 import { isUsable } from './validate.js';
 import * as qstore from './qstore.js';
-import { decodeQuizFile } from './runtime-format.js';
+import { decodeQuizFileLazy } from './runtime-format.js';
 import { fetchDataJSON } from '../datafetch.js';
 
 export const INDEX_URL = 'data/quiz/index.json';
@@ -60,7 +60,7 @@ function getLex(rel) {
 }
 function fetchFile(n, t) {
   const url = typeUrl(n, t);
-  if (!fileCache.has(url)) fileCache.set(url, getJSON(url).then(j => decodeQuizFile(j, getLex)).catch(e => { fileCache.delete(url); throw e; }));
+  if (!fileCache.has(url)) fileCache.set(url, getJSON(url).then(j => decodeQuizFileLazy(j, getLex)).catch(e => { fileCache.delete(url); throw e; }));
   return fileCache.get(url);
 }
 /* 載入一種題型在指定級別 (未指定＝全部有題目的級別) 的題庫並合併到查詢表 */
@@ -125,7 +125,10 @@ export function hasAuto(senseId, type) {
   const bit = index.types.indexOf(type);
   if (bit < 0) return false;
   // 已發布的題目都已核准；教師可在本機以審查決定標記為「不通過」，不再出題
-  if (maskOf(senseId) & (1 << bit)) { const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected'; }
+  if (maskOf(senseId) & (1 << bit)) {
+    if (!hasDecisions()) return true;       // 沒有任何審查決定時不必解碼題目 (延遲解碼)
+    const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected';
+  }
   const pend = index.pending[type];
   if (pend && pend.includes(senseId)) return reviewOf({ questionId: `${type}:${senseId}`, reviewStatus: 'pending' }).status === 'approved';
   return false;
@@ -139,15 +142,22 @@ export function pendingAuto() {
   return out;
 }
 
+function hasDecisions() { return qstore.reviewCount() > 0 || Object.keys(overrides).length > 0; }
+/* 延遲解碼的題目在第一次取用時重建並取代 (Phase 3.3：降低記憶體用量) */
+function real(m, key) {
+  const v = m.get(key);
+  if (v && typeof v.get === 'function' && !v.questionId) { const q = v.get(); m.set(key, q); return q; }
+  return v;
+}
 /* 取得一題自動題(需先 loadTypes) */
 export function autoQuestion(type, senseId) {
   const m = typeCache.get(type);
-  const q = m && m.get(senseId);
+  const q = m && real(m, senseId);
   return q ? withReview(q) : null;
 }
 export function autoQuestionsOf(type) {
   const m = typeCache.get(type);
-  return m ? [...m.values()].map(withReview) : [];
+  return m ? [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview) : [];
 }
 
 /* 題庫索引中的固定配對題 (questionId → 4 個 senseId)；不需下載題目即可計算可出題數 */

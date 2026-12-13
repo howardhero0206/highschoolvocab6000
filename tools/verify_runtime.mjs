@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync, brotliCompressSync, constants as Z } from 'node:zlib';
-import { decodeFile, decodeSources } from '../js/quiz/derived-ref.js';
+import { decodeFile, decodeSources, lazyFile } from '../js/quiz/derived-ref.js';
 import { expandAuthored } from '../js/quiz/runtime-format.js';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
@@ -36,6 +36,7 @@ const sha = s => createHash('sha256').update(s, 'utf8').digest('hex');
 function check(dataDir, expected, label) {
   const files = new Map();
   const lexCache = new Map();
+  const lazyBad = [];
   const getFile = rel => {
     if (!files.has(rel)) {
       const f = load(join(dataDir, rel));
@@ -45,6 +46,11 @@ function check(dataDir, expected, label) {
         const lex = lexCache.get(f.lex);
         runtime = decodeFile(f, lex);
         sources = decodeSources(f, lex);
+        if (f.type !== 'matching') {      // 網站的延遲解碼必須與完整解碼逐題相同
+          const lz = lazyFile(f, lex);
+          if (lz.length !== runtime.length) lazyBad.push([rel, 'lazy-count']);
+          else lz.forEach((it, i) => { if (it.senseId !== runtime[i].senseId || canon(it.get()) !== canon(runtime[i])) lazyBad.push([rel, runtime[i].questionId, 'lazy-differs']); });
+        }
       } else runtime = expandAuthored(f);
       files.set(rel, { f, byId: new Map(runtime.map((q, i) => [q.questionId, { q, src: sources ? sources[i] : null }])) });
     }
@@ -67,6 +73,7 @@ function check(dataDir, expected, label) {
   }
   const count = [...files.values()].reduce((s, v) => s + v.byId.size, 0);
   if (count !== expected.length) bad.push(['*', `file-question-count ${count} != expected ${expected.length}`]);
+  bad.push(...lazyBad);
   return { label, n, hashOk, authOk, bad, files };
 }
 

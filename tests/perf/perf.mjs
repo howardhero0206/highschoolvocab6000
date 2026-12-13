@@ -272,7 +272,7 @@ async function seedRecords(p, kind) {
         await p.waitForTimeout(250);
         if (await p.locator('[data-qa="start"]').isDisabled()) { got.push(0); continue; }
         await p.evaluate(() => performance.clearMarks());
-        const t = await uiTime(p, `document.querySelector('[data-qa="start"]').click()`, `document.querySelector('main .qz-run') && location.hash.includes('run=')`).catch(e => { out.notes.push(name + ': ' + String(e.message).slice(0, 160)); return null; });
+        const t = await uiTime(p, `document.querySelector('[data-qa="start"]').click(); await new Promise(r => setTimeout(r, 0)); const m = document.querySelector('.modal .btn.danger-solid'); if (m) m.click();`, `document.querySelector('main .qz-run') && location.hash.includes('run=')`).catch(e => { out.notes.push(name + ': ' + String(e.message).slice(0, 160)); return null; });
         const m = await p.evaluate(async M => { const g = n => (performance.getEntriesByName(n)[0] || {}).startTime; const d = (await import(M + 'quiz/qstore.js')).peekDraft(); return { load: g('v6k-quiz-loaded') - g('v6k-quiz-start'), build: g('v6k-quiz-built') - g('v6k-quiz-loaded'), n: d ? d.questions.length : 0 }; }, M);
         tot.push(t); load.push(m.load); build.push(m.build); got.push(m.n);
         await p.evaluate(async M => { const S = await import(M + 'quiz/qstore.js'); await S.clearDraft(); }, M);
@@ -336,7 +336,7 @@ async function seedRecords(p, kind) {
   } finally {
     await browser.close();
     srv.kill();
+    out.finishedAt = new Date().toISOString();
+    if (args.out) writeFileSync(args.out, JSON.stringify(out, null, 1));
   }
-  out.finishedAt = new Date().toISOString();
-  if (args.out) writeFileSync(args.out, JSON.stringify(out, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });
