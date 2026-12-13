@@ -73,22 +73,7 @@ async function runQuiz(p, base, cfg, { wrongFirst = true, shot = null } = {}) {
 async function answerAll(p, { wrongFirst = true, shot = null } = {}) {
   const seen = [];
   for (let k = 0; k < 120; k++) {
-    const st = await p.evaluate/* 第三輪 Authored (v0.9.0)：學習計畫指定字義出題 (queueQuiz mode plan)，全部答對並確認作答紀錄 */
-async function planQuiz(p, base, senseIds, types) {
-  await p.goto(base + '#/'); await p.waitForTimeout(200);
-  await p.evaluate(async ([ids, ty]) => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: ids, size: ids.length, ...(ty ? { types: ty } : {}), label: 'e2e 指定字義' }), [senseIds, types || null]);
-  const how = await Promise.race([
-    p.waitForSelector('.qz-card', { timeout: 15000 }).then(() => 'card'),
-    p.waitForSelector('.toast-stack .toast', { timeout: 15000 }).then(async el => 'toast:' + (await el.textContent())),
-  ]).catch(() => 'timeout');
-  if (how !== 'card') return { error: how };
-  const qs = await p.evaluate(async () => (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft().questions.map(q => ({ sid: q.senseId, qid: q.questionId, type: q.type })));
-  const r = await answerAll(p, { wrongFirst: false });
-  const rec = await p.evaluate(async ids => { const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const got = new Set(S.allResults().map(x => x.senseId || x.sid)); return ids.filter(i => got.has(i)).length; }, senseIds);
-  return { qs, att: r.att, recorded: rec };
-}
-
-(async () => {
+    const st = await p.evaluate(async () => {
       const S = await import('/highschoolvocab6000/js/quiz/qstore.js');
       const d = S.peekDraft(); if (!d) return null;
       const q = d.questions[d.cur];
@@ -124,6 +109,21 @@ async function planQuiz(p, base, senseIds, types) {
     return a ? { id: a.attemptId, n: a.questions.length, correct: a.graded.filter(g => g.correct).length, types: [...new Set(a.questions.map(q => q.type))] } : null;
   });
   return { seen, att };
+}
+
+/* 第三輪 Authored (v0.9.0)：學習計畫指定字義出題 (queueQuiz mode plan)，全部答對並確認作答紀錄 */
+async function planQuiz(p, base, senseIds, types) {
+  await p.goto(base + '#/'); await p.waitForTimeout(200);
+  await p.evaluate(async ([ids, ty]) => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: ids, size: ids.length, ...(ty ? { types: ty } : {}), label: 'e2e 指定字義' }), [senseIds, types || null]);
+  const how = await Promise.race([
+    p.waitForSelector('.qz-card', { timeout: 15000 }).then(() => 'card'),
+    p.waitForSelector('.toast-stack .toast', { timeout: 15000 }).then(async el => 'toast:' + (await el.textContent())),
+  ]).catch(() => 'timeout');
+  if (how !== 'card') return { error: how };
+  const qs = await p.evaluate(async () => (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft().questions.map(q => ({ sid: q.senseId, qid: q.questionId, type: q.type })));
+  const r = await answerAll(p, { wrongFirst: false });
+  const rec = await p.evaluate(async ids => { const S = await import('/highschoolvocab6000/js/quiz/qstore.js'); const got = new Set(S.allResults().map(x => x.senseId || x.sid)); return ids.filter(i => got.has(i)).length; }, senseIds);
+  return { qs, att: r.att, recorded: rec };
 }
 
 (async () => {
