@@ -12,8 +12,8 @@
 - 複核紀錄：`question_review_record.csv` (逐題決定)、`rationale_review_record.csv` (3,477 個誘答解析逐項)、`claude_question_revision_record.json` (8 題修訂前後 SHA-256 及內容)。
 - chest S003 (一組裝有特定物品的箱子；箱櫃) 併入 S002 後停用：保留原始 ID、revision 2、內容及學生紀錄，不刪除、不強制遷移。
   相容性回歸測試 `retired_sense_compatibility.json` (tests/e2e/retired-sense.mjs，58 項 × 3 種情境全數通過)。
-- 結果：學生端 Authored 1,368 → 2,527 題、Derived 授權 4 題不變；既有 1,372 題逐題相同。字義 4,592 → 4,591 (只少 chest S003)，熟字僻義確認 516 → 515。
-  Derived 候選重建後排除 chest S003 (5 題)，授權範圍、derived-pinned、authored-holds、assessment holds 均未變更。版本 v0.8.0。
+- 結果：學生端 Authored 1,368 → 2,527 題、Derived 授權 4 題不變；既有 1,372 題逐題相同。字義 4,597 → 4,596 (以 v0.7.1 為基準，只少 chest S003)，熟字僻義確認 517 → 516。
+  Derived 候選重建後排除 chest S003 (5 題)，授權範圍、derived-pinned、authored-holds、assessment holds 均未變更。版本 v0.8.0 (基於 main v0.7.1)。
 
 ## 延續至第三輪及後續批次的品質及相容性標準
 
