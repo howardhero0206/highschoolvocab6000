@@ -8,7 +8,7 @@
   - 其他修訂：搭配詞 20、例句 8、中文字義 4、用法說明 8、衍生字 1。
   - 依辭典證據補官方詞性缺口 3 個字義 (revision 0，author Claude)：fist v. (L3-0322-S002)、ethnic n. (L4-0362-S002)、gloom v. (L6-0386-S002)。
   - 字義原為 draft、詞條及詞形原為 pending，Claude 複核完成後改為 ai-reviewed 再核准 (只改審查狀態，不增加 revision)。
-- 暫緩：教材 0 筆。建議暫不出題 14 個字義 (`assessment_holds.json`，status proposed，待 Howard 確認後再併入 `content/review/assessment_holds_index.json`；工具未強制)。
+- 暫緩：教材 0 筆。暫不出題 14 個字義 (`assessment_holds.json`，Howard 2026-12-13 確認；保留在教材字庫，工具未強制)。四輪共 30 個字義彙整於 `content/review/assessment_holds_index.json`。
 - 音標後續複核：418 個多音節詞形的重音未經權威美式字典逐筆確認，列於 `pronunciation_followup.json` (優先 A 77、B 44、C 297)，不阻擋部署。
 - 待 ChatGPT 修訂批次補齊 (非阻擋)：831/903 字義只有 1 組搭配詞 (第三輪每義 2 組)；遺漏常用字義 4 個 (fly、get、hand、fetch)。
 - 題庫：本輪未新增 Authored 題；Derived 候選題依既有規則重建 (25,832 題)，授權範圍不變 (只 4 題配對)。
