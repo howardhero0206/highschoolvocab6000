@@ -1,0 +1,125 @@
+{
+ "format": "vocab6000-lab/question-bank",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "batchId": "QB-L1-932",
+ "datasetId": "ceec108-vocabulary6000",
+ "contentBatchIds": [
+  "B-L1-000-R01",
+  "B-L1-001",
+  "B-L1-002-R01",
+  "B-L1-003",
+  "B-L1-004-R01",
+  "B-L1-006",
+  "B-L2-000-R01",
+  "B-L2-001",
+  "B-L2-002-R01",
+  "B-L2-003",
+  "B-L2-004-R01",
+  "B-L2-006"
+ ],
+ "level": 1,
+ "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdAt": "2026-12-14T00:19:05+08:00",
+ "notes": [
+  "Derived 候選題：spelling (R-spelling 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L1-0616-S003-SPD01",
+   "questionType": "spelling",
+   "entryId": "CEEC108-L1-0616",
+   "formId": "CEEC108-L1-0616-F01",
+   "senseId": "CEEC108-L1-0616-S003",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "adj. 外部的",
+   "options": [],
+   "correctAnswer": "outside",
+   "acceptedAnswers": [
+    "outside"
+   ],
+   "explanation": "「外部的」(adj.)的英文拼法是 outside(7 個字母)。",
+   "partOfSpeech": "adj.",
+   "hint": {
+    "firstLetter": "o",
+    "letterCount": 7,
+    "partOfSpeech": "adj."
+   },
+   "dedupeGroup": "DG-CEEC108-L1-0616-S003-SPELL",
+   "source": "derived",
+   "ruleId": "R-spelling",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0616-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0616-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0616",
+     "revision": 0,
+     "role": "answer"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0616-S004-SPD01",
+   "questionType": "spelling",
+   "entryId": "CEEC108-L1-0616",
+   "formId": "CEEC108-L1-0616-F01",
+   "senseId": "CEEC108-L1-0616-S004",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "n. 外部；外側",
+   "options": [],
+   "correctAnswer": "outside",
+   "acceptedAnswers": [
+    "outside"
+   ],
+   "explanation": "「外部；外側」(n.)的英文拼法是 outside(7 個字母)。",
+   "partOfSpeech": "n.",
+   "hint": {
+    "firstLetter": "o",
+    "letterCount": 7,
+    "partOfSpeech": "n."
+   },
+   "dedupeGroup": "DG-CEEC108-L1-0616-S004-SPELL",
+   "source": "derived",
+   "ruleId": "R-spelling",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0616-S004",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0616-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0616",
+     "revision": 0,
+     "role": "answer"
+    }
+   ]
+  }
+ ]
+}
