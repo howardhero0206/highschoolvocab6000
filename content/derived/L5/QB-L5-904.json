@@ -10,23 +10,23 @@
   "B-L4-002",
   "B-L4-003-R01",
   "B-L4-004-R01",
-  "B-L4-007",
+  "B-L4-005",
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
   "B-L5-003-R01",
   "B-L5-004-R01",
-  "B-L5-007",
+  "B-L5-005",
   "B-L6-000-R01",
   "B-L6-001",
   "B-L6-002",
   "B-L6-003-R01",
   "B-L6-004-R01",
-  "B-L6-007"
+  "B-L6-005"
  ],
  "level": 5,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T06:30:27+08:00",
+ "createdAt": "2026-12-14T00:30:11+08:00",
  "notes": [
   "Derived 候選題：cloze-typing (R-cloze-typing 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -1755,6 +1755,60 @@
     {
      "id": "CEEC108-L5-0608-S001-EX01",
      "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0608-S002-CTD01",
+   "questionType": "cloze-typing",
+   "entryId": "CEEC108-L5-0608",
+   "formId": "CEEC108-L5-0608-F01",
+   "senseId": "CEEC108-L5-0608-S002",
+   "officialLevel": 5,
+   "cefr": "B2",
+   "questionText": "The committee rejected the proposal because of a _____ flaw in its budget, which even someone with little financial experience could easily identify.",
+   "options": [],
+   "correctAnswer": "patent",
+   "acceptedAnswers": [
+    "patent"
+   ],
+   "translation": "委員會否決該提案，因為預算有明顯缺失，即使缺乏財務經驗的人也很容易看出。",
+   "explanation": "空格答案是 patent，即 patent(adj.)「顯而易見的；公然的」在本句的詞形。",
+   "partOfSpeech": "adj.",
+   "hint": {
+    "firstLetter": "p",
+    "letterCount": 6
+   },
+   "exampleId": "CEEC108-L5-0608-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L5-0608-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-cloze-typing",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L5-0608-S002",
+     "revision": 2,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0608-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0608",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0608-S002-EX01",
+     "revision": 2,
      "role": "stem"
     }
    ]
@@ -26972,60 +27026,6 @@
     },
     {
      "id": "CEEC108-L5-0356-S001-EX01",
-     "revision": 1,
-     "role": "stem"
-    }
-   ]
-  },
-  {
-   "questionId": "Q-CEEC108-L5-0357-S001-CTD01",
-   "questionType": "cloze-typing",
-   "entryId": "CEEC108-L5-0357",
-   "formId": "CEEC108-L5-0357-F01",
-   "senseId": "CEEC108-L5-0357-S001",
-   "officialLevel": 5,
-   "cefr": "B2",
-   "questionText": "The organizers decided not to _____ students who lacked previous experience because the workshop was intended to provide everyone with opportunities to learn together.",
-   "options": [],
-   "correctAnswer": "exclude",
-   "acceptedAnswers": [
-    "exclude"
-   ],
-   "translation": "主辦者決定不排除缺乏經驗的學生，因為工作坊旨在讓每個人有共同學習機會。",
-   "explanation": "空格答案是 exclude，即 exclude(vt.)「排除；不包括」在本句的詞形。",
-   "partOfSpeech": "vt.",
-   "hint": {
-    "firstLetter": "e",
-    "letterCount": 7
-   },
-   "exampleId": "CEEC108-L5-0357-S001-EX01",
-   "dedupeGroup": "DG-CEEC108-L5-0357-S001-EX01",
-   "source": "derived",
-   "ruleId": "R-cloze-typing",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L5-0357-S001",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L5-0357-F01",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L5-0357",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L5-0357-S001-EX01",
      "revision": 1,
      "role": "stem"
     }
