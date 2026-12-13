@@ -131,7 +131,8 @@ class RationaleRevisionTests(unittest.TestCase):
         self.assertEqual(rr['applied'], 251)
         self.assertEqual(sum(len(c['edits']) for c in rr['changes']), 753)
         self.assertEqual(rr['conflicts'], [])
-        self.assertEqual(L.load_json(ROOT / 'content' / 'authored-holds.json')['holds'], [])
+        pilot_ids = {q['questionId'] for q in authored()}
+        self.assertEqual([h for h in L.load_json(ROOT / 'content' / 'authored-holds.json')['holds'] if h['questionId'] in pilot_ids], [])   # Pilot 題目沒有暫緩
         revs = collections.Counter((x['source'], x['review']['revision']) for x in before_final())
         self.assertEqual(revs, {('revised', 1): 292, ('authored', 0): 8})
 
@@ -171,6 +172,10 @@ class Round4Tests(unittest.TestCase):
             shutil.copytree(ROOT / 'content', tmp / 'content')
             p = tmp / 'content' / 'derived' / 'L6' / 'QB-L6-908.json'
             d = L.load_json(p)
+            # 兩題已授權的 L6 配對題 (依 ID 取，不依檔案內順序)
+            byid = {q['questionId']: i for i, q in enumerate(d['questions'])}
+            i0, i1 = byid['Q-CEEC108-L6-0058-S001-MAD01'], byid['Q-CEEC108-L6-0065-S001-MAD01']
+            d['questions'] = [d['questions'][i0], d['questions'][i1]] + [q for i, q in enumerate(d['questions']) if i not in (i0, i1)]
             d['questions'][0]['explanation'] += '。'      # 內容改變 (雜湊不同)
             extra = json.loads(json.dumps(d['questions'][1]))
             extra['questionId'] = 'Q-CEEC108-L6-0127-S001-MAD01'   # 新增題 (不在授權清單)
@@ -316,10 +321,13 @@ class DerivedPolicyTests(unittest.TestCase):
 class OfficialDataIsolationTests(unittest.TestCase):
     def test_no_unapproved_questions_in_data_or_offline(self):
         m = L.load_json(ROOT / 'data' / 'manifest.json')
-        self.assertEqual(m['counts']['approvedQuestions'], 300)   # Pilot 100：300 題經 Howard 以核准工具正式核准
+        # Pilot 100：300 題經 Howard 以核准工具正式核准；之後的正式批次 (Phase 4 起) 也只有核准題進入 data
+        every = [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+        appr = sorted(q['questionId'] for q in every if L.is_approved(q))
+        self.assertEqual(len([q for q in authored() if L.is_approved(q)]), 300)
+        self.assertEqual(m['counts']['approvedQuestions'], len(appr))
         self.assertEqual(m['counts']['derivedQuestions'], 4)
         got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
-        appr = sorted(q['questionId'] for q in authored() if L.is_approved(q))
         self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         self.assertFalse(holds & set(got))

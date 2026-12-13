@@ -466,7 +466,9 @@ def validate_questions(doc, cix, rules, issues: Issues):
             by_ipa = _scale_index(cix)['ipa_forms']
             hits = sorted({i for ip in ipas for i in by_ipa.get(ip, ())})
             forms_list = _scale_index(cix)['forms_list']
-            homo = [forms_list[i].get('text') for i in hits if forms_list[i] is not fobj]
+            me = (fobj.get('text') or '').lower()
+            # 拼字相同的詞形 (例如兩個官方詞條都有 backward) 不是同音異義字，聽音拼字的答案相同
+            homo = [forms_list[i].get('text') for i in hits if forms_list[i] is not fobj and (forms_list[i].get('text') or '').lower() != me]
             if homo and not (q.get('hint') or {}).get('disambiguationZh'):
                 issues.err('homophone-hint', qid, f'同音異義 ({", ".join(homo)})，聽音拼字題必須提供 hint.disambiguationZh。')
         if qt in ('cloze-choice', 'cloze-typing', 'preposition', 'gsat-mock'):

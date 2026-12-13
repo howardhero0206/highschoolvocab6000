@@ -26,6 +26,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { zhOverlap, glossSig, unionSig, sigOverlap, isCleanGloss, normEn, sameFamily, homophones, homophonesOf } from '../js/quiz/lang.js';
 import { classifyForm, inflect } from '../js/quiz/inflect.js';
 import { rngFor, shuffle, lengthOutlier } from '../js/quiz/generate.js';
@@ -660,6 +661,31 @@ export function generate(contentDir) {
     m.qs.forEach(q => review.push(reviewRow(q, ix.infos.find(x => x.senseId === q.senseId), {}, {})));
     m.skips.forEach(([x, reason]) => skipped.push({ level: n, type: 'matching', senseId: x.senseId, target: x.target, gloss: x.gloss, pos: x.pos, reason, note: '' }));
   }
+  // Phase 4：已逐題授權的題目 (content/derived-pinned.json，由 authorize_rules.py 產生) 沿用授權時的內容，
+  // 不因新增教材使誘答池或配對分組改變而重新組題；條件：雜湊與授權紀錄相同，且 dependsOn 修訂號全部仍是目前已核准教材的版本。
+  const pinPath = join(contentDir, 'derived-pinned.json');
+  const authSha = new Map();
+  for (const a of rulesDoc.authorized || []) for (const x of a.questions || []) authSha.set(x.questionId, x.sha256);
+  const pins = existsSync(pinPath) ? (loadJSON(pinPath).questions || []) : [];
+  const pinnedIds = new Set();
+  for (const q of pins) {
+    if (authSha.get(q.questionId) !== pyHash(q) || holds.has(q.questionId) || rules[q.ruleId] !== q.ruleVersion) continue;
+    if (!(q.dependsOn || []).every(d => ix.revs.has(d.id) && ix.revs.get(d.id) === d.revision)) continue;
+    const list = (byLevel[q.officialLevel] || {})[q.questionType];
+    if (!list) continue;
+    const at = list.findIndex(x => x.questionId === q.questionId);
+    if (at >= 0) list[at] = q; else list.push(q);
+    pinnedIds.add(q.questionId);
+  }
+  // 每個字義最多一組配對：與固定配對題共用字義的其他配對候選題不產生
+  for (const n of levels) {
+    const list = byLevel[n].matching || [];
+    const used = new Set(list.filter(q => pinnedIds.has(q.questionId)).flatMap(q => q.pairs.map(x => x.senseId)));
+    byLevel[n].matching = list.filter(q => pinnedIds.has(q.questionId) || !q.pairs.some(x => used.has(x.senseId)));
+  }
+  const kept = new Set(levels.flatMap(n => DERIVED.flatMap(t => (byLevel[n][t] || []).map(q => q.questionId))));
+  for (let i = review.length - 1; i >= 0; i--) if (!kept.has(review[i].questionId)) review.splice(i, 1);
+  for (const r of review) if (pinnedIds.has(r.questionId)) r.pinned = 'Y';
   const files = {};
   for (const n of levels) {
     for (const t of DERIVED) {
@@ -680,6 +706,14 @@ export function generate(contentDir) {
   }
   return { files, review, skipped, poolStats, ix, levels };
 }
+
+/* 與 Python tools/v6klib.py question_hash 相同：json.dumps(q, ensure_ascii=False, sort_keys=True) 的 SHA-256 */
+function pyJSON(v) {
+  if (Array.isArray(v)) return '[' + v.map(pyJSON).join(', ') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ': ' + pyJSON(v[k])).join(', ') + '}';
+  return JSON.stringify(v);
+}
+function pyHash(q) { return createHash('sha256').update(pyJSON(q), 'utf8').digest('hex'); }
 
 function reviewRow(q, info, r, extra) {
   const opts = (q.options || []).map(o => `${o.key}. ${o.text}${o.text === q.correctAnswer ? ' ✓' : ''}${o.senseId && o.senseId !== q.senseId ? ` [${o.senseId}]` : ''}`).join(' | ');

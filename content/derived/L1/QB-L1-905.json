@@ -6,11 +6,13 @@
  "datasetId": "ceec108-vocabulary6000",
  "contentBatchIds": [
   "B-L1-000-R01",
-  "B-L2-000-R01"
+  "B-L1-001",
+  "B-L2-000-R01",
+  "B-L2-001"
  ],
  "level": 1,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-13T02:41:34+08:00",
+ "createdAt": "2026-12-13T11:39:55+08:00",
  "notes": [
   "Derived 候選題：listening (R-listening 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -27,15 +29,15 @@
    "options": [
     {
      "key": "A",
-     "text": "演說；致詞",
-     "senseId": "CEEC108-L2-0010-S003",
-     "formId": "CEEC108-L2-0010-F01"
+     "text": "基地；據點",
+     "senseId": "CEEC108-L2-0072-S002",
+     "formId": "CEEC108-L2-0072-F01"
     },
     {
      "key": "B",
-     "text": "能力；本領",
-     "senseId": "CEEC108-L1-0002-S001",
-     "formId": "CEEC108-L1-0002-F01"
+     "text": "渴望；欲望",
+     "senseId": "CEEC108-L2-0040-S002",
+     "formId": "CEEC108-L2-0040-F01"
     },
     {
      "key": "C",
@@ -45,17 +47,17 @@
     },
     {
      "key": "D",
-     "text": "關心；關懷",
-     "senseId": "CEEC108-L2-0184-S002",
-     "formId": "CEEC108-L2-0184-F01"
+     "text": "能力；本領",
+     "senseId": "CEEC108-L1-0002-S001",
+     "formId": "CEEC108-L1-0002-F01"
     }
    ],
    "correctAnswer": "能力；本領",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "能力；本領"
    ],
-   "explanation": "播放的字是 ability(n.)，意思是「能力；本領」。其他選項依序是 concern(n.)、account(n.)、address(n.) 的字義。",
+   "explanation": "播放的字是 ability(n.)，意思是「能力；本領」。其他選項依序是 account(n.)、base(n.)、appetite(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0002-S001-LISTEN",
    "source": "derived",
@@ -83,16 +85,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0184-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0184-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0005-S001",
      "revision": 1,
      "role": "distractor"
@@ -103,12 +95,121 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0010-S003",
+     "id": "CEEC108-L2-0072-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0072-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0040-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0010-F01",
+     "id": "CEEC108-L2-0040-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0006-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0006",
+   "formId": "CEEC108-L1-0006-F01",
+   "senseId": "CEEC108-L1-0006-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "abroad",
+   "options": [
+    {
+     "key": "A",
+     "text": "在國外；到國外",
+     "senseId": "CEEC108-L1-0006-S001",
+     "formId": "CEEC108-L1-0006-F01"
+    },
+    {
+     "key": "B",
+     "text": "幾乎；差一點",
+     "senseId": "CEEC108-L1-0024-S001",
+     "formId": "CEEC108-L1-0024-F01"
+    },
+    {
+     "key": "C",
+     "text": "完全地；徹底地",
+     "senseId": "CEEC108-L2-0028-S002",
+     "formId": "CEEC108-L2-0028-F01"
+    },
+    {
+     "key": "D",
+     "text": "任何地方；某處(疑問、否定)",
+     "senseId": "CEEC108-L2-0037-S001",
+     "formId": "CEEC108-L2-0037-F01"
+    }
+   ],
+   "correctAnswer": "在國外；到國外",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "在國外；到國外"
+   ],
+   "explanation": "播放的字是 abroad(adv.)，意思是「在國外；到國外」。其他選項依序是 anywhere(adv.)、altogether(adv.)、almost(adv.) 的字義。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0006-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0006-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0006-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0006",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0037-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0037-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0028-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0028-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0024-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0024-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -126,35 +227,35 @@
    "options": [
     {
      "key": "A",
-     "text": "銀行",
-     "senseId": "CEEC108-L1-0061-S001",
-     "formId": "CEEC108-L1-0061-F01"
-    },
-    {
-     "key": "B",
-     "text": "書；書籍",
-     "senseId": "CEEC108-L1-0102-S001",
-     "formId": "CEEC108-L1-0102-F01"
-    },
-    {
-     "key": "C",
      "text": "腳踏車",
      "senseId": "CEEC108-L1-0091-S001",
      "formId": "CEEC108-L1-0091-F01"
     },
     {
+     "key": "B",
+     "text": "小船；船",
+     "senseId": "CEEC108-L1-0100-S001",
+     "formId": "CEEC108-L1-0100-F01"
+    },
+    {
+     "key": "C",
+     "text": "理髮師",
+     "senseId": "CEEC108-L2-0070-S001",
+     "formId": "CEEC108-L2-0070-F01"
+    },
+    {
      "key": "D",
-     "text": "帳戶；帳號",
-     "senseId": "CEEC108-L2-0005-S001",
-     "formId": "CEEC108-L2-0005-F01"
+     "text": "書；書籍",
+     "senseId": "CEEC108-L1-0102-S001",
+     "formId": "CEEC108-L1-0102-F01"
     }
    ],
    "correctAnswer": "腳踏車",
-   "correctOptionKey": "C",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "腳踏車"
    ],
-   "explanation": "播放的字是 bicycle(n.)，意思是「腳踏車」。其他選項依序是 book(n.)、bank(n.)、account(n.) 的字義。",
+   "explanation": "播放的字是 bicycle(n.)，意思是「腳踏車」。其他選項依序是 book(n.)、barber(n.)、boat(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L1-0091-S001-LISTEN",
    "source": "derived",
@@ -192,22 +293,2596 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0061-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0061-F01",
+     "id": "CEEC108-L2-0070-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0005-S001",
+     "id": "CEEC108-L2-0070-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0100-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0100-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0010-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0010",
+   "formId": "CEEC108-L1-0010-F01",
+   "senseId": "CEEC108-L1-0010-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "actor",
+   "options": [
+    {
+     "key": "A",
+     "text": "帶子；環狀物",
+     "senseId": "CEEC108-L1-0060-S002",
+     "formId": "CEEC108-L1-0060-F01"
+    },
+    {
+     "key": "B",
+     "text": "癤；皮膚膿腫",
+     "senseId": "CEEC108-L2-0101-S003",
+     "formId": "CEEC108-L2-0101-F01"
+    },
+    {
+     "key": "C",
+     "text": "航空器；飛機",
+     "senseId": "CEEC108-L2-0021-S001",
+     "formId": "CEEC108-L2-0021-F01"
+    },
+    {
+     "key": "D",
+     "text": "演員；男演員",
+     "senseId": "CEEC108-L1-0010-S001",
+     "formId": "CEEC108-L1-0010-F01"
+    }
+   ],
+   "correctAnswer": "演員；男演員",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "演員；男演員"
+   ],
+   "explanation": "播放的字是 actor(n.)，意思是「演員；男演員」。其他選項依序是 band(n.)、boil(n.)、aircraft(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0010-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0010-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0010-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0010",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0060-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0060-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0101-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0101-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0021-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0021-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0010-S002-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0010",
+   "formId": "CEEC108-L1-0010-F02",
+   "senseId": "CEEC108-L1-0010-S002",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "actress",
+   "options": [
+    {
+     "key": "A",
+     "text": "成年人",
+     "senseId": "CEEC108-L2-0012-S001",
+     "formId": "CEEC108-L2-0012-F01"
+    },
+    {
+     "key": "B",
+     "text": "美；美麗",
+     "senseId": "CEEC108-L2-0080-S001",
+     "formId": "CEEC108-L2-0080-F01"
+    },
+    {
+     "key": "C",
+     "text": "預付款",
+     "senseId": "CEEC108-L2-0013-S002",
+     "formId": "CEEC108-L2-0013-F01"
+    },
+    {
+     "key": "D",
+     "text": "女演員",
+     "senseId": "CEEC108-L1-0010-S002",
+     "formId": "CEEC108-L1-0010-F02"
+    }
+   ],
+   "correctAnswer": "女演員",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "女演員"
+   ],
+   "explanation": "播放的字是 actress(n.)，意思是「女演員」。其他選項依序是 beauty(n.)、advance(n.)、adult(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0010-S002-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0010-S002",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0010-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0010",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0080-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0080-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0013-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0013-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0012-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0012-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0014-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0014",
+   "formId": "CEEC108-L1-0014-F01",
+   "senseId": "CEEC108-L1-0014-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "afternoon",
+   "options": [
+    {
+     "key": "A",
+     "text": "下午",
+     "senseId": "CEEC108-L1-0014-S001",
+     "formId": "CEEC108-L1-0014-F01"
+    },
+    {
+     "key": "B",
+     "text": "球棒",
+     "senseId": "CEEC108-L1-0065-S002",
+     "formId": "CEEC108-L1-0065-F01"
+    },
+    {
+     "key": "C",
+     "text": "機場",
+     "senseId": "CEEC108-L1-0021-S001",
+     "formId": "CEEC108-L1-0021-F01"
+    },
+    {
+     "key": "D",
+     "text": "考量(固定用法)",
+     "senseId": "CEEC108-L2-0005-S005",
+     "formId": "CEEC108-L2-0005-F01"
+    }
+   ],
+   "correctAnswer": "下午",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "下午"
+   ],
+   "explanation": "播放的字是 afternoon(n.)，意思是「下午」。其他選項依序是 airport(n.)、bat(n.)、account(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0014-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0014-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0014-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0014",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0021-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0021-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0065-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0065-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0005-S005",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0005-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0017-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0017",
+   "formId": "CEEC108-L1-0017-F01",
+   "senseId": "CEEC108-L1-0017-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "ago",
+   "options": [
+    {
+     "key": "A",
+     "text": "大約",
+     "senseId": "CEEC108-L1-0045-S002",
+     "formId": "CEEC108-L1-0045-F01"
+    },
+    {
+     "key": "B",
+     "text": "……以前",
+     "senseId": "CEEC108-L1-0017-S001",
+     "formId": "CEEC108-L1-0017-F01"
+    },
+    {
+     "key": "C",
+     "text": "已經",
+     "senseId": "CEEC108-L1-0026-S001",
+     "formId": "CEEC108-L1-0026-F01"
+    },
+    {
+     "key": "D",
+     "text": "一樣地(比較)",
+     "senseId": "CEEC108-L1-0048-S004",
+     "formId": "CEEC108-L1-0048-F01"
+    }
+   ],
+   "correctAnswer": "……以前",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "……以前"
+   ],
+   "explanation": "播放的字是 ago(adv.)，意思是「……以前」。其他選項依序是 already(adv.)、around(adv.)、as(adv.) 的字義。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0017-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0017-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0017-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0017",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0026-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0026-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0045-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0045-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0048-S004",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0048-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0020-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0020",
+   "formId": "CEEC108-L1-0020-F01",
+   "senseId": "CEEC108-L1-0020-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "airplane",
+   "options": [
+    {
+     "key": "A",
+     "text": "飛機",
+     "senseId": "CEEC108-L1-0020-S001",
+     "formId": "CEEC108-L1-0020-F01"
+    },
+    {
+     "key": "B",
+     "text": "蘋果",
+     "senseId": "CEEC108-L1-0042-S001",
+     "formId": "CEEC108-L1-0042-F01"
+    },
+    {
+     "key": "C",
+     "text": "氣球",
+     "senseId": "CEEC108-L2-0067-S001",
+     "formId": "CEEC108-L2-0067-F01"
+    },
+    {
+     "key": "D",
+     "text": "彈簧",
+     "senseId": "CEEC108-L1-0819-S002",
+     "formId": "CEEC108-L1-0819-F01"
+    }
+   ],
+   "correctAnswer": "飛機",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "飛機"
+   ],
+   "explanation": "播放的字是 airplane(n.)，意思是「飛機」。其他選項依序是 balloon(n.)、spring(n.)、apple(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0020-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0020-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0020-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0020",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0067-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0067-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0021-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0021",
+   "formId": "CEEC108-L1-0021-F01",
+   "senseId": "CEEC108-L1-0021-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "airport",
+   "options": [
+    {
+     "key": "A",
+     "text": "鈴；鐘",
+     "senseId": "CEEC108-L1-0083-S001",
+     "formId": "CEEC108-L1-0083-F01"
+    },
+    {
+     "key": "B",
+     "text": "機場",
+     "senseId": "CEEC108-L1-0021-S001",
+     "formId": "CEEC108-L1-0021-F01"
+    },
+    {
+     "key": "C",
+     "text": "背部",
+     "senseId": "CEEC108-L1-0055-S003",
+     "formId": "CEEC108-L1-0055-F01"
+    },
+    {
+     "key": "D",
+     "text": "臥室",
+     "senseId": "CEEC108-L1-0076-S001",
+     "formId": "CEEC108-L1-0076-F01"
+    }
+   ],
+   "correctAnswer": "機場",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "機場"
+   ],
+   "explanation": "播放的字是 airport(n.)，意思是「機場」。其他選項依序是 back(n.)、bedroom(n.)、bell(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0021-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0021-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0021-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0021",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0055-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0055-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0076-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0076-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0083-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0083-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0024-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0024",
+   "formId": "CEEC108-L1-0024-F01",
+   "senseId": "CEEC108-L1-0024-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "almost",
+   "options": [
+    {
+     "key": "A",
+     "text": "在前面；向前",
+     "senseId": "CEEC108-L2-0018-S001",
+     "formId": "CEEC108-L2-0018-F01"
+    },
+    {
+     "key": "B",
+     "text": "向後地；倒著",
+     "senseId": "CEEC108-L2-0061-S002",
+     "formId": "CEEC108-L2-0061-F02"
+    },
+    {
+     "key": "C",
+     "text": "幾乎；差一點",
+     "senseId": "CEEC108-L1-0024-S001",
+     "formId": "CEEC108-L1-0024-F01"
+    },
+    {
+     "key": "D",
+     "text": "恢復原狀；重新",
+     "senseId": "CEEC108-L1-0015-S002",
+     "formId": "CEEC108-L1-0015-F01"
+    }
+   ],
+   "correctAnswer": "幾乎；差一點",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "幾乎；差一點"
+   ],
+   "explanation": "播放的字是 almost(adv.)，意思是「幾乎；差一點」。其他選項依序是 backwards(adv.)、ahead(adv.)、again(adv.) 的字義。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0024-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0024-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0024-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0024",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0061-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0061-F02",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0018-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0018-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0015-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0015-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0026-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0026",
+   "formId": "CEEC108-L1-0026-F01",
+   "senseId": "CEEC108-L1-0026-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "already",
+   "options": [
+    {
+     "key": "A",
+     "text": "也不(回應前面的否定)",
+     "senseId": "CEEC108-L2-0575-S004",
+     "formId": "CEEC108-L2-0575-F01"
+    },
+    {
+     "key": "B",
+     "text": "兩者都(連接並列成分)",
+     "senseId": "CEEC108-L1-0108-S003",
+     "formId": "CEEC108-L1-0108-F01"
+    },
+    {
+     "key": "C",
+     "text": "……以前",
+     "senseId": "CEEC108-L1-0017-S001",
+     "formId": "CEEC108-L1-0017-F01"
+    },
+    {
+     "key": "D",
+     "text": "已經",
+     "senseId": "CEEC108-L1-0026-S001",
+     "formId": "CEEC108-L1-0026-F01"
+    }
+   ],
+   "correctAnswer": "已經",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "已經"
+   ],
+   "explanation": "播放的字是 already(adv.)，意思是「已經」。其他選項依序是 neither(adv.)、ago(adv.)、both(adv.) 的字義。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0026-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0026-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0026-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0026",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0575-S004",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0575-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0017-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0017-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0108-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0108-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0027-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0027",
+   "formId": "CEEC108-L1-0027-F01",
+   "senseId": "CEEC108-L1-0027-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "also",
+   "options": [
+    {
+     "key": "A",
+     "text": "也；此外",
+     "senseId": "CEEC108-L1-0027-S001",
+     "formId": "CEEC108-L1-0027-F01"
+    },
+    {
+     "key": "B",
+     "text": "出聲地",
+     "senseId": "CEEC108-L2-0027-S001",
+     "formId": "CEEC108-L2-0027-F01"
+    },
+    {
+     "key": "C",
+     "text": "在中間",
+     "senseId": "CEEC108-L1-0090-S002",
+     "formId": "CEEC108-L1-0090-F01"
+    },
+    {
+     "key": "D",
+     "text": "任何地方(美式口語)",
+     "senseId": "CEEC108-L2-0037-S002",
+     "formId": "CEEC108-L2-0037-F02"
+    }
+   ],
+   "correctAnswer": "也；此外",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "也；此外"
+   ],
+   "explanation": "播放的字是 also(adv.)，意思是「也；此外」。其他選項依序是 between(adv.)、aloud(adv.)、anyplace(adv.) 的字義。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0027-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0027-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0027-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0027",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0090-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0027-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0027-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0037-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0037-F02",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0032-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0032",
+   "formId": "CEEC108-L1-0032-F01",
+   "senseId": "CEEC108-L1-0032-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "angry",
+   "options": [
+    {
+     "key": "A",
+     "text": "另一個；再一個",
+     "senseId": "CEEC108-L1-0034-S001",
+     "formId": "CEEC108-L1-0034-F01"
+    },
+    {
+     "key": "B",
+     "text": "害怕的；恐懼的",
+     "senseId": "CEEC108-L1-0012-S001",
+     "formId": "CEEC108-L1-0012-F01"
+    },
+    {
+     "key": "C",
+     "text": "全部的；所有的",
+     "senseId": "CEEC108-L1-0022-S001",
+     "formId": "CEEC108-L1-0022-F01"
+    },
+    {
+     "key": "D",
+     "text": "生氣的；憤怒的",
+     "senseId": "CEEC108-L1-0032-S001",
+     "formId": "CEEC108-L1-0032-F01"
+    }
+   ],
+   "correctAnswer": "生氣的；憤怒的",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "生氣的；憤怒的"
+   ],
+   "explanation": "播放的字是 angry(adj.)，意思是「生氣的；憤怒的」。其他選項依序是 another(adj.)、all(adj.)、afraid(adj.) 的字義。",
+   "partOfSpeech": "adj.",
+   "dedupeGroup": "DG-CEEC108-L1-0032-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0032-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0032-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0032",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0034-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0034-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0022-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0022-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0012-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0012-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0033-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0033",
+   "formId": "CEEC108-L1-0033-F01",
+   "senseId": "CEEC108-L1-0033-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "animal",
+   "options": [
+    {
+     "key": "A",
+     "text": "空氣",
+     "senseId": "CEEC108-L1-0019-S001",
+     "formId": "CEEC108-L1-0019-F01"
+    },
+    {
+     "key": "B",
+     "text": "機車",
+     "senseId": "CEEC108-L1-0091-S003",
+     "formId": "CEEC108-L1-0091-F02"
+    },
+    {
+     "key": "C",
+     "text": "動物",
+     "senseId": "CEEC108-L1-0033-S001",
+     "formId": "CEEC108-L1-0033-F01"
+    },
+    {
+     "key": "D",
+     "text": "螞蟻",
+     "senseId": "CEEC108-L1-0036-S001",
+     "formId": "CEEC108-L1-0036-F01"
+    }
+   ],
+   "correctAnswer": "動物",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動物"
+   ],
+   "explanation": "播放的字是 animal(n.)，意思是「動物」。其他選項依序是 air(n.)、ant(n.)、bike(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0033-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0033-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0033-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0033",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0019-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0019-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0036-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0036-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0091-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0091-F02",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0040-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0040",
+   "formId": "CEEC108-L1-0040-F01",
+   "senseId": "CEEC108-L1-0040-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "apartment",
+   "options": [
+    {
+     "key": "A",
+     "text": "事故；意外事件",
+     "senseId": "CEEC108-L2-0004-S001",
+     "formId": "CEEC108-L2-0004-F01"
+    },
+    {
+     "key": "B",
+     "text": "血統；親屬關係",
+     "senseId": "CEEC108-L2-0099-S002",
+     "formId": "CEEC108-L2-0099-F01"
+    },
+    {
+     "key": "C",
+     "text": "公寓；公寓住宅",
+     "senseId": "CEEC108-L1-0040-S001",
+     "formId": "CEEC108-L1-0040-F01"
+    },
+    {
+     "key": "D",
+     "text": "方法；處理方式",
+     "senseId": "CEEC108-L2-0043-S001",
+     "formId": "CEEC108-L2-0043-F01"
+    }
+   ],
+   "correctAnswer": "公寓；公寓住宅",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "公寓；公寓住宅"
+   ],
+   "explanation": "播放的字是 apartment(n.)，意思是「公寓；公寓住宅」。其他選項依序是 approach(n.)、accident(n.)、blood(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0040-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0040-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0040-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0040",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0043-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0043-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0004-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0004-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0042-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0042",
+   "formId": "CEEC108-L1-0042-F01",
+   "senseId": "CEEC108-L1-0042-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "apple",
+   "options": [
+    {
+     "key": "A",
+     "text": "年齡",
+     "senseId": "CEEC108-L1-0016-S001",
+     "formId": "CEEC108-L1-0016-F01"
+    },
+    {
+     "key": "B",
+     "text": "啤酒",
+     "senseId": "CEEC108-L2-0081-S001",
+     "formId": "CEEC108-L2-0081-F01"
+    },
+    {
+     "key": "C",
+     "text": "蘋果",
+     "senseId": "CEEC108-L1-0042-S001",
+     "formId": "CEEC108-L1-0042-F01"
+    },
+    {
+     "key": "D",
+     "text": "位元(資訊單位)",
+     "senseId": "CEEC108-L2-0094-S003",
+     "formId": "CEEC108-L2-0094-F01"
+    }
+   ],
+   "correctAnswer": "蘋果",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "蘋果"
+   ],
+   "explanation": "播放的字是 apple(n.)，意思是「蘋果」。其他選項依序是 beer(n.)、bit(n.)、age(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0042-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0042-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0042-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0042",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0081-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0081-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0094-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0094-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0016-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0016-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0046-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0046",
+   "formId": "CEEC108-L1-0046-F01",
+   "senseId": "CEEC108-L1-0046-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "arrive",
+   "options": [
+    {
+     "key": "A",
+     "text": "訂立契約",
+     "senseId": "CEEC108-L2-0196-S003",
+     "formId": "CEEC108-L2-0196-F01"
+    },
+    {
+     "key": "B",
+     "text": "接受；收下",
+     "senseId": "CEEC108-L2-0003-S001",
+     "formId": "CEEC108-L2-0003-F01"
+    },
+    {
+     "key": "C",
+     "text": "抵達；到達",
+     "senseId": "CEEC108-L1-0046-S001",
+     "formId": "CEEC108-L1-0046-F01"
+    },
+    {
+     "key": "D",
+     "text": "攻擊；襲擊",
+     "senseId": "CEEC108-L1-0051-S003",
+     "formId": "CEEC108-L1-0051-F01"
+    }
+   ],
+   "correctAnswer": "抵達；到達",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "抵達；到達"
+   ],
+   "explanation": "播放的字是 arrive(vi.)，意思是「抵達；到達」。其他選項依序是 attack(v.)、contract(vi.)、accept(vt.) 的字義。",
+   "partOfSpeech": "vi.",
+   "dedupeGroup": "DG-CEEC108-L1-0046-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0046-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0046-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0046",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0051-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0051-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0196-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0196-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0003-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0003-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0057-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0057",
+   "formId": "CEEC108-L1-0057-F01",
+   "senseId": "CEEC108-L1-0057-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bag",
+   "options": [
+    {
+     "key": "A",
+     "text": "骨頭；骨骼",
+     "senseId": "CEEC108-L2-0102-S001",
+     "formId": "CEEC108-L2-0102-F01"
+    },
+    {
+     "key": "B",
+     "text": "憤怒；怒氣",
+     "senseId": "CEEC108-L2-0032-S001",
+     "formId": "CEEC108-L2-0032-F01"
+    },
+    {
+     "key": "C",
+     "text": "袋子；包包",
+     "senseId": "CEEC108-L1-0057-S001",
+     "formId": "CEEC108-L1-0057-F01"
+    },
+    {
+     "key": "D",
+     "text": "區域；地區",
+     "senseId": "CEEC108-L1-0043-S001",
+     "formId": "CEEC108-L1-0043-F01"
+    }
+   ],
+   "correctAnswer": "袋子；包包",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "袋子；包包"
+   ],
+   "explanation": "播放的字是 bag(n.)，意思是「袋子；包包」。其他選項依序是 area(n.)、anger(n.)、bone(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0057-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0057-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0057-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0057",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0043-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0043-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0032-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0032-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0102-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0102-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0059-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0059",
+   "formId": "CEEC108-L1-0059-F01",
+   "senseId": "CEEC108-L1-0059-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "banana",
+   "options": [
+    {
+     "key": "A",
+     "text": "香蕉",
+     "senseId": "CEEC108-L1-0059-S001",
+     "formId": "CEEC108-L1-0059-F01"
+    },
+    {
+     "key": "B",
+     "text": "嬰兒",
+     "senseId": "CEEC108-L1-0054-S001",
+     "formId": "CEEC108-L1-0054-F01"
+    },
+    {
+     "key": "C",
+     "text": "血液",
+     "senseId": "CEEC108-L2-0099-S001",
+     "formId": "CEEC108-L2-0099-F01"
+    },
+    {
+     "key": "D",
+     "text": "春天",
+     "senseId": "CEEC108-L1-0819-S001",
+     "formId": "CEEC108-L1-0819-F01"
+    }
+   ],
+   "correctAnswer": "香蕉",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "香蕉"
+   ],
+   "explanation": "播放的字是 banana(n.)，意思是「香蕉」。其他選項依序是 baby(n.)、blood(n.)、spring(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0059-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0059-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0059-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0059",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0054-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0054-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0063-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0063",
+   "formId": "CEEC108-L1-0063-F01",
+   "senseId": "CEEC108-L1-0063-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "basket",
+   "options": [
+    {
+     "key": "A",
+     "text": "籃子",
+     "senseId": "CEEC108-L1-0063-S001",
+     "formId": "CEEC108-L1-0063-F01"
+    },
+    {
+     "key": "B",
+     "text": "角度",
+     "senseId": "CEEC108-L2-0033-S001",
+     "formId": "CEEC108-L2-0033-F01"
+    },
+    {
+     "key": "C",
+     "text": "球棒",
+     "senseId": "CEEC108-L1-0065-S002",
+     "formId": "CEEC108-L1-0065-F01"
+    },
+    {
+     "key": "D",
+     "text": "蘋果",
+     "senseId": "CEEC108-L1-0042-S001",
+     "formId": "CEEC108-L1-0042-F01"
+    }
+   ],
+   "correctAnswer": "籃子",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "籃子"
+   ],
+   "explanation": "播放的字是 basket(n.)，意思是「籃子」。其他選項依序是 bat(n.)、angle(n.)、apple(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0063-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0063-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0063-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0063",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0065-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0065-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0033-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0033-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0042-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0067-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0067",
+   "formId": "CEEC108-L1-0067-F01",
+   "senseId": "CEEC108-L1-0067-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bathroom",
+   "options": [
+    {
+     "key": "A",
+     "text": "帶子；環狀物",
+     "senseId": "CEEC108-L1-0060-S002",
+     "formId": "CEEC108-L1-0060-F01"
+    },
+    {
+     "key": "B",
+     "text": "警報；警報器",
+     "senseId": "CEEC108-L2-0022-S001",
+     "formId": "CEEC108-L2-0022-F01"
+    },
+    {
+     "key": "C",
+     "text": "外遇；婚外情",
+     "senseId": "CEEC108-L2-0015-S002",
+     "formId": "CEEC108-L2-0015-F01"
+    },
+    {
+     "key": "D",
+     "text": "浴室；洗手間",
+     "senseId": "CEEC108-L1-0067-S001",
+     "formId": "CEEC108-L1-0067-F01"
+    }
+   ],
+   "correctAnswer": "浴室；洗手間",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "浴室；洗手間"
+   ],
+   "explanation": "播放的字是 bathroom(n.)，意思是「浴室；洗手間」。其他選項依序是 affair(n.)、alarm(n.)、band(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0067-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0067-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0067-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0067",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0015-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0015-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0022-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0022-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0060-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0060-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0070-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0070",
+   "formId": "CEEC108-L1-0070-F01",
+   "senseId": "CEEC108-L1-0070-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bean",
+   "options": [
+    {
+     "key": "A",
+     "text": "藝術家；創作者",
+     "senseId": "CEEC108-L2-0050-S001",
+     "formId": "CEEC108-L2-0050-F01"
+    },
+    {
+     "key": "B",
+     "text": "豆子；豆類種子",
+     "senseId": "CEEC108-L1-0070-S001",
+     "formId": "CEEC108-L1-0070-F01"
+    },
+    {
+     "key": "C",
+     "text": "方法；處理方式",
+     "senseId": "CEEC108-L2-0043-S001",
+     "formId": "CEEC108-L2-0043-F01"
+    },
+    {
+     "key": "D",
+     "text": "血統；親屬關係",
+     "senseId": "CEEC108-L2-0099-S002",
+     "formId": "CEEC108-L2-0099-F01"
+    }
+   ],
+   "correctAnswer": "豆子；豆類種子",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "豆子；豆類種子"
+   ],
+   "explanation": "播放的字是 bean(n.)，意思是「豆子；豆類種子」。其他選項依序是 approach(n.)、artist(n.)、blood(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0070-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0070-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0070-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0070",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0043-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0043-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0050-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0050-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0099-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0076-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0076",
+   "formId": "CEEC108-L1-0076-F01",
+   "senseId": "CEEC108-L1-0076-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bedroom",
+   "options": [
+    {
+     "key": "A",
+     "text": "面積",
+     "senseId": "CEEC108-L1-0043-S002",
+     "formId": "CEEC108-L1-0043-F01"
+    },
+    {
+     "key": "B",
+     "text": "法案",
+     "senseId": "CEEC108-L2-0090-S003",
+     "formId": "CEEC108-L2-0090-F01"
+    },
+    {
+     "key": "C",
+     "text": "臥室",
+     "senseId": "CEEC108-L1-0076-S001",
+     "formId": "CEEC108-L1-0076-F01"
+    },
+    {
+     "key": "D",
+     "text": "蝙蝠",
+     "senseId": "CEEC108-L1-0065-S001",
+     "formId": "CEEC108-L1-0065-F01"
+    }
+   ],
+   "correctAnswer": "臥室",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "臥室"
+   ],
+   "explanation": "播放的字是 bedroom(n.)，意思是「臥室」。其他選項依序是 bill(n.)、bat(n.)、area(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0076-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0076-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0076-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0076",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0090-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0065-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0065-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0043-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0043-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0080-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0080",
+   "formId": "CEEC108-L1-0080-F01",
+   "senseId": "CEEC108-L1-0080-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "begin",
+   "options": [
+    {
+     "key": "A",
+     "text": "帶有；具有(標記、名稱等)",
+     "senseId": "CEEC108-L1-0071-S004",
+     "formId": "CEEC108-L1-0071-F01"
+    },
+    {
+     "key": "B",
+     "text": "擊敗；勝過",
+     "senseId": "CEEC108-L2-0079-S002",
+     "formId": "CEEC108-L2-0079-F01"
+    },
+    {
+     "key": "C",
+     "text": "開始；著手",
+     "senseId": "CEEC108-L1-0080-S001",
+     "formId": "CEEC108-L1-0080-F01"
+    },
+    {
+     "key": "D",
+     "text": "回答；回應",
+     "senseId": "CEEC108-L1-0035-S002",
+     "formId": "CEEC108-L1-0035-F01"
+    }
+   ],
+   "correctAnswer": "開始；著手",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "開始；著手"
+   ],
+   "explanation": "播放的字是 begin(v.)，意思是「開始；著手」。其他選項依序是 answer(vt.)、bear(vt.)、beat(vt.) 的字義。",
+   "partOfSpeech": "v.",
+   "dedupeGroup": "DG-CEEC108-L1-0080-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0080-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0080-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0080",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0035-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0035-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0071-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0071-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0079-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0079-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0083-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0083",
+   "formId": "CEEC108-L1-0083-F01",
+   "senseId": "CEEC108-L1-0083-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bell",
+   "options": [
+    {
+     "key": "A",
+     "text": "法案",
+     "senseId": "CEEC108-L2-0090-S003",
+     "formId": "CEEC108-L2-0090-F01"
+    },
+    {
+     "key": "B",
+     "text": "手臂",
+     "senseId": "CEEC108-L1-0044-S001",
+     "formId": "CEEC108-L1-0044-F01"
+    },
+    {
+     "key": "C",
+     "text": "年齡",
+     "senseId": "CEEC108-L1-0016-S001",
+     "formId": "CEEC108-L1-0016-F01"
+    },
+    {
+     "key": "D",
+     "text": "鈴；鐘",
+     "senseId": "CEEC108-L1-0083-S001",
+     "formId": "CEEC108-L1-0083-F01"
+    }
+   ],
+   "correctAnswer": "鈴；鐘",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "鈴；鐘"
+   ],
+   "explanation": "播放的字是 bell(n.)，意思是「鈴；鐘」。其他選項依序是 age(n.)、arm(n.)、bill(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0083-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0083-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0083-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0083",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0016-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0016-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0044-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0044-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0093-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0093",
+   "formId": "CEEC108-L1-0093-F01",
+   "senseId": "CEEC108-L1-0093-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bird",
+   "options": [
+    {
+     "key": "A",
+     "text": "鳥",
+     "senseId": "CEEC108-L1-0093-S001",
+     "formId": "CEEC108-L1-0093-F01"
+    },
+    {
+     "key": "B",
+     "text": "籃球(球)",
+     "senseId": "CEEC108-L1-0064-S002",
+     "formId": "CEEC108-L1-0064-F01"
+    },
+    {
+     "key": "C",
+     "text": "浴缸",
+     "senseId": "CEEC108-L1-0066-S002",
+     "formId": "CEEC108-L1-0066-F01"
+    },
+    {
+     "key": "D",
+     "text": "空氣",
+     "senseId": "CEEC108-L1-0019-S001",
+     "formId": "CEEC108-L1-0019-F01"
+    }
+   ],
+   "correctAnswer": "鳥",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "鳥"
+   ],
+   "explanation": "播放的字是 bird(n.)，意思是「鳥」。其他選項依序是 basketball(n.)、bath(n.)、air(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0093-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0093-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0093-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0093",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0064-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0064-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0066-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0066-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0019-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0019-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0100-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0100",
+   "formId": "CEEC108-L1-0100-F01",
+   "senseId": "CEEC108-L1-0100-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "boat",
+   "options": [
+    {
+     "key": "A",
+     "text": "泉；泉水",
+     "senseId": "CEEC108-L1-0819-S003",
+     "formId": "CEEC108-L1-0819-F01"
+    },
+    {
+     "key": "B",
+     "text": "鳥嘴；喙",
+     "senseId": "CEEC108-L2-0090-S004",
+     "formId": "CEEC108-L2-0090-F01"
+    },
+    {
+     "key": "C",
+     "text": "小船；船",
+     "senseId": "CEEC108-L1-0100-S001",
+     "formId": "CEEC108-L1-0100-F01"
+    },
+    {
+     "key": "D",
+     "text": "狗叫聲",
+     "senseId": "CEEC108-L2-0071-S001",
+     "formId": "CEEC108-L2-0071-F01"
+    }
+   ],
+   "correctAnswer": "小船；船",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "小船；船"
+   ],
+   "explanation": "播放的字是 boat(n.)，意思是「小船；船」。其他選項依序是 bill(n.)、spring(n.)、bark(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0100-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0100-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0100-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0100",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0090-S004",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0090-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0819-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0071-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0071-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0104-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0104",
+   "formId": "CEEC108-L1-0104-F01",
+   "senseId": "CEEC108-L1-0104-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "boring",
+   "options": [
+    {
+     "key": "A",
+     "text": "看不見問題的；盲目的",
+     "senseId": "CEEC108-L1-0096-S002",
+     "formId": "CEEC108-L1-0096-F01"
+    },
+    {
+     "key": "B",
+     "text": "落後的；欠發達的",
+     "senseId": "CEEC108-L2-0060-S002",
+     "formId": "CEEC108-L2-0060-F01"
+    },
+    {
+     "key": "C",
+     "text": "令人無聊的；乏味的",
+     "senseId": "CEEC108-L1-0104-S001",
+     "formId": "CEEC108-L1-0104-F01"
+    },
+    {
+     "key": "D",
+     "text": "最好的；最優秀的",
+     "senseId": "CEEC108-L1-0089-S001",
+     "formId": "CEEC108-L1-0089-F01"
+    }
+   ],
+   "correctAnswer": "令人無聊的；乏味的",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "令人無聊的；乏味的"
+   ],
+   "explanation": "播放的字是 boring(adj.)，意思是「令人無聊的；乏味的」。其他選項依序是 best(adj.)、blind(adj.)、backward(adj.) 的字義。",
+   "partOfSpeech": "adj.",
+   "dedupeGroup": "DG-CEEC108-L1-0104-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0104-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0104-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0104",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0089-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0089-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0096-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0096-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0060-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0060-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0112-S001-LID01",
+   "questionType": "listening",
+   "entryId": "CEEC108-L1-0112",
+   "formId": "CEEC108-L1-0112-F01",
+   "senseId": "CEEC108-L1-0112-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "bowl",
+   "options": [
+    {
+     "key": "A",
+     "text": "手臂",
+     "senseId": "CEEC108-L1-0044-S001",
+     "formId": "CEEC108-L1-0044-F01"
+    },
+    {
+     "key": "B",
+     "text": "熊",
+     "senseId": "CEEC108-L1-0071-S002",
+     "formId": "CEEC108-L1-0071-F01"
+    },
+    {
+     "key": "C",
+     "text": "碗",
+     "senseId": "CEEC108-L1-0112-S001",
+     "formId": "CEEC108-L1-0112-F01"
+    },
+    {
+     "key": "D",
+     "text": "床",
+     "senseId": "CEEC108-L1-0075-S001",
+     "formId": "CEEC108-L1-0075-F01"
+    }
+   ],
+   "correctAnswer": "碗",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "碗"
+   ],
+   "explanation": "播放的字是 bowl(n.)，意思是「碗」。其他選項依序是 bear(n.)、bed(n.)、arm(n.) 的字義。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0112-S001-LISTEN",
+   "source": "derived",
+   "ruleId": "R-listening",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0112-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0112-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0112",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0071-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0071-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0075-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0075-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0044-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0044-F01",
      "revision": 0,
      "role": "distractor"
     }

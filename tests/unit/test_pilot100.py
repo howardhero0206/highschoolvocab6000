@@ -113,7 +113,13 @@ class ReleaseDataTests(unittest.TestCase):
         per = collections.Counter()
         for k, n in ix['counts'].items():
             per[k.split('/')[1]] += n
-        self.assertEqual(per, {'cloze-choice': 100, 'polysemy': 60, 'rare-sense': 40, 'preposition': 50, 'gsat-mock': 50, 'matching': 4})
+        pilot = collections.Counter(q['questionType'] for q in authored()) + collections.Counter({'matching': 4})
+        self.assertEqual(pilot, {'cloze-choice': 100, 'polysemy': 60, 'rare-sense': 40, 'preposition': 50, 'gsat-mock': 50, 'matching': 4})
+        if pilot_only:
+            self.assertEqual(per, pilot)
+        else:
+            self.assertEqual(sum(per.values()), len(got))
+            self.assertTrue(all(per[k] >= n for k, n in pilot.items()))
 
     def test_versions_consistent(self):
         site = (ROOT / 'js' / 'site.js').read_text(encoding='utf-8')
