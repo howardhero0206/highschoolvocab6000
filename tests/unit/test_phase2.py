@@ -278,7 +278,9 @@ class BuildAuthorizationTests(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0, '只有 Howard 可以授權')
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            cand = L.load_json(tmp / 'content' / 'derived' / 'L1' / 'QB-L1-901.json')['questions']
+            # 候選題超過 500 題時同題型會分檔 (QB-L1-901、QB-L1-909…)，依題型彙整全部檔案
+            cand = [q for f in sorted((tmp / 'content' / 'derived' / 'L1').glob('QB-L1-9*.json'))
+                    for q in L.load_json(f)['questions'] if q.get('questionType') == 'meaning-choice']
             m, out = self.build(tmp)
             self.assertEqual(m['counts']['derivedQuestions'], len(cand) + 4)
             self.assertEqual(m['levels']['1']['derivedQuestions'], len(cand))

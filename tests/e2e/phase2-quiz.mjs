@@ -222,15 +222,16 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     }
     // Phase 2.1 第四輪：spring 例句填空接受 sprang／sprung (實際輸入作答)
     {
-      await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['cloze-typing'], size: 'custom', customSize: 100, years: [1], style: 'practice', timing: 'none' });
+      await p.evaluate(async c => (await import('/highschoolvocab6000/js/quiz/qsettings.js')).setQz('lastConfig', c), { mode: 'custom', types: ['cloze-typing'], size: 'custom', customSize: 200, years: [1], style: 'practice', timing: 'none' });
       const SPRING = ['Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'];
       const res = {};
-      // Level 1 題目超過 100 題時一次測驗不一定抽到兩題：最多重做 6 次，直到兩題都實際作答
-      for (let round = 0; round < 6 && !SPRING.every(id => id in res); round++) {
+      // Level 1 題目超過 100 題時一次測驗不一定抽到兩題 (同一詞條一次只出一個字義)：重做直到兩題都實際作答。
+      // v0.6.0：Level 1 例句填空已超過 700 題，每次改為 200 題 (上限)、最多 15 次
+      for (let round = 0; round < 15 && !SPRING.every(id => id in res); round++) {
       await p.goto(base + '#/'); await p.goto(base + '#/quiz');
       await p.locator('[data-qa="start"]').click();
       await p.waitForSelector('.qz-card', { timeout: 15000 });
-      for (let k = 0; k < 120; k++) {
+      for (let k = 0; k < 220; k++) {
         const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { cur: d.cur, qid: d.questions[d.cur].questionId, ca: d.questions[d.cur].correctAnswer } : null; });
         if (!st) break;
         await p.fill('#qz-input', SPRING.includes(st.qid) ? 'sprung' : st.ca);
