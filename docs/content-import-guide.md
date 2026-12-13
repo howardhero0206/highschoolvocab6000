@@ -39,6 +39,7 @@
 | 根物件 | 教材 `format = "vocab6000-lab/content"`；題庫 `format = "vocab6000-lab/question-bank"`；`formatVersion = 1`；`schemaVersion = "1.0.1"` (選填) |
 | 批次編號 | 教材 `B-L{n}-{001…}`；題庫 `QB-L{n}-{001…}`，並在 `contentBatchIds` 列出依據的教材批次。**000 保留給試行教材**：pilot100 依級別拆成 B-L1-000～B-L6-000，原始 entryId／senseId 全部保留 (Phase 2 修訂版為 B-L{n}-000-R01，supersedes B-L{n}-000)。**題庫 900～999 保留給建置工具產生的 Derived 候選題** (`content/derived/`，QB-L{n}-901～908)，ChatGPT 交付的 authored 題庫請勿使用此號段 |
 | 交付順序 | 先交教材 → Howard 核准 → 才交對應題目 (authored) 或授權 derived 規則 |
+| 題庫增補批次 | 某一輪 Authored 題庫核准後再追加題目 (不取代原批) 時，用 `QB-L{n}-1RR` (RR 為輪次，例如第四輪增補 `QB-L{n}-104`；同一輪第二次增補依序用下一個未用號，例如 `QB-L{n}-204`)，`contentBatchIds` 列出該輪教材批次。增補不可用 `-Rnn` (`-Rnn` 表示修訂取代原批)。questionId 仍為 `Q-{senseId}-{代碼}{序號}`，序號接該字義該題型在全部題庫中已用的最大號 (已有 GM01 就用 GM02) |
 
 批次及修訂管理：
 
@@ -234,6 +235,8 @@ Official Entry (官方詞條,只引用)
 10. Derived 題必須有已授權規則、規則版本及穩定 ID。
 11. 配對題逐組記錄 senseId 及 formId。
 12. 題目 ID 及學習紀錄 ID 永不更改。
+
+Authored 題的命題品質 (冠詞及句首大小寫洩題、誘答與語境相關、誘答不可集中或成立、多義題選項重疊、個別解析) 另見 [`AUTHORED-QUESTION-QUALITY.md`](AUTHORED-QUESTION-QUALITY.md)，第五輪起適用；匯入工具會對這幾項發出 `quality-*` 警告。
 
 ### 5.0.1 抽查比例
 
