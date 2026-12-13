@@ -8,25 +8,25 @@
   "B-L4-000-R01",
   "B-L4-001",
   "B-L4-002",
-  "B-L4-003",
+  "B-L4-003-R01",
   "B-L4-004-R01",
   "B-L4-006",
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
-  "B-L5-003",
+  "B-L5-003-R01",
   "B-L5-004-R01",
   "B-L5-006",
   "B-L6-000-R01",
   "B-L6-001",
   "B-L6-002",
-  "B-L6-003",
+  "B-L6-003-R01",
   "B-L6-004-R01",
   "B-L6-006"
  ],
  "level": 5,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T00:19:05+08:00",
+ "createdAt": "2026-12-14T01:10:36+08:00",
  "notes": [
   "Derived 候選題：meaning-choice (R-meaning-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -1466,7 +1466,7 @@
    "options": [
     {
      "key": "A",
-     "text": "評論家；批評者",
+     "text": "評論家；評論者",
      "senseId": "CEEC108-L4-0236-S001",
      "formId": "CEEC108-L4-0236-F01"
     },
@@ -1540,7 +1540,7 @@
     },
     {
      "id": "CEEC108-L4-0236-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -7704,15 +7704,15 @@
     },
     {
      "key": "C",
-     "text": "整體而言",
-     "senseId": "CEEC108-L5-0595-S002",
-     "formId": "CEEC108-L5-0595-F01"
-    },
-    {
-     "key": "D",
      "text": "在別處",
      "senseId": "CEEC108-L4-0339-S001",
      "formId": "CEEC108-L4-0339-F01"
+    },
+    {
+     "key": "D",
+     "text": "整體而言",
+     "senseId": "CEEC108-L5-0595-S002",
+     "formId": "CEEC108-L5-0595-F01"
     }
    ],
    "correctAnswer": "在旁邊",
@@ -12946,35 +12946,35 @@
    "options": [
     {
      "key": "A",
-     "text": "貪腐；腐敗",
-     "senseId": "CEEC108-L5-0236-S001",
-     "formId": "CEEC108-L5-0236-F01"
+     "text": "致謝；謝詞",
+     "senseId": "CEEC108-L5-0014-S002",
+     "formId": "CEEC108-L5-0014-F02"
     },
     {
      "key": "B",
+     "text": "轉移；改道",
+     "senseId": "CEEC108-L6-0273-S001",
+     "formId": "CEEC108-L6-0273-F01"
+    },
+    {
+     "key": "C",
      "text": "一批；一組",
      "senseId": "CEEC108-L5-0079-S001",
      "formId": "CEEC108-L5-0079-F01"
     },
     {
-     "key": "C",
-     "text": "跡象；指示",
-     "senseId": "CEEC108-L4-0524-S001",
-     "formId": "CEEC108-L4-0524-F01"
-    },
-    {
      "key": "D",
-     "text": "推出；發射",
-     "senseId": "CEEC108-L4-0580-S002",
-     "formId": "CEEC108-L4-0580-F01"
+     "text": "臉紅；紅暈",
+     "senseId": "CEEC108-L5-0092-S001",
+     "formId": "CEEC108-L5-0092-F01"
     }
    ],
    "correctAnswer": "一批；一組",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "一批；一組"
    ],
-   "explanation": "batch(n.)的意思是「一批；一組」。其他選項依序是 launch(n.)、indication(n.)、corruption(n.) 的字義。",
+   "explanation": "batch(n.)的意思是「一批；一組」。其他選項依序是 diversion(n.)、acknowledgement(n.)、blush(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0079-S001-MEAN",
    "source": "derived",
@@ -13002,33 +13002,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L4-0580-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0580-F01",
+     "id": "CEEC108-L6-0273-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0524-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0524-F01",
+     "id": "CEEC108-L6-0273-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0236-S001",
+     "id": "CEEC108-L5-0014-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0014-F02",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0236-F01",
-     "revision": 1,
+     "id": "CEEC108-L5-0092-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0092-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -32841,7 +32841,7 @@
    "senseId": "CEEC108-L5-0215-S002",
    "officialLevel": 5,
    "cefr": "B2",
-   "questionText": "The historian compared letters from two contemporary writers who lived in different countries but responded to similar political changes during their lifetimes.",
+   "questionText": "The historian compared letters from two eighteenth-century writers who were contemporary with each other but lived in different countries and never met.",
    "highlight": {
     "text": "contemporary",
     "occurrence": 1
@@ -32877,7 +32877,7 @@
    "acceptedAnswers": [
     "同時代的"
    ],
-   "translation": "歷史學家比較兩位同時代作家的書信，他們居住於不同國家，卻在一生中回應類似政治變化。",
+   "translation": "歷史學家比較兩位彼此同時代、住在不同國家且從未見面的十八世紀作家的書信。",
    "explanation": "例句中的 contemporary 是 contemporary(adj.)，在本句的意思是「同時代的」。其他選項依序是 experimental(adj.)、edible(adj.)、dependent(adj.) 的字義。",
    "partOfSpeech": "adj.",
    "exampleId": "CEEC108-L5-0215-S002-EX01",
@@ -32893,7 +32893,7 @@
    "dependsOn": [
     {
      "id": "CEEC108-L5-0215-S002",
-     "revision": 0,
+     "revision": 1,
      "role": "answer"
     },
     {
@@ -32908,7 +32908,7 @@
     },
     {
      "id": "CEEC108-L5-0215-S002-EX01",
-     "revision": 0,
+     "revision": 1,
      "role": "stem"
     },
     {
@@ -39614,9 +39614,9 @@
    "options": [
     {
      "key": "A",
-     "text": "迷路；誤入歧途",
-     "senseId": "CEEC108-L6-0061-S001",
-     "formId": "CEEC108-L6-0061-F01"
+     "text": "向下；往低處",
+     "senseId": "CEEC108-L6-0279-S001",
+     "formId": "CEEC108-L6-0279-F01"
     },
     {
      "key": "B",
@@ -39626,19 +39626,19 @@
     },
     {
      "key": "C",
-     "text": "極度地；非常(固定用法)",
-     "senseId": "CEEC108-L5-0254-S002",
-     "formId": "CEEC108-L5-0254-F01"
+     "text": "迷路；誤入歧途",
+     "senseId": "CEEC108-L6-0061-S001",
+     "formId": "CEEC108-L6-0061-F01"
     },
     {
      "key": "D",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S001",
-     "formId": "CEEC108-L6-0279-F01"
+     "text": "極度地；非常(固定用法)",
+     "senseId": "CEEC108-L5-0254-S002",
+     "formId": "CEEC108-L5-0254-F01"
     }
    ],
    "correctAnswer": "極度地；非常(固定用法)",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "極度地；非常(固定用法)"
    ],
@@ -47239,7 +47239,7 @@
     },
     {
      "key": "B",
-     "text": "評論家；批評者",
+     "text": "評論家；評論者",
      "senseId": "CEEC108-L4-0236-S001",
      "formId": "CEEC108-L4-0236-F01"
     },
@@ -47310,7 +47310,7 @@
     },
     {
      "id": "CEEC108-L4-0236-S001",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -50357,35 +50357,35 @@
    "options": [
     {
      "key": "A",
-     "text": "糕點；酥皮",
-     "senseId": "CEEC108-L5-0606-S001",
-     "formId": "CEEC108-L5-0606-F01"
+     "text": "受扶養者",
+     "senseId": "CEEC108-L4-0270-S003",
+     "formId": "CEEC108-L4-0270-F01"
     },
     {
      "key": "B",
+     "text": "微粒；粒子",
+     "senseId": "CEEC108-L5-0603-S001",
+     "formId": "CEEC108-L5-0603-F01"
+    },
+    {
+     "key": "C",
      "text": "認可；背書",
      "senseId": "CEEC108-L5-0328-S002",
      "formId": "CEEC108-L5-0328-F02"
     },
     {
-     "key": "C",
-     "text": "檢查；視察",
-     "senseId": "CEEC108-L4-0536-S001",
-     "formId": "CEEC108-L4-0536-F01"
-    },
-    {
      "key": "D",
-     "text": "圖像；圖表",
-     "senseId": "CEEC108-L5-0414-S002",
-     "formId": "CEEC108-L5-0414-F01"
+     "text": "抽象概念",
+     "senseId": "CEEC108-L6-0005-S001",
+     "formId": "CEEC108-L6-0005-F01"
     }
    ],
    "correctAnswer": "認可；背書",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "認可；背書"
    ],
-   "explanation": "endorsement(n.)的意思是「認可；背書」。其他選項依序是 graphic(n.)、pastry(n.)、inspection(n.) 的字義。",
+   "explanation": "endorsement(n.)的意思是「認可；背書」。其他選項依序是 particle(n.)、abstraction(n.)、dependent(n.) 的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0328-S002-MEAN",
    "source": "derived",
@@ -50413,33 +50413,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0414-S002",
+     "id": "CEEC108-L5-0603-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0414-F01",
+     "id": "CEEC108-L5-0603-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0606-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0606-F01",
+     "id": "CEEC108-L6-0005-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0536-S001",
-     "revision": 1,
+     "id": "CEEC108-L6-0005-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0536-F01",
-     "revision": 1,
+     "id": "CEEC108-L4-0270-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L4-0270-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]

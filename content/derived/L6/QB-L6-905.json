@@ -8,19 +8,19 @@
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
-  "B-L5-003",
+  "B-L5-003-R01",
   "B-L5-004-R01",
   "B-L5-006",
   "B-L6-000-R01",
   "B-L6-001",
   "B-L6-002",
-  "B-L6-003",
+  "B-L6-003-R01",
   "B-L6-004-R01",
   "B-L6-006"
  ],
  "level": 6,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T00:19:05+08:00",
+ "createdAt": "2026-12-14T01:10:36+08:00",
  "notes": [
   "Derived 候選題：listening (R-listening 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -5284,31 +5284,31 @@
    "options": [
     {
      "key": "A",
-     "text": "一會兒；片刻",
-     "senseId": "CEEC108-L6-0072-S001",
-     "formId": "CEEC108-L6-0072-F01"
-    },
-    {
-     "key": "B",
      "text": "順時針地",
      "senseId": "CEEC108-L6-0155-S001",
      "formId": "CEEC108-L6-0155-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "向下；往低處",
      "senseId": "CEEC108-L6-0279-S001",
      "formId": "CEEC108-L6-0279-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "(棒球)打成界外地",
      "senseId": "CEEC108-L5-0394-S004",
      "formId": "CEEC108-L5-0394-F01"
+    },
+    {
+     "key": "D",
+     "text": "一會兒；片刻",
+     "senseId": "CEEC108-L6-0072-S001",
+     "formId": "CEEC108-L6-0072-F01"
     }
    ],
    "correctAnswer": "一會兒；片刻",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "一會兒；片刻"
    ],
@@ -5581,35 +5581,35 @@
    "options": [
     {
      "key": "A",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
-    },
-    {
-     "key": "B",
      "text": "在旁邊",
      "senseId": "CEEC108-L5-0039-S002",
      "formId": "CEEC108-L5-0039-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "事先；預先",
      "senseId": "CEEC108-L6-0082-S001",
      "formId": "CEEC108-L6-0082-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "與此同時(較少見)",
      "senseId": "CEEC108-L5-0529-S002",
      "formId": "CEEC108-L5-0529-F01"
+    },
+    {
+     "key": "D",
+     "text": "在頭頂上",
+     "senseId": "CEEC108-L5-0596-S001",
+     "formId": "CEEC108-L5-0596-F01"
     }
    ],
    "correctAnswer": "事先；預先",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "事先；預先"
    ],
-   "explanation": "播放的字是 beforehand(adv.)，意思是「事先；預先」。其他選項依序是 meantime(adv.)、downwards(adv.)、alongside(adv.) 的字義。",
+   "explanation": "播放的字是 beforehand(adv.)，意思是「事先；預先」。其他選項依序是 meantime(adv.)、alongside(adv.)、overhead(adv.) 的字義。",
    "partOfSpeech": "adv.",
    "dedupeGroup": "DG-CEEC108-L6-0082-S001-LISTEN",
    "source": "derived",
@@ -5647,16 +5647,6 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0039-S002",
      "revision": 0,
      "role": "distractor"
@@ -5664,6 +5654,16 @@
     {
      "id": "CEEC108-L5-0039-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0596-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0596-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -16856,105 +16856,6 @@
    ]
   },
   {
-   "questionId": "Q-CEEC108-L6-0279-S002-LID01",
-   "questionType": "listening",
-   "entryId": "CEEC108-L6-0279",
-   "formId": "CEEC108-L6-0279-F02",
-   "senseId": "CEEC108-L6-0279-S002",
-   "officialLevel": 6,
-   "cefr": "C1",
-   "questionText": "downwards",
-   "options": [
-    {
-     "key": "A",
-     "text": "(棒球)打成界外地",
-     "senseId": "CEEC108-L5-0394-S004",
-     "formId": "CEEC108-L5-0394-F01"
-    },
-    {
-     "key": "B",
-     "text": "向下；往低處",
-     "senseId": "CEEC108-L6-0279-S002",
-     "formId": "CEEC108-L6-0279-F02"
-    },
-    {
-     "key": "C",
-     "text": "與此同時(較少見)",
-     "senseId": "CEEC108-L5-0529-S002",
-     "formId": "CEEC108-L5-0529-F01"
-    },
-    {
-     "key": "D",
-     "text": "事先；預先",
-     "senseId": "CEEC108-L6-0082-S001",
-     "formId": "CEEC108-L6-0082-F01"
-    }
-   ],
-   "correctAnswer": "向下；往低處",
-   "correctOptionKey": "B",
-   "acceptedAnswers": [
-    "向下；往低處"
-   ],
-   "explanation": "播放的字是 downwards(adv.)，意思是「向下；往低處」。其他選項依序是 meantime(adv.)、foul(adv.)、beforehand(adv.) 的字義。",
-   "partOfSpeech": "adv.",
-   "dedupeGroup": "DG-CEEC108-L6-0279-S002-LISTEN",
-   "source": "derived",
-   "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L6-0279-S002",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L6-0279-F02",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L6-0279",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L5-0529-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0529-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0394-S004",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0394-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0082-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0082-F01",
-     "revision": 0,
-     "role": "distractor"
-    }
-   ]
-  },
-  {
    "questionId": "Q-CEEC108-L6-0281-S001-LID01",
    "questionType": "listening",
    "entryId": "CEEC108-L6-0281",
@@ -17419,7 +17320,7 @@
     },
     {
      "id": "CEEC108-L5-0215-S002",
-     "revision": 0,
+     "revision": 1,
      "role": "distractor"
     },
     {

@@ -1,0 +1,20 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-13",
+    "explicitUserMessage": "確認核准Phase 4 Round 3全部1,130題Authored題庫的獨立複核結果，同意25題修訂，並正式授權以Howard Chang名義完成核准、匯入、整合及部署。請直接執行以下工作，不需逐級詢問或再次等待授權。(一、正式核准及匯入：以Claude Reviewed最終版本為唯一匯入來源，正式核准全部1,130題；保留題目ID、正式字義ID、revision、dependsOn及修訂紀錄；1,130個可命題字義全部覆蓋，原有5個暫緩出題字義維持排除；Level 1–6各50題學測模擬題；正式執行approve、lock、promote及runtime題庫重建；維持既有Derived候選題授權狀態，不得自動開放任何尚未核准的Derived題目。二、同意處理5則教材例句修訂提案；critic、earring(s)、downward(s)字義重疊逐一複核，優先以字義區隔、中文釋義、例句及使用說明改善，不得直接刪除或重新編排既有正式ID；合併字義須先提供影響分析；教材修訂依規範更新revision並同步檢查受影響題目的dependsOn及答案。三、全站品質驗證。四、所有必要驗證通過後，直接建立PR、完成CI、合併至main並部署GitHub Pages。)",
+    "scope": "第三輪 Authored 題庫 QB-L1-003～QB-L6-003 (1,130 題，Claude Reviewed 最終版) 及 B-L1-003-R01～B-L6-003-R01 教材修訂 (例句 5 則、字義區隔 3 項)。Derived 授權不變。",
+    "questionCount": 1130,
+    "claudeRevisedQuestions": 25,
+    "contentSyncedQuestions": 8,
+    "assessmentHoldsKept": 5,
+    "derivedRulesAuthorized": 0,
+    "sourceZipSha256": "a2dd36681a40edeb3e2f97cb66420b410097a0ed3d31c92fb29503d1d75637a4",
+    "claudeReviewedZipSha256": "410c6bf292110c33690692bc52abf41811d135c8e0cfcc3f6e55bdb39d492992",
+    "importId": "IMP-20261213-235227"
+  }
+}
