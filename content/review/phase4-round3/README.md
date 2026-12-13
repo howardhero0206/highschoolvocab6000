@@ -7,6 +7,7 @@
   - 音標：618 個詞形全部查核，77 個更正 (`pronunciation_check_record.json`)。
   - 其他修訂 11 項：例句 5、搭配詞 5、易混淆字說明 1。
   - 詞條及詞形原為 pending (字義已 ai-reviewed)，Claude 複核完成後改為 ai-reviewed 再核准 (只改審查狀態，不增加 revision)。
-- 暫緩：教材 0 筆。建議暫不開放出題 5 個字義 (`assessment_holds.json`，Claude 提案，待 Howard 確認；保留在教材字庫，工具未強制)。
+- 暫緩：教材 0 筆。暫不開放出題 5 個字義 (`assessment_holds.json`，Howard 2026-12-13 確認；保留在教材字庫，工具未強制)。三輪共 16 個字義彙整於 `content/review/assessment_holds_index.json`。
+- 音標後續複核：491 個多音節詞形的重音未經權威美式字典逐筆確認，列於 `pronunciation_followup.json` (優先 A 34、B 92、C 365)，不阻擋部署。
 - 題庫：本輪未新增 Authored 題；Derived 候選題依既有規則重建，授權範圍不變 (只 4 題配對)。
 - 驗證警告 6 筆 (same-meaning-no-group：experience、develop、dip、envy、disguise、decline 不同詞性字義中文相同)，因詞性不同維持分開。
