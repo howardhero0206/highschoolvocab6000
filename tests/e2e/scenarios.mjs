@@ -63,8 +63,8 @@ const num = s => Number(String(s).replace(/[^\d]/g, '')) || 0;
     ok('[official] 學習引擎只看到核准詞條', counts.entries === mf.counts.contentEntries && counts.all === 6012 && counts.senses === mf.counts.approvedSenses, JSON.stringify(counts));
     for (const r of ROUTES) { p.errs.length = 0; await p.goto(base + '#/' + r); await p.waitForTimeout(500); ok(`[official] #/${r || ''} 無錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | ')); }
     await p.goto(base + '#/library'); await p.waitForTimeout(800);
-    // 第一頁可能已全部是完成教材 (Phase 4 起)：搜尋一個教材建置中的官方詞條
-    const pendWord = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const ready = new Set(D.entries.map(e => e.entryId || e.id)); const e = D.allEntries.find(x => !ready.has(x.entryId || x.id)); return e ? (e.headword || e.officialHeadword || e.word) : ''; });
+    // 第一頁可能已全部是完成教材 (Phase 4 起)：搜尋一個教材建置中的官方詞條 (取最長詞頭，避免 make 等常見字的搜尋結果因例句命中過多而不在第一頁)
+    const pendWord = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const ready = new Set(D.entries.map(e => e.entryId || e.id)); const hw = x => x.headword || x.officialHeadword || x.word || ''; const e = D.allEntries.filter(x => !ready.has(x.entryId || x.id)).sort((a, b) => hw(b).length - hw(a).length)[0]; return e ? hw(e) : ''; });
     await p.locator('main input[type="search"]').first().fill(pendWord); await p.waitForTimeout(600);
     const pend = await p.locator('article.pending, article.entry.pending').count();
     ok('[official] 字庫顯示教材建置中詞條', pend > 0 && (await p.locator('main').innerText()).includes('教材建置中'), pend + ' 張');
