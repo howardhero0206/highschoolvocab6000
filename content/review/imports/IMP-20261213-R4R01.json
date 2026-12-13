@@ -1,0 +1,104 @@
+{
+ "format": "vocab6000-lab/import-record",
+ "formatVersion": 1,
+ "importId": "IMP-20261213-R4R01",
+ "stagedAt": "2026-12-13T23:11:21+08:00",
+ "status": "promoted",
+ "sources": [
+  {
+   "name": "B-L1-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L1-004-R01",
+   "sha256": "b51587373a18c4876145257f7263187ed48e2f0a88e0e134ad2c5104d049aab2",
+   "bytes": 328316
+  },
+  {
+   "name": "B-L2-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L2-004-R01",
+   "sha256": "9db30c48d9739fd087eb0927390b5ab367da56fe95e83ef5ace8d8fcb6a59a11",
+   "bytes": 319029
+  },
+  {
+   "name": "B-L3-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L3-004-R01",
+   "sha256": "1e788749c8d71180b1450f5c949fcbfda0a6840f7014bc08786b94b7947f8b1a",
+   "bytes": 294724
+  },
+  {
+   "name": "B-L4-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L4-004-R01",
+   "sha256": "f5ad5c074cfabc5bd3ebea035c8937502409804e9a364bbd67041e69cb447669",
+   "bytes": 296654
+  },
+  {
+   "name": "B-L5-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L5-004-R01",
+   "sha256": "bb572f663a7d9dae7197b2ab996ae09cfdd55ea1b1bc911ca877277090967fe3",
+   "bytes": 301945
+  },
+  {
+   "name": "B-L6-004-R01.json",
+   "kind": "content",
+   "batchId": "B-L6-004-R01",
+   "sha256": "68aa2a15a7a8cf4b1848c0a4e2393260cbe2670c5f6d0a45a42ec9ca9f0520ff",
+   "bytes": 311142
+  }
+ ],
+ "stagedFiles": {
+  "batches/L1/B-L1-004-R01.json": "b51587373a18c4876145257f7263187ed48e2f0a88e0e134ad2c5104d049aab2",
+  "batches/L2/B-L2-004-R01.json": "9db30c48d9739fd087eb0927390b5ab367da56fe95e83ef5ace8d8fcb6a59a11",
+  "batches/L3/B-L3-004-R01.json": "1e788749c8d71180b1450f5c949fcbfda0a6840f7014bc08786b94b7947f8b1a",
+  "batches/L4/B-L4-004-R01.json": "f5ad5c074cfabc5bd3ebea035c8937502409804e9a364bbd67041e69cb447669",
+  "batches/L5/B-L5-004-R01.json": "bb572f663a7d9dae7197b2ab996ae09cfdd55ea1b1bc911ca877277090967fe3",
+  "batches/L6/B-L6-004-R01.json": "68aa2a15a7a8cf4b1848c0a4e2393260cbe2670c5f6d0a45a42ec9ca9f0520ff"
+ },
+ "check": {
+  "errors": 0,
+  "warnings": 8
+ },
+ "stats": {
+  "entries": 600,
+  "senses": 908,
+  "examples": 910,
+  "collocations": 1802,
+  "questions": 0
+ },
+ "lock": {
+  "by": "Howard Chang",
+  "at": "2026-12-13T23:11:23+08:00",
+  "files": {
+   "batches/L1/B-L1-004-R01.json": "40a9421057f458a104cd65cfa8a3d7c77036662af382a7109316e80177e0cf8f",
+   "batches/L2/B-L2-004-R01.json": "21d1111722e1e27092be21b970d183e35a5d45e90a6794ce32d3d45be1682d12",
+   "batches/L3/B-L3-004-R01.json": "6c3b58d2d37ecd746374cac97c88e7ae0e3d88b2098453e4ce53eb1245d4d7ed",
+   "batches/L4/B-L4-004-R01.json": "6d7a472a0ad2092220ee354759085ca17bf0093d7cfc5e9b26737dcbcad00cf6",
+   "batches/L5/B-L5-004-R01.json": "459c934072a5dee4fab98c7b45917c412c5cc6ce91c9a684f2cba049d89dc89b",
+   "batches/L6/B-L6-004-R01.json": "53772c13268c2e46b74b4cae51089e32fd0f2cbfd8f6d484a6362ee0f68d377c"
+  },
+  "approved": {
+   "entries": 600,
+   "senses": 908,
+   "questions": 0
+  }
+ },
+ "promotedAt": "2026-12-13T23:17:22+08:00",
+ "promotedBy": "Howard Chang",
+ "log": [
+  "複製 batches/L1/B-L1-004-R01.json",
+  "複製 batches/L2/B-L2-004-R01.json",
+  "複製 batches/L3/B-L3-004-R01.json",
+  "複製 batches/L4/B-L4-004-R01.json",
+  "複製 batches/L5/B-L5-004-R01.json",
+  "複製 batches/L6/B-L6-004-R01.json",
+  "✓ 產生 Derived 候選題 (待審，不授權)",
+  "✓ 建置學生 runtime (只含已核准；含重建驗證)",
+  "✓ 更新離線清單",
+  "✓ 檢查 runtime 一致",
+  "✓ 檢查 Derived 一致",
+  "✓ 檢查離線清單",
+  "✓ 回歸測試 (單元測試)"
+ ]
+}
