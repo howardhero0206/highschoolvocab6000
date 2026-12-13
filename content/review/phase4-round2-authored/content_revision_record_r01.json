@@ -1,0 +1,241 @@
+{
+ "documentType": "content-revision-record",
+ "importId": "IMP-20261213-R2R01",
+ "decidedBy": "Howard Chang (授權 Claude 複核後核准)",
+ "decidedAt": "2026-12-13",
+ "decisionNoteZh": "第二輪 Authored 補強版附帶的四份教材 Patch 經 Claude 複核後，以 -R01 修訂批次 (supersedes 原批次) 匯入。內容有變的物件 revision +1；chest S003 改為 retired (保留原 ID、revision 及內容，不刪除、不強制遷移學生紀錄到 S002)。Patch 把 5 個已上線字義設為 pending，Claude 複核後改為 ai-reviewed (aiReviewedBy Claude) 以免核准時被略過而從學生端消失。",
+ "batches": [
+  {
+   "batchId": "B-L1-002-R01",
+   "supersedes": [
+    "B-L1-002"
+   ],
+   "file": "content/batches/L1/B-L1-002-R01.json",
+   "sha256": "739bce30d41bbb04494ee006aea1fdfd9c81e31ff034d875eff55e4e930d3767",
+   "supersededSha256": "75f902e9ebb8a8db28886d5f6d490be1fdc173a332803027d6b510f34023e20e",
+   "claudeR01Sha256": "61287d5926b5ca7656939f0f3d20aa942cf51fb1a948f997810282ce40224dc4"
+  },
+  {
+   "batchId": "B-L2-002-R01",
+   "supersedes": [
+    "B-L2-002"
+   ],
+   "file": "content/batches/L2/B-L2-002-R01.json",
+   "sha256": "4c4bb3950ffaf602b78ea40e7e32f6094d3f471c8cacb91014dc64d39e1c80e9",
+   "supersededSha256": "b97a967507a8e54e38ca71a413b0619f91874e45d4783c4ad73263dab4d0fd1a",
+   "claudeR01Sha256": "96fa525d5360ddf645bc872d991a39b27d0a19efc114dff4999a1b7f19ec4ef7"
+  },
+  {
+   "batchId": "B-L3-002-R01",
+   "supersedes": [
+    "B-L3-002"
+   ],
+   "file": "content/batches/L3/B-L3-002-R01.json",
+   "sha256": "3bfbf94a8013585d58b333e7152f5f61119180a3ec8095f53da31bc3cd53d054",
+   "supersededSha256": "6db129d80df3b359955f4974be5fd14e04b7fc0dbd969d7f7438eb6999e122aa",
+   "claudeR01Sha256": "1980d3c76a3aa808d86727349819c93fc7ea92df88520b6dfc46d8ef51b96d77"
+  },
+  {
+   "batchId": "B-L5-002-R01",
+   "supersedes": [
+    "B-L5-002"
+   ],
+   "file": "content/batches/L5/B-L5-002-R01.json",
+   "sha256": "2e8ac0489b8df393f2ccd8e7b7064b39f4aa4c048952ceb5f78c33537bafc9cb",
+   "supersededSha256": "faa4264955d5cdcd414e0bf5638aca9e684fe67919c55fb42907c41a19713c88",
+   "claudeR01Sha256": "97e91b997bb0e5fb7cd75161cf0196c5feb0fb411b05e7c5f9bddc0fe641eee3"
+  }
+ ],
+ "changes": [
+  {
+   "batchId": "B-L1-002-R01",
+   "id": "CEEC108-L1-0178-S003",
+   "kind": "sense",
+   "fields": [
+    "collocations",
+    "examples",
+    "meaningZh"
+   ],
+   "revision": [
+    0,
+    1
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "改為運動語境；同步修訂搭配詞與對應義項。維持暫不命題。"
+  },
+  {
+   "batchId": "B-L1-002-R01",
+   "id": "CEEC108-L1-0214",
+   "kind": "entry",
+   "fields": [
+    "confusables"
+   ],
+   "revision": [
+    0,
+    1
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "day 與 date 不是同義詞；現行 kind 無適合類別，移除該關係。"
+  },
+  {
+   "batchId": "B-L1-002-R01",
+   "id": "CEEC108-L1-0214-F01",
+   "kind": "form",
+   "fields": [],
+   "revision": [
+    0,
+    0
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "僅審查狀態同步，內容與 revision 不變；須與 day 詞條原子式重新核准。",
+   "reviewMetadataOnly": true,
+   "noteZh": "只更新審查及核准紀錄 (隨詞條重新核准)，內容未變"
+  },
+  {
+   "batchId": "B-L1-002-R01",
+   "id": "CEEC108-L1-0214-S001",
+   "kind": "sense",
+   "fields": [],
+   "revision": [
+    0,
+    0
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "僅審查狀態同步，內容與 revision 不變；須與 day 詞條原子式重新核准。",
+   "reviewMetadataOnly": true,
+   "noteZh": "只更新審查及核准紀錄 (隨詞條重新核准)，內容未變"
+  },
+  {
+   "batchId": "B-L1-002-R01",
+   "id": "CEEC108-L1-0214-S002",
+   "kind": "sense",
+   "fields": [],
+   "revision": [
+    1,
+    1
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "僅審查狀態同步，內容與 revision 不變；須與 day 詞條原子式重新核准。",
+   "reviewMetadataOnly": true,
+   "noteZh": "只更新審查及核准紀錄 (隨詞條重新核准)，內容未變"
+  },
+  {
+   "batchId": "B-L2-002-R01",
+   "id": "CEEC108-L2-0126-S001",
+   "kind": "sense",
+   "fields": [
+    "examples"
+   ],
+   "revision": [
+    0,
+    1
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "改為中性的生物學描述，避免醫療建議。"
+  },
+  {
+   "batchId": "B-L3-002-R01",
+   "id": "CEEC108-L3-0140-S002",
+   "kind": "sense",
+   "fields": [
+    "collocations",
+    "examples",
+    "meaningZh"
+   ],
+   "revision": [
+    1,
+    2
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "合併箱櫃義；保留 S002，新增不同例句及藥箱、工具箱搭配詞；S003 歷史保留。"
+  },
+  {
+   "batchId": "B-L3-002-R01",
+   "id": "CEEC108-L3-0140-S003",
+   "kind": "sense",
+   "fields": [],
+   "revision": [
+    1,
+    2
+   ],
+   "status": [
+    "approved",
+    "retired"
+   ],
+   "changeNote": "提議併入 S002；保留原始 ID、資料及歷史紀錄；須經 Claude 驗證及 Howard 核准才執行。",
+   "reviewMetadataOnly": true,
+   "noteZh": "狀態改為 retired；內容、ID 及歷史紀錄保留"
+  },
+  {
+   "batchId": "B-L5-002-R01",
+   "id": "CEEC108-L5-0115-S002",
+   "kind": "sense",
+   "fields": [
+    "examples"
+   ],
+   "revision": [
+    1,
+    2
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "改為中性的解剖學描述，避免醫療指示。"
+  },
+  {
+   "batchId": "B-L5-002-R01",
+   "id": "CEEC108-L5-0116-S002",
+   "kind": "sense",
+   "fields": [
+    "collocations",
+    "grammarNotes"
+   ],
+   "revision": [
+    1,
+    2
+   ],
+   "status": [
+    "approved",
+    "approved"
+   ],
+   "changeNote": "保留官方動詞用法，新增語域及辨識限定，原暫緩出題決定不變。"
+  }
+ ],
+ "counts": {
+  "B-L1-002-R01": 5,
+  "B-L2-002-R01": 1,
+  "B-L3-002-R01": 2,
+  "B-L5-002-R01": 2
+ },
+ "byObject": {
+  "entry": 1,
+  "form": 0,
+  "sense": 5
+ },
+ "contentChanged": 6,
+ "retired": [
+  "CEEC108-L3-0140-S003"
+ ]
+}
