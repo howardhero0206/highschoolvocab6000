@@ -30,6 +30,19 @@ def authored():
 
 
 FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
+# Pilot 定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
+LATER_DEP_RECORDS = [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json']
+
+
+def undo_later_deps(q):
+    late = {}
+    for p in LATER_DEP_RECORDS:
+        if p.exists():
+            for u in L.load_json(p).get('authoredDependsOnUpdates') or []:
+                late.setdefault((u['questionId'], u['dependsOnId']), u['revisionFrom'])
+    for d in q.get('dependsOn') or []:
+        d['revision'] = late.get((q['questionId'], d['id']), d['revision'])
+    return q
 
 
 def before_final():
@@ -38,7 +51,7 @@ def before_final():
     fin = {c['questionId']: c for c in L.load_json(FINAL)['changes']}
     out = []
     for q in authored():
-        q = json.loads(json.dumps(q))
+        q = undo_later_deps(json.loads(json.dumps(q)))
         r = q['review']
         if r.get('status') == 'approved':
             r['status'] = 'ai-reviewed'; r.pop('approvedBy', None); r.pop('approvedAt', None)
@@ -112,7 +125,7 @@ class AuthoredRevisionTests(unittest.TestCase):
             iss = L.Issues()
             L.validate_questions(L.load_json(p), cix, rules, iss)
             self.assertEqual(iss.errors, [], p.name)
-        for q in self.qs:
+        for q in authored():   # 現行題目 (含 Pilot 定稿後只同步 dependsOn 的教材修訂) 必須引用現行教材修訂號
             for d in q['dependsOn']:
                 self.assertEqual(L.current_revision(cix, d['id']), d['revision'], (q['questionId'], d['id']))
 

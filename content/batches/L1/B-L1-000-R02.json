@@ -1,0 +1,5176 @@
+{
+  "format": "vocab6000-lab/content",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "batchId": "B-L1-000-R02",
+  "datasetId": "ceec108-vocabulary6000",
+  "officialSourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
+  "level": 1,
+  "createdBy": "Claude",
+  "createdAt": "2026-12-14T15:45:00+08:00",
+  "notes": [
+    "Level 1 試行教材正式化，保留既有詞條及字義 ID；由 Howard 審查核准。",
+    "熟字僻義標記為候選，須確認後才可用於正式熟字僻義測驗；本批未提供題庫。",
+    "CEFR 為教材編寫目標；部分延伸字義本身可能高於 A2。",
+    "教師已確認7項詞性例外可收錄；熟字僻義由ChatGPT依高中教學價值重新分類。正式核准狀態仍由Howard授權核准工具寫入。",
+    "B-L1-000-R02：依 ChatGPT 全字庫補修提案 (FullCorpus_remediation_proposals.json，基準 main c8d585a v0.15.1) 及 Claude 2026-12-14 複核修訂 1 個字義 (spring)；只改這些字義的搭配詞或例句，revision +1，其餘內容與 B-L1-000-R01 相同且維持原核准狀態。"
+  ],
+  "entries": [
+    {
+      "entryId": "CEEC108-L1-0002",
+      "officialHeadword": "ability",
+      "officialPos": "n.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0002-F01",
+          "text": "ability",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/əˈbɪləti/",
+              "kk": "[əˋbɪlətɪ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "inflections": {
+            "plural": [
+              "abilities"
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0002-S001",
+          "formId": "CEEC108-L1-0002-F01",
+          "pos": "n.",
+          "meaningZh": "能力；本領",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0002-S001-EX01",
+              "en": "She has the ability to solve difficult problems on her own.",
+              "zh": "她有獨力解決難題的能力。",
+              "target": {
+                "text": "ability",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0002-S001-EX02",
+              "en": "Her ability to listen makes her a good team leader.",
+              "zh": "她善於傾聽，因此是一位好組長。",
+              "target": {
+                "text": "ability",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0002-S001-C01",
+              "text": "the ability to V",
+              "meaningZh": "做某事的能力",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0002-S001-C02",
+              "text": "reading ability",
+              "meaningZh": "閱讀能力",
+              "type": "noun-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0002-S001-C03",
+              "text": "develop one's ability",
+              "meaningZh": "培養某人的能力",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "both"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "ability to V是表達做某事能力的常見句型。"
+            }
+          ],
+          "synonyms": [
+            {
+              "word": "skill",
+              "pos": "n.",
+              "meaningZh": "技能",
+              "officialEntryId": "CEEC108-L2-0801",
+              "noteZh": "skill通常強調經練習獲得的技能。"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "able",
+          "pos": "adj.",
+          "meaningZh": "能夠的；能幹的",
+          "relation": "adj-form",
+          "officialEntryId": "CEEC108-L1-0003"
+        },
+        {
+          "word": "disability",
+          "pos": "n.",
+          "meaningZh": "身心障礙；失能",
+          "relation": "other",
+          "officialEntryId": "CEEC108-L4-0291"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "capacity",
+          "kind": "near-synonym",
+          "meaningZh": "能力；容量",
+          "distinctionZh": "ability常指做某事的能力；capacity也可指容納量或承載能力。",
+          "officialEntryId": "CEEC108-L4-0120"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0003",
+      "officialHeadword": "able",
+      "officialPos": "adj.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0003-F01",
+          "text": "able",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/ˈeɪbəl/",
+              "kk": "[ˋebḷ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0003-S001",
+          "formId": "CEEC108-L1-0003-F01",
+          "pos": "adj.",
+          "meaningZh": "能夠的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0003-S001-EX01",
+              "en": "Will you be able to finish the report before Friday?",
+              "zh": "你能在星期五之前完成報告嗎？",
+              "target": {
+                "text": "able",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0003-S001-EX02",
+              "en": "With some help, he was able to fix his bike.",
+              "zh": "在他人的協助下，他成功修好了腳踏車。",
+              "target": {
+                "text": "able",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0003-S001-C01",
+              "text": "be able to V",
+              "meaningZh": "能夠做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0003-S001-C02",
+              "text": "be unable to V",
+              "meaningZh": "無法做某事",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "predicative"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "表示能力時常用be able to V；可以搭配不同時態。"
+            }
+          ],
+          "antonyms": [
+            {
+              "word": "unable",
+              "pos": "adj.",
+              "meaningZh": "不能的"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0003-S002",
+          "formId": "CEEC108-L1-0003-F01",
+          "pos": "adj.",
+          "meaningZh": "有能力的；能幹的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0003-S002-EX01",
+              "en": "Our new team leader is an able and friendly person.",
+              "zh": "我們的新組長是一位能幹又友善的人。",
+              "target": {
+                "text": "able",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0003-S002-C01",
+              "text": "an able leader",
+              "meaningZh": "能幹的領導者",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0003-S002-C02",
+              "text": "an able student",
+              "meaningZh": "有能力的學生",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "both"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "ability",
+          "pos": "n.",
+          "meaningZh": "能力",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L1-0002"
+        },
+        {
+          "word": "unable",
+          "pos": "adj.",
+          "meaningZh": "不能的",
+          "relation": "negative-prefix"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "capable",
+          "kind": "near-synonym",
+          "meaningZh": "有能力的",
+          "distinctionZh": "be able to V與be capable of Ving皆可表能力，但搭配不同。",
+          "officialEntryId": "CEEC108-L3-0122"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0006",
+      "officialHeadword": "abroad",
+      "officialPos": "adv.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0006-F01",
+          "text": "abroad",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/əˈbrɔd/",
+              "kk": "[əˋbrɔd]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0006-S001",
+          "formId": "CEEC108-L1-0006-F01",
+          "pos": "adv.",
+          "meaningZh": "在國外；到國外",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0006-S001-EX01",
+              "en": "My sister hopes to study abroad after high school.",
+              "zh": "我姊姊希望高中畢業後出國留學。",
+              "target": {
+                "text": "abroad",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0006-S001-C01",
+              "text": "study abroad",
+              "meaningZh": "出國留學",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0006-S001-C02",
+              "text": "live abroad",
+              "meaningZh": "住在國外",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0006-S001-C03",
+              "text": "go abroad",
+              "meaningZh": "出國",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "abroad本身是副詞，go abroad通常不加to。"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "confusables": [
+        {
+          "word": "aboard",
+          "kind": "look-alike",
+          "meaningZh": "在交通工具上",
+          "distinctionZh": "abroad指在國外或到國外；aboard指在船、飛機等交通工具上。",
+          "officialEntryId": "CEEC108-L3-0001"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0008",
+      "officialHeadword": "act",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0008-F01",
+          "text": "act",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/ækt/",
+              "kk": "[ækt]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0008-S001",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "vi.",
+          "meaningZh": "採取行動",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S001-EX01",
+              "en": "We must act now to protect the animals in this area.",
+              "zh": "我們必須立即採取行動，保護這個地區的動物。",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0008-S001-EX02",
+              "en": "If we do not act soon, the problem may get worse.",
+              "zh": "如果我們不快點採取行動，問題可能會變得更嚴重。",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S001-C01",
+              "text": "act quickly",
+              "meaningZh": "迅速採取行動",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S001-C02",
+              "text": "act on advice",
+              "meaningZh": "依照建議採取行動",
+              "type": "verb-prep",
+              "particle": "on"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0008-S002",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "n.",
+          "meaningZh": "行為；舉動",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S002-EX01",
+              "en": "His small act of kindness made everyone feel welcome.",
+              "zh": "他小小的善舉讓每個人都感到受歡迎。",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S002-C01",
+              "text": "an act of kindness",
+              "meaningZh": "善舉",
+              "type": "noun-prep",
+              "particle": "of"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S002-C02",
+              "text": "an act of courage",
+              "meaningZh": "勇敢的舉動",
+              "type": "noun-prep",
+              "particle": "of"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0008-S003",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "vi.",
+          "meaningZh": "表現；行事",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S003-EX01",
+              "en": "Why did you act like a child at the meeting?",
+              "zh": "你為什麼在會議上表現得像個小孩？",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S003-C01",
+              "text": "act like sb",
+              "meaningZh": "表現得像某人",
+              "type": "verb-prep",
+              "particle": "like"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S003-C02",
+              "text": "act as if",
+              "meaningZh": "表現得彷彿……",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0008-S004",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "v.",
+          "meaningZh": "演戲；扮演",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S004-EX01",
+              "en": "My brother acted in a school play last Friday evening.",
+              "zh": "我弟弟上週五晚上參與了學校的戲劇演出。",
+              "target": {
+                "text": "acted",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S004-C01",
+              "text": "act in a play",
+              "meaningZh": "參與戲劇演出",
+              "type": "verb-prep",
+              "particle": "in"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S004-C02",
+              "text": "act the part of sb",
+              "meaningZh": "扮演某人的角色",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "both"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0008-S005",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "n.",
+          "meaningZh": "(戲劇的)一幕",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S005-EX01",
+              "en": "The first act of the play ends with a song.",
+              "zh": "這齣戲的第一幕以一首歌結束。",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S005-C01",
+              "text": "the first act",
+              "meaningZh": "第一幕",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S005-C02",
+              "text": "the final act",
+              "meaningZh": "最後一幕",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0008-S006",
+          "formId": "CEEC108-L1-0008-F01",
+          "pos": "n.",
+          "meaningZh": "法令；法律",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0008-S006-EX01",
+              "en": "Lawmakers passed a new act to protect rivers and forests.",
+              "zh": "立法者通過一項新法令，以保護河流與森林。",
+              "target": {
+                "text": "act",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0008-S006-C01",
+              "text": "pass an act",
+              "meaningZh": "通過法令",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0008-S006-C02",
+              "text": "an act of Congress",
+              "meaningZh": "國會通過的法令",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "法律名稱中的Act通常大寫。"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "action",
+          "pos": "n.",
+          "meaningZh": "行動",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L1-0009"
+        },
+        {
+          "word": "active",
+          "pos": "adj.",
+          "meaningZh": "活躍的；積極的",
+          "relation": "adj-form",
+          "officialEntryId": "CEEC108-L2-0006"
+        },
+        {
+          "word": "activity",
+          "pos": "n.",
+          "meaningZh": "活動",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L2-0007"
+        },
+        {
+          "word": "actor",
+          "pos": "n.",
+          "meaningZh": "演員",
+          "relation": "agent-noun",
+          "officialEntryId": "CEEC108-L1-0010"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "action",
+          "kind": "same-root",
+          "meaningZh": "行動",
+          "distinctionZh": "act作名詞可指一項具體行為；action常強調行動或行動過程。",
+          "officialEntryId": "CEEC108-L1-0009"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0018",
+      "officialHeadword": "agree(ment)",
+      "officialPos": "v./(n.)",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0018-F01",
+          "text": "agree",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/əˈɡri/",
+              "kk": "[əˋgri]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        },
+        {
+          "formId": "CEEC108-L1-0018-F02",
+          "text": "agreement",
+          "formType": "derived",
+          "pronunciations": [
+            {
+              "ipa": "/əˈɡrimənt/",
+              "kk": "[əˋgrimənt]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0018-S001",
+          "formId": "CEEC108-L1-0018-F01",
+          "pos": "vi.",
+          "meaningZh": "同意；意見一致",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0018-S001-EX01",
+              "en": "I agree with you about the need for more trees.",
+              "zh": "我同意你認為需要更多樹木的看法。",
+              "target": {
+                "text": "agree",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0018-S001-EX02",
+              "en": "Although we are close friends, we do not always agree.",
+              "zh": "雖然我們是好朋友，但我們不一定總是意見一致。",
+              "target": {
+                "text": "agree",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0018-S001-C01",
+              "text": "agree with sb",
+              "meaningZh": "同意某人的看法",
+              "type": "verb-prep",
+              "particle": "with"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S001-C02",
+              "text": "agree on sth",
+              "meaningZh": "就某事達成共識",
+              "type": "verb-prep",
+              "particle": "on"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S001-C03",
+              "text": "agree that",
+              "meaningZh": "同意……",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "agree with常接人或看法；agree on常表示對某議題達成共識。"
+            }
+          ],
+          "antonyms": [
+            {
+              "word": "disagree",
+              "pos": "vi.",
+              "meaningZh": "不同意",
+              "officialEntryId": "CEEC108-L2-0257"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0018-S002",
+          "formId": "CEEC108-L1-0018-F02",
+          "pos": "n.",
+          "meaningZh": "協議；約定",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0018-S002-EX01",
+              "en": "The two schools reached an agreement on the exchange program.",
+              "zh": "兩所學校就交流計畫達成協議。",
+              "target": {
+                "text": "agreement",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0018-S002-C01",
+              "text": "reach an agreement",
+              "meaningZh": "達成協議",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S002-C02",
+              "text": "sign an agreement",
+              "meaningZh": "簽署協議",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S002-C03",
+              "text": "an agreement on sth",
+              "meaningZh": "有關某事的協議",
+              "type": "noun-prep",
+              "particle": "on"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0018-S003",
+          "formId": "CEEC108-L1-0018-F01",
+          "pos": "vi.",
+          "meaningZh": "答應；同意接受",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0018-S003-EX01",
+              "en": "My parents agreed to let me join the school trip.",
+              "zh": "我父母答應讓我參加學校旅行。",
+              "target": {
+                "text": "agreed",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0018-S003-C01",
+              "text": "agree to V",
+              "meaningZh": "答應做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S003-C02",
+              "text": "agree to a plan",
+              "meaningZh": "同意一項計畫",
+              "type": "verb-prep",
+              "particle": "to"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0018-S004",
+          "formId": "CEEC108-L1-0018-F02",
+          "pos": "n.",
+          "meaningZh": "同意；一致",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0018-S004-EX01",
+              "en": "Everyone nodded in agreement when the teacher explained the plan.",
+              "zh": "老師解釋計畫時，大家都點頭表示同意。",
+              "target": {
+                "text": "agreement",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0018-S004-C01",
+              "text": "in agreement",
+              "meaningZh": "意見一致",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0018-S004-C02",
+              "text": "be in agreement with sb",
+              "meaningZh": "與某人意見一致",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "uncountable"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "agreement",
+          "pos": "n.",
+          "meaningZh": "協議；一致",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L1-0018"
+        },
+        {
+          "word": "disagree",
+          "pos": "v.",
+          "meaningZh": "不同意",
+          "relation": "negative-prefix",
+          "officialEntryId": "CEEC108-L2-0257"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "accept",
+          "kind": "near-synonym",
+          "meaningZh": "接受",
+          "distinctionZh": "agree with sb表示同意某人；accept sth強調接受某物或某事。",
+          "officialEntryId": "CEEC108-L2-0003"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0023",
+      "officialHeadword": "allow",
+      "officialPos": "v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0023-F01",
+          "text": "allow",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/əˈlaʊ/",
+              "kk": "[əˋlaʊ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0023-S001",
+          "formId": "CEEC108-L1-0023-F01",
+          "pos": "vt.",
+          "meaningZh": "允許；准許",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0023-S001-EX01",
+              "en": "Our teacher allows us to use dictionaries during the activity.",
+              "zh": "老師允許我們在活動中使用字典。",
+              "target": {
+                "text": "allows",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0023-S001-EX02",
+              "en": "We are not allowed to eat in the school library.",
+              "zh": "我們不得在學校圖書館內吃東西。",
+              "target": {
+                "text": "allowed",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0023-S001-C01",
+              "text": "allow sb to V",
+              "meaningZh": "允許某人做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0023-S001-C02",
+              "text": "allow pets",
+              "meaningZh": "允許攜帶寵物",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "allow sb to V；無受詞時也可接Ving，例如allow swimming。"
+            }
+          ],
+          "synonyms": [
+            {
+              "word": "permit",
+              "pos": "vt.",
+              "meaningZh": "允許",
+              "officialEntryId": "CEEC108-L3-0632",
+              "noteZh": "較正式。"
+            }
+          ],
+          "antonyms": [
+            {
+              "word": "forbid",
+              "pos": "vt.",
+              "meaningZh": "禁止",
+              "officialEntryId": "CEEC108-L4-0410"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0023-S002",
+          "formId": "CEEC108-L1-0023-F01",
+          "pos": "vt.",
+          "meaningZh": "使……成為可能；讓……能夠",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0023-S002-EX01",
+              "en": "This new bridge allows people to walk safely across the river.",
+              "zh": "這座新橋讓人們能夠安全步行過河。",
+              "target": {
+                "text": "allows",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0023-S002-C01",
+              "text": "allow sb to V",
+              "meaningZh": "使某人能做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0023-S002-C02",
+              "text": "allow access",
+              "meaningZh": "使人得以進入",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0023-S003",
+          "formId": "CEEC108-L1-0023-F01",
+          "pos": "vt.",
+          "meaningZh": "留出；給予(時間或空間)",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0023-S003-EX01",
+              "en": "Please allow ten minutes for the walk from the station.",
+              "zh": "請預留十分鐘從車站走到目的地。",
+              "target": {
+                "text": "allow",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0023-S003-C01",
+              "text": "allow time for sth",
+              "meaningZh": "為某事預留時間",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0023-S003-C02",
+              "text": "allow enough space",
+              "meaningZh": "留出足夠空間",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：轉一般義",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "rareSenseStatus": "rejected",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "allowance",
+          "pos": "n.",
+          "meaningZh": "津貼；零用錢",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L4-0032"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "permit",
+          "kind": "near-synonym",
+          "meaningZh": "允許",
+          "distinctionZh": "allow與permit均可接sb to V；permit較正式。",
+          "officialEntryId": "CEEC108-L3-0632"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0041",
+      "officialHeadword": "appear",
+      "officialPos": "v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0041-F01",
+          "text": "appear",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/əˈpɪr/",
+              "kk": "[əˋpɪr]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0041-S001",
+          "formId": "CEEC108-L1-0041-F01",
+          "pos": "vi.",
+          "meaningZh": "出現；現身",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0041-S001-EX01",
+              "en": "A rainbow appeared in the sky after the rain stopped.",
+              "zh": "雨停後，天空出現一道彩虹。",
+              "target": {
+                "text": "appeared",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0041-S001-C01",
+              "text": "appear suddenly",
+              "meaningZh": "突然出現",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0041-S001-C02",
+              "text": "appear on screen",
+              "meaningZh": "出現在螢幕上",
+              "type": "verb-prep",
+              "particle": "on"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          },
+          "antonyms": [
+            {
+              "word": "disappear",
+              "pos": "vi.",
+              "meaningZh": "消失",
+              "officialEntryId": "CEEC108-L2-0258"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0041-S002",
+          "formId": "CEEC108-L1-0041-F01",
+          "pos": "vi.",
+          "meaningZh": "似乎；看起來",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0041-S002-EX01",
+              "en": "The children appear happy with their new classroom.",
+              "zh": "孩子們似乎對新教室很滿意。",
+              "target": {
+                "text": "appear",
+                "occurrence": 1
+              },
+              "wordCount": 8,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0041-S002-EX02",
+              "en": "Tired after the trip, she appeared ready to go home.",
+              "zh": "旅行後感到疲倦，她似乎準備回家了。",
+              "target": {
+                "text": "appeared",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0041-S002-C01",
+              "text": "appear to V",
+              "meaningZh": "似乎做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0041-S002-C02",
+              "text": "appear calm",
+              "meaningZh": "看起來冷靜",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "linking"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "此義為連綴動詞，後可接形容詞或to V。"
+            }
+          ],
+          "synonyms": [
+            {
+              "word": "seem",
+              "pos": "vi.",
+              "meaningZh": "似乎",
+              "officialEntryId": "CEEC108-L2-0766"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0041-S003",
+          "formId": "CEEC108-L1-0041-F01",
+          "pos": "vi.",
+          "meaningZh": "露面；出演",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0041-S003-EX01",
+              "en": "She appeared on a TV show with her favorite singer.",
+              "zh": "她和最喜歡的歌手一起出現在電視節目中。",
+              "target": {
+                "text": "appeared",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0041-S003-C01",
+              "text": "appear on TV",
+              "meaningZh": "在電視上露面",
+              "type": "verb-prep",
+              "particle": "on"
+            },
+            {
+              "collocationId": "CEEC108-L1-0041-S003-C02",
+              "text": "appear in a film",
+              "meaningZh": "出演電影",
+              "type": "verb-prep",
+              "particle": "in"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "appearance",
+          "pos": "n.",
+          "meaningZh": "出現；外表",
+          "relation": "noun-form",
+          "officialEntryId": "CEEC108-L2-0039"
+        },
+        {
+          "word": "disappear",
+          "pos": "v.",
+          "meaningZh": "消失",
+          "relation": "negative-prefix",
+          "officialEntryId": "CEEC108-L2-0258"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "seem",
+          "kind": "near-synonym",
+          "meaningZh": "似乎",
+          "distinctionZh": "appear與seem都可表示看起來；appear也可表示出現。",
+          "officialEntryId": "CEEC108-L2-0766"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0044",
+      "officialHeadword": "arm",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0044-F01",
+          "text": "arm",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/ɑrm/",
+              "kk": "[ɑrm]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0044-S001",
+          "formId": "CEEC108-L1-0044-F01",
+          "pos": "n.",
+          "meaningZh": "手臂",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0044-S001-EX01",
+              "en": "She carried the little dog in her arms.",
+              "zh": "她把小狗抱在懷裡。",
+              "target": {
+                "text": "arms",
+                "occurrence": 1
+              },
+              "wordCount": 8,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0044-S001-C01",
+              "text": "cross one's arms",
+              "meaningZh": "雙臂交叉",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0044-S001-C02",
+              "text": "in one's arms",
+              "meaningZh": "在某人懷中",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0044-S002",
+          "formId": "CEEC108-L1-0044-F01",
+          "pos": "vt.",
+          "meaningZh": "為……提供武器；武裝",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0044-S002-EX01",
+              "en": "The guards were armed, but they never used their weapons.",
+              "zh": "警衛配備了武器，但從未使用過。",
+              "target": {
+                "text": "armed",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0044-S002-C01",
+              "text": "arm sb with sth",
+              "meaningZh": "以某物武裝某人",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0044-S002-C02",
+              "text": "be armed with sth",
+              "meaningZh": "配備某物",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0044-S003",
+          "formId": "CEEC108-L1-0044-F01",
+          "pos": "n.",
+          "meaningZh": "扶手；(物體伸出的)臂",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0044-S003-EX01",
+              "en": "I placed my hand on the arm of the chair.",
+              "zh": "我把手放在椅子的扶手上。",
+              "target": {
+                "text": "arm",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0044-S003-C01",
+              "text": "the arm of a chair",
+              "meaningZh": "椅子的扶手",
+              "type": "noun-prep",
+              "particle": "of"
+            },
+            {
+              "collocationId": "CEEC108-L1-0044-S003-C02",
+              "text": "robot arm",
+              "meaningZh": "機械手臂",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0044-S004",
+          "formId": "CEEC108-L1-0044-F01",
+          "pos": "vt.",
+          "meaningZh": "提供(知識、資訊等)作為準備",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0044-S004-EX01",
+              "en": "Armed with a map, we were ready to explore the town.",
+              "zh": "有了地圖，我們準備好探索這座城鎮。",
+              "target": {
+                "text": "armed",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0044-S004-C01",
+              "text": "arm sb with information",
+              "meaningZh": "提供某人資訊作為準備",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0044-S004-C02",
+              "text": "be armed with knowledge",
+              "meaningZh": "具備知識以應付情況",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "armed",
+          "pos": "adj.",
+          "meaningZh": "武裝的",
+          "relation": "adj-form",
+          "officialEntryId": "CEEC108-L3-0034"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "army",
+          "kind": "look-alike",
+          "meaningZh": "軍隊",
+          "distinctionZh": "arm可指手臂；army是軍隊，兩者不是同義詞。",
+          "officialEntryId": "CEEC108-L2-0045"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0061",
+      "officialHeadword": "bank",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0061-F01",
+          "text": "bank",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/bæŋk/",
+              "kk": "[bæŋk]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0061-S001",
+          "formId": "CEEC108-L1-0061-F01",
+          "pos": "n.",
+          "meaningZh": "銀行",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0061-S001-EX01",
+              "en": "He went to the bank to open a new account.",
+              "zh": "他去銀行開立新帳戶。",
+              "target": {
+                "text": "bank",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0061-S001-C01",
+              "text": "a bank account",
+              "meaningZh": "銀行帳戶",
+              "type": "noun-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0061-S001-C02",
+              "text": "deposit money in a bank",
+              "meaningZh": "把錢存進銀行",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0061-S002",
+          "formId": "CEEC108-L1-0061-F01",
+          "pos": "n.",
+          "meaningZh": "河岸",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0061-S002-EX01",
+              "en": "We sat on the river bank and watched the boats.",
+              "zh": "我們坐在河岸上看船隻。",
+              "target": {
+                "text": "bank",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0061-S002-EX02",
+              "en": "Tall trees grow along both banks of the little river.",
+              "zh": "小河兩岸長著高大的樹木。",
+              "target": {
+                "text": "banks",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0061-S002-C01",
+              "text": "river bank",
+              "meaningZh": "河岸",
+              "type": "noun-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0061-S002-C02",
+              "text": "on the bank of a river",
+              "meaningZh": "在河岸上",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 2,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0061-S003",
+          "formId": "CEEC108-L1-0061-F01",
+          "pos": "vi.",
+          "meaningZh": "指望；依賴",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0061-S003-EX01",
+              "en": "You can bank on her to keep her promise.",
+              "zh": "你可以相信她會遵守承諾。",
+              "target": {
+                "text": "bank",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0061-S003-C01",
+              "text": "bank on sb",
+              "meaningZh": "指望某人",
+              "type": "phrasal-verb",
+              "particle": "on"
+            },
+            {
+              "collocationId": "CEEC108-L1-0061-S003-C02",
+              "text": "bank on sth",
+              "meaningZh": "指望某事",
+              "type": "phrasal-verb",
+              "particle": "on"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0061-S004",
+          "formId": "CEEC108-L1-0061-F01",
+          "pos": "vt.",
+          "meaningZh": "將(錢)存入銀行",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0061-S004-EX01",
+              "en": "She banked the money she earned during the summer holiday.",
+              "zh": "她把暑假賺的錢存進銀行。",
+              "target": {
+                "text": "banked",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0061-S004-C01",
+              "text": "bank one's savings",
+              "meaningZh": "將存款存入銀行",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0061-S004-C02",
+              "text": "bank the money",
+              "meaningZh": "把錢存進銀行",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0061-S005",
+          "formId": "CEEC108-L1-0061-F01",
+          "pos": "n.",
+          "meaningZh": "庫；儲存或供應資源的機構",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0061-S005-EX01",
+              "en": "Our school collected food for a local food bank last week.",
+              "zh": "我們學校上週為當地的食物銀行募集食物。",
+              "target": {
+                "text": "bank",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0061-S005-C01",
+              "text": "food bank",
+              "meaningZh": "食物銀行",
+              "type": "noun-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0061-S005-C02",
+              "text": "word bank",
+              "meaningZh": "字詞庫",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "banker",
+          "pos": "n.",
+          "meaningZh": "銀行家",
+          "relation": "agent-noun",
+          "officialEntryId": "CEEC108-L3-0063"
+        },
+        {
+          "word": "banking",
+          "pos": "n.",
+          "meaningZh": "銀行業",
+          "relation": "noun-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "shore",
+          "kind": "near-synonym",
+          "meaningZh": "岸",
+          "distinctionZh": "bank常指河岸；shore通常指海、湖等水域的岸。",
+          "officialEntryId": "CEEC108-L2-0789"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0071",
+      "officialHeadword": "bear",
+      "officialPos": "v./n.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0071-F01",
+          "text": "bear",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/bɛr/",
+              "kk": "[bɛr]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "inflections": {
+            "past": [
+              "bore"
+            ],
+            "pastParticiple": [
+              "borne",
+              "born"
+            ]
+          },
+          "noteZh": "過去分詞一般為borne；出生的被動用法通常使用born。"
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0071-S001",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "忍受；承受",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S001-EX01",
+              "en": "I cannot bear the noise outside my room at night.",
+              "zh": "我無法忍受晚上房間外的噪音。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0071-S001-EX02",
+              "en": "She could not bear to see her friend so unhappy.",
+              "zh": "她不忍心看見朋友如此不快樂。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S001-C01",
+              "text": "bear the pain",
+              "meaningZh": "忍受疼痛",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S001-C02",
+              "text": "cannot bear to V",
+              "meaningZh": "無法忍受做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S001-C03",
+              "text": "cannot bear Ving",
+              "meaningZh": "無法忍受做某事",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          },
+          "synonyms": [
+            {
+              "word": "stand",
+              "pos": "vt.",
+              "meaningZh": "忍受",
+              "officialEntryId": "CEEC108-L1-0822",
+              "noteZh": "常用於否定句。"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S002",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "n.",
+          "meaningZh": "熊",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S002-EX01",
+              "en": "We saw a brown bear at the zoo yesterday.",
+              "zh": "我們昨天在動物園看到一隻棕熊。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S002-C01",
+              "text": "brown bear",
+              "meaningZh": "棕熊",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S002-C02",
+              "text": "polar bear",
+              "meaningZh": "北極熊",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S003",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "負擔；承擔",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S003-EX01",
+              "en": "The club will bear the cost of the bus trip.",
+              "zh": "社團將負擔這次巴士旅行的費用。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0071-S003-EX02",
+              "en": "We agreed to bear the cost of the damaged window.",
+              "zh": "我們同意負擔受損窗戶的費用。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S003-C01",
+              "text": "bear the cost",
+              "meaningZh": "負擔費用",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S003-C02",
+              "text": "bear responsibility",
+              "meaningZh": "承擔責任",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S004",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "帶有；具有(標記、名稱等)",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S004-EX01",
+              "en": "Each bag bears the name of the student who made it.",
+              "zh": "每個袋子都印有製作它的學生姓名。",
+              "target": {
+                "text": "bears",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S004-C01",
+              "text": "bear a name",
+              "meaningZh": "帶有名稱",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S004-C02",
+              "text": "bear a mark",
+              "meaningZh": "帶有標記",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S005",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "支撐；承受(重量)",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S005-EX01",
+              "en": "This old bridge cannot bear the weight of a bus.",
+              "zh": "這座老橋無法承受巴士的重量。",
+              "target": {
+                "text": "bear",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S005-C01",
+              "text": "bear the weight",
+              "meaningZh": "承受重量",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S005-C02",
+              "text": "bear a heavy load",
+              "meaningZh": "承受重物",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S006",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "結出(果實)",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S006-EX01",
+              "en": "The apple tree in our garden bears fruit every fall.",
+              "zh": "我們花園裡的蘋果樹每年秋天都結果。",
+              "target": {
+                "text": "bears",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S006-C01",
+              "text": "bear fruit",
+              "meaningZh": "結出果實；取得成果",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S006-C02",
+              "text": "bear apples",
+              "meaningZh": "結出蘋果",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0071-S007",
+          "formId": "CEEC108-L1-0071-F01",
+          "pos": "vt.",
+          "meaningZh": "生育；產下",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0071-S007-EX01",
+              "en": "The cow bore a healthy calf early in the morning.",
+              "zh": "那頭母牛一大早產下了一頭健康的小牛。",
+              "target": {
+                "text": "bore",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0071-S007-C01",
+              "text": "bear a child",
+              "meaningZh": "生育孩子",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0071-S007-C02",
+              "text": "bear young",
+              "meaningZh": "產下幼獸",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "transitive"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "此義較正式；出生的被動用法用be born。"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "bearable",
+          "pos": "adj.",
+          "meaningZh": "可忍受的",
+          "relation": "adj-form"
+        },
+        {
+          "word": "unbearable",
+          "pos": "adj.",
+          "meaningZh": "難以忍受的",
+          "relation": "adj-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "bare",
+          "kind": "sound-alike",
+          "meaningZh": "裸露的",
+          "distinctionZh": "bear可指熊或忍受；bare是裸露的，兩者發音相同。",
+          "officialEntryId": "CEEC108-L3-0064"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0091",
+      "officialHeadword": "bicycle/bike",
+      "officialPos": "n.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0091-F01",
+          "text": "bicycle",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/ˈbaɪsɪkəl/",
+              "kk": "[ˋbaɪsɪkḷ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        },
+        {
+          "formId": "CEEC108-L1-0091-F02",
+          "text": "bike",
+          "formType": "informal",
+          "pronunciations": [
+            {
+              "ipa": "/baɪk/",
+              "kk": "[baɪk]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0091-S001",
+          "formId": "CEEC108-L1-0091-F01",
+          "pos": "n.",
+          "meaningZh": "腳踏車",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0091-S001-EX01",
+              "en": "She rides her bicycle to school every morning.",
+              "zh": "她每天早上騎腳踏車上學。",
+              "target": {
+                "text": "bicycle",
+                "occurrence": 1
+              },
+              "wordCount": 8,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0091-S001-C01",
+              "text": "ride a bicycle",
+              "meaningZh": "騎腳踏車",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0091-S001-C02",
+              "text": "by bicycle",
+              "meaningZh": "騎腳踏車",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          },
+          "senseGroupId": "CEEC108-L1-0091-G01"
+        },
+        {
+          "senseId": "CEEC108-L1-0091-S002",
+          "formId": "CEEC108-L1-0091-F02",
+          "pos": "n.",
+          "meaningZh": "腳踏車",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0091-S002-EX01",
+              "en": "I parked my bike after pedaling all the way to school.",
+              "zh": "我一路騎腳踏車到學校後，把車停好了。",
+              "target": {
+                "text": "bike",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0091-S002-C01",
+              "text": "ride a bike",
+              "meaningZh": "騎腳踏車",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0091-S002-C02",
+              "text": "bike lane",
+              "meaningZh": "自行車道",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          },
+          "senseGroupId": "CEEC108-L1-0091-G01",
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "bike較口語；也可能指機車，須依語境判斷。"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0091-S003",
+          "formId": "CEEC108-L1-0091-F02",
+          "pos": "n.",
+          "meaningZh": "機車",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0091-S003-EX01",
+              "en": "He parked his bike, turned off its engine, and took off his helmet.",
+              "zh": "他停好機車、關掉引擎，然後脫下安全帽。",
+              "target": {
+                "text": "bike",
+                "occurrence": 1
+              },
+              "wordCount": 13,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0091-S003-C01",
+              "text": "ride a bike",
+              "meaningZh": "騎機車(依語境)",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0091-S003-C02",
+              "text": "get on a bike",
+              "meaningZh": "騎上機車(依語境)",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "Phase 2.1 教材修訂 (Content_review_proposals.json，Howard 2026-12-13 同意)：加強機車義，原例句ID保留；若改動須更新sense及example修訂關聯。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T02:08:50+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          },
+          "grammarNotes": [
+            {
+              "topic": "usage",
+              "textZh": "bike在適當語境也可指motorcycle；不可一律視為bicycle的同義字。"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review"
+    },
+    {
+      "entryId": "CEEC108-L1-0102",
+      "officialHeadword": "book",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0102-F01",
+          "text": "book",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/bʊk/",
+              "kk": "[bʊk]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0102-S001",
+          "formId": "CEEC108-L1-0102-F01",
+          "pos": "n.",
+          "meaningZh": "書；書籍",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0102-S001-EX01",
+              "en": "This book tells the story of a brave young girl.",
+              "zh": "這本書講述一位勇敢女孩的故事。",
+              "target": {
+                "text": "book",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0102-S001-C01",
+              "text": "read a book",
+              "meaningZh": "閱讀一本書",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0102-S001-C02",
+              "text": "a book about sth",
+              "meaningZh": "一本關於某事的書",
+              "type": "noun-prep",
+              "particle": "about"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0102-S002",
+          "formId": "CEEC108-L1-0102-F01",
+          "pos": "vt.",
+          "meaningZh": "預訂；預約",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0102-S002-EX01",
+              "en": "We booked a table for four at the restaurant.",
+              "zh": "我們在餐廳預訂了一張四人桌。",
+              "target": {
+                "text": "booked",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0102-S002-EX02",
+              "en": "If you book early, you may get a cheaper ticket.",
+              "zh": "如果你提早預訂，可能會買到比較便宜的票。",
+              "target": {
+                "text": "book",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0102-S002-C01",
+              "text": "book a room",
+              "meaningZh": "預訂房間",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0102-S002-C02",
+              "text": "book a flight",
+              "meaningZh": "預訂航班",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0102-S002-C03",
+              "text": "book a table",
+              "meaningZh": "預訂餐桌",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 2,
+            "changeNote": "熟字僻義分類複核：轉一般義",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "rareSenseStatus": "rejected",
+          "grammar": {
+            "transitivity": "transitive"
+          },
+          "synonyms": [
+            {
+              "word": "reserve",
+              "pos": "vt.",
+              "meaningZh": "預訂",
+              "officialEntryId": "CEEC108-L3-0724"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0102-S003",
+          "formId": "CEEC108-L1-0102-F01",
+          "pos": "n.",
+          "meaningZh": "(供記錄或收存物品的)冊；簿",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0102-S003-EX01",
+              "en": "I keep a small book of stamps in my desk.",
+              "zh": "我在書桌裡放著一本小小的郵票冊。",
+              "target": {
+                "text": "book",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0102-S003-C01",
+              "text": "a book of stamps",
+              "meaningZh": "一冊郵票",
+              "type": "noun-prep",
+              "particle": "of"
+            },
+            {
+              "collocationId": "CEEC108-L1-0102-S003-C02",
+              "text": "an address book",
+              "meaningZh": "通訊錄",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "booking",
+          "pos": "n.",
+          "meaningZh": "預訂",
+          "relation": "noun-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "reserve",
+          "kind": "near-synonym",
+          "meaningZh": "預訂；保留",
+          "distinctionZh": "book常指預訂房間、交通或座位；reserve也可指保留資源。",
+          "officialEntryId": "CEEC108-L3-0724"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0117",
+      "officialHeadword": "break",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0117-F01",
+          "text": "break",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/breɪk/",
+              "kk": "[brek]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "inflections": {
+            "past": [
+              "broke"
+            ],
+            "pastParticiple": [
+              "broken"
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0117-S001",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "vt.",
+          "meaningZh": "打破；弄壞",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S001-EX01",
+              "en": "Be careful not to break the glass on the table.",
+              "zh": "小心不要打破桌上的玻璃杯。",
+              "target": {
+                "text": "break",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S001-C01",
+              "text": "break a window",
+              "meaningZh": "打破窗戶",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S001-C02",
+              "text": "break a glass",
+              "meaningZh": "打破玻璃杯",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S002",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "n.",
+          "meaningZh": "休息；暫停",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S002-EX01",
+              "en": "Let's take a short break before the next lesson.",
+              "zh": "我們在下一堂課前稍微休息一下吧。",
+              "target": {
+                "text": "break",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0117-S002-EX02",
+              "en": "After a short break, everyone returned to the meeting room.",
+              "zh": "短暫休息後，大家回到了會議室。",
+              "target": {
+                "text": "break",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S002-C01",
+              "text": "take a break",
+              "meaningZh": "休息一下",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S002-C02",
+              "text": "lunch break",
+              "meaningZh": "午休時間",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S003",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "vi.",
+          "meaningZh": "破裂；故障",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S003-EX01",
+              "en": "The old chair broke when my uncle sat on it.",
+              "zh": "我叔叔坐上去時，那張老椅子壞了。",
+              "target": {
+                "text": "broke",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S003-C01",
+              "text": "break into pieces",
+              "meaningZh": "碎成數塊",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S003-C02",
+              "text": "break easily",
+              "meaningZh": "容易破裂",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S004",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "vt.",
+          "meaningZh": "違反(規則、承諾等)",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S004-EX01",
+              "en": "You should not break a promise to your best friend.",
+              "zh": "你不應該違背對最好朋友的承諾。",
+              "target": {
+                "text": "break",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S004-C01",
+              "text": "break a promise",
+              "meaningZh": "違背承諾",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S004-C02",
+              "text": "break the rules",
+              "meaningZh": "違反規則",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S005",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "vt.",
+          "meaningZh": "打破(紀錄)；超越",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S005-EX01",
+              "en": "Our runner broke the school record by almost two seconds.",
+              "zh": "我們的跑者以將近兩秒之差打破了校紀錄。",
+              "target": {
+                "text": "broke",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S005-C01",
+              "text": "break a record",
+              "meaningZh": "打破紀錄",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S005-C02",
+              "text": "break the world record",
+              "meaningZh": "打破世界紀錄",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S006",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "n.",
+          "meaningZh": "裂縫；斷裂處",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S006-EX01",
+              "en": "There is a small break in the fence near the gate.",
+              "zh": "大門附近的圍籬有一個小缺口。",
+              "target": {
+                "text": "break",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S006-C01",
+              "text": "a break in the fence",
+              "meaningZh": "圍籬上的缺口",
+              "type": "noun-prep",
+              "particle": "in"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S006-C02",
+              "text": "a break in the wall",
+              "meaningZh": "牆上的缺口",
+              "type": "noun-prep",
+              "particle": "in"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0117-S007",
+          "formId": "CEEC108-L1-0117-F01",
+          "pos": "vt.",
+          "meaningZh": "中斷；打斷",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0117-S007-EX01",
+              "en": "A sudden knock at the door broke the long silence.",
+              "zh": "突然響起的敲門聲打破了寂靜。",
+              "target": {
+                "text": "broke",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0117-S007-C01",
+              "text": "break the silence",
+              "meaningZh": "打破沉默",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0117-S007-C02",
+              "text": "break a habit",
+              "meaningZh": "戒除習慣",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "breakable",
+          "pos": "adj.",
+          "meaningZh": "易碎的",
+          "relation": "adj-form"
+        },
+        {
+          "word": "broken",
+          "pos": "adj.",
+          "meaningZh": "破損的",
+          "relation": "adj-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "brake",
+          "kind": "sound-alike",
+          "meaningZh": "煞車",
+          "distinctionZh": "break表示打破或休息；brake指煞車，兩者發音相同。",
+          "officialEntryId": "CEEC108-L3-0091"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0143",
+      "officialHeadword": "care",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0143-F01",
+          "text": "care",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/kɛr/",
+              "kk": "[kɛr]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0143-S001",
+          "formId": "CEEC108-L1-0143-F01",
+          "pos": "vi.",
+          "meaningZh": "關心；在意",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0143-S001-EX01",
+              "en": "Good friends care about each other's feelings and needs.",
+              "zh": "好朋友會在意彼此的感受與需求。",
+              "target": {
+                "text": "care",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0143-S001-EX02",
+              "en": "What matters most is that we care about one another.",
+              "zh": "最重要的是我們彼此關心。",
+              "target": {
+                "text": "care",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0143-S001-C01",
+              "text": "care about sb",
+              "meaningZh": "關心某人",
+              "type": "verb-prep",
+              "particle": "about"
+            },
+            {
+              "collocationId": "CEEC108-L1-0143-S001-C02",
+              "text": "care about the environment",
+              "meaningZh": "關心環境",
+              "type": "verb-prep",
+              "particle": "about"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0143-S002",
+          "formId": "CEEC108-L1-0143-F01",
+          "pos": "n.",
+          "meaningZh": "照顧；照護",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0143-S002-EX01",
+              "en": "Young plants need extra care during the hot summer months.",
+              "zh": "幼苗在炎熱的夏季需要額外照顧。",
+              "target": {
+                "text": "care",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0143-S002-C01",
+              "text": "take care of sb",
+              "meaningZh": "照顧某人",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0143-S002-C02",
+              "text": "child care",
+              "meaningZh": "兒童照護",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "uncountable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0143-S003",
+          "formId": "CEEC108-L1-0143-F01",
+          "pos": "n.",
+          "meaningZh": "小心；謹慎",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0143-S003-EX01",
+              "en": "Please handle these old photos with care because they tear easily.",
+              "zh": "這些舊照片很容易撕破，請小心拿取。",
+              "target": {
+                "text": "care",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0143-S003-C01",
+              "text": "with care",
+              "meaningZh": "小心地",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0143-S003-C02",
+              "text": "take care when Ving",
+              "meaningZh": "做某事時要小心",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "uncountable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0143-S004",
+          "formId": "CEEC108-L1-0143-F01",
+          "pos": "vi.",
+          "meaningZh": "照顧；照料",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0143-S004-EX01",
+              "en": "My aunt cares for her elderly father every day.",
+              "zh": "我阿姨每天照顧她年邁的父親。",
+              "target": {
+                "text": "cares",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0143-S004-C01",
+              "text": "care for sb",
+              "meaningZh": "照顧某人",
+              "type": "verb-prep",
+              "particle": "for"
+            },
+            {
+              "collocationId": "CEEC108-L1-0143-S004-C02",
+              "text": "care for animals",
+              "meaningZh": "照料動物",
+              "type": "verb-prep",
+              "particle": "for"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0143-S005",
+          "formId": "CEEC108-L1-0143-F01",
+          "pos": "vi.",
+          "meaningZh": "想要；願意",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0143-S005-EX01",
+              "en": "Would you care to join us for dinner tonight?",
+              "zh": "你願意今晚和我們一起吃晚餐嗎？",
+              "target": {
+                "text": "care",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0143-S005-C01",
+              "text": "care to V",
+              "meaningZh": "願意做某事",
+              "type": "pattern"
+            },
+            {
+              "collocationId": "CEEC108-L1-0143-S005-C02",
+              "text": "Would you care for sth?",
+              "meaningZh": "你想要某物嗎？",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "careful",
+          "pos": "adj.",
+          "meaningZh": "小心的",
+          "relation": "adj-form",
+          "officialEntryId": "CEEC108-L1-0144"
+        },
+        {
+          "word": "careless",
+          "pos": "adj.",
+          "meaningZh": "粗心的",
+          "relation": "adj-form"
+        },
+        {
+          "word": "carefully",
+          "pos": "adv.",
+          "meaningZh": "小心地",
+          "relation": "adv-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "cure",
+          "kind": "look-alike",
+          "meaningZh": "治癒",
+          "distinctionZh": "care著重照顧；cure著重治癒疾病或解決問題。",
+          "officialEntryId": "CEEC108-L2-0214"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0157",
+      "officialHeadword": "change",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0157-F01",
+          "text": "change",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/tʃeɪndʒ/",
+              "kk": "[tʃendʒ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0157-S001",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "vt.",
+          "meaningZh": "改變；更改",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S001-EX01",
+              "en": "You can change your study plan if necessary.",
+              "zh": "有需要的話，你可以改變讀書計畫。",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 8,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0157-S001-EX02",
+              "en": "Only you can decide whether to change your study habits.",
+              "zh": "只有你能決定是否改變自己的讀書習慣。",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S001-C01",
+              "text": "change one's mind",
+              "meaningZh": "改變心意",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S001-C02",
+              "text": "change a plan",
+              "meaningZh": "更改計畫",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S002",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "vi.",
+          "meaningZh": "改變；變化",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S002-EX01",
+              "en": "The colors of these leaves change as the weather gets cooler.",
+              "zh": "天氣變涼時，這些葉子的顏色會改變。",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S002-C01",
+              "text": "change over time",
+              "meaningZh": "隨時間改變",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S002-C02",
+              "text": "change rapidly",
+              "meaningZh": "快速改變",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S003",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "n.",
+          "meaningZh": "改變；變化",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S003-EX01",
+              "en": "A small change in your daily habits can make life easier.",
+              "zh": "日常習慣的小改變可以讓生活更輕鬆。",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S003-C01",
+              "text": "make a change",
+              "meaningZh": "做出改變",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S003-C02",
+              "text": "a change in sth",
+              "meaningZh": "某事的變化",
+              "type": "noun-prep",
+              "particle": "in"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "both"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S004",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "n.",
+          "meaningZh": "找回的零錢；找零",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S004-EX01",
+              "en": "The cashier gave me my change and smiled at me.",
+              "zh": "收銀員把找零給我，並對我微笑。",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S004-C01",
+              "text": "keep the change",
+              "meaningZh": "不用找零",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S004-C02",
+              "text": "give sb change",
+              "meaningZh": "給某人找零",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "uncountable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S005",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "n.",
+          "meaningZh": "零錢；硬幣",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S005-EX01",
+              "en": "Do you have any change for the ticket machine?",
+              "zh": "你有零錢可以用在售票機上嗎？",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S005-C01",
+              "text": "loose change",
+              "meaningZh": "零錢",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S005-C02",
+              "text": "small change",
+              "meaningZh": "小額零錢",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "uncountable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S006",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "v.",
+          "meaningZh": "更換；換穿(衣物)",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S006-EX01",
+              "en": "She changed into clean clothes after the long bike ride.",
+              "zh": "騎完長途腳踏車後，她換上了乾淨衣服。",
+              "target": {
+                "text": "changed",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S006-C01",
+              "text": "change clothes",
+              "meaningZh": "換衣服",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S006-C02",
+              "text": "change into sth",
+              "meaningZh": "換穿某物",
+              "type": "verb-prep",
+              "particle": "into"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "both"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0157-S007",
+          "formId": "CEEC108-L1-0157-F01",
+          "pos": "vt.",
+          "meaningZh": "兌換(貨幣)；換開(鈔票)",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0157-S007-EX01",
+              "en": "Can you change this ten-dollar bill into two five-dollar bills?",
+              "zh": "你能把這張十元鈔票換成兩張五元鈔票嗎？",
+              "target": {
+                "text": "change",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0157-S007-C01",
+              "text": "change money",
+              "meaningZh": "兌換貨幣",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0157-S007-C02",
+              "text": "change sth into sth",
+              "meaningZh": "將某物換成某物",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "changeable",
+          "pos": "adj.",
+          "meaningZh": "易變的",
+          "relation": "adj-form"
+        },
+        {
+          "word": "unchanged",
+          "pos": "adj.",
+          "meaningZh": "未改變的",
+          "relation": "adj-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "exchange",
+          "kind": "near-synonym",
+          "meaningZh": "交換",
+          "distinctionZh": "change可指改變或更換；exchange強調兩方互換。",
+          "officialEntryId": "CEEC108-L3-0296"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0492",
+      "officialHeadword": "light",
+      "officialPos": "n./adj./v./adv.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0492-F01",
+          "text": "light",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/laɪt/",
+              "kk": "[laɪt]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "inflections": {
+            "past": [
+              "lit",
+              "lighted"
+            ],
+            "pastParticiple": [
+              "lit",
+              "lighted"
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0492-S001",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "n.",
+          "meaningZh": "光；光線",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S001-EX01",
+              "en": "There was enough light for us to read.",
+              "zh": "光線足夠讓我們閱讀。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 8,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0492-S001-EX02",
+              "en": "The morning light came through the windows into my room.",
+              "zh": "晨光透過窗戶照進我的房間。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S001-C01",
+              "text": "natural light",
+              "meaningZh": "自然光",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S001-C02",
+              "text": "in the light",
+              "meaningZh": "在光線下",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "uncountable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S002",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "adj.",
+          "meaningZh": "輕的；重量小的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S002-EX01",
+              "en": "This bag is light enough for a child to carry.",
+              "zh": "這個袋子很輕，小孩也提得動。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S002-C01",
+              "text": "a light bag",
+              "meaningZh": "輕便的袋子",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S002-C02",
+              "text": "light enough to V",
+              "meaningZh": "輕到足以做某事",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "both"
+          },
+          "antonyms": [
+            {
+              "word": "heavy",
+              "pos": "adj.",
+              "meaningZh": "重的",
+              "officialEntryId": "CEEC108-L1-0390"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S003",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "n.",
+          "meaningZh": "燈；光源",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S003-EX01",
+              "en": "Please turn off the light before you leave the room.",
+              "zh": "離開房間之前，請把燈關掉。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S003-C01",
+              "text": "turn on the light",
+              "meaningZh": "開燈",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S003-C02",
+              "text": "turn off the light",
+              "meaningZh": "關燈",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S003-C03",
+              "text": "traffic light",
+              "meaningZh": "交通號誌",
+              "type": "noun-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S004",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "adj.",
+          "meaningZh": "明亮的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S004-EX01",
+              "en": "Our classroom stays light even on a cloudy winter day.",
+              "zh": "即使在陰天的冬日，我們的教室仍然很明亮。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S004-C01",
+              "text": "a light room",
+              "meaningZh": "明亮的房間",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S004-C02",
+              "text": "light and airy",
+              "meaningZh": "明亮通風的",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "both"
+          },
+          "antonyms": [
+            {
+              "word": "dark",
+              "pos": "adj.",
+              "meaningZh": "昏暗的",
+              "officialEntryId": "CEEC108-L1-0211"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S005",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "adj.",
+          "meaningZh": "淺色的；淡色的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S005-EX01",
+              "en": "My sister wore a light blue dress to the party.",
+              "zh": "我姊姊穿著淺藍色洋裝參加派對。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S005-C01",
+              "text": "light blue",
+              "meaningZh": "淺藍色的",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S005-C02",
+              "text": "light colors",
+              "meaningZh": "淺色",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "both"
+          },
+          "antonyms": [
+            {
+              "word": "dark",
+              "pos": "adj.",
+              "meaningZh": "深色的",
+              "officialEntryId": "CEEC108-L1-0211"
+            }
+          ]
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S006",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "adj.",
+          "meaningZh": "少量的；不重的；程度輕微的",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S006-EX01",
+              "en": "We had a light meal before going for a walk.",
+              "zh": "我們散步前吃了一頓簡單的餐點。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S006-C01",
+              "text": "a light meal",
+              "meaningZh": "份量不多的一餐",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S006-C02",
+              "text": "light rain",
+              "meaningZh": "小雨",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S006-C03",
+              "text": "light exercise",
+              "meaningZh": "輕度運動",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "adjectivePosition": "both"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S007",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "vt.",
+          "meaningZh": "點燃；點亮",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S007-EX01",
+              "en": "We lit the candles when the room suddenly became dark.",
+              "zh": "房間突然變暗時，我們點燃了蠟燭。",
+              "target": {
+                "text": "lit",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S007-C01",
+              "text": "light a candle",
+              "meaningZh": "點燃蠟燭",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S007-C02",
+              "text": "light a fire",
+              "meaningZh": "生火；點火",
+              "type": "verb-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S008",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "vt.",
+          "meaningZh": "照亮",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S008-EX01",
+              "en": "Small lamps lit the path all the way to our house.",
+              "zh": "小燈照亮了通往我們家的一整條小路。",
+              "target": {
+                "text": "lit",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S008-C01",
+              "text": "light the way",
+              "meaningZh": "照亮道路",
+              "type": "verb-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S008-C02",
+              "text": "light up a room",
+              "meaningZh": "照亮房間",
+              "type": "phrasal-verb",
+              "particle": "up"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "transitivity": "transitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0492-S009",
+          "formId": "CEEC108-L1-0492-F01",
+          "pos": "adv.",
+          "meaningZh": "輕裝地；少帶行李地",
+          "cefr": "B2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0492-S009-EX01",
+              "en": "We decided to travel light on our three-day school trip.",
+              "zh": "我們決定在三天的校外旅行中輕裝出行。",
+              "target": {
+                "text": "light",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0492-S009-C01",
+              "text": "travel light",
+              "meaningZh": "輕裝旅行",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0492-S009-C02",
+              "text": "pack light",
+              "meaningZh": "少帶行李",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed"
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "lighten",
+          "pos": "v.",
+          "meaningZh": "使變輕；使變亮",
+          "relation": "verb-form",
+          "officialEntryId": "CEEC108-L6-0507"
+        },
+        {
+          "word": "lighting",
+          "pos": "n.",
+          "meaningZh": "照明",
+          "relation": "noun-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "right",
+          "kind": "look-alike",
+          "meaningZh": "正確的；右邊",
+          "distinctionZh": "light與right並非同音字，須區分/l/與/r/的發音。",
+          "officialEntryId": "CEEC108-L1-0716"
+        }
+      ]
+    },
+    {
+      "entryId": "CEEC108-L1-0819",
+      "officialHeadword": "spring",
+      "officialPos": "n./v.",
+      "level": 1,
+      "forms": [
+        {
+          "formId": "CEEC108-L1-0819-F01",
+          "text": "spring",
+          "formType": "headword",
+          "pronunciations": [
+            {
+              "ipa": "/sprɪŋ/",
+              "kk": "[sprɪŋ]",
+              "variety": "US"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 0,
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "inflections": {
+            "past": [
+              "sprang",
+              "sprung"
+            ],
+            "pastParticiple": [
+              "sprung"
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "senseId": "CEEC108-L1-0819-S001",
+          "formId": "CEEC108-L1-0819-F01",
+          "pos": "n.",
+          "meaningZh": "春天",
+          "cefr": "A2",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0819-S001-EX01",
+              "en": "Flowers begin to bloom in spring near our school.",
+              "zh": "我們學校附近的花朵在春天開始綻放。",
+              "target": {
+                "text": "spring",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0819-S001-C01",
+              "text": "in spring",
+              "meaningZh": "在春天",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0819-S001-C02",
+              "text": "early spring",
+              "meaningZh": "初春",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+            "revision": 1,
+            "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": false,
+          "grammar": {
+            "countability": "both"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0819-S002",
+          "formId": "CEEC108-L1-0819-F01",
+          "pos": "n.",
+          "meaningZh": "彈簧",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0819-S002-EX01",
+              "en": "The small spring inside my favorite pen was broken.",
+              "zh": "我最喜歡的筆裡的小彈簧壞了。",
+              "target": {
+                "text": "spring",
+                "occurrence": 1
+              },
+              "wordCount": 9,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0819-S002-C01",
+              "text": "a metal spring",
+              "meaningZh": "金屬彈簧",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0819-S002-C02",
+              "text": "a broken spring",
+              "meaningZh": "壞掉的彈簧",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 2,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0819-S003",
+          "formId": "CEEC108-L1-0819-F01",
+          "pos": "n.",
+          "meaningZh": "泉；泉水",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0819-S003-EX01",
+              "en": "Fresh water flows from a spring near the mountain path.",
+              "zh": "清澈的水從山徑附近的一處泉眼流出。",
+              "target": {
+                "text": "spring",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0819-S003-C01",
+              "text": "hot spring",
+              "meaningZh": "溫泉",
+              "type": "adj-noun"
+            },
+            {
+              "collocationId": "CEEC108-L1-0819-S003-C02",
+              "text": "natural spring",
+              "meaningZh": "天然泉水",
+              "type": "adj-noun"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "countability": "countable"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0819-S004",
+          "formId": "CEEC108-L1-0819-F01",
+          "pos": "vi.",
+          "meaningZh": "跳起；突然躍起",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0819-S004-EX01",
+              "en": "The cat sprang onto the table when it heard us.",
+              "zh": "那隻貓聽見我們的聲音時，突然跳上桌子。",
+              "target": {
+                "text": "sprang",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0819-S004-C01",
+              "text": "spring to one's feet",
+              "meaningZh": "突然站起",
+              "type": "fixed-phrase"
+            },
+            {
+              "collocationId": "CEEC108-L1-0819-S004-C02",
+              "text": "spring out of bed",
+              "meaningZh": "從床上跳起",
+              "type": "pattern"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "aiReviewedBy": "ChatGPT",
+            "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+            "revision": 1,
+            "changeNote": "熟字僻義分類複核：保留",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-13T00:57:11+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        },
+        {
+          "senseId": "CEEC108-L1-0819-S005",
+          "formId": "CEEC108-L1-0819-F01",
+          "pos": "vi.",
+          "meaningZh": "突然出現；迅速興起",
+          "cefr": "B1",
+          "examples": [
+            {
+              "exampleId": "CEEC108-L1-0819-S005-EX01",
+              "en": "New shops sprang up near the station after it opened.",
+              "zh": "車站啟用後，附近迅速開了許多新店。",
+              "target": {
+                "text": "sprang",
+                "occurrence": 1
+              },
+              "wordCount": 10,
+              "source": "original-draft"
+            },
+            {
+              "exampleId": "CEEC108-L1-0819-S005-EX02",
+              "en": "Flowers sprang up in the garden after a week of rain.",
+              "zh": "下了一週雨後，花園裡突然長出了花朵。",
+              "target": {
+                "text": "sprang",
+                "occurrence": 1
+              },
+              "wordCount": 11,
+              "source": "original-draft"
+            }
+          ],
+          "collocations": [
+            {
+              "collocationId": "CEEC108-L1-0819-S005-C01",
+              "text": "spring up",
+              "meaningZh": "突然出現；迅速興起",
+              "type": "phrasal-verb",
+              "particle": "up"
+            },
+            {
+              "collocationId": "CEEC108-L1-0819-S005-C02",
+              "text": "spring into existence",
+              "meaningZh": "突然形成；迅速出現",
+              "type": "fixed-phrase"
+            }
+          ],
+          "review": {
+            "status": "approved",
+            "author": "ChatGPT",
+            "revision": 2,
+            "aiReviewedBy": "Claude",
+            "aiReviewedAt": "2026-12-14T15:45:00+08:00",
+            "changeNote": "補第二組搭配詞 spring into existence (ChatGPT 提案；Claude 2026-12-14 複核)。",
+            "approvedBy": "Howard Chang",
+            "approvedAt": "2026-12-14T15:53:52+08:00"
+          },
+          "isRareSense": true,
+          "rareSenseStatus": "confirmed",
+          "grammar": {
+            "transitivity": "intransitive"
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "aiReviewedBy": "ChatGPT",
+        "aiReviewedAt": "2026-12-12T23:21:09+08:00",
+        "revision": 1,
+        "changeNote": "試行稿正式化：補齊詞形、音標、文法、搭配詞並審查例句。",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-13T00:57:11+08:00"
+      },
+      "contentStatus": "in-review",
+      "derivatives": [
+        {
+          "word": "springtime",
+          "pos": "n.",
+          "meaningZh": "春季",
+          "relation": "noun-form"
+        }
+      ],
+      "confusables": [
+        {
+          "word": "string",
+          "kind": "look-alike",
+          "meaningZh": "細繩",
+          "distinctionZh": "spring可指春天或彈簧；string指細繩，拼字與發音不同。",
+          "officialEntryId": "CEEC108-L1-0834"
+        }
+      ]
+    }
+  ],
+  "supersedes": [
+    "B-L1-000-R01"
+  ]
+}

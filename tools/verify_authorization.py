@@ -20,6 +20,8 @@
   再把解析、revision、source 還原後比對 (修訂鏈：原始檔 → 40 題修訂 → 教材修訂 dependsOn → 誘答解析 → 整題修訂)。
 - --question-revisions：Howard 核定的整題修訂紀錄 (question-revision-record)。目前題目雜湊＝紀錄 after，還原為 before 後再比對。
   可重複指定，依時間先後列出；還原時由最後一份開始。紀錄若附 patchFile 及逐欄 edits，另核對只改了 edits 列出的誘答欄位及 revision/source/changeNote。
+- --later-depends-on-updates：整條修訂鏈之後 (Pilot 題目定稿後) 才發生的教材修訂紀錄 (content-remediation-record 或 content-revision-record)，
+  可重複，依時間先後。只允許 authoredDependsOnUpdates 列出的 dependsOn 修訂號改變；比對前先還原為最早的 revisionFrom，再走既有修訂鏈。
 - --approval-record：Howard 的 Authored 題正式核准紀錄 (teacher-question-approval-record)。核對題庫中 approved 的題目＝紀錄列出的題目、
   皆由核准者以工具寫入，再去除核准欄位後走上述修訂鏈比對。
 本工具只讀取，不修改任何檔案。
@@ -76,6 +78,7 @@ def main():
     ap.add_argument('--content-revisions', help='Howard 同意的教材修訂紀錄 JSON (content-revision-record)')
     ap.add_argument('--rationale-revisions', help='誘答解析修訂紀錄 JSON (rationale-revision-record)')
     ap.add_argument('--question-revisions', action='append', default=[], help='Howard 核定的整題修訂紀錄 JSON (question-revision-record)，可重複，依時間先後')
+    ap.add_argument('--later-depends-on-updates', action='append', default=[], help='修訂鏈之後的教材修訂紀錄 JSON (只同步題目 dependsOn 修訂號)，可重複，依時間先後')
     ap.add_argument('--approval-record', help='Howard 的 Authored 題正式核准紀錄 JSON (teacher-question-approval-record)')
     a = ap.parse_args()
     rec = L.load_json(a.record)
@@ -163,7 +166,29 @@ def main():
         if b != t:
             errs.append(f'{qid}：修訂後有 edits 以外的欄位改變')
 
+    late = {}
+    for path in a.later_depends_on_updates:
+        lr = L.load_json(path)
+        if lr.get('documentType') not in ('content-remediation-record', 'content-revision-record') or lr.get('decidedBy') not in L.APPROVERS:
+            sys.exit(f'{path}：教材修訂紀錄格式不符或不是 Howard 的決定。')
+        for u in lr.get('authoredDependsOnUpdates') or []:
+            k = (u['questionId'], u['dependsOnId'])
+            late[k] = (late[k][0] if k in late else u['revisionFrom'], u['revisionTo'])
+
+    def undo_late_deps(q):
+        if not late:
+            return q
+        q = copy.deepcopy(q)
+        for dep in q.get('dependsOn') or []:
+            k = (q['questionId'], dep['id'])
+            if k in late:
+                if dep['revision'] != late[k][1]:
+                    errs.append(f'{q["questionId"]} {dep["id"]}：dependsOn 修訂號與教材修訂紀錄的 revisionTo 不符')
+                dep['revision'] = late[k][0]
+        return q
+
     def undo_question(q):
+        q = undo_late_deps(q)
         for qrev in reversed(qrevs):
             c = qrev.get(q['questionId'])
             if not c:
