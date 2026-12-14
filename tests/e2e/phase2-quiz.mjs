@@ -268,6 +268,19 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
       }
       await p.waitForTimeout(400);
       }
+      // v0.11.0：Level 1 詞條增加後隨機抽樣不一定抽到兩題；未抽到的題目改以學習計畫指定字義出題，同樣實際輸入 sprung 作答
+      for (const qid of SPRING.filter(id => !(id in res))) {
+        const sid = qid.replace(/^Q-/, '').replace(/-CTD01$/, '');
+        await p.goto(base + '#/'); await p.waitForTimeout(200);
+        await p.evaluate(async s => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: [s], size: 1, types: ['cloze-typing'], label: 'e2e spring' }), sid);
+        await p.waitForSelector('.qz-card', { timeout: 15000 });
+        const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { cur: d.cur, qid: d.questions[d.cur].questionId } : null; });
+        if (!st || st.qid !== qid) { res[qid] = 'plan:' + (st && st.qid); continue; }
+        await p.fill('#qz-input', 'sprung');
+        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+        res[qid] = await p.evaluate(async i => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); const a = d.answers[i]; return a && a.result ? a.result.correct : null; }, st.cur);
+        await p.click('[data-qz="next"]'); await p.waitForTimeout(400);
+      }
       ok('[full] spring 例句填空輸入 sprung 判定正確', SPRING.every(id => res[id] === true), JSON.stringify(res));
       await p.waitForTimeout(400);
     }
