@@ -12,7 +12,7 @@
   - 字義原為 draft、詞條及詞形原為 pending，Claude 複核後改為 ai-reviewed 再核准 (只改審查狀態)；原檔 quizEnabled 欄位依匯入指南移除 (17 筆，即 ChatGPT 標示的 17 筆低頻或特殊用法)。
 - 17 筆低頻或特殊用法：16 筆修訂說明後保留教材並列為暫不出題提案 (weekend S002、where S003、why S002、without S002、true S002/S003、whenever S002、zipper S002、universal S002、whatsoever S002、yacht S002、tropic S002、underneath S003/S004、velvet S002、wharf S002)；underway S001 為唯一字義、常見於新聞，改寫說明後正常使用。
 - 官方詞性缺口：when pron.、where pron. 依辭典補代名詞字義 (列暫不出題提案)；unique n. 不杜撰字義，只加學生可讀用法說明，記錄於 `content_revision_record_r10.json` 的 officialPosGaps (pending-howard)，已納入全字庫追蹤清單 `content/review/official_pos_gap_index.json` (正式例外 8、待確認 1)。
-- 暫緩：教材 0 筆。暫不出題提案 21 個字義 (`assessment_holds.json`：上述 16 筆，加 when S003、where S004、verbal S002、vice S002、virgin S001)，保留完整教材；Howard 確認後改為 decided 並併入 `content/review/assessment_holds_index.json` (目前 119)。
+- 暫緩：教材 0 筆。暫不出題提案 21 個字義 (`assessment_holds.json`：上述 16 筆，加 when S003、where S004、verbal S002、vice S002、virgin S001)，保留完整教材；Howard 確認後改為 decided 並併入 `content/review/assessment_holds_index.json` (目前 115，確認後 136)。
 - 音標後續複核：多音節詞形列於 `pronunciation_followup.json`，不阻擋部署。
 - 題庫：本輪未新增 Authored 題 (第十輪 Authored 由 ChatGPT 負責)；Derived 候選題依既有規則重建，授權範圍不變。
 - 驗證警告 8 筆 (same-meaning-no-group：visit、wait、welcome、travel、trust、wash、tremble、upgrade 不同詞性字義中文相同)，因詞性不同維持分開，同前幾輪 (全庫既有 94 組相同情形)。
