@@ -1,6 +1,6 @@
 {
  "format": "vocab6000-lab/round9-authored-validation",
- "basedOn": "main 82f8be5 (v0.15.2)",
+ "basedOn": "main 82f8be5 (v0.15.2) 匯入；之後 merge main f099858 (v0.15.3，第八輪 #23) 並重建",
  "validatedAt": "2026-12-14",
  "validator": "Claude",
  "overall": "通過",
@@ -87,8 +87,8 @@
    "correctAnswerChanged": 0
   },
   "比對對象": {
-   "mainQuestions": 7619,
-   "round8Pending": "PR #23 head 09bdec1 (965 題)"
+   "mainQuestions": 8584,
+   "note": "merge 後以 main f099858 (含第七、八輪正式題庫) 重跑：questionId／dedupeGroup／題幹衝突 0；跨題洩答只剩 1 對一般字 (school/students)"
   },
   "跨輪/跨題洩答": "見 dedupe_and_protection.json",
   "暫不出題字義": "14 個，目標題 0、誘答 0；暫緩總表 136 不變",
@@ -111,14 +111,14 @@
    "✓ 部署產物 /home/user/highschoolvocab6000/_site：v0.15.4 build f56d8fbb75be，228 個檔案 23.74 MB；題目 8822 (Authored 8818、Derived 4)"
   ],
   "學生端": {
-   "before": {
+   "before (main f099858)": {
     "approvedSenses": 10188,
-    "authored": 7587,
+    "authored": 8552,
     "derived": 4
    },
    "after": {
     "approvedSenses": 10189,
-    "authored": 8818,
+    "authored": 9783,
     "derived": 4
    },
    "derivedCandidates": {
@@ -127,8 +127,8 @@
    }
   },
   "既有學生端題目 (依 defaults 還原逐題比對)": {
-   "old": 7587,
-   "new": 8818,
+   "old": 8552,
+   "new": 9783,
    "existingChanged": 0,
    "existingMissing": 0,
    "added": 1231,
@@ -136,6 +136,16 @@
    "sample": []
   },
   "學習紀錄": "不改程式、IndexedDB/localStorage 結構及備份格式；既有題目 ID、dedupeGroup 及內容不變，學習紀錄與 FSRS 排程直接沿用",
-  "瀏覽器 E2E": "見 PR 說明 (phase2-quiz、phase3、scenarios、isolation、retired-sense、stumble 及部署專項)"
+  "瀏覽器 E2E": "見 PR 說明 (phase2-quiz、phase3、scenarios、isolation、retired-sense、stumble 及部署專項)",
+  "CI 等同檢查 (merge main 後)": [
+   "✓ data/ 與 content/ 一致：官方 6012 詞條、可學習 6012 詞條、核准字義 10189",
+   "✓ content/derived 與已核准教材一致 (142 個檔案、58802 題)",
+   "✓ sw.js 離線清單與目前檔案一致：v0.15.4 build 68d61dcc6f02，核心 118 個檔案(3.66 MB)，分級檔案 108 個(20.99 MB)",
+   "通過：介面沒有「你」「您」；署名與 Author 正確。",
+   "✓ 隔離檢查通過：93 個檔案，無全域清除、快取及 Service Worker 清理皆限定本站",
+   "# pass 6",
+   "# fail 0",
+   "✓ 部署產物 /home/user/highschoolvocab6000/_site：v0.15.4 build 68d61dcc6f02，228 個檔案 24.69 MB；題目 9787 (Authored 9783、Derived 4)"
+  ]
  }
 }
