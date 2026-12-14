@@ -1,0 +1,2797 @@
+{
+  "format": "vocab6000-lab/authored-review-corrections",
+  "round": "Phase 4 第五輪 Authored (QB-L1-005～QB-L6-005)",
+  "basedOn": "第一階段 main 77fa069 (v0.14.0)；第二階段 main 5a63232 (v0.14.2)",
+  "reviewedBy": "Claude",
+  "generatedAt": "2026-12-14",
+  "conventions": [
+    "revision+1、source 改 revised、review.changeNote 加「Claude 複核修訂：…」，author 維持 ChatGPT、status 維持 pending。",
+    "題幹改寫者移除 exampleId 及對應 dependsOn (stem)；同詞條誘答加 senseId/formId 及 dependsOn (distractor)。",
+    "不改 questionId、dedupeGroup、正解字義及正解選項文字；不使用 22 個暫不出題字義。",
+    "修訂題的三則誘答解析及詳解由 Claude 一併重寫，不列入解析退回清單。"
+  ],
+  "summary": {
+    "questionsReviewed": 1028,
+    "rationalesReviewed": 3084,
+    "revised": 61,
+    "passed": 967,
+    "held": 0,
+    "rationaleReturnRequired": 823,
+    "rationaleRewriteSuggestedPR": 69,
+    "rationaleRewriteSuggestedGM": 49,
+    "stemsRewritten": 13,
+    "distractorsReplaced": 76,
+    "optionsCapitalized": 1,
+    "rationalesRewritten": 178,
+    "translationsRewritten": 13,
+    "explanationsRewritten": 58,
+    "exampleIdRemoved": 1,
+    "sameEntryDistractorsLinked": 4
+  },
+  "records": [
+    {
+      "questionId": "Q-CEEC108-L1-0423-S004-PY01",
+      "level": 1,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "272478ae2526aa9f6cc251d4a38fbb9d9c1a12a52125184fbcccee3801a64ee8",
+      "newSha256": "7becb2a9679f47b499b30f2acb1dbace9992c3713c899389b9fed96da9274f75",
+      "changes": {
+        "explanation": {
+          "from": "後面直接接is並與你的包包對照，所以mine在這裡表示「我的東西(所有格代名詞)」。",
+          "to": "mine是所有格代名詞，等於my bag；它單獨當主詞，和前半句的your bag對照，所以表示「我的東西(所有格代名詞)」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "「後面直接接is並與你的包包對照」不符合「我(受格)」所指的動作對象。",
+            "to": "我(受格)是me，用在動詞或介系詞後面；本句mine當主詞，後面直接接is。"
+          },
+          "C.rationaleZh": {
+            "from": "「我自己」著重指人，這裡的線索是「後面直接接is並與你的包包對照」。",
+            "to": "我自己是myself，用來強調或當反身受詞；本句是拿我的包包和你的包包對照。"
+          },
+          "D.text": {
+            "from": "我的",
+            "to": "我的(所有格限定詞)"
+          },
+          "D.rationaleZh": {
+            "from": "選「我的」會把語境理解成後面需接名詞，無法解釋「後面直接接is並與你的包包對照」。",
+            "to": "my後面一定要接名詞，例如my bag；mine單獨使用，後面直接接is，代替「我的包包」。"
+          },
+          "D.senseId": {
+            "from": null,
+            "to": "CEEC108-L1-0423-S003"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D「我的」與譯文「我的是黑白色的」同字，易誤選；改為「我的(所有格限定詞)」並連結 S003，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0430-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "53cf7a128e3f819288471545132d6c6f51efd9bffd57a39455f4e446181540a7",
+      "newSha256": "80a04b9ada4602f9ef67e0c7600cd0214fdf283bc9ea21d6c3221ab81a128ee4",
+      "changes": {
+        "explanation": {
+          "from": "線索是「窗戶上有隻六隻腳的小動物」。insect在此表示「昆蟲」。",
+          "to": "六隻腳是昆蟲的特徵，所以選insect，意思是「昆蟲」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "feather",
+            "to": "spider"
+          },
+          "A.rationaleZh": {
+            "from": "若選feather，意思會變成「羽毛」，和「窗戶上有隻六隻腳的小動物」不合。",
+            "to": "spider蜘蛛有八隻腳，不是六隻腳。"
+          },
+          "B.text": {
+            "from": "branch",
+            "to": "worm"
+          },
+          "B.rationaleZh": {
+            "from": "從「窗戶上有隻六隻腳的小動物」可排除表示「樹枝」的branch。",
+            "to": "worm是蠕蟲，例如蚯蚓，沒有腳。"
+          },
+          "D.text": {
+            "from": "button",
+            "to": "bird"
+          },
+          "D.rationaleZh": {
+            "from": "button指「鈕扣」，無法說明「窗戶上有隻六隻腳的小動物」。",
+            "to": "bird鳥只有兩隻腳，不符合六隻腳的描述。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 feather/branch/button 皆非生物，不需理解 insect 即可作答；改為腳數不同的動物 spider/worm/bird。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0433-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "39228d56282c341da861e5caf35d09bb75623f3dadd961ceae7f66e184a7600c",
+      "newSha256": "49c8d1b5f2add37eee3d1d6d9c6aadb2e91c6d2771fe2aaa10d05474a2b4c061",
+      "changes": {
+        "explanation": {
+          "from": "線索是「詢問對學吉他的意願」。interested在此表示「感興趣的」。",
+          "to": "詢問對方想不想多了解吉他社，be interested in表示「對…感興趣」，所以選interested，意思是「感興趣的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "absent",
+            "to": "interesting"
+          },
+          "A.rationaleZh": {
+            "from": "從「詢問對學吉他的意願」可排除表示「缺席的」的absent。",
+            "to": "interesting描述事物本身「有趣的」；人對某事感興趣要用interested。"
+          },
+          "B.text": {
+            "from": "crowded",
+            "to": "afraid"
+          },
+          "B.rationaleZh": {
+            "from": "crowded指「擁擠的」，無法說明「詢問對學吉他的意願」。",
+            "to": "afraid表示害怕，後面接of，不接in。"
+          },
+          "C.text": {
+            "from": "broken",
+            "to": "tired"
+          },
+          "C.rationaleZh": {
+            "from": "若選broken，意思會變成「破損的」，和「詢問對學吉他的意願」不合。",
+            "to": "tired表示疲倦或厭倦，厭倦某事要說tired of，不接in。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 absent/crowded/broken 與語境無關；改為能檢驗 interested in 用法的 interesting/afraid/tired。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0433-S001-PR02",
+      "level": 1,
+      "questionType": "preposition",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "af04875871f3446ec16790573def508aa6ebf88cdcaae4ed2701bc7574dcde8f",
+      "newSha256": "3b6cdaefee5f134cafbc52a3209657d5c4703946f3309b9cbd445d2ef813c775",
+      "changes": {
+        "explanation": {
+          "from": "「interested in learning」表示有興趣學習。想學的活動要用動名詞是判斷這個搭配的關鍵。",
+          "to": "interested in後面接名詞或動名詞，表示對某事感興趣；本句in後面接learning to draw animals。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "at常表示時間點或動作的目標。這裡要表達想學的活動要用動名詞，interested in learning才符合句意。",
+            "to": "at常接在good、bad後面表示擅長與否；interested表示感興趣時固定接in。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 B 解析及詳解以「動名詞」為判斷關鍵，推論錯誤 (任何介系詞後都接動名詞)；重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0442-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "0a6f2b8017b471d261097d0d2efe7dfd81f3fc0f30b6f21b4783cccda46084c6",
+      "newSha256": "19852b5e103347d10d951afd3ee1eabcbcecca66cdd334212a9236025efa5b0f",
+      "changes": {
+        "questionText": {
+          "from": "He wore blue _____ made of thick denim and a white shirt.",
+          "to": "He wore long blue _____ made of thick denim and a white shirt."
+        },
+        "translation": {
+          "from": "他穿著厚丹寧布做的藍色牛仔褲和白襯衫。",
+          "to": "他穿著厚丹寧布做的藍色長牛仔褲和白襯衫。"
+        },
+        "explanation": {
+          "from": "線索是「以丹寧布製成的長褲」。jeans在此表示「牛仔褲」。",
+          "to": "又長、用厚丹寧布做成的藍色衣物是牛仔褲，所以選jeans，意思是「牛仔褲」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「以丹寧布製成的長褲」可排除表示「短褲」的shorts。",
+            "to": "shorts是短褲，與long(長的)互相矛盾。"
+          },
+          "B.rationaleZh": {
+            "from": "若選socks，意思會變成「襪子」，和「以丹寧布製成的長褲」不合。",
+            "to": "socks是襪子，不會用厚丹寧布做成長的下身衣物。"
+          },
+          "D.rationaleZh": {
+            "from": "gloves指「手套」，無法說明「以丹寧布製成的長褲」。",
+            "to": "gloves是手套，戴在手上，不是用丹寧布做的長褲。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "shorts 也可用丹寧布製成，答案不唯一；題幹加上 long。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0459-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f6003b493166d23f5d6c3e05c578723cf078a888cbe3f6f85f16ee34d7e36d85",
+      "newSha256": "35f773e5285255557d2877d01701dd336b47dfd85086fc24ef0e1d55771cb2a0",
+      "changes": {
+        "explanation": {
+          "from": "線索是「能拉著線放上天空的玩具」。kite在此表示「風箏」。",
+          "to": "在公園裡用長線放上天空的彩色物品是風箏，所以選kite，意思是「風箏」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "flag",
+            "to": "swing"
+          },
+          "A.rationaleZh": {
+            "from": "若選flag，意思會變成「旗幟」，和「能拉著線放上天空的玩具」不合。",
+            "to": "swing是鞦韆，是讓人坐著盪的，不能用線放上天空。"
+          },
+          "B.rationaleZh": {
+            "from": "boat指「小船」，無法說明「能拉著線放上天空的玩具」。",
+            "to": "boat是小船，在水上航行，不會用長線放到空中。"
+          },
+          "C.rationaleZh": {
+            "from": "從「能拉著線放上天空的玩具」可排除表示「輪子」的wheel。",
+            "to": "wheel是輪子，無法靠一條長線飛上天。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "fly a flag 為固定搭配 (升旗、掛旗)，flag 可辯；改為 swing。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0469-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "6cd559323e81d76fee006df0159e64e939f869350f3f66a298c28bff5ed653c0",
+      "newSha256": "fcfaf2a55c243f3dd0299d1e1a67ec805fc7ada60ef2f5be4ccc8519d1f082cd",
+      "changes": {
+        "explanation": {
+          "from": "線索是「等候的學生人數很多」。large在此表示「大的；大量的」。",
+          "to": "人多到擠滿大廳，沒有空間再容納其他學生，表示這個團體很大，所以選large，意思是「大的；大量的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "small指「小的」，無法說明「等候的學生人數很多」。",
+            "to": "small是小的，小團體不會擠滿大廳、讓其他學生進不去。"
+          },
+          "B.text": {
+            "from": "tiny",
+            "to": "missing"
+          },
+          "B.rationaleZh": {
+            "from": "若選tiny，意思會變成「極少的」，和「等候的學生人數很多」不合。",
+            "to": "missing是失蹤的，失蹤的團體不可能出現在大廳裡。"
+          },
+          "C.rationaleZh": {
+            "from": "從「等候的學生人數很多」可排除表示「私人的」的private。",
+            "to": "private是私人的，無法說明人多到擠滿大廳。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 small/tiny 近義；tiny 改為 missing。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0475-S001-CC01",
+      "level": 1,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "3cb232ff3b3a204dadb469097349f18aa1ec07bddb19d86fe0ca64d8059e2ecb",
+      "newSha256": "dda168a25299730c4d2b13f1bbe2786d9207879c9022043f4bc8014f6543ff07",
+      "changes": {
+        "explanation": {
+          "from": "線索是「不願花力氣整理房間」。lazy在此表示「懶惰的」。",
+          "to": "too…to表示「太…而不能」；弟弟不起來打掃房間，是因為太懶，所以選lazy，意思是「懶惰的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "proud",
+            "to": "neat"
+          },
+          "A.rationaleZh": {
+            "from": "若選proud，意思會變成「自豪的」，和「不願花力氣整理房間」不合。",
+            "to": "neat是愛整潔的，愛整潔的人會主動打掃，不會懶得整理房間。"
+          },
+          "B.rationaleZh": {
+            "from": "eager指「迫切的」，無法說明「不願花力氣整理房間」。",
+            "to": "eager表示很想做某事；too…to表示「太…而不能」，「太想做而不起來打掃」說不通。"
+          },
+          "C.rationaleZh": {
+            "from": "從「不願花力氣整理房間」可排除表示「準備好的」的ready。",
+            "to": "ready表示準備好；「太準備好而不起來打掃」說不通。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "too proud to 為常見句型 (自尊心強而不肯做)，proud 可辯；改為 neat。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0486-S002-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fbffddd027cd03d2b23f8c5b1d44d9fb1b1605334eac818e401b340347bc744a",
+      "newSha256": "ec219d54c3a5c4148e462d3d6dd43f0ba6c825c8059d978888da09c99d61f5d6",
+      "changes": {
+        "explanation": {
+          "from": "收租且保留所有權指英式用法。本句的let表示「出租(英式)」。",
+          "to": "以收取租金換取一家人居住一年，表示把房子出租；let作此義為英式用法。本句的let表示「出租(英式)」。"
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "詳解「收租且保留所有權指英式用法」推論錯誤 (英式用法與收租無關)；重寫詳解。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0418-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2c09e8998f74624ac5583dab8437f72a3a00141803dfaba5a9206ab84857eec0",
+      "newSha256": "870c53aec9c9fa9d6159ec5759cc290e0ca54f204d07473d4ead564143644d53",
+      "changes": {
+        "questionText": {
+          "from": "In alphabetical order, _____ comes after gum but before gut on this dictionary page.",
+          "to": "The official fired a _____ into the air to start the race."
+        },
+        "translation": {
+          "from": "在這頁字典中，gun按字母順序排在gum之後、gut之前。",
+          "to": "裁判朝空中鳴槍，宣布比賽開始。"
+        },
+        "explanation": {
+          "from": "線索是「前兩個字母為gu，第三個字母按字母順序介於m和t之間」。gun在此表示「槍」。",
+          "to": "fire a gun表示開槍；裁判朝空中鳴槍宣布起跑，所以選gun，意思是「槍」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "gap",
+            "to": "whistle"
+          },
+          "A.rationaleZh": {
+            "from": "gap指「缺口」，無法說明「前兩個字母為gu，第三個字母按字母順序介於m和t之間」。",
+            "to": "whistle哨子是用吹的，不能用fire朝空中發射。"
+          },
+          "C.text": {
+            "from": "gust",
+            "to": "flag"
+          },
+          "C.rationaleZh": {
+            "from": "從「前兩個字母為gu，第三個字母按字母順序介於m和t之間」可排除表示「陣風」的gust。",
+            "to": "flag旗子是用揮的，不能朝空中發射。"
+          },
+          "D.text": {
+            "from": "guide",
+            "to": "bell"
+          },
+          "D.rationaleZh": {
+            "from": "若選guide，意思會變成「指南」，和「前兩個字母為gu，第三個字母按字母順序介於m和t之間」不合。",
+            "to": "bell鈴是用敲或搖的，不能朝空中發射。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "原題以字母排序作答 (gum<gun<gust<gut，gust 也介於其間，答案不唯一)，且不測字義；改寫為起跑鳴槍情境。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0419-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "51e39533a1b56fab7530d3898a53c541be3f51baf258c61206be7fdb6c18a8e1",
+      "newSha256": "8f7b2bd41df6179f94e75f059075f3c96cc8728a774de9b4a5d2c482b7cce937",
+      "changes": {
+        "explanation": {
+          "from": "線索是「因雨改在可容納全校的室內集合場地」。gymnasium在此表示「體育館」。",
+          "to": "下雨時全校到室內的籃球場集合，有籃球場的室內場地是體育館，所以選gymnasium，意思是「體育館」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選balcony，意思會變成「陽臺」，和「因雨改在可容納全校的室內集合場地」不合。",
+            "to": "balcony陽臺空間很小，容納不了全校師生，也沒有籃球場。"
+          },
+          "B.text": {
+            "from": "stadium",
+            "to": "playground"
+          },
+          "B.rationaleZh": {
+            "from": "stadium指「露天運動場」，無法說明「因雨改在可容納全校的室內集合場地」。",
+            "to": "playground是戶外的遊樂場或操場，下雨時無法遮雨，也不會說inside。"
+          },
+          "D.rationaleZh": {
+            "from": "從「因雨改在可容納全校的室內集合場地」可排除表示「人行道」的sidewalk。",
+            "to": "sidewalk是人行道，在戶外，裡面不會有籃球場。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "室內 stadium 也可能有籃球場，答案不唯一；stadium 改為 playground。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0421-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "73ccbacdcf6fb353af927a8d13dfd25cd42d39793e41ebb102539679dacc0c01",
+      "newSha256": "fe761abca15142a4545e23844743571ee1ffc079e68b27f87ea5658eb882bb63",
+      "changes": {
+        "explanation": {
+          "from": "線索是「從前門通往後方房間的長廊」。hall在此表示「大廳；走廊」。",
+          "to": "屋內連接前門和後方房間的長形空間是走廊，所以選hall，意思是「大廳；走廊」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「從前門通往後方房間的長廊」可排除表示「屋頂」的roof。",
+            "to": "roof是屋頂，在房子上方，不能連接前門和房間。"
+          },
+          "C.text": {
+            "from": "ceiling",
+            "to": "closet"
+          },
+          "C.rationaleZh": {
+            "from": "若選ceiling，意思會變成「天花板」，和「從前門通往後方房間的長廊」不合。",
+            "to": "closet是壁櫥，用來收納衣物，不會連接前門和後面的房間。"
+          },
+          "D.rationaleZh": {
+            "from": "field指「田地」，無法說明「從前門通往後方房間的長廊」。",
+            "to": "field是田地，在戶外，不是屋內連接房間的通道。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 roof/ceiling 近義；ceiling 改為 closet。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0432-S002-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fc5a659f9b0482330f800a5633d114d381107a30183e27fd00c137cc4228632e",
+      "newSha256": "5bb044c7a95b8f244f9d5410b0f55d8db4239202891bd292b41a9d3a77e9e6e6",
+      "changes": {
+        "questionText": {
+          "from": "The huge river animal has short legs, a wide mouth and a five-letter nickname, _____.",
+          "to": "At the zoo, the _____ opened its huge mouth wide and then sank slowly back into its muddy pool."
+        },
+        "translation": {
+          "from": "這種大型河中動物腿短嘴大，英文簡稱是五個字母的hippo。",
+          "to": "在動物園裡，河馬張大嘴巴，接著慢慢沉回泥水池裡。"
+        },
+        "explanation": {
+          "from": "線索是「河馬的五字母英文簡稱」。hippo在此表示「河馬(口語)」。",
+          "to": "張開巨大的嘴、泡在泥水池裡，是河馬的特徵，所以選hippo，意思是「河馬(口語)」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「河馬的五字母英文簡稱」可排除表示「兔子」的rabbit。",
+            "to": "rabbit兔子嘴巴很小，也不會住在泥水池裡。"
+          },
+          "B.text": {
+            "from": "dolphin",
+            "to": "giraffe"
+          },
+          "B.rationaleZh": {
+            "from": "若選dolphin，意思會變成「海豚」，和「河馬的五字母英文簡稱」不合。",
+            "to": "giraffe長頸鹿生活在陸地上，不會沉進水池裡。"
+          },
+          "D.text": {
+            "from": "turtle",
+            "to": "parrot"
+          },
+          "D.rationaleZh": {
+            "from": "turtle指「烏龜」，無法說明「河馬的五字母英文簡稱」。",
+            "to": "parrot鸚鵡是鳥，有的是鳥喙而不是巨大的嘴，也不會沉入水中。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "原題以「五個字母」數字母作答，只測拼法不測字義；改寫為河馬特徵情境。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0433-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "26536c46edb0165c4f6f658481528068c328552bec514f47a04be8e36827c8f9",
+      "newSha256": "c749ecf98ae65528da1b90841ed50e5a83e7fc9fdcfa05ef31f1bbb33af9fdc6",
+      "changes": {
+        "explanation": {
+          "from": "線索是「數百年前的生活紀錄」。historical在此表示「歷史的；有關歷史的」。",
+          "to": "能告訴我們數百年前人們如何生活的文件是歷史文件，所以選historical，意思是「歷史的；有關歷史的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選future，意思會變成「未來的」，和「數百年前的生活紀錄」不合。",
+            "to": "future是未來的，未來的文件不能說明數百年前的生活。"
+          },
+          "C.rationaleZh": {
+            "from": "從「數百年前的生活紀錄」可排除表示「虛構的」的fictional。",
+            "to": "fictional是虛構的，虛構的文件無法真實告訴我們過去的生活。"
+          },
+          "D.text": {
+            "from": "imaginary",
+            "to": "blank"
+          },
+          "D.rationaleZh": {
+            "from": "imaginary指「想像的」，無法說明「數百年前的生活紀錄」。",
+            "to": "blank是空白的，空白文件上沒有內容，無法說明過去的生活。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 fictional/imaginary 近義；imaginary 改為 blank。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0439-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "425d00ec671231e7c594d40b33ccb85603567042351f1d23561d24cdd821ab4a",
+      "newSha256": "60cb7827d99e521a7ae71ef13550283e9f92be8fb37d5e7db7f268ed628620fd",
+      "changes": {
+        "explanation": {
+          "from": "線索是「得獎後仍不自誇」。humble在此表示「謙虛的」。",
+          "to": "although表示轉折：雖然得了好幾個獎，她仍不自認比別人好，表示態度謙虛，所以選humble，意思是「謙虛的」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "conceited",
+            "to": "famous"
+          },
+          "B.rationaleZh": {
+            "from": "若選conceited，意思會變成「自負的」，和「得獎後仍不自誇」不合。",
+            "to": "famous是有名的，得獎後出名很合理，無法和although形成轉折，也與「從不自認高人一等」無關。"
+          },
+          "C.rationaleZh": {
+            "from": "從「得獎後仍不自誇」可排除表示「傲慢的」的arrogant。",
+            "to": "arrogant是傲慢的，傲慢的人會自認高人一等，與句意相反。"
+          },
+          "D.text": {
+            "from": "boastful",
+            "to": "wealthy"
+          },
+          "D.rationaleZh": {
+            "from": "boastful指「愛吹噓的」，無法說明「得獎後仍不自誇」。",
+            "to": "wealthy是富有的，與是否自誇無關，也無法和although形成轉折。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 conceited/arrogant/boastful 三者同義 (規範 4)；conceited 改 famous、boastful 改 wealthy。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0443-S001-PY01",
+      "level": 2,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "98861308708c2c0192395749996a0bf2cd2f2c37abed3e0ab42a2026cb0fbe58",
+      "newSha256": "24f85137310ab6c0ee916a71cbab146034dda6389a09989a3aaa6b74070e8cc1",
+      "changes": {
+        "explanation": {
+          "from": "安靜無人打擾很適合讀書，所以ideal在這裡表示「理想的」。",
+          "to": "ideal放在place前面修飾，表示安靜不受打擾、最適合讀書的地方，所以ideal在這裡表示「理想的」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "「安靜無人打擾很適合讀書」不符合「想像中的」所指的非真實。",
+            "to": "句中的安靜房間真實存在，是適合讀書的地方，不是只存在於想像中。"
+          },
+          "C.rationaleZh": {
+            "from": "「模範」著重人物，這裡的線索是「安靜無人打擾很適合讀書」。",
+            "to": "模範指值得效法的人或事物，是名詞；本句ideal放在place前面當形容詞。"
+          },
+          "D.text": {
+            "from": "理想",
+            "to": "理想(名詞)"
+          },
+          "D.rationaleZh": {
+            "from": "選「理想」會把語境理解成抽象信念，無法解釋「安靜無人打擾很適合讀書」。",
+            "to": "ideal當名詞指理想或典範；本句ideal放在名詞place前面修飾它，是形容詞。"
+          },
+          "D.senseId": {
+            "from": null,
+            "to": "CEEC108-L2-0443-S002"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D「理想」中文也可作形容詞，與正解難區分；改為「理想(名詞)」並連結 S002，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0455-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "1a517d980feffed406faae5f9ec86bbe908655df037a3e719d517b451517dd76",
+      "newSha256": "b9ebeac14ef804df8f89ebb7865aba72a715d5787410e3ae1c624a2c0a20f896",
+      "changes": {
+        "explanation": {
+          "from": "線索是「肯定考試確實有難度」。indeed在此表示「的確；確實」。",
+          "to": "just as we had expected表示結果和預期一致，indeed用來加強肯定考試「確實很難」，意思是「的確；確實」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "never指「從未」，無法說明「肯定考試確實有難度」。",
+            "to": "never是從未，「正如預期，考試從未難過」與描述這次考試的情況不合。"
+          },
+          "B.text": {
+            "from": "seldom",
+            "to": "surprisingly"
+          },
+          "B.rationaleZh": {
+            "from": "從「肯定考試確實有難度」可排除表示「很少」的seldom。",
+            "to": "surprisingly表示出乎意料地，與just as we had expected(正如預期)矛盾。"
+          },
+          "D.rationaleZh": {
+            "from": "若選outdoors，意思會變成「在戶外」，和「肯定考試確實有難度」不合。",
+            "to": "outdoors是在戶外，用來說明地點，不能修飾difficult。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 never/seldom 近義；seldom 改為 surprisingly (與 as we had expected 矛盾)。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0464-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f85189efb27a969d9e73cf6cbc3f7f18e35ca174c30dce33b60158d78d8238d1",
+      "newSha256": "115a2983e4a7563d70addb31459523647acf25addd17649206a490e8284dfd19",
+      "changes": {
+        "explanation": {
+          "from": "線索是「舉出一次用畫圖解題的具體情況」。instance在此表示「例子；情況」。",
+          "to": "In one instance表示「在一個例子中」，用來舉出學生畫圖解題的具體情況，instance意思是「例子；情況」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "distance指「距離」，無法說明「舉出一次用畫圖解題的具體情況」。",
+            "to": "distance是距離，In one distance說不通，無法引出一個例子。"
+          },
+          "C.text": {
+            "from": "instant",
+            "to": "instinct"
+          },
+          "C.rationaleZh": {
+            "from": "從「舉出一次用畫圖解題的具體情況」可排除表示「瞬間」的instant。",
+            "to": "instinct是本能，In one instinct不是英文說法，也無法引出舉例。"
+          },
+          "D.rationaleZh": {
+            "from": "若選instrument，意思會變成「儀器」，和「舉出一次用畫圖解題的具體情況」不合。",
+            "to": "instrument是儀器或樂器，In one instrument無法說明學生如何解題。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "In one instant (在某一瞬間) 也成立，答案不唯一；instant 改為 instinct。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0465-S003-PY01",
+      "level": 2,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "70c814a1541445306aaa958076d97f4fd02410543b4e358f253de8b9254a1374",
+      "newSha256": "d0f741abd01b052ab45709896addbe6ec3ba96f715dab4a1581aec5859cf1f71",
+      "changes": {
+        "explanation": {
+          "from": "消息一出家屬立刻鬆了一口氣，所以instant在這裡表示「立即的」。",
+          "to": "instant放在relief前面當形容詞，表示消息一宣布，等了一早上的家屬馬上鬆了一口氣，所以instant在這裡表示「立即的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "瞬間",
+            "to": "瞬間(名詞)"
+          },
+          "A.rationaleZh": {
+            "from": "「瞬間」著重名詞，這裡的線索是「消息一出家屬立刻鬆了一口氣」。",
+            "to": "瞬間(名詞)是instant當名詞的用法，如in an instant；本句instant放在relief前面當形容詞。"
+          },
+          "B.rationaleZh": {
+            "from": "選「即食的」會把語境理解成食品，無法解釋「消息一出家屬立刻鬆了一口氣」。",
+            "to": "即食的用來形容食品，如instant noodles；本句修飾的是relief(鬆一口氣)。"
+          },
+          "C.rationaleZh": {
+            "from": "「消息一出家屬立刻鬆了一口氣」不符合「短暫的」所指的持續時間。",
+            "to": "短暫的強調持續時間不長；本句強調消息一出，家屬馬上鬆了一口氣。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A「瞬間」中文也可當副詞 (瞬間鬆一口氣)，與正解難區分；改為「瞬間(名詞)」，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0466-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2f2d9a6333343cea645f480fc5e8b9d220e7905b4054d1aba88d64d8a7081ff3",
+      "newSha256": "b14cd7ad703c6ca66c7e65fd9fd7cbeab4424cd9ba8a7734f05c97d0f59a2070",
+      "changes": {
+        "explanation": {
+          "from": "線索是「因雨改去博物館」。instead在此表示「代替；反而」。",
+          "to": "原本想去健行，因為下雨改去博物館，instead表示「改為；代替」，意思是「代替；反而」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "again",
+            "to": "either"
+          },
+          "B.rationaleZh": {
+            "from": "again指「再次」，無法說明「因雨改去博物館」。",
+            "to": "either放在句尾只用於否定句，表示「也不」，不能用在肯定句。"
+          },
+          "C.rationaleZh": {
+            "from": "從「因雨改去博物館」可排除表示「在戶外」的outdoors。",
+            "to": "outdoors是在戶外，博物館在室內，也與因下雨改變行程的語意不合。"
+          },
+          "D.rationaleZh": {
+            "from": "若選beforehand，意思會變成「事先」，和「因雨改去博物館」不合。",
+            "to": "beforehand是事先，因下雨臨時改去博物館，不是事先安排。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "visited a museum again 也成立，答案不唯一；again 改為 either (只用於否定句)。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0469-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f19ad9f90ca0be1a92445b087bd22350b27a51c703400e1b5e8861e0a2df4e51",
+      "newSha256": "ffa76ffd3348aad45e00ab202538bf34803809a6efb02897410ac4085399d071",
+      "changes": {
+        "questionText": {
+          "from": "The doctor checked for _____ injuries after the boy fell from the top of the ladder.",
+          "to": "Although the boy had no cuts or bruises, the doctor checked for _____ injuries after he fell from the top of the ladder."
+        },
+        "exampleId": {
+          "from": "CEEC108-L2-0469-S001-EX01",
+          "to": null
+        },
+        "translation": {
+          "from": "男孩從梯子頂端摔下後，醫師檢查是否有內傷。",
+          "to": "男孩雖然沒有割傷或瘀青，從梯子頂端摔下後，醫師仍檢查他是否有內傷。"
+        },
+        "explanation": {
+          "from": "線索是「檢查外表看不見的體內傷勢」。internal在此表示「內部的」。",
+          "to": "although表示雖然外表沒有割傷或瘀青，醫師仍要檢查看不見的傷，也就是內傷，所以選internal，意思是「內部的」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "從「檢查外表看不見的體內傷勢」可排除表示「公開的」的public。",
+            "to": "public是公開的，不能用來描述身體的傷勢。"
+          },
+          "C.rationaleZh": {
+            "from": "social指「社會的」，無法說明「檢查外表看不見的體內傷勢」。",
+            "to": "social是社會的，與摔傷後的身體檢查無關。"
+          },
+          "D.rationaleZh": {
+            "from": "若選external，意思會變成「外部的」，和「檢查外表看不見的體內傷勢」不合。",
+            "to": "external是外部的；男孩身上沒有割傷或瘀青，表示醫師要找的不是外傷。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "checked for external injuries 同樣成立，答案不唯一；題幹補上沒有割傷或瘀青的線索 (改寫題幹，移除 exampleId)。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0493-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ddf10fbb6c7aa7d92b00613e84be241132836d05a6fb5a59280805a50fb4e8e2",
+      "newSha256": "c3afab60d1e0568dbde6518a95c0ecd0024f9a067693ad7aae4eb232e7f04d24",
+      "changes": {
+        "explanation": {
+          "from": "線索是「與上半場對照的下半場」。latter在此表示「後者的；後半的」。",
+          "to": "but前後對比：上半場沉悶，下半場精彩；latter half表示「後半」，latter意思是「後者的；後半的」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "initial",
+            "to": "former"
+          },
+          "B.rationaleZh": {
+            "from": "initial指「起初的」，無法說明「與上半場對照的下半場」。",
+            "to": "former half指前半，也就是已經說很沉悶的上半場，與but的對比矛盾。"
+          },
+          "C.text": {
+            "from": "opening",
+            "to": "same"
+          },
+          "C.rationaleZh": {
+            "from": "從「與上半場對照的下半場」可排除表示「開頭的」的opening。",
+            "to": "same half是同一半，前面說它沉悶，後面又說精彩，前後矛盾。"
+          },
+          "D.text": {
+            "from": "early",
+            "to": "whole"
+          },
+          "D.rationaleZh": {
+            "from": "若選early，意思會變成「早期的」，和「與上半場對照的下半場」不合。",
+            "to": "whole是整個的，「整個的半場」無法和上半場形成對比。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 initial/opening/early 三者同義 (規範 4)；改為 former/same/whole。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0508-S001-CC01",
+      "level": 2,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "d618d0b2bd340da5da2883d88316b76eb9e62cee1bf5f9416fe69d86c9c79fbb",
+      "newSha256": "704546471b51a13783d31976cc329fd5df446b4603f4ab6b2fa4b5c20d01df52",
+      "changes": {
+        "explanation": {
+          "from": "線索是「能倒入杯中並放涼的物質」。liquid在此表示「液體」。",
+          "to": "能倒進杯子、溫熱而要等它稍微冷卻的東西是液體，所以選liquid，意思是「液體」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "lid",
+            "to": "ice"
+          },
+          "A.rationaleZh": {
+            "from": "從「能倒入杯中並放涼的物質」可排除表示「蓋子」的lid。",
+            "to": "ice是冰，不會是warm(溫熱的)，也不需要等它冷卻。"
+          },
+          "C.text": {
+            "from": "cloud",
+            "to": "steam"
+          },
+          "C.rationaleZh": {
+            "from": "若選cloud，意思會變成「雲朵」，和「能倒入杯中並放涼的物質」不合。",
+            "to": "steam是蒸氣，是氣體，不能倒進杯子裡。"
+          },
+          "D.rationaleZh": {
+            "from": "flame指「火焰」，無法說明「能倒入杯中並放涼的物質」。",
+            "to": "flame是火焰，不能倒進杯子，也談不上放涼。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 lid/cloud/flame 與 pour…glass 語境無關；lid 改 ice、cloud 改 steam。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0425-S002-PY01",
+      "level": 3,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a42d96c569c26a94671610ed4be76e31722882cb236f66b64189b5ca78dfe968",
+      "newSha256": "21f51bd877c2dfd26efc33aa03b42145d685b387b01f291363c8d7c277a67aa4",
+      "changes": {
+        "explanation": {
+          "from": "家庭成員中關係最親近的一群，所以immediate在這裡表示「最近的；直接相關的」。",
+          "to": "immediate family指父母、子女、配偶等關係最近的家人，所以immediate在這裡表示「最近的；直接相關的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "選「暫時的」會把語境理解成期間，無法解釋「家庭成員中關係最親近的一群」。",
+            "to": "immediate family是固定說法，指關係最親近的家人，與時間長短無關。"
+          },
+          "C.text": {
+            "from": "鄰近的",
+            "to": "遠房的"
+          },
+          "C.rationaleZh": {
+            "from": "「鄰近的」著重居住距離，這裡的線索是「家庭成員中關係最親近的一群」。",
+            "to": "遠房的指血緣較遠的親戚，與immediate family(直系親屬)相反。"
+          },
+          "D.rationaleZh": {
+            "from": "「家庭成員中關係最親近的一群」不符合「立即的」所指的時間。",
+            "to": "立即的是immediate表示時間的用法；本句修飾family，指親屬關係最近。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 C「鄰近的」與正解「最近的」語意重疊；改為「遠房的」，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0441-S001-CC01",
+      "level": 3,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "0bc7b1d3611cc4b8e384a75e260f5b84ff202ff36f3f9af4ca5714a33518cf40",
+      "newSha256": "2d1748b1c649acc594dd30522f48d3d418438d68664be6df1594260ad8ebd967",
+      "changes": {
+        "explanation": {
+          "from": "線索是「同學還在發言時避免插話」。interrupt在此表示「打斷；中斷」。",
+          "to": "when they are explaining their opinions表示同學正在發言，這時要避免的是插話，所以選interrupt，意思是「打斷；中斷」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "若選support，意思會變成「支持」，和「同學還在發言時避免插話」不合。",
+            "to": "support是支持，討論時支持同學的意見是好事，不需要提醒大家避免。"
+          },
+          "C.text": {
+            "from": "respect",
+            "to": "punish"
+          },
+          "C.rationaleZh": {
+            "from": "從「同學還在發言時避免插話」可排除表示「尊重」的respect。",
+            "to": "punish是處罰，同學只是在說明意見，沒有做錯事，談不上處罰。"
+          },
+          "D.text": {
+            "from": "encourage",
+            "to": "invite"
+          },
+          "D.rationaleZh": {
+            "from": "encourage指「鼓勵」，無法說明「同學還在發言時避免插話」。",
+            "to": "invite是邀請，同學已經在發言，與「避免在對方發言時做某事」不合。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 support/respect/encourage 三者同義且皆反向 (規範 4)；respect 改 punish、encourage 改 invite。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0442-S002-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "00c37b8f0dfef59c733be2e728b75655cb13c116cac769f51dbdf4ab3374e441",
+      "newSha256": "7bfa24a87efa25197f23f6d3c287161733e8982c371d5fce2e7671be33f7f602",
+      "changes": {
+        "questionText": {
+          "from": "Rather than admit he had forgotten the morning meeting, the intern tried to _____ a convincing excuse involving a delayed train.",
+          "to": "The reporter lost her job after editors learned that she would often _____ quotations from people she had never actually interviewed."
+        },
+        "translation": {
+          "from": "實習生不願承認忘了早上的會議，便試著編個火車誤點的可信藉口。",
+          "to": "編輯發現那名記者常捏造從未真正採訪過的人所說的話，她因此丟了工作。"
+        },
+        "explanation": {
+          "from": "真正原因是忘記因此火車誤點是捏造的。本句的invent表示「捏造」。",
+          "to": "她從未採訪過那些人，報導裡卻有他們說的話，表示是她捏造的，所以選invent，意思是「捏造」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "deserve值得不表示編造。",
+            "to": "deserve是值得，「值得引言」說不通，也無法解釋她為何丟了工作。"
+          },
+          "B.rationaleZh": {
+            "from": "preserve保存已存在的事物。",
+            "to": "preserve是保存，保存的是原本就存在的東西，而她根本沒採訪過那些人。"
+          },
+          "C.rationaleZh": {
+            "from": "inspect查驗著重真偽。",
+            "to": "inspect是檢查，仔細查核引言是記者該做的事，不會因此被開除。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 PY01 題幹情境重複 (都是編藉口，且 tried to invent an excuse 直接透露答案)；改寫題幹。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0456-S001-CC01",
+      "level": 3,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "3ef1d1f59e55e17a496c48d77ed95b7558debc0d1b4692d9e133fd29506a95e4",
+      "newSha256": "300dd894d1eee89f7d6e3095744e05254e087ad2c5ffab34d0615fef28d783f1",
+      "changes": {
+        "explanation": {
+          "from": "線索是「出席典禮時少戴飾品以免搶走焦點」。jewelry在此表示「珠寶；首飾」。",
+          "to": "穿戴在身上、可能吸引目光的是首飾；她少戴首飾，好讓大家注意她的作品，所以選jewelry，意思是「珠寶；首飾」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選equipment，意思會變成「設備」，和「出席典禮時少戴飾品以免搶走焦點」不合。",
+            "to": "equipment是設備，不是穿戴在身上的東西。"
+          },
+          "B.text": {
+            "from": "perfume",
+            "to": "furniture"
+          },
+          "B.rationaleZh": {
+            "from": "從「出席典禮時少戴飾品以免搶走焦點」可排除表示「香水」的perfume。",
+            "to": "furniture是家具，不能穿戴在身上參加典禮。"
+          },
+          "C.rationaleZh": {
+            "from": "luggage指「行李」，無法說明「出席典禮時少戴飾品以免搶走焦點」。",
+            "to": "luggage是行李，用來裝東西，不是穿戴在身上的飾品。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "wore very little perfume 也成立，答案不唯一；perfume 改為 furniture。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0503-S003-RS01",
+      "level": 3,
+      "questionType": "rare-sense",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fc4cdbfc3a475aee0a53193414f4db14878262cde446d54f055f30d137401aa6",
+      "newSha256": "6a325383e55d33b197bff6d4dffccb048fd4f7b4e032360a296caedf4cc3fc29",
+      "changes": {
+        "explanation": {
+          "from": "log常見的意思是「原木」。本句的線索是「船長寫下沿途天候與事件的簿冊」，因此log要解作「日誌；紀錄」。",
+          "to": "log常見的意思是「原木」；本句船長把沿途天氣和事件寫成詳細的log，因此log要解作「日誌；紀錄」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "記錄",
+            "to": "記錄(動詞)"
+          },
+          "A.rationaleZh": {
+            "from": "「船長寫下沿途天候與事件的簿冊」不符合「記錄」所指的動詞。",
+            "to": "記錄(動詞)是log當動詞的用法；本句a detailed log前面有冠詞和形容詞，是名詞。"
+          },
+          "B.rationaleZh": {
+            "from": "選「航線」會把語境理解成行進路徑，無法解釋「船長寫下沿途天候與事件的簿冊」。",
+            "to": "航線指船行經的路線，但log of the journey是用來寫下天氣和事件的。"
+          },
+          "D.rationaleZh": {
+            "from": "「原木」著重樹幹，這裡的線索是「船長寫下沿途天候與事件的簿冊」。",
+            "to": "原木是log常見的意思，但船長不會用原木記下沿途天氣與事件。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A「記錄」(動詞) 與正解「紀錄」幾乎同字；改為「記錄(動詞)」，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0415-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "b2ef5d7ed718cb260bee850508868971d45b5d3236989221bf07ca4160493b76",
+      "newSha256": "60a541b42bf91d4b039c4679cd04ac5f9bf47273db29908da5f33578a35cce3c",
+      "changes": {
+        "explanation": {
+          "from": "線索是「旺季仍有空房可住很幸運」。fortunate在此表示「幸運的」。",
+          "to": "在忙碌的假期旺季仍找到有空房的小旅館，表示運氣好，所以選fortunate，意思是「幸運的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選unfortunate，意思會變成「不幸的」，和「旺季仍有空房可住很幸運」不合。",
+            "to": "unfortunate是不幸的，旺季還找到有空房的旅館是好事，不是不幸。"
+          },
+          "B.text": {
+            "from": "unable",
+            "to": "disappointed"
+          },
+          "B.rationaleZh": {
+            "from": "unable指「無法的」，無法說明「旺季仍有空房可住很幸運」。",
+            "to": "disappointed是失望的，找到空房應該高興，不會失望。"
+          },
+          "C.rationaleZh": {
+            "from": "從「旺季仍有空房可住很幸運」可排除表示「不情願的」的reluctant。",
+            "to": "reluctant是不情願的，旅客正需要住處，不會不情願找到旅館。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "We were unable to find a small hotel… 完全成立，答案不唯一；unable 改為 disappointed。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0431-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "b76ca0a3b1068b37b339d5cdb28386337a4d37a3fce2539c4122d8c03748b5ae",
+      "newSha256": "243268f1777720e00d0cc3a018089abc8cc579c7a99337c39668d3c59dd8d78b",
+      "changes": {
+        "explanation": {
+          "from": "線索是「航班無故取消讓旅客氣憤不已」。furious在此表示「極度憤怒的」。",
+          "to": "班機在沒有任何解釋的情況下被取消，乘客會非常生氣，所以選furious，意思是「極度憤怒的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "relieved",
+            "to": "honored"
+          },
+          "A.rationaleZh": {
+            "from": "從「航班無故取消讓旅客氣憤不已」可排除表示「鬆一口氣的」的relieved。",
+            "to": "honored是感到榮幸的，班機無故被取消不會讓人覺得光榮。"
+          },
+          "B.rationaleZh": {
+            "from": "grateful指「感激的」，無法說明「航班無故取消讓旅客氣憤不已」。",
+            "to": "grateful是感激的，航空公司沒有任何解釋就取消班機，乘客沒有理由感激。"
+          },
+          "C.rationaleZh": {
+            "from": "若選delighted，意思會變成「高興的」，和「航班無故取消讓旅客氣憤不已」不合。",
+            "to": "delighted是高興的，班機被取消又沒有說明，乘客不會高興。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "relieved 可辯 (班機取消反而鬆一口氣)；改為 honored。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0439-S002-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "aa09e12ebdc65f13ba00726b7c42fd6db51201bf3dda01ed1d2cc74e1ce8d4bf",
+      "newSha256": "0397861ddbcda52cd439fab4d7497d20f87d2fb454b815173062f607aefdb46c",
+      "changes": {
+        "questionText": {
+          "from": "Strong coastal winds make the island particularly suitable for the _____ of electricity, reducing its dependence on fuel shipped from abroad.",
+          "to": "During the storm, the hospital relied on its own diesel engines for the _____ of electricity until power lines across the city could be repaired."
+        },
+        "translation": {
+          "from": "強勁海風使這座島特別適合發電，降低了對進口燃料的依賴。",
+          "to": "暴風雨期間，醫院靠自己的柴油引擎發電，直到全市的電線修復為止。"
+        },
+        "explanation": {
+          "from": "海風轉為電力能取代部分燃料。本句的generation表示「發電」。",
+          "to": "停電期間醫院靠自己的柴油引擎發電，撐到電線修好，所以選generation，意思是「產生；發電」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "storage儲存需要蓄電設備。",
+            "to": "storage是儲存，儲存電力要靠電池等設備，柴油引擎是用來產生電力的。"
+          },
+          "B.rationaleZh": {
+            "from": "distribution分配是輸送電力。",
+            "to": "distribution是分配輸送，輸送電力靠的是電線，而句中電線正等待修復。"
+          },
+          "C.rationaleZh": {
+            "from": "consumption消耗是用電。",
+            "to": "consumption是消耗，醫院依靠引擎是為了取得電力，不是消耗電力。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 PY01 題幹情境重複 (都是發電以減少對燃料的依賴)；改寫題幹。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0442-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "dfb833ac070651124e9ed14ab959a56354e720e42612cb864c01ea8260d80bf8",
+      "newSha256": "e458657d5dee4a3f7d58d6364e46e6e41a0000620be56f1987f75fcb59b66b54",
+      "changes": {
+        "explanation": {
+          "from": "線索是「願意花時間傾聽足見關懷真誠」。genuine在此表示「真正的；真誠的」。",
+          "to": "她花很多時間傾聽需要情緒支持的人，可見她的關心發自內心，所以選genuine，意思是「真正的；真誠的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「願意花時間傾聽足見關懷真誠」可排除表示「虛假的」的artificial。",
+            "to": "artificial是虛假的、做作的，與她願意花時間傾聽他人的行動不符。"
+          },
+          "B.rationaleZh": {
+            "from": "reluctant指「勉強的」，無法說明「願意花時間傾聽足見關懷真誠」。",
+            "to": "reluctant是勉強的，勉強的關心不會讓人看出她願意花時間陪伴。"
+          },
+          "C.text": {
+            "from": "imaginary",
+            "to": "selfish"
+          },
+          "C.rationaleZh": {
+            "from": "若選imaginary，意思會變成「虛構的」，和「願意花時間傾聽足見關懷真誠」不合。",
+            "to": "selfish是自私的，自私和關心別人互相矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 artificial/imaginary 近義；imaginary 改為 selfish。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0453-S003-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9caa18e4b64bc62d17884ac03d29d0e4041923e7f3c8c291795f823e95df670d",
+      "newSha256": "7e734cd62850cf4a45ff05302eeb06640d0850687d0e51912e9ae7782895f452",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "silence沉默不涉及期限。",
+            "to": "silence是安靜，與截止日後仍能歸還樂器的安排無關。"
+          },
+          "B.rationaleZh": {
+            "from": "attendance出席不表示允許逾期。",
+            "to": "attendance是出席，與逾期歸還是否受罰無關。"
+          },
+          "C.text": {
+            "from": "delay",
+            "to": "punishment"
+          },
+          "C.rationaleZh": {
+            "from": "delay延誤本身不代表獲准。",
+            "to": "punishment是處罰，與句中「不用付罰款」矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "allows a week of delay 也成立，答案不唯一；delay 改為 punishment (與 without paying a penalty 矛盾)。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0454-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "54467f20cbba48282c263a0b063887183d20252da9d30d5cea259982eb284b4e",
+      "newSha256": "a185602708dd37d2abb5bd6e24d403763a98be6ccc833a6815d0c17ea56b7b75",
+      "changes": {
+        "explanation": {
+          "from": "線索是「舞者動作流暢輕盈使高難度演出顯得毫不費力」。graceful在此表示「優雅的」。",
+          "to": "舞者的動作讓高難度表演看起來毫不費力，表示動作優美流暢，所以選graceful，意思是「優雅的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "awkward",
+            "to": "noisy"
+          },
+          "A.rationaleZh": {
+            "from": "若選awkward，意思會變成「笨拙的」，和「舞者動作流暢輕盈使高難度演出顯得毫不費力」不合。",
+            "to": "noisy是吵鬧的，動作發出噪音不會讓高難度演出顯得輕鬆。"
+          },
+          "B.text": {
+            "from": "stiff",
+            "to": "invisible"
+          },
+          "B.rationaleZh": {
+            "from": "從「舞者動作流暢輕盈使高難度演出顯得毫不費力」可排除表示「僵硬的」的stiff。",
+            "to": "invisible是看不見的，觀眾看不見的動作無法讓演出顯得毫不費力。"
+          },
+          "D.rationaleZh": {
+            "from": "clumsy指「不靈巧的」，無法說明「舞者動作流暢輕盈使高難度演出顯得毫不費力」。",
+            "to": "clumsy是笨拙的，笨拙的動作會讓演出看起來很吃力。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 awkward/stiff/clumsy 三者同義 (規範 4 範例)；awkward 改 noisy、stiff 改 invisible。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0485-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f33d9066c3c92ec4be5b37c729227b2783a655d2c7cfeca888c16f4dbb1e5d80",
+      "newSha256": "11b19ea5807e6ee2c6b8eef76ea53665c4213d9f653ba637f47ce3b365a83257",
+      "changes": {
+        "explanation": {
+          "from": "線索是「看到老師受傷立刻主動幫忙」。hesitation在此表示「猶豫」。",
+          "to": "別人還來不及開口，學生就立刻自願幫忙，表示毫不猶豫；without hesitation是固定說法，hesitation意思是「猶豫」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "training",
+            "to": "interest"
+          },
+          "A.rationaleZh": {
+            "from": "training指「訓練」，無法說明「看到老師受傷立刻主動幫忙」。",
+            "to": "interest是興趣，沒有興趣的人不會搶著自願幫忙。"
+          },
+          "C.text": {
+            "from": "payment",
+            "to": "courage"
+          },
+          "C.rationaleZh": {
+            "from": "若選payment，意思會變成「報酬」，和「看到老師受傷立刻主動幫忙」不合。",
+            "to": "courage是勇氣，沒有勇氣就不會第一個站出來自願。"
+          },
+          "D.text": {
+            "from": "permission",
+            "to": "kindness"
+          },
+          "D.rationaleZh": {
+            "from": "從「看到老師受傷立刻主動幫忙」可排除表示「許可」的permission。",
+            "to": "kindness是善意，沒有善意的人不會主動幫忙。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "Without training / payment / permission 皆可成立，三個誘答都可辯；改為 interest/courage/kindness，並修正詳解虛構的線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0490-S002-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9fa28292263ee7b527b09d665e1861daf5233af5dabb8460aaa70f689b4e4455",
+      "newSha256": "3a9eb0b3a42f6a495aed66de0f4a092ae6180c08ae4ebabb5bd4661de69205a6",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "boundaries",
+            "to": "shoulders"
+          },
+          "A.rationaleZh": {
+            "from": "boundaries界線通常指範圍限制。",
+            "to": "broaden their shoulders指讓肩膀變寬，與到海外學習他國文化如何處理問題無關。"
+          },
+          "B.rationaleZh": {
+            "from": "incomes收入不是文化體驗本身。",
+            "to": "broaden their incomes不是常見說法，出國讀書學的是文化與想法，不是增加收入。"
+          },
+          "D.rationaleZh": {
+            "from": "schedules行程描述時間分配。",
+            "to": "schedules是行程表，到海外讀一學期是為了拓展見識，不是擴大行程。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "broaden their boundaries 與正解近義可辯；boundaries 改為 shoulders。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0514-S001-CC01",
+      "level": 4,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "191702aa782335ceb74e223b52af391c0e11554a5fc7f0c64521e50165dfb3e6",
+      "newSha256": "af614270667dc9beeed41791c41b379c7bcb7cb6bf539f28f02b969c4f7df2b7",
+      "changes": {
+        "explanation": {
+          "from": "線索是「移居當地後開店介紹原鄉料理的人」。immigrant在此表示「移民」。",
+          "to": "從家鄉移居新的國家並永久定居的人是移民，所以選immigrant，意思是「移民」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "exhibit",
+            "to": "explorer"
+          },
+          "B.rationaleZh": {
+            "from": "exhibit指「展品」，無法說明「移居當地後開店介紹原鄉料理的人」。",
+            "to": "explorer是探險家，四處探索未知地區，不是永久定居新國家的人。"
+          },
+          "C.text": {
+            "from": "ingredient",
+            "to": "intern"
+          },
+          "C.rationaleZh": {
+            "from": "從「移居當地後開店介紹原鄉料理的人」可排除表示「食材」的ingredient。",
+            "to": "intern是實習生，實習是短期的，與永久定居不符。"
+          },
+          "D.text": {
+            "from": "export",
+            "to": "invader"
+          },
+          "D.rationaleZh": {
+            "from": "若選export，意思會變成「出口品」，和「移居當地後開店介紹原鄉料理的人」不合。",
+            "to": "invader是侵略者，以武力入侵他國，與定居後開餐廳介紹家鄉菜的情境不合。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 exhibit/ingredient/export 為配合 an 而選的非人名詞，與語境無關；改為 explorer/intern/invader。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0415-S002-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2d6bfd855c80d6bfdc71a7e618ecabcece146a0edf8bb37ab62500e91b367267",
+      "newSha256": "89069c32e3a960c85de6b16bcf2b3b9b270d00a5ca89b68c994bff5139862312",
+      "changes": {
+        "questionText": {
+          "from": "Only after three more families reported similar problems did the manager recognize the _____ of the situation and order an immediate review.",
+          "to": "The doctor's calm voice could not hide the _____ of her news: the patient would need surgery within the next two days."
+        },
+        "translation": {
+          "from": "直到又有三個家庭反映類似問題，經理才意識到事態嚴重，下令立即檢討。",
+          "to": "醫師的語氣再冷靜，也掩飾不了消息的嚴重性：病人兩天內就必須動手術。"
+        },
+        "explanation": {
+          "from": "連續通報引發立即處理的必要性。本句的gravity表示「嚴重性」。",
+          "to": "兩天內就得動手術，顯示消息很嚴重，醫師冷靜的語氣也掩飾不了，所以選gravity，意思是「嚴重性」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "origin起源仍待調查。",
+            "to": "origin是來源，醫師冷靜的語氣要掩飾的是事情有多嚴重，不是消息從哪裡來。"
+          },
+          "C.rationaleZh": {
+            "from": "convenience便利性無法解釋緊急檢討。",
+            "to": "convenience是便利，兩天內就要動手術並不是方便的事。"
+          },
+          "D.text": {
+            "from": "frequency",
+            "to": "humor"
+          },
+          "D.rationaleZh": {
+            "from": "frequency頻率需要時間基準。",
+            "to": "humor是幽默，需要緊急動手術的消息一點也不好笑。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 RS01 題幹情境重複 (都是多人反映後才明白事態嚴重)；frequency 也可辯 (三家庭又反映)。改寫題幹，frequency 改為 humor。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0426-S002-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "4f0b8daa61d4eaafd77f7925ca3fa4945b31bb1f0481e4930fe03633eabc6777",
+      "newSha256": "8a7ac19abe7a5855058312b05ef98f51b24adf21da636147b009cff78164149a",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "acquire取得不指自己提出看法。",
+            "to": "acquire是取得，「取得一個猜測」說不通，分析師要做的是提出猜測。"
+          },
+          "B.rationaleZh": {
+            "from": "afford負擔得起通常指代價。",
+            "to": "afford是負擔得起，通常接金錢或代價，不能接a guess表示提出猜測。"
+          },
+          "C.text": {
+            "from": "confirm",
+            "to": "postpone"
+          },
+          "C.rationaleZh": {
+            "from": "confirm證實需要佐證。",
+            "to": "postpone是延後，資料不足時分析師是不願提出猜測，不是不願延後猜測。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "unwilling to confirm a guess 也可成立 (原解析反而支持 confirm)；confirm 改為 postpone。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0427-S001-PR01",
+      "level": 5,
+      "questionType": "preposition",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "115082302340cf2e011220c1f281bc4fc69e256dbcce39d2746291d859a82aa0",
+      "newSha256": "a8435f1b0edb457b8acaa2d9b80c42b68c457905dd40515634bc7eb3e8aa4f08",
+      "changes": {
+        "questionText": {
+          "from": "As the sole heir _____ the family estate, she wondered whether she should keep the farm or accept a generous offer from a neighbor.",
+          "to": "Because the old king had no children, his younger brother became the heir _____ the throne."
+        },
+        "translation": {
+          "from": "她是家產的唯一繼承人，在想要保留農場還是接受鄰居的優渥出價。",
+          "to": "老國王沒有子女，所以由他的弟弟成為王位繼承人。"
+        },
+        "explanation": {
+          "from": "「an heir to sth」表示某物繼承人。這裡用to標示將要繼承的財產。",
+          "to": "「an heir to sth」表示某物的繼承人；本句用to引出弟弟將繼承的王位(the throne)。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "on常表示接觸的表面或依據。這裡要表達將要繼承的財產，an heir to sth才符合句意。",
+            "to": "on常表示在表面上或依據；heir後面要用to引出繼承的對象。"
+          },
+          "C.rationaleZh": {
+            "from": "with常表示伴隨或使用工具。這裡要表達將要繼承的財產，an heir to sth才符合句意。",
+            "to": "with表示伴隨，「和王位一起的繼承人」說不通，繼承的對象要用to。"
+          },
+          "D.rationaleZh": {
+            "from": "at常表示時間點或動作的目標。這裡要表達將要繼承的財產，an heir to sth才符合句意。",
+            "to": "at表示地點或時間點，不能引出所繼承的王位。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 CC01 題幹情境重複 (As the only/sole heir to the family business/estate, she…，兩題互相透露答案)；改寫題幹。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0428-S001-CC01",
+      "level": 5,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9ac5bde3cdb2ad9d7f7d380c0e269695ca1a4b8c79903b51c241e823f983ea3a",
+      "newSha256": "d17e8d2a2e9afc13c0c2ecf7a23775421ab448eed3c8e6b7d4f24dabb4a0edc4",
+      "changes": {
+        "explanation": {
+          "from": "線索是「原始資料燒毀導致必須另尋來源」。hence在此表示「因此；(時間)從現在起算」。",
+          "to": "原始紀錄在火災中燒毀，所以歷史學家必須依靠其他資料，前後是因果關係，hence意思是「因此；(時間)從現在起算」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "meanwhile指「同時」，無法說明「原始資料燒毀導致必須另尋來源」。",
+            "to": "meanwhile表示同時，無法說明紀錄燒毀和改用其他資料之間的因果關係。"
+          },
+          "B.rationaleZh": {
+            "from": "若選nevertheless，意思會變成「然而」，和「原始資料燒毀導致必須另尋來源」不合。",
+            "to": "nevertheless表示儘管如此；紀錄燒毀正是必須改用其他來源的原因，不是轉折。"
+          },
+          "D.text": {
+            "from": "instead",
+            "to": "otherwise"
+          },
+          "D.rationaleZh": {
+            "from": "從「原始資料燒毀導致必須另尋來源」可排除表示「改用另一方式」的instead。",
+            "to": "otherwise表示否則，「紀錄燒毀了，否則就得依靠其他資料」前後邏輯相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "records destroyed; instead, historians rely on other sources 也可成立；instead 改為 otherwise。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0452-S001-CC01",
+      "level": 5,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "7beae9155a53fba48d49011ec101c85b28ed4c9b8ee3e67ca9b899a3961aaed4",
+      "newSha256": "509a94a52922a099dd355b7bc5da2954c183970aba09293a3dc42fb1a5d88dc3",
+      "changes": {
+        "explanation": {
+          "from": "線索是「把學生意見融入課程設計」。incorporate在此表示「納入；融合」。",
+          "to": "incorporate A into B表示把A納入B；老師把學生的回饋放進課程設計，讓之後的課更符合需求，incorporate意思是「納入；融合」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選dismiss，意思會變成「不予理會」，和「把學生意見融入課程設計」不合。",
+            "to": "dismiss是不予理會，忽視學生意見就無法讓課程更符合學習者需求。"
+          },
+          "C.rationaleZh": {
+            "from": "從「把學生意見融入課程設計」可排除表示「隔離」的isolate。",
+            "to": "isolate是隔離，把意見隔開與into the course design(放進課程設計)方向相反。"
+          },
+          "D.text": {
+            "from": "translate",
+            "to": "delay"
+          },
+          "D.rationaleZh": {
+            "from": "translate指「翻譯」，無法說明「把學生意見融入課程設計」。",
+            "to": "delay是延後，延後回饋不能接into表示放進課程設計，也無法改善之後的課程。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "translate student feedback into the course design 也可成立；translate 改為 delay。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0455-S001-CC01",
+      "level": 5,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "dddcb76f85c70836a504e76cb6164d2a5d9bf9a110f8678fe57284894caf63bd",
+      "newSha256": "6978ade0e2f369dfe4e2e5e43203de6e1b08d622ea8ef93046067d0f3709d2e9",
+      "changes": {
+        "questionText": {
+          "from": "The museum worked with _____ communities whose ancestors had lived on the island long before the first settlers arrived from overseas.",
+          "to": "_____ communities, whose ancestors had lived on the island long before the first settlers arrived from overseas, helped the museum plan the new exhibition."
+        },
+        "translation": {
+          "from": "博物館與原住民族社群合作，他們的祖先早在第一批海外移民抵達之前就已住在島上。",
+          "to": "原住民族社群的祖先早在第一批海外移民抵達之前就已住在島上，他們協助博物館規劃這次的新展覽。"
+        },
+        "explanation": {
+          "from": "線索是「由原有族群共同詮釋世代相傳的文物」。Indigenous在此表示「原住民族的；原生的」。",
+          "to": "祖先早在海外移民抵達前就住在島上的族群是原住民族，所以選Indigenous，意思是「原住民族的；原生的」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "若選international，意思會變成「國際的」，和「由原有族群共同詮釋世代相傳的文物」不合。",
+            "to": "International是國際的，與祖先世代住在島上的社群不符。"
+          },
+          "C.rationaleZh": {
+            "from": "industrial指「工業的」，無法說明「由原有族群共同詮釋世代相傳的文物」。",
+            "to": "Industrial是工業的，無法說明這些社群的祖先早在移民到來前就住在島上。"
+          },
+          "D.rationaleZh": {
+            "from": "從「由原有族群共同詮釋世代相傳的文物」可排除表示「虛構的」的fictional。",
+            "to": "Fictional是虛構的，真實協助博物館規劃展覽的社群不可能是虛構的。"
+          },
+          "B.text": {
+            "from": "international",
+            "to": "International"
+          },
+          "C.text": {
+            "from": "industrial",
+            "to": "Industrial"
+          },
+          "D.text": {
+            "from": "fictional",
+            "to": "Fictional"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "只有正解 Indigenous 句中大寫，形成大寫線索；改寫題幹使空格位於句首，四個選項一律首字大寫，並修正詳解虛構的線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0466-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "6698be0d37d1b7d1e839f72e55dd9d938c674d7047ade04b3921f84c13d79e66",
+      "newSha256": "4ffd32c57ca77d795c0e97572c41677f3788aeb2c69ff8282b1d44dc7a51d1a8",
+      "changes": {
+        "questionText": {
+          "from": "To _____ fresh energy into the annual festival, the organizers invited local teenagers to design events that would appeal to younger visitors.",
+          "to": "Before the school trip to the rainforest, a nurse had to _____ each student with a vaccine that would protect them from serious diseases."
+        },
+        "translation": {
+          "from": "為了替一年一度的節慶注入新活力，主辦單位邀請當地青少年設計能吸引年輕遊客的活動。",
+          "to": "前往雨林校外教學之前，護理師必須替每位學生注射疫苗，保護他們免於嚴重疾病。"
+        },
+        "explanation": {
+          "from": "年輕人加入使活動有新氣象。本句的inject表示「注射；注入」。",
+          "to": "inject sb with sth表示替某人注射某物；護理師替學生打疫苗，所以選inject，意思是「注射；注入」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "withdraw",
+            "to": "infect"
+          },
+          "B.rationaleZh": {
+            "from": "withdraw撤回與引入方向相反。",
+            "to": "infect是使感染，疫苗是用來保護學生免於疾病，不是讓他們感染。"
+          },
+          "C.text": {
+            "from": "convert",
+            "to": "inspect"
+          },
+          "C.rationaleZh": {
+            "from": "convert轉換需要說明變成的形式。",
+            "to": "inspect是檢查，inspect sb with a vaccine說不通，無法表示施打疫苗。"
+          },
+          "D.text": {
+            "from": "extract",
+            "to": "reject"
+          },
+          "D.rationaleZh": {
+            "from": "extract取出與注入方向相反。",
+            "to": "reject是拒絕，護理師是要替學生施打疫苗，不是拒絕學生。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "GM 幾乎照抄同字義 CC01 (inject new/fresh energy into the annual event/festival、organizers invited local …)；改寫為注射疫苗情境，誘答改為 infect/inspect/reject。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0470-S001-CC01",
+      "level": 5,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "6edde81cffa14bfbc3b5bd0b7ea85c448665f3c4c05762c4e5499d02d9f818ef",
+      "newSha256": "6d6611188dd6b4b3934b6716880b0db43283bd17a525376a8316f818d360bc32",
+      "changes": {
+        "explanation": {
+          "from": "線索是「學生提出從未用過的雨水收集法」。innovative在此表示「創新的」。",
+          "to": "其他隊伍從沒想過或試過的雨水收集法，表示這個方法很新穎，評審因此讚賞，所以選innovative，意思是「創新的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「學生提出從未用過的雨水收集法」可排除表示「過時的」的outdated。",
+            "to": "outdated是過時的，與「其他隊伍從沒想過或試過」的新方法相反。"
+          },
+          "C.text": {
+            "from": "unoriginal",
+            "to": "unsafe"
+          },
+          "C.rationaleZh": {
+            "from": "若選unoriginal，意思會變成「缺乏原創的」，和「學生提出從未用過的雨水收集法」不合。",
+            "to": "unsafe是不安全的，評審不會讚賞不安全的方法，也無法呼應其他隊伍從沒想過。"
+          },
+          "D.text": {
+            "from": "ordinary",
+            "to": "illegal"
+          },
+          "D.rationaleZh": {
+            "from": "ordinary指「普通的」，無法說明「學生提出從未用過的雨水收集法」。",
+            "to": "illegal是違法的，評審不會讚賞違法的方法，句中也沒有相關線索。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 outdated/unoriginal/ordinary 全是正解反義 (規範 4)；unoriginal 改 unsafe、ordinary 改 illegal。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0478-S001-CC01",
+      "level": 5,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ba9a03c0b11cb7dbf6ef24b9361a6711b4a08d09aea15e2ad99494111aec8454",
+      "newSha256": "4462cd68f3cb2ecec014469902587745d7869782df452e4e0debded91de8ec35",
+      "changes": {
+        "explanation": {
+          "from": "線索是「把符合教學目標的科技融入課堂」。integrate在此表示「整合；融入」。",
+          "to": "integrate A into B表示把A融入B；教師選擇符合學習目標的工具，就能有效把科技融入課程，integrate意思是「整合；融入」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "withdraw",
+            "to": "divide"
+          },
+          "A.rationaleZh": {
+            "from": "若選withdraw，意思會變成「移除」，和「把符合教學目標的科技融入課堂」不合。",
+            "to": "divide A into B是把A分成幾個部分，不是把科技融入課程。"
+          },
+          "C.rationaleZh": {
+            "from": "從「把符合教學目標的科技融入課堂」可排除表示「排除」的exclude。",
+            "to": "exclude是排除，把科技排除在外與into their lessons(放進課程)方向相反。"
+          },
+          "D.text": {
+            "from": "separate",
+            "to": "purchase"
+          },
+          "D.rationaleZh": {
+            "from": "separate指「分開」，無法說明「把符合教學目標的科技融入課堂」。",
+            "to": "purchase只表示購買工具，不能接into說明把科技融入課程。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 withdraw/exclude/separate 全是正解反義 (規範 4)；withdraw 改 divide、separate 改 purchase。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0496-S001-PY01",
+      "level": 5,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "255355afb0160d1b384aa2dcc020cd78aa4e2b8e8a40404f379d9d9eeda386ed",
+      "newSha256": "c2262c40cd4aba3ad4c5e580cd67ff8f96ec229e18deca53535c97b5dbbf546e",
+      "changes": {
+        "explanation": {
+          "from": "修飾offenders指出違法者尚未成年，所以juvenile在這裡表示「青少年的；不成熟的」。",
+          "to": "juvenile放在offenders前面修飾，juvenile offenders指未成年的犯罪者(少年犯)，所以juvenile在這裡表示「青少年的；不成熟的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "選「慣犯的」會把語境理解成犯罪次數，無法解釋「修飾offenders指出違法者尚未成年」。",
+            "to": "慣犯指一再犯罪的人，那是repeat offenders的意思；juvenile說明的是犯罪者的年紀。"
+          },
+          "C.rationaleZh": {
+            "from": "「未成年人」著重名詞，這裡的線索是「修飾offenders指出違法者尚未成年」。",
+            "to": "未成年人是juvenile當名詞的用法；本句juvenile放在offenders前面，是形容詞。"
+          },
+          "D.text": {
+            "from": "幼稚的",
+            "to": "成年的"
+          },
+          "D.rationaleZh": {
+            "from": "「修飾offenders指出違法者尚未成年」不符合「幼稚的」所指的行為評價。",
+            "to": "成年的與juvenile表示年紀小的意思正好相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D「幼稚的」與正解「青少年的；不成熟的」語意重疊；改為「成年的」，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0510-S002-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "87217cc957fad5e1dfe3fd8d44a762a637c8c22e66e800ef27c5fbf268234a26",
+      "newSha256": "d548d876ec00f57e21bb17a6a05df1477defbcb656a9a45ab6f3c00893afc437",
+      "changes": {
+        "questionText": {
+          "from": "His habit of agreeing to every request became a _____ when the team realized it had promised more than it could deliver.",
+          "to": "On the steep mountain trail, the heavy camera he insisted on carrying became a _____, slowing down the whole group for hours."
+        },
+        "translation": {
+          "from": "當團隊發現承諾超出能力範圍時，他有求必應的習慣就成了累贅。",
+          "to": "在陡峭的山路上，他堅持要帶的沉重相機成了累贅，拖慢全隊好幾個小時。"
+        },
+        "explanation": {
+          "from": "過度承諾對團隊產生不利後果。本句的liability表示「累贅；不利因素」。",
+          "to": "沉重的相機拖慢整隊好幾個小時，成了不利的負擔，所以選liability，意思是「累贅；不利因素」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "benefit好處與造成負擔相反。",
+            "to": "benefit是好處，拖慢全隊速度的東西不會是好處。"
+          },
+          "B.rationaleZh": {
+            "from": "privilege特權指特殊權利。",
+            "to": "privilege是特權，扛著沉重的相機並不是特殊權利。"
+          },
+          "C.rationaleZh": {
+            "from": "reward獎勵肯定表現。",
+            "to": "reward是獎賞，拖累隊伍的東西不會是獎賞。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 RS01 題幹情境重複 (His … became a liability … team)，RS 題幹直接透露答案；改寫題幹。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0418-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "b8d74be8fb6034cc27f954e5ccfb02b1ecdb3af3004a77b37ae0ad6ef029e18e",
+      "newSha256": "f9b2b1f0bbadf6399acad7036a2032fbb262a297ef529beba2bd366c323a847b",
+      "changes": {
+        "explanation": {
+          "from": "線索是「連講幾小時後嗓音變得沙啞」。hoarse在此表示「聲音沙啞的」。",
+          "to": "連續講了好幾個小時，嗓子用過度，沒有麥克風幾乎讓人聽不見，表示聲音沙啞，所以選hoarse，意思是「聲音沙啞的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "articulate",
+            "to": "cheerful"
+          },
+          "A.rationaleZh": {
+            "from": "從「連講幾小時後嗓音變得沙啞」可排除表示「口齒清晰的」的articulate。",
+            "to": "cheerful是開朗的，心情愉快不會讓人幾乎聽不見她說話。"
+          },
+          "B.rationaleZh": {
+            "from": "confident指「有自信的」，無法說明「連講幾小時後嗓音變得沙啞」。",
+            "to": "confident是有自信的，自信不會讓聲音小到沒有麥克風就聽不見。"
+          },
+          "D.rationaleZh": {
+            "from": "若選fluent，意思會變成「流利的」，和「連講幾小時後嗓音變得沙啞」不合。",
+            "to": "fluent是說話流利，與連續講了好幾小時後聲音出不來的情況相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 articulate/fluent 彼此近義；articulate 改為 cheerful。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0423-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "e0054e1d485a815425d3ae82c5310bcc78a7819c7cd27b4699e632bc43ec217e",
+      "newSha256": "722bbdb2fc0664d9cad5467f6ad0cdb6b734279b2023747dd69f962bec65f020",
+      "changes": {
+        "explanation": {
+          "from": "線索是「為進一步觀察而安排病人住院」。hospitalize在此表示「使住院」。",
+          "to": "診所初步治療後症狀仍然惡化，醫師決定讓病人住院觀察，所以選hospitalize，意思是「使住院」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "transport",
+            "to": "vaccinate"
+          },
+          "A.rationaleZh": {
+            "from": "transport指「運送」，無法說明「為進一步觀察而安排病人住院」。",
+            "to": "vaccinate是接種疫苗，用來預防疾病，無法讓醫師進一步觀察已經惡化的症狀。"
+          },
+          "B.rationaleZh": {
+            "from": "若選discharge，意思會變成「准予出院」，和「為進一步觀察而安排病人住院」不合。",
+            "to": "discharge是讓病人出院，與留院進一步觀察相反。"
+          },
+          "C.text": {
+            "from": "dismiss",
+            "to": "bandage"
+          },
+          "C.rationaleZh": {
+            "from": "從「為進一步觀察而安排病人住院」可排除表示「打發離開」的dismiss。",
+            "to": "bandage是包紮傷口，無法說明需要留下來進一步觀察惡化的症狀。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "transport the patient for further observation (轉送觀察) 可成立；discharge/dismiss 彼此近義。transport 改 vaccinate、dismiss 改 bandage。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0428-S001-PY01",
+      "level": 6,
+      "questionType": "polysemy",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "e1fbbc81967e8afc2e692965786a52ecd3a0fb171895d9524f9627057416ed4d",
+      "newSha256": "750e5cb29683eb193ca14f684aa53be2db7b714d7470adab4662b8a00f84d86e",
+      "changes": {
+        "explanation": {
+          "from": "資金不足使研究人員買不到設備，所以hurdle在這裡表示「障礙」。",
+          "to": "資金不足讓研究人員買不到設備，是計畫遇到的最大困難，所以hurdle在這裡表示「障礙」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "「跨越」著重動作，這裡的線索是「資金不足使研究人員買不到設備」。",
+            "to": "跨越是hurdle當動詞的用法；本句the greatest hurdle前面有冠詞和形容詞，是名詞。"
+          },
+          "C.rationaleZh": {
+            "from": "「資金不足使研究人員買不到設備」不符合「成就」所指的完成事項。",
+            "to": "成就是正面的結果，但資金不足阻礙研究，不是成就。"
+          },
+          "D.text": {
+            "from": "欄架",
+            "to": "預算"
+          },
+          "D.rationaleZh": {
+            "from": "選「欄架」會把語境理解成運動器材，無法解釋「資金不足使研究人員買不到設備」。",
+            "to": "預算是可以使用的經費；本句說的是缺乏經費這個阻礙，hurdle本身不表示預算。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D「欄架」屬於正解字義 S001「障礙；欄架」本身；改為「預算」，重寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0438-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "c414908edc2d2fbdb5afe843af176c7c85ec9dbeab83b3cbc10f8f02366dea74",
+      "newSha256": "093e63497cf85d527751ee9f21afee03f301a00507a56eeb39e1b03b87e08172",
+      "changes": {
+        "explanation": {
+          "from": "線索是「入口的高聳氣勢讓人肅然起敬」。imposing在此表示「壯觀的；令人敬畏的」。",
+          "to": "入口高聳在廣場上，巨大的石柱讓訪客心生敬畏，表示氣勢雄偉，所以選imposing，意思是「壯觀的；令人敬畏的」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "若選portable，意思會變成「可攜式的」，和「入口的高聳氣勢讓人肅然起敬」不合。",
+            "to": "portable是可攜帶的，巨大石柱撐起的入口不可能隨身攜帶。"
+          },
+          "C.rationaleZh": {
+            "from": "從「入口的高聳氣勢讓人肅然起敬」可排除表示「樸素的」的modest。",
+            "to": "modest是樸素、不起眼的，與高聳且令人敬畏的入口相反。"
+          },
+          "D.text": {
+            "from": "inconspicuous",
+            "to": "fragile"
+          },
+          "D.rationaleZh": {
+            "from": "inconspicuous指「不起眼的」，無法說明「入口的高聳氣勢讓人肅然起敬」。",
+            "to": "fragile是易碎的，與巨大石柱撐起、高聳在廣場上的入口不符。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 modest/inconspicuous 彼此近義且皆為反義；inconspicuous 改為 fragile。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0441-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "7cd16f06d219b3194e2dcda1c82edcc4d86fe7518452e6289039711c49f78638",
+      "newSha256": "18bccd5352a0137a3c979aac9837f172d9afe47c02dc867a4371528ea86e26a7",
+      "changes": {
+        "explanation": {
+          "from": "線索是「讓不同需求與背景的學生都能參與」。inclusive在此表示「包容的；包含全部的」。",
+          "to": "讓不同能力和背景的學生都能有意義地參與，又不覺得自己的需求造成別人負擔，表示課堂接納所有人，所以選inclusive，意思是「包容的；包含全部的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "isolated",
+            "to": "empty"
+          },
+          "A.rationaleZh": {
+            "from": "isolated指「孤立的」，無法說明「讓不同需求與背景的學生都能參與」。",
+            "to": "empty是空無一人的，空教室裡沒有學生，也談不上讓學生參與。"
+          },
+          "B.text": {
+            "from": "unwelcoming",
+            "to": "expensive"
+          },
+          "B.rationaleZh": {
+            "from": "從「讓不同需求與背景的學生都能參與」可排除表示「不友善的」的unwelcoming。",
+            "to": "expensive是昂貴的，花費高低與能否接納不同能力、背景的學生無關。"
+          },
+          "D.rationaleZh": {
+            "from": "若選exclusive，意思會變成「排他的」，和「讓不同需求與背景的學生都能參與」不合。",
+            "to": "exclusive是排外的，與讓不同能力和背景的學生都能參與相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 isolated/unwelcoming/exclusive 全是正解反義 (規範 4)；isolated 改 empty、unwelcoming 改 expensive。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0443-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "8cd25a3cde01f5947a7893811d171d6dcb83d1136b2b6e5c35c8087d293bab0b",
+      "newSha256": "1c89b54d9beb74f37acbcd0493382df6d8f60f6a3b2d833a92357593b93323a4",
+      "changes": {
+        "explanation": {
+          "from": "線索是「大眾不在乎環境問題使改革缺乏動力」。indifference在此表示「漠不關心」。",
+          "to": "大眾對環境問題漠不關心，決策者就缺乏動力推動需要長期投資的改革，所以選indifference，意思是「漠不關心」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "從「大眾不在乎環境問題使改革缺乏動力」可排除表示「敏感度」的sensitivity。",
+            "to": "sensitivity是敏感度，大眾對環境問題敏感，會促使決策者推動改革，而不是讓他們卻步。"
+          },
+          "C.rationaleZh": {
+            "from": "若選dedication，意思會變成「奉獻」，和「大眾不在乎環境問題使改革缺乏動力」不合。",
+            "to": "dedication是奉獻，大眾投入環保會支持改革，與「使決策者不願推動改革」相反。"
+          },
+          "D.text": {
+            "from": "commitment",
+            "to": "exposure"
+          },
+          "D.rationaleZh": {
+            "from": "commitment指「投入」，無法說明「大眾不在乎環境問題使改革缺乏動力」。",
+            "to": "exposure是接觸、暴露，大眾接觸環境問題不會讓決策者因此不願推動改革。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 dedication/commitment 彼此近義；commitment 改為 exposure。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0449-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f7f741c6a4ce9237685059222f84555857325aa777f2e6301819a605b7e37916",
+      "newSha256": "f5797b7743914be475cc2ce9bcf9daa3629ee5634265bcb8b5cdc0af3b3f46b9",
+      "changes": {
+        "explanation": {
+          "from": "線索是「無心言語可能使年輕人受到長久傷害」。inflict在此表示「造成；施加(傷害)」。",
+          "to": "主詞是粗心的言論，inflict damage on sb表示對某人造成傷害；這些話會對年輕人造成長久的情感傷害，所以選inflict，意思是「造成；施加(傷害)」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "從「無心言語可能使年輕人受到長久傷害」可排除表示「緩解」的relieve。",
+            "to": "relieve是減輕，與粗心的言論造成長久傷害的方向相反。"
+          },
+          "B.text": {
+            "from": "repair",
+            "to": "suffer"
+          },
+          "B.rationaleZh": {
+            "from": "repair指「修復」，無法說明「無心言語可能使年輕人受到長久傷害」。",
+            "to": "suffer的主詞要是承受傷害的人，粗心的言論本身不會受傷。"
+          },
+          "C.text": {
+            "from": "prevent",
+            "to": "survive"
+          },
+          "C.rationaleZh": {
+            "from": "若選prevent，意思會變成「預防」，和「無心言語可能使年輕人受到長久傷害」不合。",
+            "to": "survive是撐過、倖存，主詞也要是承受傷害的人，不能接damage on young people。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 relieve/repair/prevent 全是正解反義 (規範 4)；repair 改 suffer、prevent 改 survive (主詞須為受害者)。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0456-S001-PR01",
+      "level": 6,
+      "questionType": "preposition",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "7b45c38fef240519dc3b98dd3463348423eb42f2f5963019102e9434892b766a",
+      "newSha256": "5507aace0f2ece4235d770b1a4c47f44ae1068793cb9db08b5f9f1f8baebf795",
+      "changes": {
+        "questionText": {
+          "from": "The editor's insistence _____ checking every quotation against the original recording once helped the newspaper avoid publishing a serious error in a front-page story.",
+          "to": "Despite the coach's insistence _____ regular rest days, several players continued training every morning before school."
+        },
+        "translation": {
+          "from": "編輯堅持逐句比對原始錄音，曾讓報社避免在頭版報導中刊出一項嚴重錯誤。",
+          "to": "儘管教練堅持要有固定的休息日，幾位球員仍每天上學前繼續練習。"
+        },
+        "explanation": {
+          "from": "「insistence on sth」表示堅持某事。這裡用on標示堅持要做的事。",
+          "to": "「insistence on sth」表示堅持某事；本句用on引出教練堅持的「固定休息日」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "by常表示方式或動作執行者。這裡要表達堅持要做的事，insistence on sth才符合句意。",
+            "to": "by常引出動作的執行者或方式；insistence後面要用on引出堅持的內容。"
+          },
+          "C.rationaleZh": {
+            "from": "from常表示來源或起點。這裡要表達堅持要做的事，insistence on sth才符合句意。",
+            "to": "from表示來源或起點，不能引出教練堅持要做到的事。"
+          },
+          "D.rationaleZh": {
+            "from": "with常表示伴隨或使用工具。這裡要表達堅持要做的事，insistence on sth才符合句意。",
+            "to": "with表示伴隨或使用工具；insistence後面要接on，才能說明堅持的內容。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 CC01 題幹情境重複 (insistence on checking every … before publishing)，兩題互相透露答案；改寫題幹。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0457-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "7a73901fe07bc995451660fe3e2258eb4ee95928adff8b6f4c841d258e61f86f",
+      "newSha256": "37148da745ee601d5668daf6bb3c03ebdcfb734b88d458b13498676e2dc4e4c8",
+      "changes": {
+        "explanation": {
+          "from": "線索是「孩子一聽到陌生聲音便本能地伸手」。instinctive在此表示「本能的；直覺的」。",
+          "to": "孩子一聽到黑暗走廊傳來陌生聲響，就伸手去握母親的手，這是不假思索的反應，所以選instinctive，意思是「本能的；直覺的」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "rehearsed",
+            "to": "polite"
+          },
+          "A.rationaleZh": {
+            "from": "若選rehearsed，意思會變成「排練過的」，和「孩子一聽到陌生聲音便本能地伸手」不合。",
+            "to": "polite是有禮貌的；聽到黑暗中的陌生聲響而伸手抓母親的手是出於害怕，與禮貌無關。"
+          },
+          "C.rationaleZh": {
+            "from": "deliberate指「深思熟慮的」，無法說明「孩子一聽到陌生聲音便本能地伸手」。",
+            "to": "deliberate是刻意的、經過考慮的，與聽到聲音當下不假思索的反應相反。"
+          },
+          "D.text": {
+            "from": "delayed",
+            "to": "humorous"
+          },
+          "D.rationaleZh": {
+            "from": "從「孩子一聽到陌生聲音便本能地伸手」可排除表示「延遲的」的delayed。",
+            "to": "humorous是幽默的，孩子在黑暗中受到驚嚇的反應並不好笑。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 rehearsed/deliberate 彼此近義，delayed 句中無法排除；rehearsed 改 polite、delayed 改 humorous。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0480-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "edfd57d48ea09e7cb4999c273bc14ac5774ce4867a1d507b5acd74a2572f72f2",
+      "newSha256": "bf420491a15cce58bb520539c435e678ff39c74c0c2496191a33d813e1623ab4",
+      "changes": {
+        "explanation": {
+          "from": "線索是「夜間散發香氣並可用來窨茶的小白花」。jasmine在此表示「茉莉」。",
+          "to": "小小的白花、香氣甜美，又能放進茶葉裡讓茶吸附香味，是茉莉花，所以選jasmine，意思是「茉莉」。"
+        },
+        "options": {
+          "A.text": {
+            "from": "leather",
+            "to": "sunflower"
+          },
+          "A.rationaleZh": {
+            "from": "若選leather，意思會變成「皮革」，和「夜間散發香氣並可用來窨茶的小白花」不合。",
+            "to": "sunflower向日葵花朵大而呈金黃色，不符合tiny white(小小的白色)。"
+          },
+          "C.text": {
+            "from": "stone",
+            "to": "tulip"
+          },
+          "C.rationaleZh": {
+            "from": "stone指「石頭」，無法說明「夜間散發香氣並可用來窨茶的小白花」。",
+            "to": "tulip鬱金香花朵大、香氣淡，不是製茶時用來讓茶葉吸附香氣的小白花。"
+          },
+          "D.rationaleZh": {
+            "from": "從「夜間散發香氣並可用來窨茶的小白花」可排除表示「棉花」的cotton。",
+            "to": "cotton棉花主要用來取纖維，不是讓茶葉吸附甜美香氣的花。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 leather/stone 不是花，「white ___ flowers」無鑑別度；leather 改 sunflower、stone 改 tulip。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0487-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fb5073bac66cab76fec8e235538e2d2b8fc78f95c36f618b5e1ebb86de0c96e9",
+      "newSha256": "a7375b9cca006c70a1436a750bd703f5d2f9572f5b1be3be22a3029ae59d59dd",
+      "changes": {
+        "explanation": {
+          "from": "線索是「提問讓原本覺得無關的學生產生好奇」。kindle在此表示「點燃；激起」。",
+          "to": "學生原本覺得學科與生活無關，老師一個用心的提問就能讓他們產生好奇，所以選kindle，意思是「點燃；激起」。"
+        },
+        "options": {
+          "B.text": {
+            "from": "weaken",
+            "to": "express"
+          },
+          "B.rationaleZh": {
+            "from": "若選weaken，意思會變成「削弱」，和「提問讓原本覺得無關的學生產生好奇」不合。",
+            "to": "express curiosity是表達好奇，主詞應是感到好奇的人；本句是老師的提問讓學生產生好奇。"
+          },
+          "C.rationaleZh": {
+            "from": "satisfy指「滿足」，無法說明「提問讓原本覺得無關的學生產生好奇」。",
+            "to": "satisfy是滿足；學生原本覺得這門學科與生活無關，還沒有好奇心可以滿足。"
+          },
+          "D.rationaleZh": {
+            "from": "從「提問讓原本覺得無關的學生產生好奇」可排除表示「壓抑」的suppress。",
+            "to": "suppress是壓抑，用心的提問不會壓抑學生的好奇心。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 weaken/suppress 彼此近義且皆為反義；weaken 改為 express。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0490-S001-CC01",
+      "level": 6,
+      "questionType": "cloze-choice",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9a1c6a0ce053d869108c1fd67a55a02ed834a6bfa4e1888c49c8bf296d1c010a",
+      "newSha256": "0f430519b02b46d3c362a6f9ffdad78f101f14afc2438a1c05909544282e82b0",
+      "changes": {
+        "explanation": {
+          "from": "線索是「擁有公寓並向房客收租的女性屋主」。landlady在此表示「女房東」。",
+          "to": "擁有樓裡全部公寓、每月向房客收租的女性是女房東，所以選landlady，意思是「女房東」。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "guest指「訪客」，無法說明「擁有公寓並向房客收租的女性屋主」。",
+            "to": "guest是客人，客人不會擁有整棟樓的公寓並向房客收租。"
+          },
+          "B.text": {
+            "from": "visitor",
+            "to": "plumber"
+          },
+          "B.rationaleZh": {
+            "from": "若選visitor，意思會變成「來訪者」，和「擁有公寓並向房客收租的女性屋主」不合。",
+            "to": "plumber是水電工，負責修理水管，不是向房客收租的人。"
+          },
+          "D.rationaleZh": {
+            "from": "從「擁有公寓並向房客收租的女性屋主」可排除表示「房客」的tenant。",
+            "to": "tenant是房客，是付租金的一方，不是收租的人。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 guest/visitor 彼此近義；visitor 改為 plumber。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0492-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "c83d066f94e8ba415bdecb6829a8fa2bf3588920688a97d47312deb2c5cd960d",
+      "newSha256": "d80d8694d598041835ee02c4b72545effa2c9138588386cd40b3495e92076185",
+      "changes": {
+        "questionText": {
+          "from": "The editor gave reporters considerable _____ in choosing whom to interview locally, but required them to verify every quotation before publication.",
+          "to": "Because the contest rules were written so loosely, the judges had wide _____ to decide which entries deserved the first prize."
+        },
+        "translation": {
+          "from": "編輯給記者相當大的自由挑選當地採訪對象，但要求刊登前核實每一句引言。",
+          "to": "由於比賽規則寫得十分寬鬆，評審有很大的自由決定哪些作品該得首獎。"
+        },
+        "explanation": {
+          "from": "讓記者自行選擇表示有裁量空間。本句的latitude表示「自由度」。",
+          "to": "比賽規則寫得寬鬆，評審就有很大的空間自行決定，所以選latitude，意思是「自由度」。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "publicity曝光度無關選擇權。",
+            "to": "publicity是曝光度，與評審能否自行決定得獎作品無關。"
+          },
+          "C.rationaleZh": {
+            "from": "confidence信心未明確表示決定權。",
+            "to": "confidence是信心，評審有信心並不等於規則給了他們自行決定的空間。"
+          },
+          "D.rationaleZh": {
+            "from": "resistance阻力會妨礙選擇。",
+            "to": "resistance是阻力，規則寬鬆讓評審受到的限制變少，而不是遇到阻力。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "與同字義 RS01 題幹情境重複 (gave … considerable latitude in choosing …)，RS 題幹直接透露答案；改寫題幹。"
+    }
+  ],
+  "phase1Erratum": "L2-0465-S003-PY01、L3-0503-S003-RS01 原列「A.senseId from null」為紀錄錯誤 (原題 A 已連結 S002，未變動)，已刪除該兩筆。",
+  "phase2": {
+    "input": "Vocabulary6000_Round5_Rationales_Rewritten_for_Claude.zip (ChatGPT 重寫 941 題解析)",
+    "summary": {
+      "returnedQuestions": 941,
+      "returnedPassed": 920,
+      "claudeRevised": 23,
+      "claudeRevisedErrors": 9,
+      "claudeRevisedHedgeRule": 14,
+      "rationalesRewritten": 20,
+      "explanationsRewritten": 3
+    },
+    "convention": "revision+1、changeNote 後加「Claude 複核修訂：…」；只改解析/詳解，不改題幹、選項、正解。",
+    "records": [
+      {
+        "questionId": "Q-CEEC108-L1-0426-S002-PY01",
+        "note": "B 解析引用題幹沒有的字串，改寫",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "ask Dad後面要接想問他的事，and can he drive不是另一個條件結果。",
+            "to": "if在ask Dad後引出要問爸爸的內容，意思同whether，並非先提出條件再說結果。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0435-S002-PY01",
+        "note": "B 解析人稱改為與題幹 us 一致",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "three people是她們要找來提問的人，並非要應徵的職缺。",
+            "to": "three people是我們要找來提問的人，並非要應徵的職缺。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0438-S001-CC01",
+        "note": "C 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[C].rationaleZh",
+            "from": "森林以樹木密集為特徵，句子沒提到樹木。",
+            "to": "forest指長滿樹木的區域，surrounded by water on all sides描述的是一整塊被水包圍的陸地。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0454-S003-GM01",
+        "note": "B 解析 earn time 說法不成立，改寫",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "earn time是靠某做法爭取更多時間，這兩小時已是等轉機的空檔。",
+            "to": "earn指靠工作或表現換得報酬，兩小時轉機空檔不是賺來的，句意是設法打發時間。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0473-S002-PY01",
+        "note": "A 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[A].rationaleZh",
+            "from": "loud表示有聲音，微笑未必出聲。",
+            "to": "微笑是不出聲的表情，loud描述的是聽得見的聲音。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0490-S003-PY01",
+        "note": "B 解析誤稱 about 交代地點，改寫",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "地點由about等語境交代，told a lie不在描述任何東西的位置。",
+            "to": "lie表示位於時要接地點，如lies between two mountains，told a lie沒有交代任何東西的位置。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L1-0508-S001-CC01",
+        "note": "B 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "河邊的活動是一起笑，沒提到傷痛。",
+            "to": "laughing together是愉快的經驗，painful的痛苦感受與一起歡笑相衝突。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L2-0446-S003-RS01",
+        "note": "詳解以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "explanation",
+            "from": "ill常形容生病，複數social ills指社會弊病，單靠教育未必能完全解決。",
+            "to": "ill常形容生病，複數social ills指社會弊病，題幹指出單靠教育無法全部解決。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L2-0475-S001-PY01",
+        "note": "D 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[D].rationaleZh",
+            "from": "strawberry是果醬口味，句子沒提到車流。",
+            "to": "spread … on the warm bread是把東西抹在麵包上，車流壅塞不能塗抹。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L2-0505-S001-PY01",
+        "note": "詳解「天候活動」與題幹 outdoor games 不符，改寫",
+        "changes": [
+          {
+            "field": "explanation",
+            "from": "天候活動可能取消，但仍缺正式決定，因此likely是「可能的」。",
+            "to": "學校可能取消戶外比賽，但仍未正式決定，因此likely是「可能的」。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L3-0443-S001-CC01",
+        "note": "C 解析錯字修正",
+        "changes": [
+          {
+            "field": "options[C].rationaleZh",
+            "from": "critic評評論產品，her design說明她是成果的創作者。",
+            "to": "critic負責評論產品，her design說明她是成果的創作者。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L3-0474-S002-PY01",
+        "note": "詳解單數「她」與題幹複數 students 不符，改寫",
+        "changes": [
+          {
+            "field": "explanation",
+            "from": "label someone as lazy表示把人貼上懶惰的標籤，即使她只是學得較慢。",
+            "to": "label someone as lazy表示把人貼上懶惰的標籤，即使學生只是需要較多時間理解新教材。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0419-S001-GM01",
+        "note": "C 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[C].rationaleZh",
+            "from": "即使器物相同，不必然每只要防碰撞；因易碎才分裝。",
+            "to": "identical描述彼此外觀一樣，和逐只包上厚軟墊所防範的碰撞破損無關。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0449-S001-PY01",
+        "note": "D 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[D].rationaleZh",
+            "from": "玻璃球未必有地圖，能標出國與島位置的是地球模型。",
+            "to": "玻璃球只是球形物件，show how far our country was from the island要靠畫出國家與島嶼的地球儀。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0466-S002-RS01",
+        "note": "B 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "the daily grind at work說重複的工作日常，沒有提到機械發聲。",
+            "to": "months of the daily grind at work指一段長期的工作日常，摩擦聲是短暫的聲音，不會持續數月讓她想離開城市。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0468-S001-CC01",
+        "note": "B 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "adviser可以建議，未必有權代表未成年人簽同意。",
+            "to": "legal adviser是提供法律意見的人，不是與parent並列、能替學生簽同意的監護人。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0476-S001-CC01",
+        "note": "D 解析引用題幹沒有的 physical part，改引原文",
+        "changes": [
+          {
+            "field": "options[D].rationaleZh",
+            "from": "software是程式，physical part指硬體。",
+            "to": "software是程式，damaged part inside the machine指實體零件，也就是硬體。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0477-S001-CC01",
+        "note": "B 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "一起用餐增加彼此接觸，文中沒有提到需要個人空間。",
+            "to": "一起用餐是增加彼此接觸，和恢復各自的個人空間方向相反。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0502-S001-PY01",
+        "note": "D 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[D].rationaleZh",
+            "from": "個體未必需要命名，相片用來把不同鯨魚區分開。",
+            "to": "命名是替鯨魚取名字，照片的用途是認出哪一隻，才能追蹤牠們的移動。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L4-0509-S001-CC01",
+        "note": "B 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[B].rationaleZh",
+            "from": "argument提供推論，不一定能以彩色圖像呈現情節。",
+            "to": "argument是說理的論點，讀者不必查字也能看懂故事，靠的是彩色圖像而非推論。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L5-0502-S001-PY01",
+        "note": "C 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[C].rationaleZh",
+            "from": "樹葉未必已腐熟，重點在厚度、覆蓋和保水。",
+            "to": "堆肥是分解後的肥料，題幹說樹葉覆蓋地面並保水，描述的是一層葉子的厚度。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L6-0494-S001-CC01",
+        "note": "D 解析以「未必／未提及」排除，依品質規範 §5、§7 改寫成與題幹線索矛盾的理由",
+        "changes": [
+          {
+            "field": "options[D].rationaleZh",
+            "from": "收藏家以蒐藏藝術品為特徵，文中沒有提到他擁有任何畫作。",
+            "to": "collector指蒐藏藝術品的人，because子句說他從未學過也不懂畫作，強調的是外行。"
+          }
+        ],
+        "revision": "1→2"
+      },
+      {
+        "questionId": "Q-CEEC108-L6-0498-S001-CC01",
+        "note": "C 解析引用題幹沒有的 multiple sections，改引原文",
+        "changes": [
+          {
+            "field": "options[C].rationaleZh",
+            "from": "compact著重篇幅緊湊，multiple sections說需要消化龐大內容。",
+            "to": "compact著重篇幅緊湊，題中建議分成manageable sections，是因為說明太長。"
+          }
+        ],
+        "revision": "1→2"
+      }
+    ]
+  }
+}

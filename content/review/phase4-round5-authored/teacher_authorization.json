@@ -1,0 +1,21 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "explicitUserMessage": "我核准第五輪Authored題庫1,028題的最終版。請使用這次交付的Final ZIP，以當前最新的main重新驗證並完成正式匯入、合併及部署。請確認本批淨增1,028題，Derived授權維持4題。部署後請回報PR、commit、版本號、學生端實際題數及驗證結果。",
+    "scope": "第五輪 Authored 題庫 QB-L1-005～QB-L6-005 (1,028 題：cloze-choice 344、polysemy 420、rare-sense 58、preposition 69、gsat-mock 137，Claude 兩階段複核最終版)。Derived 授權不變；Assessment Holds 維持排除。",
+    "questionCount": 1028,
+    "phase1ClaudeRevisedQuestions": 61,
+    "phase2RationalesRewrittenByChatGPT": 941,
+    "phase2ClaudeRevisedQuestions": 23,
+    "derivedRulesAuthorized": 0,
+    "finalZip": "Vocabulary6000_Round5_Authored_Final.zip",
+    "finalZipSha256": "74891b2170ee0419e7ff296aa472c8b92fd0e68a7418ccf290156126f6698b32",
+    "importId": "IMP-20261214-095945",
+    "basedOn": "main fccaeca (v0.14.3)"
+  }
+}
