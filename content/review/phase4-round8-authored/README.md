@@ -1,6 +1,6 @@
-# 第八輪 Authored 題庫 (QB-L1-008～QB-L6-008)：Claude 獨立複核 (待核准)
+# 第八輪 Authored 題庫 (QB-L1-008～QB-L6-008)：Claude 獨立複核及核准匯入
 
-狀態：**Claude 複核、修訂、驗證及沙盒匯入預演完成；全部仍為 pending，待 Howard 核准後才正式匯入**。學生網站目前不受影響。
+狀態：**Howard 2026-12-14 16:49 (台北) 核准，IMP-20261214-165013 匯入，v0.15.3 (PR #23)**。正式題目在 `content/questions/L1～L6/QB-L?-008.json`；學生端 7,591 → 8,556 題，既有 7,587 題逐題不變。
 
 - 基準：main c8d585a (v0.15.1)，交付前改對 82f8be5 (v0.15.2，第七輪已上線) 重比對；ChatGPT 交付 `Vocabulary6000_Round8_Authored_PART07_final_cumulative.zip` (SHA-256 0ac744d4…)，其 v0.14.5 索引 (5,796 題、holds 105、POS 例外 6) 已過時，全部以 main 重產 (6,696 題、holds 136、POS 例外 9)。
 - 965 題逐題複核：通過 505、修訂 460 (第二答案 123、解析不具體/hedge/循環 308、跨題洩答 19、冠詞洩題 10、其他 8，計次)；刪除 0、暫緩 0。保留全部 Question ID、dedupeGroup、senseId 及正解，revision 0→1。
@@ -11,7 +11,7 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `questions_pending/QB-L?-008.json` | 修訂後題庫 (pending；核准匯入時移到 `content/questions/L?/`) |
+| `teacher_authorization.json` | Howard 核准紀錄 |
 | `question_revision_record.json` | 460 題修訂前後完整題目、SHA-256、類別、原因 |
 | `validation.json` | 匯入前驗證、沙盒、測試及全庫統計 |
 | `sense_coverage_register.json` | 991 字義覆蓋登記 |

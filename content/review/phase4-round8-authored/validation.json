@@ -378,5 +378,45 @@
     "preposition": 5
    }
   }
+ },
+ "formalImport": {
+  "importId": "IMP-20261214-165013",
+  "basedOn": "main 82f8be5 (v0.15.2)",
+  "version": "0.15.3",
+  "approvedBy": "Howard Chang",
+  "approvedAt": "2026-12-14T16:50:17+08:00",
+  "promote": "✓ 複製六檔 → Derived 候選 (不授權) → 學生 runtime → 離線清單 → runtime/Derived/離線清單一致性 → 單元測試 76/76，耗時 19 分 5 秒",
+  "studentQuestions": {
+   "before": 7591,
+   "after": 8556,
+   "authored": 8552,
+   "derived": 4
+  },
+  "existingStudentQuestions": {
+   "old": 7587,
+   "new": 8552,
+   "existingChanged": 0,
+   "existingMissing": 0,
+   "added": 965,
+   "addedNotApproved": 0,
+   "sample": []
+  },
+  "derivedCandidates": {
+   "before": 58798,
+   "after": 58798
+  },
+  "tests": {
+   "build_data/build_derived/build_offline --check": "通過",
+   "check-ui-text": "通過",
+   "check-isolation": "通過",
+   "node unit": "6/6",
+   "python unittest": "76/76",
+   "build_site": "228 個檔案，build 37bdcdd8aaa1，題目 8,556 (Authored 8,552、Derived 4)",
+   "e2e phase3": "32/32",
+   "e2e phase2-quiz": "96/96",
+   "e2e scenarios": "64/64",
+   "e2e retired-sense": "58/58",
+   "e2e isolation (GSAT 唯讀 clone aa24d11)": "29/29"
+  }
  }
 }
