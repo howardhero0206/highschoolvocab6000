@@ -1,0 +1,43 @@
+{
+ "format": "vocab6000-lab/teacher-authorization-record",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "purpose": "Separate teacher authorization record; not an importable content batch.",
+ "teacherAuthorization": {
+  "teacher": "Howard Chang",
+  "date": "2026-12-14",
+  "decidedAt": "2026-12-14T17:03:00+08:00",
+  "explicitUserMessage": "「正式開始 Vocabulary 6000 Lab Phase 4 Round 10 Authored Final Review, Quality Remediation, Import & Deployment」：請逐題實際複核，不採抽樣方式；請特別處理28筆品質修訂提案，逐筆判定採納、調整或拒絕，留下完整紀錄；請直接完成所有六級及本輪品質修訂，不需逐級等待一般作業授權。超出既有授權範圍的決策，個別記錄並請我確認；完成全部驗證後建立PR，依既有授權流程由我確認合併及部署。",
+  "scope": "第十輪 Authored 題庫 QB-L1-010～QB-L6-010 共 791 題 (ChatGPT 編寫 PART01～PART07，Claude 逐題獨立複核最終版)；weary CEEC108-L6-0987-S002 教材修訂 B-L6-010-R01 (C02 改為 weary sb with sth，revision 1→2)。第十輪 21 個暫緩字義維持、無題目；unique n. 正式例外維持；Derived 授權不變。",
+  "pendingTeacherConfirmation": [
+   "PR 合併及部署",
+   "weary S002 C02 的修訂方式 (改為及物句型 weary sb with sth，而非新增不及物字義或刪除)"
+  ],
+  "questionCount": 791,
+  "byType": {
+   "cloze-choice": 248,
+   "polysemy": 299,
+   "rare-sense": 33,
+   "preposition": 82,
+   "gsat-mock": 129
+  },
+  "claudeContentRevisedQuestions": 287,
+  "posFieldOnlyQuestions": 75,
+  "chatgptProposals": {
+   "adopt": 25,
+   "adjust": 3,
+   "reject": 0
+  },
+  "newHolds": 0,
+  "assessmentHoldsIndex": {
+   "before": 136,
+   "after": 136
+  },
+  "derivedRulesAuthorized": 0,
+  "sourceZip": "Vocabulary6000_Round10_Authored_PART07_FINAL.zip",
+  "sourceZipSha256": "e3db7b3da937195bb666819575e5497876a15f378a76429ca943e1e70217599a",
+  "importId": "IMP-20261214-174620",
+  "basedOn": "main f099858 (v0.15.3)",
+  "version": "0.15.5 (暫定；合併時取 main 下一號，第九輪 PR #24 預定 v0.15.4)"
+ }
+}

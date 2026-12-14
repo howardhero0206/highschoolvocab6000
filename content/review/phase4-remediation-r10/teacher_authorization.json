@@ -1,0 +1,83 @@
+{
+ "format": "vocab6000-lab/teacher-authorization-record",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "purpose": "Separate teacher authorization record; not an importable content batch.",
+ "teacherAuthorization": {
+  "teacher": "Howard Chang",
+  "date": "2026-12-14",
+  "method": "decision card in project thread",
+  "question": "教材補修 (16 筆搭配詞+lot 例句) 要依 Claude 複核結果核准匯入嗎?",
+  "choice": "依 Claude 複核核准",
+  "confirmedAt": "2026-12-14T15:53:19+08:00",
+  "optionTextZh": "以 Howard Chang 名義核准 14 個字義修訂 (含 fit 改寫)，fist、ethnic、gloom 列搭配詞數量正式例外，同步 4 題 dependsOn 後建 PR，合併前再確認。",
+  "scope": "只授權本紀錄所列 14 個字義的搭配詞/例句修訂及 3 個搭配詞數量正式例外；不含新題目、不改暫不出題決定、不授權 Derived 規則。",
+  "sensesApproved": [
+   "CEEC108-L1-0819-S005",
+   "CEEC108-L1-0355-S002",
+   "CEEC108-L1-0505-S001",
+   "CEEC108-L2-0575-S001",
+   "CEEC108-L2-0358-S005",
+   "CEEC108-L2-0385-S002",
+   "CEEC108-L3-0395-S002",
+   "CEEC108-L5-0315-S002",
+   "CEEC108-L5-0363-S002",
+   "CEEC108-L5-0372-S002",
+   "CEEC108-L5-0394-S004",
+   "CEEC108-L6-0351-S002",
+   "CEEC108-L6-0353-S002",
+   "CEEC108-L6-0377-S002"
+  ],
+  "collocationCountExceptions": [
+   "CEEC108-L3-0322-S002",
+   "CEEC108-L4-0362-S002",
+   "CEEC108-L6-0386-S002"
+  ],
+  "authoredQuestionsAuthorized": 0,
+  "derivedRulesAuthorized": 0,
+  "publicationAuthorizedByThisRecord": false
+ },
+ "importId": "IMP-20261214-155344",
+ "batches": [
+  {
+   "batchId": "B-L1-000-R02",
+   "file": "content/batches/L1/B-L1-000-R02.json",
+   "sha256": "43af45d22f5de80dd8e0583aa9721668a1f6f70dfbfd3b6574f4cb5d690d8777"
+  },
+  {
+   "batchId": "B-L1-004-R02",
+   "file": "content/batches/L1/B-L1-004-R02.json",
+   "sha256": "fd1bf895bc348701466a5f7f734387dc7951cc662a83f7845192e01244f9de33"
+  },
+  {
+   "batchId": "B-L1-005-R01",
+   "file": "content/batches/L1/B-L1-005-R01.json",
+   "sha256": "cb2a3a8c541f28162b5fe76bd497ac2383e5ad5422d4c2ae5199c1828578c921"
+  },
+  {
+   "batchId": "B-L2-000-R02",
+   "file": "content/batches/L2/B-L2-000-R02.json",
+   "sha256": "795244848161ec401a54d01bcf55e0599fe73fb7459fe83f7a5a6cd9471b9327"
+  },
+  {
+   "batchId": "B-L2-004-R02",
+   "file": "content/batches/L2/B-L2-004-R02.json",
+   "sha256": "073a9fed8d6b740d2a1b6d5a6ffb03f632cec3d16aac717287389aff1103db61"
+  },
+  {
+   "batchId": "B-L3-004-R02",
+   "file": "content/batches/L3/B-L3-004-R02.json",
+   "sha256": "5fb7e44b644772431a498f770807adac2bf020200281cbc402a64fda75d1885b"
+  },
+  {
+   "batchId": "B-L5-004-R02",
+   "file": "content/batches/L5/B-L5-004-R02.json",
+   "sha256": "52d46f90f1d312ac3a97435ec8f9c819ef792e78ef43057a1ad1fba718901a41"
+  },
+  {
+   "batchId": "B-L6-004-R02",
+   "file": "content/batches/L6/B-L6-004-R02.json",
+   "sha256": "ad870d1f76d6d2333e14b7cf7dce3e0f91d5286adb58201f82f5ab5a0b21f1a7"
+  }
+ ]
+}

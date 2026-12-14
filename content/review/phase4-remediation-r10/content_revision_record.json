@@ -1,0 +1,1054 @@
+{
+ "documentType": "content-remediation-record",
+ "basedOn": "main c8d585a (v0.15.1)",
+ "proposalFile": "content/review/phase4-remediation-r10/chatgpt_remediation_proposals.json",
+ "proposalSourceZipSha256": "93971248215a78560fbde1c9096ad519826075ef24184c03a8341b32d0bd8fba",
+ "reviewedBy": "Claude",
+ "reviewedAt": "2026-12-14T15:45:00+08:00",
+ "decidedBy": "Howard Chang",
+ "decidedAt": "2026-12-14T15:53:19+08:00",
+ "importId": "IMP-20261214-155344",
+ "decisionNoteZh": "Howard 以決策卡選「依 Claude 複核核准」：核准 14 個字義修訂 (12 筆搭配詞照 ChatGPT 提案、fit adv. 搭配詞由 Claude 修訂、lot n. 例句改寫)，fist vt.、ethnic n.、gloom vi. 列搭配詞數量正式例外。保留所有 ID；字義 revision +1 後重新核准；其他內容不變。",
+ "newBatches": {
+  "B-L1-000-R01": "B-L1-000-R02",
+  "B-L1-004-R01": "B-L1-004-R02",
+  "B-L1-005": "B-L1-005-R01",
+  "B-L2-000-R01": "B-L2-000-R02",
+  "B-L2-004-R01": "B-L2-004-R02",
+  "B-L3-004-R01": "B-L3-004-R02",
+  "B-L5-004-R01": "B-L5-004-R02",
+  "B-L6-004-R01": "B-L6-004-R02"
+ },
+ "changes": [
+  {
+   "senseId": "CEEC108-L1-0819-S005",
+   "headword": "spring",
+   "batchFrom": "B-L1-000-R01",
+   "batchTo": "B-L1-000-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L1-0819-S005-C02",
+    "text": "spring into existence",
+    "meaningZh": "突然形成；迅速出現",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L1-0819-S005-C02",
+     "text": "spring into existence",
+     "meaningZh": "突然形成；迅速出現",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": false,
+   "before": {
+    "senseId": "CEEC108-L1-0819-S005",
+    "formId": "CEEC108-L1-0819-F01",
+    "pos": "vi.",
+    "meaningZh": "突然出現；迅速興起",
+    "cefr": "B1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L1-0819-S005-EX01",
+      "en": "New shops sprang up near the station after it opened.",
+      "zh": "車站啟用後，附近迅速開了許多新店。",
+      "target": {
+       "text": "sprang",
+       "occurrence": 1
+      },
+      "wordCount": 10,
+      "source": "original-draft"
+     },
+     {
+      "exampleId": "CEEC108-L1-0819-S005-EX02",
+      "en": "Flowers sprang up in the garden after a week of rain.",
+      "zh": "下了一週雨後，花園裡突然長出了花朵。",
+      "target": {
+       "text": "sprang",
+       "occurrence": 1
+      },
+      "wordCount": 11,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L1-0819-S005-C01",
+      "text": "spring up",
+      "meaningZh": "突然出現；迅速興起",
+      "type": "phrasal-verb",
+      "particle": "up"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "熟字僻義分類複核：保留",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T00:57:11+08:00"
+    },
+    "isRareSense": true,
+    "rareSenseStatus": "confirmed",
+    "grammar": {
+     "transitivity": "intransitive"
+    }
+   }
+  },
+  {
+   "senseId": "CEEC108-L1-0355-S002",
+   "headword": "good",
+   "batchFrom": "B-L1-004-R01",
+   "batchTo": "B-L1-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L1-0355-S002-C02",
+    "text": "sleep good",
+    "meaningZh": "睡得很好(美式非正式；正式用語為sleep well)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L1-0355-S002-C02",
+     "text": "sleep good",
+     "meaningZh": "睡得很好(美式非正式；正式用語為sleep well)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L1-0355-S002",
+    "formId": "CEEC108-L1-0355-F01",
+    "pos": "adv.",
+    "meaningZh": "好地(美式非正式用法)",
+    "cefr": "A2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L1-0355-S002-EX01",
+      "en": "You did good on that test, just like I knew you would.",
+      "zh": "你那次考試表現很好，就像我早知道的一樣。",
+      "target": {
+       "text": "good",
+       "occurrence": 1
+      },
+      "wordCount": 12,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L1-0355-S002-C01",
+      "text": "do good",
+      "meaningZh": "做得好(口語)",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:29+08:00"
+    },
+    "isRareSense": false,
+    "rareSenseStatus": "rejected"
+   }
+  },
+  {
+   "senseId": "CEEC108-L1-0505-S001",
+   "headword": "lot",
+   "batchFrom": "B-L1-005",
+   "batchTo": "B-L1-005-R01",
+   "operation": "replace-example-text",
+   "decision": "accepted",
+   "revisionFrom": 0,
+   "revisionTo": 1,
+   "collocationAdded": null,
+   "chatgptProposal": [
+    {
+     "exampleId": "CEEC108-L1-0505-S001-EX01",
+     "en": "Our class collected a lot of books for the school library.",
+     "zh": "我們班為學校圖書館募集了許多書。",
+     "target": {
+      "text": "lot",
+      "occurrence": 1
+     },
+     "wordCount": 11,
+     "source": "original-draft"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": false,
+   "before": {
+    "senseId": "CEEC108-L1-0505-S001",
+    "formId": "CEEC108-L1-0505-F01",
+    "pos": "n.",
+    "meaningZh": "大量；許多",
+    "cefr": "A2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L1-0505-S001-EX01",
+      "en": "We had a lot of fun at the school party yesterday.",
+      "zh": "我們昨天在學校派對玩得很開心。",
+      "target": {
+       "text": "lot",
+       "occurrence": 1
+      },
+      "wordCount": 11,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L1-0505-S001-C01",
+      "text": "a lot of people",
+      "meaningZh": "許多人",
+      "type": "fixed-phrase"
+     },
+     {
+      "collocationId": "CEEC108-L1-0505-S001-C02",
+      "text": "lots of time",
+      "meaningZh": "許多時間",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 0,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T23:57:44+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T00:30:09+08:00"
+    },
+    "grammar": {
+     "countability": "countable"
+    }
+   }
+  },
+  {
+   "senseId": "CEEC108-L2-0575-S001",
+   "headword": "neither",
+   "batchFrom": "B-L2-000-R01",
+   "batchTo": "B-L2-000-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L2-0575-S001-C02",
+    "text": "neither confirm nor deny",
+    "meaningZh": "既不證實也不否認",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L2-0575-S001-C02",
+     "text": "neither confirm nor deny",
+     "meaningZh": "既不證實也不否認",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": false,
+   "before": {
+    "senseId": "CEEC108-L2-0575-S001",
+    "formId": "CEEC108-L2-0575-F01",
+    "pos": "conj.",
+    "meaningZh": "既不……也不……",
+    "cefr": "B1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L2-0575-S001-EX01",
+      "en": "Neither my brother nor my sister wants to go shopping this afternoon.",
+      "zh": "今天下午我哥哥和姊姊都不想去購物。",
+      "target": {
+       "text": "Neither",
+       "occurrence": 1
+      },
+      "wordCount": 12,
+      "source": "original-draft",
+      "cefr": "B1"
+     },
+     {
+      "exampleId": "CEEC108-L2-0575-S001-EX02",
+      "en": "Neither the students nor their teacher knew why the classroom was locked.",
+      "zh": "學生和老師都不知道教室為什麼上鎖了。",
+      "target": {
+       "text": "Neither",
+       "occurrence": 1
+      },
+      "wordCount": 12,
+      "source": "original-draft",
+      "cefr": "B1"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L2-0575-S001-C01",
+      "text": "neither A nor B",
+      "meaningZh": "既不A也不B",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-12T23:30:03+08:00",
+     "revision": 1,
+     "changeNote": "試行稿擴充：保留原始ID，補足詞形、音標、字義、例句、翻譯及搭配。",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T00:57:11+08:00"
+    },
+    "isRareSense": false,
+    "grammarNotes": [
+     {
+      "topic": "usage",
+      "textZh": "neither A nor B連接對等結構；主詞不同時，動詞常與較近的主詞一致。"
+     }
+    ]
+   }
+  },
+  {
+   "senseId": "CEEC108-L2-0358-S005",
+   "headword": "fit",
+   "batchFrom": "B-L2-004-R01",
+   "batchTo": "B-L2-004-R02",
+   "operation": "append-collocation",
+   "decision": "revised",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L2-0358-S005-C02",
+    "text": "cry fit to break one's heart",
+    "meaningZh": "哭得肝腸寸斷(非正式)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L2-0358-S005-C02",
+     "text": "shout fit to burst",
+     "meaningZh": "大聲叫喊到快要喘不過氣(英式非正式)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "ChatGPT 原提案 shout fit to burst 只是 laugh fit to burst 換動詞，且較少見；改為慣用的 cry fit to break one's heart，同為 fit to 強調結構但屬獨立固定說法。",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L2-0358-S005",
+    "formId": "CEEC108-L2-0358-F01",
+    "pos": "adv.",
+    "meaningZh": "極度地(非正式強調用法)",
+    "cefr": "B1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L2-0358-S005-EX01",
+      "en": "The children laughed fit to burst when their teacher told the funny story.",
+      "zh": "老師講那個有趣的故事時，孩子們笑得快喘不過氣。",
+      "target": {
+       "text": "fit",
+       "occurrence": 1
+      },
+      "wordCount": 13,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L2-0358-S005-C01",
+      "text": "laugh fit to burst",
+      "meaningZh": "笑得快喘不過氣",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:29+08:00"
+    },
+    "isRareSense": true,
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L2-0385-S002",
+   "headword": "fry",
+   "batchFrom": "B-L2-004-R01",
+   "batchTo": "B-L2-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 0,
+   "revisionTo": 1,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L2-0385-S002-C02",
+    "text": "a basket of fries",
+    "meaningZh": "一籃薯條",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L2-0385-S002-C02",
+     "text": "a basket of fries",
+     "meaningZh": "一籃薯條",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L2-0385-S002",
+    "formId": "CEEC108-L2-0385-F01",
+    "pos": "n.",
+    "meaningZh": "一根薯條",
+    "cefr": "B1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L2-0385-S002-EX01",
+      "en": "A single fry fell onto the floor when the child opened the paper bag.",
+      "zh": "孩子打開紙袋時，一根薯條掉到地上。",
+      "target": {
+       "text": "fry",
+       "occurrence": 1
+      },
+      "wordCount": 14,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L2-0385-S002-C01",
+      "text": "a single fry",
+      "meaningZh": "一根薯條",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 0,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:29+08:00"
+    },
+    "isRareSense": false,
+    "grammar": {
+     "countability": "countable"
+    }
+   }
+  },
+  {
+   "senseId": "CEEC108-L3-0395-S002",
+   "headword": "heel",
+   "batchFrom": "B-L3-004-R01",
+   "batchTo": "B-L3-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L3-0395-S002-C02",
+    "text": "heel on command",
+    "meaningZh": "一聽指令就緊跟主人腳邊(訓犬用語)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L3-0395-S002-C02",
+     "text": "heel on command",
+     "meaningZh": "一聽指令就緊跟主人腳邊(訓犬用語)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L3-0395-S002",
+    "formId": "CEEC108-L3-0395-F01",
+    "pos": "vi.",
+    "meaningZh": "緊跟腳邊(狗)",
+    "cefr": "B1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L3-0395-S002-EX01",
+      "en": "The trainer taught the dog to heel whenever they walked along a busy road near the training center.",
+      "zh": "訓練員教狗在訓練中心附近繁忙道路上散步時緊跟腳邊。",
+      "target": {
+       "text": "heel",
+       "occurrence": 1
+      },
+      "wordCount": 18,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L3-0395-S002-C01",
+      "text": "teach a dog to heel",
+      "meaningZh": "教狗跟在腳邊",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:30+08:00"
+    },
+    "isRareSense": true,
+    "grammar": {
+     "transitivity": "intransitive"
+    },
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L5-0315-S002",
+   "headword": "dough",
+   "batchFrom": "B-L5-004-R01",
+   "batchTo": "B-L5-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L5-0315-S002-C02",
+    "text": "shell out some dough",
+    "meaningZh": "花掉一些錢(非正式)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L5-0315-S002-C02",
+     "text": "shell out some dough",
+     "meaningZh": "花掉一些錢(非正式)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L5-0315-S002",
+    "formId": "CEEC108-L5-0315-F01",
+    "pos": "n.",
+    "meaningZh": "錢(非正式)",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0315-S002-EX01",
+      "en": "He needed some extra dough to pay for his car repairs, so he offered to work additional hours at the restaurant that weekend.",
+      "zh": "他需要額外的錢付修車費，因此主動提出那個週末在餐廳多工作幾小時。",
+      "target": {
+       "text": "dough",
+       "occurrence": 1
+      },
+      "wordCount": 23,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0315-S002-C01",
+      "text": "earn some dough",
+      "meaningZh": "賺點錢(口語)",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:30+08:00"
+    },
+    "isRareSense": true,
+    "grammar": {
+     "countability": "uncountable"
+    },
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L5-0363-S002",
+   "headword": "exotic",
+   "batchFrom": "B-L5-004-R01",
+   "batchTo": "B-L5-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L5-0363-S002-C02",
+    "text": "cultivate exotics",
+    "meaningZh": "栽培外來植物(專門用語)",
+    "type": "verb-noun"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L5-0363-S002-C02",
+     "text": "cultivate exotics",
+     "meaningZh": "栽培外來植物(專門用語)",
+     "type": "verb-noun"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L5-0363-S002",
+    "formId": "CEEC108-L5-0363-F01",
+    "pos": "n.",
+    "meaningZh": "外來植物或動物(專門用語)",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0363-S002-EX01",
+      "en": "The botanist described the plant as an exotic because it had been introduced to the island from a region with a different climate.",
+      "zh": "植物學家將這株植物稱為外來種，因為它從氣候不同的地區引進島上。",
+      "target": {
+       "text": "exotic",
+       "occurrence": 1
+      },
+      "wordCount": 23,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0363-S002-C01",
+      "text": "a tropical exotic",
+      "meaningZh": "熱帶外來種",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:30+08:00"
+    },
+    "isRareSense": true,
+    "grammar": {
+     "countability": "countable"
+    },
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L5-0372-S002",
+   "headword": "external",
+   "batchFrom": "B-L5-004-R01",
+   "batchTo": "B-L5-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L5-0372-S002-C02",
+    "text": "judge by externals",
+    "meaningZh": "憑外在表象判斷",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L5-0372-S002-C02",
+     "text": "judge by externals",
+     "meaningZh": "憑外在表象判斷",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L5-0372-S002",
+    "formId": "CEEC108-L5-0372-F01",
+    "pos": "n.",
+    "meaningZh": "外在表象(通常複數)",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0372-S002-EX01",
+      "en": "The author urges readers not to judge others by externals such as clothing and wealth, but to pay attention to character and personal values.",
+      "zh": "作者勸讀者別以衣著與財富等外在表象評價他人，而應注意品格與個人價值。",
+      "target": {
+       "text": "externals",
+       "occurrence": 1
+      },
+      "wordCount": 24,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0372-S002-C01",
+      "text": "mere externals",
+      "meaningZh": "僅僅外在表象",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:30+08:00"
+    },
+    "isRareSense": true,
+    "grammar": {
+     "countability": "plural-only"
+    },
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L5-0394-S004",
+   "headword": "foul",
+   "batchFrom": "B-L5-004-R01",
+   "batchTo": "B-L5-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L5-0394-S004-C02",
+    "text": "bunt the ball foul",
+    "meaningZh": "把球觸擊成界外球(棒球)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L5-0394-S004-C02",
+     "text": "bunt the ball foul",
+     "meaningZh": "把球觸擊成界外球(棒球)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L5-0394-S004",
+    "formId": "CEEC108-L5-0394-F01",
+    "pos": "adv.",
+    "meaningZh": "(棒球)打成界外地",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0394-S004-EX01",
+      "en": "The batter hit the ball foul during the final inning, giving the opposing team another opportunity to prepare for the next pitch.",
+      "zh": "打者在最後一局打出界外球，讓對方有另一次機會準備下一球。",
+      "target": {
+       "text": "foul",
+       "occurrence": 1
+      },
+      "wordCount": 22,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0394-S004-C01",
+      "text": "hit a ball foul",
+      "meaningZh": "打出界外球",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:30+08:00"
+    },
+    "isRareSense": false
+   }
+  },
+  {
+   "senseId": "CEEC108-L6-0351-S002",
+   "headword": "flaw",
+   "batchFrom": "B-L6-004-R01",
+   "batchTo": "B-L6-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L6-0351-S002-C02",
+    "text": "be flawed by inconsistencies",
+    "meaningZh": "因前後不一致而有缺陷",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L6-0351-S002-C02",
+     "text": "be flawed by inconsistencies",
+     "meaningZh": "因前後不一致而有缺陷",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L6-0351-S002",
+    "formId": "CEEC108-L6-0351-F01",
+    "pos": "vt.",
+    "meaningZh": "使有缺陷",
+    "cefr": "C1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L6-0351-S002-EX01",
+      "en": "Unreliable data can flaw an otherwise well-designed study by introducing errors that undermine the conclusions drawn from the analysis of its results.",
+      "zh": "不可靠數據可能藉由引入削弱分析結論的錯誤，使原本設計良好的研究有缺陷。",
+      "target": {
+       "text": "flaw",
+       "occurrence": 1
+      },
+      "wordCount": 22,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L6-0351-S002-C01",
+      "text": "flaw a study",
+      "meaningZh": "使研究產生缺陷",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:31+08:00"
+    },
+    "isRareSense": false,
+    "grammar": {
+     "transitivity": "transitive"
+    },
+    "rareSenseStatus": "rejected"
+   }
+  },
+  {
+   "senseId": "CEEC108-L6-0353-S002",
+   "headword": "flunk",
+   "batchFrom": "B-L6-004-R01",
+   "batchTo": "B-L6-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L6-0353-S002-C02",
+    "text": "a flunk in math",
+    "meaningZh": "數學不及格的成績(非正式、罕用)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L6-0353-S002-C02",
+     "text": "a flunk in math",
+     "meaningZh": "數學不及格的成績(非正式、罕用)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L6-0353-S002",
+    "formId": "CEEC108-L6-0353-F01",
+    "pos": "n.",
+    "meaningZh": "不及格的成績(非正式)",
+    "cefr": "C1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L6-0353-S002-EX01",
+      "en": "After receiving a flunk in mathematics, the student sought additional help from her teacher and developed a more effective study routine for the next semester.",
+      "zh": "數學得到不及格成績後，學生向老師尋求額外協助，為下學期培養更有效的讀書習慣。",
+      "target": {
+       "text": "flunk",
+       "occurrence": 1
+      },
+      "wordCount": 25,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L6-0353-S002-C01",
+      "text": "get a flunk",
+      "meaningZh": "得到不及格成績",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:31+08:00"
+    },
+    "isRareSense": true,
+    "grammar": {
+     "countability": "countable"
+    },
+    "rareSenseStatus": "confirmed"
+   }
+  },
+  {
+   "senseId": "CEEC108-L6-0377-S002",
+   "headword": "gay",
+   "batchFrom": "B-L6-004-R01",
+   "batchTo": "B-L6-004-R02",
+   "operation": "append-collocation",
+   "decision": "accepted",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "collocationAdded": {
+    "collocationId": "CEEC108-L6-0377-S002-C02",
+    "text": "gays and lesbians",
+    "meaningZh": "男同性戀者與女同性戀者(名詞並列；辨識舊文或團體用語)",
+    "type": "fixed-phrase"
+   },
+   "chatgptProposal": [
+    {
+     "collocationId": "CEEC108-L6-0377-S002-C02",
+     "text": "gays and lesbians",
+     "meaningZh": "男同性戀者與女同性戀者(名詞並列；辨識舊文或團體用語)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "claudeNoteZh": "",
+   "assessmentHold": true,
+   "before": {
+    "senseId": "CEEC108-L6-0377-S002",
+    "formId": "CEEC108-L6-0377-F01",
+    "pos": "n.",
+    "meaningZh": "同性戀者(名詞；可能冒犯，避免用於稱呼他人)",
+    "cefr": "C1",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L6-0377-S002-EX01",
+      "en": "In older texts, the phrase a gay may refer to a gay person, but this noun usage is generally discouraged in respectful contemporary writing.",
+      "zh": "舊文本中的a gay可能指同性戀者，但在尊重他人的當代寫作中，一般不建議這種名詞用法。",
+      "target": {
+       "text": "gay",
+       "occurrence": 1
+      },
+      "wordCount": 24,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L6-0377-S002-C01",
+      "text": "gay person",
+      "meaningZh": "同性戀者(建議使用)",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-13T22:10:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-13T22:24:31+08:00"
+    },
+    "isRareSense": false,
+    "grammar": {
+     "countability": "countable"
+    },
+    "rareSenseStatus": "rejected"
+   }
+  }
+ ],
+ "authoredDependsOnUpdates": [
+  {
+   "questionId": "Q-CEEC108-L1-0819-S005-RS01",
+   "batchId": "QB-L1-000",
+   "dependsOnId": "CEEC108-L1-0819-S005",
+   "role": "answer",
+   "revisionFrom": 1,
+   "revisionTo": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0819-S005-RS01",
+   "batchId": "QB-L1-000",
+   "dependsOnId": "CEEC108-L1-0819-S005-EX01",
+   "role": "stem",
+   "revisionFrom": 1,
+   "revisionTo": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0819-S005-GM01",
+   "batchId": "QB-L1-000",
+   "dependsOnId": "CEEC108-L1-0819-S005",
+   "role": "answer",
+   "revisionFrom": 1,
+   "revisionTo": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0505-S001-PY01",
+   "batchId": "QB-L1-005",
+   "dependsOnId": "CEEC108-L1-0505-S001",
+   "role": "answer",
+   "revisionFrom": 0,
+   "revisionTo": 1
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0575-S001-CC01",
+   "batchId": "QB-L2-000",
+   "dependsOnId": "CEEC108-L2-0575-S001",
+   "role": "answer",
+   "revisionFrom": 1,
+   "revisionTo": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0575-S001-CC01",
+   "batchId": "QB-L2-000",
+   "dependsOnId": "CEEC108-L2-0575-S001-EX01",
+   "role": "stem",
+   "revisionFrom": 1,
+   "revisionTo": 2
+  }
+ ],
+ "authoredRevalidationZh": {
+  "Q-CEEC108-L1-0819-S005-RS01": "題幹＝EX01 (未修改)，選項及答案不受新增搭配詞影響；只同步 dependsOn。",
+  "Q-CEEC108-L1-0819-S005-GM01": "不引用例句或搭配詞，答案 sprang 不受影響；只同步 dependsOn。",
+  "Q-CEEC108-L2-0575-S001-CC01": "題幹＝EX01 (未修改)，Neither…nor 答案唯一；只同步 dependsOn。",
+  "Q-CEEC108-L1-0505-S001-PY01": "題幹不使用 EX01，lot 例句改寫不影響答案及誘答；只同步 dependsOn。"
+ }
+}

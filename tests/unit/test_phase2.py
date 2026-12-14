@@ -17,6 +17,9 @@ CREV = ROOT / 'content' / 'review' / 'phase2-1' / 'content_revision_record.json'
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 VARIANTS = {v['questionId']: v['text'] for v in L.load_json(ROOT / 'content' / 'derived-answer-variants.json')['variants']}
 RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_record.json'
+# Pilot 定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
+LATER_DEP_ARGS = [a for p in [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json'] if p.exists()
+                  for a in ('--later-depends-on-updates', str(p))]
 
 
 def active_docs(content=ROOT / 'content', pilot=True):
@@ -38,6 +41,16 @@ def tmp_content():
     return d
 
 
+def active_batch_path(content, lv, prefix):
+    """某級某系列 (如 B-L1-000) 目前生效的批次檔 (排除已被 supersedes 取代的舊版)。"""
+    paths = sorted((content / 'batches' / f'L{lv}').glob(f'{prefix}*.json'))
+    docs = {x: L.load_json(x) for x in paths}
+    sup = {b for d in docs.values() for b in d.get('supersedes') or []}
+    act = [x for x, d in docs.items() if d['batchId'] not in sup]
+    assert len(act) == 1, act
+    return act[0]
+
+
 class PilotContentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -51,7 +64,8 @@ class PilotContentTests(unittest.TestCase):
         self.assertEqual(sum(len(e['forms']) for e in ents), 111)
         self.assertEqual(len(senses), 321)
         self.assertEqual(sum(len(s.get('examples') or []) for s in senses), 390)
-        self.assertEqual(sum(len(s.get('collocations') or []) for s in senses), 743)
+        # 743 組 + 全字庫補修 (phase4-remediation-r10) 為 spring S005、neither S001 各補 1 組
+        self.assertEqual(sum(len(s.get('collocations') or []) for s in senses), 745)
         self.assertEqual(sum(1 for s in senses if (s.get('officialPosException') or {}).get('decision') == 'include'), 7)
         self.assertEqual(sum(1 for s in senses if s.get('isRareSense') and s.get('rareSenseStatus') == 'confirmed'), 90)
         self.assertEqual(sum(1 for s in senses if s.get('rareSenseStatus') == 'rejected'), 30)
@@ -69,7 +83,7 @@ class PilotContentTests(unittest.TestCase):
                         self.assertEqual((exc['decision'], exc['decidedBy']), ('include', 'Howard Chang'))
 
     def test_original_batches_superseded_and_ids_preserved(self):
-        orig = [d for d in self.all if not d['batchId'].endswith('-R01')]
+        orig = [d for d in self.all if not re.search(r'-R\d{2}$', d['batchId'])]
         self.assertEqual(len(orig), 6)
         for o in orig:
             self.assertNotIn(L.status_of(o['entries'][0]), ('approved',))
@@ -97,7 +111,7 @@ class PilotContentTests(unittest.TestCase):
         # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
         r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV), '--rationale-revisions', str(CREV.parent / 'rationale_revision_record.json'),
                 '--question-revisions', str(CREV.parent / 'question_revision_record.json'), '--question-revisions', str(CREV.parent / 'final_patch_record.json'),
-            '--approval-record', str(CREV.parent / 'teacher_final_approval_record.json'))
+            '--approval-record', str(CREV.parent / 'teacher_final_approval_record.json'), *LATER_DEP_ARGS)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)
         self.assertIn('40 題已套用', r.stdout)
@@ -234,7 +248,7 @@ class DerivedEngineTests(unittest.TestCase):
     def test_unapproved_senses_never_used(self):
         tmp = tmp_content()
         try:
-            p = tmp / 'content' / 'batches' / 'L1' / 'B-L1-000-R01.json'
+            p = active_batch_path(tmp / 'content', 1, 'B-L1-000')
             d = L.load_json(p)
             target = d['entries'][0]['senses'][0]
             target['review'] = {'status': 'ai-reviewed', 'aiReviewedBy': 'ChatGPT', 'aiReviewedAt': '2026-12-12T23:21:09+08:00', 'revision': 1}
@@ -323,7 +337,7 @@ class BuildAuthorizationTests(unittest.TestCase):
             got = [q['questionId'] for q in L.runtime_questions(out)]
             self.assertEqual(sorted(got), sorted(ids + MATCH4))
             # 字義改回未核准 → 已核准題目引用未核准教材，建置拒絕
-            cp = tmp / 'content' / 'batches' / 'L2' / 'B-L2-000-R01.json'
+            cp = active_batch_path(tmp / 'content', 2, 'B-L2-000')
             d = L.load_json(cp)
             q0 = L.load_json(p)['questions'][0]
             for e in d['entries']:

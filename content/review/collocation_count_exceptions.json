@@ -1,0 +1,60 @@
+{
+ "format": "vocab6000-lab/collocation-count-exceptions",
+ "formatVersion": 1,
+ "generatedBy": "Claude",
+ "description": "全字庫稽核「每個字義至少兩組搭配詞」的正式例外。只在補寫內容沒有獨立搭配價值 (僅數量或介系詞變化、字詞引述) 時列入，不為湊數補寫。日後補上有價值的搭配詞並經複核核准後，從本表移除。",
+ "count": 3,
+ "items": [
+  {
+   "senseId": "CEEC108-L3-0322-S002",
+   "headword": "fist",
+   "status": "formal-exception",
+   "decidedBy": "Howard Chang",
+   "decidedAt": "2026-12-14T15:53:19+08:00",
+   "reasonZh": "fist both hands 只是 fist one's hands 的數量變化，且標「罕用」，沒有獨立搭配價值；常用說法是 clench one's fists。",
+   "rejectedProposal": [
+    {
+     "collocationId": "CEEC108-L3-0322-S002-C02",
+     "text": "fist both hands",
+     "meaningZh": "握緊雙手成拳(罕用)",
+     "type": "verb-noun"
+    }
+   ],
+   "record": "content/review/phase4-remediation-r10/content_revision_record.json"
+  },
+  {
+   "senseId": "CEEC108-L4-0362-S002",
+   "headword": "ethnic",
+   "status": "formal-exception",
+   "decidedBy": "Howard Chang",
+   "decidedAt": "2026-12-14T15:53:19+08:00",
+   "reasonZh": "the term 'ethnics' 是對字詞本身的引述，不是搭配詞；名詞 ethnic 本身罕用且可能冒犯，C01 (members of ethnic minorities) 作為建議替代說法保留。",
+   "rejectedProposal": [
+    {
+     "collocationId": "CEEC108-L4-0362-S002-C02",
+     "text": "the term 'ethnics'",
+     "meaningZh": "ethnics這個稱呼(舊式且可能冒犯，僅供文本辨識)",
+     "type": "fixed-phrase"
+    }
+   ],
+   "record": "content/review/phase4-remediation-r10/content_revision_record.json"
+  },
+  {
+   "senseId": "CEEC108-L6-0386-S002",
+   "headword": "gloom",
+   "status": "formal-exception",
+   "decidedBy": "Howard Chang",
+   "decidedAt": "2026-12-14T15:53:19+08:00",
+   "reasonZh": "gloom about sth 標「罕用」，與 C01 gloom over sth 僅換介系詞，沒有獨立搭配價值。",
+   "rejectedProposal": [
+    {
+     "collocationId": "CEEC108-L6-0386-S002-C02",
+     "text": "gloom about sth",
+     "meaningZh": "為某事悶悶不樂(罕用)",
+     "type": "verb-prep"
+    }
+   ],
+   "record": "content/review/phase4-remediation-r10/content_revision_record.json"
+  }
+ ]
+}

@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import v6klib as L  # noqa: E402
 
 REV = ROOT / 'content' / 'review' / 'phase2-1'
+# Pilot 題目定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
+LATER_DEP_RECORDS = [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json']
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 
 
@@ -89,6 +91,10 @@ class TeacherApprovalTests(unittest.TestCase):
                 '--question-patch', str(REV / 'authored_question_patch.json'), '--content-revisions', str(REV / 'content_revision_record.json'),
                 '--rationale-revisions', str(REV / 'rationale_revision_record.json'), '--question-revisions', str(REV / 'question_revision_record.json'),
                 '--question-revisions', str(REV / 'final_patch_record.json')]
+        # Pilot 定稿之後的教材修訂 (只同步 dependsOn 修訂號)，依時間先後
+        for p in LATER_DEP_RECORDS:
+            if p.exists():
+                base += ['--later-depends-on-updates', str(p)]
         r = subprocess.run(base, cwd=ROOT, capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0, '沒有核准紀錄時，approved 題目必須被拒絕')
         r = subprocess.run(base + ['--approval-record', str(REV / 'teacher_final_approval_record.json')], cwd=ROOT, capture_output=True, text=True)

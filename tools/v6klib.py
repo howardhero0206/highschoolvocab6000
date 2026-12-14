@@ -527,7 +527,7 @@ def validate_questions(doc, cix, rules, issues: Issues):
 
 # 共同命題品質規範 (docs/AUTHORED-QUESTION-QUALITY.md)：只發警告，不擋匯入
 _AN_EXCEPT = ('hour', 'honest', 'honor', 'honour', 'heir', 'herb')
-_A_EXCEPT = ('uni', 'use', 'usu', 'uti', 'uto', 'ura', 'ure', 'euro', 'eul', 'one', 'once', 'ewe')
+_A_EXCEPT = ('uni', 'use', 'usu', 'uti', 'ute', 'uto', 'ura', 'ure', 'euro', 'eul', 'one', 'once', 'ewe')
 
 
 def _wants_an(word):

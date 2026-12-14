@@ -1,0 +1,4300 @@
+{
+ "format": "vocab6000-lab/question-proposal-decision-record",
+ "basedOn": "main f099858 (v0.15.3)",
+ "reviewer": "Claude",
+ "definition": "adopt＝提案修改的欄位照案採用 (提案範圍外的欄位 Claude 仍可另修)；adjust＝Claude 再修改提案本身改動的欄位；reject＝不採用，維持原題。",
+ "summary": {
+  "adopt": 25,
+  "adjust": 3
+ },
+ "records": [
+  {
+   "questionId": "Q-CEEC108-L1-0925-S001-CC01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "加上 Yesterday 限定單日後 daily 不再成立，正確。",
+   "chatgptReason": [
+    "daily在反覆每天閱讀兩次的情境可成立，加入單一日期限定。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0925-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L1-0925",
+    "formId": "CEEC108-L1-0925-F01",
+    "senseId": "CEEC108-L1-0925-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I read the letter _____, once in the morning and once at night.",
+    "options": [
+     {
+      "text": "once",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "兩個時間各讀一次，總數不是一次。",
+      "key": "A"
+     },
+     {
+      "text": "daily",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "daily表示每天，沒有指出同一天的兩次。",
+      "key": "B"
+     },
+     {
+      "text": "twice",
+      "senseId": "CEEC108-L1-0925-S001",
+      "formId": "CEEC108-L1-0925-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "never",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "已明確讀過，不能是從未。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "twice",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "twice"
+    ],
+    "translation": "這封信我讀了兩次，早上一次、晚上一次。",
+    "explanation": "once加once共兩次。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L1-0925-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0925-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0925-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0925",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0925-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L1-0925",
+    "formId": "CEEC108-L1-0925-F01",
+    "senseId": "CEEC108-L1-0925-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Yesterday I read the letter _____, once in the morning and once at night.",
+    "options": [
+     {
+      "text": "once",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "兩個時間各讀一次，總數不是一次。",
+      "key": "A"
+     },
+     {
+      "text": "daily",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "yesterday限定單日，once in the morning and once at night表示同一天內的兩次，而非每天。",
+      "key": "B"
+     },
+     {
+      "text": "twice",
+      "senseId": "CEEC108-L1-0925-S001",
+      "formId": "CEEC108-L1-0925-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "never",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "已明確讀過，不能是從未。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "twice",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "twice"
+    ],
+    "translation": "昨天我讀了那封信兩次，早上一次，晚上一次。",
+    "explanation": "once加once共兩次。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L1-0925-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0925-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0925-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0925",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0931-S001-PY01",
+   "level": 1,
+   "decision": "adjust",
+   "claudeNote": "新題幹 Keep the door closed until the rain stops 與既有 here 題區隔，正確；但提案中誘答 A「並未構成」、D「未描述」仍屬 §5 未提及式排除，Claude 再改寫兩則解析。",
+   "chatgptReason": [
+    "與既有 here 題 Q-CEEC108-L1-0396-S001-PY01 高度近似，改為不同場景。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0931-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0931",
+    "formId": "CEEC108-L1-0931-F01",
+    "senseId": "CEEC108-L1-0931-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Wait here until your mother comes to pick you up.",
+    "options": [
+     {
+      "text": "雖然",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有與等待相反的讓步資訊。",
+      "key": "A"
+     },
+     {
+      "text": "直到",
+      "senseId": "CEEC108-L1-0931-S001",
+      "formId": "CEEC108-L1-0931-F01",
+      "partOfSpeech": "conj.",
+      "key": "B"
+     },
+     {
+      "text": "因為",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "媽媽尚未抵達，不是已發生的等待原因。",
+      "key": "C"
+     },
+     {
+      "text": "每當",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "媽媽來接是此次等待的終點，不是反覆發生的情況。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "直到",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "直到"
+    ],
+    "translation": "在這裡等到媽媽來接你。",
+    "explanation": "until連接子句，表示等候持續至媽媽抵達。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0931-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0931-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0931-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0931",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "until",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0931-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0931",
+    "formId": "CEEC108-L1-0931-F01",
+    "senseId": "CEEC108-L1-0931-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Keep the door closed until the rain stops.",
+    "options": [
+     {
+      "text": "雖然",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "雨停是關門持續的終點，並未構成讓步關係。",
+      "key": "A"
+     },
+     {
+      "text": "直到",
+      "senseId": "CEEC108-L1-0931-S001",
+      "formId": "CEEC108-L1-0931-F01",
+      "partOfSpeech": "conj.",
+      "key": "B"
+     },
+     {
+      "text": "因為",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "雨尚未停止，這個子句限定門保持關閉的期限，而不是原因。",
+      "key": "C"
+     },
+     {
+      "text": "每當",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "指令只要求持續至這場雨停止，未描述每次雨停時反覆發生的事。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "直到",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "直到"
+    ],
+    "translation": "在雨停之前，請讓門保持關閉。",
+    "explanation": "until引導時間子句，雨停是保持門關閉的時間終點。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0931-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0931-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0931-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0931",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "until",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0932-S005-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "正解縮為「上升；好轉」，與教材字義一致，括號用法說明不需放在選項。誘答 C 原解析另由 Claude 改寫 (非提案範圍)。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0932-S005-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0932",
+    "formId": "CEEC108-L1-0932-F01",
+    "senseId": "CEEC108-L1-0932-S005",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Every family has its ups and downs from time to time.",
+    "options": [
+     {
+      "text": "樓上",
+      "partOfSpeech": "n.",
+      "rationaleZh": "此處談生活的順逆，沒有樓層位置。",
+      "key": "A"
+     },
+     {
+      "text": "向上地",
+      "partOfSpeech": "n.",
+      "rationaleZh": "ups是名詞複數，並和downs並列。",
+      "key": "B"
+     },
+     {
+      "text": "提高價格",
+      "partOfSpeech": "n.",
+      "rationaleZh": "未提價格或收費的變動。",
+      "key": "C"
+     },
+     {
+      "text": "上升；好轉(常用ups and downs)",
+      "senseId": "CEEC108-L1-0932-S005",
+      "formId": "CEEC108-L1-0932-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "上升；好轉(常用ups and downs)",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "上升；好轉(常用ups and downs)"
+    ],
+    "translation": "每個家庭偶爾都會有起有落。",
+    "explanation": "ups and downs指生活中的順境與逆境。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0932-S005-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0932-S005",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0932-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0932",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "ups",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0932-S005-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0932",
+    "formId": "CEEC108-L1-0932-F01",
+    "senseId": "CEEC108-L1-0932-S005",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Every family has its ups and downs from time to time.",
+    "options": [
+     {
+      "text": "樓上",
+      "partOfSpeech": "n.",
+      "rationaleZh": "此處談生活的順逆，沒有樓層位置。",
+      "key": "A"
+     },
+     {
+      "text": "向上地",
+      "partOfSpeech": "n.",
+      "rationaleZh": "ups是名詞複數，並和downs並列。",
+      "key": "B"
+     },
+     {
+      "text": "提高價格",
+      "partOfSpeech": "n.",
+      "rationaleZh": "未提價格或收費的變動。",
+      "key": "C"
+     },
+     {
+      "text": "上升；好轉",
+      "senseId": "CEEC108-L1-0932-S005",
+      "formId": "CEEC108-L1-0932-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "上升；好轉",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "上升；好轉"
+    ],
+    "translation": "每個家庭偶爾都會有起有落。",
+    "explanation": "ups and downs指生活中的順境與逆境。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0932-S005-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0932-S005",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0932-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0932",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "ups",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0963-S001-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "誘答 D 新解析引用 find inside the box，具體可用。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0963-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0963",
+    "formId": "CEEC108-L1-0963-F01",
+    "senseId": "CEEC108-L1-0963-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "What did you find inside the little blue box?",
+    "options": [
+     {
+      "text": "誰",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "詢問的是物品。",
+      "key": "A"
+     },
+     {
+      "text": "哪裡",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "盒內的位置已交代。",
+      "key": "B"
+     },
+     {
+      "text": "什麼",
+      "senseId": "CEEC108-L1-0963-S001",
+      "formId": "CEEC108-L1-0963-F01",
+      "partOfSpeech": "pron.",
+      "key": "C"
+     },
+     {
+      "text": "何時",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "不是詢問時間。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "什麼",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "什麼"
+    ],
+    "translation": "你在藍色小盒子裡找到什麼？",
+    "explanation": "what作find的疑問受詞。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0963-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0963-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "What",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0963-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0963",
+    "formId": "CEEC108-L1-0963-F01",
+    "senseId": "CEEC108-L1-0963-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "What did you find inside the little blue box?",
+    "options": [
+     {
+      "text": "誰",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "詢問的是物品。",
+      "key": "A"
+     },
+     {
+      "text": "哪裡",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "盒內的位置已交代。",
+      "key": "B"
+     },
+     {
+      "text": "什麼",
+      "senseId": "CEEC108-L1-0963-S001",
+      "formId": "CEEC108-L1-0963-F01",
+      "partOfSpeech": "pron.",
+      "key": "C"
+     },
+     {
+      "text": "何時",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "find inside the box是在問找到的物品，盒內物品不是時間資訊。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "什麼",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "什麼"
+    ],
+    "translation": "你在藍色小盒子裡找到什麼？",
+    "explanation": "what作find的疑問受詞。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0963-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0963-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "What",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0963-S003-PY01",
+   "level": 1,
+   "decision": "adjust",
+   "claudeNote": "提案改寫的誘答 D 仍含「並未詢問」，Claude 再改寫；誘答 C 一併補具體理由。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0963-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0963",
+    "formId": "CEEC108-L1-0963-F01",
+    "senseId": "CEEC108-L1-0963-S003",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I cannot believe what she said about our class.",
+    "options": [
+     {
+      "text": "所……的事物",
+      "senseId": "CEEC108-L1-0963-S003",
+      "formId": "CEEC108-L1-0963-F01",
+      "partOfSpeech": "pron.",
+      "key": "A"
+     },
+     {
+      "text": "哪個人",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "所指為said的內容。",
+      "key": "B"
+     },
+     {
+      "text": "何時",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "並非時間。",
+      "key": "C"
+     },
+     {
+      "text": "在哪裡",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "不是地點。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "所……的事物",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "所……的事物"
+    ],
+    "translation": "我不敢相信她對我們班所說的話。",
+    "explanation": "what she said表示她所說的話。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0963-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0963-S003",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "what",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0963-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0963",
+    "formId": "CEEC108-L1-0963-F01",
+    "senseId": "CEEC108-L1-0963-S003",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I cannot believe what she said about our class.",
+    "options": [
+     {
+      "text": "所……的事物",
+      "senseId": "CEEC108-L1-0963-S003",
+      "formId": "CEEC108-L1-0963-F01",
+      "partOfSpeech": "pron.",
+      "key": "A"
+     },
+     {
+      "text": "哪個人",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "所指為said的內容。",
+      "key": "B"
+     },
+     {
+      "text": "何時",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "並非時間。",
+      "key": "C"
+     },
+     {
+      "text": "在哪裡",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "said about our class指出她談論班級的內容，並未詢問她說話的地點。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "所……的事物",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "所……的事物"
+    ],
+    "translation": "我不敢相信她對我們班所說的話。",
+    "explanation": "what she said表示她所說的話。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0963-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0963-S003",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0963",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "what",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0965-S002-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "提案改寫的誘答 A 解析可用，照案採納；提案未處理的誘答 C、D 解析過短，Claude 另行改寫 (不屬提案範圍)。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0965-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0965",
+    "formId": "CEEC108-L1-0965-F01",
+    "senseId": "CEEC108-L1-0965-S002",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Leave your bag where nobody can trip over it.",
+    "options": [
+     {
+      "text": "當……時",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "不是時間關係。",
+      "key": "A"
+     },
+     {
+      "text": "在……的地方",
+      "senseId": "CEEC108-L1-0965-S002",
+      "formId": "CEEC108-L1-0965-F01",
+      "partOfSpeech": "conj.",
+      "key": "B"
+     },
+     {
+      "text": "即使",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有讓步。",
+      "key": "C"
+     },
+     {
+      "text": "因為",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "子句界定放置地點。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "在……的地方",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "在……的地方"
+    ],
+    "translation": "把包放在不會絆倒人的地方。",
+    "explanation": "where引導地點子句。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0965-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0965-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0965-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0965",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "where",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0965-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0965",
+    "formId": "CEEC108-L1-0965-F01",
+    "senseId": "CEEC108-L1-0965-S002",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Leave your bag where nobody can trip over it.",
+    "options": [
+     {
+      "text": "當……時",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "where nobody can trip over it界定放包的位置，不是放包的時刻。",
+      "key": "A"
+     },
+     {
+      "text": "在……的地方",
+      "senseId": "CEEC108-L1-0965-S002",
+      "formId": "CEEC108-L1-0965-F01",
+      "partOfSpeech": "conj.",
+      "key": "B"
+     },
+     {
+      "text": "即使",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有讓步。",
+      "key": "C"
+     },
+     {
+      "text": "因為",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "子句界定放置地點。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "在……的地方",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "在……的地方"
+    ],
+    "translation": "把包放在不會絆倒人的地方。",
+    "explanation": "where引導地點子句。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0965-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0965-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0965-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0965",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "where",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0967-S001-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "提案改寫的誘答 A 解析可用，照案採納；提案未處理的誘答 B「沒有問所有權」過短，Claude 另行改寫 (不屬提案範圍)。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0967-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0967",
+    "formId": "CEEC108-L1-0967-F01",
+    "senseId": "CEEC108-L1-0967-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Which of the three pictures shows a mountain village?",
+    "options": [
+     {
+      "text": "什麼時候",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "不是詢問時間。",
+      "key": "A"
+     },
+     {
+      "text": "誰的",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "沒有問所有權。",
+      "key": "B"
+     },
+     {
+      "text": "哪一個",
+      "senseId": "CEEC108-L1-0967-S001",
+      "formId": "CEEC108-L1-0967-F01",
+      "partOfSpeech": "pron.",
+      "key": "C"
+     },
+     {
+      "text": "多少張",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "三張的數量已明示。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "哪一個",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "哪一個"
+    ],
+    "translation": "這三張照片中哪一張呈現山村？",
+    "explanation": "which of表示從指定範圍挑選。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0967-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0967-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0967-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0967",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "Which",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0967-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0967",
+    "formId": "CEEC108-L1-0967-F01",
+    "senseId": "CEEC108-L1-0967-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Which of the three pictures shows a mountain village?",
+    "options": [
+     {
+      "text": "什麼時候",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "three pictures明示三張候選照片，問題要求選出呈現山村的那張，而非詢問時間。",
+      "key": "A"
+     },
+     {
+      "text": "誰的",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "沒有問所有權。",
+      "key": "B"
+     },
+     {
+      "text": "哪一個",
+      "senseId": "CEEC108-L1-0967-S001",
+      "formId": "CEEC108-L1-0967-F01",
+      "partOfSpeech": "pron.",
+      "key": "C"
+     },
+     {
+      "text": "多少張",
+      "partOfSpeech": "pron.",
+      "rationaleZh": "三張的數量已明示。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "哪一個",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "哪一個"
+    ],
+    "translation": "這三張照片中哪一張呈現山村？",
+    "explanation": "which of表示從指定範圍挑選。",
+    "partOfSpeech": "pron.",
+    "dedupeGroup": "DG-CEEC108-L1-0967-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0967-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0967-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0967",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "Which",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0968-S001-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "正解縮為「當……時」，與誘答長度相當。誘答 C、D 另由 Claude 改寫 (非提案範圍)。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0968-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0968",
+    "formId": "CEEC108-L1-0968-F01",
+    "senseId": "CEEC108-L1-0968-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I washed the dishes while Dad prepared our breakfast.",
+    "options": [
+     {
+      "text": "當……時；在……期間",
+      "senseId": "CEEC108-L1-0968-S001",
+      "formId": "CEEC108-L1-0968-F01",
+      "partOfSpeech": "conj.",
+      "key": "A"
+     },
+     {
+      "text": "然而",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "兩個動作同時發生，並非對比。",
+      "key": "B"
+     },
+     {
+      "text": "直到",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有終止時點。",
+      "key": "C"
+     },
+     {
+      "text": "除非",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "不涉及條件限制。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "當……時；在……期間",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "當……時；在……期間"
+    ],
+    "translation": "爸爸準備早餐時，我洗了碗。",
+    "explanation": "while連接同時進行的動作。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0968-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0968-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "while",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0968-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0968",
+    "formId": "CEEC108-L1-0968-F01",
+    "senseId": "CEEC108-L1-0968-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I washed the dishes while Dad prepared our breakfast.",
+    "options": [
+     {
+      "text": "當……時",
+      "senseId": "CEEC108-L1-0968-S001",
+      "formId": "CEEC108-L1-0968-F01",
+      "partOfSpeech": "conj.",
+      "key": "A"
+     },
+     {
+      "text": "然而",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "兩個動作同時發生，並非對比。",
+      "key": "B"
+     },
+     {
+      "text": "直到",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有終止時點。",
+      "key": "C"
+     },
+     {
+      "text": "除非",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "不涉及條件限制。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "當……時",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "當……時"
+    ],
+    "translation": "爸爸準備早餐時，我洗了碗。",
+    "explanation": "while連接同時進行的動作。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0968-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0968-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "while",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0968-S004-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "正解縮為「然而」，與誘答長度相當。誘答 A、B 另由 Claude 改寫 (非提案範圍)。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0968-S004-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0968",
+    "formId": "CEEC108-L1-0968-F01",
+    "senseId": "CEEC108-L1-0968-S004",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "While I enjoy cold weather, my sister prefers hot summers.",
+    "options": [
+     {
+      "text": "直到",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有時間終點。",
+      "key": "A"
+     },
+     {
+      "text": "每當",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "不是反覆發生的事件。",
+      "key": "B"
+     },
+     {
+      "text": "所以",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "兩人偏好相反而非因果。",
+      "key": "C"
+     },
+     {
+      "text": "然而；雖然(表對比)",
+      "senseId": "CEEC108-L1-0968-S004",
+      "formId": "CEEC108-L1-0968-F01",
+      "partOfSpeech": "conj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "然而；雖然(表對比)",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "然而；雖然(表對比)"
+    ],
+    "translation": "我喜歡冷天氣，然而妹妹偏愛炎熱的夏天。",
+    "explanation": "while在此連接相反偏好。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0968-S004-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0968-S004",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "While",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0968-S004-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0968",
+    "formId": "CEEC108-L1-0968-F01",
+    "senseId": "CEEC108-L1-0968-S004",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "While I enjoy cold weather, my sister prefers hot summers.",
+    "options": [
+     {
+      "text": "直到",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "沒有時間終點。",
+      "key": "A"
+     },
+     {
+      "text": "每當",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "不是反覆發生的事件。",
+      "key": "B"
+     },
+     {
+      "text": "所以",
+      "partOfSpeech": "conj.",
+      "rationaleZh": "兩人偏好相反而非因果。",
+      "key": "C"
+     },
+     {
+      "text": "然而",
+      "senseId": "CEEC108-L1-0968-S004",
+      "formId": "CEEC108-L1-0968-F01",
+      "partOfSpeech": "conj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "然而",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "然而"
+    ],
+    "translation": "我喜歡冷天氣，然而妹妹偏愛炎熱的夏天。",
+    "explanation": "while在此連接相反偏好。",
+    "partOfSpeech": "conj.",
+    "dedupeGroup": "DG-CEEC108-L1-0968-S004-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0968-S004",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0968",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "While",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0980-S003-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "正解縮為「但願」。誘答 A 另由 Claude 改寫 (非提案範圍)。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0980-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0980",
+    "formId": "CEEC108-L1-0980-F01",
+    "senseId": "CEEC108-L1-0980-S003",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I wish I had more free time during the week.",
+    "options": [
+     {
+      "text": "祝賀",
+      "partOfSpeech": "v.",
+      "rationaleZh": "沒有祝賀他人。",
+      "key": "A"
+     },
+     {
+      "text": "但願(與現況相反)",
+      "senseId": "CEEC108-L1-0980-S003",
+      "formId": "CEEC108-L1-0980-F01",
+      "partOfSpeech": "v.",
+      "key": "B"
+     },
+     {
+      "text": "承諾",
+      "partOfSpeech": "v.",
+      "rationaleZh": "had表示與現況相反，非承諾。",
+      "key": "C"
+     },
+     {
+      "text": "預測",
+      "partOfSpeech": "v.",
+      "rationaleZh": "不是預測將來的空閒時間。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "但願(與現況相反)",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "但願(與現況相反)"
+    ],
+    "translation": "但願我平日有更多空閒時間。",
+    "explanation": "wish加過去式表與現況相反的願望。",
+    "partOfSpeech": "v.",
+    "dedupeGroup": "DG-CEEC108-L1-0980-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0980-S003",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0980-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0980",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "wish",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0980-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0980",
+    "formId": "CEEC108-L1-0980-F01",
+    "senseId": "CEEC108-L1-0980-S003",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "I wish I had more free time during the week.",
+    "options": [
+     {
+      "text": "祝賀",
+      "partOfSpeech": "v.",
+      "rationaleZh": "沒有祝賀他人。",
+      "key": "A"
+     },
+     {
+      "text": "但願",
+      "senseId": "CEEC108-L1-0980-S003",
+      "formId": "CEEC108-L1-0980-F01",
+      "partOfSpeech": "v.",
+      "key": "B"
+     },
+     {
+      "text": "承諾",
+      "partOfSpeech": "v.",
+      "rationaleZh": "had表示與現況相反，非承諾。",
+      "key": "C"
+     },
+     {
+      "text": "預測",
+      "partOfSpeech": "v.",
+      "rationaleZh": "不是預測將來的空閒時間。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "但願",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "但願"
+    ],
+    "translation": "但願我平日有更多空閒時間。",
+    "explanation": "wish加過去式表與現況相反的願望。",
+    "partOfSpeech": "v.",
+    "dedupeGroup": "DG-CEEC108-L1-0980-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0980-S003",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0980-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0980",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "wish",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0989-S002-PY01",
+   "level": 1,
+   "decision": "adopt",
+   "claudeNote": "正解縮為「擔憂」。誘答 A、C 另由 Claude 改寫 (非提案範圍)。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L1-0989-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0989",
+    "formId": "CEEC108-L1-0989-F01",
+    "senseId": "CEEC108-L1-0989-S002",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Her main worry was whether the missing dog was safe.",
+    "options": [
+     {
+      "text": "喜悅",
+      "partOfSpeech": "n.",
+      "rationaleZh": "狗的安危未知。",
+      "key": "A"
+     },
+     {
+      "text": "決心",
+      "partOfSpeech": "n.",
+      "rationaleZh": "whether引出令人不安的問題。",
+      "key": "B"
+     },
+     {
+      "text": "計畫",
+      "partOfSpeech": "n.",
+      "rationaleZh": "尚無安排搜救步驟。",
+      "key": "C"
+     },
+     {
+      "text": "擔憂；令人擔憂的事",
+      "senseId": "CEEC108-L1-0989-S002",
+      "formId": "CEEC108-L1-0989-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "擔憂；令人擔憂的事",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "擔憂；令人擔憂的事"
+    ],
+    "translation": "她主要擔憂的是失蹤的狗是否安全。",
+    "explanation": "main worry指心中擔憂的事。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0989-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0989-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0989-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0989",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "worry",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L1-0989-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L1-0989",
+    "formId": "CEEC108-L1-0989-F01",
+    "senseId": "CEEC108-L1-0989-S002",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "Her main worry was whether the missing dog was safe.",
+    "options": [
+     {
+      "text": "喜悅",
+      "partOfSpeech": "n.",
+      "rationaleZh": "狗的安危未知。",
+      "key": "A"
+     },
+     {
+      "text": "決心",
+      "partOfSpeech": "n.",
+      "rationaleZh": "whether引出令人不安的問題。",
+      "key": "B"
+     },
+     {
+      "text": "計畫",
+      "partOfSpeech": "n.",
+      "rationaleZh": "尚無安排搜救步驟。",
+      "key": "C"
+     },
+     {
+      "text": "擔憂",
+      "senseId": "CEEC108-L1-0989-S002",
+      "formId": "CEEC108-L1-0989-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "擔憂",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "擔憂"
+    ],
+    "translation": "她主要擔憂的是失蹤的狗是否安全。",
+    "explanation": "main worry指心中擔憂的事。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0989-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0989-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0989-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0989",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "worry",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0922-S001-CC01",
+   "level": 2,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與instant/experimental的音首不合，改用所有格避免冠詞洩題)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與instant/experimental的音首不合，改用所有格避免冠詞洩題。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L2-0922-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L2-0922",
+    "formId": "CEEC108-L2-0922-F01",
+    "senseId": "CEEC108-L2-0922-S001",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The family prepares a _____ meal every year using recipes passed down for generations.",
+    "options": [
+     {
+      "text": "temporary",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "temporary表示暫時的，不指出世代傳承。",
+      "key": "A"
+     },
+     {
+      "text": "instant",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "instant表示即時的，與食譜傳承無關。",
+      "key": "B"
+     },
+     {
+      "text": "traditional",
+      "senseId": "CEEC108-L2-0922-S001",
+      "formId": "CEEC108-L2-0922-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "experimental",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "experimental指試驗性的，非長期沿襲的做法。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "traditional",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "traditional"
+    ],
+    "translation": "這家人每年使用世代相傳的食譜準備傳統餐點。",
+    "explanation": "passed down for generations指出傳統。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L2-0922-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0922-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0922-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0922",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L2-0922-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L2-0922",
+    "formId": "CEEC108-L2-0922-F01",
+    "senseId": "CEEC108-L2-0922-S001",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The family prepares its _____ meal every year using recipes passed down for generations.",
+    "options": [
+     {
+      "text": "temporary",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "temporary表示暫時的，不指出世代傳承。",
+      "key": "A"
+     },
+     {
+      "text": "instant",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "instant表示即時的，與食譜傳承無關。",
+      "key": "B"
+     },
+     {
+      "text": "traditional",
+      "senseId": "CEEC108-L2-0922-S001",
+      "formId": "CEEC108-L2-0922-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "experimental",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "experimental指試驗性的，非長期沿襲的做法。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "traditional",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "traditional"
+    ],
+    "translation": "這家人每年使用世代相傳的食譜準備傳統餐點。",
+    "explanation": "passed down for generations指出傳統。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L2-0922-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0922-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0922-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0922",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0973-S001-PY01",
+   "level": 2,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (以本題具體語境取代重複的簡短誘答解析)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。另有提案範圍以外的 Claude 修訂 (B)，見逐題修訂紀錄。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L2-0973-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0973",
+    "formId": "CEEC108-L2-0973-F01",
+    "senseId": "CEEC108-L2-0973-S001",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "Use whatever materials are available to repair the broken shelf.",
+    "options": [
+     {
+      "text": "無論何時",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "不是時間。",
+      "key": "A"
+     },
+     {
+      "text": "任何……的",
+      "senseId": "CEEC108-L2-0973-S001",
+      "formId": "CEEC108-L2-0973-F01",
+      "partOfSpeech": "adj.",
+      "key": "B"
+     },
+     {
+      "text": "無論何地",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "不是地點。",
+      "key": "C"
+     },
+     {
+      "text": "任何人",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "whatever修飾materials而非人。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "任何……的",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "任何……的"
+    ],
+    "translation": "用任何現有的材料修理破損的架子。",
+    "explanation": "whatever materials表示任何可用材料。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L2-0973-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0973-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0973-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0973",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "whatever",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L2-0973-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0973",
+    "formId": "CEEC108-L2-0973-F01",
+    "senseId": "CEEC108-L2-0973-S001",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "Use whatever materials are available to repair the broken shelf.",
+    "options": [
+     {
+      "text": "無論何時",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "不是時間。",
+      "key": "A"
+     },
+     {
+      "text": "任何……的",
+      "senseId": "CEEC108-L2-0973-S001",
+      "formId": "CEEC108-L2-0973-F01",
+      "partOfSpeech": "adj.",
+      "key": "B"
+     },
+     {
+      "text": "無論何地",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "whatever修飾materials，指任何可用材料，而非修理架子的地點。",
+      "key": "C"
+     },
+     {
+      "text": "任何人",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "whatever修飾materials而非人。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "任何……的",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "任何……的"
+    ],
+    "translation": "用任何現有的材料修理破損的架子。",
+    "explanation": "whatever materials表示任何可用材料。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L2-0973-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0973-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0973-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0973",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "whatever",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0982-S002-PY01",
+   "level": 2,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。另有提案範圍以外的 Claude 修訂 (B)，見逐題修訂紀錄。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L2-0982-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0982",
+    "formId": "CEEC108-L2-0982-F01",
+    "senseId": "CEEC108-L2-0982-S002",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The roses grow wild along the abandoned railway without human care.",
+    "options": [
+     {
+      "text": "整齊地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "無人整理。",
+      "key": "A"
+     },
+     {
+      "text": "迅速地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "沒有生長速度資訊。",
+      "key": "B"
+     },
+     {
+      "text": "野生地；不受控制地",
+      "senseId": "CEEC108-L2-0982-S002",
+      "formId": "CEEC108-L2-0982-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "秘密地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "未被刻意隱藏。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "野生地；不受控制地",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "野生地；不受控制地"
+    ],
+    "translation": "玫瑰在廢棄鐵路旁野生生長，無人照料。",
+    "explanation": "grow wild指無人工控制地生長。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L2-0982-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0982-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0982-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0982",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "wild",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L2-0982-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0982",
+    "formId": "CEEC108-L2-0982-F01",
+    "senseId": "CEEC108-L2-0982-S002",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The roses grow wild along the abandoned railway without human care.",
+    "options": [
+     {
+      "text": "整齊地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "無人整理。",
+      "key": "A"
+     },
+     {
+      "text": "迅速地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "沒有生長速度資訊。",
+      "key": "B"
+     },
+     {
+      "text": "野生地",
+      "senseId": "CEEC108-L2-0982-S002",
+      "formId": "CEEC108-L2-0982-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "秘密地",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "未被刻意隱藏。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "野生地",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "野生地"
+    ],
+    "translation": "玫瑰在廢棄鐵路旁野生生長，無人照料。",
+    "explanation": "grow wild指無人工控制地生長。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L2-0982-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0982-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0982-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0982",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "wild",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0988-S002-PY01",
+   "level": 2,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (以本題具體語境取代重複的簡短誘答解析)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。另有提案範圍以外的 Claude 修訂 (B)，見逐題修訂紀錄。",
+   "chatgptReason": [
+    "以本題具體語境取代重複的簡短誘答解析。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L2-0988-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0988",
+    "formId": "CEEC108-L2-0988-F01",
+    "senseId": "CEEC108-L2-0988-S002",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The walls looked solid, but faint voices could be heard from within.",
+    "options": [
+     {
+      "text": "在外面",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "from within指從裡面。",
+      "key": "A"
+     },
+     {
+      "text": "附近",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "未限定在附近而在內部。",
+      "key": "B"
+     },
+     {
+      "text": "在內部",
+      "senseId": "CEEC108-L2-0988-S002",
+      "formId": "CEEC108-L2-0988-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "提前",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "不是時間關係。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "在內部",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "在內部"
+    ],
+    "translation": "牆看似厚實，但仍能聽到從內部傳出的微弱聲音。",
+    "explanation": "from within表示從內部。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L2-0988-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0988-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0988-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0988",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "within",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L2-0988-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0988",
+    "formId": "CEEC108-L2-0988-F01",
+    "senseId": "CEEC108-L2-0988-S002",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The walls looked solid, but faint voices could be heard from within.",
+    "options": [
+     {
+      "text": "在外面",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "from within指從裡面。",
+      "key": "A"
+     },
+     {
+      "text": "附近",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "未限定在附近而在內部。",
+      "key": "B"
+     },
+     {
+      "text": "在內部",
+      "senseId": "CEEC108-L2-0988-S002",
+      "formId": "CEEC108-L2-0988-F01",
+      "partOfSpeech": "adv.",
+      "key": "C"
+     },
+     {
+      "text": "提前",
+      "partOfSpeech": "adv.",
+      "rationaleZh": "from within表示聲音從牆內傳來，不是提前發生的時間關係。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "在內部",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "在內部"
+    ],
+    "translation": "牆看似厚實，但仍能聽到從內部傳出的微弱聲音。",
+    "explanation": "from within表示從內部。",
+    "partOfSpeech": "adv.",
+    "dedupeGroup": "DG-CEEC108-L2-0988-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0988-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0988-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0988",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "within",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0998-S003-PY01",
+   "level": 2,
+   "decision": "adjust",
+   "claudeNote": "同意正解過長需縮短，但提案的「一定的分量」偏向「相當的量」，與 three days' worth (三天份) 不貼切，Claude 改為「……的分量」，長度與誘答相當。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L2-0998-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0998",
+    "formId": "CEEC108-L2-0998-F01",
+    "senseId": "CEEC108-L2-0998-S003",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The hikers packed three days' worth of food before leaving the village.",
+    "options": [
+     {
+      "text": "內在價值",
+      "partOfSpeech": "n.",
+      "rationaleZh": "three days'表示份量。",
+      "key": "A"
+     },
+     {
+      "text": "(某金額或時間的)分量",
+      "senseId": "CEEC108-L2-0998-S003",
+      "formId": "CEEC108-L2-0998-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "值得的",
+      "partOfSpeech": "n.",
+      "rationaleZh": "worth of food在此不是形容詞。",
+      "key": "C"
+     },
+     {
+      "text": "食物價格",
+      "partOfSpeech": "n.",
+      "rationaleZh": "天數而非貨幣決定數量。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "(某金額或時間的)分量",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "(某金額或時間的)分量"
+    ],
+    "translation": "健行者離開村莊前準備了足夠三天份量的食物。",
+    "explanation": "three days' worth of food是三天份食物。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L2-0998-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0998-S003",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0998-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0998",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "worth",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L2-0998-S003-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L2-0998",
+    "formId": "CEEC108-L2-0998-F01",
+    "senseId": "CEEC108-L2-0998-S003",
+    "officialLevel": 2,
+    "cefr": "B1",
+    "questionText": "The hikers packed three days' worth of food before leaving the village.",
+    "options": [
+     {
+      "text": "內在價值",
+      "partOfSpeech": "n.",
+      "rationaleZh": "three days'表示份量。",
+      "key": "A"
+     },
+     {
+      "text": "一定的分量",
+      "senseId": "CEEC108-L2-0998-S003",
+      "formId": "CEEC108-L2-0998-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "值得的",
+      "partOfSpeech": "n.",
+      "rationaleZh": "worth of food在此不是形容詞。",
+      "key": "C"
+     },
+     {
+      "text": "食物價格",
+      "partOfSpeech": "n.",
+      "rationaleZh": "天數而非貨幣決定數量。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "一定的分量",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "一定的分量"
+    ],
+    "translation": "健行者離開村莊前準備了足夠三天份量的食物。",
+    "explanation": "three days' worth of food是三天份食物。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L2-0998-S003-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L2-0998-S003",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0998-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L2-0998",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "worth",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0935-S001-CC01",
+   "level": 3,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與exaggerated不合，改用所有格)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與exaggerated不合，改用所有格。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L3-0935-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L3-0935",
+    "formId": "CEEC108-L3-0935-F01",
+    "senseId": "CEEC108-L3-0935-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "The student gave a _____ account of the accident, refusing to invent, exaggerate, or hide any details.",
+    "options": [
+     {
+      "text": "fictional",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "fictional表示虛構，與拒絕捏造細節相反。",
+      "key": "A"
+     },
+     {
+      "text": "selective",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "selective表示只選擇部分資訊，與不隱藏任何細節相反。",
+      "key": "B"
+     },
+     {
+      "text": "truthful",
+      "senseId": "CEEC108-L3-0935-S001",
+      "formId": "CEEC108-L3-0935-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "exaggerated",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "exaggerated表示誇大的，題幹明確拒絕誇大。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "truthful",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "truthful"
+    ],
+    "translation": "學生如實說明事故經過，拒絕捏造、誇大或隱藏任何細節。",
+    "explanation": "refusing to invent, exaggerate, or hide指出誠實描述。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L3-0935-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0935-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0935-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0935",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L3-0935-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L3-0935",
+    "formId": "CEEC108-L3-0935-F01",
+    "senseId": "CEEC108-L3-0935-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "The student gave her _____ account of the accident, refusing to invent, exaggerate, or hide any details.",
+    "options": [
+     {
+      "text": "fictional",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "fictional表示虛構，與拒絕捏造細節相反。",
+      "key": "A"
+     },
+     {
+      "text": "selective",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "selective表示只選擇部分資訊，與不隱藏任何細節相反。",
+      "key": "B"
+     },
+     {
+      "text": "truthful",
+      "senseId": "CEEC108-L3-0935-S001",
+      "formId": "CEEC108-L3-0935-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "exaggerated",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "exaggerated表示誇大的，題幹明確拒絕誇大。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "truthful",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "truthful"
+    ],
+    "translation": "學生如實說明事故經過，拒絕捏造、誇大或隱藏任何細節。",
+    "explanation": "refusing to invent, exaggerate, or hide指出誠實描述。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L3-0935-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0935-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0935-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0935",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0950-S001-CC01",
+   "level": 3,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與occupied不合，改為the以消除提示)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與occupied不合，改為the以消除提示。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L3-0950-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L3-0950",
+    "formId": "CEEC108-L3-0950-F01",
+    "senseId": "CEEC108-L3-0950-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "The receptionist checked the hotel records and found a _____ room that was available for the unexpected guest.",
+    "options": [
+     {
+      "text": "damaged",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "受損狀態不能解釋可供住宿。",
+      "key": "A"
+     },
+     {
+      "text": "occupied",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "已被住客使用的房間不能再提供給來客。",
+      "key": "B"
+     },
+     {
+      "text": "reserved",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "已預訂的房間不能視為未分配空房。",
+      "key": "C"
+     },
+     {
+      "text": "vacant",
+      "senseId": "CEEC108-L3-0950-S001",
+      "formId": "CEEC108-L3-0950-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vacant",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "vacant"
+    ],
+    "translation": "接待員查閱飯店紀錄，找到可供臨時來客住宿的空房。",
+    "explanation": "available指出房間目前空著。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L3-0950-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0950-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0950-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0950",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L3-0950-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L3-0950",
+    "formId": "CEEC108-L3-0950-F01",
+    "senseId": "CEEC108-L3-0950-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "The receptionist checked the hotel records and found the _____ room that was available for the unexpected guest.",
+    "options": [
+     {
+      "text": "damaged",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "受損狀態不能解釋可供住宿。",
+      "key": "A"
+     },
+     {
+      "text": "occupied",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "已被住客使用的房間不能再提供給來客。",
+      "key": "B"
+     },
+     {
+      "text": "reserved",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "已預訂的房間不能視為未分配空房。",
+      "key": "C"
+     },
+     {
+      "text": "vacant",
+      "senseId": "CEEC108-L3-0950-S001",
+      "formId": "CEEC108-L3-0950-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vacant",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "vacant"
+    ],
+    "translation": "接待員查閱飯店紀錄，找到可供臨時來客住宿的空房。",
+    "explanation": "available指出房間目前空著。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L3-0950-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0950-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0950-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0950",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0989-S002-PY01",
+   "level": 3,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。另有提案範圍以外的 Claude 修訂 (B)，見逐題修訂紀錄。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L3-0989-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L3-0989",
+    "formId": "CEEC108-L3-0989-F01",
+    "senseId": "CEEC108-L3-0989-S002",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "To prepare the dessert, whip the cream until it becomes light and fluffy.",
+    "options": [
+     {
+      "text": "攪打；打發(奶油、蛋白)",
+      "senseId": "CEEC108-L3-0989-S002",
+      "formId": "CEEC108-L3-0989-F01",
+      "partOfSpeech": "vt.",
+      "key": "A"
+     },
+     {
+      "text": "鞭子",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "whip是祈使句動詞，不是器具名詞。",
+      "key": "B"
+     },
+     {
+      "text": "加熱",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "蓬鬆來自攪打，題幹沒有熱源。",
+      "key": "C"
+     },
+     {
+      "text": "鞭打",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "此處cream是烹飪材料，不是被鞭打的人或動物。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "攪打；打發(奶油、蛋白)",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "攪打；打發(奶油、蛋白)"
+    ],
+    "translation": "準備甜點時，將鮮奶油打發至輕盈蓬鬆。",
+    "explanation": "cream與light and fluffy指出攪打至蓬鬆。",
+    "partOfSpeech": "vt.",
+    "dedupeGroup": "DG-CEEC108-L3-0989-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0989-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0989-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0989",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "whip",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L3-0989-S002-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L3-0989",
+    "formId": "CEEC108-L3-0989-F01",
+    "senseId": "CEEC108-L3-0989-S002",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "To prepare the dessert, whip the cream until it becomes light and fluffy.",
+    "options": [
+     {
+      "text": "攪打；打發",
+      "senseId": "CEEC108-L3-0989-S002",
+      "formId": "CEEC108-L3-0989-F01",
+      "partOfSpeech": "vt.",
+      "key": "A"
+     },
+     {
+      "text": "鞭子",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "whip是祈使句動詞，不是器具名詞。",
+      "key": "B"
+     },
+     {
+      "text": "加熱",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "蓬鬆來自攪打，題幹沒有熱源。",
+      "key": "C"
+     },
+     {
+      "text": "鞭打",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "此處cream是烹飪材料，不是被鞭打的人或動物。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "攪打；打發",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "攪打；打發"
+    ],
+    "translation": "準備甜點時，將鮮奶油打發至輕盈蓬鬆。",
+    "explanation": "cream與light and fluffy指出攪打至蓬鬆。",
+    "partOfSpeech": "vt.",
+    "dedupeGroup": "DG-CEEC108-L3-0989-S002-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0989-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0989-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0989",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "whip",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0977-S002-RS01",
+   "level": 4,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L4-0977-S002-RS01",
+    "questionType": "rare-sense",
+    "entryId": "CEEC108-L4-0977",
+    "formId": "CEEC108-L4-0977-F01",
+    "senseId": "CEEC108-L4-0977-S002",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "The vain actor checked his reflection constantly and expected everyone to admire his appearance.",
+    "options": [
+     {
+      "text": "自負的；愛慕虛榮的",
+      "senseId": "CEEC108-L4-0977-S002",
+      "formId": "CEEC108-L4-0977-F01",
+      "partOfSpeech": "adj.",
+      "key": "A"
+     },
+     {
+      "text": "徒勞的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "句中形容演員在意外表，不是在描述沒有成果的努力。",
+      "key": "B"
+     },
+     {
+      "text": "謙虛的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "期待人人讚美自己與謙虛相反。",
+      "key": "C"
+     },
+     {
+      "text": "慷慨的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "反覆照鏡子且渴望讚美不表示樂於給予他人。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "自負的；愛慕虛榮的",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "自負的；愛慕虛榮的"
+    ],
+    "translation": "這位愛慕虛榮的演員不斷查看自己的倒影，期待所有人欣賞他的外表。",
+    "explanation": "vain常見義為徒勞的，此處指過度自負或愛慕虛榮。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0977-S002-RS-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0977-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "vain",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L4-0977-S002-RS01",
+    "questionType": "rare-sense",
+    "entryId": "CEEC108-L4-0977",
+    "formId": "CEEC108-L4-0977-F01",
+    "senseId": "CEEC108-L4-0977-S002",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "The vain actor checked his reflection constantly and expected everyone to admire his appearance.",
+    "options": [
+     {
+      "text": "愛慕虛榮的",
+      "senseId": "CEEC108-L4-0977-S002",
+      "formId": "CEEC108-L4-0977-F01",
+      "partOfSpeech": "adj.",
+      "key": "A"
+     },
+     {
+      "text": "徒勞的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "句中形容演員在意外表，不是在描述沒有成果的努力。",
+      "key": "B"
+     },
+     {
+      "text": "謙虛的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "期待人人讚美自己與謙虛相反。",
+      "key": "C"
+     },
+     {
+      "text": "慷慨的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "反覆照鏡子且渴望讚美不表示樂於給予他人。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "愛慕虛榮的",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "愛慕虛榮的"
+    ],
+    "translation": "這位愛慕虛榮的演員不斷查看自己的倒影，期待所有人欣賞他的外表。",
+    "explanation": "vain常見義為徒勞的，此處指過度自負或愛慕虛榮。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0977-S002-RS-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0977-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "vain",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0935-S001-GM01",
+   "level": 4,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與occasional/arbitrary不合，改寫且維持B2與20–25字)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與occasional/arbitrary不合，改寫且維持B2與20–25字。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L4-0935-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L4-0935",
+    "formId": "CEEC108-L4-0935-F01",
+    "senseId": "CEEC108-L4-0935-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "Rather than testing the equipment at random, the engineers adopted a _____ approach in which each component was examined in a predetermined order.",
+    "options": [
+     {
+      "text": "occasional",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "偶爾進行不表示按固定順序逐項檢查。",
+      "key": "A"
+     },
+     {
+      "text": "arbitrary",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "任意選擇正是題幹所排除的方式。",
+      "key": "B"
+     },
+     {
+      "text": "spontaneous",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "自發的做法與predetermined order相反。",
+      "key": "C"
+     },
+     {
+      "text": "systematic",
+      "senseId": "CEEC108-L4-0935-S001",
+      "formId": "CEEC108-L4-0935-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "systematic",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "systematic"
+    ],
+    "translation": "工程師沒有隨機測試設備，而採取有系統的方法，按照預定順序檢查每個零件。",
+    "explanation": "predetermined order說明有系統的方法。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0935-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0935-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0935-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0935",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L4-0935-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L4-0935",
+    "formId": "CEEC108-L4-0935-F01",
+    "senseId": "CEEC108-L4-0935-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "The engineers followed their _____ testing plan by examining each component in a predetermined order instead of checking the equipment at random.",
+    "options": [
+     {
+      "text": "occasional",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "偶爾進行不表示按固定順序逐項檢查。",
+      "key": "A"
+     },
+     {
+      "text": "arbitrary",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "任意選擇正是題幹所排除的方式。",
+      "key": "B"
+     },
+     {
+      "text": "spontaneous",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "自發的做法與predetermined order相反。",
+      "key": "C"
+     },
+     {
+      "text": "systematic",
+      "senseId": "CEEC108-L4-0935-S001",
+      "formId": "CEEC108-L4-0935-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "systematic",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "systematic"
+    ],
+    "translation": "工程師按照既定順序檢查各部件，遵循系統化測試計畫，而非隨機檢查設備。",
+    "explanation": "predetermined order與instead of at random指出有系統的測試方法。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0935-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0935-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0935-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0935",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0977-S001-CC01",
+   "level": 4,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與effortless不合，換成同為子音音首的形容詞)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與effortless不合，換成同為子音音首的形容詞。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L4-0977-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L4-0977",
+    "formId": "CEEC108-L4-0977-F01",
+    "senseId": "CEEC108-L4-0977-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "We made a _____ attempt to recover the file, but every method failed.",
+    "options": [
+     {
+      "text": "effortless",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "題幹說明所有方法失敗，並非強調嘗試毫不費力。",
+      "key": "A"
+     },
+     {
+      "text": "successful",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "每種方法都失敗，不能稱為成功的嘗試。",
+      "key": "B"
+     },
+     {
+      "text": "preventive",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "這是已遺失檔案的復原作業，不是預防遺失。",
+      "key": "C"
+     },
+     {
+      "text": "vain",
+      "senseId": "CEEC108-L4-0977-S001",
+      "formId": "CEEC108-L4-0977-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vain",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "vain"
+    ],
+    "translation": "我們徒勞地嘗試找回檔案，但每種方法都失敗了。",
+    "explanation": "every method failed表示嘗試未成功，vain修飾attempt。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0977-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0977-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L4-0977-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L4-0977",
+    "formId": "CEEC108-L4-0977-F01",
+    "senseId": "CEEC108-L4-0977-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "We spent hours making a _____ attempt to recover the file, but every method failed and nothing was restored.",
+    "options": [
+     {
+      "text": "brief",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "spent hours表明持續數小時，並非短暫嘗試。",
+      "key": "A"
+     },
+     {
+      "text": "successful",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "每種方法都失敗，不能稱為成功的嘗試。",
+      "key": "B"
+     },
+     {
+      "text": "preventive",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "這是已遺失檔案的復原作業，不是預防遺失。",
+      "key": "C"
+     },
+     {
+      "text": "vain",
+      "senseId": "CEEC108-L4-0977-S001",
+      "formId": "CEEC108-L4-0977-F01",
+      "partOfSpeech": "adj.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vain",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "vain"
+    ],
+    "translation": "我們花了數小時徒勞地嘗試恢復檔案，但所有方法都失敗，什麼也沒恢復。",
+    "explanation": "every method failed及nothing was restored指出徒勞無功。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0977-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0977-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0977",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0973-S002-RS01",
+   "level": 5,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。另有提案範圍以外的 Claude 修訂 (B)，見逐題修訂紀錄。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": true,
+   "before": {
+    "questionId": "Q-CEEC108-L5-0973-S002-RS01",
+    "questionType": "rare-sense",
+    "entryId": "CEEC108-L5-0973",
+    "formId": "CEEC108-L5-0973-F01",
+    "senseId": "CEEC108-L5-0973-S002",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "After the only opposing member resigned, the committee reached virtual agreement on the proposal even without a formal vote.",
+    "options": [
+     {
+      "text": "虛擬的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "題幹無數位環境，virtual描述共識程度。",
+      "key": "A"
+     },
+     {
+      "text": "臨時的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "未正式投票不等於共識僅短期有效。",
+      "key": "B"
+     },
+     {
+      "text": "實質上的；幾乎完全的",
+      "senseId": "CEEC108-L5-0973-S002",
+      "formId": "CEEC108-L5-0973-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "秘密的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "沒有保密線索，重點是反對已幾乎消失。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "實質上的；幾乎完全的",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "實質上的；幾乎完全的"
+    ],
+    "translation": "唯一反對的成員辭職後，委員會即使未正式投票，也對提案達成實質共識。",
+    "explanation": "virtual常指虛擬的，此處為實際上幾乎完全的。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L5-0973-S002-RS-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0973-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0973-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0973",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "virtual",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L5-0973-S002-RS01",
+    "questionType": "rare-sense",
+    "entryId": "CEEC108-L5-0973",
+    "formId": "CEEC108-L5-0973-F01",
+    "senseId": "CEEC108-L5-0973-S002",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "After the only opposing member resigned, the committee reached virtual agreement on the proposal even without a formal vote.",
+    "options": [
+     {
+      "text": "虛擬的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "題幹無數位環境，virtual描述共識程度。",
+      "key": "A"
+     },
+     {
+      "text": "臨時的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "未正式投票不等於共識僅短期有效。",
+      "key": "B"
+     },
+     {
+      "text": "實質上的",
+      "senseId": "CEEC108-L5-0973-S002",
+      "formId": "CEEC108-L5-0973-F01",
+      "partOfSpeech": "adj.",
+      "key": "C"
+     },
+     {
+      "text": "秘密的",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "沒有保密線索，重點是反對已幾乎消失。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "實質上的",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "實質上的"
+    ],
+    "translation": "唯一反對的成員辭職後，委員會即使未正式投票，也對提案達成實質共識。",
+    "explanation": "virtual常指虛擬的，此處為實際上幾乎完全的。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L5-0973-S002-RS-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0973-S002",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0973-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0973",
+      "revision": 1,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "virtual",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0966-S001-GM01",
+   "level": 5,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與applicant/intern不合，替換兩個子音音首且同詞性的職場身分誘答)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與applicant/intern不合，替換兩個子音音首且同詞性的職場身分誘答。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L5-0966-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L5-0966",
+    "formId": "CEEC108-L5-0966-F01",
+    "senseId": "CEEC108-L5-0966-S001",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "As a _____ of the publishing industry with three decades of experience, she was asked to mentor new editors and advise on major projects.",
+    "options": [
+     {
+      "text": "veteran",
+      "senseId": "CEEC108-L5-0966-S001",
+      "formId": "CEEC108-L5-0966-F01",
+      "partOfSpeech": "n.",
+      "key": "A"
+     },
+     {
+      "text": "applicant",
+      "partOfSpeech": "n.",
+      "rationaleZh": "應徵者身分不能表明具備足以指導新人的資歷。",
+      "key": "B"
+     },
+     {
+      "text": "novice",
+      "partOfSpeech": "n.",
+      "rationaleZh": "新手缺乏經驗，與三十年資歷矛盾。",
+      "key": "C"
+     },
+     {
+      "text": "intern",
+      "partOfSpeech": "n.",
+      "rationaleZh": "實習生通常處於訓練初期，不符合資深角色。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "veteran",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "veteran"
+    ],
+    "translation": "她是擁有三十年經驗的出版業資深人士，因此受邀指導新編輯並為重大計畫提供建議。",
+    "explanation": "three decades of experience及mentor指出資深人士。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L5-0966-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0966-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0966-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0966",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L5-0966-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L5-0966",
+    "formId": "CEEC108-L5-0966-F01",
+    "senseId": "CEEC108-L5-0966-S001",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "As a _____ of the publishing industry with three decades of experience, she was asked to mentor new editors and advise on major projects.",
+    "options": [
+     {
+      "text": "veteran",
+      "senseId": "CEEC108-L5-0966-S001",
+      "formId": "CEEC108-L5-0966-F01",
+      "partOfSpeech": "n.",
+      "key": "A"
+     },
+     {
+      "text": "candidate",
+      "partOfSpeech": "n.",
+      "rationaleZh": "candidate為候選人，三十年出版資歷及帶領新編輯指出資深業界人士，而非參與甄選的身分。",
+      "key": "B"
+     },
+     {
+      "text": "novice",
+      "partOfSpeech": "n.",
+      "rationaleZh": "新手缺乏經驗，與三十年資歷矛盾。",
+      "key": "C"
+     },
+     {
+      "text": "trainee",
+      "partOfSpeech": "n.",
+      "rationaleZh": "trainee為接受訓練的人，題幹中的她擔任指導者而不是受訓者。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "veteran",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "veteran"
+    ],
+    "translation": "她是擁有三十年經驗的出版業資深人士，因此受邀指導新編輯並為重大計畫提供建議。",
+    "explanation": "three decades of experience及mentor指出資深人士。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L5-0966-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0966-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0966-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0966",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0920-S001-PY01",
+   "level": 6,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "正解較誘答長，縮短為符合當題語境的中文釋義，核准教材完整字義不變。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L6-0920-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L6-0920",
+    "formId": "CEEC108-L6-0920-F01",
+    "senseId": "CEEC108-L6-0920-S001",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "The students presented their retiring teacher with flowers as a token of appreciation for her years of guidance.",
+    "options": [
+     {
+      "text": "入場券",
+      "partOfSpeech": "n.",
+      "rationaleZh": "花束用來表達感謝，不供活動入場。",
+      "key": "A"
+     },
+     {
+      "text": "象徵；表示心意的事物",
+      "senseId": "CEEC108-L6-0920-S001",
+      "formId": "CEEC108-L6-0920-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "密碼",
+      "partOfSpeech": "n.",
+      "rationaleZh": "花束不是用於登入或驗證的代碼。",
+      "key": "C"
+     },
+     {
+      "text": "獎學金",
+      "partOfSpeech": "n.",
+      "rationaleZh": "送花是表達心意，不是提供學習經費。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "象徵；表示心意的事物",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "象徵；表示心意的事物"
+    ],
+    "translation": "學生送花給即將退休的老師，作為感謝她多年指導的象徵。",
+    "explanation": "a token of appreciation表示感謝的象徵。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0920-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0920-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0920-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0920",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "token",
+     "occurrence": 1
+    }
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L6-0920-S001-PY01",
+    "questionType": "polysemy",
+    "entryId": "CEEC108-L6-0920",
+    "formId": "CEEC108-L6-0920-F01",
+    "senseId": "CEEC108-L6-0920-S001",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "The students presented their retiring teacher with flowers as a token of appreciation for her years of guidance.",
+    "options": [
+     {
+      "text": "入場券",
+      "partOfSpeech": "n.",
+      "rationaleZh": "花束用來表達感謝，不供活動入場。",
+      "key": "A"
+     },
+     {
+      "text": "心意的象徵",
+      "senseId": "CEEC108-L6-0920-S001",
+      "formId": "CEEC108-L6-0920-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "密碼",
+      "partOfSpeech": "n.",
+      "rationaleZh": "花束不是用於登入或驗證的代碼。",
+      "key": "C"
+     },
+     {
+      "text": "獎學金",
+      "partOfSpeech": "n.",
+      "rationaleZh": "送花是表達心意，不是提供學習經費。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "心意的象徵",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "心意的象徵"
+    ],
+    "translation": "學生送花給即將退休的老師，作為感謝她多年指導的象徵。",
+    "explanation": "a token of appreciation表示感謝的象徵。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0920-S001-PY-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0920-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0920-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0920",
+      "revision": 0,
+      "role": "answer"
+     }
+    ],
+    "highlight": {
+     "text": "token",
+     "occurrence": 1
+    }
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0932-S001-CC01",
+   "level": 6,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與oyster不合；換成子音音首且語境明確不合的水生生物)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與oyster不合；換成子音音首且語境明確不合的水生生物。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L6-0932-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L6-0932",
+    "formId": "CEEC108-L6-0932-F01",
+    "senseId": "CEEC108-L6-0932-S001",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "The guide taught visitors how to distinguish a _____ from a salmon by examining the distinctive markings on the freshwater fish's body.",
+    "options": [
+     {
+      "text": "lobster",
+      "partOfSpeech": "n.",
+      "rationaleZh": "龍蝦是甲殼類，不是此處與鮭魚比較的魚。",
+      "key": "A"
+     },
+     {
+      "text": "oyster",
+      "partOfSpeech": "n.",
+      "rationaleZh": "牡蠣是貝類，與淡水魚的描述不符。",
+      "key": "B"
+     },
+     {
+      "text": "trout",
+      "senseId": "CEEC108-L6-0932-S001",
+      "formId": "CEEC108-L6-0932-F01",
+      "partOfSpeech": "n.",
+      "key": "C"
+     },
+     {
+      "text": "crab",
+      "partOfSpeech": "n.",
+      "rationaleZh": "螃蟹不是魚類。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "trout",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "trout"
+    ],
+    "translation": "導遊教訪客觀察淡水魚身上的特殊斑紋，辨別鱒魚和鮭魚。",
+    "explanation": "freshwater fish及與salmon比較指鱒魚。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0932-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0932-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0932-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0932",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L6-0932-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L6-0932",
+    "formId": "CEEC108-L6-0932-F01",
+    "senseId": "CEEC108-L6-0932-S001",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "The guide taught visitors how to distinguish a _____ from a salmon by examining the distinctive markings on the freshwater fish's body.",
+    "options": [
+     {
+      "text": "lobster",
+      "partOfSpeech": "n.",
+      "rationaleZh": "龍蝦是甲殼類，不是此處與鮭魚比較的魚。",
+      "key": "A"
+     },
+     {
+      "text": "mussel",
+      "partOfSpeech": "n.",
+      "rationaleZh": "mussel是貝類，不是題中可藉魚體花紋與鮭魚區分的淡水魚。",
+      "key": "B"
+     },
+     {
+      "text": "trout",
+      "senseId": "CEEC108-L6-0932-S001",
+      "formId": "CEEC108-L6-0932-F01",
+      "partOfSpeech": "n.",
+      "key": "C"
+     },
+     {
+      "text": "crab",
+      "partOfSpeech": "n.",
+      "rationaleZh": "螃蟹不是魚類。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "trout",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "trout"
+    ],
+    "translation": "導遊教訪客觀察淡水魚身上的特殊斑紋，辨別鱒魚和鮭魚。",
+    "explanation": "freshwater fish及與salmon比較指鱒魚。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0932-S001-CC-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0932-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0932-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0932",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0933-S001-GM01",
+   "level": 6,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與applicant不合，換成子音音首名詞)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與applicant不合，換成子音音首名詞。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L6-0933-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L6-0933",
+    "formId": "CEEC108-L6-0933-F01",
+    "senseId": "CEEC108-L6-0933-S001",
+    "officialLevel": 6,
+    "cefr": "B2",
+    "questionText": "As a _____ of the charitable foundation, she was legally responsible for ensuring that its funds were managed solely for the stated purposes.",
+    "options": [
+     {
+      "text": "spectator",
+      "partOfSpeech": "n.",
+      "rationaleZh": "旁觀者沒有基金會治理責任。",
+      "key": "A"
+     },
+     {
+      "text": "applicant",
+      "partOfSpeech": "n.",
+      "rationaleZh": "申請人提出申請，不具有題幹所述受託管理義務。",
+      "key": "B"
+     },
+     {
+      "text": "beneficiary",
+      "partOfSpeech": "n.",
+      "rationaleZh": "受益人接受基金利益，不因身分而負責資金管理。",
+      "key": "C"
+     },
+     {
+      "text": "trustee",
+      "senseId": "CEEC108-L6-0933-S001",
+      "formId": "CEEC108-L6-0933-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "trustee",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "trustee"
+    ],
+    "translation": "她身為慈善基金會的受託理事，在法律上負責確保資金僅用於既定宗旨。",
+    "explanation": "legally responsible for managing funds指出受託人身分。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0933-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0933-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0933-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0933",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L6-0933-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L6-0933",
+    "formId": "CEEC108-L6-0933-F01",
+    "senseId": "CEEC108-L6-0933-S001",
+    "officialLevel": 6,
+    "cefr": "B2",
+    "questionText": "As a _____ of the charitable foundation, she was legally responsible for ensuring that its funds were managed solely for the stated purposes.",
+    "options": [
+     {
+      "text": "spectator",
+      "partOfSpeech": "n.",
+      "rationaleZh": "旁觀者沒有基金會治理責任。",
+      "key": "A"
+     },
+     {
+      "text": "donor",
+      "partOfSpeech": "n.",
+      "rationaleZh": "donor提供捐款，不因捐贈而承擔依法管理基金會資產的受託職責。",
+      "key": "B"
+     },
+     {
+      "text": "beneficiary",
+      "partOfSpeech": "n.",
+      "rationaleZh": "受益人接受基金利益，不因身分而負責資金管理。",
+      "key": "C"
+     },
+     {
+      "text": "trustee",
+      "senseId": "CEEC108-L6-0933-S001",
+      "formId": "CEEC108-L6-0933-F01",
+      "partOfSpeech": "n.",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "trustee",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "trustee"
+    ],
+    "translation": "她身為慈善基金會的受託理事，在法律上負責確保資金僅用於既定宗旨。",
+    "explanation": "legally responsible for managing funds指出受託人身分。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0933-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0933-S001",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0933-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0933",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0955-S001-GM01",
+   "level": 6,
+   "decision": "adopt",
+   "claudeNote": "提案理由成立 (a與antibiotic不合，改為子音音首且不具免疫準備功能的名詞)，改寫內容經 Claude 核對語意、選項及解析無誤，照案採納。",
+   "chatgptReason": [
+    "a與antibiotic不合，改為子音音首且不具免疫準備功能的名詞。"
+   ],
+   "claudeFollowUpEdit": false,
+   "before": {
+    "questionId": "Q-CEEC108-L6-0955-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L6-0955",
+    "formId": "CEEC108-L6-0955-F01",
+    "senseId": "CEEC108-L6-0955-S001",
+    "officialLevel": 6,
+    "cefr": "B2",
+    "questionText": "The museum's science exhibition explains how a _____ prepares the immune system to recognize a particular pathogen before it encounters that pathogen naturally.",
+    "options": [
+     {
+      "text": "antibiotic",
+      "partOfSpeech": "n.",
+      "rationaleZh": "抗生素主要抑制細菌，並非用來訓練免疫辨識特定病原的製劑。",
+      "key": "A"
+     },
+     {
+      "text": "vaccine",
+      "senseId": "CEEC108-L6-0955-S001",
+      "formId": "CEEC108-L6-0955-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "disinfectant",
+      "partOfSpeech": "n.",
+      "rationaleZh": "消毒劑用於消除物體表面等處的微生物，不是此處免疫訓練方式。",
+      "key": "C"
+     },
+     {
+      "text": "vitamin",
+      "partOfSpeech": "n.",
+      "rationaleZh": "維生素提供必要營養，並不特異性教導免疫系統辨識病原。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vaccine",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "vaccine"
+    ],
+    "translation": "博物館的科學展解釋疫苗如何讓免疫系統在自然接觸特定病原體前先學會辨識它。",
+    "explanation": "prepares the immune system to recognize a pathogen指出疫苗概念。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0955-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0955-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0955-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0955",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "proposed": {
+    "questionId": "Q-CEEC108-L6-0955-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L6-0955",
+    "formId": "CEEC108-L6-0955-F01",
+    "senseId": "CEEC108-L6-0955-S001",
+    "officialLevel": 6,
+    "cefr": "B2",
+    "questionText": "The museum's science exhibition explains how a _____ prepares the immune system to recognize a particular pathogen before it encounters that pathogen naturally.",
+    "options": [
+     {
+      "text": "painkiller",
+      "partOfSpeech": "n.",
+      "rationaleZh": "painkiller用於緩解疼痛，不是讓免疫系統預先辨識特定病原體的方式。",
+      "key": "A"
+     },
+     {
+      "text": "vaccine",
+      "senseId": "CEEC108-L6-0955-S001",
+      "formId": "CEEC108-L6-0955-F01",
+      "partOfSpeech": "n.",
+      "key": "B"
+     },
+     {
+      "text": "disinfectant",
+      "partOfSpeech": "n.",
+      "rationaleZh": "消毒劑用於消除物體表面等處的微生物，不是此處免疫訓練方式。",
+      "key": "C"
+     },
+     {
+      "text": "vitamin",
+      "partOfSpeech": "n.",
+      "rationaleZh": "維生素提供必要營養，並不特異性教導免疫系統辨識病原。",
+      "key": "D"
+     }
+    ],
+    "correctAnswer": "vaccine",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "vaccine"
+    ],
+    "translation": "博物館的科學展解釋疫苗如何讓免疫系統在自然接觸特定病原體前先學會辨識它。",
+    "explanation": "prepares the immune system to recognize a pathogen指出疫苗概念。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L6-0955-S001-GM-CTX",
+    "source": "authored",
+    "review": {
+     "status": "pending",
+     "author": "ChatGPT",
+     "revision": 1
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0955-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0955-F01",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0955",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  }
+ ]
+}
