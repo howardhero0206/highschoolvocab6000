@@ -1,0 +1,20 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "explicitUserMessage": "同意第四輪894題Authored題庫的完整品質複核及修訂結果，正式授權以我的名義核准全部894題，完成promote、PR建置、合併及部署。同意94題的修訂結果，並維持14個暫不出題字義及既有4題Derived授權，不新增Derived授權。(1. 以合併當下最新main分支重新驗證，確認平行進行的第五輪及第六輪教材PR不會造成衝突。2. 完成全庫Schema、ID、dedupeGroup、題幹去重、dependsOn、答案唯一性及既有學習紀錄相容性驗證。3. 完成正式核准、promote、PR合併及GitHub Actions部署。4. 將本輪發現的命題問題納入第五輪至第十輪的共同命題品質規範。5. 同意由ChatGPT進行第四輪第二階段題庫擴充，包含建議的5題介系詞題，以及Level 1–6各新增30題GSAT-mock，共180題學測模擬題。6. 後續185題以獨立增補批次建置，不影響本次894題的正式匯入及部署。)",
+    "scope": "第四輪 Authored 題庫 QB-L1-004～QB-L6-004 (894 題，Claude Reviewed 版)。Derived 授權不變；14 個暫不出題字義維持排除。",
+    "questionCount": 894,
+    "claudeRevisedQuestions": 94,
+    "assessmentHoldsKept": 14,
+    "derivedRulesAuthorized": 0,
+    "sourceZipSha256": "d26b68ab2a7a4fcfbbac7ab3787529fe50ea779f7c894c92270a2f44bb79c037",
+    "claudeReviewedZipSha256": "85fc88d895210d458b0e3de4480bc2a69eabce8a2ee46cd3bd4f6d0a60e812c7",
+    "importId": "IMP-20261214-062409",
+    "followUp": "第四輪第二階段增補 (介系詞 5 題＋GSAT-mock 每級 30 題，共 185 題) 由 ChatGPT 另以 QB-L{n}-104 增補批次交付，不影響本批。"
+  }
+}

@@ -196,3 +196,37 @@ class BuildTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AuthoredQualityChecks(unittest.TestCase):
+    """docs/AUTHORED-QUESTION-QUALITY.md 的自動檢查 (只發警告)。"""
+
+    def run_checks(self, qs):
+        iss = L.Issues()
+        L.authored_quality_checks({'questions': qs}, iss)
+        self.assertEqual(iss.errors, [])
+        return [x['code'] for x in iss.warnings]
+
+    def q(self, stem, texts, qt='cloze-choice', key='A'):
+        return {'questionId': 'Q-X', 'source': 'authored', 'questionType': qt, 'questionText': stem, 'correctOptionKey': key,
+                'options': [{'key': k, 'text': t, 'rationaleZh': f'解析{k}{t}'} for k, t in zip('ABCD', texts)]}
+
+    def test_article(self):
+        self.assertIn('quality-article', self.run_checks([self.q('It takes about an _____ to walk.', ['hour', 'liter', 'gram', 'meter'])]))
+        self.assertEqual(self.run_checks([self.q('It takes about an _____ to walk.', ['hour', 'inch', 'acre', 'ounce'])]), [])
+        self.assertEqual(self.run_checks([self.q('She studies at a _____ in Taipei.', ['university', 'school', 'college', 'library'])]), [])
+
+    def test_initial_case(self):
+        self.assertIn('quality-initial-case', self.run_checks([self.q('_____ visits helped him.', ['Frequent', 'rare', 'final', 'forbidden'])]))
+        self.assertEqual(self.run_checks([self.q('_____ visits helped him.', ['Frequent', 'Rare', 'Final', 'Forbidden'])]), [])
+
+    def test_option_overlap(self):
+        self.assertIn('quality-option-overlap', self.run_checks([self.q('The team reached the final.', ['決賽；期末考', '期末考', '熱身賽', '最後的'], qt='polysemy')]))
+
+    def test_rationale_template(self):
+        qs = []
+        for i in range(5):
+            x = self.q(f'Stem {i} _____.', ['a1', 'b1', 'c1', 'd1'])
+            x['options'][1]['rationaleZh'] = '此處非及物動詞。'
+            qs.append(x)
+        self.assertIn('quality-rationale-template', self.run_checks(qs))
