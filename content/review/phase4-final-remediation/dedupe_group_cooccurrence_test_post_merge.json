@@ -1,0 +1,245 @@
+{
+ "basisCommit": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+ "build": "849aa68658d8",
+ "noteZh": "合併後 main 本機部署產物 (與 CI 部署產物 build 相同) 以瀏覽器實際呼叫出題引擎重跑",
+ "generatedAt": "2026-12-14T16:55:30.088Z",
+ "site": "/tmp/p4r/site",
+ "pageErrors": [],
+ "scenarios": [
+  {
+   "name": "L4-0202 單一詞條混合測驗",
+   "scopeSenses": 2,
+   "quizzes": 600,
+   "questions": 1200,
+   "withCC01": 600,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "cloze-choice": 600,
+    "gsat-mock": 600
+   }
+  },
+  {
+   "name": "Level 4 全級混合測驗 100 題",
+   "scopeSenses": 1558,
+   "quizzes": 150,
+   "questions": 15000,
+   "withCC01": 0,
+   "withRS01": 20,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "polysemy": 3000,
+    "gsat-mock": 3000,
+    "cloze-choice": 3000,
+    "rare-sense": 3000,
+    "preposition": 3000
+   }
+  },
+  {
+   "name": "六級混合測驗 200 題",
+   "scopeSenses": 10189,
+   "quizzes": 60,
+   "questions": 12000,
+   "withCC01": 0,
+   "withRS01": 3,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "cloze-choice": 2340,
+    "gsat-mock": 2340,
+    "preposition": 2340,
+    "rare-sense": 2400,
+    "polysemy": 2340,
+    "matching": 240
+   }
+  },
+  {
+   "name": "L4-0202-S001 只選克漏字＋熟字僻義兩題型 (強制兩題型)",
+   "scopeSenses": 1,
+   "quizzes": 300,
+   "questions": 300,
+   "withCC01": 300,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "cloze-choice": 300
+   }
+  },
+  {
+   "name": "錯題重測只出 L4-0202-S001",
+   "scopeSenses": 1,
+   "quizzes": 300,
+   "questions": 300,
+   "withCC01": 300,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "cloze-choice": 300
+   }
+  },
+  {
+   "name": "Level 1 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 2215,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "preposition": 800,
+    "rare-sense": 800,
+    "cloze-choice": 800,
+    "gsat-mock": 800,
+    "polysemy": 800
+   }
+  },
+  {
+   "name": "Level 2 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 1815,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "polysemy": 800,
+    "preposition": 800,
+    "cloze-choice": 800,
+    "rare-sense": 800,
+    "gsat-mock": 800
+   }
+  },
+  {
+   "name": "Level 3 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 1622,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "polysemy": 720,
+    "cloze-choice": 800,
+    "gsat-mock": 800,
+    "rare-sense": 800,
+    "preposition": 800,
+    "matching": 80
+   }
+  },
+  {
+   "name": "Level 4 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 1558,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 8,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "polysemy": 800,
+    "cloze-choice": 800,
+    "rare-sense": 800,
+    "preposition": 800,
+    "gsat-mock": 800
+   }
+  },
+  {
+   "name": "Level 5 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 1531,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "preposition": 800,
+    "gsat-mock": 800,
+    "matching": 80,
+    "cloze-choice": 800,
+    "rare-sense": 800,
+    "polysemy": 720
+   }
+  },
+  {
+   "name": "Level 6 混合測驗 50 題 (同 DG／同字義不變量)",
+   "scopeSenses": 1448,
+   "quizzes": 80,
+   "questions": 4000,
+   "withCC01": 0,
+   "withRS01": 0,
+   "both": 0,
+   "dupSenseQuizzes": 0,
+   "dupGroupQuizzes": 0,
+   "dupStemQuizzes": 0,
+   "types": {
+    "rare-sense": 800,
+    "matching": 160,
+    "gsat-mock": 800,
+    "cloze-choice": 720,
+    "polysemy": 720,
+    "preposition": 800
+   }
+  }
+ ],
+ "pass": true,
+ "l4_0202_appearances": [
+  {
+   "name": "L4-0202 單一詞條混合測驗",
+   "withCC01": 600,
+   "withRS01": 0,
+   "both": 0
+  },
+  {
+   "name": "Level 4 全級混合測驗 100 題",
+   "withCC01": 0,
+   "withRS01": 20,
+   "both": 0
+  },
+  {
+   "name": "L4-0202-S001 只選克漏字＋熟字僻義兩題型 (強制兩題型)",
+   "withCC01": 300,
+   "withRS01": 0,
+   "both": 0
+  },
+  {
+   "name": "錯題重測只出 L4-0202-S001",
+   "withCC01": 300,
+   "withRS01": 0,
+   "both": 0
+  },
+  {
+   "name": "Level 4 混合測驗 50 題 (同 DG／同字義不變量)",
+   "withCC01": 0,
+   "withRS01": 8,
+   "both": 0
+  }
+ ]
+}

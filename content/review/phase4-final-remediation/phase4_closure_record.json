@@ -1,0 +1,165 @@
+{
+ "documentType": "phase4-closure-record",
+ "generatedAt": "2026-12-15T01:36:02+08:00",
+ "version": "0.15.6",
+ "baseCommit": "8004a65 (main, v0.15.5)",
+ "branch": "claude/project-thread-qzu3bj",
+ "commits": [
+  "9a5e142 Merge pull request #27 from howardhero0206/claude/project-thread-qzu3bj",
+  "14e4a09 Phase 4 結案補修：逐題複核、洩答重掃、612 筆處置及 DG 同場實測紀錄",
+  "2b5561d Phase 4 結案品質補修：增補 415 題、修訂既有 148 題、19 項例外決定 (v0.15.6)"
+ ],
+ "approvals": {
+  "contentApproval": {
+   "importId": "IMP-20261214-224639",
+   "by": "Howard Chang",
+   "newQuestions": 415,
+   "stages": {
+    "stagedAt": "2026-12-14T22:46:44+08:00",
+    "status": "promoted",
+    "promotedAt": "2026-12-14T23:47:04+08:00",
+    "promotedBy": "Howard Chang"
+   },
+   "inPlaceRevisionsApproved": 149,
+   "noteZh": "就地修訂 148 題以 approve_batch --ids 核准；拍賣題於 Howard 決策卡核准後另行核准。"
+  },
+  "exceptionDecisions": {
+   "by": "Howard Chang",
+   "at": "2026-12-14T23:14:14+08:00",
+   "channel": "決策卡「全部依 Claude 建議核准」",
+   "items": 19,
+   "detailZh": "15 組拼法變體等效覆蓋、blonde n./club v./Coke 列入 Assessment Hold、拍賣題 L5-0070-S001-CC01 解除暫緩並核准"
+  },
+  "mergeAuthorization": {
+   "by": "Howard",
+   "at": "2026-12-15T00:47:18+08:00",
+   "conditionZh": "PR #27 最新 commit 必要 CI 通過、無 merge conflict、正式驗證無錯誤後直接合併",
+   "conditionsMet": {
+    "ciOnHead": "success (build；deploy 只在 main 執行)",
+    "mergeableState": "clean",
+    "validateContentErrors": 0
+   }
+  }
+ },
+ "pullRequest": {
+  "number": 27,
+  "url": "https://github.com/howardhero0206/highschoolvocab6000/pull/27",
+  "head": "14e4a09406c6ce850bec9682efc8d43d22e367e7",
+  "merged": true,
+  "mergedAt": "2026-12-14T16:51:43Z",
+  "mergedAtTaipei": "2026-12-15 00:51:43 (台北)",
+  "mergeCommit": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+  "mergedBy": "Claude (依 Howard 授權，GitHub API)"
+ },
+ "ciRuns": [
+  {
+   "id": 49336396419,
+   "event": "pull_request",
+   "head_sha": "14e4a09406c6ce850bec9682efc8d43d22e367e7",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-14T16:34:02Z",
+   "html_url": "https://github.com/howardhero0206/highschoolvocab6000/actions/runs/49336396419"
+  },
+  {
+   "id": 49327709755,
+   "event": "pull_request",
+   "head_sha": "2b5561d045a11198bf144031d3c1c12edb5511e6",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-14T15:54:11Z",
+   "html_url": "https://github.com/howardhero0206/highschoolvocab6000/actions/runs/49327709755"
+  },
+  {
+   "id": 49340267666,
+   "event": "push",
+   "head_sha": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-14T16:51:46Z",
+   "html_url": "https://github.com/howardhero0206/highschoolvocab6000/actions/runs/49340267666"
+  }
+ ],
+ "deployment": {
+  "pagesRun": {
+   "id": 49340267666,
+   "url": "https://github.com/howardhero0206/highschoolvocab6000/actions/runs/49340267666",
+   "headSha": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+   "conclusion": "success",
+   "build": "success",
+   "deploy": "success",
+   "buildCompletedAtTaipei": "2026-12-15 01:13:27 (台北)",
+   "deployCompletedAtTaipei": "2026-12-15 01:13:41 (台北)"
+  },
+  "deploymentId": 8542766702,
+  "deploymentState": "success",
+  "deployedAt": "2026-12-14T17:13:42Z",
+  "deployedAtTaipei": "2026-12-15 01:13:42 (台北)",
+  "environmentUrl": "https://howardhero0206.github.io/highschoolvocab6000/"
+ },
+ "artifact": {
+  "ci": {
+   "version": "0.15.6",
+   "build": "849aa68658d8",
+   "files": 228,
+   "questions": {
+    "total": 10994,
+    "authored": 10990,
+    "derived": 4
+   }
+  },
+  "localMergedMain": {
+   "version": "0.15.6",
+   "build": "849aa68658d8",
+   "files": 228,
+   "questions": {
+    "total": 10994,
+    "authored": 10990,
+    "derived": 4
+   }
+  },
+  "match": true
+ },
+ "liveManualAcceptance": {
+  "status": "passed",
+  "acceptedBy": "Howard",
+  "acceptedAt": "2026-12-14T17:32:23Z",
+  "acceptedAtTaipei": "2026-12-15 01:32:23 (台北)",
+  "statementZh": "驗收通過",
+  "scopeZh": "正式網站 https://howardhero0206.github.io/highschoolvocab6000/ (v0.15.6，build 849aa68658d8) 電腦及手機操作驗收，依 PHASE4_LIVE_ACCEPTANCE_CHECKLIST.md",
+  "performedByZh": "Howard 親自實測並回報；Claude 環境無法連線 github.io，未直接操作正式網站",
+  "checklist": "PHASE4_LIVE_ACCEPTANCE_CHECKLIST.md"
+ },
+ "phase4Status": "COMPLETED & DEPLOYED",
+ "finalTag": {
+  "tag": "v0.15.6",
+  "commit": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+  "matchesDeployedCommit": true,
+  "release": {
+   "name": "v0.15.6 — Phase 4 COMPLETED & DEPLOYED",
+   "url": "https://github.com/howardhero0206/highschoolvocab6000/releases/tag/v0.15.6",
+   "publishedAt": "2026-12-14T17:35:37Z",
+   "publishedAtTaipei": "2026-12-15 01:35:37 (台北)",
+   "createdBy": "Howard (GitHub 網頁；Claude 工作環境不允許建立 Release 或推送標籤)"
+  }
+ },
+ "nextZh": null,
+ "postMergeChecks": {
+  "pass": true,
+  "checks": {
+   "runtime-counts": true,
+   "held-not-in-runtime": true,
+   "count-reconciliation": true,
+   "existing-149-preserved": true,
+   "issues-612": true,
+   "equivalence-and-holds": true,
+   "revision-dependsOn": true
+  },
+  "detail": "post_merge_checks.json"
+ },
+ "postMergeRegression": {
+  "commit": "9a5e142",
+  "resultZh": "validate_content 85 檔 0 錯誤 0 警告；build-check、ui-text、check-isolation、node 單元 6/6、build_site、final_smoke 52/52、DG 同場 PASS、E2E phase3 32/32、scenarios 64/64、retired 58/58、isolation 29/29、phase2-quiz 98/98、Python 單元測試 76 項 OK",
+  "dgTest": "dedupe_group_cooccurrence_test_post_merge.json"
+ }
+}
