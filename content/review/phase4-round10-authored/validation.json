@@ -1,5 +1,5 @@
 {
- "basedOn": "main f099858 (v0.15.3) ＋第十輪教材補修 (IMP-20261214-155344)",
+ "basedOn": "匯入：main f099858 (v0.15.3)＋第十輪教材補修 (IMP-20261214-155344)；PR：合併 main adb641d (v0.15.4)",
  "checks": {
   "validate_content (六級，匯入後正式檔)": "錯誤 0、警告 0 (QB-L1-010～QB-L6-010)",
   "stage (IMP-20261214-174620)": "7 個檔案 (B-L6-010-R01＋QB-L?-010)，錯誤 0、警告 0；詞條 85、字義 128、題目 791",
@@ -25,7 +25,7 @@
    "dupStemInBatch": []
   },
   "check10 dep-stale 1": "weary GM01 在 R01 匯入前比對 main 的預期差異；匯入後 dependsOn 與教材一致 (promote 驗證通過)",
-  "CI 等同檢查及 E2E": {
+  "CI 等同檢查及 E2E (匯入後，main f099858 基準)": {
    "build-check": {
     "exit": 0,
     "sec": 150,
@@ -120,6 +120,111 @@
      "98/98 通過"
     ]
    }
+  },
+  "合併 main adb641d (第九輪) 後重跑：完整 Python 單元測試、CI 等同檢查及 E2E": {
+   "unittest": {
+    "exit": 0,
+    "sec": 991,
+    "tail": [
+     "Ran 76 tests in 988.588s",
+     "",
+     "OK"
+    ]
+   },
+   "build-check": {
+    "exit": 0,
+    "sec": 148,
+    "tail": [
+     "✓ data/ 與 content/ 一致：官方 6012 詞條、可學習 6012 詞條、核准字義 10189",
+     "✓ content/derived 與已核准教材一致 (142 個檔案、58802 題)",
+     "✓ sw.js 離線清單與目前檔案一致：v0.15.5 build c331d22c6cb0，核心 118 個檔案(3.68 MB)，分級檔案 108 個(21.70 MB)"
+    ]
+   },
+   "ui-text": {
+    "exit": 0,
+    "sec": 0,
+    "tail": [
+     "檢查 100 個介面檔案、29077 行",
+     "通過：介面沒有「你」「您」；署名與 Author 正確。"
+    ]
+   },
+   "check-isolation": {
+    "exit": 0,
+    "sec": 0,
+    "tail": [
+     "✓ 隔離檢查通過：93 個檔案，無全域清除、快取及 Service Worker 清理皆限定本站"
+    ]
+   },
+   "node-unit": {
+    "exit": 0,
+    "sec": 0,
+    "tail": [
+     "# skipped 0",
+     "# todo 0",
+     "# duration_ms 56.44843"
+    ]
+   },
+   "build-site": {
+    "exit": 0,
+    "sec": 0,
+    "tail": [
+     "✓ 部署產物 /tmp/r10f/site2：v0.15.5 build c331d22c6cb0，228 個檔案 25.42 MB；題目 10578 (Authored 10574、Derived 4)"
+    ]
+   },
+   "mock": {
+    "exit": 0,
+    "sec": null,
+    "tail": [
+     "✓ 執行期題庫重建驗證：0 題與優化前完全一致 (內容雜湊 0 題、逐題授權雜湊 0 題)",
+     "✓ Derived 候選題 (含未授權，只檢查不輸出)：0 題可完整重建 (內容雜湊 0 題)",
+     "已建置 /tmp/v6k-mock-large/data：官方 6012 詞條、可學習 6012 詞條、完整核准 6012、核准字義 12024、題目 0+0 (derived)；81 個檔案 8.17 MB"
+    ]
+   },
+   "phase3": {
+    "exit": 0,
+    "sec": 38,
+    "tail": [
+     "✓ [快取] 快取筆數與正式紀錄不符時不採用 (逐筆讀取)",
+     "",
+     "32/32 通過"
+    ]
+   },
+   "scenarios": {
+    "exit": 0,
+    "sec": 32,
+    "tail": [
+     "✓ [mobile] 全寬扁平主按鈕 — 332/358",
+     "",
+     "64/64 通過"
+    ]
+   },
+   "retired": {
+    "exit": 0,
+    "sec": 123,
+    "tail": [
+     "✓ [離線] 離線重新開啟為新版、紀錄仍在 — {\"level\":1,\"has\":false,\"v\":\"0.15.5\"}",
+     "",
+     "58/58 通過"
+    ]
+   },
+   "isolation": {
+    "exit": 0,
+    "sec": 20,
+    "tail": [
+     "✓ 沒有頁面錯誤",
+     "",
+     "29/29 通過"
+    ]
+   },
+   "phase2-quiz": {
+    "exit": 0,
+    "sec": 946,
+    "tail": [
+     "✓ [mobile] 無頁面錯誤",
+     "",
+     "98/98 通過"
+    ]
+   }
   }
  },
  "stats": {
@@ -127,15 +232,15 @@
    "official": 6012,
    "contentEntries": 6012,
    "completeEntries": 6012,
-   "approvedSenses": 10188,
-   "approvedQuestions": 9343,
+   "approvedSenses": 10189,
+   "approvedQuestions": 10574,
    "derivedQuestions": 4,
-   "derivedCandidates": 58798,
+   "derivedCandidates": 58804,
    "derivedExcluded": 0
   },
-  "studentQuestions": 9347,
+  "studentQuestions": 10578,
   "coverage": {
-   "approvedSenses": 10188,
+   "approvedSenses": 10189,
    "held": 135,
    "heldIndexTotal": 136,
    "holdsByStatus": {
@@ -154,11 +259,11 @@
     "Phase 4 第四輪": 14
    },
    "posGapItems": 9,
-   "eligibleSenses": 10053,
-   "coveredEligible": 8594,
-   "coverageRate": 85.5,
+   "eligibleSenses": 10054,
+   "coveredEligible": 9621,
+   "coverageRate": 95.7,
    "questions": {
-    "approved": 9343
+    "approved": 10574
    }
   },
   "round10": {
@@ -176,5 +281,6 @@
    "coverage": "100%"
   }
  },
- "version": "0.15.5 (暫定)"
+ "version": "0.15.5",
+ "pullRequest": 25
 }
