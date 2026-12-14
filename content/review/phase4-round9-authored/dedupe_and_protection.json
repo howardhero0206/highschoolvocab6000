@@ -1,0 +1,125 @@
+{
+ "format": "vocab6000-lab/round9-authored-dedupe-protection",
+ "basedOn": "main f099858 (v0.15.3)",
+ "checkedAt": "2026-12-14",
+ "checker": "Claude",
+ "crossRoundDedupe": {
+  "comparedAgainst": {
+   "mainQuestions": 8584,
+   "derivedAuthorized": 4,
+   "note": "含第七輪 QB-L?-007 及第八輪 QB-L?-008 正式題庫 (第八輪內容與 PR #23 head 09bdec1 待匯入版相同)"
+  },
+  "questionIdClash": [],
+  "dedupeGroupClash": [],
+  "stemClash": [],
+  "existingSensesReused": [],
+  "inBatchDuplicates": {
+   "questionId": [],
+   "dedupeGroup": [],
+   "stem": []
+  },
+  "similarStemsAtLeast045": [
+   {
+    "score": 0.547,
+    "pair": [
+     "Q-CEEC108-L1-0832-S001-PY01",
+     "Q-CEEC108-L3-0306-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.506,
+    "pair": [
+     "Q-CEEC108-L3-0907-S001-CC01",
+     "Q-CEEC108-L3-0383-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.506,
+    "pair": [
+     "Q-CEEC108-L1-0820-S001-PY01",
+     "Q-CEEC108-L3-0706-S001-CC01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.504,
+    "pair": [
+     "Q-CEEC108-L3-0846-S001-PR01",
+     "Q-CEEC108-L2-0554-S001-CC01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.487,
+    "pair": [
+     "Q-CEEC108-L1-0910-S001-PY01",
+     "Q-CEEC108-L3-0677-S001-GM01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.48,
+    "pair": [
+     "Q-CEEC108-L3-0820-S001-PY01",
+     "Q-CEEC108-L2-0206-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.467,
+    "pair": [
+     "Q-CEEC108-L1-0855-S001-PY01",
+     "Q-CEEC108-L3-0326-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.458,
+    "pair": [
+     "Q-CEEC108-L1-0864-S001-PY01",
+     "Q-CEEC108-L1-0407-S001-PR01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.456,
+    "pair": [
+     "Q-CEEC108-L1-0910-S001-PY01",
+     "Q-CEEC108-L1-0575-S002-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   }
+  ],
+  "sameSenseScenarioOverlap": "以 scanH.py 篩出同字義 PY/RS 與 PR/GM 情境重複並直接露出答案者，改寫 41 題；只共用固定搭配者保留",
+  "crossQuestionLeakRewritten": {
+   "total": 40,
+   "consequentialExplanationUpdate": [
+    "Q-CEEC108-L2-0837-S003-RS01 (配合 S001-PY01 改寫，解析對照句更新，類別 B)"
+   ],
+   "vsEarlierRounds": 27,
+   "vsRound7": 9,
+   "vsRound8Pending": 4,
+   "note": "答案字出現在他題題幹且情境相近，或兩題情境幾乎相同而互露答案；一律改第九輪這一側。第七輪 9 題、第八輪 4 題見 /mnt/project-files/phase4/round9-authored/final/round9_post_review_changes.md 對應的修訂紀錄 (類別 H)。"
+  },
+  "answerWordInOtherStemKept": [
+   "OLDans-in-NEW 0.14 L2-0212-S001-CC01 cultural <- L6-0843-S002-PY01 ['different', 'traditions', 'world']",
+   "OLDans-in-NEW 0.21 L1-0360-S001-CC01 grass <- L3-0887-S001-PY01 ['children', 'sat', 'soft']",
+   "OLDans-in-NEW 0.12 L4-0353-S001-GM01 ensure <- L5-0839-S001-CC01 ['school', 'students', 'system']",
+   "OLDans-in-NEW 0.12 L4-0285-S001-CC01 digital <- L6-0878-S001-CC01 ['access', 'school', 'students']",
+   "OLDans-in-NEW 0.12 L4-0008-S001-CC01 access <- L6-0878-S001-CC01 ['reliable', 'research', 'students']",
+   "OLDans-in-NEW 0.14 L3-0483-S001-CC01 learning <- L6-0889-S002-PY01 ['independent', 'reading', 'students']",
+   "NEWans-in-OLD 0.22 L1-0836-S001-CC01 student <- L2-0472-S001-CC01 ['class', 'lesson']",
+   "NEWans-in-OLD 0.2 L1-0897-S001-CC01 to <- L1-0476-S001-PY01 ['library', 'school']",
+   "NEWans-in-OLD 0.12 L3-0856-S001-GM01 structure <- L6-0153-S003-RS01 ['bridge', 'engineers', 'safely']"
+  ]
+ },
+ "existingDataProtection": {
+  "questionIdChanged": 0,
+  "dedupeGroupChanged": 0,
+  "correctAnswerChanged": 0,
+  "materialRevision": "B-L5-009-R01 只改 CEEC108-L5-0858 (S001 revision 2、新增 S003、S001-C02 停用)；既有題目、Derived 授權題及學習紀錄都不引用 S001-C02",
+  "learningRecords": "不改程式、IndexedDB/localStorage 結構及備份格式；既有題目 ID 與內容不變，學習紀錄與 FSRS 排程直接沿用"
+ }
+}

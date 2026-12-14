@@ -25,7 +25,7 @@
   "B-L5-006",
   "B-L5-007",
   "B-L5-008",
-  "B-L5-009",
+  "B-L5-009-R01",
   "B-L5-010",
   "B-L6-000-R01",
   "B-L6-001",
@@ -2118,24 +2118,24 @@
    "options": [
     {
      "key": "A",
-     "text": "exclaim",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L5-0356-S001",
-     "formId": "CEEC108-L5-0356-F01"
-    },
-    {
-     "key": "B",
      "text": "embrace",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L5-0326-S001",
      "formId": "CEEC108-L5-0326-F01"
     },
     {
+     "key": "B",
+     "text": "exclude",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L5-0357-S001",
+     "formId": "CEEC108-L5-0357-F01"
+    },
+    {
      "key": "C",
-     "text": "posture",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L6-0682-S002",
-     "formId": "CEEC108-L6-0682-F01"
+     "text": "radiate",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L6-0721-S001",
+     "formId": "CEEC108-L6-0721-F01"
     },
     {
      "key": "D",
@@ -2146,11 +2146,11 @@
     }
    ],
    "correctAnswer": "embrace",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "embrace"
    ],
-   "explanation": "「欣然接受」(vt.)對應的英文是 embrace。其他選項：imitate(vt. 模仿)、exclaim(v. 驚呼；叫喊)、posture(vi. 故作姿態)。",
+   "explanation": "「欣然接受」(vt.)對應的英文是 embrace。其他選項：imitate(vt. 模仿)、radiate(vt. 散發(光、熱)；輻射)、exclude(vt. 排除；不包括)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L5-0326-S001-WORD",
    "source": "derived",
@@ -2188,23 +2188,23 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0356-S001",
+     "id": "CEEC108-L6-0721-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0356-F01",
+     "id": "CEEC108-L6-0721-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0682-S002",
+     "id": "CEEC108-L5-0357-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0682-F01",
-     "revision": 0,
+     "id": "CEEC108-L5-0357-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -3560,39 +3560,39 @@
    "options": [
     {
      "key": "A",
-     "text": "stimulus",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L5-0846-S001",
-     "formId": "CEEC108-L5-0846-F01"
-    },
-    {
-     "key": "B",
-     "text": "epidemic",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L5-0336-S001",
-     "formId": "CEEC108-L5-0336-F01"
-    },
-    {
-     "key": "C",
-     "text": "hydrogen",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0499-S001",
-     "formId": "CEEC108-L4-0499-F01"
-    },
-    {
-     "key": "D",
      "text": "sprinkle",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L4-0910-S002",
      "formId": "CEEC108-L4-0910-F01"
+    },
+    {
+     "key": "B",
+     "text": "metaphor",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0534-S001",
+     "formId": "CEEC108-L5-0534-F01"
+    },
+    {
+     "key": "C",
+     "text": "purchase",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0681-S001",
+     "formId": "CEEC108-L5-0681-F01"
+    },
+    {
+     "key": "D",
+     "text": "epidemic",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0336-S001",
+     "formId": "CEEC108-L5-0336-F01"
     }
    ],
    "correctAnswer": "epidemic",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "epidemic"
    ],
-   "explanation": "「流行病；蔓延現象」(n.)對應的英文是 epidemic。其他選項：stimulus(n. 刺激物；促進因素)、sprinkle(n. 少量灑落物)、hydrogen(n. 氫)。",
+   "explanation": "「流行病；蔓延現象」(n.)對應的英文是 epidemic。其他選項：metaphor(n. 隱喻)、purchase(n. 購買；所購物品)、sprinkle(n. 少量灑落物)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0336-S001-WORD",
    "source": "derived",
@@ -3620,12 +3620,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0846-S001",
+     "id": "CEEC108-L5-0534-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0846-F01",
+     "id": "CEEC108-L5-0534-F01",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0681-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0681-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -3636,16 +3646,6 @@
     },
     {
      "id": "CEEC108-L4-0910-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0499-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0499-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4693,10 +4693,10 @@
    "options": [
     {
      "key": "A",
-     "text": "erupt",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L5-0343-S001",
-     "formId": "CEEC108-L5-0343-F01"
+     "text": "alter",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L5-0040-S001",
+     "formId": "CEEC108-L5-0040-F01"
     },
     {
      "key": "B",
@@ -4707,25 +4707,25 @@
     },
     {
      "key": "C",
-     "text": "freak",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L6-0366-S002",
-     "formId": "CEEC108-L6-0366-F01"
+     "text": "ridge",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L5-0736-S002",
+     "formId": "CEEC108-L5-0736-F01"
     },
     {
      "key": "D",
-     "text": "incur",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L6-0442-S001",
-     "formId": "CEEC108-L6-0442-F01"
+     "text": "erupt",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L5-0343-S001",
+     "formId": "CEEC108-L5-0343-F01"
     }
    ],
    "correctAnswer": "erupt",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "erupt"
    ],
-   "explanation": "「爆發；噴發」(vi.)對應的英文是 erupt。其他選項：incur(vt. 招致；承擔(費用、損失))、freak(vi. 極度驚慌(口語))、fetch(vt. 去取來)。",
+   "explanation": "「爆發；噴發」(vi.)對應的英文是 erupt。其他選項：alter(v. 改變；修改)、fetch(vt. 去取來)、ridge(vt. 使形成隆起的條紋)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L5-0343-S001-WORD",
    "source": "derived",
@@ -4753,22 +4753,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0442-S001",
+     "id": "CEEC108-L5-0040-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0442-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0366-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0366-F01",
+     "id": "CEEC108-L5-0040-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -4779,6 +4769,16 @@
     },
     {
      "id": "CEEC108-L4-0397-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0736-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0736-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5517,39 +5517,39 @@
    "options": [
     {
      "key": "A",
-     "text": "evolution",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L5-0350-S001",
-     "formId": "CEEC108-L5-0350-F01"
-    },
-    {
-     "key": "B",
-     "text": "extension",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L5-0369-S001",
-     "formId": "CEEC108-L5-0369-F01"
-    },
-    {
-     "key": "C",
      "text": "amusement",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L4-0037-S002",
      "formId": "CEEC108-L4-0037-F02"
     },
     {
-     "key": "D",
-     "text": "endowment",
+     "key": "B",
+     "text": "stepchild",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L6-0303-S001",
-     "formId": "CEEC108-L6-0303-F01"
+     "senseId": "CEEC108-L6-0863-S001",
+     "formId": "CEEC108-L6-0863-F01"
+    },
+    {
+     "key": "C",
+     "text": "evolution",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0350-S001",
+     "formId": "CEEC108-L5-0350-F01"
+    },
+    {
+     "key": "D",
+     "text": "injection",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0467-S001",
+     "formId": "CEEC108-L5-0467-F01"
     }
    ],
    "correctAnswer": "evolution",
-   "correctOptionKey": "A",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "evolution"
    ],
-   "explanation": "「演化；逐步發展」(n.)對應的英文是 evolution。其他選項：endowment(n. 捐贈基金；捐贈款)、extension(n. 延長；延伸部分)、amusement(n. 娛樂；愉悅)。",
+   "explanation": "「演化；逐步發展」(n.)對應的英文是 evolution。其他選項：amusement(n. 娛樂；愉悅)、stepchild(n. 繼子女)、injection(n. 注射；注入)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0350-S001-WORD",
    "source": "derived",
@@ -5577,26 +5577,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0303-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0303-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0369-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0369-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L4-0037-S002",
      "revision": 0,
      "role": "distractor"
@@ -5604,6 +5584,26 @@
     {
      "id": "CEEC108-L4-0037-F02",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0863-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0863-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0467-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0467-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -5620,39 +5620,39 @@
    "options": [
     {
      "key": "A",
-     "text": "reside",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L6-0758-S001",
-     "formId": "CEEC108-L6-0758-F01"
-    },
-    {
-     "key": "B",
-     "text": "gallop",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L6-0373-S002",
-     "formId": "CEEC108-L6-0373-F01"
-    },
-    {
-     "key": "C",
-     "text": "grieve",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L5-0417-S001",
-     "formId": "CEEC108-L5-0417-F01"
-    },
-    {
-     "key": "D",
      "text": "evolve",
      "partOfSpeech": "vi.",
      "senseId": "CEEC108-L5-0351-S001",
      "formId": "CEEC108-L5-0351-F01"
+    },
+    {
+     "key": "B",
+     "text": "retort",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L6-0764-S002",
+     "formId": "CEEC108-L6-0764-F01"
+    },
+    {
+     "key": "C",
+     "text": "derive",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L5-0276-S001",
+     "formId": "CEEC108-L5-0276-F01"
+    },
+    {
+     "key": "D",
+     "text": "wither",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L5-0995-S001",
+     "formId": "CEEC108-L5-0995-F01"
     }
    ],
    "correctAnswer": "evolve",
-   "correctOptionKey": "D",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "evolve"
    ],
-   "explanation": "「演化；逐漸發展」(vi.)對應的英文是 evolve。其他選項：grieve(vi. 悲傷；哀悼)、gallop(vi. 飛奔；疾馳)、reside(vi. 居住；存在於)。",
+   "explanation": "「演化；逐漸發展」(vi.)對應的英文是 evolve。其他選項：derive(vt. 獲得；取得(源自……))、wither(vi. 枯萎；衰退)、retort(vi. 反駁；回嘴)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L5-0351-S001-WORD",
    "source": "derived",
@@ -5680,33 +5680,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0417-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0417-F01",
+     "id": "CEEC108-L5-0276-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0373-S002",
+     "id": "CEEC108-L5-0276-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0373-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0758-S001",
+     "id": "CEEC108-L5-0995-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0758-F01",
+     "id": "CEEC108-L5-0995-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0764-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0764-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -13551,39 +13551,39 @@
    "options": [
     {
      "key": "A",
-     "text": "distress",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L6-0270-S002",
-     "formId": "CEEC108-L6-0270-F01"
-    },
-    {
-     "key": "B",
      "text": "estimate",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L4-0361-S002",
      "formId": "CEEC108-L4-0361-F01"
     },
     {
-     "key": "C",
-     "text": "generate",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L5-0405-S001",
-     "formId": "CEEC108-L5-0405-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "endanger",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L4-0347-S001",
      "formId": "CEEC108-L4-0347-F01"
+    },
+    {
+     "key": "C",
+     "text": "populate",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L6-0680-S001",
+     "formId": "CEEC108-L6-0680-F01"
+    },
+    {
+     "key": "D",
+     "text": "generate",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L5-0405-S001",
+     "formId": "CEEC108-L5-0405-F01"
     }
    ],
    "correctAnswer": "generate",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "generate"
    ],
-   "explanation": "「產生；引發」(vt.)對應的英文是 generate。其他選項：estimate(vt. 估計)、endanger(vt. 危及)、distress(vt. 使痛苦；使憂慮)。",
+   "explanation": "「產生；引發」(vt.)對應的英文是 generate。其他選項：populate(vt. 居住於；棲居於)、estimate(vt. 估計)、endanger(vt. 危及)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L5-0405-S001-WORD",
    "source": "derived",
@@ -13611,6 +13611,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L6-0680-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0680-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L4-0361-S002",
      "revision": 1,
      "role": "distractor"
@@ -13628,16 +13638,6 @@
     {
      "id": "CEEC108-L4-0347-F01",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0270-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0270-F01",
-     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -13661,24 +13661,24 @@
     },
     {
      "key": "B",
-     "text": "component",
+     "text": "digestion",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L5-0184-S001",
-     "formId": "CEEC108-L5-0184-F01"
+     "senseId": "CEEC108-L5-0289-S001",
+     "formId": "CEEC108-L5-0289-F01"
     },
     {
      "key": "C",
-     "text": "spaceship",
+     "text": "performer",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L6-0842-S002",
-     "formId": "CEEC108-L6-0842-F02"
+     "senseId": "CEEC108-L5-0619-S001",
+     "formId": "CEEC108-L5-0619-F01"
     },
     {
      "key": "D",
-     "text": "associate",
+     "text": "alligator",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0066-S003",
-     "formId": "CEEC108-L4-0066-F01"
+     "senseId": "CEEC108-L6-0035-S001",
+     "formId": "CEEC108-L6-0035-F01"
     }
    ],
    "correctAnswer": "generator",
@@ -13686,7 +13686,7 @@
    "acceptedAnswers": [
     "generator"
    ],
-   "explanation": "「發電機；產生器」(n.)對應的英文是 generator。其他選項：associate(n. 同事；夥伴；合夥人)、component(n. 組成部分；零件；要素)、spaceship(n. 太空船)。",
+   "explanation": "「發電機；產生器」(n.)對應的英文是 generator。其他選項：digestion(n. 消化；消化作用)、performer(n. 表演者)、alligator(n. 短吻鱷；鼉類)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0406-S001-WORD",
    "source": "derived",
@@ -13714,32 +13714,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L4-0066-S003",
+     "id": "CEEC108-L5-0289-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0289-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0619-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0066-F01",
+     "id": "CEEC108-L5-0619-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0184-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0184-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0842-S002",
+     "id": "CEEC108-L6-0035-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0842-F02",
+     "id": "CEEC108-L6-0035-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -14169,39 +14169,39 @@
    "options": [
     {
      "key": "A",
-     "text": "squat",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L5-0833-S001",
-     "formId": "CEEC108-L5-0833-F01"
+     "text": "stack",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L5-0835-S002",
+     "formId": "CEEC108-L5-0835-F01"
     },
     {
      "key": "B",
-     "text": "glare",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L5-0410-S002",
-     "formId": "CEEC108-L5-0410-F01"
+     "text": "clasp",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L6-0152-S001",
+     "formId": "CEEC108-L6-0152-F01"
     },
     {
      "key": "C",
-     "text": "curse",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L4-0248-S003",
-     "formId": "CEEC108-L4-0248-F01"
-    },
-    {
-     "key": "D",
      "text": "scold",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L4-0874-S001",
      "formId": "CEEC108-L4-0874-F01"
+    },
+    {
+     "key": "D",
+     "text": "glare",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L5-0410-S002",
+     "formId": "CEEC108-L5-0410-F01"
     }
    ],
    "correctAnswer": "glare",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "glare"
    ],
-   "explanation": "「怒視；發出刺眼光芒」(vi.)對應的英文是 glare。其他選項：scold(vt. 責罵)、squat(vi. 蹲下)、curse(v. 咒罵；詛咒)。",
+   "explanation": "「怒視；發出刺眼光芒」(vi.)對應的英文是 glare。其他選項：scold(vt. 責罵)、clasp(vt. 緊握；緊抱；扣緊)、stack(vt. 堆疊)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L5-0410-S002-WORD",
    "source": "derived",
@@ -14239,22 +14239,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0833-S001",
+     "id": "CEEC108-L6-0152-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0152-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0835-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0833-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0248-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L4-0248-F01",
+     "id": "CEEC108-L5-0835-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -22203,10 +22203,10 @@
    "options": [
     {
      "key": "A",
-     "text": "distract",
+     "text": "document",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L5-0305-S001",
-     "formId": "CEEC108-L5-0305-F01"
+     "senseId": "CEEC108-L5-0307-S002",
+     "formId": "CEEC108-L5-0307-F01"
     },
     {
      "key": "B",
@@ -22224,10 +22224,10 @@
     },
     {
      "key": "D",
-     "text": "diagnose",
+     "text": "parallel",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L5-0284-S001",
-     "formId": "CEEC108-L5-0284-F01"
+     "senseId": "CEEC108-L5-0601-S003",
+     "formId": "CEEC108-L5-0601-F01"
     }
    ],
    "correctAnswer": "initiate",
@@ -22235,7 +22235,7 @@
    "acceptedAnswers": [
     "initiate"
    ],
-   "explanation": "「發起；開始」(vt.)對應的英文是 initiate。其他選項：distract(vt. 分散注意力；使分心)、classify(vt. 分類；歸類)、diagnose(vt. 診斷；判斷問題原因)。",
+   "explanation": "「發起；開始」(vt.)對應的英文是 initiate。其他選項：parallel(vt. 與……相似；與……平行)、document(vt. 記錄；以文件證明)、classify(vt. 分類；歸類)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L5-0464-S001-WORD",
    "source": "derived",
@@ -22263,13 +22263,23 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0305-S001",
+     "id": "CEEC108-L5-0601-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0601-F01",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0307-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0305-F01",
-     "revision": 0,
+     "id": "CEEC108-L5-0307-F01",
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -22279,16 +22289,6 @@
     },
     {
      "id": "CEEC108-L4-0148-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0284-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0284-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -34261,10 +34261,10 @@
     },
     {
      "key": "B",
-     "text": "amend",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L5-0042-S001",
-     "formId": "CEEC108-L5-0042-F01"
+     "text": "hedge",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L6-0410-S002",
+     "formId": "CEEC108-L6-0410-F01"
     },
     {
      "key": "C",
@@ -34275,10 +34275,10 @@
     },
     {
      "key": "D",
-     "text": "jolly",
+     "text": "peril",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L6-0483-S003",
-     "formId": "CEEC108-L6-0483-F01"
+     "senseId": "CEEC108-L6-0657-S002",
+     "formId": "CEEC108-L6-0657-F01"
     }
    ],
    "correctAnswer": "mount",
@@ -34286,7 +34286,7 @@
    "acceptedAnswers": [
     "mount"
    ],
-   "explanation": "「安裝；發起」(vt.)對應的英文是 mount。其他選項：jolly(vt. 哄勸；使高興(口語))、input(vt. 輸入)、amend(vt. 修訂；修正(法律、文件))。",
+   "explanation": "「安裝；發起」(vt.)對應的英文是 mount。其他選項：input(vt. 輸入)、hedge(v. 避免明確承諾；規避風險)、peril(vt. 使陷入危險(少見))。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L5-0554-S002-WORD",
    "source": "derived",
@@ -34314,16 +34314,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0483-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0483-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L4-0534-S002",
      "revision": 1,
      "role": "distractor"
@@ -34334,12 +34324,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0042-S001",
+     "id": "CEEC108-L6-0410-S002",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0410-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0042-F01",
+     "id": "CEEC108-L6-0657-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0657-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -45790,39 +45790,39 @@
    "options": [
     {
      "key": "A",
-     "text": "assembly",
+     "text": "diameter",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0063-S001",
-     "formId": "CEEC108-L4-0063-F01"
+     "senseId": "CEEC108-L5-0287-S001",
+     "formId": "CEEC108-L5-0287-F01"
     },
     {
      "key": "B",
+     "text": "advocate",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0025-S002",
+     "formId": "CEEC108-L5-0025-F01"
+    },
+    {
+     "key": "C",
      "text": "pipeline",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L5-0631-S002",
      "formId": "CEEC108-L5-0631-F01"
     },
     {
-     "key": "C",
-     "text": "jealousy",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L4-0569-S001",
-     "formId": "CEEC108-L4-0569-F01"
-    },
-    {
      "key": "D",
-     "text": "chairman",
+     "text": "suitcase",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L6-0138-S004",
-     "formId": "CEEC108-L6-0138-F03"
+     "senseId": "CEEC108-L6-0883-S001",
+     "formId": "CEEC108-L6-0883-F01"
     }
    ],
    "correctAnswer": "pipeline",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "pipeline"
    ],
-   "explanation": "「籌備中或開發中的計畫」(n.)對應的英文是 pipeline。其他選項：jealousy(n. 嫉妒)、assembly(n. 集會；集合)、chairman(n. 主席；董事長(傳統稱呼))。",
+   "explanation": "「籌備中或開發中的計畫」(n.)對應的英文是 pipeline。其他選項：advocate(n. 倡議者；支持者)、diameter(n. 直徑)、suitcase(n. 手提行李箱)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L5-0631-S002-WORD",
    "source": "derived",
@@ -45850,32 +45850,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L4-0569-S001",
+     "id": "CEEC108-L5-0025-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0569-F01",
+     "id": "CEEC108-L5-0025-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0063-S001",
+     "id": "CEEC108-L5-0287-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L4-0063-F01",
+     "id": "CEEC108-L5-0287-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0138-S004",
-     "revision": 0,
+     "id": "CEEC108-L6-0883-S001",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0138-F03",
+     "id": "CEEC108-L6-0883-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -50074,7 +50074,7 @@
     },
     {
      "id": "CEEC108-L5-0858-S001",
-     "revision": 1,
+     "revision": 2,
      "role": "distractor"
     },
     {

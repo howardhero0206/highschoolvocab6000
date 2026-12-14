@@ -1,0 +1,44 @@
+{
+ "format": "vocab6000-lab/dependency-sync-record",
+ "reason": "教材 B-L5-009-R01：CEEC108-L5-0858-S001 revision 1→2 (stumble upon sth 移至新增 S003，S001-C02 停用)；題目內容不變，只同步 dependsOn 修訂號。",
+ "changes": [
+  {
+   "questionId": "Q-CEEC108-L5-0858-S001-PY01",
+   "id": "CEEC108-L5-0858-S001",
+   "role": "answer",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0858-S001-PY01",
+   "id": "CEEC108-L5-0858-S001-EX01",
+   "role": "stem",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0858-S002-PY01",
+   "id": "CEEC108-L5-0858-S001",
+   "role": "distractor",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0858-S001-PR01",
+   "id": "CEEC108-L5-0858-S001",
+   "role": "answer",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0858-S001-PR01",
+   "id": "CEEC108-L5-0858-S001-C01",
+   "role": "stem",
+   "from": 1,
+   "to": 2
+  }
+ ],
+ "basedOn": "main 82f8be5 (v0.15.2)＋B-L5-009-R01",
+ "importId": "IMP-20261214-170255",
+ "note": "三題是本輪新題，匯入前同步 dependsOn 修訂號；題目內容、revision 及 changeNote 不變。未同步時 validate_content 對 R01 回報 5 個 dependency-stale，同步後 0 錯誤 0 警告。"
+}
