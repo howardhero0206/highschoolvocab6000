@@ -1,6 +1,6 @@
 {
  "format": "vocab6000-lab/round8-authored-dedupe-protection",
- "basedOn": "main c8d585a (v0.15.1)",
+ "basedOn": "main 82f8be5 (v0.15.2，含第七輪 Authored)",
  "checkedAt": "2026-12-14",
  "checker": "Claude",
  "chatgptBaselineOutdated": {
@@ -11,7 +11,7 @@
    "officialPosGaps": 6
   },
   "regeneratedFromMain": {
-   "existingQuestions": 6696,
+   "existingQuestions": 7619,
    "derivedAuthorized": 4,
    "assessmentHolds": 136,
    "officialPosGaps": 9
@@ -20,10 +20,10 @@
  },
  "crossRoundDedupe": {
   "comparedAgainst": {
-   "mainQuestions": 6696,
+   "mainQuestions": 7619,
    "derivedAuthorized": 4,
-   "round7AuthoredPending": 923,
-   "round9AuthoredPending": 1231
+   "round9AuthoredPending": 1231,
+   "note": "main 82f8be5 (v0.15.2) 已含第七輪 923 題"
   },
   "questionIdClash": [],
   "dedupeGroupClash": [],
@@ -41,7 +41,7 @@
   },
   "similarStemsAtLeast045": [
    {
-    "score": 0.605,
+    "score": 0.601,
     "pair": [
      "Q-CEEC108-L1-0761-S001-PY01",
      "Q-CEEC108-L1-0207-S003-PY01"
@@ -49,15 +49,7 @@
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.507,
-    "pair": [
-     "Q-CEEC108-L1-0771-S001-PY01",
-     "Q-CEEC108-L5-0792-S001-PY01"
-    ],
-    "decision": "保留 (目標字不同、不洩答)"
-   },
-   {
-    "score": 0.506,
+    "score": 0.505,
     "pair": [
      "Q-CEEC108-L1-0745-S002-PY01",
      "Q-CEEC108-L1-0403-S004-RS01"
@@ -65,39 +57,15 @@
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.485,
+    "score": 0.498,
     "pair": [
-     "Q-CEEC108-L1-0732-S006-RS01",
-     "Q-CEEC108-L5-0601-S003-PY01"
+     "Q-CEEC108-L1-0771-S001-PY01",
+     "Q-CEEC108-L5-0792-S001-PY01"
     ],
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.481,
-    "pair": [
-     "Q-CEEC108-L2-0808-S002-PY01",
-     "Q-CEEC108-L2-0474-S002-RS01"
-    ],
-    "decision": "保留 (目標字不同、不洩答)"
-   },
-   {
-    "score": 0.476,
-    "pair": [
-     "Q-CEEC108-L1-0813-S001-PY01",
-     "Q-CEEC108-L1-0588-S001-PY01"
-    ],
-    "decision": "保留 (目標字不同、不洩答)"
-   },
-   {
-    "score": 0.474,
-    "pair": [
-     "Q-CEEC108-L3-0730-S001-CC01",
-     "Q-CEEC108-L3-0481-S003-GM01"
-    ],
-    "decision": "保留 (目標字不同、不洩答)"
-   },
-   {
-    "score": 0.474,
+    "score": 0.478,
     "pair": [
      "Q-CEEC108-L2-0782-S001-PY01",
      "Q-CEEC108-L1-0055-S004-PY01"
@@ -105,7 +73,39 @@
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.469,
+    "score": 0.478,
+    "pair": [
+     "Q-CEEC108-L1-0732-S006-RS01",
+     "Q-CEEC108-L5-0601-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.475,
+    "pair": [
+     "Q-CEEC108-L2-0808-S002-PY01",
+     "Q-CEEC108-L2-0474-S002-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.473,
+    "pair": [
+     "Q-CEEC108-L1-0813-S001-PY01",
+     "Q-CEEC108-L1-0588-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.472,
+    "pair": [
+     "Q-CEEC108-L3-0730-S001-CC01",
+     "Q-CEEC108-L3-0481-S003-GM01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.47,
     "pair": [
      "Q-CEEC108-L3-0736-S002-PY01",
      "Q-CEEC108-L2-0488-S003-PY01"
@@ -113,7 +113,7 @@
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.465,
+    "score": 0.461,
     "pair": [
      "Q-CEEC108-L4-0784-S002-PR01",
      "Q-CEEC108-L5-0584-S001-PR01"
@@ -121,7 +121,7 @@
     "decision": "保留 (目標字不同、不洩答)"
    },
    {
-    "score": 0.452,
+    "score": 0.453,
     "pair": [
      "Q-CEEC108-L6-0755-S001-PY01",
      "Q-CEEC108-L6-0556-S002-PY01"
@@ -149,6 +149,7 @@
     "Q-CEEC108-L1-0751-S001-CC01",
     "Q-CEEC108-L1-0757-S001-PY01",
     "Q-CEEC108-L2-0749-S001-CC01",
+    "Q-CEEC108-L4-0718-S002-PY01",
     "Q-CEEC108-L4-0744-S001-CC01",
     "Q-CEEC108-L4-0783-S001-CC01"
    ]
@@ -187,7 +188,7 @@
    {
     "question": "Q-CEEC108-L1-0741-S001-CC01",
     "answer": "school",
-    "otherQuestion": "Q-CEEC108-L1-0910-S002-PY01 (第九輪待審)",
+    "otherQuestion": "Q-CEEC108-L1-0910-S002-PY01 (第七/九輪)",
     "decision": "school 為基本名詞，各題情境不同，保留"
    }
   ],
@@ -205,7 +206,8 @@
    "existingMissing": 0,
    "added": 965,
    "addedNotApproved": 0,
-   "sample": []
+   "sample": [],
+   "note": "沙盒 main c8d585a＋本輪逐題比對；正式匯入時對當時 main 重跑"
   },
   "assessmentHoldsIndex": "main 136 筆不變；第八輪 26 筆與 ChatGPT 交付逐字相同；暫緩字義目標題 0、誘答 0",
   "officialPosGapIndex": "main 9 筆不變；第八輪 something n.、radiate adj.、reptile adj. 為 formal-exception，無題目測這些詞性",

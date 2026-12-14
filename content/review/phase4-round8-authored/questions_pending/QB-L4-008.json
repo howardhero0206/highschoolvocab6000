@@ -12,7 +12,7 @@
   "createdAt": "2026-12-14T14:50:09+08:00",
   "notes": [
     "PART 07 cumulative; pending Claude independent review and Howard approval; do not deploy.",
-    "Claude 獨立複核 (2026-12-14，基準 main c8d585a (v0.15.1，PR #21 已合併，含第九輪及第十輪教材))：138 題逐題複核，修訂 62 題。全部保留原 Question ID、dedupeGroup 及正解，revision+1，source revised，changeNote 記錄原因；仍為 pending，待 Howard 核准。"
+    "Claude 獨立複核 (2026-12-14，基準 main c8d585a (v0.15.1，PR #21 已合併，含第九輪及第十輪教材))：138 題逐題複核，修訂 63 題。全部保留原 Question ID、dedupeGroup 及正解，revision+1，source revised，changeNote 記錄原因；仍為 pending，待 Howard 核准。"
   ],
   "questions": [
     {
@@ -1542,7 +1542,7 @@
       "senseId": "CEEC108-L4-0718-S002",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "The child took a quick peep through the gap in the curtain to see the stage.",
+      "questionText": "The little boy took a quick peep at the birthday presents hidden in the closet.",
       "options": [
         {
           "text": "偷看(動詞)",
@@ -1559,13 +1559,13 @@
         },
         {
           "text": "掌聲",
-          "rationaleZh": "掌聲是聽覺事件，無法透過窗簾縫隙觀看舞臺。",
+          "rationaleZh": "掌聲是聽得到的聲響，不能用來看藏在衣櫃裡的生日禮物。",
           "partOfSpeech": "n.",
           "key": "C"
         },
         {
           "text": "打招呼",
-          "rationaleZh": "through the gap與to see指出視覺行為，不是問候。",
+          "rationaleZh": "took a … at the birthday presents是看禮物的動作，不是向人問候。",
           "partOfSpeech": "n.",
           "key": "D"
         }
@@ -1575,15 +1575,16 @@
       "acceptedAnswers": [
         "偷看；一瞥"
       ],
-      "translation": "孩子從窗簾縫隙快速偷看了一眼舞臺。",
-      "explanation": "take a peep指短暫地偷看。",
+      "translation": "小男孩快速偷看了一眼藏在衣櫃裡的生日禮物。",
+      "explanation": "take a peep at something指短暫地偷看某物。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0718-S002-PY-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "pending",
         "author": "ChatGPT",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：題幹 took a quick peep through the gap in the curtain 與第七輪已上線題 L6-0653-S001-PY01 (took a quick peek through the curtains，peek 偷看) 幾乎相同，近義詞互相透露字義；改為偷看衣櫃裡的生日禮物。"
       },
       "highlight": {
         "text": "peep",

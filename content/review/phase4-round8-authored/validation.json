@@ -1,11 +1,12 @@
 {
  "format": "vocab6000-lab/round8-authored-validation",
- "basedOn": "main c8d585a (v0.15.1)",
+ "basedOn": "main c8d585a (v0.15.1)；重新比對 82f8be5 (v0.15.2)",
  "validatedAt": "2026-12-14",
  "validator": "Claude",
  "overall": "通過",
  "checks": {
-  "基準": "main c8d585a (v0.15.1，PR #21 已合併，含第九、十輪教材)；ChatGPT 依 11673e1 (v0.14.5) 建置的索引只作參考，全部以 main 重產",
+  "基準": "main c8d585a (v0.15.1) 複核；交付前 main 前進到 82f8be5 (v0.15.2，第七輪 Authored PR #22)，以新 main 重跑去重、覆蓋、相似題幹、跨題洩答及 validate。ChatGPT 依 11673e1 (v0.14.5) 建置的索引只作參考，全部以 main 重產",
+  "基準更新後追加修訂": "L4-0718-S002-PY01 題幹與第七輪 L6-0653-S001-PY01 (peek) 幾乎相同，改寫 1 題；沙盒 promote 及 E2E 為 c8d585a 上、該題改寫前的結果，正式匯入時在當時 main 上重跑 promote、CI 及 E2E",
   "候選稿 SHA256": "0ac744d421036d047a4104d3c07bd58a6ae7849339fba9be50e57f0c52a5b4e0；SHA256SUMS 27/27 相符",
   "題庫 Schema 及內容驗證 (validate_content questions，六級，修訂後)": {
    "QB-L1-008": {
@@ -37,16 +38,16 @@
   "hedge 弱排除用語 (未必、不一定、並不必然、未提及、不能說明、無法說明、並未、沒有描述等)": "原稿 117 則及 Claude 改寫中出現者全部改寫；修訂後作為排除理由 0 筆",
   "逐題複核": {
    "questionsReviewed": 965,
-   "passed": 506,
-   "revised": 459,
+   "passed": 505,
+   "revised": 460,
    "held": 0,
    "deleted": 0,
-   "stemRewritten": 97,
+   "stemRewritten": 98,
    "optionsReplaced": 68,
    "rationales": 2895,
    "rationaleResults": {
-    "解析修訂": 605,
-    "通過": 2222,
+    "解析修訂": 607,
+    "通過": 2220,
     "誘答更換": 68
    },
    "secondAnswerFixed": 123,
@@ -112,9 +113,9 @@
    "correctAnswerChanged": 0
   },
   "比對對象": {
-   "repoQuestions": 6696,
+   "repoQuestions": 7619,
    "derivedAuthorized": 4,
-   "round7AuthoredPending": 923,
+   "note": "main 82f8be5 已含第七輪 923 題",
    "round9AuthoredPending": 1231
   },
   "相似題幹 (≥0.45)": {
@@ -122,8 +123,8 @@
    "decision": "目標字不同、不洩答，保留 (明細見 records/round8_dedupe_and_protection.json)"
   },
   "跨題洩答": {
-   "rewrittenAgainstMain": 12,
-   "rewrittenAgainstRound7And9Pending": 6,
+   "rewrittenAgainstMainC8d585a": 12,
+   "rewrittenAgainstRound7And9": 7,
    "kept": 6
   },
   "教材—題目完整性": {
@@ -133,8 +134,8 @@
    "highlightNotEntryForm": 0
   },
   "revision 分布": {
-   "1/revised": 459,
-   "0/authored": 506
+   "1/revised": 460,
+   "0/authored": 505
   },
   "暫不出題字義": "第八輪 26 個 (main 總表 136 不變) 目標題 0、誘答 0",
   "官方詞性正式例外": "main 9 筆不變；第八輪 something n.、radiate adj.、reptile adj. 無題目",
@@ -164,8 +165,10 @@
    "e2e isolation (GSAT 唯讀匿名 clone aa24d11)": "29/29 通過"
   },
   "學生端題數 (data/quiz)": {
-   "before_main": 6668,
+   "before_main_c8d585a": 6668,
    "after_sandbox": 7633,
+   "main_82f8be5": 7591,
+   "projected_after_import_on_82f8be5": 8556,
    "byType_before": {
     "cloze-choice": 2082,
     "gsat-mock": 1057,
@@ -202,8 +205,8 @@
   "學習紀錄": "既有題目 questionId、dedupeGroup 及內容不變；不改程式、IndexedDB/localStorage 結構及備份格式，學習紀錄與 FSRS 排程可直接沿用"
  },
  "libraryStats": {
-  "main": {
-   "studentQuestions": 6668,
+  "main_82f8be5_v0.15.2": {
+   "studentQuestions": 7591,
    "coverage": {
     "approvedSenses": 10188,
     "held": 135,
@@ -225,15 +228,15 @@
     },
     "posGapItems": 9,
     "eligibleSenses": 10053,
-    "coveredEligible": 5916,
-    "coverageRate": 58.8,
+    "coveredEligible": 6838,
+    "coverageRate": 68.0,
     "questions": {
-     "approved": 6664
+     "approved": 7587
     }
    }
   },
-  "afterRound8": {
-   "studentQuestions": 7633,
+  "afterRound8Projected": {
+   "studentQuestions": 8556,
    "coverage": {
     "approvedSenses": 10188,
     "held": 135,
@@ -255,15 +258,15 @@
     },
     "posGapItems": 9,
     "eligibleSenses": 10053,
-    "coveredEligible": 6881,
-    "coverageRate": 68.4,
+    "coveredEligible": 7803,
+    "coverageRate": 77.6,
     "questions": {
-     "approved": 6664,
+     "approved": 7587,
      "extra": 965
     }
    }
   },
-  "afterRounds7to9Projected": {
+  "afterRounds8and9Projected": {
    "studentQuestions": 9787,
    "coverage": {
     "approvedSenses": 10188,
@@ -289,8 +292,8 @@
     "coveredEligible": 8830,
     "coverageRate": 87.8,
     "questions": {
-     "approved": 6664,
-     "extra": 3119
+     "approved": 7587,
+     "extra": 2196
     }
    }
   },
@@ -359,86 +362,14 @@
     "preposition": 93,
     "gsat-mock": 137
    },
-   "104": {
-    "total": 185,
-    "approved": 185,
-    "gsat-mock": 180,
-    "preposition": 5
-   }
-  },
-  "questionBatchesAfterRound8": {
-   "000": {
-    "total": 300,
-    "approved": 300,
-    "cloze-choice": 100,
-    "rare-sense": 40,
-    "polysemy": 60,
-    "preposition": 50,
-    "gsat-mock": 50
-   },
-   "001": {
-    "total": 1100,
-    "approved": 1068,
-    "polysemy": 222,
-    "cloze-choice": 469,
-    "preposition": 14,
-    "rare-sense": 95,
-    "gsat-mock": 300,
-    "ai-reviewed": 32
-   },
-   "002": {
-    "total": 1159,
-    "approved": 1159,
-    "polysemy": 651,
-    "cloze-choice": 308,
-    "rare-sense": 164,
-    "preposition": 18,
-    "gsat-mock": 18
-   },
-   "003": {
-    "total": 1130,
-    "approved": 1130,
-    "cloze-choice": 178,
-    "polysemy": 459,
-    "rare-sense": 108,
-    "preposition": 85,
-    "gsat-mock": 300
-   },
-   "004": {
-    "total": 894,
-    "approved": 894,
-    "rare-sense": 37,
-    "cloze-choice": 381,
-    "polysemy": 339,
-    "preposition": 125,
-    "gsat-mock": 12
-   },
-   "005": {
-    "total": 1028,
-    "approved": 1028,
-    "cloze-choice": 404,
-    "polysemy": 428,
-    "rare-sense": 59,
-    "gsat-mock": 60,
-    "preposition": 77
-   },
-   "006": {
-    "total": 900,
-    "approved": 900,
-    "rare-sense": 50,
-    "cloze-choice": 254,
-    "polysemy": 366,
-    "preposition": 93,
-    "gsat-mock": 137
-   },
-   "008": {
-    "total": 965,
-    "approved": 965,
-    "cloze-choice": 276,
-    "polysemy": 490,
-    "preposition": 31,
-    "gsat-mock": 125,
-    "rare-sense": 43
+   "007": {
+    "total": 923,
+    "approved": 923,
+    "polysemy": 341,
+    "cloze-choice": 237,
+    "rare-sense": 38,
+    "preposition": 90,
+    "gsat-mock": 217
    },
    "104": {
     "total": 185,
