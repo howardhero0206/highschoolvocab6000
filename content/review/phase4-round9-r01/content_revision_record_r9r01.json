@@ -1,0 +1,409 @@
+{
+ "format": "vocab6000-lab/content-revision-record",
+ "basedOn": "main 82f8be5 (v0.15.2)",
+ "batchId": "B-L5-009-R01",
+ "supersedes": [
+  "B-L5-009"
+ ],
+ "reviewer": "Claude",
+ "reviewedAt": "2026-12-14",
+ "source": {
+  "zip": "Round9_stumble_S003_for_Claude.zip",
+  "zipSha256": "034f1c510bf69bcc2f3323854531c9a82defd42b20ef333f82f44a83340aa42f",
+  "draft": "B-L5-009-R01_stumble_review.json (ChatGPT 單詞條稿，createdAt 2026-12-14T15:38:07+08:00)"
+ },
+ "claudeResult": "通過，未再修改內容 (只把 S001、S003 review 設為 ai-reviewed)",
+ "changes": [
+  {
+   "id": "CEEC108-L5-0858-S001",
+   "revision": {
+    "before": 1,
+    "after": 2
+   },
+   "change": "移除 S001-C02 stumble upon sth (移至 S003-C01)，只留 C01 stumble over sth「被某物絆倒」"
+  },
+  {
+   "id": "CEEC108-L5-0858-S001-C02",
+   "change": "停用，ID 不重用 (collocation 沒有 review 欄位，停用紀錄保存在本檔及批次 notes)"
+  },
+  {
+   "id": "CEEC108-L5-0858-S003",
+   "revision": {
+    "before": null,
+    "after": 0
+   },
+   "change": "新增 vi.「偶然發現；偶然碰到」，B2，非熟字僻義；例句 EX01 (24 字)、C01 stumble upon sth、C02 stumble across sth、用法說明"
+  }
+ ],
+ "otherEntriesUnchanged": 99,
+ "checks": {
+  "validate_content": "Schema 通過，錯誤 0、警告 1 (既有 L5-0881 swap 兩字義同中文，B-L5-009 原本就有)",
+  "referencesToRetiredCollocation": "全庫題目、Derived 候選及第七、八、九輪題目 0 筆",
+  "learningRecords": "學習紀錄不記錄 collocationId；S001 ID 不變",
+  "derivedCandidates": "新增 6 題 S003 候選 (待審，不授權)；其他候選因字義池改變重抽誘答，屬正常"
+ },
+ "before": {
+  "entryId": "CEEC108-L5-0858",
+  "level": 5,
+  "officialHeadword": "stumble",
+  "officialPos": "v./n.",
+  "forms": [
+   {
+    "formId": "CEEC108-L5-0858-F01",
+    "text": "stumble",
+    "formType": "headword",
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 0,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T07:12:10+08:00"
+    },
+    "pronunciations": [
+     {
+      "ipa": "/ˈstʌmbəl/",
+      "kk": "[ˋstʌmbəl]",
+      "variety": "US"
+     }
+    ]
+   }
+  ],
+  "senses": [
+   {
+    "senseId": "CEEC108-L5-0858-S001",
+    "formId": "CEEC108-L5-0858-F01",
+    "pos": "vi.",
+    "meaningZh": "絆倒；蹣跚",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0858-S001-EX01",
+      "en": "The hikers moved slowly along the unfamiliar path because they did not want to stumble over loose stones hidden beneath the fallen leaves.",
+      "zh": "健行者沿陌生小徑緩慢移動，因不想被落葉下鬆動石頭絆倒。",
+      "target": {
+       "text": "stumble",
+       "occurrence": 1
+      },
+      "wordCount": 23,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0858-S001-C01",
+      "text": "stumble over sth",
+      "meaningZh": "被某物絆倒",
+      "type": "pattern",
+      "particle": "over"
+     },
+     {
+      "collocationId": "CEEC108-L5-0858-S001-C02",
+      "text": "stumble upon sth",
+      "meaningZh": "偶然發現某物",
+      "type": "pattern",
+      "particle": "upon"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T07:12:10+08:00"
+    },
+    "grammar": {
+     "transitivity": "intransitive"
+    }
+   },
+   {
+    "senseId": "CEEC108-L5-0858-S002",
+    "formId": "CEEC108-L5-0858-F01",
+    "pos": "n.",
+    "meaningZh": "失足；失誤",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0858-S002-EX01",
+      "en": "A brief stumble during the opening part of the performance did not prevent the young dancer from completing the remaining movements with remarkable confidence.",
+      "zh": "表演開頭短暫失足並未阻止年輕舞者充滿信心地完成剩餘動作。",
+      "target": {
+       "text": "stumble",
+       "occurrence": 1
+      },
+      "wordCount": 24,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0858-S002-C01",
+      "text": "a slight stumble",
+      "meaningZh": "輕微失足",
+      "type": "adj-noun"
+     },
+     {
+      "collocationId": "CEEC108-L5-0858-S002-C02",
+      "text": "recover from a stumble",
+      "meaningZh": "從失足中恢復",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T07:12:10+08:00"
+    },
+    "grammar": {
+     "countability": "countable"
+    }
+   }
+  ],
+  "review": {
+   "status": "approved",
+   "author": "ChatGPT",
+   "revision": 0,
+   "aiReviewedBy": "Claude",
+   "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+   "approvedBy": "Howard Chang",
+   "approvedAt": "2026-12-14T07:12:10+08:00"
+  },
+  "contentStatus": "in-review",
+  "derivatives": [
+   {
+    "word": "stumbling",
+    "pos": "adj.",
+    "meaningZh": "蹣跚的",
+    "relation": "adj-form"
+   },
+   {
+    "word": "stumbling block",
+    "pos": "n.",
+    "meaningZh": "障礙",
+    "relation": "other"
+   }
+  ],
+  "confusables": [
+   {
+    "word": "trip",
+    "kind": "near-synonym",
+    "distinctionZh": "stumble是絆倒或踉蹌；trip也可指絆到或旅程。",
+    "officialEntryId": "CEEC108-L1-0919"
+   }
+  ]
+ },
+ "after": {
+  "entryId": "CEEC108-L5-0858",
+  "level": 5,
+  "officialHeadword": "stumble",
+  "officialPos": "v./n.",
+  "forms": [
+   {
+    "formId": "CEEC108-L5-0858-F01",
+    "text": "stumble",
+    "formType": "headword",
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 0,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T07:12:10+08:00"
+    },
+    "pronunciations": [
+     {
+      "ipa": "/ˈstʌmbəl/",
+      "kk": "[ˋstʌmbəl]",
+      "variety": "US"
+     }
+    ]
+   }
+  ],
+  "senses": [
+   {
+    "senseId": "CEEC108-L5-0858-S001",
+    "formId": "CEEC108-L5-0858-F01",
+    "pos": "vi.",
+    "meaningZh": "絆倒；蹣跚",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0858-S001-EX01",
+      "en": "The hikers moved slowly along the unfamiliar path because they did not want to stumble over loose stones hidden beneath the fallen leaves.",
+      "zh": "健行者沿陌生小徑緩慢移動，因不想被落葉下鬆動石頭絆倒。",
+      "target": {
+       "text": "stumble",
+       "occurrence": 1
+      },
+      "wordCount": 23,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0858-S001-C01",
+      "text": "stumble over sth",
+      "meaningZh": "被某物絆倒",
+      "type": "pattern",
+      "particle": "over"
+     }
+    ],
+    "review": {
+     "author": "ChatGPT",
+     "revision": 2,
+     "status": "ai-reviewed",
+     "changeNote": "將表示偶然發現的 stumble upon sth 移至 S003，原 C02 停用。",
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T15:52:00+08:00"
+    },
+    "grammar": {
+     "transitivity": "intransitive"
+    }
+   },
+   {
+    "senseId": "CEEC108-L5-0858-S002",
+    "formId": "CEEC108-L5-0858-F01",
+    "pos": "n.",
+    "meaningZh": "失足；失誤",
+    "cefr": "B2",
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0858-S002-EX01",
+      "en": "A brief stumble during the opening part of the performance did not prevent the young dancer from completing the remaining movements with remarkable confidence.",
+      "zh": "表演開頭短暫失足並未阻止年輕舞者充滿信心地完成剩餘動作。",
+      "target": {
+       "text": "stumble",
+       "occurrence": 1
+      },
+      "wordCount": 24,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0858-S002-C01",
+      "text": "a slight stumble",
+      "meaningZh": "輕微失足",
+      "type": "adj-noun"
+     },
+     {
+      "collocationId": "CEEC108-L5-0858-S002-C02",
+      "text": "recover from a stumble",
+      "meaningZh": "從失足中恢復",
+      "type": "fixed-phrase"
+     }
+    ],
+    "review": {
+     "status": "approved",
+     "author": "ChatGPT",
+     "revision": 1,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+     "approvedBy": "Howard Chang",
+     "approvedAt": "2026-12-14T07:12:10+08:00"
+    },
+    "grammar": {
+     "countability": "countable"
+    }
+   },
+   {
+    "senseId": "CEEC108-L5-0858-S003",
+    "formId": "CEEC108-L5-0858-F01",
+    "pos": "vi.",
+    "meaningZh": "偶然發現；偶然碰到",
+    "definitionEn": "to find or come across something by chance",
+    "cefr": "B2",
+    "isRareSense": false,
+    "grammar": {
+     "transitivity": "intransitive",
+     "verbPatterns": [
+      "stumble upon sth",
+      "stumble across sth"
+     ]
+    },
+    "examples": [
+     {
+      "exampleId": "CEEC108-L5-0858-S003-EX01",
+      "en": "While looking for a book in the attic, you might stumble upon a photograph that no one in your family has seen for years.",
+      "zh": "你在閣樓找書時，可能會無意間發現一張家人多年沒見過的照片。",
+      "target": {
+       "text": "stumble",
+       "occurrence": 1
+      },
+      "wordCount": 24,
+      "source": "original-draft"
+     }
+    ],
+    "collocations": [
+     {
+      "collocationId": "CEEC108-L5-0858-S003-C01",
+      "text": "stumble upon sth",
+      "meaningZh": "偶然發現某物",
+      "type": "pattern",
+      "particle": "upon"
+     },
+     {
+      "collocationId": "CEEC108-L5-0858-S003-C02",
+      "text": "stumble across sth",
+      "meaningZh": "偶然碰到某物",
+      "type": "pattern",
+      "particle": "across"
+     }
+    ],
+    "grammarNotes": [
+     {
+      "topic": "usage",
+      "textZh": "stumble upon/across sth 表示本來沒有特地找，卻碰巧發現某物。stumble over sth 則可指走路時被某物絆到。"
+     }
+    ],
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "revision": 0,
+     "aiReviewedBy": "Claude",
+     "aiReviewedAt": "2026-12-14T15:52:00+08:00"
+    }
+   }
+  ],
+  "review": {
+   "status": "approved",
+   "author": "ChatGPT",
+   "revision": 0,
+   "aiReviewedBy": "Claude",
+   "aiReviewedAt": "2026-12-14T06:55:00+08:00",
+   "approvedBy": "Howard Chang",
+   "approvedAt": "2026-12-14T07:12:10+08:00"
+  },
+  "contentStatus": "in-review",
+  "derivatives": [
+   {
+    "word": "stumbling",
+    "pos": "adj.",
+    "meaningZh": "蹣跚的",
+    "relation": "adj-form"
+   },
+   {
+    "word": "stumbling block",
+    "pos": "n.",
+    "meaningZh": "障礙",
+    "relation": "other"
+   }
+  ],
+  "confusables": [
+   {
+    "word": "trip",
+    "kind": "near-synonym",
+    "distinctionZh": "stumble是絆倒或踉蹌；trip也可指絆到或旅程。",
+    "officialEntryId": "CEEC108-L1-0919"
+   }
+  ]
+ }
+}

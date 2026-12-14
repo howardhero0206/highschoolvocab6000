@@ -1,0 +1,151 @@
+{
+ "format": "vocab6000-lab/round9-authored-validation",
+ "basedOn": "main 82f8be5 (v0.15.2) 匯入；之後 merge main f099858 (v0.15.3，第八輪 #23) 並重建",
+ "validatedAt": "2026-12-14",
+ "validator": "Claude",
+ "overall": "通過",
+ "checks": {
+  "候選稿 SHA256": "23a10e5df48dc1a05cb91bcc423a59da176a3e37f0291ad2e927f4c14ec85c60；SHA256SUMS 40/40 相符",
+  "核准教材基準": "B-L1-009～B-L6-009 與 main 逐位元組相同；B-L5-009-R01 同次匯入 (見 ../phase4-round9-r01/)",
+  "revision patch 5 題": "已套用於候選稿",
+  "題庫 Schema 及內容驗證 (validate_content questions，六級，最終版；L5 對 R01 驗證)": {
+   "QB-L1-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L2-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L3-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L4-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L5-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L6-009": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  "修訂前 validate 警告": "5 筆 quality-option-overlap → 0",
+  "字義覆蓋": {
+   "senses": 1041,
+   "held": 14,
+   "assessable": 1027,
+   "covered": 1027,
+   "missing": [],
+   "newSenseNextRound": "CEEC108-L5-0858-S003 (B-L5-009-R01 新增，下一輪補題)"
+  },
+  "熟字僻義覆蓋": {
+   "rareEligible": 63,
+   "RSquestions": 63,
+   "missing": []
+  },
+  "介系詞題": {
+   "PRquestions": 144,
+   "eligibleParticleCollocations": 145,
+   "noPR": [
+    "CEEC108-L5-0858-S001-C02 (已停用，改為 S003-C01，下一輪補題)"
+   ],
+   "answerNotParticle": []
+  },
+  "學測模擬題": "各級 10 題、CEFR B2、20～25 字、四選項詞性一致、dedupeGroup 不含 MOCK",
+  "題型分布": {
+   "cloze-choice": 323,
+   "polysemy": 641,
+   "rare-sense": 63,
+   "preposition": 144,
+   "gsat-mock": 60
+  },
+  "級別分布": {
+   "1": 252,
+   "2": 219,
+   "3": 201,
+   "4": 196,
+   "5": 186,
+   "6": 177
+  },
+  "固定 ID": {
+   "questionIdClash": [],
+   "dedupeGroupClash": [],
+   "stemClash": [],
+   "questionIdChanged": 0,
+   "dedupeGroupChanged": 0,
+   "correctAnswerChanged": 0
+  },
+  "比對對象": {
+   "mainQuestions": 8584,
+   "note": "merge 後以 main f099858 (含第七、八輪正式題庫) 重跑：questionId／dedupeGroup／題幹衝突 0；跨題洩答只剩 1 對一般字 (school/students)"
+  },
+  "跨輪/跨題洩答": "見 dedupe_and_protection.json",
+  "暫不出題字義": "14 個，目標題 0、誘答 0；暫緩總表 136 不變",
+  "官方詞性正式例外": "subjective n.、suppress n. 維持 formal-exception；本輪只測 subjective adj.、suppress vt.",
+  "正式匯入": {
+   "importId": "IMP-20261214-170255",
+   "stage": "7 個檔案 (B-L5-009-R01＋QB-L1～L6-009)，錯誤 0、警告 1 (既有 L5-0881 swap 同中文)",
+   "approve": "approve_batch --by \"Howard Chang\" --all (教材 2 項、題目 1,231 題)",
+   "lock": "100 詞條、159 字義、1,231 題",
+   "promote": "複製 → Derived 候選 (不授權) → 學生 runtime → 離線清單 → runtime/Derived/離線清單一致性 → 單元測試，全部通過 (18 分 55 秒)"
+  },
+  "CI 等同檢查": [
+   "✓ data/ 與 content/ 一致：官方 6012 詞條、可學習 6012 詞條、核准字義 10189",
+   "✓ content/derived 與已核准教材一致 (142 個檔案、58802 題)",
+   "✓ sw.js 離線清單與目前檔案一致：v0.15.4 build f56d8fbb75be，核心 118 個檔案(3.63 MB)，分級檔案 108 個(20.07 MB)",
+   "通過：介面沒有「你」「您」；署名與 Author 正確。",
+   "✓ 隔離檢查通過：93 個檔案，無全域清除、快取及 Service Worker 清理皆限定本站",
+   "# pass 6",
+   "# fail 0",
+   "✓ 部署產物 /home/user/highschoolvocab6000/_site：v0.15.4 build f56d8fbb75be，228 個檔案 23.74 MB；題目 8822 (Authored 8818、Derived 4)"
+  ],
+  "學生端": {
+   "before (main f099858)": {
+    "approvedSenses": 10188,
+    "authored": 8552,
+    "derived": 4
+   },
+   "after": {
+    "approvedSenses": 10189,
+    "authored": 9783,
+    "derived": 4
+   },
+   "derivedCandidates": {
+    "before": 58798,
+    "after": 58804
+   }
+  },
+  "既有學生端題目 (依 defaults 還原逐題比對)": {
+   "old": 8552,
+   "new": 9783,
+   "existingChanged": 0,
+   "existingMissing": 0,
+   "added": 1231,
+   "addedNotApproved": 0,
+   "sample": []
+  },
+  "學習紀錄": "不改程式、IndexedDB/localStorage 結構及備份格式；既有題目 ID、dedupeGroup 及內容不變，學習紀錄與 FSRS 排程直接沿用",
+  "瀏覽器 E2E": "見 PR 說明 (phase2-quiz、phase3、scenarios、isolation、retired-sense、stumble 及部署專項)",
+  "CI 等同檢查 (merge main 後)": [
+   "✓ data/ 與 content/ 一致：官方 6012 詞條、可學習 6012 詞條、核准字義 10189",
+   "✓ content/derived 與已核准教材一致 (142 個檔案、58802 題)",
+   "✓ sw.js 離線清單與目前檔案一致：v0.15.4 build 68d61dcc6f02，核心 118 個檔案(3.66 MB)，分級檔案 108 個(20.99 MB)",
+   "通過：介面沒有「你」「您」；署名與 Author 正確。",
+   "✓ 隔離檢查通過：93 個檔案，無全域清除、快取及 Service Worker 清理皆限定本站",
+   "# pass 6",
+   "# fail 0",
+   "✓ 部署產物 /home/user/highschoolvocab6000/_site：v0.15.4 build 68d61dcc6f02，228 個檔案 24.69 MB；題目 9787 (Authored 9783、Derived 4)"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "format": "vocab6000-lab/teacher-authorization-record",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "purpose": "Separate teacher authorization record; not an importable content batch.",
+ "teacherAuthorization": {
+  "teacher": "Howard Chang",
+  "date": "2026-12-14",
+  "decidedAt": "2026-12-14T17:00:48+08:00",
+  "explicitUserMessage": "2026-12-14 15:39 決策卡「核准第九輪 1,231 題複核後題庫，進入正式匯入嗎？」選「核准 1,231 題並正式匯入」；15:43 訊息「第九輪1,231題的正式匯入另待我確認」；17:00 回覆 Claude「已準備好正式匯入，只等妳兩件事：stumble 教材的決策卡，以及 1,231 題要不要匯入」：「匯入」",
+  "scope": "第九輪 Authored 題庫 QB-L1-009～QB-L6-009 共 1,231 題：ChatGPT 編寫、Claude 獨立複核最終版。第九輪 14 個暫緩字義維持、無題目；subjective n.、suppress n. 正式例外維持；Derived 授權不變。",
+  "questionCount": 1231,
+  "byType": {
+   "cloze-choice": 323,
+   "polysemy": 641,
+   "rare-sense": 63,
+   "preposition": 144,
+   "gsat-mock": 60
+  },
+  "claudeRevisedQuestions": 636,
+  "techFieldOnlyQuestions": 83,
+  "dependsOnSynced": [
+   "Q-CEEC108-L5-0858-S001-PY01",
+   "Q-CEEC108-L5-0858-S002-PY01",
+   "Q-CEEC108-L5-0858-S001-PR01"
+  ],
+  "newHolds": 0,
+  "assessmentHoldsIndex": {
+   "before": 136,
+   "after": 136
+  },
+  "derivedRulesAuthorized": 0,
+  "sourceZip": "Vocabulary6000_Round9_Authored_PART05_cumulative.zip",
+  "sourceZipSha256": "23a10e5df48dc1a05cb91bcc423a59da176a3e37f0291ad2e927f4c14ec85c60",
+  "importId": "IMP-20261214-170255",
+  "basedOn": "main 82f8be5 (v0.15.2) 匯入，merge main f099858 (v0.15.3) 後重建",
+  "materialRevision": "B-L5-009-R01 (同一次匯入，紀錄見 ../phase4-round9-r01/)",
+  "version": "0.15.4",
+  "pullRequest": 24
+ }
+}
