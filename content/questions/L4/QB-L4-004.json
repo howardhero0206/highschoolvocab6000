@@ -2420,7 +2420,7 @@
       "senseId": "CEEC108-L4-0315-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Large companies often _____ the market because smaller businesses cannot afford to advertise their products on such a wide scale.",
+      "questionText": "Large companies often _____ the market, leaving smaller businesses with only a tiny share of total sales.",
       "options": [
         {
           "text": "dominate",
@@ -2432,13 +2432,13 @@
         {
           "text": "divide",
           "partOfSpeech": "v.",
-          "rationaleZh": "廣告能力使大企業掌握市場，非分割市場。",
+          "rationaleZh": "小企業只剩極小的銷售占比，表示大企業掌控市場，而非與小企業平分市場。",
           "key": "B"
         },
         {
           "text": "abandon",
           "partOfSpeech": "v.",
-          "rationaleZh": "退出市場與利用優勢競爭相反。",
+          "rationaleZh": "大企業占有大部分銷售，並非退出市場。",
           "key": "C"
         },
         {
@@ -2453,21 +2453,21 @@
       "acceptedAnswers": [
         "dominate"
       ],
-      "translation": "大企業常主導市場，因為小企業負擔不起如此大規模的產品廣告。",
-      "explanation": "大企業因廣告資源優勢而主導市場。",
+      "translation": "大企業常主導市場，使小企業只占總銷售額的極小部分。",
+      "explanation": "小企業只剩極小的銷售占比，表示大企業主導市場。",
       "partOfSpeech": "v.",
       "dedupeGroup": "DG-CEEC108-L4-0315-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-LEAK-0072)：殘留組 P4F-LEAK-0072 判定仍有實際風險：本題 smaller businesses cannot afford to advertise their products 與 L3-0011-S001-CC01 (Local businesses often _____ their products online) 同為企業推銷產品情境並寫出答案 advertise；改以銷售占比為線索，誘答 B、C 解析及譯文、詳解同步改寫。",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:19+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0315-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0315-S001",
@@ -2483,11 +2483,6 @@
           "id": "CEEC108-L4-0315-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0315-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -6080,25 +6075,25 @@
       "senseId": "CEEC108-L4-0358-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "The invention of the Internet marked the beginning of a new _____ in the way people communicate and share information.",
+      "questionText": "Historians regard the introduction of movable type as the start of a distinct _____ in the history of publishing.",
       "options": [
         {
+          "key": "A",
           "text": "interval",
           "partOfSpeech": "n.",
-          "rationaleZh": "短暫間隔不等於重大歷史時代。",
-          "key": "A"
+          "rationaleZh": "interval指間隔，題中是出版史的一個時期而非兩事間的空檔。"
         },
         {
+          "key": "B",
           "text": "episode",
           "partOfSpeech": "n.",
-          "rationaleZh": "單一事件不足以指新時代。",
-          "key": "B"
+          "rationaleZh": "episode指單一事件或片段，題中強調出版史的一段時代。"
         },
         {
+          "key": "C",
           "text": "deadline",
           "partOfSpeech": "n.",
-          "rationaleZh": "截止日不代表歷史階段。",
-          "key": "C"
+          "rationaleZh": "deadline指截止時間，與歷史時期的開始不同。"
         },
         {
           "text": "era",
@@ -6113,21 +6108,21 @@
       "acceptedAnswers": [
         "era"
       ],
-      "translation": "網際網路的發明標誌著人們溝通與分享資訊的新時代開始。",
-      "explanation": "網路發明開啟人類溝通的新時代。",
+      "translation": "歷史學家將活字印刷的引入視為出版史上獨特時代的開端。",
+      "explanation": "the start of及history of publishing指出新的歷史時期。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0358-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:19+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0358-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0358-S001",
@@ -6143,11 +6138,6 @@
           "id": "CEEC108-L4-0358-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0358-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -7040,7 +7030,7 @@
       "senseId": "CEEC108-L4-0368-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Some advertisements _____ the benefits of their products in order to attract customers who have little time to compare alternatives.",
+      "questionText": "Some sellers _____ the benefits of their products in order to attract customers who have little time to compare alternatives.",
       "options": [
         {
           "text": "verify",
@@ -7073,21 +7063,21 @@
       "acceptedAnswers": [
         "exaggerate"
       ],
-      "translation": "有些廣告誇大產品益處，以吸引沒太多時間比較其他選項的顧客。",
-      "explanation": "廣告誇大效益吸引未及比較的顧客。",
+      "translation": "有些賣家誇大產品益處，以吸引沒太多時間比較其他選項的顧客。",
+      "explanation": "賣家誇大產品效益，以吸引沒時間比較的顧客。",
       "partOfSpeech": "v.",
       "dedupeGroup": "DG-CEEC108-L4-0368-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-DERIV)：派生詞形補充掃描：本題主詞 Some advertisements 在推銷產品吸引顧客的情境中寫出新題 L3-0011-S002-GM01 (The newspaper ran a paid _____…discounts for first-time customers) 的答案 advertisement；主詞改為 Some sellers，譯文及詳解同步。",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:19+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0368-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0368-S001",
@@ -7103,11 +7093,6 @@
           "id": "CEEC108-L4-0368-F01",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0368-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -9324,7 +9309,7 @@
       "senseId": "CEEC108-L4-0396-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "The region's _____ soil allows farmers to grow a wide variety of crops without relying heavily on artificial fertilizers.",
+      "questionText": "The farmer planted beans in the most _____ part of the garden, where the rich soil produced healthy plants.",
       "options": [
         {
           "text": "fertile",
@@ -9334,22 +9319,22 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "infertile",
           "partOfSpeech": "adj.",
-          "rationaleZh": "不肥沃與少依賴肥料不合。",
-          "key": "B"
+          "rationaleZh": "infertile指貧瘠，與rich soil相反。"
         },
         {
+          "key": "C",
           "text": "frozen",
           "partOfSpeech": "adj.",
-          "rationaleZh": "結凍的土壤無法種植多種作物。",
-          "key": "C"
+          "rationaleZh": "frozen指結冰，不符合健康作物生長的條件。"
         },
         {
+          "key": "D",
           "text": "polluted",
           "partOfSpeech": "adj.",
-          "rationaleZh": "受污染的土壤不利作物生長。",
-          "key": "D"
+          "rationaleZh": "polluted指受污染，題幹強調土壤養分充足而非污染。"
         }
       ],
       "correctAnswer": "fertile",
@@ -9357,22 +9342,21 @@
       "acceptedAnswers": [
         "fertile"
       ],
-      "translation": "該區肥沃土壤讓農夫不必大量依賴人工肥料就能種多種作物。",
-      "explanation": "肥沃土壤使多種作物生長且少用肥料。",
+      "translation": "農夫在菜園最肥沃的區域種豆，當地養分豐富的土壤長出了健康植株。",
+      "explanation": "rich soil及healthy plants指出土壤肥沃。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L4-0396-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：三誘答 infertile/sterile/barren 皆近義，刪去法可作答；換掉其中兩個。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:19+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0396-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0396-S001",
@@ -9388,11 +9372,6 @@
           "id": "CEEC108-L4-0396-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0396-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },

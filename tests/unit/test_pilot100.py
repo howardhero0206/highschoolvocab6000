@@ -20,6 +20,35 @@ def authored():
     return [q for p in sorted((ROOT / 'content' / 'questions').glob('L*/QB-L?-000*.json')) for q in L.load_json(p)['questions']]
 
 
+# Pilot 定稿後才發生的整題修訂 (Howard 核准；依時間先後)，接在授權修訂鏈最後
+LATER_QREV_RECORDS = [ROOT / 'content' / 'review' / 'phase4-final-remediation' / 'pilot_question_revision_record.json']
+
+
+def undo_later_question_revisions(q):
+    """q 已去除核准欄位；還原 dependsOn 同步後核對 sha256After，再還原為修訂前狀態 (修訂前的 dependsOn 同步仍保留原值)。"""
+    late = {}
+    for p in LATER_DEP_RECORDS:
+        if p.exists():
+            for u in L.load_json(p).get('authoredDependsOnUpdates') or []:
+                late.setdefault((u['questionId'], u['dependsOnId']), (u['revisionFrom'], u['revisionTo']))
+    for p in reversed(LATER_QREV_RECORDS):
+        if not p.exists():
+            continue
+        c = next((x for x in L.load_json(p)['changes'] if x['questionId'] == q['questionId']), None)
+        if not c:
+            continue
+        t = json.loads(json.dumps(q))
+        for d in t.get('dependsOn') or []:
+            d['revision'] = late.get((t['questionId'], d['id']), (d['revision'],))[0]
+        assert L.question_hash(t) == c['sha256After'], q['questionId']
+        q = json.loads(json.dumps(c['before']))
+        for d in q.get('dependsOn') or []:
+            k = (q['questionId'], d['id'])
+            if k in late:
+                d['revision'] = late[k][1]
+    return q
+
+
 def unapproved(q):
     q = json.loads(json.dumps(q))
     r = q['review']
@@ -46,7 +75,7 @@ class FinalPatchTests(unittest.TestCase):
     def test_patches_applied_exactly(self):
         pm = {p['questionId']: p for p in self.patch['patches']}
         for c in self.rec['changes']:
-            q, b, p = unapproved(self.qs[c['questionId']]), c['before'], pm[c['questionId']]
+            q, b, p = undo_later_question_revisions(unapproved(self.qs[c['questionId']])), c['before'], pm[c['questionId']]
             self.assertEqual(L.question_hash(q), c['sha256After'], c['questionId'])
             self.assertEqual(L.question_hash(b), c['sha256Before'])
             self.assertEqual(b['review'].get('revision', 0), p['expectedRevision'])
@@ -91,6 +120,7 @@ class TeacherApprovalTests(unittest.TestCase):
                 '--question-patch', str(REV / 'authored_question_patch.json'), '--content-revisions', str(REV / 'content_revision_record.json'),
                 '--rationale-revisions', str(REV / 'rationale_revision_record.json'), '--question-revisions', str(REV / 'question_revision_record.json'),
                 '--question-revisions', str(REV / 'final_patch_record.json')]
+        base += [a for p in LATER_QREV_RECORDS if p.exists() for a in ('--question-revisions', str(p))]
         # Pilot 定稿之後的教材修訂 (只同步 dependsOn 修訂號)，依時間先後
         for p in LATER_DEP_RECORDS:
             if p.exists():

@@ -1,0 +1,102 @@
+{
+  "format": "vocab6000-lab/question-bank",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "batchId": "QB-L5-109",
+  "datasetId": "ceec108-vocabulary6000",
+  "contentBatchIds": [
+    "B-L5-009-R01"
+  ],
+  "level": 5,
+  "createdBy": "ChatGPT",
+  "createdAt": "2026-12-14T20:25:00+08:00",
+  "notes": [
+    "Phase 4 Final Quality Remediation PART01; supplemental draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation PART02 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation PART03 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation PART04 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation：Claude 獨立逐題複核完成 (基準 main 8004a65)；正式匯入前狀態 ai-reviewed。"
+  ],
+  "questions": [
+    {
+      "questionId": "Q-CEEC108-L5-0858-S003-PR01",
+      "questionType": "preposition",
+      "entryId": "CEEC108-L5-0858",
+      "formId": "CEEC108-L5-0858-F01",
+      "senseId": "CEEC108-L5-0858-S003",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "While sorting old notebooks, I stumbled _____ a letter written by my grandfather decades ago.",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L5-0858-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:57+08:00"
+      },
+      "translation": "整理舊筆記本時，我偶然發現祖父數十年前寫的一封信。",
+      "explanation": "stumble upon sth為偶然發現某物，舊筆記本中意外找到信件符合此義。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0858",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0858-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0858-S003",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0858-S003-C01",
+          "revision": 0,
+          "role": "stem"
+        }
+      ],
+      "collocationId": "CEEC108-L5-0858-S003-C01",
+      "correctAnswer": "upon",
+      "acceptedAnswers": [
+        "upon"
+      ],
+      "correctOptionKey": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "from",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "from指出來源，不能接在stumble後表偶然找到信。"
+        },
+        {
+          "key": "B",
+          "text": "against",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "against可表撞到實物，題幹是意外發現一封舊信。"
+        },
+        {
+          "key": "C",
+          "text": "upon",
+          "partOfSpeech": "prep.",
+          "senseId": "CEEC108-L5-0858-S003",
+          "formId": "CEEC108-L5-0858-F01"
+        },
+        {
+          "key": "D",
+          "text": "under",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "under表示位置，不能組成偶然發現的搭配。"
+        }
+      ]
+    }
+  ]
+}

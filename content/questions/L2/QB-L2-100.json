@@ -1,0 +1,2673 @@
+{
+  "format": "vocab6000-lab/question-bank",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "batchId": "QB-L2-100",
+  "datasetId": "ceec108-vocabulary6000",
+  "contentBatchIds": [
+    "B-L2-000-R02"
+  ],
+  "level": 2,
+  "createdBy": "ChatGPT",
+  "createdAt": "2026-12-14T20:25:00+08:00",
+  "notes": [
+    "Phase 4 Final Quality Remediation PART02 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation PART03 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation PART04 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation：Claude 獨立逐題複核完成 (基準 main 8004a65)；正式匯入前狀態 ai-reviewed。"
+  ],
+  "questions": [
+    {
+      "questionId": "Q-CEEC108-L2-0005-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0005",
+      "formId": "CEEC108-L2-0005-F01",
+      "senseId": "CEEC108-L2-0005-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The ferry service was suspended on account of strong winds and high waves.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0005-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核修訂 (H)：題幹 The picnic was canceled…heavy rain…flooded 同時寫出 L2-0125-S001-CC01 (_____ the picnic because of the heavy rain，答案 cancel) 及 L3-0330-S001-GM01 (heavy rain…severe _____，答案 flood) 的答案詞形；改為渡輪停航，誘答解析、譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "由於強風大浪，渡輪服務暫停。",
+      "explanation": "on account of為固定用法，表示因為；strong winds and high waves是停航原因。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0005",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0005-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0005-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "原因；緣故(固定用法)",
+      "acceptedAnswers": [
+        "原因；緣故(固定用法)"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "account",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "帳戶；帳號",
+          "partOfSpeech": "n.",
+          "rationaleZh": "此處不是銀行或網路帳戶，of後接停航原因。"
+        },
+        {
+          "key": "B",
+          "text": "原因；緣故(固定用法)",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0005-S006",
+          "formId": "CEEC108-L2-0005-F01"
+        },
+        {
+          "key": "C",
+          "text": "敘述；報告",
+          "partOfSpeech": "n.",
+          "rationaleZh": "並沒有敘述某事件的報告作為物件。"
+        },
+        {
+          "key": "D",
+          "text": "帳目；帳單",
+          "partOfSpeech": "n.",
+          "rationaleZh": "停航不是因為付款帳目，of後接強風大浪的原因。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0010-S005-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0010",
+      "formId": "CEEC108-L2-0010-F01",
+      "senseId": "CEEC108-L2-0010-S005",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Please address the package to our new office before you take it to the post office.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0010-S005-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "把包裹拿去郵局前，請寫上我們新辦公室的收件地址。",
+      "explanation": "package、to our new office及post office指填寫收件地址。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0010",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0010-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0010-S005",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "在信件或包裹上寫收件地址",
+      "acceptedAnswers": [
+        "在信件或包裹上寫收件地址"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "address",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "處理；應付問題",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "包裹不是需要解決的問題。"
+        },
+        {
+          "key": "B",
+          "text": "向……發表演說",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "向聽眾演說不適用於寄送包裹。"
+        },
+        {
+          "key": "C",
+          "text": "稱呼某人",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "題中收件地址是office，並非對人的稱謂。"
+        },
+        {
+          "key": "D",
+          "text": "在信件或包裹上寫收件地址",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0010-S005",
+          "formId": "CEEC108-L2-0010-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0010-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0010",
+      "formId": "CEEC108-L2-0010-F01",
+      "senseId": "CEEC108-L2-0010-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The judge asked everyone in the courtroom to address her as Your Honor.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0010-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "法官要求法庭上的每個人稱呼她為Your Honor。",
+      "explanation": "as Your Honor是指定稱謂，address指稱呼。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0010",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0010-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0010-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "稱呼",
+      "acceptedAnswers": [
+        "稱呼"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "address",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "在信件寫收件地址",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "法庭上對人使用稱謂不是填寫郵件。"
+        },
+        {
+          "key": "B",
+          "text": "處理問題",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "Your Honor是稱呼語，而非要解決的問題。"
+        },
+        {
+          "key": "C",
+          "text": "向群眾演說",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "everyone是稱呼法官的人，並非address的演說聽眾。"
+        },
+        {
+          "key": "D",
+          "text": "稱呼",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0010-S006",
+          "formId": "CEEC108-L2-0010-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0011-S003-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0011",
+      "formId": "CEEC108-L2-0011-F01",
+      "senseId": "CEEC108-L2-0011-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "After the car accident, the injured driver was admitted to the city hospital with a broken leg.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0011-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核修訂 (H)：題幹 The hospital admitted…for treatment…overnight for observation 與 L6-0423-S001-CC01 (The doctor decided to _____ the patient for further observation…treatment，答案 hospitalize) 幾乎同義，等於說明該題答案；改為車禍傷者入院，誘答解析、譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "車禍後，腿部骨折的受傷駕駛被市立醫院收治。",
+      "explanation": "admitted to the city hospital及injured、broken leg指出收治入院。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0011",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0011-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0011-S003",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "收治；接收入院",
+      "acceptedAnswers": [
+        "收治；接收入院"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "admitted",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "承認事實",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "受傷駕駛是被收治的人，而非被承認的事實。"
+        },
+        {
+          "key": "B",
+          "text": "收治；接收入院",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0011-S003",
+          "formId": "CEEC108-L2-0011-F01"
+        },
+        {
+          "key": "C",
+          "text": "准許進入學校",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "此處是醫院收治傷者，不是學校招生。"
+        },
+        {
+          "key": "D",
+          "text": "接納為會員",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "傷者住院治療，不是加入社團成為會員。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0016-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0016",
+      "formId": "CEEC108-L2-0016-F01",
+      "senseId": "CEEC108-L2-0016-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The disease mainly affects the liver, causing tiredness and yellow skin in patients with serious infections.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0016-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核修訂 (H)：題幹 affects the lungs, making breathing difficult for patients 與 L3-0096-S001-CC01 (nervous patients to _____ slowly…into their lungs，答案 breathe) 情境相近並寫出答案詞形；改為肝臟，誘答解析、譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "這種疾病主要侵襲肝臟，使嚴重感染的患者疲倦、皮膚發黃。",
+      "explanation": "disease及liver說明疾病侵襲器官。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0016",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0016-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0016-S003",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "侵襲；使受疾病影響",
+      "acceptedAnswers": [
+        "侵襲；使受疾病影響"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "affects",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "使感動",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "肝臟不是感受情緒的對象。"
+        },
+        {
+          "key": "B",
+          "text": "侵襲；使受疾病影響",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0016-S003",
+          "formId": "CEEC108-L2-0016-F01"
+        },
+        {
+          "key": "C",
+          "text": "假裝；裝作",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "疾病並非假裝某種態度。"
+        },
+        {
+          "key": "D",
+          "text": "使產生興趣",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "tiredness and yellow skin是病理影響，非激發興趣。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0041-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0041",
+      "formId": "CEEC108-L2-0041-F01",
+      "senseId": "CEEC108-L2-0041-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Leo decided to apply himself fully to his studies after failing the exam.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0041-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "Leo考試失敗後決定全心投入學業。",
+      "explanation": "apply oneself to表示致力於某事。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0041",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0041-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0041-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "使自己專心致力於",
+      "acceptedAnswers": [
+        "使自己專心致力於"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "apply",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "使自己專心致力於",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0041-S006",
+          "formId": "CEEC108-L2-0041-F01"
+        },
+        {
+          "key": "B",
+          "text": "申請；請求",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "沒有提出入學或工作申請。"
+        },
+        {
+          "key": "C",
+          "text": "塗抹；敷上",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "himself不是塗在表面的物質。"
+        },
+        {
+          "key": "D",
+          "text": "應用；運用",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "此處投入的是自身努力，非把方法應用於問題。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0043",
+      "formId": "CEEC108-L2-0043-F01",
+      "senseId": "CEEC108-L2-0043-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Please approach the desk slowly and show the receptionist your visitor's pass.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0043-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "請慢慢走近櫃檯，向接待人員出示訪客證。",
+      "explanation": "desk是移動目的地。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0043",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "接近；靠近",
+      "acceptedAnswers": [
+        "接近；靠近"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "approach",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "著手處理",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "櫃檯不是待解決的問題。"
+        },
+        {
+          "key": "B",
+          "text": "接近；靠近",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0043-S002",
+          "formId": "CEEC108-L2-0043-F01"
+        },
+        {
+          "key": "C",
+          "text": "向某人提議",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "沒有提出計畫或請求。"
+        },
+        {
+          "key": "D",
+          "text": "逐漸改善",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "slowly修飾靠近的速度，不是改善程度。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0043",
+      "formId": "CEEC108-L2-0043-F01",
+      "senseId": "CEEC108-L2-0043-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "As winter approaches, many families prepare extra blankets for the colder nights.",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0043-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "冬天即將來臨，許多家庭準備額外的毯子來應付寒夜。",
+      "explanation": "winter為季節，指時間逐漸接近。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0043",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-S003",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "接近；即將來臨",
+      "acceptedAnswers": [
+        "接近；即將來臨"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "approaches",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "接近；即將來臨",
+          "partOfSpeech": "vi.",
+          "senseId": "CEEC108-L2-0043-S003",
+          "formId": "CEEC108-L2-0043-F01"
+        },
+        {
+          "key": "B",
+          "text": "著手處理",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "冬天不是執行解決方案的主體。"
+        },
+        {
+          "key": "C",
+          "text": "接洽；聯絡",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "季節不會聯絡某人。"
+        },
+        {
+          "key": "D",
+          "text": "結束；告終",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "準備寒夜說明冬天尚未結束。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S005-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0043",
+      "formId": "CEEC108-L2-0043-F01",
+      "senseId": "CEEC108-L2-0043-S005",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "We should approach this problem differently instead of repeating the same unsuccessful method.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0043-S005-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "我們應以不同方式處理此問題，而不是重複失敗的方法。",
+      "explanation": "problem及method指處理問題的方式。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0043",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-S005",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "著手處理；看待(問題)",
+      "acceptedAnswers": [
+        "著手處理；看待(問題)"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "approach",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "著手處理；看待(問題)",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0043-S005",
+          "formId": "CEEC108-L2-0043-F01"
+        },
+        {
+          "key": "B",
+          "text": "走近；靠近",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "抽象問題不是實體位置。"
+        },
+        {
+          "key": "C",
+          "text": "向某人接洽",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "題幹沒有接洽對象。"
+        },
+        {
+          "key": "D",
+          "text": "逃避；躲開",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "differently表示改變處理方式而非避開問題。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0043-S006-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0043",
+      "formId": "CEEC108-L2-0043-F01",
+      "senseId": "CEEC108-L2-0043-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The approach of the storm forced fishermen to return to the harbor.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0043-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "暴風雨的逼近迫使漁民返回港口。",
+      "explanation": "暴風雨逐漸逼近促使漁船回港。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0043",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0043-S006",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "接近；來臨",
+      "acceptedAnswers": [
+        "接近；來臨"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "approach",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "方法；途徑",
+          "partOfSpeech": "n.",
+          "rationaleZh": "storm不是處事方法。"
+        },
+        {
+          "key": "B",
+          "text": "道路；通道",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是通往港口的實體道路。"
+        },
+        {
+          "key": "C",
+          "text": "離開；遠去",
+          "partOfSpeech": "n.",
+          "rationaleZh": "返港是因風暴來臨而非遠去。"
+        },
+        {
+          "key": "D",
+          "text": "接近；來臨",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0043-S006",
+          "formId": "CEEC108-L2-0043-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0044-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0044",
+      "formId": "CEEC108-L2-0044-F02",
+      "senseId": "CEEC108-L2-0044-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Their argument over the broken vase grew so loud that the neighbors complained.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0044-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "他們為打破的花瓶爭吵，聲音大到鄰居都抱怨。",
+      "explanation": "grew so loud及鄰居抱怨指出爭吵。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0044",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0044-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0044-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "爭論；爭吵",
+      "acceptedAnswers": [
+        "爭論；爭吵"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "argument",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "論據；理由",
+          "partOfSpeech": "n.",
+          "rationaleZh": "未提出支持論點的證據。"
+        },
+        {
+          "key": "B",
+          "text": "談判；協商",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有為達成協議而協商的線索。"
+        },
+        {
+          "key": "C",
+          "text": "爭論；爭吵",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0044-S002",
+          "formId": "CEEC108-L2-0044-F02"
+        },
+        {
+          "key": "D",
+          "text": "說明；解釋",
+          "partOfSpeech": "n.",
+          "rationaleZh": "聲音引起抱怨，非平靜解說。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0046",
+      "formId": "CEEC108-L2-0046-F02",
+      "senseId": "CEEC108-L2-0046-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The travel arrangements include hotel reservations and airport transportation for every guest.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0046-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "旅行安排包含每位旅客的飯店預訂及機場接送。",
+      "explanation": "預訂與交通是旅程的準備事項。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0046",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "安排；準備工作",
+      "acceptedAnswers": [
+        "安排；準備工作"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "arrangements",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "排列；布置",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是物品擺設。"
+        },
+        {
+          "key": "B",
+          "text": "安排；準備工作",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0046-S002",
+          "formId": "CEEC108-L2-0046-F02"
+        },
+        {
+          "key": "C",
+          "text": "協議；約定",
+          "partOfSpeech": "n.",
+          "rationaleZh": "列舉服務安排而非雙方承諾條款。"
+        },
+        {
+          "key": "D",
+          "text": "旅遊景點",
+          "partOfSpeech": "n.",
+          "rationaleZh": "飯店訂位和接送不是觀光景點。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0046",
+      "formId": "CEEC108-L2-0046-F02",
+      "senseId": "CEEC108-L2-0046-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The arrangement of desks in a circle allows students to face one another.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0046-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "把桌子排列成圓形能讓學生面對彼此。",
+      "explanation": "in a circle交代桌子的排列方式。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0046",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "排列方式；布置",
+      "acceptedAnswers": [
+        "排列方式；布置"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "arrangement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "準備工作",
+          "partOfSpeech": "n.",
+          "rationaleZh": "重點是空間配置而非事前籌備。"
+        },
+        {
+          "key": "B",
+          "text": "協議；約定",
+          "partOfSpeech": "n.",
+          "rationaleZh": "桌子排列並非雙方合約。"
+        },
+        {
+          "key": "C",
+          "text": "排列方式；布置",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0046-S004",
+          "formId": "CEEC108-L2-0046-F02"
+        },
+        {
+          "key": "D",
+          "text": "設備；器材",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是桌子本身的器材種類。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0046-S006-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0046",
+      "formId": "CEEC108-L2-0046-F02",
+      "senseId": "CEEC108-L2-0046-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "We made an arrangement with our neighbor to share the cost of repairing the fence.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0046-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "我們與鄰居達成共同負擔修籬笆費用的約定。",
+      "explanation": "with our neighbor及share the cost表示雙方約定。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0046",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0046-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "協議；約定",
+      "acceptedAnswers": [
+        "協議；約定"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "arrangement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "排列；布置",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有描述籬笆排列。"
+        },
+        {
+          "key": "B",
+          "text": "裝飾品",
+          "partOfSpeech": "n.",
+          "rationaleZh": "協議並非裝飾物。"
+        },
+        {
+          "key": "C",
+          "text": "付款收據",
+          "partOfSpeech": "n.",
+          "rationaleZh": "share the cost 表示雙方約定分擔費用；付款收據是已付款的證明，並非雙方的約定。"
+        },
+        {
+          "key": "D",
+          "text": "協議；約定",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0046-S006",
+          "formId": "CEEC108-L2-0046-F02"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0100-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0100",
+      "formId": "CEEC108-L2-0100-F01",
+      "senseId": "CEEC108-L2-0100-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "He cut a wooden board into two equal pieces for the shelf.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0100-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "他把一塊木板切成兩等份來做層架。",
+      "explanation": "wooden及cut into pieces指出木板。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0100",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-S003",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "板子；木板",
+      "acceptedAnswers": [
+        "板子；木板"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "board",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "板子；木板",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0100-S003",
+          "formId": "CEEC108-L2-0100-F01"
+        },
+        {
+          "key": "B",
+          "text": "董事會；委員會",
+          "partOfSpeech": "n.",
+          "rationaleZh": "委員會不是木製物件。"
+        },
+        {
+          "key": "C",
+          "text": "食宿供應",
+          "partOfSpeech": "n.",
+          "rationaleZh": "食宿不是可切割材料。"
+        },
+        {
+          "key": "D",
+          "text": "布告板",
+          "partOfSpeech": "n.",
+          "rationaleZh": "此板用作層架材料而非公告展示。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0100-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0100",
+      "formId": "CEEC108-L2-0100-F01",
+      "senseId": "CEEC108-L2-0100-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The teacher wrote the homework on the board for everyone to copy.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0100-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核修訂 (H)：題幹 The teacher wrote the homework assignment…everyone 與 L4-0064-S001-CC01 (The teacher decided to _____ different responsibilities…everyone，答案 assign) 寫出答案詞形；刪去 assignment。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "老師把作業寫在書寫板上供大家抄下。",
+      "explanation": "wrote及copy指出教室書寫板。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0100",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "布告板；書寫板",
+      "acceptedAnswers": [
+        "布告板；書寫板"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "board",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "木板；建材",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是用來施工的木材。"
+        },
+        {
+          "key": "B",
+          "text": "董事會",
+          "partOfSpeech": "n.",
+          "rationaleZh": "董事會不是書寫表面。"
+        },
+        {
+          "key": "C",
+          "text": "布告板；書寫板",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0100-S004",
+          "formId": "CEEC108-L2-0100-F01"
+        },
+        {
+          "key": "D",
+          "text": "膳宿；食宿",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有住宿餐食。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0100-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0100",
+      "formId": "CEEC108-L2-0100-F01",
+      "senseId": "CEEC108-L2-0100-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Several students board at the school because their homes are too far away.",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0100-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "幾位學生因家離學校太遠而在校寄宿。",
+      "explanation": "at the school及homes far away指出住校。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0100",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0100-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "寄宿；住校",
+      "acceptedAnswers": [
+        "寄宿；住校"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "board",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "寄宿；住校",
+          "partOfSpeech": "vi.",
+          "senseId": "CEEC108-L2-0100-S006",
+          "formId": "CEEC108-L2-0100-F01"
+        },
+        {
+          "key": "B",
+          "text": "登上交通工具",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "學校不是登上的交通工具。"
+        },
+        {
+          "key": "C",
+          "text": "擔任董事",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "學生不因住遠而任董事。"
+        },
+        {
+          "key": "D",
+          "text": "以木板封住",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "沒有封住門窗的受詞。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0123",
+      "formId": "CEEC108-L2-0123-F01",
+      "senseId": "CEEC108-L2-0123-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The sea was calm enough for the children to swim near the shore.",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0123-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "海面十分平靜，孩子們可以在岸邊游泳。",
+      "explanation": "sea及安全游泳指出風浪平靜。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0123",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-S002",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "平靜的；風平浪靜的",
+      "acceptedAnswers": [
+        "平靜的；風平浪靜的"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "calm",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "情緒鎮定的",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "海沒有人的情緒。"
+        },
+        {
+          "key": "B",
+          "text": "平靜的；風平浪靜的",
+          "partOfSpeech": "adj.",
+          "senseId": "CEEC108-L2-0123-S002",
+          "formId": "CEEC108-L2-0123-F01"
+        },
+        {
+          "key": "C",
+          "text": "安靜下來(動詞)",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "was後形容海的狀態，非動作。"
+        },
+        {
+          "key": "D",
+          "text": "寒冷的",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "沒有水溫資訊。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0123",
+      "formId": "CEEC108-L2-0123-F01",
+      "senseId": "CEEC108-L2-0123-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The frightened horse slowly began to calm as its trainer spoke softly.",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0123-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "訓練師輕聲說話時，受驚的馬逐漸平靜下來。",
+      "explanation": "馬本身從受驚恢復平靜。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0123",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "平靜下來",
+      "acceptedAnswers": [
+        "平靜下來"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "calm",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "使別人平靜",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "calm無受詞，非安撫他人。"
+        },
+        {
+          "key": "B",
+          "text": "失去知覺",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "沒有昏倒。"
+        },
+        {
+          "key": "C",
+          "text": "平靜下來",
+          "partOfSpeech": "vi.",
+          "senseId": "CEEC108-L2-0123-S004",
+          "formId": "CEEC108-L2-0123-F01"
+        },
+        {
+          "key": "D",
+          "text": "加速奔跑",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "softly及slowly指出緩和而非加速。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0123-S005-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0123",
+      "formId": "CEEC108-L2-0123-F01",
+      "senseId": "CEEC108-L2-0123-S005",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "After the noisy crowd left, a welcome calm returned to the library.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0123-S005-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "吵鬧人群離開後，圖書館恢復令人愉快的寧靜。",
+      "explanation": "a welcome calm為名詞指安靜狀態。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0123",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0123-S005",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "平靜；寧靜",
+      "acceptedAnswers": [
+        "平靜；寧靜"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "calm",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "平靜；寧靜",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0123-S005",
+          "formId": "CEEC108-L2-0123-F01"
+        },
+        {
+          "key": "B",
+          "text": "鎮定的(形容詞)",
+          "partOfSpeech": "n.",
+          "rationaleZh": "有冠詞且是returned主詞，不是形容詞。"
+        },
+        {
+          "key": "C",
+          "text": "休息時間",
+          "partOfSpeech": "n.",
+          "rationaleZh": "未規定休息時段。"
+        },
+        {
+          "key": "D",
+          "text": "沉睡；睡眠",
+          "partOfSpeech": "n.",
+          "rationaleZh": "圖書館安靜不表示有人睡著。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0157",
+      "formId": "CEEC108-L2-0157-F01",
+      "senseId": "CEEC108-L2-0157-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The scientist's claim that the drug worked was supported by little evidence.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0157-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "科學家主張藥物有效，但支持證據很少。",
+      "explanation": "that子句陳述需證據支持的說法。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0157",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0157-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0157-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "說法；主張",
+      "acceptedAnswers": [
+        "說法；主張"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "claim",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "索賠請求",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有要求賠償。"
+        },
+        {
+          "key": "B",
+          "text": "所有權主張",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是對財產的權利。"
+        },
+        {
+          "key": "C",
+          "text": "承諾；保證",
+          "partOfSpeech": "n.",
+          "rationaleZh": "陳述現況非保證未來。"
+        },
+        {
+          "key": "D",
+          "text": "說法；主張",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0157-S004",
+          "formId": "CEEC108-L2-0157-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0157-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0157",
+      "formId": "CEEC108-L2-0157-F01",
+      "senseId": "CEEC108-L2-0157-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Both families have a legal claim to the land, according to their lawyers.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0157-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "依雙方律師說法，兩家人對該土地皆有法律權利主張。",
+      "explanation": "legal及to the land指出權利主張。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0157",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0157-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0157-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "權利；所有權主張",
+      "acceptedAnswers": [
+        "權利；所有權主張"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "claim",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "說法；斷言",
+          "partOfSpeech": "n.",
+          "rationaleZh": "焦點為土地法律權利非一般事實說法。"
+        },
+        {
+          "key": "B",
+          "text": "權利；所有權主張",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0157-S006",
+          "formId": "CEEC108-L2-0157-F01"
+        },
+        {
+          "key": "C",
+          "text": "保險理賠",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有保險事故或賠償。"
+        },
+        {
+          "key": "D",
+          "text": "公開聲明",
+          "partOfSpeech": "n.",
+          "rationaleZh": "未描述公開發布消息。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0184",
+      "formId": "CEEC108-L2-0184-F01",
+      "senseId": "CEEC108-L2-0184-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Her concern for the elderly was clear from the time she spent visiting them.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0184-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "她花時間探訪長者，可看出她對他們的關懷。",
+      "explanation": "探訪長者顯示關心他人。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0184",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-S002",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "關心；關懷",
+      "acceptedAnswers": [
+        "關心；關懷"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "concern",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "憂慮；擔心",
+          "partOfSpeech": "n.",
+          "rationaleZh": "未指出令她焦慮的事件。"
+        },
+        {
+          "key": "B",
+          "text": "負責事項",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是正式分派的職務。"
+        },
+        {
+          "key": "C",
+          "text": "關心；關懷",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0184-S002",
+          "formId": "CEEC108-L2-0184-F01"
+        },
+        {
+          "key": "D",
+          "text": "企業；公司",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有商業組織語境。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0184",
+      "formId": "CEEC108-L2-0184-F01",
+      "senseId": "CEEC108-L2-0184-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "School safety is everyone's concern, not just the principal's.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0184-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "校園安全是每個人都應關切的事，不只是校長的。",
+      "explanation": "everyone's及not just指共同責任事項。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0184",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-S003",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "關切的事；責任範圍",
+      "acceptedAnswers": [
+        "關切的事；責任範圍"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "concern",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "關切的事；責任範圍",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0184-S003",
+          "formId": "CEEC108-L2-0184-F01"
+        },
+        {
+          "key": "B",
+          "text": "關懷；愛護",
+          "partOfSpeech": "n.",
+          "rationaleZh": "重點是誰有責任而非個人情感。"
+        },
+        {
+          "key": "C",
+          "text": "焦慮的情緒",
+          "partOfSpeech": "n.",
+          "rationaleZh": "未描述焦慮感受。"
+        },
+        {
+          "key": "D",
+          "text": "商業公司",
+          "partOfSpeech": "n.",
+          "rationaleZh": "校園安全不是商業實體。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0184-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0184",
+      "formId": "CEEC108-L2-0184-F01",
+      "senseId": "CEEC108-L2-0184-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The sudden drop in his grades began to concern his parents.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0184-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "他的成績突然下滑開始讓父母擔心。",
+      "explanation": "sudden drop in grades造成父母憂慮。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0184",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0184-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "使擔心；使憂慮",
+      "acceptedAnswers": [
+        "使擔心；使憂慮"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "concern",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "與……有關",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "不只是客觀關聯，而是負面變化引起情緒。"
+        },
+        {
+          "key": "B",
+          "text": "通知；告知",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "成績變化並非主動傳達通知的行為。"
+        },
+        {
+          "key": "C",
+          "text": "使擔心；使憂慮",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0184-S004",
+          "formId": "CEEC108-L2-0184-F01"
+        },
+        {
+          "key": "D",
+          "text": "使安心；安慰",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "成績下滑並無安心線索。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0196",
+      "formId": "CEEC108-L2-0196-F01",
+      "senseId": "CEEC108-L2-0196-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The company decided to contract with a local builder for the renovation.",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0196-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "公司決定與本地建商簽約進行翻修。",
+      "explanation": "with a builder及renovation表示訂立契約。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0196",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0196-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0196-S003",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "訂立契約",
+      "acceptedAnswers": [
+        "訂立契約"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "contract",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "縮小；收縮",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "公司不是物體體積收縮。"
+        },
+        {
+          "key": "B",
+          "text": "訂立契約",
+          "partOfSpeech": "vi.",
+          "senseId": "CEEC108-L2-0196-S003",
+          "formId": "CEEC108-L2-0196-F01"
+        },
+        {
+          "key": "C",
+          "text": "感染疾病",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "未提疾病。"
+        },
+        {
+          "key": "D",
+          "text": "取消契約",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "決定訂約而不是終止契約。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0196-S006-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0196",
+      "formId": "CEEC108-L2-0196-F01",
+      "senseId": "CEEC108-L2-0196-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Cold temperatures can contract the metal slightly and change its dimensions.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0196-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "低溫可能使金屬稍微收縮並改變其尺寸。",
+      "explanation": "metal及dimensions指出使材料縮小。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0196",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0196-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0196-S006",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "使收縮；使縮小",
+      "acceptedAnswers": [
+        "使收縮；使縮小"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "contract",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "使收縮；使縮小",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L2-0196-S006",
+          "formId": "CEEC108-L2-0196-F01"
+        },
+        {
+          "key": "B",
+          "text": "訂立契約",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "溫度不會簽約。"
+        },
+        {
+          "key": "C",
+          "text": "感染疾病",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "金屬不會染病。"
+        },
+        {
+          "key": "D",
+          "text": "擴大；使膨脹",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "冷卻收縮與膨脹相反。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0575-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0575",
+      "formId": "CEEC108-L2-0575-F01",
+      "senseId": "CEEC108-L2-0575-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Neither answer is correct because both calculations contain the same mistake.",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0575-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "兩個答案都不正確，因為兩個計算都有同樣錯誤。",
+      "explanation": "Neither直接修飾answer，否定兩個選項。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0575",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-S002",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "兩者皆非的；兩者都不",
+      "acceptedAnswers": [
+        "兩者皆非的；兩者都不"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "Neither",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "兩者皆可的",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "兩個皆有錯，不能任選皆對。"
+        },
+        {
+          "key": "B",
+          "text": "兩者都正確的",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "same mistake排除兩個都正確。"
+        },
+        {
+          "key": "C",
+          "text": "其中之一的",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "不是只否定或選擇其中一個。"
+        },
+        {
+          "key": "D",
+          "text": "兩者皆非的；兩者都不",
+          "partOfSpeech": "adj.",
+          "senseId": "CEEC108-L2-0575-S002",
+          "formId": "CEEC108-L2-0575-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0575-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0575",
+      "formId": "CEEC108-L2-0575-F01",
+      "senseId": "CEEC108-L2-0575-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "I tried both jackets, but neither was the right size.",
+      "partOfSpeech": "pron.",
+      "dedupeGroup": "DG-CEEC108-L2-0575-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "我試穿兩件外套，但兩件尺寸都不合。",
+      "explanation": "both jackets後的neither單獨作主詞，否定兩者。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0575",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-S003",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "兩者都不；兩者皆非",
+      "acceptedAnswers": [
+        "兩者都不；兩者皆非"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "neither",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "兩者之一",
+          "partOfSpeech": "pron.",
+          "rationaleZh": "不是其中一件合身。"
+        },
+        {
+          "key": "B",
+          "text": "兩者都不；兩者皆非",
+          "partOfSpeech": "pron.",
+          "senseId": "CEEC108-L2-0575-S003",
+          "formId": "CEEC108-L2-0575-F01"
+        },
+        {
+          "key": "C",
+          "text": "兩者皆是",
+          "partOfSpeech": "pron.",
+          "rationaleZh": "but及right size指出兩件都不合。"
+        },
+        {
+          "key": "D",
+          "text": "三者皆非",
+          "partOfSpeech": "pron.",
+          "rationaleZh": "明示只有兩件而非三件。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0575-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0575",
+      "formId": "CEEC108-L2-0575-F01",
+      "senseId": "CEEC108-L2-0575-S004",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "I cannot attend the meeting, and neither can my brother.",
+      "partOfSpeech": "adv.",
+      "dedupeGroup": "DG-CEEC108-L2-0575-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "我無法參加會議，我哥哥也不能。",
+      "explanation": "neither can承接cannot的否定並倒裝。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0575",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0575-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "也不(回應前面的否定)",
+      "acceptedAnswers": [
+        "也不(回應前面的否定)"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "neither",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "也能；同樣可以",
+          "partOfSpeech": "adv.",
+          "rationaleZh": "前句是否定，不表示也能。"
+        },
+        {
+          "key": "B",
+          "text": "只有；僅僅",
+          "partOfSpeech": "adv.",
+          "rationaleZh": "沒有排除其他人的only語意。"
+        },
+        {
+          "key": "C",
+          "text": "也不(回應前面的否定)",
+          "partOfSpeech": "adv.",
+          "senseId": "CEEC108-L2-0575-S004",
+          "formId": "CEEC108-L2-0575-F01"
+        },
+        {
+          "key": "D",
+          "text": "反而；相反地",
+          "partOfSpeech": "adv.",
+          "rationaleZh": "哥哥同樣不能而非相反。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0842",
+      "formId": "CEEC108-L2-0842-F02",
+      "senseId": "CEEC108-L2-0842-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The school issued a statement explaining why classes had been canceled.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0842-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "學校發布聲明解釋停課原因。",
+      "explanation": "issued及explaining why指正式陳述。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0842",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "聲明；陳述",
+      "acceptedAnswers": [
+        "聲明；陳述"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "statement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "聲明；陳述",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0842-S002",
+          "formId": "CEEC108-L2-0842-F02"
+        },
+        {
+          "key": "B",
+          "text": "帳目明細",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有交易或金額。"
+        },
+        {
+          "key": "C",
+          "text": "州；邦",
+          "partOfSpeech": "n.",
+          "rationaleZh": "學校不是行政區。"
+        },
+        {
+          "key": "D",
+          "text": "處境；狀態",
+          "partOfSpeech": "n.",
+          "rationaleZh": "發布的是文字聲明，不是狀態本身。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S003-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L2-0842",
+      "formId": "CEEC108-L2-0842-F02",
+      "senseId": "CEEC108-L2-0842-S003",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Check your monthly bank statement to see whether every payment was recorded correctly.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0842-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "查看每月銀行明細，確認每筆付款是否正確記錄。",
+      "explanation": "bank及every payment指帳戶交易明細。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0842",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-S003",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "報表；明細表",
+      "acceptedAnswers": [
+        "報表；明細表"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "statement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "公開聲明",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是對公眾發布的消息。"
+        },
+        {
+          "key": "B",
+          "text": "個人意見",
+          "partOfSpeech": "n.",
+          "rationaleZh": "記錄交易不是意見。"
+        },
+        {
+          "key": "C",
+          "text": "法律條款",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是規定義務的契約條款。"
+        },
+        {
+          "key": "D",
+          "text": "報表；明細表",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0842-S003",
+          "formId": "CEEC108-L2-0842-F02"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S005-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0842",
+      "formId": "CEEC108-L2-0842-F01",
+      "senseId": "CEEC108-L2-0842-S005",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "California is a state on the western coast of the United States.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0842-S005-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "加州是美國西岸的一個州。",
+      "explanation": "California及of the United States指聯邦下行政區。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0842",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-S005",
+          "revision": 2,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "州；邦",
+      "acceptedAnswers": [
+        "州；邦"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "state",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "州；邦",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0842-S005",
+          "formId": "CEEC108-L2-0842-F01"
+        },
+        {
+          "key": "B",
+          "text": "狀況；狀態",
+          "partOfSpeech": "n.",
+          "rationaleZh": "地名不是身心狀況。"
+        },
+        {
+          "key": "C",
+          "text": "政府當局",
+          "partOfSpeech": "n.",
+          "rationaleZh": "不是指全國政府。"
+        },
+        {
+          "key": "D",
+          "text": "公開聲明",
+          "partOfSpeech": "n.",
+          "rationaleZh": "句中地理實體不是陳述文字。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0842-S006-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L2-0842",
+      "formId": "CEEC108-L2-0842-F01",
+      "senseId": "CEEC108-L2-0842-S006",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "Each independent state sends representatives to international meetings to discuss global issues.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0842-S006-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:52+08:00"
+      },
+      "translation": "每個獨立國家派代表參加國際會議討論全球問題。",
+      "explanation": "independent及international指主權國家。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0842",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0842-S006",
+          "revision": 2,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "國家；政府(作為政治實體)",
+      "acceptedAnswers": [
+        "國家；政府(作為政治實體)"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "state",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "國家；政府(作為政治實體)",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L2-0842-S006",
+          "formId": "CEEC108-L2-0842-F01"
+        },
+        {
+          "key": "B",
+          "text": "狀況；狀態",
+          "partOfSpeech": "n.",
+          "rationaleZh": "抽象狀況不派代表。"
+        },
+        {
+          "key": "C",
+          "text": "美國的一個州",
+          "partOfSpeech": "n.",
+          "rationaleZh": "美國州不是獨立主權國家。"
+        },
+        {
+          "key": "D",
+          "text": "聲明；陳述",
+          "partOfSpeech": "n.",
+          "rationaleZh": "文字聲明不會派遣代表。"
+        }
+      ]
+    }
+  ]
+}

@@ -604,13 +604,13 @@
       "senseId": "CEEC108-L2-0012-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "Every child must be accompanied by an _____ when entering this swimming area.",
+      "questionText": "The consent form must be signed by a responsible _____, because children cannot give legal consent by themselves.",
       "options": [
         {
           "key": "A",
           "text": "infant",
-          "rationaleZh": "infant是嬰兒，不是成年人。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "infant 是嬰兒，無法代為簽署法律同意書。"
         },
         {
           "key": "B",
@@ -622,14 +622,14 @@
         {
           "key": "C",
           "text": "toddler",
-          "rationaleZh": "toddler是幼童，不是成年人。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "toddler 是幼兒，仍屬無法自行合法同意的兒童。"
         },
         {
           "key": "D",
           "text": "child",
-          "rationaleZh": "child是兒童，不符合兒童必須由成年人陪同的規定。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "child 是兒童；題幹明示兒童無法自行提供合法同意。"
         }
       ],
       "correctAnswer": "adult",
@@ -637,19 +637,20 @@
       "acceptedAnswers": [
         "adult"
       ],
-      "translation": "每位兒童進入這個游泳區時都必須由一名成年人陪同。",
-      "explanation": "規定兒童必須由成年人陪伴。",
+      "translation": "這份同意書須由一名負責任的成年人簽署，因為兒童無法自行提供合法同意。",
+      "explanation": "children cannot give legal consent by themselves 說明簽署者必須是成人。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0012-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 FINAL 追加掃描修訂；保留原固定 ID，待獨立複核。Claude 複核後再修訂 (F)：修訂稿為避開冠詞線索改成 signed by one _____，one 的用法不自然；改為 a responsible _____ (自然搭配且冠詞不洩答)，譯文同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -666,14 +667,8 @@
           "id": "CEEC108-L2-0012",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L2-0012-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L2-0012-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L2-0013-S001-CC01",
@@ -1730,15 +1725,15 @@
       "options": [
         {
           "key": "A",
-          "text": "獨自地",
-          "rationaleZh": "金錢不是獨自活動的人，此處表示僅僅。",
-          "partOfSpeech": "adv."
+          "text": "立即地",
+          "partOfSpeech": "adv.",
+          "rationaleZh": "句子沒有立即解決的時間含義。"
         },
         {
           "key": "B",
           "text": "大量地",
-          "rationaleZh": "不表示金錢數量大。",
-          "partOfSpeech": "adv."
+          "partOfSpeech": "adv.",
+          "rationaleZh": "alone限定金錢為唯一條件，而非金額大小。"
         },
         {
           "key": "C",
@@ -1750,8 +1745,8 @@
         {
           "key": "D",
           "text": "共同地",
-          "rationaleZh": "alone不是與其他事物共同作用。",
-          "partOfSpeech": "adv."
+          "partOfSpeech": "adv.",
+          "rationaleZh": "共同地表示多方一起作用，與單靠金錢相反。"
         }
       ],
       "correctAnswer": "獨自地；僅僅",
@@ -1760,18 +1755,19 @@
         "獨自地；僅僅"
       ],
       "translation": "單靠金錢無法解決人們日常生活中的所有問題。",
-      "explanation": "Money alone指僅靠金錢，強調單一條件不足。",
+      "explanation": "Money alone表示僅靠金錢，強調金錢這個單一條件不足。",
       "partOfSpeech": "adv.",
       "dedupeGroup": "DG-CEEC108-L2-0026-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-option-overlap，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -2140,25 +2136,25 @@
       "senseId": "CEEC108-L2-0031-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "The museum displays _____ farming tools that were used thousands of years ago.",
+      "questionText": "The ruins of this _____ city date back more than two thousand years.",
       "options": [
         {
           "key": "A",
           "text": "modern",
-          "rationaleZh": "modern指現代，與古代農具的年代相反。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "modern表示現代的，與兩千多年前矛盾。"
         },
         {
           "key": "B",
           "text": "future",
-          "rationaleZh": "future指未來，與博物館展示過去用品不符。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "future表示未來的，已有遺跡且年代久遠。"
         },
         {
           "key": "C",
           "text": "recent",
-          "rationaleZh": "recent指近期，不表示久遠時代。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "recent表示近期的，與兩千多年歷史矛盾。"
         },
         {
           "key": "D",
@@ -2173,19 +2169,20 @@
       "acceptedAnswers": [
         "ancient"
       ],
-      "translation": "博物館展示數千年前使用的古老農具。",
-      "explanation": "museum及過去農具指出古代。",
+      "translation": "這座古城的遺跡可追溯到兩千多年前。",
+      "explanation": "date back more than two thousand years指出年代久遠。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L2-0031-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -2202,14 +2199,8 @@
           "id": "CEEC108-L2-0031",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L2-0031-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L2-0031-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L2-0032-S001-CC01",
@@ -4437,7 +4428,7 @@
       "senseId": "CEEC108-L2-0064-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "The smell of fresh bread from the _____ made us feel hungry.",
+      "questionText": "At the _____, I ordered a chocolate cake with my son's name written on it.",
       "options": [
         {
           "key": "A",
@@ -4449,20 +4440,20 @@
         {
           "key": "B",
           "text": "pharmacy",
-          "rationaleZh": "pharmacy為藥局，不以烘焙麵包為業。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "pharmacy是藥局，主要供應藥品而非客製蛋糕。"
         },
         {
           "key": "C",
           "text": "library",
-          "rationaleZh": "library為圖書館，不是烘焙店。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "library是圖書館，供閱讀及借書而非訂購蛋糕。"
         },
         {
           "key": "D",
           "text": "garage",
-          "rationaleZh": "garage為車庫或修車廠，不是麵包店。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "garage是車庫或汽車修理廠，並非製作客製蛋糕的商店。"
         }
       ],
       "correctAnswer": "bakery",
@@ -4470,19 +4461,20 @@
       "acceptedAnswers": [
         "bakery"
       ],
-      "translation": "麵包店傳來的新鮮麵包香讓我們覺得餓。",
-      "explanation": "fresh bread的香味來自麵包店。",
+      "translation": "我在烘焙店訂了一個寫著兒子名字的巧克力蛋糕。",
+      "explanation": "ordered a chocolate cake指出烘焙店。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0064-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -4499,14 +4491,8 @@
           "id": "CEEC108-L2-0064",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L2-0064-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L2-0064-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L2-0065-S002-PY01",
@@ -4843,7 +4829,7 @@
       "senseId": "CEEC108-L2-0069-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "Our neighbors invited us to a _____ where we cooked meat over an outdoor grill.",
+      "questionText": "Our family held a backyard _____, grilling chicken and vegetables over hot coals while the children played nearby.",
       "options": [
         {
           "key": "A",
@@ -4854,21 +4840,21 @@
         },
         {
           "key": "B",
-          "text": "lecture",
-          "rationaleZh": "lecture是講座，重點不是烤肉。",
-          "partOfSpeech": "n."
+          "text": "concert",
+          "partOfSpeech": "n.",
+          "rationaleZh": "concert是音樂演出，題中活動是在熱炭上燒烤食物的聚會。"
         },
         {
           "key": "C",
-          "text": "rehearsal",
-          "rationaleZh": "rehearsal是排練，並非烤肉聚餐。",
-          "partOfSpeech": "n."
+          "text": "banquet",
+          "partOfSpeech": "n.",
+          "rationaleZh": "banquet是正式宴席，題中是家庭後院炭烤聚會。"
         },
         {
           "key": "D",
-          "text": "examination",
-          "rationaleZh": "examination是考試或檢查，非戶外聚餐。",
-          "partOfSpeech": "n."
+          "text": "buffet",
+          "partOfSpeech": "n.",
+          "rationaleZh": "buffet是自助取餐形式，並非題幹指明的烤肉活動。"
         }
       ],
       "correctAnswer": "barbecue",
@@ -4876,19 +4862,20 @@
       "acceptedAnswers": [
         "barbecue"
       ],
-      "translation": "鄰居邀請我們去烤肉聚會，在戶外烤架上烤肉。",
-      "explanation": "戶外烤食物的聚會為barbecue。",
+      "translation": "我們家在後院辦烤肉活動，在熱炭上烤雞肉和蔬菜，孩子們則在旁玩耍。",
+      "explanation": "over hot coals的烹調方式是barbecue。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0069-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 複核後再修訂 (A)：誘答 B picnic 可與後院用餐情境相容 (a backyard picnic 也可能烤食物)，第二答案風險；改為與炭烤無關的 concert。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -4905,14 +4892,8 @@
           "id": "CEEC108-L2-0069",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L2-0069-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L2-0069-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L2-0070-S001-CC01",
@@ -8061,25 +8042,25 @@
       "senseId": "CEEC108-L2-0109-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "After a _____ discussion that lasted only two minutes, the group agreed to change its plan.",
+      "questionText": "The discussion was _____: everyone agreed in two minutes without debating any of the details.",
       "options": [
         {
           "key": "A",
           "text": "lengthy",
-          "rationaleZh": "lengthy表示冗長，與短暫不同。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "lengthy指冗長，與in two minutes相反。"
         },
         {
           "key": "B",
-          "text": "endless",
-          "rationaleZh": "endless表示無止境，不符合很快達成決定。",
-          "partOfSpeech": "adj."
+          "text": "heated",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "heated指激烈，大家沒有辯論便同意。"
         },
         {
           "key": "C",
-          "text": "prolonged",
-          "rationaleZh": "prolonged表示延長的，與時間短相反。",
-          "partOfSpeech": "adj."
+          "text": "detailed",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "detailed指詳盡，without debating any of the details直接排除。"
         },
         {
           "key": "D",
@@ -8094,19 +8075,20 @@
       "acceptedAnswers": [
         "brief"
       ],
-      "translation": "在只持續兩分鐘的簡短討論後，小組同意改變計畫。",
-      "explanation": "短暫討論後就決定，brief表示簡短。",
+      "translation": "討論很簡短：大家兩分鐘內就同意，沒有辯論任何細節。",
+      "explanation": "in two minutes說明討論時間短，符合brief。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L2-0109-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -8123,14 +8105,8 @@
           "id": "CEEC108-L2-0109",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L2-0109-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L2-0109-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L2-0110-S002-PY01",
@@ -11663,13 +11639,13 @@
       "senseId": "CEEC108-L2-0040-S002",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "The science teacher's fascinating demonstrations awakened an _____ for discovery among the students, many of whom began conducting their own experiments outside the classroom.",
+      "questionText": "Her growing _____ for scientific discovery led her to spend weekends testing new ideas and reading research articles far beyond the assigned materials.",
       "options": [
         {
           "key": "A",
           "text": "objection",
-          "rationaleZh": "objection表示反對，與主動實驗相反。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "objection指反對，與主動花時間探索矛盾。"
         },
         {
           "key": "B",
@@ -11680,15 +11656,15 @@
         },
         {
           "key": "C",
-          "text": "excuse",
-          "rationaleZh": "excuse表示藉口，非學習渴望。",
-          "partOfSpeech": "n."
+          "text": "indifference",
+          "partOfSpeech": "n.",
+          "rationaleZh": "indifference表示漠不關心，與積極學習相反。"
         },
         {
           "key": "D",
           "text": "restriction",
-          "rationaleZh": "restriction表示限制，與主動探索不同。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "restriction指限制，題幹描述超越指定範圍的主動求知。"
         }
       ],
       "correctAnswer": "appetite",
@@ -11696,19 +11672,20 @@
       "acceptedAnswers": [
         "appetite"
       ],
-      "translation": "自然老師引人入勝的示範喚起學生探索的渴望，許多人開始在課堂外做自己的實驗。",
-      "explanation": "appetite for discovery表示探索的渴望。",
+      "translation": "她對科學發現日益濃厚的渴望，使她週末也測試新點子，並閱讀遠超指定教材的研究文章。",
+      "explanation": "主動投入額外時間探索科學，符合appetite for的渴望義。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0040-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -13780,7 +13757,7 @@
       "senseId": "CEEC108-L2-0111-S002",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "Rather than focusing on a single historical event, the introductory course provides students with a _____ overview of political, economic, and cultural developments.",
+      "questionText": "The course covers history, economics, literature, and art from several continents, offering students a perspective that is _____ rather than narrowly specialized.",
       "options": [
         {
           "key": "A",
@@ -13792,20 +13769,20 @@
         {
           "key": "B",
           "text": "narrow",
-          "rationaleZh": "narrow表示狹窄，與跨領域概覽相反。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "narrow與rather than narrowly specialized直接矛盾。"
         },
         {
           "key": "C",
-          "text": "specific",
-          "rationaleZh": "specific表示特定的，與overview涵蓋廣泛不同。",
-          "partOfSpeech": "adj."
+          "text": "fragmentary",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "fragmentary表示零碎，題幹列出多領域以凸顯範圍廣泛。"
         },
         {
           "key": "D",
-          "text": "incomplete",
-          "rationaleZh": "incomplete表示不完整，不是此處強調的涵蓋範圍。",
-          "partOfSpeech": "adj."
+          "text": "local",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "local指地方性，與涵蓋數洲矛盾。"
         }
       ],
       "correctAnswer": "broad",
@@ -13813,19 +13790,20 @@
       "acceptedAnswers": [
         "broad"
       ],
-      "translation": "入門課程不專注單一歷史事件，而是讓學生廣泛了解政治、經濟及文化發展。",
-      "explanation": "多個領域及不專注單一事件指出broad的廣泛義。",
+      "translation": "課程涵蓋數個洲的歷史、經濟、文學與藝術，提供學生廣泛而非狹隘專精的觀點。",
+      "explanation": "多洲、多領域且rather than narrowly specialized，清楚對應broad。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L2-0111-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -14327,13 +14305,13 @@
       "senseId": "CEEC108-L2-0072-S003",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "A reliable news report should be _____ on facts rather than rumors or personal opinions.",
+      "questionText": "This film is _____ on a novel rather than an actual event.",
       "options": [
         {
           "key": "A",
           "text": "printed",
-          "rationaleZh": "printed on facts不表示報導的根據。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "printed是印刷，電影不是印在小說上。"
         },
         {
           "key": "B",
@@ -14345,14 +14323,14 @@
         {
           "key": "C",
           "text": "carried",
-          "rationaleZh": "carried on表示繼續或進行，不表示以事實為依據。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "carried是搬運，不表示作品改編來源。"
         },
         {
           "key": "D",
           "text": "fixed",
-          "rationaleZh": "fixed on指固定或集中於某物，不表示以事實為基礎。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "fixed是固定或修理，不表示根據小說改編。"
         }
       ],
       "correctAnswer": "based",
@@ -14360,19 +14338,20 @@
       "acceptedAnswers": [
         "based"
       ],
-      "translation": "可信的新聞報導應根據事實，而非謠言或個人意見。",
-      "explanation": "be based on facts表示以事實為基礎。",
+      "translation": "這部電影是根據小說改編，而非真實事件。",
+      "explanation": "film與novel指出作品來源，be based on表示以…為依據。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0072-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {
@@ -14485,13 +14464,13 @@
       "senseId": "CEEC108-L2-0096-S001",
       "officialLevel": 2,
       "cefr": "A2",
-      "questionText": "It would be unfair to _____ one student for a mistake made by the entire group.",
+      "questionText": "Do not _____ the driver for the delay; the road was closed by police.",
       "options": [
         {
           "key": "A",
           "text": "reward",
-          "rationaleZh": "reward表示獎勵，與mistake及unfair的責怪語境不同。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "reward表示獎勵，延誤不是應受獎勵的行為。"
         },
         {
           "key": "B",
@@ -14502,15 +14481,15 @@
         },
         {
           "key": "C",
-          "text": "praise",
-          "rationaleZh": "praise表示讚美，不表示歸咎錯誤。",
-          "partOfSpeech": "vt."
+          "text": "bless",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "bless表示祝福，題幹討論誰應對延誤負責。"
         },
         {
           "key": "D",
           "text": "thank",
-          "rationaleZh": "thank表示感謝，而非責備。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "thank表示感謝，題幹的理由是司機不應承擔責任。"
         }
       ],
       "correctAnswer": "blame",
@@ -14518,19 +14497,20 @@
       "acceptedAnswers": [
         "blame"
       ],
-      "translation": "把整組犯的錯歸咎於一名學生並不公平。",
-      "explanation": "blame sb for sth表示為某事責怪某人。",
+      "translation": "不要責怪司機造成延誤；道路是被警方封閉的。",
+      "explanation": "the road was closed by police表示延誤並非司機造成，故不應blame司機。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L2-0096-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {

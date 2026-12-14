@@ -25,25 +25,25 @@
       "senseId": "CEEC108-L4-0001-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Despite repeated setbacks, the group refused to _____ its plan and continued working toward the very same goal.",
+      "questionText": "After the sponsor withdrew its funding, the organizers decided to _____ the original plan and cancel the festival entirely.",
       "options": [
         {
           "key": "A",
           "text": "pursue",
           "partOfSpeech": "vt.",
-          "rationaleZh": "pursue表示追求或持續執行；後文指出團隊仍朝同一目標努力，拒絕追求並非此處要表達的堅持。"
+          "rationaleZh": "pursue表示繼續追求，與完全取消相反。"
         },
         {
           "key": "B",
           "text": "announce",
           "partOfSpeech": "vt.",
-          "rationaleZh": "announce表示宣布；句中沒有提到對外公開計畫。"
+          "rationaleZh": "announce是宣布，不代表停止執行原計畫。"
         },
         {
           "key": "C",
           "text": "describe",
           "partOfSpeech": "vt.",
-          "rationaleZh": "describe表示描述；句中重點是遭遇挫折仍不放棄，而非描述計畫。"
+          "rationaleZh": "describe是描述，不等於放棄計畫。"
         },
         {
           "key": "D",
@@ -58,20 +58,20 @@
       "acceptedAnswers": [
         "abandon"
       ],
-      "translation": "儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
-      "explanation": "abandon在此表示「放棄(計畫、希望等)」。完整句意：儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
+      "translation": "贊助者撤回資金後，主辦方決定放棄原計畫並完全取消節慶活動。",
+      "explanation": "cancel the festival entirely指出放棄計畫。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0001-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "教師最終核准修訂 (final_approved_patch.json)：修訂誘答選項及解析；題幹、正解、翻譯及 dependsOn 不變",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:56+08:00"
+        "approvedAt": "2026-12-14T22:46:21+08:00"
       },
       "dependsOn": [
         {
@@ -179,13 +179,13 @@
       "senseId": "CEEC108-L4-0008-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Without reliable internet _____, students in remote areas may find it difficult to complete assignments that require online research.",
+      "questionText": "Only registered members have _____ to the private section of the club's website.",
       "options": [
         {
           "key": "A",
-          "text": "advertising",
+          "text": "ownership",
           "partOfSpeech": "n.",
-          "rationaleZh": "advertising 是廣告，不是偏遠學生上網研究所需的連線權限。"
+          "rationaleZh": "ownership是所有權，會員取得的是使用權，不是網站的所有權。"
         },
         {
           "key": "B",
@@ -196,15 +196,15 @@
         },
         {
           "key": "C",
-          "text": "traffic",
+          "text": "influence",
           "partOfSpeech": "n.",
-          "rationaleZh": "traffic 是網路流量或交通，不等於能使用網路的 access。"
+          "rationaleZh": "influence表示影響力，不指進入網站特定區域的權限。"
         },
         {
           "key": "D",
-          "text": "entertainment",
+          "text": "resistance",
           "partOfSpeech": "n.",
-          "rationaleZh": "entertainment 是娛樂，不是完成網路研究的必要條件。"
+          "rationaleZh": "resistance是抵抗，與會員取得使用權限無關。"
         }
       ],
       "correctAnswer": "access",
@@ -212,22 +212,21 @@
       "acceptedAnswers": [
         "access"
       ],
-      "translation": "沒有可靠的網路連線，偏遠地區的學生可能難以完成需要網路研究的作業。",
-      "explanation": "access在此表示「使用、接近或取得的機會；權限」。完整句意：沒有可靠的網路連線，偏遠地區的學生可能難以完成需要網路研究的作業。",
+      "translation": "只有註冊會員才能進入俱樂部網站的私人區域。",
+      "explanation": "registered members及private section說明使用權限，have access to為正確搭配。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0008-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)",
+        "revision": 2,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 複核後再修訂 (H)：修訂稿 employees…have _____ to the confidential files 與既有 L5-0071-S001-GM01 (Employees are not permitted to access the confidential files…) 情境相同，該題直接寫出答案 access；改為會員網站情境，誘答解析、譯文及詳解同步改寫。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:56+08:00"
+        "approvedAt": "2026-12-14T22:46:21+08:00"
       },
-      "exampleId": "CEEC108-L4-0008-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0008-S001",
@@ -243,11 +242,6 @@
           "id": "CEEC108-L4-0008",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0008-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -1201,19 +1195,19 @@
       "senseId": "CEEC108-L4-0878-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Children are more willing to explore unfamiliar ideas when they feel _____ in an environment that welcomes their questions.",
+      "questionText": "The bicycle lock is _____ enough to prevent someone from removing the bike without its key.",
       "options": [
         {
           "key": "A",
           "text": "threatened",
           "partOfSpeech": "adj.",
-          "rationaleZh": "threatened 是受到威脅的，與願意探索及歡迎提問的環境相反。"
+          "rationaleZh": "threatened表示受到威脅，鎖在此提供防護。"
         },
         {
           "key": "B",
           "text": "isolated",
           "partOfSpeech": "adj.",
-          "rationaleZh": "isolated 是孤立的，不符合受接納而安心的語境。"
+          "rationaleZh": "isolated表示隔離，鎖的作用不是隔離位置。"
         },
         {
           "key": "C",
@@ -1226,7 +1220,7 @@
           "key": "D",
           "text": "ashamed",
           "partOfSpeech": "adj.",
-          "rationaleZh": "ashamed 是羞愧的，不能解釋學生更願意探索。"
+          "rationaleZh": "ashamed表示羞愧，鎖不是能感受情緒的人。"
         }
       ],
       "correctAnswer": "secure",
@@ -1234,22 +1228,21 @@
       "acceptedAnswers": [
         "secure"
       ],
-      "translation": "在歡迎孩子提出問題的環境中，當他們感到安心時，更願意探索陌生的觀念。",
-      "explanation": "secure在此表示「安全的；安心的；穩固的」。完整句意：在歡迎孩子提出問題的環境中，當他們感到安心時，更願意探索陌生的觀念。",
+      "translation": "這把自行車鎖十分牢固，能防止沒有鑰匙的人將車移走。",
+      "explanation": "prevent someone from removing the bike指出牢固可靠的防護。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L4-0878-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:56+08:00"
+        "approvedAt": "2026-12-14T22:46:21+08:00"
       },
-      "exampleId": "CEEC108-L4-0878-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0878-S001",
@@ -1265,11 +1258,6 @@
           "id": "CEEC108-L4-0878",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0878-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },

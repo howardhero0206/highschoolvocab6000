@@ -468,19 +468,19 @@
       "senseId": "CEEC108-L1-0041-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "A rainbow _____ in the sky after the rain stopped.",
+      "questionText": "A small rabbit suddenly _____ from behind the bushes and ran across the path.",
       "options": [
         {
           "key": "A",
           "text": "melted",
           "partOfSpeech": "vi.",
-          "rationaleZh": "melted 是融化，彩虹不是受熱融化的物體。"
+          "rationaleZh": "melted是融化，兔子不是會融化的物質。"
         },
         {
           "key": "B",
-          "text": "escaped",
+          "text": "slept",
           "partOfSpeech": "vi.",
-          "rationaleZh": "escaped 是逃離，雨後彩虹不是逃走的生物。"
+          "rationaleZh": "slept是睡覺，兔子是從灌木叢後跑出來。"
         },
         {
           "key": "C",
@@ -493,7 +493,7 @@
           "key": "D",
           "text": "collapsed",
           "partOfSpeech": "vi.",
-          "rationaleZh": "collapsed 是倒塌，彩虹不是倒塌的結構。"
+          "rationaleZh": "collapsed是倒塌，題中描述兔子突然現身。"
         }
       ],
       "correctAnswer": "appeared",
@@ -501,22 +501,21 @@
       "acceptedAnswers": [
         "appeared"
       ],
-      "translation": "雨停後，天空出現一道彩虹。",
-      "explanation": "appeared在此表示「出現；現身」。完整句意：雨停後，天空出現一道彩虹。",
+      "translation": "一隻小兔子突然從灌木叢後面出現，跑過小徑。",
+      "explanation": "suddenly…from behind the bushes表示兔子突然現身。",
       "partOfSpeech": "vi.",
       "dedupeGroup": "DG-CEEC108-L1-0041-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿 A small red dot _____ on the screen 與既有 L5-0442-S001-PY01、L6-0740-S002-PY01 (…appear on the screen) 情境相同並寫出 appear；改為兔子從灌木叢現身，誘答 B 改為 slept (escaped from behind the bushes 可成立)，誘答解析、譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:55+08:00"
+        "approvedAt": "2026-12-14T22:46:05+08:00"
       },
-      "exampleId": "CEEC108-L1-0041-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L1-0041-S001",
@@ -532,11 +531,6 @@
           "id": "CEEC108-L1-0041",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0041-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -4522,19 +4516,19 @@
       "senseId": "CEEC108-L1-0002-S001",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The scholarship interview is designed to assess each applicant's _____ to explain complex ideas clearly rather than simply recall facts from textbooks.",
+      "questionText": "The doctor was impressed by the patient's _____ to walk independently again just three weeks after the operation, following a careful rehabilitation program.",
       "options": [
         {
           "key": "A",
           "text": "permission",
           "partOfSpeech": "n.",
-          "rationaleZh": "permission 是許可，面試評估的是表達能力，不是是否獲准。"
+          "rationaleZh": "permission是許可，復健成果是可以行走的能力。"
         },
         {
           "key": "B",
           "text": "obligation",
           "partOfSpeech": "n.",
-          "rationaleZh": "obligation 是義務，題幹並未評估申請人的責任。"
+          "rationaleZh": "obligation是義務，病人重新能行走並非責任。"
         },
         {
           "key": "C",
@@ -4547,7 +4541,7 @@
           "key": "D",
           "text": "refusal",
           "partOfSpeech": "n.",
-          "rationaleZh": "refusal 是拒絕，與面試評量解釋概念的能力不同。"
+          "rationaleZh": "refusal是拒絕，題幹描述成功恢復行走。"
         }
       ],
       "correctAnswer": "ability",
@@ -4555,20 +4549,20 @@
       "acceptedAnswers": [
         "ability"
       ],
-      "translation": "面試的設計旨在評估每位申請人清楚解釋複雜概念的能力，而非單純回想課本知識。",
-      "explanation": "ability在此表示「能力；本領」。完整句意：面試的設計旨在評估每位申請人清楚解釋複雜概念的能力，而非單純回想課本知識。",
+      "translation": "手術後僅三週，病人經仔細復健已能再次獨立行走，令醫師印象深刻。",
+      "explanation": "walk independently again與rehabilitation指出恢復的能力。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0002-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:55+08:00"
+        "approvedAt": "2026-12-14T22:46:05+08:00"
       },
       "dependsOn": [
         {
@@ -4966,7 +4960,7 @@
       "senseId": "CEEC108-L1-0157-S004",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The concert ticket cost eight dollars, so the cashier handed the customer two dollars in _____ after receiving a ten-dollar bill from her.",
+      "questionText": "The vending machine accepts only coins, so I asked the receptionist for some _____ before I tried to buy a drink.",
       "options": [
         {
           "key": "A",
@@ -4979,19 +4973,19 @@
           "key": "B",
           "text": "fees",
           "partOfSpeech": "n.",
-          "rationaleZh": "fees 是費用，不是支付十元後找回的兩元。"
+          "rationaleZh": "fees 指需繳納的費用；自動販賣機需要可投入的硬幣。"
         },
         {
           "key": "C",
           "text": "credit",
           "partOfSpeech": "n.",
-          "rationaleZh": "credit 是信用或帳戶額度，不是收銀員交還的零錢。"
+          "rationaleZh": "credit 是信用額度；機器只接受實體硬幣。"
         },
         {
           "key": "D",
           "text": "interest",
           "partOfSpeech": "n.",
-          "rationaleZh": "interest 是利息，與八元票價的找零無關。"
+          "rationaleZh": "interest 是利息；購買飲料前要的是可投入機器的零錢。"
         }
       ],
       "correctAnswer": "change",
@@ -4999,20 +4993,20 @@
       "acceptedAnswers": [
         "change"
       ],
-      "translation": "音樂會門票八美元，所以收銀員收到顧客的十美元鈔票後，找給她兩美元。",
-      "explanation": "change在此表示「找回的零錢；找零」。完整句意：音樂會門票八美元，所以收銀員收到顧客的十美元鈔票後，找給她兩美元。",
+      "translation": "自動販賣機只接受硬幣，所以我在購買飲料前向接待人員要些零錢。",
+      "explanation": "accepts only coins 說明需要零錢；change 此處為零錢。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0157-S004-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)",
+        "revision": 2,
+        "changeNote": "PART05 FINAL 追加掃描修訂；保留原固定 ID，待獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:55+08:00"
+        "approvedAt": "2026-12-14T22:46:05+08:00"
       },
       "dependsOn": [
         {

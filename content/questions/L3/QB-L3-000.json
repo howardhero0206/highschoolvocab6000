@@ -264,13 +264,13 @@
       "senseId": "CEEC108-L3-0014-S001",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "Some families cannot _____ to buy new computers, even though their children need them for schoolwork.",
+      "questionText": "We cannot _____ the rent on that apartment because it is twice our monthly income.",
       "options": [
         {
           "key": "A",
-          "text": "refuse",
+          "text": "collect",
           "partOfSpeech": "vt.",
-          "rationaleZh": "refuse表示拒絕；even though指出有需求卻無力購買，而非不肯購買。"
+          "rationaleZh": "collect rent表示收租，題幹的我們是負擔租金的租客。"
         },
         {
           "key": "B",
@@ -281,15 +281,15 @@
         },
         {
           "key": "C",
-          "text": "hesitate",
+          "text": "raise",
           "partOfSpeech": "vt.",
-          "rationaleZh": "hesitate表示猶豫；句中重點是購買能力不足，不是遲疑。"
+          "rationaleZh": "raise rent是提高租金，租客面對的是過高租金而非調高租金。"
         },
         {
           "key": "D",
-          "text": "pretend",
+          "text": "charge",
           "partOfSpeech": "vt.",
-          "rationaleZh": "pretend表示假裝；句中沒有假裝購買的語境。"
+          "rationaleZh": "charge rent是向租客收租，題中是租客付不起租金。"
         }
       ],
       "correctAnswer": "afford",
@@ -297,22 +297,21 @@
       "acceptedAnswers": [
         "afford"
       ],
-      "translation": "有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
-      "explanation": "afford在此表示「負擔得起(金錢或時間)」。完整句意：有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+      "translation": "我們負擔不起那間公寓的租金，因為租金是我們月收入的兩倍。",
+      "explanation": "twice our monthly income指出租金超出經濟能力，符合afford。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L3-0014-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T00:45:21+08:00",
-        "revision": 1,
-        "changeNote": "教師最終核准修訂 (final_approved_patch.json)：補寫誘答解析；題幹、正解、翻譯及 dependsOn 不變",
+        "revision": 2,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T03:04:56+08:00"
+        "approvedAt": "2026-12-14T22:46:16+08:00"
       },
-      "exampleId": "CEEC108-L3-0014-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L3-0014-S001",
@@ -328,11 +327,6 @@
           "id": "CEEC108-L3-0014",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L3-0014-S001-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },

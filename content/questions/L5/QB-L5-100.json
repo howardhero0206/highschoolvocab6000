@@ -1,0 +1,721 @@
+{
+  "format": "vocab6000-lab/question-bank",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "batchId": "QB-L5-100",
+  "datasetId": "ceec108-vocabulary6000",
+  "contentBatchIds": [
+    "B-L5-000-R01"
+  ],
+  "level": 5,
+  "createdBy": "ChatGPT",
+  "createdAt": "2026-12-14T20:25:00+08:00",
+  "notes": [
+    "Phase 4 Final Quality Remediation PART04 cumulative; draft only; baseline 8004a65.",
+    "Phase 4 Final Quality Remediation：Claude 獨立逐題複核完成 (基準 main 8004a65)；正式匯入前狀態 ai-reviewed。"
+  ],
+  "questions": [
+    {
+      "questionId": "Q-CEEC108-L5-0007-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0007",
+      "formId": "CEEC108-L5-0007-F01",
+      "senseId": "CEEC108-L5-0007-S002",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "Several officials were dismissed after investigators discovered that they had abused their authority for personal financial gain.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0007-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "調查員發現數名官員為個人經濟利益濫用權力後，這些官員遭到免職。",
+      "explanation": "authority及personal financial gain指出不當使用權力。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0007",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "濫用；不當使用",
+      "acceptedAnswers": [
+        "濫用；不當使用"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "abused",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "依法行使",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "為私利行使權力並遭免職，不是合法執行。"
+        },
+        {
+          "key": "B",
+          "text": "遭到剝奪",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "官員擁有權力並不當使用，非被剝奪。"
+        },
+        {
+          "key": "C",
+          "text": "濫用；不當使用",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0007-S002",
+          "formId": "CEEC108-L5-0007-F01"
+        },
+        {
+          "key": "D",
+          "text": "公開質疑",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "調查員質疑官員，但abused描述官員的行為。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0007",
+      "formId": "CEEC108-L5-0007-F01",
+      "senseId": "CEEC108-L5-0007-S003",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "The counselor helped children who had experienced verbal abuse at home rebuild their confidence and develop trusting relationships with adults.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L5-0007-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "輔導員協助曾在家遭受言語虐待的孩子重建信心，並與成年人建立信任關係。",
+      "explanation": "verbal與重建信心指出辱罵或虐待。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0007",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-S003",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "虐待；辱罵",
+      "acceptedAnswers": [
+        "虐待；辱罵"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "abuse",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "資源濫用",
+          "partOfSpeech": "n.",
+          "rationaleZh": "verbal abuse涉及言語傷害，而非物資使用。"
+        },
+        {
+          "key": "B",
+          "text": "虐待；辱罵",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L5-0007-S003",
+          "formId": "CEEC108-L5-0007-F01"
+        },
+        {
+          "key": "C",
+          "text": "家庭規範",
+          "partOfSpeech": "n.",
+          "rationaleZh": "題幹指傷害性的對待，不是一般規範。"
+        },
+        {
+          "key": "D",
+          "text": "善意勸告",
+          "partOfSpeech": "n.",
+          "rationaleZh": "需要重建信心的背景不是善意勸告。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0007-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0007",
+      "formId": "CEEC108-L5-0007-F01",
+      "senseId": "CEEC108-L5-0007-S004",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "The manager apologized after a recording revealed that he had repeatedly abused employees by calling them insulting names during staff meetings.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0007-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "錄音揭露經理在員工會議中反覆以侮辱性稱呼辱罵員工後，他作出道歉。",
+      "explanation": "calling them insulting names明示辱罵員工。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0007",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0007-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "虐待；辱罵",
+      "acceptedAnswers": [
+        "虐待；辱罵"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "abused",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "過度使用設備",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "受詞employees是人，不是設備。"
+        },
+        {
+          "key": "B",
+          "text": "批評工作成果",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "辱罵涉及人身攻擊，不只是批評工作成果。"
+        },
+        {
+          "key": "C",
+          "text": "鼓勵進步",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "insulting及apologized與鼓勵相反。"
+        },
+        {
+          "key": "D",
+          "text": "虐待；辱罵",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0007-S004",
+          "formId": "CEEC108-L5-0007-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0014",
+      "formId": "CEEC108-L5-0014-F02",
+      "senseId": "CEEC108-L5-0014-S002",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "In the opening pages of her biography, the writer included an acknowledgement thanking the archivists who helped her locate rare documents.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L5-0014-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "作者在傳記開頭數頁加入謝詞，感謝協助她找到珍貴文件的檔案管理員。",
+      "explanation": "thanking明示公開致謝。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0014",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "致謝；謝詞",
+      "acceptedAnswers": [
+        "致謝；謝詞"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "acknowledgement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "承認錯誤",
+          "partOfSpeech": "n.",
+          "rationaleZh": "作者未承認錯誤。"
+        },
+        {
+          "key": "B",
+          "text": "確認收到文件",
+          "partOfSpeech": "n.",
+          "rationaleZh": "謝詞不是收件確認。"
+        },
+        {
+          "key": "C",
+          "text": "研究摘要",
+          "partOfSpeech": "n.",
+          "rationaleZh": "沒有摘要傳記的主要內容。"
+        },
+        {
+          "key": "D",
+          "text": "致謝；謝詞",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L5-0014-S002",
+          "formId": "CEEC108-L5-0014-F02"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S004-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0014",
+      "formId": "CEEC108-L5-0014-F01",
+      "senseId": "CEEC108-L5-0014-S004",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "At the awards ceremony, the director took time to acknowledge the volunteers whose unpaid efforts had made the entire festival possible.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0014-S004-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "在頒獎典禮上，主任特別感謝付出無償努力、使整個節慶得以舉辦的志工。",
+      "explanation": "unpaid efforts及典禮語境指出肯定貢獻。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0014",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-S004",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "公開感謝；肯定貢獻",
+      "acceptedAnswers": [
+        "公開感謝；肯定貢獻"
+      ],
+      "correctOptionKey": "D",
+      "highlight": {
+        "text": "acknowledge",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "承認指控",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "志工沒有對主任提出指控。"
+        },
+        {
+          "key": "B",
+          "text": "確認收到通知",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "不是確認收件，而是公開表揚。"
+        },
+        {
+          "key": "C",
+          "text": "否認責任",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "主任承認志工貢獻，並非推卸責任。"
+        },
+        {
+          "key": "D",
+          "text": "公開感謝；肯定貢獻",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0014-S004",
+          "formId": "CEEC108-L5-0014-F01"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0014-S005-RS01",
+      "questionType": "rare-sense",
+      "entryId": "CEEC108-L5-0014",
+      "formId": "CEEC108-L5-0014-F02",
+      "senseId": "CEEC108-L5-0014-S005",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "After submitting the manuscript, I received an automatic acknowledgement confirming that the journal's editorial office had successfully received all the files.",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L5-0014-S005-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核修訂 (B)：詳解引用的 confirming receipt 不在題幹中，改為引用題幹實際字句。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "投稿後，我收到自動確認通知，證實期刊編輯部已成功收到所有檔案。",
+      "explanation": "automatic及confirming that…had successfully received all the files說明這是收件確認通知。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0014",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-F02",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0014-S005",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "承認；確認收到",
+      "acceptedAnswers": [
+        "承認；確認收到"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "acknowledgement",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "公開謝詞",
+          "partOfSpeech": "n.",
+          "rationaleZh": "通知並未感謝協助者。"
+        },
+        {
+          "key": "B",
+          "text": "正式錄取通知",
+          "partOfSpeech": "n.",
+          "rationaleZh": "確認收到不代表稿件錄取。"
+        },
+        {
+          "key": "C",
+          "text": "承認；確認收到",
+          "partOfSpeech": "n.",
+          "senseId": "CEEC108-L5-0014-S005",
+          "formId": "CEEC108-L5-0014-F02"
+        },
+        {
+          "key": "D",
+          "text": "稿件審查意見",
+          "partOfSpeech": "n.",
+          "rationaleZh": "通知沒有評估稿件品質。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0046-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0046",
+      "formId": "CEEC108-L5-0046-F01",
+      "senseId": "CEEC108-L5-0046-S002",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "The children eagerly anticipated the arrival of their cousins, counting the days until they could finally spend the summer holiday together.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0046-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "孩子們熱切期待表親到來，倒數著能一起度過暑假的日子。",
+      "explanation": "eagerly及counting the days明示期待。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0046",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0046-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0046-S002",
+          "revision": 0,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "期待(即將發生的事)",
+      "acceptedAnswers": [
+        "期待(即將發生的事)"
+      ],
+      "correctOptionKey": "B",
+      "highlight": {
+        "text": "anticipated",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "預先阻止",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "孩子們盼望到來，不是阻止。"
+        },
+        {
+          "key": "B",
+          "text": "期待(即將發生的事)",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0046-S002",
+          "formId": "CEEC108-L5-0046-F01"
+        },
+        {
+          "key": "C",
+          "text": "事後回憶",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "until顯示事情尚未發生。"
+        },
+        {
+          "key": "D",
+          "text": "勉強接受",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "eagerly與勉強接受相反。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0086-S002-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0086",
+      "formId": "CEEC108-L5-0086-F01",
+      "senseId": "CEEC108-L5-0086-S002",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "Including only enthusiastic customers in the survey could bias its findings, making the company's products seem more popular than they actually are.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0086-S002-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "問卷若只納入熱情顧客，可能使結果偏向正面，讓公司產品看起來比實際更受歡迎。",
+      "explanation": "only enthusiastic及more popular than actual指出結果偏差。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0086",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0086-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0086-S002",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "使產生偏見；使結果偏向",
+      "acceptedAnswers": [
+        "使產生偏見；使結果偏向"
+      ],
+      "correctOptionKey": "C",
+      "highlight": {
+        "text": "bias",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "驗證結果",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "選擇性樣本不驗證結果。"
+        },
+        {
+          "key": "B",
+          "text": "擴大樣本",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "排除其他顧客不是擴大樣本範圍。"
+        },
+        {
+          "key": "C",
+          "text": "使產生偏見；使結果偏向",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0086-S002",
+          "formId": "CEEC108-L5-0086-F01"
+        },
+        {
+          "key": "D",
+          "text": "消除誤差",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "偏向正面反而引入誤差。"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0608-S003-PY01",
+      "questionType": "polysemy",
+      "entryId": "CEEC108-L5-0608",
+      "formId": "CEEC108-L5-0608-F01",
+      "senseId": "CEEC108-L5-0608-S003",
+      "officialLevel": 5,
+      "cefr": "B2",
+      "questionText": "The inventor intends to patent her new filtering device before sharing its technical design with manufacturers interested in producing it on a larger scale.",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L5-0608-S003-SUP-COV",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "changeNote": "Phase 4 結案增補 (ChatGPT 撰寫)；Claude 獨立複核通過。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T22:46:56+08:00"
+      },
+      "translation": "發明人打算在與有意擴大生產的製造商分享新過濾裝置技術設計前，先取得該裝置專利。",
+      "explanation": "inventor及before sharing technical design指出取得發明專利。",
+      "dependsOn": [
+        {
+          "id": "CEEC108-L5-0608",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0608-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L5-0608-S003",
+          "revision": 1,
+          "role": "answer"
+        }
+      ],
+      "correctAnswer": "取得……的專利",
+      "acceptedAnswers": [
+        "取得……的專利"
+      ],
+      "correctOptionKey": "A",
+      "highlight": {
+        "text": "patent",
+        "occurrence": 1
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": "取得……的專利",
+          "partOfSpeech": "vt.",
+          "senseId": "CEEC108-L5-0608-S003",
+          "formId": "CEEC108-L5-0608-F01"
+        },
+        {
+          "key": "B",
+          "text": "公開販售",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "尚在分享技術前階段，非公開販售。"
+        },
+        {
+          "key": "C",
+          "text": "撤銷授權",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "未有授權撤銷。"
+        },
+        {
+          "key": "D",
+          "text": "租借設備",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "保護發明權利不同於租用設備。"
+        }
+      ]
+    }
+  ]
+}

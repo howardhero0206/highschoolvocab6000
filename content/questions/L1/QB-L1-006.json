@@ -681,52 +681,52 @@
       "senseId": "CEEC108-L1-0517-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "We need flour and eggs to _____ a cake.",
+      "questionText": "We can _____ a paper boat by folding this sheet of paper.",
       "options": [
         {
+          "key": "A",
           "text": "make",
           "partOfSpeech": "vt.",
           "senseId": "CEEC108-L1-0517-S001",
-          "formId": "CEEC108-L1-0517-F01",
-          "key": "A"
+          "formId": "CEEC108-L1-0517-F01"
         },
         {
+          "key": "B",
           "text": "buy",
-          "rationaleZh": "買現成的蛋糕不必自己準備麵粉和雞蛋。",
           "partOfSpeech": "vt.",
-          "key": "B"
+          "rationaleZh": "摺紙是製作，不是購買。"
         },
         {
-          "text": "cut",
-          "rationaleZh": "切蛋糕要用刀；麵粉和雞蛋是做蛋糕的材料，不是切蛋糕的工具。",
+          "key": "C",
+          "text": "find",
           "partOfSpeech": "vt.",
-          "key": "C"
+          "rationaleZh": "題幹說明如何摺成紙船，而非如何找到。"
         },
         {
-          "text": "eat",
-          "rationaleZh": "麵粉和雞蛋是做蛋糕的材料，吃蛋糕不需要先準備這些。",
+          "key": "D",
+          "text": "sell",
           "partOfSpeech": "vt.",
-          "key": "D"
+          "rationaleZh": "摺紙不涉及出售物品。"
         }
       ],
       "correctAnswer": "make",
       "acceptedAnswers": [
         "make"
       ],
-      "translation": "我們需要麵粉和雞蛋來做蛋糕。",
-      "explanation": "flour和eggs是製作蛋糕的材料，make a cake為製作蛋糕。",
+      "translation": "我們可以把這張紙摺成一艘紙船。",
+      "explanation": "by folding this sheet說明親手製作，符合make。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0517-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 wash/read/close 只看 a cake 就能刪去，不需讀懂 flour and eggs；改為能與 cake 搭配、但與「需要麵粉和雞蛋」矛盾的 buy/cut/eat。",
+        "revision": 2,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "A",
       "dependsOn": [
@@ -1645,7 +1645,7 @@
       "senseId": "CEEC108-L1-0585-S001",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The sudden _____ from the construction site was so loud that students in the nearby classrooms could hardly hear their teachers speak.",
+      "questionText": "The baby finally fell asleep, but the sudden _____ of a metal tray hitting the floor woke her and made her start crying.",
       "options": [
         {
           "text": "noise",
@@ -1655,42 +1655,42 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "heat",
-          "rationaleZh": "熱度不能直接用loud形容。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "heat是熱，托盤掉落造成聲響而非熱度。"
         },
         {
+          "key": "C",
           "text": "dust",
-          "rationaleZh": "灰塵會影響空氣品質，但沒有音量。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "dust是灰塵，題中吵醒寶寶的是撞擊聲。"
         },
         {
+          "key": "D",
           "text": "light",
-          "rationaleZh": "光線不能用loud形容，也不會讓學生聽不見老師說話。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "light是光線，金屬托盤落地沒有發光線索。"
         }
       ],
       "correctAnswer": "noise",
       "acceptedAnswers": [
         "noise"
       ],
-      "translation": "工地突然傳來的噪音太大，附近教室的學生幾乎聽不見老師說話。",
-      "explanation": "so loud及hear說明是聲音造成干擾。",
+      "translation": "寶寶終於睡著，但金屬托盤掉到地板的突然聲響吵醒她，讓她哭了起來。",
+      "explanation": "metal tray hitting the floor是突發聲響。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0585-S001-GM-R6",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 D 解析語意不通 (「不能以聽不見教師解釋」)，改寫；技術修正：dedupeGroup 字尾的測試用標記改為 GM-R6 (正式資料不得含測試標記字樣，見 tests/unit/test_tools.py)。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "A",
       "dependsOn": [
@@ -3587,19 +3587,19 @@
       "senseId": "CEEC108-L1-0544-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "Hurry up, or we will _____ the last train home.",
+      "questionText": "If we leave after eight, we will _____ the start of the movie.",
       "options": [
         {
+          "key": "A",
           "text": "drive",
-          "rationaleZh": "drive a train指駕駛火車，we是要搭車的旅客。",
           "partOfSpeech": "vt.",
-          "key": "A"
+          "rationaleZh": "drive是駕駛，不能駕駛電影開頭。"
         },
         {
+          "key": "B",
           "text": "catch",
-          "rationaleZh": "catch a train表示趕上車，與or引出的不良結果相反。",
           "partOfSpeech": "vt.",
-          "key": "B"
+          "rationaleZh": "catch是趕上，遲出門會錯過而非趕上。"
         },
         {
           "text": "miss",
@@ -3609,29 +3609,30 @@
           "key": "C"
         },
         {
+          "key": "D",
           "text": "repair",
-          "rationaleZh": "repair表示修理，趕時間與修理末班車無關。",
           "partOfSpeech": "vt.",
-          "key": "D"
+          "rationaleZh": "repair是修理，電影開頭不是需要修理的物件。"
         }
       ],
       "correctAnswer": "miss",
       "acceptedAnswers": [
         "miss"
       ],
-      "translation": "快點，否則我們會錯過回家的末班車。",
-      "explanation": "hurry up和last train暗示時間不足可能未搭上車。",
+      "translation": "如果八點以後才出門，我們就會錯過電影開頭。",
+      "explanation": "leave after eight指出趕不上電影開頭。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0544-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "C",
       "dependsOn": [
@@ -3846,7 +3847,7 @@
       "senseId": "CEEC108-L1-0566-S001",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The _____ displays ancient tools and pottery behind glass, allowing visitors to learn how people lived hundreds of years before their own time.",
+      "questionText": "The history _____ lent its collection of Roman coins to another institution for a special exhibition that will open next spring.",
       "options": [
         {
           "text": "museum",
@@ -3856,42 +3857,42 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "factory",
-          "rationaleZh": "工廠的主要功能是生產，而非為訪客展示古代文物。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "factory製造產品，歷史錢幣館藏與借展屬博物館業務。"
         },
         {
+          "key": "C",
           "text": "stadium",
-          "rationaleZh": "體育場主要容納體育活動與觀眾，不以陳列古代陶器為主要功能。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "stadium是運動場，並非保存歷史文物的機構。"
         },
         {
+          "key": "D",
           "text": "theater",
-          "rationaleZh": "劇院主要供表演或放映，非玻璃櫃中的歷史文物展示。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "theater是劇場，主要提供表演而非典藏歷史錢幣。"
         }
       ],
       "correctAnswer": "museum",
       "acceptedAnswers": [
         "museum"
       ],
-      "translation": "博物館將古代工具和陶器陳列在玻璃後方，讓訪客了解數百年前人們的生活方式。",
-      "explanation": "ancient tools、pottery及visitors指出保存展示歷史文物的場所。",
+      "translation": "歷史博物館將羅馬錢幣館藏借給另一個機構，供明年春天開幕的特展展出。",
+      "explanation": "collection of Roman coins及exhibition指出博物館館藏。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0566-S001-GM-R6",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 技術修正：dedupeGroup 字尾的測試用標記改為 GM-R6 (正式資料不得含測試標記字樣，見 tests/unit/test_tools.py)。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "A",
       "dependsOn": [
@@ -5844,7 +5845,7 @@
       "senseId": "CEEC108-L1-0535-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "The principal called a _____ so all the teachers could discuss the school trip.",
+      "questionText": "Our team has a _____ every Monday to plan the week's work.",
       "options": [
         {
           "text": "meeting",
@@ -5854,41 +5855,42 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "station",
-          "rationaleZh": "車站是交通場所，未能表達這個討論活動。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "station是車站或站點，不是討論工作的活動。"
         },
         {
+          "key": "C",
           "text": "concert",
-          "rationaleZh": "音樂會以聆聽演出為主，並非討論行程的集會。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "concert是音樂會，工作規劃不是表演音樂。"
         },
         {
+          "key": "D",
           "text": "picnic",
-          "rationaleZh": "野餐主要是戶外用餐，與正式討論計畫的活動不同。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "picnic是野餐，題中是固定工作討論。"
         }
       ],
       "correctAnswer": "meeting",
       "acceptedAnswers": [
         "meeting"
       ],
-      "translation": "校長召開會議，讓所有老師討論校外教學計畫。",
-      "explanation": "老師聚在一起討論共同計畫，符合meeting。",
+      "translation": "我們團隊每週一開會安排一週的工作。",
+      "explanation": "plan the week's work指出工作討論會議。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0535-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "A",
       "dependsOn": [
@@ -6907,52 +6909,52 @@
       "senseId": "CEEC108-L1-0556-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "After a long climb, we finally reached the top of the _____ and looked down at the valley.",
+      "questionText": "The _____ behind our village is covered in snow from its peak down to the forest.",
       "options": [
         {
+          "key": "A",
           "text": "river",
-          "rationaleZh": "河流沒有可以爬上去的頂端，不能說reached the top of the river再俯瞰山谷。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "river是河流，沒有題幹所描述的山頂。"
         },
         {
+          "key": "B",
           "text": "beach",
-          "rationaleZh": "海灘鄰水，不是登高俯視山谷的地形。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "beach是海灘，無從高峰延伸至森林的地形。"
         },
         {
+          "key": "C",
           "text": "mountain",
           "partOfSpeech": "n.",
           "senseId": "CEEC108-L1-0556-S001",
-          "formId": "CEEC108-L1-0556-F01",
-          "key": "C"
+          "formId": "CEEC108-L1-0556-F01"
         },
         {
+          "key": "D",
           "text": "lake",
-          "rationaleZh": "湖泊是水域，沒有可攀登的山頂。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "lake是湖泊，沒有題幹所指高峰及山坡。"
         }
       ],
       "correctAnswer": "mountain",
       "acceptedAnswers": [
         "mountain"
       ],
-      "translation": "長途攀登後，我們終於登上山頂，俯瞰山谷。",
-      "explanation": "climb、top及valley描寫山地高差。",
+      "translation": "村莊後方的山從山頂到森林都覆蓋著雪。",
+      "explanation": "peak down to the forest表示高聳地形，符合mountain。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0556-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 A 解析用「通常不以」排除，改為具體理由。",
+        "revision": 2,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:08+08:00"
       },
       "correctOptionKey": "C",
       "dependsOn": [

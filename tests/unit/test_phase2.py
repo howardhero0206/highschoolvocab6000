@@ -20,6 +20,9 @@ RECORD = ROOT / 'content' / 'review' / 'phase2-pilot' / 'teacher_authorization_r
 # Pilot 定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
 LATER_DEP_ARGS = [a for p in [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json'] if p.exists()
                   for a in ('--later-depends-on-updates', str(p))]
+# Pilot 定稿後才發生的整題修訂紀錄 (Howard 核准；依時間先後)，接在授權修訂鏈最後
+LATER_QREV_ARGS = [a for p in [ROOT / 'content' / 'review' / 'phase4-final-remediation' / 'pilot_question_revision_record.json'] if p.exists()
+                   for a in ('--question-revisions', str(p))]
 
 
 def active_docs(content=ROOT / 'content', pilot=True):
@@ -110,7 +113,7 @@ class PilotContentTests(unittest.TestCase):
     def test_authorization_record(self):
         # Phase 2.1：題庫依修訂提案修改 40 題後，雜湊改由修訂提案核對 (原始雜湊＋replacement 完全一致)
         r = run(sys.executable, 'tools/verify_authorization.py', str(RECORD), '--question-patch', str(PATCH), '--content-revisions', str(CREV), '--rationale-revisions', str(CREV.parent / 'rationale_revision_record.json'),
-                '--question-revisions', str(CREV.parent / 'question_revision_record.json'), '--question-revisions', str(CREV.parent / 'final_patch_record.json'),
+                '--question-revisions', str(CREV.parent / 'question_revision_record.json'), '--question-revisions', str(CREV.parent / 'final_patch_record.json'), *LATER_QREV_ARGS,
             '--approval-record', str(CREV.parent / 'teacher_final_approval_record.json'), *LATER_DEP_ARGS)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('字義 321', r.stdout)

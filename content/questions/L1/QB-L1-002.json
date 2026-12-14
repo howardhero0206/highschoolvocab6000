@@ -365,47 +365,51 @@
       "senseId": "CEEC108-L1-0116-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "We bought a loaf of fresh _____ from the bakery on our way home.",
+      "questionText": "Dad toasted two slices of _____ and spread butter on them for breakfast.",
       "options": [
         {
           "key": "A",
           "text": "furniture",
-          "rationaleZh": "furniture 是家具，不能用 a loaf of 計量，也不是麵包店的烘焙食品。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "furniture是家具，不能烤成早餐。"
         },
         {
           "key": "B",
           "text": "bread",
           "senseId": "CEEC108-L1-0116-S001",
-          "formId": "CEEC108-L1-0116-F01"
+          "formId": "CEEC108-L1-0116-F01",
+          "partOfSpeech": "n."
         },
         {
           "key": "C",
           "text": "paper",
-          "rationaleZh": "paper 通常以 sheet 或 ream 計量，不是 bakery 出售的麵包。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "paper是紙，不是抹奶油食用的早餐。"
         },
         {
           "key": "D",
           "text": "soap",
-          "rationaleZh": "soap 通常以 bar 計量；a loaf of 與 bakery 指麵包。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "soap是肥皂，用於清潔而非食用。"
         }
       ],
       "correctAnswer": "bread",
       "acceptedAnswers": [
         "bread"
       ],
-      "translation": "我們回家途中在麵包店買了一條新鮮麵包。",
+      "translation": "爸爸烤了兩片麵包，抹上奶油當早餐。",
       "dedupeGroup": "DG-CEEC108-L1-0116-S001-CTX",
       "source": "revised",
       "partOfSpeech": "n.",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。 (另補正解選項詞性)",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；同步修訂題幹及必要選項，保留正解位置。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:22+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -419,7 +423,7 @@
           "role": "answer"
         }
       ],
-      "explanation": "a loaf of 與 bakery 明確指一條麵包，故選 bread。",
+      "explanation": "toasted、slices與早餐的奶油指出麵包。",
       "correctOptionKey": "B"
     },
     {
@@ -4598,47 +4602,51 @@
       "senseId": "CEEC108-L1-0144-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "Be _____ with the glass because it can break easily.",
+      "questionText": "You must be _____ not to touch the wet ink on your drawing.",
       "options": [
         {
           "key": "A",
           "text": "rough",
-          "rationaleZh": "rough 指粗魯或用力過猛，容易使易碎玻璃破裂。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "rough表示粗魯或粗糙，粗手粗腳會弄髒墨水。"
         },
         {
           "key": "B",
           "text": "careful",
           "senseId": "CEEC108-L1-0144-S001",
-          "formId": "CEEC108-L1-0144-F01"
+          "formId": "CEEC108-L1-0144-F01",
+          "partOfSpeech": "adj."
         },
         {
           "key": "C",
           "text": "noisy",
-          "rationaleZh": "noisy 描述聲音大，與小心拿玻璃的要求無關。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "noisy表示吵鬧，題中需注意的是手部動作而非音量。"
         },
         {
           "key": "D",
           "text": "sleepy",
-          "rationaleZh": "sleepy 指想睡，無法表達謹慎處理易碎物。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "sleepy表示想睡，避免碰到墨水需要小心。"
         }
       ],
       "correctAnswer": "careful",
       "acceptedAnswers": [
         "careful"
       ],
-      "translation": "小心拿玻璃杯，因為它很容易破。",
+      "translation": "你必須小心，別碰到畫上尚未乾的墨水。",
       "dedupeGroup": "DG-CEEC108-L1-0144-S001-CTX",
       "source": "revised",
       "partOfSpeech": "adj.",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。 (另補正解選項詞性)",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；保留已複核題目及正解。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:22+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -4652,8 +4660,7 @@
           "role": "answer"
         }
       ],
-      "exampleId": "CEEC108-L1-0144-S001-EX01",
-      "explanation": "本句「小心拿玻璃杯，因為它很容易破。」的語境需要 adj.「小心的；仔細的」，因此選 careful。",
+      "explanation": "not to touch the wet ink指出需小心避免弄髒畫。",
       "correctOptionKey": "B"
     },
     {
@@ -9139,47 +9146,51 @@
       "senseId": "CEEC108-L1-0176-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "She put her wet _____ outside to dry in the sun.",
+      "questionText": "Pack enough _____ for the trip, including three shirts and two pairs of pants.",
       "options": [
         {
           "key": "A",
           "text": "candles",
-          "rationaleZh": "candles 不以曬乾濕衣物的方式使用。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "candles是蠟燭，襯衫和褲子不是照明用品。"
         },
         {
           "key": "B",
           "text": "clocks",
-          "rationaleZh": "clocks 是時鐘，不是可晾曬的衣物。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "clocks是時鐘，列出的物品不是計時器。"
         },
         {
           "key": "C",
           "text": "clothes",
           "senseId": "CEEC108-L1-0176-S001",
-          "formId": "CEEC108-L1-0176-F01"
+          "formId": "CEEC108-L1-0176-F01",
+          "partOfSpeech": "n."
         },
         {
           "key": "D",
           "text": "coins",
-          "rationaleZh": "coins 是硬幣，並非日常晾衣的對象。"
+          "partOfSpeech": "n.",
+          "rationaleZh": "coins是硬幣，衣褲不屬於貨幣。"
         }
       ],
       "correctAnswer": "clothes",
       "acceptedAnswers": [
         "clothes"
       ],
-      "translation": "她把濕衣服放在外面曬乾。",
+      "translation": "為旅程準備足夠衣物，包括三件襯衫和兩條褲子。",
       "dedupeGroup": "DG-CEEC108-L1-0176-S001-CTX",
       "source": "revised",
       "partOfSpeech": "n.",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。 (另補正解選項詞性)",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；保留已複核題目及正解。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:22+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -9193,8 +9204,7 @@
           "role": "answer"
         }
       ],
-      "exampleId": "CEEC108-L1-0176-S001-EX01",
-      "explanation": "本句「她把濕衣服放在外面曬乾。」的語境需要 n.「衣服(複數)」，因此選 clothes。",
+      "explanation": "shirts及pants都是衣物。",
       "correctOptionKey": "C"
     },
     {
@@ -15720,17 +15730,17 @@
       "senseId": "CEEC108-L1-0140-S003",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "The school has a cap of twenty students per class.",
+      "questionText": "The cooking workshop has a cap of twelve participants.",
       "options": [
         {
           "key": "A",
           "text": "帽子",
-          "rationaleZh": "twenty students per class 是班級人數限制，非帽子。"
+          "rationaleZh": "twelve participants 是人數限制，不是帽子。"
         },
         {
           "key": "B",
-          "text": "學費",
-          "rationaleZh": "沒有金額，cap 指人數上限而非學費。"
+          "text": "報名費",
+          "rationaleZh": "沒有金額，cap 指人數上限而非報名費。"
         },
         {
           "key": "C",
@@ -15748,7 +15758,7 @@
       "acceptedAnswers": [
         "上限"
       ],
-      "translation": "這所學校每班學生人數上限為二十人。",
+      "translation": "這個烹飪工作坊的人數上限為十二人。",
       "dedupeGroup": "DG-CEEC108-L1-0140-S003-CTX",
       "source": "revised",
       "partOfSpeech": "n.",
@@ -15756,11 +15766,11 @@
         "status": "approved",
         "author": "ChatGPT",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；保留已複核題目及正解。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "revision": 2,
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-LEAK-0139)：殘留組 P4F-LEAK-0139 判定仍有實際風險：同級 L1-0741-S001-CC01 (Our _____ has twenty classrooms…) 的答案 school 及 has、twenty、class 線索都在本題 The school has a cap of twenty students per class；改為烹飪工作坊情境，誘答 A、B 及譯文、詳解同步改寫。",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:22+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -15774,12 +15784,11 @@
           "role": "answer"
         }
       ],
-      "exampleId": "CEEC108-L1-0140-S003-EX01",
       "highlight": {
         "text": "cap",
         "occurrence": 1
       },
-      "explanation": "cap 的常見義為「帽子(有帽舌)」；本句關鍵語境為 twenty students per class，此處表示「上限」。",
+      "explanation": "cap 的常見義為「帽子(有帽舌)」；本句關鍵語境為 twelve participants，此處表示「上限」。",
       "correctOptionKey": "D"
     },
     {

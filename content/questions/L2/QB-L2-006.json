@@ -6208,19 +6208,19 @@
       "senseId": "CEEC108-L2-0535-S001",
       "officialLevel": 2,
       "cefr": "B1",
-      "questionText": "The dictionary explains the _____ of each unfamiliar word in simple language.",
+      "questionText": "The two signs look different, but they have the same _____ and both tell drivers to stop.",
       "options": [
         {
+          "key": "A",
           "text": "color",
-          "rationaleZh": "一般單字的詞義不以顏色說明。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "color是顏色，題幹比較的是標誌傳達的指示。"
         },
         {
+          "key": "B",
           "text": "height",
-          "rationaleZh": "文字可有字體高度，但不是字典所解釋的語意。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "height是高度，不是標誌共同的指令內容。"
         },
         {
           "text": "meaning",
@@ -6230,29 +6230,30 @@
           "key": "C"
         },
         {
+          "key": "D",
           "text": "price",
-          "rationaleZh": "單字不以售價作為字典釋義。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "price是價格，題中未涉及買賣而是道路指令。"
         }
       ],
       "correctAnswer": "meaning",
       "acceptedAnswers": [
         "meaning"
       ],
-      "translation": "字典用簡單語言解釋每個陌生單字的意思。",
-      "explanation": "dictionary explains指出提供的是單字的語意。",
+      "translation": "兩個標誌外觀不同，但意思相同，都指示駕駛停車。",
+      "explanation": "both tell drivers to stop指出相同的意思。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0535-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:14+08:00"
       },
       "correctOptionKey": "C",
       "dependsOn": [
@@ -10492,7 +10493,7 @@
       "senseId": "CEEC108-L2-0601-S001",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "The charitable _____ provides free meals, coordinates volunteers, and raises funds to support families who have recently lost their homes in the region.",
+      "questionText": "The international _____ has offices in more than forty countries and employs hundreds of researchers who work together to protect endangered marine animals.",
       "options": [
         {
           "text": "organization",
@@ -10502,42 +10503,42 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "celebration",
-          "rationaleZh": "慶祝活動並非持續協調志工及募款的機構。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "celebration是慶祝活動，不能作為跨國雇主。"
         },
         {
+          "key": "C",
           "text": "instruction",
-          "rationaleZh": "指示不能作為提供餐食的行動主體。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "instruction是指示或教導，不會在多國設辦公室並雇用人員。"
         },
         {
+          "key": "D",
           "text": "observation",
-          "rationaleZh": "觀察是一項活動，不是提供服務的組織。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "observation是觀察行為，並非聘用研究員的機構。"
         }
       ],
       "correctAnswer": "organization",
       "acceptedAnswers": [
         "organization"
       ],
-      "translation": "這個慈善組織提供免費餐點、協調志工並籌款，支持當地近日失去家園的家庭。",
-      "explanation": "同時提供服務及協調人員的是組織。",
+      "translation": "這個國際組織在四十多個國家設有辦公室，聘用數百名研究人員共同保護瀕危海洋動物。",
+      "explanation": "has offices及employs researchers指出有組織架構的機構。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0601-S001-GM-R6",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 技術修正：dedupeGroup 字尾的測試用標記改為 GM-R6 (正式資料不得含測試標記字樣，見 tests/unit/test_tools.py)。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T12:49:38+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T12:50:53+08:00"
+        "approvedAt": "2026-12-14T22:46:14+08:00"
       },
       "correctOptionKey": "A",
       "dependsOn": [

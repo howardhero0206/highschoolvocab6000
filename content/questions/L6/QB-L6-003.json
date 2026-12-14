@@ -2472,25 +2472,25 @@
       "senseId": "CEEC108-L6-0247-S001",
       "officialLevel": 6,
       "cefr": "B2",
-      "questionText": "The transport company plans to replace vehicles that run on _____ with cleaner alternatives as part of its long-term strategy to reduce emissions.",
+      "questionText": "Most long-distance trucks run on _____, a liquid fuel that is heavier and oilier than the gasoline used in small cars.",
       "options": [
         {
           "key": "A",
           "text": "steam",
-          "rationaleZh": "蒸汽車不是此處典型化石燃料排放車輛",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "steam是蒸氣，並非燃燒的液體燃料。"
         },
         {
           "key": "B",
           "text": "wind",
-          "rationaleZh": "風力是潔淨能源，與更換為較潔淨替代方案不符",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "wind是風，不是卡車加的液體燃料。"
         },
         {
           "key": "C",
           "text": "sunlight",
-          "rationaleZh": "陽光是太陽能來源，非柴油排放車輛燃料",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "sunlight是陽光，不能像液體燃料般儲存並燃燒。"
         },
         {
           "key": "D",
@@ -2505,19 +2505,20 @@
       "acceptedAnswers": [
         "diesel"
       ],
-      "translation": "運輸公司計畫以較潔淨的替代車輛取代柴油車，作為降低排放的長期策略之一。",
-      "explanation": "線索：交通公司更換燃燒柴油的車輛。diesel(n.)在本題表示柴油。",
+      "translation": "大多數長途卡車使用柴油，這種液體燃料比小客車用的汽油更重、更油。",
+      "explanation": "trucks run on及liquid fuel…than gasoline指出柴油。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L6-0247-S001-GM-R3",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿 emergency generator…hospital…power outages 與既有 L4-0439-S002-GM01 (the hospital relied on its own diesel engines for the _____ of electricity) 互相洩答：該題寫出本題答案 diesel，本題 generator 亦提示該題答案 generation；改為卡車燃料情境 (21 字)，誘答 B 解析、譯文及詳解同步。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:44:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:52:34+08:00"
+        "approvedAt": "2026-12-14T22:46:32+08:00"
       },
       "dependsOn": [
         {
@@ -2525,8 +2526,7 @@
           "revision": 0,
           "role": "answer"
         }
-      ],
-      "exampleId": "CEEC108-L6-0247-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L6-0248-S001-GM01",
@@ -3434,19 +3434,19 @@
       "senseId": "CEEC108-L6-0265-S001",
       "officialLevel": 6,
       "cefr": "B2",
-      "questionText": "The school replaced _____ cups at official events with reusable alternatives to reduce waste and encourage students to develop more sustainable daily habits.",
+      "questionText": "The nurse wore _____ gloves designed for a single use while treating the wound and threw them away immediately afterward to prevent infection.",
       "options": [
         {
           "key": "A",
-          "text": "colorful",
-          "rationaleZh": "colorful只描述外觀，換掉彩色杯子不能說明為何能減少垃圾",
-          "partOfSpeech": "adj."
+          "text": "reusable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "reusable表示可重複使用，與designed for a single use矛盾。"
         },
         {
           "key": "B",
-          "text": "refillable",
-          "rationaleZh": "可再填充本身支持減少一次性垃圾",
-          "partOfSpeech": "adj."
+          "text": "waterproof",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "waterproof描述防水性能，不能解釋single use的設計目的。"
         },
         {
           "key": "C",
@@ -3458,8 +3458,8 @@
         {
           "key": "D",
           "text": "permanent",
-          "rationaleZh": "永久性的用品不是要以重複使用替代的耗材",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "permanent表示永久的，與用完立即丟棄矛盾。"
         }
       ],
       "correctAnswer": "disposable",
@@ -3467,20 +3467,20 @@
       "acceptedAnswers": [
         "disposable"
       ],
-      "translation": "學校在正式活動中以可重複使用的杯子取代一次性杯子，以減少垃圾並鼓勵學生養成更永續的日常習慣。",
-      "explanation": "線索：改用可重複使用杯具以減廢。disposable(adj.)在本題表示用完即丟的；一次性的。",
+      "translation": "護理師處理傷口時戴上設計為單次使用的手套，之後立即丟棄以防感染。",
+      "explanation": "designed for a single use與立即丟棄直接指出一次性。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L6-0265-S001-GM-R3",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：三個誘答 durable/refillable/permanent 皆指可重複使用；A 改 colorful。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:44:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:52:34+08:00"
+        "approvedAt": "2026-12-14T22:46:32+08:00"
       },
       "dependsOn": [
         {
@@ -3488,8 +3488,7 @@
           "revision": 0,
           "role": "answer"
         }
-      ],
-      "exampleId": "CEEC108-L6-0265-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L6-0266-S001-GM01",
@@ -6895,19 +6894,19 @@
       "senseId": "CEEC108-L6-0230-S001",
       "officialLevel": 6,
       "cefr": "C1",
-      "questionText": "Regular _____ examinations can help identify problems at an early stage, before they cause persistent pain or require more complicated medical treatment.",
+      "questionText": "The insurance plan covers basic _____ care, including the cleaning of teeth and the repair of small cavities.",
       "options": [
         {
           "key": "A",
           "text": "financial",
-          "rationaleZh": "財務檢查處理金錢，不是疼痛或醫療治療",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "financial是財務方面，牙齒清潔與修補是照護項目。"
         },
         {
           "key": "B",
           "text": "geological",
-          "rationaleZh": "地質勘查研究岩層，不是個人健康",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "geological是地質方面，牙齒不是地質研究對象。"
         },
         {
           "key": "C",
@@ -6919,8 +6918,8 @@
         {
           "key": "D",
           "text": "linguistic",
-          "rationaleZh": "語言評量不以發現牙齒疼痛為目的",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "linguistic是語言方面，題中是牙齒治療。"
         }
       ],
       "correctAnswer": "dental",
@@ -6928,19 +6927,20 @@
       "acceptedAnswers": [
         "dental"
       ],
-      "translation": "定期牙科檢查有助於及早發現問題，避免問題造成持續疼痛或需要更複雜的醫療處置。",
-      "explanation": "線索：定期牙齒檢查能及早發現需治療問題。dental(adj.)在本題表示牙齒的；牙科的。",
+      "translation": "這項保險涵蓋基本牙科照護，包括洗牙與修補小蛀洞。",
+      "explanation": "cleaning of teeth及cavities明確指牙科。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L6-0230-S001-CC-R3",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:44:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:52:34+08:00"
+        "approvedAt": "2026-12-14T22:46:32+08:00"
       },
       "dependsOn": [
         {
@@ -6948,8 +6948,7 @@
           "revision": 0,
           "role": "answer"
         }
-      ],
-      "exampleId": "CEEC108-L6-0230-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L6-0220-S001-PY01",
