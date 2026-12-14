@@ -1,0 +1,33 @@
+{
+ "format": "vocab6000-lab/teacher-authorization-record",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "purpose": "Separate teacher authorization record; not an importable content batch.",
+ "teacherAuthorization": {
+  "teacher": "Howard Chang",
+  "date": "2026-12-14",
+  "decidedAt": "2026-12-14T17:00:48+08:00",
+  "explicitUserMessage": "2026-12-14 15:34 決策卡「決定 stumble upon「偶然發現」要怎麼處理？」選「新增「偶然發現」字義」；15:43 訊息「請依交接檔複核stumble單詞條修訂稿，合入現行完整的B-L5-009批次後執行正式驗證及沙盒匯入預演，再送我核准。教材核准後，請同步更新交接檔所列3題的dependsOn」；17:00 回覆 Claude「已準備好正式匯入，只等妳兩件事：stumble 教材的決策卡，以及 1,231 題要不要匯入」：「匯入」。Claude 將此回覆理解為同時核准教材修訂，並以文字結案「核准 stumble 教材修訂 B-L5-009-R01 嗎？」決策卡 (選項「核准教材修訂」)。",
+  "scope": "B-L5-009-R01：CEEC108-L5-0858 stumble S001 revision 2、新增 S003、S001-C02 停用；其餘 99 詞條與 B-L5-009 相同。不授權 Derived。",
+  "entryCount": 100,
+  "senseCount": 159,
+  "newSenses": 1,
+  "retiredCollocations": [
+   "CEEC108-L5-0858-S001-C02"
+  ],
+  "derivedRulesAuthorized": 0,
+  "importId": "IMP-20261214-170255",
+  "version": "0.15.4"
+ },
+ "batches": [
+  {
+   "batchId": "B-L5-009-R01",
+   "supersedes": [
+    "B-L5-009"
+   ],
+   "file": "B-L5-009-R01.json",
+   "level": 5,
+   "stagedSha256": "50f2c6e6975d5b54989c091d88a7322b1e7f83ea67659760b65ab94816bea6f0"
+  }
+ ]
+}

@@ -14,7 +14,7 @@
   "B-L5-006",
   "B-L5-007",
   "B-L5-008",
-  "B-L5-009",
+  "B-L5-009-R01",
   "B-L5-010",
   "B-L6-000-R01",
   "B-L6-001",
@@ -30,7 +30,7 @@
  ],
  "level": 6,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T12:57:17+08:00",
+ "createdAt": "2026-12-14T17:03:06+08:00",
  "notes": [
   "Derived 候選題：listening (R-listening 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -641,35 +641,35 @@
    "options": [
     {
      "key": "A",
-     "text": "曬黑；變成棕褐色",
-     "senseId": "CEEC108-L6-0906-S003",
-     "formId": "CEEC108-L6-0906-F01"
+     "text": "強化；築防禦工事",
+     "senseId": "CEEC108-L6-0360-S001",
+     "formId": "CEEC108-L6-0360-F01"
     },
     {
      "key": "B",
+     "text": "遮蔽；使難以理解",
+     "senseId": "CEEC108-L5-0577-S002",
+     "formId": "CEEC108-L5-0577-F01"
+    },
+    {
+     "key": "C",
      "text": "怨恨；對…感到憤恨",
      "senseId": "CEEC108-L6-0757-S001",
      "formId": "CEEC108-L6-0757-F01"
     },
     {
-     "key": "C",
-     "text": "使恢復活力；復興",
-     "senseId": "CEEC108-L6-0768-S001",
-     "formId": "CEEC108-L6-0768-F01"
-    },
-    {
      "key": "D",
-     "text": "遮蔽；使難以理解",
-     "senseId": "CEEC108-L5-0577-S002",
-     "formId": "CEEC108-L5-0577-F01"
+     "text": "使不舒服；使不安",
+     "senseId": "CEEC108-L6-0259-S002",
+     "formId": "CEEC108-L6-0259-F01"
     }
    ],
    "correctAnswer": "怨恨；對…感到憤恨",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "怨恨；對…感到憤恨"
    ],
-   "explanation": "播放的字是 resent(vt.)，意思是「怨恨；對…感到憤恨」。其他選項依序是 obscure(vt.)、revive(vt.)、tan(vi.) 的字義。",
+   "explanation": "播放的字是 resent(vt.)，意思是「怨恨；對…感到憤恨」。其他選項依序是 obscure(vt.)、fortify(vt.)、discomfort(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0757-S001-LISTEN",
    "source": "derived",
@@ -707,22 +707,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0768-S001",
+     "id": "CEEC108-L6-0360-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0768-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0906-S003",
+     "id": "CEEC108-L6-0360-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0906-F01",
+     "id": "CEEC108-L6-0259-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0259-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -839,35 +839,35 @@
    "options": [
     {
      "key": "A",
-     "text": "使破碎；分裂",
-     "senseId": "CEEC108-L5-0396-S002",
-     "formId": "CEEC108-L5-0396-F01"
-    },
-    {
-     "key": "B",
      "text": "使減到最低",
      "senseId": "CEEC108-L5-0541-S001",
      "formId": "CEEC108-L5-0541-F01"
     },
     {
+     "key": "B",
+     "text": "使陷入危險(少見)",
+     "senseId": "CEEC108-L6-0657-S002",
+     "formId": "CEEC108-L6-0657-F01"
+    },
+    {
      "key": "C",
-     "text": "居住；存在於",
-     "senseId": "CEEC108-L6-0758-S001",
-     "formId": "CEEC108-L6-0758-F01"
+     "text": "固定；使扎根",
+     "senseId": "CEEC108-L6-0043-S003",
+     "formId": "CEEC108-L6-0043-F01"
     },
     {
      "key": "D",
-     "text": "使極度害怕",
-     "senseId": "CEEC108-L5-0891-S001",
-     "formId": "CEEC108-L5-0891-F01"
+     "text": "居住；存在於",
+     "senseId": "CEEC108-L6-0758-S001",
+     "formId": "CEEC108-L6-0758-F01"
     }
    ],
    "correctAnswer": "居住；存在於",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "居住；存在於"
    ],
-   "explanation": "播放的字是 reside(vi.)，意思是「居住；存在於」。其他選項依序是 minimize(vt.)、terrify(vt.)、fragment(v.) 的字義。",
+   "explanation": "播放的字是 reside(vi.)，意思是「居住；存在於」。其他選項依序是 peril(vt.)、anchor(vt.)、minimize(vt.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0758-S001-LISTEN",
    "source": "derived",
@@ -895,32 +895,32 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L6-0657-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0657-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0043-S003",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0043-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L5-0541-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L5-0541-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0891-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0891-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0396-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0396-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1235,35 +1235,35 @@
    "options": [
     {
      "key": "A",
-     "text": "濃縮；縮短；精簡",
-     "senseId": "CEEC108-L6-0177-S001",
-     "formId": "CEEC108-L6-0177-F01"
+     "text": "赴宴；享用盛宴(較少用)",
+     "senseId": "CEEC108-L6-0076-S002",
+     "formId": "CEEC108-L6-0076-F01"
     },
     {
      "key": "B",
-     "text": "開立(處方)；處方給藥",
-     "senseId": "CEEC108-L5-0654-S001",
-     "formId": "CEEC108-L5-0654-F01"
+     "text": "預覽；預先查看",
+     "senseId": "CEEC108-L6-0695-S002",
+     "formId": "CEEC108-L6-0695-F01"
     },
     {
      "key": "C",
-     "text": "使蒙羞；使丟臉",
-     "senseId": "CEEC108-L6-0261-S002",
-     "formId": "CEEC108-L6-0261-F01"
-    },
-    {
-     "key": "D",
      "text": "抑制；限制；阻止",
      "senseId": "CEEC108-L6-0762-S001",
      "formId": "CEEC108-L6-0762-F01"
+    },
+    {
+     "key": "D",
+     "text": "走私；偷偷帶入",
+     "senseId": "CEEC108-L6-0825-S001",
+     "formId": "CEEC108-L6-0825-F01"
     }
    ],
    "correctAnswer": "抑制；限制；阻止",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "抑制；限制；阻止"
    ],
-   "explanation": "播放的字是 restrain(vt.)，意思是「抑制；限制；阻止」。其他選項依序是 condense(vt.)、disgrace(vt.)、prescribe(vt.) 的字義。",
+   "explanation": "播放的字是 restrain(vt.)，意思是「抑制；限制；阻止」。其他選項依序是 preview(vt.)、banquet(vi.)、smuggle(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0762-S001-LISTEN",
    "source": "derived",
@@ -1291,33 +1291,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0177-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0177-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0261-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0261-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0654-S001",
+     "id": "CEEC108-L6-0695-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0654-F01",
+     "id": "CEEC108-L6-0695-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0076-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0076-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0825-S001",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0825-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -1433,35 +1433,35 @@
    "options": [
     {
      "key": "A",
-     "text": "取回；檢索",
-     "senseId": "CEEC108-L6-0765-S001",
-     "formId": "CEEC108-L6-0765-F01"
-    },
-    {
-     "key": "B",
      "text": "勘探；探礦",
      "senseId": "CEEC108-L5-0676-S002",
      "formId": "CEEC108-L5-0676-F01"
     },
     {
+     "key": "B",
+     "text": "取回；檢索",
+     "senseId": "CEEC108-L6-0765-S001",
+     "formId": "CEEC108-L6-0765-F01"
+    },
+    {
      "key": "C",
-     "text": "當心；提防",
-     "senseId": "CEEC108-L5-0085-S001",
-     "formId": "CEEC108-L5-0085-F01"
+     "text": "欺騙；蒙蔽",
+     "senseId": "CEEC108-L5-0258-S001",
+     "formId": "CEEC108-L5-0258-F01"
     },
     {
      "key": "D",
-     "text": "撇去表面",
-     "senseId": "CEEC108-L6-0816-S003",
-     "formId": "CEEC108-L6-0816-F01"
+     "text": "當心；提防",
+     "senseId": "CEEC108-L5-0085-S001",
+     "formId": "CEEC108-L5-0085-F01"
     }
    ],
    "correctAnswer": "取回；檢索",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "取回；檢索"
    ],
-   "explanation": "播放的字是 retrieve(vt.)，意思是「取回；檢索」。其他選項依序是 skim(vt.)、prospect(vi.)、beware(vi.) 的字義。",
+   "explanation": "播放的字是 retrieve(vt.)，意思是「取回；檢索」。其他選項依序是 prospect(vi.)、beware(vi.)、deceive(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0765-S001-LISTEN",
    "source": "derived",
@@ -1489,16 +1489,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0816-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0816-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0676-S002",
      "revision": 1,
      "role": "distractor"
@@ -1515,6 +1505,16 @@
     },
     {
      "id": "CEEC108-L5-0085-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0258-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0258-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1631,15 +1631,15 @@
    "options": [
     {
      "key": "A",
-     "text": "曬黑；變成棕褐色",
-     "senseId": "CEEC108-L6-0906-S003",
-     "formId": "CEEC108-L6-0906-F01"
+     "text": "補充；與……相輔相成",
+     "senseId": "CEEC108-L6-0169-S001",
+     "formId": "CEEC108-L6-0169-F01"
     },
     {
      "key": "B",
-     "text": "違約；未按期償付",
-     "senseId": "CEEC108-L6-0226-S003",
-     "formId": "CEEC108-L6-0226-F01"
+     "text": "宣布…為非法；禁止",
+     "senseId": "CEEC108-L6-0625-S002",
+     "formId": "CEEC108-L6-0625-F01"
     },
     {
      "key": "C",
@@ -1649,9 +1649,9 @@
     },
     {
      "key": "D",
-     "text": "使具有特定質感",
-     "senseId": "CEEC108-L5-0893-S002",
-     "formId": "CEEC108-L5-0893-F01"
+     "text": "使私有化；民營化",
+     "senseId": "CEEC108-L6-0697-S001",
+     "formId": "CEEC108-L6-0697-F01"
     }
    ],
    "correctAnswer": "使恢復活力；復興",
@@ -1659,7 +1659,7 @@
    "acceptedAnswers": [
     "使恢復活力；復興"
    ],
-   "explanation": "播放的字是 revive(vt.)，意思是「使恢復活力；復興」。其他選項依序是 texture(vt.)、default(vi.)、tan(vi.) 的字義。",
+   "explanation": "播放的字是 revive(vt.)，意思是「使恢復活力；復興」。其他選項依序是 privatize(vt.)、outlaw(vt.)、complement(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0768-S001-LISTEN",
    "source": "derived",
@@ -1687,32 +1687,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0893-S002",
+     "id": "CEEC108-L6-0697-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0893-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0226-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0226-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0906-S003",
+     "id": "CEEC108-L6-0697-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0906-F01",
+     "id": "CEEC108-L6-0625-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0625-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0169-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0169-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1730,9 +1730,9 @@
    "options": [
     {
      "key": "A",
-     "text": "公開宣傳；公布",
-     "senseId": "CEEC108-L6-0713-S001",
-     "formId": "CEEC108-L6-0713-F01"
+     "text": "使疏遠；使反感",
+     "senseId": "CEEC108-L6-0032-S001",
+     "formId": "CEEC108-L6-0032-F01"
     },
     {
      "key": "B",
@@ -1742,23 +1742,23 @@
     },
     {
      "key": "C",
-     "text": "拒絕給予；隱瞞",
-     "senseId": "CEEC108-L6-0993-S001",
-     "formId": "CEEC108-L6-0993-F01"
-    },
-    {
-     "key": "D",
      "text": "旋轉；以…為中心",
      "senseId": "CEEC108-L6-0770-S001",
      "formId": "CEEC108-L6-0770-F01"
+    },
+    {
+     "key": "D",
+     "text": "猛烈燃燒；閃耀",
+     "senseId": "CEEC108-L6-0085-S003",
+     "formId": "CEEC108-L6-0085-F01"
     }
    ],
    "correctAnswer": "旋轉；以…為中心",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "旋轉；以…為中心"
    ],
-   "explanation": "播放的字是 revolve(vi.)，意思是「旋轉；以…為中心」。其他選項依序是 withhold(vt.)、publicize(vt.)、pirate(vt.) 的字義。",
+   "explanation": "播放的字是 revolve(vi.)，意思是「旋轉；以…為中心」。其他選項依序是 blaze(vi.)、alienate(vt.)、pirate(vt.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0770-S001-LISTEN",
    "source": "derived",
@@ -1786,22 +1786,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0993-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0993-F01",
+     "id": "CEEC108-L6-0085-S003",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0713-S001",
-     "revision": 1,
+     "id": "CEEC108-L6-0085-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0713-F01",
+     "id": "CEEC108-L6-0032-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0032-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -2132,29 +2132,29 @@
     },
     {
      "key": "B",
-     "text": "引發；觸發",
-     "senseId": "CEEC108-L5-0927-S002",
-     "formId": "CEEC108-L5-0927-F01"
+     "text": "口吃；結巴",
+     "senseId": "CEEC108-L6-0873-S002",
+     "formId": "CEEC108-L6-0873-F01"
     },
     {
      "key": "C",
-     "text": "旋轉；輪流",
-     "senseId": "CEEC108-L6-0776-S001",
-     "formId": "CEEC108-L6-0776-F01"
+     "text": "激勵；促進",
+     "senseId": "CEEC108-L6-0853-S001",
+     "formId": "CEEC108-L6-0853-F01"
     },
     {
      "key": "D",
-     "text": "安慰；撫慰",
-     "senseId": "CEEC108-L6-0184-S001",
-     "formId": "CEEC108-L6-0184-F01"
+     "text": "旋轉；輪流",
+     "senseId": "CEEC108-L6-0776-S001",
+     "formId": "CEEC108-L6-0776-F01"
     }
    ],
    "correctAnswer": "旋轉；輪流",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "旋轉；輪流"
    ],
-   "explanation": "播放的字是 rotate(vi.)，意思是「旋轉；輪流」。其他選項依序是 console(vt.)、layer(vt.)、trigger(vt.) 的字義。",
+   "explanation": "播放的字是 rotate(vi.)，意思是「旋轉；輪流」。其他選項依序是 stutter(vi.)、spur(vt.)、layer(vt.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0776-S001-LISTEN",
    "source": "derived",
@@ -2182,12 +2182,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0184-S001",
+     "id": "CEEC108-L6-0873-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0873-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0184-F01",
+     "id": "CEEC108-L6-0853-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0853-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -2198,16 +2208,6 @@
     },
     {
      "id": "CEEC108-L5-0502-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0927-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0927-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -2621,15 +2621,15 @@
    "options": [
     {
      "key": "A",
-     "text": "搶救；挽救",
-     "senseId": "CEEC108-L6-0783-S001",
-     "formId": "CEEC108-L6-0783-F01"
+     "text": "溢出；滿溢",
+     "senseId": "CEEC108-L6-0636-S002",
+     "formId": "CEEC108-L6-0636-F01"
     },
     {
      "key": "B",
-     "text": "努力；盡力",
-     "senseId": "CEEC108-L6-0302-S002",
-     "formId": "CEEC108-L6-0302-F01"
+     "text": "搶救；挽救",
+     "senseId": "CEEC108-L6-0783-S001",
+     "formId": "CEEC108-L6-0783-F01"
     },
     {
      "key": "C",
@@ -2645,11 +2645,11 @@
     }
    ],
    "correctAnswer": "搶救；挽救",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "搶救；挽救"
    ],
-   "explanation": "播放的字是 salvage(vt.)，意思是「搶救；挽救」。其他選項依序是 provoke(vt.)、endeavor(vi.)、intensify(v.) 的字義。",
+   "explanation": "播放的字是 salvage(vt.)，意思是「搶救；挽救」。其他選項依序是 provoke(vt.)、intensify(v.)、overflow(vi.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0783-S001-LISTEN",
    "source": "derived",
@@ -2687,22 +2687,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0302-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0302-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0481-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L5-0481-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0636-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0636-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3419,15 +3419,15 @@
     },
     {
      "key": "B",
-     "text": "取消；廢棄",
-     "senseId": "CEEC108-L5-0761-S002",
-     "formId": "CEEC108-L5-0761-F01"
-    },
-    {
-     "key": "C",
      "text": "提升；促進",
      "senseId": "CEEC108-L5-0097-S001",
      "formId": "CEEC108-L5-0097-F01"
+    },
+    {
+     "key": "C",
+     "text": "取消；廢棄",
+     "senseId": "CEEC108-L5-0761-S002",
+     "formId": "CEEC108-L5-0761-F01"
     },
     {
      "key": "D",
@@ -4205,35 +4205,35 @@
    "options": [
     {
      "key": "A",
-     "text": "拓寬；擴展",
-     "senseId": "CEEC108-L6-0103-S001",
-     "formId": "CEEC108-L6-0103-F01"
-    },
-    {
-     "key": "B",
      "text": "磨利；提升",
      "senseId": "CEEC108-L6-0803-S001",
      "formId": "CEEC108-L6-0803-F01"
     },
     {
-     "key": "C",
-     "text": "交往；混合",
-     "senseId": "CEEC108-L6-0557-S001",
-     "formId": "CEEC108-L6-0557-F01"
-    },
-    {
-     "key": "D",
+     "key": "B",
      "text": "掃視；掃描",
      "senseId": "CEEC108-L5-0753-S001",
      "formId": "CEEC108-L5-0753-F01"
+    },
+    {
+     "key": "C",
+     "text": "移開(目光)；轉開",
+     "senseId": "CEEC108-L6-0069-S002",
+     "formId": "CEEC108-L6-0069-F01"
+    },
+    {
+     "key": "D",
+     "text": "撕碎；切碎",
+     "senseId": "CEEC108-L6-0807-S002",
+     "formId": "CEEC108-L6-0807-F01"
     }
    ],
    "correctAnswer": "磨利；提升",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "磨利；提升"
    ],
-   "explanation": "播放的字是 sharpen(vt.)，意思是「磨利；提升」。其他選項依序是 broaden(v.)、scan(vt.)、mingle(vi.) 的字義。",
+   "explanation": "播放的字是 sharpen(vt.)，意思是「磨利；提升」。其他選項依序是 avert(vt.)、shred(vt.)、scan(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0803-S001-LISTEN",
    "source": "derived",
@@ -4261,12 +4261,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0103-S001",
+     "id": "CEEC108-L6-0069-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0069-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0103-F01",
+     "id": "CEEC108-L6-0807-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0807-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -4277,16 +4287,6 @@
     },
     {
      "id": "CEEC108-L5-0753-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0557-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0557-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4799,21 +4799,21 @@
    "options": [
     {
      "key": "A",
+     "text": "引誘",
+     "senseId": "CEEC108-L6-0532-S002",
+     "formId": "CEEC108-L6-0532-F01"
+    },
+    {
+     "key": "B",
      "text": "簡化",
      "senseId": "CEEC108-L6-0813-S001",
      "formId": "CEEC108-L6-0813-F01"
     },
     {
-     "key": "B",
-     "text": "嘔吐",
-     "senseId": "CEEC108-L5-0977-S001",
-     "formId": "CEEC108-L5-0977-F01"
-    },
-    {
      "key": "C",
-     "text": "照亮",
-     "senseId": "CEEC108-L6-0433-S002",
-     "formId": "CEEC108-L6-0433-F01"
+     "text": "跨越(欄架或障礙)",
+     "senseId": "CEEC108-L6-0428-S002",
+     "formId": "CEEC108-L6-0428-F01"
     },
     {
      "key": "D",
@@ -4823,11 +4823,11 @@
     }
    ],
    "correctAnswer": "簡化",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "簡化"
    ],
-   "explanation": "播放的字是 simplify(vt.)，意思是「簡化」。其他選項依序是 vomit(vi.)、illuminate(vt.)、abolish(vt.) 的字義。",
+   "explanation": "播放的字是 simplify(vt.)，意思是「簡化」。其他選項依序是 hurdle(vt.)、abolish(vt.)、lure(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0813-S001-LISTEN",
    "source": "derived",
@@ -4855,23 +4855,13 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0977-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0977-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0433-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0433-F01",
+     "id": "CEEC108-L6-0428-S002",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0428-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
@@ -4881,6 +4871,16 @@
     },
     {
      "id": "CEEC108-L5-0002-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0532-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0532-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5102,21 +5102,21 @@
     },
     {
      "key": "B",
-     "text": "窒息",
-     "senseId": "CEEC108-L6-0882-S001",
-     "formId": "CEEC108-L6-0882-F01"
-    },
-    {
-     "key": "C",
-     "text": "鼓起(勇氣、力量)",
-     "senseId": "CEEC108-L6-0884-S001",
-     "formId": "CEEC108-L6-0884-F01"
-    },
-    {
-     "key": "D",
      "text": "輸出",
      "senseId": "CEEC108-L5-0593-S002",
      "formId": "CEEC108-L5-0593-F01"
+    },
+    {
+     "key": "C",
+     "text": "辱罵(英式非正式、較少見)",
+     "senseId": "CEEC108-L6-0817-S002",
+     "formId": "CEEC108-L6-0817-F01"
+    },
+    {
+     "key": "D",
+     "text": "象徵",
+     "senseId": "CEEC108-L6-0899-S001",
+     "formId": "CEEC108-L6-0899-F01"
     }
    ],
    "correctAnswer": "殺死(文學用語)",
@@ -5124,7 +5124,7 @@
    "acceptedAnswers": [
     "殺死(文學用語)"
    ],
-   "explanation": "播放的字是 slay(vt.)，意思是「殺死(文學用語)」。其他選項依序是 output(vt.)、suffocate(vi.)、summon(vt.) 的字義。",
+   "explanation": "播放的字是 slay(vt.)，意思是「殺死(文學用語)」。其他選項依序是 slang(vt.)、symbolize(vt.)、output(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0820-S001-LISTEN",
    "source": "derived",
@@ -5152,32 +5152,32 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L6-0817-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0817-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0899-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0899-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L5-0593-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L5-0593-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0882-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0882-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0884-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0884-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5399,29 +5399,29 @@
     },
     {
      "key": "B",
-     "text": "公開宣傳；公布",
-     "senseId": "CEEC108-L6-0713-S001",
-     "formId": "CEEC108-L6-0713-F01"
-    },
-    {
-     "key": "C",
-     "text": "幫忙；滿足請求",
-     "senseId": "CEEC108-L6-0601-S002",
-     "formId": "CEEC108-L6-0601-F01"
-    },
-    {
-     "key": "D",
      "text": "走私；偷偷帶入",
      "senseId": "CEEC108-L6-0825-S001",
      "formId": "CEEC108-L6-0825-F01"
+    },
+    {
+     "key": "C",
+     "text": "做得過度；過分",
+     "senseId": "CEEC108-L6-0635-S001",
+     "formId": "CEEC108-L6-0635-F01"
+    },
+    {
+     "key": "D",
+     "text": "迫使；使有義務",
+     "senseId": "CEEC108-L6-0601-S001",
+     "formId": "CEEC108-L6-0601-F01"
     }
    ],
    "correctAnswer": "走私；偷偷帶入",
-   "correctOptionKey": "D",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "走私；偷偷帶入"
    ],
-   "explanation": "播放的字是 smuggle(vt.)，意思是「走私；偷偷帶入」。其他選項依序是 oblige(vi.)、awe(vt.)、publicize(vt.) 的字義。",
+   "explanation": "播放的字是 smuggle(vt.)，意思是「走私；偷偷帶入」。其他選項依序是 oblige(vt.)、awe(vt.)、overdo(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0825-S001-LISTEN",
    "source": "derived",
@@ -5449,7 +5449,7 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0601-S002",
+     "id": "CEEC108-L6-0601-S001",
      "revision": 1,
      "role": "distractor"
     },
@@ -5469,13 +5469,13 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0713-S001",
+     "id": "CEEC108-L6-0635-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0713-F01",
-     "revision": 0,
+     "id": "CEEC108-L6-0635-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -6092,15 +6092,15 @@
     },
     {
      "key": "B",
-     "text": "召集；傳喚",
-     "senseId": "CEEC108-L6-0884-S002",
-     "formId": "CEEC108-L6-0884-F01"
+     "text": "按下；壓下",
+     "senseId": "CEEC108-L5-0274-S003",
+     "formId": "CEEC108-L5-0274-F01"
     },
     {
      "key": "C",
-     "text": "招呼；叫住",
-     "senseId": "CEEC108-L6-0398-S003",
-     "formId": "CEEC108-L6-0398-F01"
+     "text": "數量超過",
+     "senseId": "CEEC108-L6-0627-S001",
+     "formId": "CEEC108-L6-0627-F01"
     },
     {
      "key": "D",
@@ -6114,7 +6114,7 @@
    "acceptedAnswers": [
     "社交；交際"
    ],
-   "explanation": "播放的字是 socialize(vi.)，意思是「社交；交際」。其他選項依序是 hail(vt.)、generate(vt.)、summon(vt.) 的字義。",
+   "explanation": "播放的字是 socialize(vi.)，意思是「社交；交際」。其他選項依序是 outnumber(vt.)、generate(vt.)、depress(vt.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0833-S001-LISTEN",
    "source": "derived",
@@ -6142,12 +6142,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0398-S003",
+     "id": "CEEC108-L6-0627-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0398-F01",
+     "id": "CEEC108-L6-0627-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -6162,12 +6162,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0884-S002",
+     "id": "CEEC108-L5-0274-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0884-F01",
+     "id": "CEEC108-L5-0274-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -6587,29 +6587,29 @@
     },
     {
      "key": "B",
+     "text": "堅持不懈",
+     "senseId": "CEEC108-L6-0660-S001",
+     "formId": "CEEC108-L6-0660-F01"
+    },
+    {
+     "key": "C",
      "text": "稱讚；恭維",
      "senseId": "CEEC108-L5-0182-S002",
      "formId": "CEEC108-L5-0182-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "安撫；緩解",
      "senseId": "CEEC108-L6-0839-S001",
      "formId": "CEEC108-L6-0839-F01"
-    },
-    {
-     "key": "D",
-     "text": "誘惑；引誘",
-     "senseId": "CEEC108-L5-0888-S001",
-     "formId": "CEEC108-L5-0888-F01"
     }
    ],
    "correctAnswer": "安撫；緩解",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "安撫；緩解"
    ],
-   "explanation": "播放的字是 soothe(vt.)，意思是「安撫；緩解」。其他選項依序是 pledge(vt.)、tempt(vt.)、compliment(vt.) 的字義。",
+   "explanation": "播放的字是 soothe(vt.)，意思是「安撫；緩解」。其他選項依序是 pledge(vt.)、persevere(vi.)、compliment(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0839-S001-LISTEN",
    "source": "derived",
@@ -6647,13 +6647,13 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0888-S001",
+     "id": "CEEC108-L6-0660-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0888-F01",
-     "revision": 0,
+     "id": "CEEC108-L6-0660-F01",
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -7868,15 +7868,15 @@
    "options": [
     {
      "key": "A",
-     "text": "使防水",
-     "senseId": "CEEC108-L6-0986-S002",
-     "formId": "CEEC108-L6-0986-F01"
+     "text": "使糾結",
+     "senseId": "CEEC108-L5-0887-S002",
+     "formId": "CEEC108-L5-0887-F01"
     },
     {
      "key": "B",
-     "text": "使變亮",
-     "senseId": "CEEC108-L6-0507-S002",
-     "formId": "CEEC108-L6-0507-F01"
+     "text": "打噴嚏",
+     "senseId": "CEEC108-L6-0828-S002",
+     "formId": "CEEC108-L6-0828-F01"
     },
     {
      "key": "C",
@@ -7896,7 +7896,7 @@
    "acceptedAnswers": [
     "使穩定"
    ],
-   "explanation": "播放的字是 stabilize(vt.)，意思是「使穩定」。其他選項依序是 rival(vt.)、lighten(vt.)、waterproof(vt.) 的字義。",
+   "explanation": "播放的字是 stabilize(vt.)，意思是「使穩定」。其他選項依序是 rival(vt.)、tangle(vt.)、sneeze(vi.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0854-S001-LISTEN",
    "source": "derived",
@@ -7934,22 +7934,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0507-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0507-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0986-S002",
+     "id": "CEEC108-L5-0887-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0986-F01",
+     "id": "CEEC108-L5-0887-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0828-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0828-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -8666,21 +8666,21 @@
     },
     {
      "key": "B",
-     "text": "發出叮噹聲",
-     "senseId": "CEEC108-L6-0481-S002",
-     "formId": "CEEC108-L6-0481-F01"
-    },
-    {
-     "key": "C",
-     "text": "無意間聽到",
-     "senseId": "CEEC108-L6-0637-S001",
-     "formId": "CEEC108-L6-0637-F01"
-    },
-    {
-     "key": "D",
      "text": "排除；不包括",
      "senseId": "CEEC108-L5-0357-S001",
      "formId": "CEEC108-L5-0357-F01"
+    },
+    {
+     "key": "C",
+     "text": "以貨運運送",
+     "senseId": "CEEC108-L5-0400-S002",
+     "formId": "CEEC108-L5-0400-F01"
+    },
+    {
+     "key": "D",
+     "text": "折磨；使痛苦",
+     "senseId": "CEEC108-L5-0913-S002",
+     "formId": "CEEC108-L5-0913-F01"
     }
    ],
    "correctAnswer": "使窒息；扼殺(比喻)",
@@ -8688,7 +8688,7 @@
    "acceptedAnswers": [
     "使窒息；扼殺(比喻)"
    ],
-   "explanation": "播放的字是 strangle(vt.)，意思是「使窒息；扼殺(比喻)」。其他選項依序是 exclude(vt.)、overhear(vt.)、jingle(vi.) 的字義。",
+   "explanation": "播放的字是 strangle(vt.)，意思是「使窒息；扼殺(比喻)」。其他選項依序是 exclude(vt.)、freight(vt.)、torment(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0868-S001-LISTEN",
    "source": "derived",
@@ -8726,22 +8726,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0637-S001",
+     "id": "CEEC108-L5-0400-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0637-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0481-S002",
+     "id": "CEEC108-L5-0400-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0481-F01",
+     "id": "CEEC108-L5-0913-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0913-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9056,35 +9056,35 @@
    "options": [
     {
      "key": "A",
-     "text": "略讀",
-     "senseId": "CEEC108-L6-0816-S001",
-     "formId": "CEEC108-L6-0816-F01"
-    },
-    {
-     "key": "B",
-     "text": "象徵",
-     "senseId": "CEEC108-L6-0899-S001",
-     "formId": "CEEC108-L6-0899-F01"
-    },
-    {
-     "key": "C",
      "text": "選擇",
      "senseId": "CEEC108-L5-0585-S001",
      "formId": "CEEC108-L5-0585-F01"
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "補助",
      "senseId": "CEEC108-L6-0879-S001",
      "formId": "CEEC108-L6-0879-F01"
+    },
+    {
+     "key": "C",
+     "text": "簡化",
+     "senseId": "CEEC108-L6-0813-S001",
+     "formId": "CEEC108-L6-0813-F01"
+    },
+    {
+     "key": "D",
+     "text": "移植",
+     "senseId": "CEEC108-L6-0926-S002",
+     "formId": "CEEC108-L6-0926-F01"
     }
    ],
    "correctAnswer": "補助",
-   "correctOptionKey": "D",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "補助"
    ],
-   "explanation": "播放的字是 subsidize(vt.)，意思是「補助」。其他選項依序是 symbolize(vt.)、opt(vi.)、skim(vt.) 的字義。",
+   "explanation": "播放的字是 subsidize(vt.)，意思是「補助」。其他選項依序是 opt(vi.)、simplify(vt.)、transplant(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0879-S001-LISTEN",
    "source": "derived",
@@ -9112,16 +9112,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0899-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0899-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L5-0585-S001",
      "revision": 1,
      "role": "distractor"
@@ -9132,13 +9122,23 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0816-S001",
+     "id": "CEEC108-L6-0813-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0816-F01",
+     "id": "CEEC108-L6-0813-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0926-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0926-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -9254,35 +9254,35 @@
    "options": [
     {
      "key": "A",
-     "text": "發癢",
-     "senseId": "CEEC108-L6-0476-S002",
-     "formId": "CEEC108-L6-0476-F01"
+     "text": "尖叫",
+     "senseId": "CEEC108-L6-0808-S002",
+     "formId": "CEEC108-L6-0808-F01"
     },
     {
      "key": "B",
-     "text": "贊同(觀點)",
-     "senseId": "CEEC108-L6-0877-S002",
-     "formId": "CEEC108-L6-0877-F01"
+     "text": "更新(頁面等)",
+     "senseId": "CEEC108-L6-0740-S002",
+     "formId": "CEEC108-L6-0740-F01"
     },
     {
      "key": "C",
-     "text": "鍍鎳(少見)",
-     "senseId": "CEEC108-L6-0589-S002",
-     "formId": "CEEC108-L6-0589-F01"
-    },
-    {
-     "key": "D",
      "text": "窒息",
      "senseId": "CEEC108-L6-0882-S001",
      "formId": "CEEC108-L6-0882-F01"
+    },
+    {
+     "key": "D",
+     "text": "訂閱",
+     "senseId": "CEEC108-L6-0877-S001",
+     "formId": "CEEC108-L6-0877-F01"
     }
    ],
    "correctAnswer": "窒息",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "窒息"
    ],
-   "explanation": "播放的字是 suffocate(vi.)，意思是「窒息」。其他選項依序是 itch(vi.)、nickel(vt.)、subscribe(vi.) 的字義。",
+   "explanation": "播放的字是 suffocate(vi.)，意思是「窒息」。其他選項依序是 shriek(vi.)、refresh(vt.)、subscribe(vi.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0882-S001-LISTEN",
    "source": "derived",
@@ -9310,27 +9310,27 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0476-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0476-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0589-S002",
+     "id": "CEEC108-L6-0808-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0589-F01",
+     "id": "CEEC108-L6-0808-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0877-S002",
+     "id": "CEEC108-L6-0740-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0740-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0877-S001",
      "revision": 1,
      "role": "distractor"
     },
@@ -9749,35 +9749,35 @@
    "options": [
     {
      "key": "A",
-     "text": "損害；破壞",
-     "senseId": "CEEC108-L6-0542-S001",
-     "formId": "CEEC108-L6-0542-F01"
-    },
-    {
-     "key": "B",
-     "text": "起源；發源",
-     "senseId": "CEEC108-L6-0617-S001",
-     "formId": "CEEC108-L6-0617-F01"
-    },
-    {
-     "key": "C",
      "text": "妥協；讓步",
      "senseId": "CEEC108-L5-0189-S002",
      "formId": "CEEC108-L5-0189-F01"
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "培養；養育",
+     "senseId": "CEEC108-L6-0597-S001",
+     "formId": "CEEC108-L6-0597-F01"
+    },
+    {
+     "key": "C",
      "text": "壓制；抑制",
      "senseId": "CEEC108-L6-0890-S001",
      "formId": "CEEC108-L6-0890-F01"
+    },
+    {
+     "key": "D",
+     "text": "放大影像",
+     "senseId": "CEEC108-L6-0535-S002",
+     "formId": "CEEC108-L6-0535-F01"
     }
    ],
    "correctAnswer": "壓制；抑制",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "壓制；抑制"
    ],
-   "explanation": "播放的字是 suppress(vt.)，意思是「壓制；抑制」。其他選項依序是 compromise(vi.)、mar(vt.)、originate(vi.) 的字義。",
+   "explanation": "播放的字是 suppress(vt.)，意思是「壓制；抑制」。其他選項依序是 compromise(vi.)、magnify(vt.)、nurture(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0890-S001-LISTEN",
    "source": "derived",
@@ -9815,23 +9815,23 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0542-S001",
+     "id": "CEEC108-L6-0535-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0542-F01",
+     "id": "CEEC108-L6-0535-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0617-S001",
+     "id": "CEEC108-L6-0597-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0617-F01",
-     "revision": 1,
+     "id": "CEEC108-L6-0597-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -10046,35 +10046,35 @@
    "options": [
     {
      "key": "A",
-     "text": "引領；引進",
-     "senseId": "CEEC108-L6-0952-S001",
-     "formId": "CEEC108-L6-0952-F01"
-    },
-    {
-     "key": "B",
      "text": "視為；認為",
      "senseId": "CEEC108-L5-0617-S002",
      "formId": "CEEC108-L5-0617-F01"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "一致；相符",
      "senseId": "CEEC108-L5-0012-S003",
      "formId": "CEEC108-L5-0012-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "超越；勝過",
      "senseId": "CEEC108-L6-0894-S001",
      "formId": "CEEC108-L6-0894-F01"
+    },
+    {
+     "key": "D",
+     "text": "揭幕；公布",
+     "senseId": "CEEC108-L6-0946-S001",
+     "formId": "CEEC108-L6-0946-F01"
     }
    ],
    "correctAnswer": "超越；勝過",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "超越；勝過"
    ],
-   "explanation": "播放的字是 surpass(vt.)，意思是「超越；勝過」。其他選項依序是 accord(vi.)、usher(vt.)、perceive(vt.) 的字義。",
+   "explanation": "播放的字是 surpass(vt.)，意思是「超越；勝過」。其他選項依序是 accord(vi.)、unveil(vt.)、perceive(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0894-S001-LISTEN",
    "source": "derived",
@@ -10112,12 +10112,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0952-S001",
+     "id": "CEEC108-L6-0946-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0952-F01",
+     "id": "CEEC108-L6-0946-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -10244,35 +10244,35 @@
    "options": [
     {
      "key": "A",
-     "text": "交換",
-     "senseId": "CEEC108-L5-0881-S001",
-     "formId": "CEEC108-L5-0881-F01"
+     "text": "重疊",
+     "senseId": "CEEC108-L6-0638-S002",
+     "formId": "CEEC108-L6-0638-F01"
     },
     {
      "key": "B",
-     "text": "打碎",
-     "senseId": "CEEC108-L5-0796-S003",
-     "formId": "CEEC108-L5-0796-F01"
+     "text": "尖叫",
+     "senseId": "CEEC108-L6-0808-S002",
+     "formId": "CEEC108-L6-0808-F01"
     },
     {
      "key": "C",
-     "text": "象徵",
-     "senseId": "CEEC108-L6-0899-S001",
-     "formId": "CEEC108-L6-0899-F01"
+     "text": "遭受(損害、傷害)",
+     "senseId": "CEEC108-L5-0879-S002",
+     "formId": "CEEC108-L5-0879-F01"
     },
     {
      "key": "D",
-     "text": "移植",
-     "senseId": "CEEC108-L6-0926-S002",
-     "formId": "CEEC108-L6-0926-F01"
+     "text": "象徵",
+     "senseId": "CEEC108-L6-0899-S001",
+     "formId": "CEEC108-L6-0899-F01"
     }
    ],
    "correctAnswer": "象徵",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "象徵"
    ],
-   "explanation": "播放的字是 symbolize(vt.)，意思是「象徵」。其他選項依序是 swap(vt.)、transplant(vt.)、smash(vt.) 的字義。",
+   "explanation": "播放的字是 symbolize(vt.)，意思是「象徵」。其他選項依序是 overlap(vi.)、shriek(vi.)、sustain(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0899-S001-LISTEN",
    "source": "derived",
@@ -10300,32 +10300,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0881-S001",
+     "id": "CEEC108-L6-0638-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0881-F01",
+     "id": "CEEC108-L6-0638-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0926-S002",
+     "id": "CEEC108-L6-0808-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0926-F01",
+     "id": "CEEC108-L6-0808-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0879-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0796-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L5-0796-F01",
+     "id": "CEEC108-L5-0879-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -10448,25 +10448,25 @@
     },
     {
      "key": "B",
-     "text": "呻吟；抱怨",
-     "senseId": "CEEC108-L5-0544-S001",
-     "formId": "CEEC108-L5-0544-F01"
-    },
-    {
-     "key": "C",
      "text": "評估；評定",
      "senseId": "CEEC108-L5-0061-S001",
      "formId": "CEEC108-L5-0061-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "同情；理解",
      "senseId": "CEEC108-L6-0901-S001",
      "formId": "CEEC108-L6-0901-F01"
+    },
+    {
+     "key": "D",
+     "text": "呻吟；抱怨",
+     "senseId": "CEEC108-L5-0544-S001",
+     "formId": "CEEC108-L5-0544-F01"
     }
    ],
    "correctAnswer": "同情；理解",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "同情；理解"
    ],
@@ -11927,35 +11927,35 @@
    "options": [
     {
      "key": "A",
-     "text": "測量；估計",
-     "senseId": "CEEC108-L6-0376-S002",
-     "formId": "CEEC108-L6-0376-F01"
+     "text": "安裝；發起",
+     "senseId": "CEEC108-L5-0554-S002",
+     "formId": "CEEC108-L5-0554-F01"
     },
     {
      "key": "B",
+     "text": "飛奔；疾馳",
+     "senseId": "CEEC108-L6-0373-S002",
+     "formId": "CEEC108-L6-0373-F01"
+    },
+    {
+     "key": "C",
      "text": "傳送；傳播",
      "senseId": "CEEC108-L6-0925-S001",
      "formId": "CEEC108-L6-0925-F01"
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "反抗；違抗",
      "senseId": "CEEC108-L5-0265-S001",
      "formId": "CEEC108-L5-0265-F01"
-    },
-    {
-     "key": "D",
-     "text": "安裝；發起",
-     "senseId": "CEEC108-L5-0554-S002",
-     "formId": "CEEC108-L5-0554-F01"
     }
    ],
    "correctAnswer": "傳送；傳播",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "傳送；傳播"
    ],
-   "explanation": "播放的字是 transmit(vt.)，意思是「傳送；傳播」。其他選項依序是 mount(vt.)、defy(vt.)、gauge(vt.) 的字義。",
+   "explanation": "播放的字是 transmit(vt.)，意思是「傳送；傳播」。其他選項依序是 mount(vt.)、defy(vt.)、gallop(vi.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0925-S001-LISTEN",
    "source": "derived",
@@ -12003,12 +12003,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0376-S002",
+     "id": "CEEC108-L6-0373-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0376-F01",
+     "id": "CEEC108-L6-0373-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -13022,29 +13022,29 @@
     },
     {
      "key": "B",
-     "text": "猛烈抨擊；撕咬",
-     "senseId": "CEEC108-L6-0785-S003",
-     "formId": "CEEC108-L6-0785-F01"
+     "text": "使疲倦；使厭倦",
+     "senseId": "CEEC108-L6-0987-S002",
+     "formId": "CEEC108-L6-0987-F01"
     },
     {
      "key": "C",
-     "text": "嘮叨；不斷催促",
-     "senseId": "CEEC108-L6-0582-S001",
-     "formId": "CEEC108-L6-0582-F01"
-    },
-    {
-     "key": "D",
      "text": "使統一；使團結",
      "senseId": "CEEC108-L6-0945-S001",
      "formId": "CEEC108-L6-0945-F01"
+    },
+    {
+     "key": "D",
+     "text": "動搖；踉蹌；衰弱",
+     "senseId": "CEEC108-L6-0336-S001",
+     "formId": "CEEC108-L6-0336-F01"
     }
    ],
    "correctAnswer": "使統一；使團結",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "使統一；使團結"
    ],
-   "explanation": "播放的字是 unify(vt.)，意思是「使統一；使團結」。其他選項依序是 adore(vt.)、nag(vi.)、savage(vt.) 的字義。",
+   "explanation": "播放的字是 unify(vt.)，意思是「使統一；使團結」。其他選項依序是 adore(vt.)、weary(v.)、falter(vi.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0945-S001-LISTEN",
    "source": "derived",
@@ -13082,22 +13082,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0582-S001",
+     "id": "CEEC108-L6-0987-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0582-F01",
+     "id": "CEEC108-L6-0987-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0785-S003",
+     "id": "CEEC108-L6-0336-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0785-F01",
+     "id": "CEEC108-L6-0336-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -13115,35 +13115,35 @@
    "options": [
     {
      "key": "A",
-     "text": "揭幕；公布",
-     "senseId": "CEEC108-L6-0946-S001",
-     "formId": "CEEC108-L6-0946-F01"
-    },
-    {
-     "key": "B",
      "text": "團結；振作",
      "senseId": "CEEC108-L5-0695-S002",
      "formId": "CEEC108-L5-0695-F01"
     },
     {
+     "key": "B",
+     "text": "揭幕；公布",
+     "senseId": "CEEC108-L6-0946-S001",
+     "formId": "CEEC108-L6-0946-F01"
+    },
+    {
      "key": "C",
-     "text": "喚起；引起",
-     "senseId": "CEEC108-L6-0316-S001",
-     "formId": "CEEC108-L6-0316-F01"
+     "text": "疏散；撤離",
+     "senseId": "CEEC108-L6-0314-S001",
+     "formId": "CEEC108-L6-0314-F01"
     },
     {
      "key": "D",
-     "text": "極度驚慌(口語)",
-     "senseId": "CEEC108-L6-0366-S002",
-     "formId": "CEEC108-L6-0366-F01"
+     "text": "委派；授權",
+     "senseId": "CEEC108-L5-0266-S002",
+     "formId": "CEEC108-L5-0266-F01"
     }
    ],
    "correctAnswer": "揭幕；公布",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "揭幕；公布"
    ],
-   "explanation": "播放的字是 unveil(vt.)，意思是「揭幕；公布」。其他選項依序是 rally(vi.)、freak(vi.)、evoke(vt.) 的字義。",
+   "explanation": "播放的字是 unveil(vt.)，意思是「揭幕；公布」。其他選項依序是 rally(vi.)、evacuate(v.)、delegate(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0946-S001-LISTEN",
    "source": "derived",
@@ -13181,22 +13181,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0366-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0366-F01",
+     "id": "CEEC108-L6-0314-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0316-S001",
-     "revision": 1,
+     "id": "CEEC108-L6-0314-F01",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0316-F01",
+     "id": "CEEC108-L5-0266-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0266-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -14204,35 +14204,35 @@
    "options": [
     {
      "key": "A",
-     "text": "交換",
-     "senseId": "CEEC108-L5-0881-S001",
-     "formId": "CEEC108-L5-0881-F01"
-    },
-    {
-     "key": "B",
      "text": "聳肩",
      "senseId": "CEEC108-L5-0786-S001",
      "formId": "CEEC108-L5-0786-F01"
     },
     {
-     "key": "C",
-     "text": "引起",
-     "senseId": "CEEC108-L6-0445-S001",
-     "formId": "CEEC108-L6-0445-F01"
+     "key": "B",
+     "text": "遭受(損害、傷害)",
+     "senseId": "CEEC108-L5-0879-S002",
+     "formId": "CEEC108-L5-0879-F01"
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "振動",
      "senseId": "CEEC108-L6-0964-S001",
      "formId": "CEEC108-L6-0964-F01"
+    },
+    {
+     "key": "D",
+     "text": "調解",
+     "senseId": "CEEC108-L6-0547-S001",
+     "formId": "CEEC108-L6-0547-F01"
     }
    ],
    "correctAnswer": "振動",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "振動"
    ],
-   "explanation": "播放的字是 vibrate(vi.)，意思是「振動」。其他選項依序是 swap(vt.)、shrug(vi.)、induce(vt.) 的字義。",
+   "explanation": "播放的字是 vibrate(vi.)，意思是「振動」。其他選項依序是 mediate(vi.)、sustain(vt.)、shrug(vi.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0964-S001-LISTEN",
    "source": "derived",
@@ -14260,12 +14260,22 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L5-0881-S001",
+     "id": "CEEC108-L6-0547-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L5-0881-F01",
+     "id": "CEEC108-L6-0547-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0879-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L5-0879-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -14277,16 +14287,6 @@
     {
      "id": "CEEC108-L5-0786-F01",
      "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0445-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0445-F01",
-     "revision": 1,
      "role": "distractor"
     }
    ]
@@ -16085,35 +16085,35 @@
    "options": [
     {
      "key": "A",
+     "text": "解鎖；釋放潛力",
+     "senseId": "CEEC108-L5-0946-S001",
+     "formId": "CEEC108-L5-0946-F01"
+    },
+    {
+     "key": "B",
      "text": "拒絕給予；隱瞞",
      "senseId": "CEEC108-L6-0993-S001",
      "formId": "CEEC108-L6-0993-F01"
     },
     {
-     "key": "B",
-     "text": "使蒙羞；使丟臉",
-     "senseId": "CEEC108-L6-0261-S002",
-     "formId": "CEEC108-L6-0261-F01"
-    },
-    {
      "key": "C",
-     "text": "駁斥；證明錯誤",
-     "senseId": "CEEC108-L6-0742-S001",
-     "formId": "CEEC108-L6-0742-F01"
+     "text": "累積；逐步收集",
+     "senseId": "CEEC108-L6-0013-S001",
+     "formId": "CEEC108-L6-0013-F01"
     },
     {
      "key": "D",
-     "text": "逐漸堆積；增加",
-     "senseId": "CEEC108-L6-0013-S002",
-     "formId": "CEEC108-L6-0013-F01"
+     "text": "使一致；使相符",
+     "senseId": "CEEC108-L6-0033-S001",
+     "formId": "CEEC108-L6-0033-F01"
     }
    ],
    "correctAnswer": "拒絕給予；隱瞞",
-   "correctOptionKey": "A",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "拒絕給予；隱瞞"
    ],
-   "explanation": "播放的字是 withhold(vt.)，意思是「拒絕給予；隱瞞」。其他選項依序是 disgrace(vt.)、refute(vt.)、accumulate(vi.) 的字義。",
+   "explanation": "播放的字是 withhold(vt.)，意思是「拒絕給予；隱瞞」。其他選項依序是 unlock(vt.)、align(vt.)、accumulate(vt.) 的字義。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L6-0993-S001-LISTEN",
    "source": "derived",
@@ -16141,28 +16141,28 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0261-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0261-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0742-S001",
+     "id": "CEEC108-L5-0946-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0742-F01",
+     "id": "CEEC108-L5-0946-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0013-S002",
+     "id": "CEEC108-L6-0033-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0033-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0013-S001",
+     "revision": 1,
      "role": "distractor"
     },
     {
@@ -16481,35 +16481,35 @@
    "options": [
     {
      "key": "A",
-     "text": "搖動",
-     "senseId": "CEEC108-L6-0980-S001",
-     "formId": "CEEC108-L6-0980-F01"
-    },
-    {
-     "key": "B",
-     "text": "略讀",
-     "senseId": "CEEC108-L6-0816-S001",
-     "formId": "CEEC108-L6-0816-F01"
-    },
-    {
-     "key": "C",
-     "text": "提升(地位、品質等)",
-     "senseId": "CEEC108-L6-0297-S002",
-     "formId": "CEEC108-L6-0297-F01"
-    },
-    {
-     "key": "D",
      "text": "渴望",
      "senseId": "CEEC108-L6-0999-S001",
      "formId": "CEEC108-L6-0999-F01"
+    },
+    {
+     "key": "B",
+     "text": "振動",
+     "senseId": "CEEC108-L6-0964-S001",
+     "formId": "CEEC108-L6-0964-F01"
+    },
+    {
+     "key": "C",
+     "text": "更新",
+     "senseId": "CEEC108-L5-0948-S002",
+     "formId": "CEEC108-L5-0948-F01"
+    },
+    {
+     "key": "D",
+     "text": "簡化",
+     "senseId": "CEEC108-L6-0813-S001",
+     "formId": "CEEC108-L6-0813-F01"
     }
    ],
    "correctAnswer": "渴望",
-   "correctOptionKey": "D",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "渴望"
    ],
-   "explanation": "播放的字是 yearn(vi.)，意思是「渴望」。其他選項依序是 elevate(vt.)、skim(vt.)、wag(v.) 的字義。",
+   "explanation": "播放的字是 yearn(vi.)，意思是「渴望」。其他選項依序是 simplify(vt.)、update(vt.)、vibrate(vi.) 的字義。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L6-0999-S001-LISTEN",
    "source": "derived",
@@ -16537,33 +16537,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L6-0297-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0297-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L6-0816-S001",
+     "id": "CEEC108-L6-0813-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0816-F01",
+     "id": "CEEC108-L6-0813-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0980-S001",
+     "id": "CEEC108-L5-0948-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L6-0980-F01",
+     "id": "CEEC108-L5-0948-F01",
      "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0964-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L6-0964-F01",
+     "revision": 1,
      "role": "distractor"
     }
    ]

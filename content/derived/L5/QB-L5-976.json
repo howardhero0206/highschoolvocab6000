@@ -25,7 +25,7 @@
   "B-L5-006",
   "B-L5-007",
   "B-L5-008",
-  "B-L5-009",
+  "B-L5-009-R01",
   "B-L5-010",
   "B-L6-000-R01",
   "B-L6-001",
@@ -41,7 +41,7 @@
  ],
  "level": 5,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T12:57:17+08:00",
+ "createdAt": "2026-12-14T17:03:06+08:00",
  "notes": [
   "Derived 候選題：pos-choice (R-pos-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -11474,7 +11474,7 @@
    "dependsOn": [
     {
      "id": "CEEC108-L5-0858-S001",
-     "revision": 1,
+     "revision": 2,
      "role": "answer"
     },
     {
@@ -11489,7 +11489,7 @@
     },
     {
      "id": "CEEC108-L5-0858-S001-EX01",
-     "revision": 1,
+     "revision": 2,
      "role": "stem"
     }
    ]
@@ -11562,6 +11562,78 @@
     {
      "id": "CEEC108-L5-0858-S002-EX01",
      "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0858-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L5-0858",
+   "formId": "CEEC108-L5-0858-F01",
+   "senseId": "CEEC108-L5-0858-S003",
+   "officialLevel": 5,
+   "cefr": "B2",
+   "questionText": "While looking for a book in the attic, you might stumble upon a photograph that no one in your family has seen for years.",
+   "highlight": {
+    "text": "stumble",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "你在閣樓找書時，可能會無意間發現一張家人多年沒見過的照片。",
+   "explanation": "例句中的 stumble 是動詞(vi.)，意思是「偶然發現；偶然碰到」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L5-0858-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L5-0858-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L5-0858-S003",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0858-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0858",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0858-S003-EX01",
+     "revision": 0,
      "role": "stem"
     }
    ]
