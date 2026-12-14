@@ -1,0 +1,1621 @@
+{
+  "format": "vocab6000-lab/question-revision-record",
+  "round": "Phase 4 第四輪增補 (QB-L?-104)",
+  "reviewedBy": "Claude",
+  "claudeReviewRevisions": [
+    {
+      "questionId": "Q-CEEC108-L1-0329-S001-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "b31c0747e3f6339a6c7d4b597b9caa26a77ba64289efc9409494ba34e2a67edf",
+      "newSha256": "db7e9278f7cbb552554dff26f01b68f666568969dc5ada4a85fa9a86d42a7411",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "dried",
+            "to": "imported"
+          },
+          "B.rationaleZh": {
+            "from": "乾燥食材不是剛送達的鮮蔬。",
+            "to": "進口食材須長途運送，與每天直接來自附近農場矛盾。"
+          },
+          "C.text": {
+            "from": "canned",
+            "to": "leftover"
+          },
+          "C.rationaleZh": {
+            "from": "罐裝食材經加工保存。",
+            "to": "剩餘的食材是前一天留下的，與未隔夜存放矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "三個誘答 dried/canned/frozen 都是「保存過的食材」，語意過度集中，刪去法可得解；保留 frozen，改為 imported、leftover。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0363-S004-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a9990f9832daebb2fc7e949deedf26ab24988c72ec46b87953e7ebadfa0a2c9e",
+      "newSha256": "3352da901e6f046de9bee2dac5d7c03a5109aa3f2aafab276aa59841818ddf21",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "restrictive",
+            "to": "national"
+          },
+          "A.rationaleZh": {
+            "from": "限制性的政策未必具有環保目標。",
+            "to": "全國性交通政策由政府制定，公司無法推出。"
+          },
+          "B.text": {
+            "from": "temporary",
+            "to": "private"
+          },
+          "B.rationaleZh": {
+            "from": "暫時性未指出交通政策的環保目的。",
+            "to": "private transport指私人汽機車，與鼓勵騎車或搭大眾運輸相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 temporary、restrictive 放回題幹都說得通 (暫時性或限制性的政策也可鼓勵騎車)；改為 national、private。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0366-S003-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ced4bc0c8d4297ab49077dc6e87de8d53ddc547761055a73738934dcff188ea2",
+      "newSha256": "d11101b237117eba5bd3048d86839d7f2f706e8fdac0c4964b6da8d10e75e6ff",
+      "changes": {
+        "options": {
+          "C.rationaleZh": {
+            "from": "keep impatient不符合keep加形容詞表示持續狀態的自然用法。",
+            "to": "keep可接形容詞表示維持 (keep calm)，但began to keep impatient不自然，也無法表達從耐心轉為不耐煩的變化。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 keep 解析語意不清，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0374-S004-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "bb35526c0ce40b1b2b9f1a31b592b51ffd179db405308db209767cb28fb4c57b",
+      "newSha256": "c5020ffb6ace8231e72d4cdbb5b2d2509ec5c9d9f6eae770d347b9c471f5a77e",
+      "changes": {
+        "questionText": {
+          "from": "The minute _____ on the clock moved normally, but the other pointer remained at twelve, causing the display to show the wrong hour.",
+          "to": "The minute _____ on the kitchen clock moved normally, but the shorter one stayed stuck at twelve, so the clock never showed the correct hour."
+        },
+        "translation": {
+          "from": "時鐘分針正常移動，但另一根指針停在十二，導致顯示錯誤的小時。",
+          "to": "廚房時鐘的分針正常走動，但較短的那根一直卡在十二，所以時鐘從未顯示正確的小時。"
+        },
+        "explanation": {
+          "from": "minute hand與other pointer表明鐘錶指針。",
+          "to": "minute hand指分針；moved normally與the shorter one顯示是會轉動、有長短之分的指針。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "刻度固定不會正常移動。",
+            "to": "刻度固定在錶面上，不會走動，也沒有長短兩根。"
+          },
+          "C.rationaleZh": {
+            "from": "錶面不是其中一根指針。",
+            "to": "錶面只有一個，不會有較短的另一個卡在十二。"
+          },
+          "D.rationaleZh": {
+            "from": "數字是刻度標記，非旋轉部件。",
+            "to": "數字是固定的刻度標記，不會正常走動。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "題幹 the other pointer 不自然；改寫為 the shorter one，並同步改寫譯文、詳解及解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0386-S001-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "0e6b1cade7f7f56c476296fed033994cf9a02fc7f28574802f7ad04bcf4e446a",
+      "newSha256": "6fd202d8ceba585b8961b01ecf9701c278d3833947aa70cdb1727b1ee4ae4ec8",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "cheap",
+            "to": "poor"
+          },
+          "B.rationaleZh": {
+            "from": "便宜與是否營養充足無關。",
+            "to": "poor diet指營養不良的飲食，與提供全天所需營養相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 cheap 放回題幹可成立 (便宜又營養的飲食)，解析亦承認「無關」；改為 poor。"
+    },
+    {
+      "questionId": "Q-CEEC108-L1-0390-S002-GM01",
+      "level": 1,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "cfaa7062972af199c214e3d0068d4499af8fcc728d3e3f0d38f72808d549d3e2",
+      "newSha256": "14633356935c2ec0fcc78284be32caaef41dfa432c6bf3b3507a640a790257d9",
+      "changes": {
+        "questionText": {
+          "from": "Several flights were delayed because _____ rain reduced visibility near the airport and made it unsafe for pilots to land during the afternoon.",
+          "to": "Several flights were delayed for hours because _____ rain poured down all afternoon, reducing visibility near the airport and making it unsafe to land."
+        },
+        "translation": {
+          "from": "數個航班延誤，因為大雨降低機場附近能見度，使飛行員下午無法安全降落。",
+          "to": "數個航班延誤數小時，因為整個下午大雨傾盆，降低機場附近的能見度，使降落不安全。"
+        },
+        "explanation": {
+          "from": "heavy rain指大量降雨。",
+          "to": "poured down all afternoon指出雨量大且猛烈，heavy rain即大雨。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "短暫描述時間，並不說明雨勢。",
+            "to": "短暫的雨與整個下午傾盆而下的線索矛盾。"
+          },
+          "B.text": {
+            "from": "steady",
+            "to": "occasional"
+          },
+          "B.rationaleZh": {
+            "from": "持續平穩描述頻率，並不必然代表雨量大。",
+            "to": "偶爾的零星降雨不會整個下午傾盆而下。"
+          },
+          "C.rationaleZh": {
+            "from": "小雨與顯著降低能見度的線索相反。",
+            "to": "小雨不會傾盆而下，也不致嚴重影響降落安全。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 steady、brief 放回原題幹都說得通 (持續或短暫的雨也可能降低能見度)；改寫題幹加入 poured down all afternoon 線索，steady 改為 occasional。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0318-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "3a9bb6a60e4a16d28c8ab459152298e1715a6b76d89820d27d2d3e986762352e",
+      "newSha256": "ec6f7f3dcf08b586736c4bd37497552f4cd5c2b334ba998c62352d34a7d0ca46",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "recipe",
+            "to": "poem"
+          },
+          "D.rationaleZh": {
+            "from": "食譜提供烹調步驟，不是提出立場的論說文。",
+            "to": "詩以意象與韻律表達情感，不是以證據支持明確立場的論說文體。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 recipe 與寫作語境無關，一看即可刪去；改為同屬文體的 poem。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0322-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "bb0d0ed35aac2e0a97949b105df3eef42dae1bfd4ff0a4d0bbf97dc6ba1da356",
+      "newSha256": "b978d22a1f7e9045290048e6065a956ec5adbdfc00a12b9724e9d20cbf01eb4f",
+      "changes": {
+        "questionText": {
+          "from": "The scientist recorded the _____ temperature to one decimal place rather than round it to the nearest whole number before analyzing the results.",
+          "to": "The detective asked the witness for the _____ time she heard the scream, since a vague answer like \"after dinner\" was useless."
+        },
+        "translation": {
+          "from": "科學家記錄精確到小數第一位的溫度，而非四捨五入成整數後再分析結果。",
+          "to": "警探向證人詢問她聽到尖叫聲的確切時間，因為像「晚餐後」這樣模糊的回答沒有用處。"
+        },
+        "explanation": {
+          "from": "one decimal place指出精確數值。",
+          "to": "vague answer was useless指出需要確切的時間點，exact time即確切時間。"
+        },
+        "options": {
+          "A.text": {
+            "from": "average",
+            "to": "approximate"
+          },
+          "A.rationaleZh": {
+            "from": "平均值須彙整多次測量。",
+            "to": "大約的時間仍是模糊的回答，與「模糊答案沒有用處」矛盾。"
+          },
+          "B.text": {
+            "from": "estimated",
+            "to": "spare"
+          },
+          "B.rationaleZh": {
+            "from": "估計值不等同實際精確記錄。",
+            "to": "spare time指空閒時間，無法說明她聽到尖叫聲的時間點。"
+          },
+          "D.text": {
+            "from": "maximum",
+            "to": "usual"
+          },
+          "D.rationaleZh": {
+            "from": "最高值涉及比較，題幹只強調精度。",
+            "to": "usual time指平常固定的時間，尖叫聲是單一事件，不是例行發生的事。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 average、maximum 放回原題幹都成立 (平均或最高溫度同樣可記錄到小數第一位)；改寫題幹，並改用 approximate、spare、usual。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0326-S002-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ea3d86f91e2b28984d8ee0e209da2758bebf57d9ff1f6a74c1e303579570c8c9",
+      "newSha256": "a4d12342249b93ffadcdea77aa1d558ccbc364bbaf352c4a6c5f551ae8eabd39",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "apology",
+            "to": "reward"
+          },
+          "A.rationaleZh": {
+            "from": "道歉表示歉意，交通問題則是藉口。",
+            "to": "reward是獎賞，遲到不會得到獎賞，主管也不是要接受獎賞的一方。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 apology 放回題幹可成立 (accept his apology for arriving late 為常見搭配)；改為 reward。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0327-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9ff3d7e6e277a0fc9e49260f33ad314b929d85fac8763f6f3ff38317ed25f649",
+      "newSha256": "ad74202ed3559bf3d042978d16c07d6adfe310d4882379e718383dff5882bc50",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "migrate",
+            "to": "disappear"
+          },
+          "D.rationaleZh": {
+            "from": "遷徙描述移動而非不再存在。",
+            "to": "棲地遭破壞會使物種消失，不會使牠們「不再消失」，因果相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 migrate 放回題幹可成立 (棲地遭破壞也會使物種不再遷徙)；改為 disappear。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0334-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "f41088893b61dee2313824d55a20101b23d5a061e94d2bd82cfb98a22d3f655a",
+      "newSha256": "282db87d003825e7e01ae919d497c219fd028d9a2766ed21c8aa22801bab8e63",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "薄毯未必解決保暖不足。",
+            "to": "薄毯保暖效果差，無法解決已發放的毛毯不足以讓大家保暖的問題。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析「未必」語氣不足以排除，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0338-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "363fb03ff4e0e552ff559d0b140a950aa89253831cfced8f4abfbc024d18b132",
+      "newSha256": "d4f72e390d7ef70164bff8710628e5d530add731a5f931b5d231417666c1a342",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "strict",
+            "to": "difficult"
+          },
+          "C.rationaleZh": {
+            "from": "嚴格不等同排除偏見。",
+            "to": "使用相同標準並隱去背景，目的是避免偏見，不會讓遴選程序變困難。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 strict 放回題幹接近成立 (相同標準也可視為嚴格)；改為 difficult。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0339-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "3b37df666ee12717a8915fa4669b1b6acce4423899f01d95f3b6f433f5d00cd8",
+      "newSha256": "52a1b05675d8a3752cc0983a9bbb238076b1f72fa00ed1276c5bf8b03c81d82c",
+      "changes": {
+        "questionText": {
+          "from": "The newspaper removed the article after an investigation revealed that several claims were _____ and had been contradicted by official records from the court.",
+          "to": "The newspaper removed the article after an investigation revealed that several claims were _____, as official court records clearly showed the opposite."
+        },
+        "translation": {
+          "from": "調查發現數項說法不實且與法院官方紀錄矛盾後，報社撤下文章。",
+          "to": "調查發現數項說法不實，法院官方紀錄明確顯示事實正好相反，報社因此撤下文章。"
+        },
+        "explanation": {
+          "from": "contradicted by official records指出不實。",
+          "to": "official court records clearly showed the opposite指出說法與事實相反，即false。"
+        },
+        "options": {
+          "B.rationaleZh": {
+            "from": "準確說法不會被可靠紀錄否定。",
+            "to": "說法若準確，法院紀錄不會顯示相反的事實，報社也不必撤文。"
+          },
+          "C.rationaleZh": {
+            "from": "簡短涉及篇幅，非真偽。",
+            "to": "簡短只涉及篇幅，與紀錄顯示事實相反無關，也不構成撤文理由。"
+          },
+          "D.rationaleZh": {
+            "from": "不尋常的事可能為真。",
+            "to": "unusual只表示罕見，不能由紀錄「顯示相反」推論出來，也不足以讓報社撤文。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "原題幹「were _____ and had been contradicted」可接任何形容詞，unusual 也成立；改寫題幹使空格與後文因果相連。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0356-S002-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9362a59e6902443e28b1a6b2a47ce5b7d96f70f56c8fab4aafb50cf72455dfe3",
+      "newSha256": "8e7c95b17ac1ce840725a7df500be947266d3889ca9477b6e35b2e6dd20249f5",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "彈性指願意調整，並未讓步。",
+            "to": "flexible表示願意調整，與頂住投資人壓力、堅持不提前推出產品的決定矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析語意不清，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0371-S002-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ac3655ed8db9388a8ce5d5a2edf247f7e59ce3b67a8a0ac77c094d69449ca7b1",
+      "newSha256": "8c5b786b4a378dd4f14233576414a98825c6d05981e469b541c94ad2593e4b44",
+      "changes": {
+        "options": {
+          "C.rationaleZh": {
+            "from": "允許表示取得自由，與不得不漲價不同。",
+            "to": "allow表示允許，但商家原本不想漲價，成本上升是逼迫而非允許。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 C 解析語意不清，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0380-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "29b35190e1587dd43c423a010a831c6e3b7b33cae52f1842e5d4082c7e77967e",
+      "newSha256": "b896fc0fef1f092a5c30404d07e3bad88a447e021029709eeccb5fbd55cb6917",
+      "changes": {
+        "questionText": {
+          "from": "The two researchers hope to _____ a nonprofit organization that will provide free educational resources to children in remote areas of the country.",
+          "to": "The two researchers hope to _____ their own nonprofit organization that will provide free educational resources to children in remote areas of the country."
+        },
+        "translation": {
+          "from": "兩位研究人員希望創立非營利組織，為國內偏遠地區的孩童提供免費教育資源。",
+          "to": "兩位研究人員希望創立自己的非營利組織，為國內偏遠地區的孩童提供免費教育資源。"
+        },
+        "explanation": {
+          "from": "組織尚未建立，found為創立。",
+          "to": "their own與will provide顯示組織尚未成立，found指創立。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "檢查無法建立新機構。",
+            "to": "檢查只能針對已存在的機構，無法讓他們擁有自己的組織。"
+          },
+          "B.rationaleZh": {
+            "from": "關閉與設立服務兒童的機構相反。",
+            "to": "關閉與希望成立組織、提供資源的目標相反。"
+          },
+          "C.rationaleZh": {
+            "from": "加入暗示組織已存在。",
+            "to": "their own表示由兩人自己成立，加入是參與他人已成立的組織。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 join 放回原題幹可成立 (加入一個將提供資源的組織)；題幹加入 their own。"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0395-S001-GM01",
+      "level": 2,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "4212465aac1192c50752b5a695c86de0bcbea867530ceddcb25235b10a202b31",
+      "newSha256": "111baf953eddab23a7567cedb7c0e12ace852fef34ab5b140ba03448354e6843",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "wealthy",
+            "to": "poor"
+          },
+          "A.rationaleZh": {
+            "from": "富有描述財富，不代表願意捐助。",
+            "to": "貧困的人難以負擔整間閱覽室的費用，so…that的因果不成立。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 wealthy 放回題幹可成立 (富有到可支付全部費用)；改為 poor。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0326-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "c50a7cea1e00d0a9ed447470d153a595d9df7a123bfd62ee5a9c0147b2d21687",
+      "newSha256": "d0cced10d5c508cac50654f16cdad61eeefd17bdfcdaa9a5b7e4ff36c29655fd",
+      "changes": {
+        "options": {
+          "B.rationaleZh": {
+            "from": "溫度與檸檬的酸味不同。",
+            "to": "sour不能形容溫度，加入少量檸檬汁也不會改變湯的溫度。"
+          },
+          "C.rationaleZh": {
+            "from": "外觀不是酸味。",
+            "to": "sour不能形容外觀，且句中說明湯的顏色不變。"
+          },
+          "D.rationaleZh": {
+            "from": "質地與濃稠度有關，句中明言不改變。",
+            "to": "句中說明不改變濃稠度，sour也不是形容質地的字。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "三則誘答解析循環論證 (「外觀不是酸味」)，重寫並引用題幹線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0328-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "ee865de1e19a353ed03674365e9efc518bf199f1e78c3ab6d8c1a47b1318d2bd",
+      "newSha256": "bc34db92b6c8531f5d19472a7875418ee434fb273baa5ea836a36ef15e656df6",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "滑動需有沿表面移動的線索。",
+            "to": "slide指在表面滑動，與輕質材料讓救生衣浮在水面的因果無關。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0343-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "4aae118d10a51b9f32a215c31603f3669191c606c2441abc46f584134921b7b9",
+      "newSha256": "143468e0f8eaf5a87aec5caaddef85221dfe27834e303fc7769bbfc76e1cb2a6",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "minor",
+            "to": "unnecessary"
+          },
+          "C.rationaleZh": {
+            "from": "小規模描述維修程度。",
+            "to": "unnecessary與requires矛盾，不必要的維修也不會讓人考慮換掉機器。"
+          },
+          "D.text": {
+            "from": "urgent",
+            "to": "annual"
+          },
+          "D.rationaleZh": {
+            "from": "緊急描述時效，非發生次數。",
+            "to": "一年一次與有時一週兩次的頻率矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 minor、urgent 放回題幹都成立 (小修或緊急維修也可能一週兩次)；改為 unnecessary、annual。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0350-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a0c22e398cf2e1cabda9583c5e3f01695da0877586cc2d1cef7c9ec726cbfdcd",
+      "newSha256": "24cac484e66ffe0e57137d8020dcd64cc7a009c9a9d4f976942486603561cbb2",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "划算交易無價格或價值依據。",
+            "to": "bargain指划算的交易，與把全部積蓄投入從未獲利公司的高風險不符，也與but的轉折不合。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析語意不清，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0380-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "b356db36de110516ad5969da489bebcedcbc33d37f3c23c003552a308eb902e0",
+      "newSha256": "889109194b343822399c059ee425edf4b1cbeb9ab427a77d7f8db2b99b1a8e59",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "expensive",
+            "to": "useless"
+          },
+          "B.rationaleZh": {
+            "from": "價格未提及。",
+            "to": "useless與結合多種功能、小巧方便攜帶的優點矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 expensive 放回題幹可成立 (多功能而昂貴)，解析僅稱「未提及」；改為 useless。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0386-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "dbbd264ac8a69998d6e11bfa4f934b86ac166115380d285a6155d03aa5085ca7",
+      "newSha256": "0413503068f6020d78406e87dca6fbf68202f4d741b66e76adf67b74a415fb34",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "合法性非是否倉促的區別。",
+            "to": "legal decision指法律上的判決；句子對比的是事故後立刻決定與蒐證數週，不是合法與否。"
+          },
+          "D.text": {
+            "from": "final",
+            "to": "delayed"
+          },
+          "D.rationaleZh": {
+            "from": "最終不必然草率，重點是速度。",
+            "to": "延遲的決定與immediately after the accident矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 final 解析承認「不必然草率」，放回題幹可成立；改為 delayed，並重寫 legal 解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0390-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "5a425067a9b2b0adf1f0b286e07270e2ec2d9b028134cab53d7b5b163d10e01c",
+      "newSha256": "70ff38ff25fd26061d761425f4baf6fca4c65a6acaf02650c870ad60d9770373",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "圖片說明需有圖片。",
+            "to": "caption是照片下方的說明文字；句中沒有提到照片，位於文章上方以大字公布結果的是標題。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0392-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2409f1f968efca53d68226172b60477709c5896347615ceb11df6b323f661a5b",
+      "newSha256": "d4d9846d671e9eb5c2478835f0faaa0a8fe9303b0fe0851aa4229571b1151d23",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "stretch",
+            "to": "harden"
+          },
+          "D.rationaleZh": {
+            "from": "伸展不代表組織修復。",
+            "to": "組織變硬與恢復正常彈性 (flexibility) 矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 stretch 放回題幹接近成立 (伸展以恢復彈性)；改為 harden。"
+    },
+    {
+      "questionId": "Q-CEEC108-L3-0398-S001-GM01",
+      "level": 3,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a4d5758ced7f09480b9caf102cd9559e19e8cc4507716135b26eb0316827a299",
+      "newSha256": "e793fb6402784d76dd6abf74ef485a0f82e29aa5996549a0bdc804c3a815a3cd",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "promise",
+            "to": "learn"
+          },
+          "C.rationaleZh": {
+            "from": "承諾求援並非因顧慮而遲疑。",
+            "to": "learn to call for help指學會求援，與聞到瓦斯時應立即行動、不必顧慮鄰居的語境不合。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 promise 放回題幹可成立 (不要只承諾求援，而要立即行動)；改為 learn。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0315-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "cd15152654bc70af668bcb1ee134484a0af4a7edbc284e5e88ad98a9c6f40ab2",
+      "newSha256": "2b25c6f7fe23794ade81c902a4d558bed8c140ed866dcab03d3190cd89c4f66e",
+      "changes": {
+        "options": {
+          "D.rationaleZh": {
+            "from": "分割市場不一定讓單一公司主導。",
+            "to": "divide the market指把市場分給多方，與單一大公司獨自控制價格矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D 解析「不一定」語氣不足以排除，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0320-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "e6f1cc85f61792d98a1b40ec7497ec382204c7e7c4e81844dff1b81fe2f9c799",
+      "newSha256": "730981cb7c5532c36c7f65193d091f6bf4f41c4ce40ec21a462ccca28b5683a3",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "飢餓並非藥物使人失去警覺的典型線索。",
+            "to": "飢餓不會讓人無法安全開車或操作機器，不構成禁止駕駛的理由。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析語意不清，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0336-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a5892a0e4b49c4f4069746273804d8553f2d1040bbd2b76e57c482279a792986",
+      "newSha256": "c742963ff1acd248ba906ac34464e515c8d91155c922a111921aa56fa9a8147f",
+      "changes": {
+        "questionText": {
+          "from": "The furniture had an appearance that was remarkably _____, with simple lines and balanced proportions rather than excessive decoration or crowded details.",
+          "to": "The furniture had an appearance that was remarkably _____, with graceful curves and balanced proportions rather than excessive decoration or crowded details."
+        },
+        "translation": {
+          "from": "家具外觀格外優雅，採用簡潔線條與平衡比例，而非過度裝飾或繁複細節。",
+          "to": "家具外觀格外優雅，曲線柔美、比例均衡，而非過度裝飾或細節繁複。"
+        },
+        "explanation": {
+          "from": "simple lines與balanced proportions指出優雅。",
+          "to": "graceful curves、balanced proportions且不過度裝飾，指出優雅。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "工業風未必強調優雅，句中沒有工業材質。",
+            "to": "工業風強調粗獷的金屬與直線結構，與柔美的曲線不符。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 industrial 放回題幹可成立 (工業風同樣線條簡潔、少裝飾)；題幹 simple lines 改為 graceful curves。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0342-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "20e774ac5572a523f9069ff01548258cfdbfa33e908be414f0fb7f94baf10395",
+      "newSha256": "5b7a5b39fcb848c322cfd5b80cfa4e31c4c9ae2d739712ec58020087906f0912",
+      "changes": {
+        "options": {
+          "D.rationaleZh": {
+            "from": "崩塌需要山體破壞的證據。",
+            "to": "霧散去只會讓山的輪廓變得可見，不會使山崩塌，崩塌也無法revealing原本被遮蔽的景色。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0347-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "1e83a7cff14f130100f7252100b460e92233f4a028e2596e1791326a229ae1ae",
+      "newSha256": "4dcbbdb13a973d909bbf7a240e1835925cb52bed5ab08baf2b4c04ac3ae40cc0",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "isolate",
+            "to": "supply"
+          },
+          "D.rationaleZh": {
+            "from": "隔離未必等同威脅安全。",
+            "to": "supply指供應；增加土石滑落機率只會帶來危險，無法以此供應村莊所需。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 isolate 放回題幹可成立 (土石滑落阻斷道路使村莊孤立)，解析亦承認「未必」；改為 supply。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0361-S002-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "90084b0af14ebc8f55f80737555f0d749403ad926054907f73f50b0028aadac6",
+      "newSha256": "9dd55048ffa11221b628e4d4e75958c06cadced418d71d237964810e1520a59b",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "reduce",
+            "to": "pay"
+          },
+          "A.rationaleZh": {
+            "from": "降低成本不是取得預算數字。",
+            "to": "總成本應由屋主支付，承包商不會替屋主付款；且尚未決定是否翻修，還不到付款階段。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 reduce 放回題幹接近成立 (請承包商降低總成本)；改為 pay。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0366-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fed7130e1fb8bd48c4219d3cee394118ae5851d3dd0de1b0ae0a0142970d4a31",
+      "newSha256": "0ef0e07eed80a255289d5c287c3029e3257536adc97af6790a48a83332d210eb",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "damage",
+            "to": "exercise"
+          },
+          "C.rationaleZh": {
+            "from": "損害未必證明證詞為真。",
+            "to": "physical exercise指體能運動，與查證證人說法無關，無法支持事件敘述。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 damage 放回題幹可成立 (沒有實體損壞佐證證詞)；改為 exercise。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0406-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "88fe807f4dc5e872b6dde2b7428284cbbcf33b7e9e6257cda46c0cb83080e813",
+      "newSha256": "2e45ae4c79de067e649df8751d1e6123cb1e652cf2747b460fcf597a6e1101ec",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "temporary",
+            "to": "rotating"
+          },
+          "C.rationaleZh": {
+            "from": "暫時性未說明安排可變動。",
+            "to": "rotating schedule指輪班制，由公司依序排定班別，員工不能自行選擇上班時間。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 temporary 放回題幹可成立 (暫時性的彈性工時)，解析亦承認未說明；改為 rotating。"
+    },
+    {
+      "questionId": "Q-CEEC108-L4-0410-S001-GM01",
+      "level": 4,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "bbd19de08df631511b109b31a3a14f6f5a062d7db43acddbc585befba5d4676c",
+      "newSha256": "00fcff39689259b24278bbce0801bc7a84e3cda5da812e5eaf417bd329c40d9c",
+      "changes": {
+        "questionText": {
+          "from": "The nature reserve has introduced rules that _____ visitors to feed wild animals, since human food can damage their health and alter their behavior.",
+          "to": "The nature reserve has introduced rules that _____ feeding the wild animals, since human food can damage their health and alter their natural behavior."
+        },
+        "translation": {
+          "from": "自然保護區制定禁止遊客餵食野生動物的規定，因人類食物可能損害其健康並改變行為。",
+          "to": "自然保護區制定規定，禁止餵食野生動物，因為人類食物可能損害牠們的健康並改變其自然行為。"
+        },
+        "explanation": {
+          "from": "rules及damage health指出禁止。",
+          "to": "since human food can damage their health說明規定的目的在禁止餵食，forbid feeding即禁止餵食。"
+        },
+        "options": {
+          "A.text": {
+            "from": "persuade",
+            "to": "require"
+          },
+          "A.rationaleZh": {
+            "from": "說服遊客餵食會造成傷害。",
+            "to": "規定要求餵食，與人類食物有害動物健康的理由相反。"
+          },
+          "B.text": {
+            "from": "require",
+            "to": "schedule"
+          },
+          "B.rationaleZh": {
+            "from": "要求餵食與保護動物相反。",
+            "to": "schedule feeding只是安排餵食時間，動物仍會吃到人類食物，無法避免傷害。"
+          },
+          "C.text": {
+            "from": "remind",
+            "to": "describe"
+          },
+          "C.rationaleZh": {
+            "from": "提醒去餵食不符合規定目的。",
+            "to": "規定若只描述餵食方式而不加限制，無法避免人類食物損害動物健康。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "三個誘答 persuade/require/remind 都是「促使遊客餵食」，與規範 §4 forbid 範例相同；改寫題幹為 rules that _____ feeding，誘答改為 require、schedule、describe。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0318-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "08e5cd3431ed0880ead9ddcb2338130f89bb2595a66fe93ad11ff14c80091c1c",
+      "newSha256": "4536923b463e428aadad217684ad0877f052c8485c9417a649bff25f6e4000c6",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "heatwave",
+            "to": "recession"
+          },
+          "B.rationaleZh": {
+            "from": "熱浪著重高溫，題幹只有缺乏降雨的線索。",
+            "to": "經濟衰退不是由數月無雨造成；as子句說明的是缺雨帶來的災害。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 heatwave 放回題幹接近成立 (長期熱浪伴隨無雨)，解析亦承認僅缺降雨線索；改為 recession。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0325-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "de533dd12497216b7ae66a5f7552a7c42c8ca7e8f828a37350871f30922cc44e",
+      "newSha256": "e2ad11d73f11f93a39e56c125c970682ea78ca8e3f35e279065a0b567273a717",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "lengthy",
+            "to": "monotonous"
+          },
+          "A.rationaleZh": {
+            "from": "冗長僅描述時間，非表達能力。",
+            "to": "單調乏味的演講難以讓聽眾感動落淚，也與清晰、用字講究的表達相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 lengthy 放回題幹可成立 (冗長但動人的演講)；改為 monotonous。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0333-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "a09c50cdab3f745a3700bee0ce57b63336c9c6e6cd01e5c5ebdb9bdc2dd28bce",
+      "newSha256": "f052541a60ee8d607a04a30eb30b9f09c6004b88367f6528b0220a251d9d115b",
+      "changes": {
+        "questionText": {
+          "from": "The young _____ invested her own savings to launch a business that develops affordable educational software for students who lack access to tutoring.",
+          "to": "Instead of working for someone else, the young _____ invested her own savings to launch a business that develops affordable educational software for students."
+        },
+        "translation": {
+          "from": "這位年輕創業者投入自己的積蓄創辦企業，為缺乏補習機會的學生開發平價教育軟體。",
+          "to": "這位年輕創業者不替別人工作，而是投入自己的積蓄創辦企業，為學生開發平價教育軟體。"
+        },
+        "explanation": {
+          "from": "launch a business及own savings指出創業者。",
+          "to": "Instead of working for someone else與launch a business指出創業者。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "稽查員負責查核，不是創業者。",
+            "to": "稽查員受雇於機關執行查核，與不替別人工作、自行創業矛盾。"
+          },
+          "C.rationaleZh": {
+            "from": "受雇者不以創辦企業為其身分特徵。",
+            "to": "受雇者正是替別人工作的人，與Instead of working for someone else矛盾。"
+          },
+          "D.rationaleZh": {
+            "from": "顧客購買商品，而非創立與經營企業的人。",
+            "to": "顧客是購買商品的一方，不是投入積蓄創辦企業的身分。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 employee、customer 放回原題幹都成立 (任何人都可用積蓄創業)；題幹加入 Instead of working for someone else 線索。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0338-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fdc0d394d00ec5e08305f673ae955bd09696289b9cbc878025e2ceca588c0616",
+      "newSha256": "aabe3483d40ea82d6e2095619dadac189bde251e14e4d55b49c41e79cb876bf9",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "分數表示比例，不一定具有等式兩邊。",
+            "to": "分數只表示比例，沒有「兩邊相等」需要求出未知數。"
+          },
+          "D.rationaleZh": {
+            "from": "圖解不必含等號或未知數。",
+            "to": "圖解是圖示，不能以求出使兩邊相等的未知數來「解」。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A、D 解析以「不一定」「不必」作答，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0351-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "bf218afccf632dbb863fafd68d24d5e67bb8f61733118ab5a736dbadd7dd3573",
+      "newSha256": "b30d735b2c1169752b59534c8e7c9a34acf89e7a1e4921fb509e8cd57cb8e1bc",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "specialize",
+            "to": "persist"
+          },
+          "A.rationaleZh": {
+            "from": "專精特定領域非逐步演變的同義詞。",
+            "to": "persist指堅持不變，正是無限期依賴舊方法，與instead of relying indefinitely矛盾。"
+          },
+          "B.rationaleZh": {
+            "from": "競爭並不必然改變自身方法。",
+            "to": "compete只說明與對手競爭，不能與「依賴過去的方法」形成對比；句中強調隨消費習慣改變而調整自身。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 specialize 放回題幹可成立 (隨時間走向專精也是改變)，解析僅稱非同義詞；改為 persist，並重寫 compete 解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0353-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "8889cca299aae0dd4b3d5534e75ffe6de3d0a4041feeb97a43bbc91150264e50",
+      "newSha256": "70d4b277810ce568c971d29e73b08ceac6b4bc67cd17f7528edc0e1e459fc21a",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "revise",
+            "to": "balance"
+          },
+          "D.rationaleZh": {
+            "from": "修改預算不是實際花費超過原額。",
+            "to": "材料漲價又需增聘工人，支出只會增加，無法因此達成預算平衡。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 revise 放回題幹可成立 (物價上漲時修訂預算)；改為 balance。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0355-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "87324c2a94f4e7950a8a8f711bfc865a5ebfaa4cc69e78d3ffc2934561048a48",
+      "newSha256": "e0c430780b664f91fbc179524762a280c4af3c0213742ad49e81eb88c943e254",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "gradual",
+            "to": "beneficial"
+          },
+          "B.rationaleZh": {
+            "from": "逐漸增加不代表已過量。",
+            "to": "有益的曝曬不會傷害皮膚，與can damage the skin矛盾。"
+          },
+          "C.rationaleZh": {
+            "from": "間接照射與未防護的長時間戶外曝曬不同。",
+            "to": "間接照射指透過反射或遮蔽接觸陽光，與長時間在戶外、毫無防護的直接曝曬情境不符。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 gradual 放回題幹可成立，解析亦承認「不代表」；改為 beneficial，並重寫 indirect 解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L5-0386-S001-GM01",
+      "level": 5,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "d30429ee58394fda05818e4b6ad75c5b0b790bdc9682fe9b4da1900d48f54505",
+      "newSha256": "b0554273b797da6d10e82229348432ba42f4a5587205b79ec3ef1a9a8079467e",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "壓力與給予調整空間不同。",
+            "to": "give pressure不是自然搭配 (應為put pressure on)，且課綱是放寬限制讓教師依需求調整，而非施壓。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0319-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "7ab5b074f0ea759b53117e3578386c31fbbb2da74ad8388b3fae12d5ad07661b",
+      "newSha256": "f8ab1637ab83d59dcd78e52113e9fd429c74e818fc985c5cb3a136e35dca87f2",
+      "changes": {
+        "options": {
+          "A.text": {
+            "from": "specialize",
+            "to": "believe"
+          },
+          "A.rationaleZh": {
+            "from": "專攻某方面並不表示能獲得全班最高分。",
+            "to": "believe in表示相信，無法說明她在實作專題中持續拿到最高分的表現。"
+          },
+          "B.text": {
+            "from": "participate",
+            "to": "hesitate"
+          },
+          "B.rationaleZh": {
+            "from": "參與不表示能力優異。",
+            "to": "猶豫不前與持續拿到班上最高分的優異表現矛盾。"
+          },
+          "D.rationaleZh": {
+            "from": "失敗與教師發現天分後的轉變不合。",
+            "to": "失敗與持續拿到班上最高分矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 specialize、participate 放回題幹都成立 (開始專攻或參與實作專題並拿最高分)；D 解析引用題幹沒有的「教師發現天分」。改為 believe、hesitate，並重寫 D 解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0323-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "8de107aa86c0c5e7e29b75993001c745433b632c2c656afd1689d4f264ce795f",
+      "newSha256": "68a2b5dab2b4c9f91767243c39851ef682e44a059a4d21c5da4df1289832621e",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "absent",
+            "to": "recovering"
+          },
+          "C.rationaleZh": {
+            "from": "缺席不表示正式獲豁免。",
+            "to": "recovering from表示從傷病中恢復，游泳測驗不是傷病；句中是依醫療證明免除課程規定。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 absent 放回題幹接近成立 (持醫療證明而缺席測驗、改交作業)；改為 recovering。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0327-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "45ab8761f8304043a427a3c312504bc5e79c5e95157c0978465938830d4ca23b",
+      "newSha256": "f4e7438991e2738f977f0bfececca77f6d32258ce27da8aefae2a928cb2509a3",
+      "changes": {
+        "options": {
+          "C.rationaleZh": {
+            "from": "擴大會員資格未提及。",
+            "to": "會員資格不會因未續約而擴大；unless you renew顯示不續約的後果是失效。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 C 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0340-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2ec112cc5e1ed60f5733033db21289fab9ab0ada70159895d99e9af3deb906bc",
+      "newSha256": "75d24207cb2be1db5bf24d4a2747687d316c4802836a306897d7b8a5d332130f",
+      "changes": {
+        "explanation": {
+          "from": "too weak to stand的情境指出虛弱。",
+          "to": "數日未進食且無法獨自站立，指出身體虛弱，feeble即虛弱的。"
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "詳解引用題幹沒有的 too weak to stand，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0343-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "125dda3ccd484d34e382b0ecb7abb11946dd581883a269cb7ae13b2e0fadf269",
+      "newSha256": "81542ad483563c7253a6550fd4508811e7de44ee90f8239fbe4f94c2d99fa847",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "mulch",
+            "to": "gravel"
+          },
+          "C.rationaleZh": {
+            "from": "覆蓋物主要覆蓋土壤表面，句中重點為補充養分。",
+            "to": "碎石只能改善排水，不是有機物，也無法補回收成耗損的養分。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 mulch 放回題幹接近成立 (有機覆蓋物分解後也補充養分)，解析亦承認；改為 gravel。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0351-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "9e8b37e08dded6c325363397c36b12323f041a88de31d56af0504f4d21a2002a",
+      "newSha256": "cc735bc65a0b789356c84241f6c1660a202f4eb31c374e55b240bbc3de02289b",
+      "changes": {
+        "options": {
+          "D.rationaleZh": {
+            "from": "一般功能特徵未必有問題。",
+            "to": "feature指設計上的特點，不會被形容為serious並導致產品召回。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 D 解析「未必」語氣不足以排除，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0352-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "fb83ddc8d4ffd7f4b29e8c51978ebc1b79c9c5bab4feb8fe259d4969fecafb04",
+      "newSha256": "9aa8d22e85caf58a3a73e5d35a95f2065227b2400310556f6b8ceafac833386c",
+      "changes": {
+        "options": {
+          "C.text": {
+            "from": "relocate",
+            "to": "hesitate"
+          },
+          "C.rationaleZh": {
+            "from": "搬遷未提企業離開城鎮。",
+            "to": "猶豫不前無法吸引更多顧客或為鎮民創造工作機會。"
+          },
+          "D.text": {
+            "from": "merge",
+            "to": "protest"
+          },
+          "D.rationaleZh": {
+            "from": "合併需有企業結合的線索。",
+            "to": "抗議車站啟用與吸引顧客、創造就業的正面結果不符。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 relocate、merge 放回題幹都接近成立 (車站啟用後商家遷入或合併並吸引顧客)；改為 hesitate、protest。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0356-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "d8e0107825472ad00ec379708cc0bb884eb9ae097de7dc1ec0627043d3f1c5fe",
+      "newSha256": "603420204e03322278890264a3754066fd97dda566432c8b91584dd0b05dd56f",
+      "changes": {
+        "questionText": {
+          "from": "Despite months of preparation, the defending champion proved to be particularly _____ because her exceptional skills made victory difficult for even experienced players.",
+          "to": "Even for players who had prepared for months, the defending champion proved particularly _____, as her exceptional skills made victory almost impossible."
+        },
+        "translation": {
+          "from": "儘管準備數月，衛冕冠軍仍特別難以應付，因為她的優異技巧使經驗豐富的選手也難以獲勝。",
+          "to": "即使對準備了數月的選手而言，衛冕冠軍仍特別難以應付，因為她的優異技巧讓人幾乎不可能獲勝。"
+        },
+        "explanation": {
+          "from": "exceptional skills及victory difficult指出強大難應付。",
+          "to": "exceptional skills made victory almost impossible指出難以應付，formidable即難以應付的。"
+        },
+        "options": {
+          "A.rationaleZh": {
+            "from": "可預測性未提及且不表示難以擊敗。",
+            "to": "可預測的對手較容易應付，與優異技巧讓人幾乎無法獲勝不合。"
+          },
+          "B.rationaleZh": {
+            "from": "缺乏經驗不合衛冕及優異技巧。",
+            "to": "衛冕冠軍且技巧優異，不會是缺乏經驗的。"
+          },
+          "D.rationaleZh": {
+            "from": "脆弱易受攻擊與難以擊敗相反。",
+            "to": "脆弱易受攻擊與幾乎無法被擊敗相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "原題幹 Despite months of preparation 的主詞不明 (似指冠軍自己準備)，邏輯不通；改寫題幹並同步改寫解析。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0359-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "78302906ec0d34d305b63dc4c9d2d18fb5646b29d7d6683da3b1c427709ffd80",
+      "newSha256": "694cc6236716d55704fb8847a2829477c298f8781de2b047f1ebdab491600af4",
+      "changes": {
+        "options": {
+          "D.text": {
+            "from": "annual",
+            "to": "unplanned"
+          },
+          "D.rationaleZh": {
+            "from": "年度性需有每年一次的資訊。",
+            "to": "unplanned指未經規劃，與已收到詳細議程、預定下個月舉行矛盾。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 annual 放回題幹可成立 (下個月舉行的年度研討會)；改為 unplanned。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0360-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "2d02645589078237ffa903831425f53d9acea3c94197ff1ba391a6381b515c8b",
+      "newSha256": "bfc059471e5c3fd09e053333eff7b21af3fbc3b1714602d7d1d99a4202643c9c",
+      "changes": {
+        "options": {
+          "B.rationaleZh": {
+            "from": "稀釋通常降低濃度。",
+            "to": "dilute指稀釋，會降低營養濃度，與提高營養價值相反。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 B 解析不具體，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0362-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "013c6ab5e6ff3577ad3e86334b992ac3276adfe71522b26b6b9197329a85ccae",
+      "newSha256": "6658f17c07aad8e6346831dee06a56d804152b0c7311a876d907b28f9e186191",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "bruise",
+            "to": "cramp"
+          },
+          "B.rationaleZh": {
+            "from": "瘀青主要涉及皮下出血而非骨裂。",
+            "to": "抽筋是肌肉突然收縮，不會發生在踝骨內，也不需要休息數週。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 bruise 放回題幹可成立 (bone bruise 骨挫傷也需休息數週)；改為 cramp。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0375-S001-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "4befbb9887642935dd0edd87aaab9d50fae71387a8e94afd1b72dbb6f793b00a",
+      "newSha256": "6db80240b98d17771d78b3e011f0c7b953efaeed4d9d4fdbfd484ee941fb8723",
+      "changes": {
+        "options": {
+          "A.rationaleZh": {
+            "from": "配件不一定是衣服本身。",
+            "to": "accessory指皮帶、圍巾等配件，不包括從襯衫到外套的衣物。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 A 解析「不一定」語氣不足以排除，重寫。"
+    },
+    {
+      "questionId": "Q-CEEC108-L6-0376-S002-GM01",
+      "level": 6,
+      "questionType": "gsat-mock",
+      "previousRevision": 0,
+      "newRevision": 1,
+      "previousSha256": "1010a1a0ba1de8ec3df2a450379679458da77bda427889cd72f549f99feee3e4",
+      "newSha256": "bc21ef9ab4160344d0e7645bb4c7311025776cdd40c084c9ff0a89a3d1958c3c",
+      "changes": {
+        "options": {
+          "B.text": {
+            "from": "stimulate",
+            "to": "reduce"
+          },
+          "B.rationaleZh": {
+            "from": "刺激興趣屬宣傳，非測量原有需求。",
+            "to": "公司準備推出新服務，不會以調查降低公眾興趣；調查是用來估量需求。"
+          }
+        },
+        "source": {
+          "from": "authored",
+          "to": "revised"
+        }
+      },
+      "reason": "誘答 stimulate 放回題幹接近成立 (以調查宣傳、刺激興趣)；改為 reduce。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "explicitUserMessage": "同意第四輪185題增補題庫的完整複核及修訂結果，正式授權以Howard Chang名義核准全部185題，包含129題直接通過及56題修訂後通過的題目。請直接完成以下工作，不需再次等待授權：1. 正式核准QB-L1-104至QB-L6-104全部六級增補題庫。2. 以當時最新main分支完成lock、promote、PR建置、合併及GitHub Actions正式部署。3. 如其他輪次PR已先合併，重新整合main、重建資料並執行全部驗證。4. 確認既有題目、ID、revision、dependsOn及學生學習紀錄不受影響。5. 維持Derived僅原有4題授權，不新增授權，維持兩個字彙學習平台相互獨立。(6～10 為結案稽核、規範及記憶更新)",
+    "scope": "第四輪增補題庫 QB-L1-104～QB-L6-104 (185 題：GSAT-mock 180、preposition 5，Claude Reviewed 版)。不修改 QB-L?-004 894 題；Derived 授權不變；52 個暫不出題字義維持排除。",
+    "questionCount": 185,
+    "passedWithoutRevision": 129,
+    "claudeRevisedQuestions": 56,
+    "derivedRulesAuthorized": 0,
+    "sourceZipSha256": "e012814c47a59d9bdf2bd5a1ef39d68ab1c8e338e18c61870ea66e4b6cfa94c6",
+    "claudeReviewedZipSha256": "be72ec4f4b7f3be75df9b69f391797e2b62469fa3735047653b3c25d1a0bafd6",
+    "importId": "IMP-20261214-085044",
+    "basedOn": "main 363870e (v0.14.1)"
+  }
+}
