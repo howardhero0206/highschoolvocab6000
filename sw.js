@@ -13,8 +13,8 @@
 
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
-const VERSION = '0.14.2';
-const BUILD = 'b768831705f7';
+const VERSION = '0.14.3';
+const BUILD = '67f71107d3de';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -30,14 +30,14 @@ const CORE = [
   ["css/quiz.css","a7d784a5b9fa037c186f328a054bf907a5ffc0f5c237a6e1ac499d95d13a18c4",34705],
   ["css/review.css","dda2eb8c0e50e7b52df087a2a28eb24b20199fcf23af3f00897f6f166f98c370",22886],
   ["css/tools.css","ce4b48ed36dde11dc73028cddb8f0a610c4e99f0f011ccfded6a80a7d1c11e0b",12120],
-  ["data/changelog.json","ac84fecf904b4fa5f85ae61a5cf4671e72944f8b01928cf36842450031196167",11419],
+  ["data/changelog.json","745e392646e2afc9d91183a752cf29b8a9f9949fe3c088bdf56082466d096e1d",11419],
   ["data/levels/L1/summary.json","67db614753f952fccf928a66f5091a6bfd19f3b8fe1e02089d41160fa780b555",159514],
   ["data/levels/L2/summary.json","1c79d57cdf92df14d02cb6da8397ff25724632c2a77e71b3afdeb851a3f4ddfb",154623],
   ["data/levels/L3/summary.json","7e746d6c74c45cfa2e62c1bbb7cac92ca14b5c24f76c8ddf14395f4b23a761a5",144450],
   ["data/levels/L4/summary.json","b0db2493ca3da1f2a4ff65c6896f01deea30f5598232e41a6d2459f57e5454a9",146422],
   ["data/levels/L5/summary.json","ef2765471b5855f1dd2a4f613cdf3191a7f109aa98df0ea6438fadc0b224e38a",142948],
   ["data/levels/L6/summary.json","2f80bddb59235af2e858cf3b7cacffa7d497eb6975fd5ecef1b83d30b2bac753",140023],
-  ["data/manifest.json","77a7bfc2a148ef48ab3c55b1e99c23207c3d336d6ddd3cf0cace869c7b826c0e",21445],
+  ["data/manifest.json","427de1dec46963fe3a19636314d0cd11933be3ca2c5cda593628cbc350fca2c3",21445],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","b7ee85cf11a31c3f0b4985c328677070da4015568788dddcf57d526128f1e750",112184],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
@@ -105,7 +105,7 @@ const CORE = [
   ["js/reviewlog.js","5ecf39c2933949a7b6f35814e2fbdc7b1e05ef5f18e16fe3e32a0434614a90a8",8085],
   ["js/search.js","94dc3e248f5857eab8202b778e6656947437da7b9ff9186d9f19cc3514322103",11027],
   ["js/settings.js","8b689b70f2d74446c4aa3e175000d13842b5f3f1b697a5bfaa9164a8dd337c4a",6543],
-  ["js/site.js","3bd30fbdf634ba569fc654c7d5ca67f1b6b2ceda84d9ea4e5116838cc9616797",3176],
+  ["js/site.js","b04cc7702bab7c77a8d10f8b5d8d0c6a494dfb57f57c5974c220fb88565e167f",3176],
   ["js/srs/engine.js","f95d39d31cf6bad7a0cb262ef93ad76d94ee2e207f992c22ab6a05100a5aa340",26654],
   ["js/srs/evidence.js","51a68a1612ef21b5a956962a9397db6986abc05966d49fa85398607b4200519f",3788],
   ["js/srs/fsrs.js","1bdfc4c788b8ffa18aa75039b6bd9b10e073a355de077d702b807c225f0d9188",6325],
