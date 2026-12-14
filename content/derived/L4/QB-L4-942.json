@@ -14,6 +14,8 @@
   "B-L3-006",
   "B-L3-007",
   "B-L3-008",
+  "B-L3-009",
+  "B-L3-010",
   "B-L4-000-R01",
   "B-L4-001",
   "B-L4-002",
@@ -23,6 +25,8 @@
   "B-L4-006",
   "B-L4-007",
   "B-L4-008",
+  "B-L4-009",
+  "B-L4-010",
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
@@ -31,69 +35,17 @@
   "B-L5-005",
   "B-L5-006",
   "B-L5-007",
-  "B-L5-008"
+  "B-L5-008",
+  "B-L5-009",
+  "B-L5-010"
  ],
  "level": 4,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:29:49+08:00",
+ "createdAt": "2026-12-14T12:57:17+08:00",
  "notes": [
   "Derived 候選題：cloze-typing (R-cloze-typing 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
-  {
-   "questionId": "Q-CEEC108-L4-0301-S001-CTD01",
-   "questionType": "cloze-typing",
-   "entryId": "CEEC108-L4-0301",
-   "formId": "CEEC108-L4-0301-F01",
-   "senseId": "CEEC108-L4-0301-S001",
-   "officialLevel": 4,
-   "cefr": "B2",
-   "questionText": "The teacher helped settle a _____ between two students who had different ideas about how to complete their shared assignment.",
-   "options": [],
-   "correctAnswer": "dispute",
-   "acceptedAnswers": [
-    "dispute"
-   ],
-   "translation": "教師協助解決兩位學生對如何完成共同作業意見不同而產生的糾紛。",
-   "explanation": "空格答案是 dispute，即 dispute(n.)「爭議；糾紛」在本句的詞形。",
-   "partOfSpeech": "n.",
-   "hint": {
-    "firstLetter": "d",
-    "letterCount": 7
-   },
-   "exampleId": "CEEC108-L4-0301-S001-EX01",
-   "dedupeGroup": "DG-CEEC108-L4-0301-S001-EX01",
-   "source": "derived",
-   "ruleId": "R-cloze-typing",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L4-0301-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L4-0301-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L4-0301",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L4-0301-S001-EX01",
-     "revision": 0,
-     "role": "stem"
-    }
-   ]
-  },
   {
    "questionId": "Q-CEEC108-L4-0301-S002-CTD01",
    "questionType": "cloze-typing",
@@ -27035,6 +26987,60 @@
     },
     {
      "id": "CEEC108-L4-0694-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0695-S001-CTD01",
+   "questionType": "cloze-typing",
+   "entryId": "CEEC108-L4-0695",
+   "formId": "CEEC108-L4-0695-F01",
+   "senseId": "CEEC108-L4-0695-S001",
+   "officialLevel": 4,
+   "cefr": "B2",
+   "questionText": "During _____, new students learned about school facilities and had opportunities to meet teachers and other members of their classes.",
+   "options": [],
+   "correctAnswer": "orientation",
+   "acceptedAnswers": [
+    "orientation"
+   ],
+   "translation": "在新生訓練期間，新生認識學校設施，並有機會認識老師與班上其他同學。",
+   "explanation": "空格答案是 orientation，即 orientation(n.)「新生訓練；職前說明」在本句的詞形。",
+   "partOfSpeech": "n.",
+   "hint": {
+    "firstLetter": "o",
+    "letterCount": 11
+   },
+   "exampleId": "CEEC108-L4-0695-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L4-0695-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-cloze-typing",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L4-0695-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0695-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0695",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0695-S001-EX01",
      "revision": 1,
      "role": "stem"
     }

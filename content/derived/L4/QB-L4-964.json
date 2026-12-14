@@ -14,6 +14,8 @@
   "B-L3-006",
   "B-L3-007",
   "B-L3-008",
+  "B-L3-009",
+  "B-L3-010",
   "B-L4-000-R01",
   "B-L4-001",
   "B-L4-002",
@@ -23,6 +25,8 @@
   "B-L4-006",
   "B-L4-007",
   "B-L4-008",
+  "B-L4-009",
+  "B-L4-010",
   "B-L5-000-R01",
   "B-L5-001",
   "B-L5-002-R01",
@@ -31,63 +35,17 @@
   "B-L5-005",
   "B-L5-006",
   "B-L5-007",
-  "B-L5-008"
+  "B-L5-008",
+  "B-L5-009",
+  "B-L5-010"
  ],
  "level": 4,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:29:49+08:00",
+ "createdAt": "2026-12-14T12:57:17+08:00",
  "notes": [
   "Derived 候選題：listen-spell (R-listen-spell 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
-  {
-   "questionId": "Q-CEEC108-L4-0347-S001-LSD01",
-   "questionType": "listen-spell",
-   "entryId": "CEEC108-L4-0347",
-   "formId": "CEEC108-L4-0347-F01",
-   "senseId": "CEEC108-L4-0347-S001",
-   "officialLevel": 4,
-   "cefr": "B2",
-   "questionText": "vt. 危及",
-   "options": [],
-   "correctAnswer": "endanger",
-   "acceptedAnswers": [
-    "endanger"
-   ],
-   "explanation": "聽到的字是 endanger(vt.，8 個字母)，意思是「危及」。",
-   "partOfSpeech": "vt.",
-   "hint": {
-    "firstLetter": "e",
-    "letterCount": 8,
-    "partOfSpeech": "vt."
-   },
-   "dedupeGroup": "DG-CEEC108-L4-0347-S001-SPELL",
-   "source": "derived",
-   "ruleId": "R-listen-spell",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L4-0347-S001",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L4-0347-F01",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L4-0347",
-     "revision": 0,
-     "role": "answer"
-    }
-   ]
-  },
   {
    "questionId": "Q-CEEC108-L4-0348-S001-LSD01",
    "questionType": "listen-spell",
@@ -24035,6 +23993,54 @@
    "dependsOn": [
     {
      "id": "CEEC108-L4-0767-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0767-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0767",
+     "revision": 0,
+     "role": "answer"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0767-S002-LSD01",
+   "questionType": "listen-spell",
+   "entryId": "CEEC108-L4-0767",
+   "formId": "CEEC108-L4-0767-F01",
+   "senseId": "CEEC108-L4-0767-S002",
+   "officialLevel": 4,
+   "cefr": "B2",
+   "questionText": "vt. 給予優先待遇",
+   "options": [],
+   "correctAnswer": "privilege",
+   "acceptedAnswers": [
+    "privilege"
+   ],
+   "explanation": "聽到的字是 privilege(vt.，9 個字母)，意思是「給予優先待遇」。",
+   "partOfSpeech": "vt.",
+   "hint": {
+    "firstLetter": "p",
+    "letterCount": 9,
+    "partOfSpeech": "vt."
+   },
+   "dedupeGroup": "DG-CEEC108-L4-0767-S002-SPELL",
+   "source": "derived",
+   "ruleId": "R-listen-spell",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L4-0767-S002",
      "revision": 1,
      "role": "answer"
     },

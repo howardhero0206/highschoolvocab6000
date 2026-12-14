@@ -65,9 +65,14 @@ const num = s => Number(String(s).replace(/[^\d]/g, '')) || 0;
     await p.goto(base + '#/library'); await p.waitForTimeout(800);
     // 第一頁可能已全部是完成教材 (Phase 4 起)：搜尋一個教材建置中的官方詞條 (取最長詞頭，避免 make 等常見字的搜尋結果因例句命中過多而不在第一頁)
     const pendWord = await p.evaluate(async () => { const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const ready = new Set(D.entries.map(e => e.entryId || e.id)); const hw = x => x.headword || x.officialHeadword || x.word || ''; const e = D.allEntries.filter(x => !ready.has(x.entryId || x.id)).sort((a, b) => hw(b).length - hw(a).length)[0]; return e ? hw(e) : ''; });
-    await p.locator('main input[type="search"]').first().fill(pendWord); await p.waitForTimeout(600);
-    const pend = await p.locator('article.pending, article.entry.pending').count();
-    ok('[official] 字庫顯示教材建置中詞條', pend > 0 && (await p.locator('main').innerText()).includes('教材建置中'), pend + ' 張');
+    if (pendWord) {
+      await p.locator('main input[type="search"]').first().fill(pendWord); await p.waitForTimeout(600);
+      const pend = await p.locator('article.pending, article.entry.pending').count();
+      ok('[official] 字庫顯示教材建置中詞條', pend > 0 && (await p.locator('main').innerText()).includes('教材建置中'), pend + ' 張');
+    } else {
+      // 第十輪起 6,012 詞條全部核准：字庫沒有教材建置中詞條，說明文字改為全部開放 (教材建置中顯示由 partial 模擬資料測試)
+      ok('[official] 全部官方詞條已核准，字庫沒有教材建置中詞條', counts.entries === mf.counts.official && (await p.locator('article.pending').count()) === 0 && (await p.locator('main').innerText()).includes('全部官方詞條都已開放學習'), counts.entries);
+    }
     ok('[official] 未核准詞條沒有熟悉度按鈕', (await p.locator('article.pending [data-act="lv"]').count()) === 0);
     // 試行詞條：字庫標記熟悉度 → 單字卡 → 智慧複習
     await p.locator('input[type=search]').first().fill('ability'); await p.waitForTimeout(900);

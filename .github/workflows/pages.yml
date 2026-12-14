@@ -21,7 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 6,012 詞條全部核准後，Python 單元回歸測試約 16 分鐘 (原 15 分鐘上限會在測試中途取消)
+    timeout-minutes: 35
     permissions:
       contents: read
       pages: read

@@ -80,7 +80,7 @@ export function createLibraryView(root, { mode, listKey }) {
       <h1 class="page-title">${isList ? '我的單字本' : isMy ? '我的單字本' : '分級字庫'}</h1>
       <p class="page-desc lib-desc">${isList ? '單字本只保存詞條與字義的參照；刪除單字本或移除項目不會影響熟悉度、收藏、複習排程與測驗紀錄。' : isMy
         ? '我的收藏：妳收藏的詞條與字義都在這裡，可以搜尋、篩選、標記熟悉度與批次取消收藏。'
-        : `大考中心高中英文參考詞彙表 (111 學年度起適用) ${fmtNum(data.counts.official)} 個官方詞條，依 Level 1～6 分級。已核准 ${fmtNum(data.counts.contentEntries)} 個詞條、${fmtNum(data.counts.approvedSenses)} 個字義；其餘詞條教材建置中，可先瀏覽詞頭、詞性及級別。`}</p>
+        : `大考中心高中英文參考詞彙表 (111 學年度起適用) ${fmtNum(data.counts.official)} 個官方詞條，依 Level 1～6 分級。已核准 ${fmtNum(data.counts.contentEntries)} 個詞條、${fmtNum(data.counts.approvedSenses)} 個字義${data.counts.contentEntries >= data.counts.official ? '，全部官方詞條都已開放學習。' : '；其餘詞條教材建置中，可先瀏覽詞頭、詞性及級別。'}`}</p>
     </header>
     ${isMy ? myTabsHTML('fav') : isList ? myTabsHTML('lists') : ''}
     ${isList ? '<section class="card wl-head" id="wl-head" aria-live="polite"></section>' : ''}
