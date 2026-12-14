@@ -1,0 +1,363 @@
+{
+ "documentType": "phase5-baseline",
+ "formatVersion": 1,
+ "createdAt": "2026-12-15 (台北)",
+ "createdBy": "Claude (Phase 5.0 唯讀盤點)",
+ "statusZh": "Phase 4 正式基準 (Phase 4 Baseline)。以下數字、ID、檔案雜湊與識別名稱在 Phase 5 期間不得任意變更；任何變更須有 Howard 書面決定、獨立 PR、回歸測試及本檔差異說明。",
+ "release": {
+  "version": "0.15.6",
+  "tag": "v0.15.6",
+  "tagCommit": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+  "githubRelease": "v0.15.6 — Phase 4 COMPLETED & DEPLOYED (2026-12-14T17:35:37Z 建立)",
+  "mainHead": "5ce23982d12117aa0812aeaae815baa6b6bc4968",
+  "mainHeadNoteZh": "PR #28 合併 (結案紀錄)。與標籤 9a5e142 的差異只有 content/review/phase4-final-remediation/ 5 個紀錄檔；data、js、css、tools、tests、schema、docs 的 git tree 完全相同。",
+  "diffTagToMain": [
+   "content/review/phase4-final-remediation/PHASE4_PROGRESS.md",
+   "content/review/phase4-final-remediation/README.md",
+   "content/review/phase4-final-remediation/dedupe_group_cooccurrence_test_post_merge.json",
+   "content/review/phase4-final-remediation/phase4_closure_record.json",
+   "content/review/phase4-final-remediation/post_merge_checks.json"
+  ],
+  "gitTrees": {
+   "data": {
+    "tag": "152aa5bb0e0361945ba5ad973ee54b1da3c09d83",
+    "main": "152aa5bb0e0361945ba5ad973ee54b1da3c09d83"
+   },
+   "js": {
+    "tag": "f88d25bcd0ae3f7daf5701ba0030608ee084dd2d",
+    "main": "f88d25bcd0ae3f7daf5701ba0030608ee084dd2d"
+   },
+   "css": {
+    "tag": "9a6011f28281c6e65180180c97e470b8566fb7b2",
+    "main": "9a6011f28281c6e65180180c97e470b8566fb7b2"
+   },
+   "tools": {
+    "tag": "796c63ab21fc4fad3bcff72494a6ffda87e90cfd",
+    "main": "796c63ab21fc4fad3bcff72494a6ffda87e90cfd"
+   },
+   "tests": {
+    "tag": "6f6e346a3d649c4504be5ad0d04050eda7b0af67",
+    "main": "6f6e346a3d649c4504be5ad0d04050eda7b0af67"
+   },
+   "schema": {
+    "tag": "dbac74c95e1891128747c6331798bd113cbbbd99",
+    "main": "dbac74c95e1891128747c6331798bd113cbbbd99"
+   },
+   "docs": {
+    "tag": "d50c683157a6c63519a085da931a2409a07d8f81",
+    "main": "d50c683157a6c63519a085da931a2409a07d8f81"
+   },
+   "content": {
+    "tag": "a9b7f57524ee77619b109d185baf8f3eb47f0369",
+    "main": "89fb505a900dd5d38dee3ced5c2dd0f29d6ae3da"
+   },
+   "content/batches": {
+    "tag": "5333da947ce5b7f12616306cc5ebe67e547f3f77",
+    "main": "5333da947ce5b7f12616306cc5ebe67e547f3f77"
+   },
+   "content/questions": {
+    "tag": "556fbcb5cd616fae1cf090931358f52103e29910",
+    "main": "556fbcb5cd616fae1cf090931358f52103e29910"
+   },
+   "content/derived": {
+    "tag": "44a99e51886cb64d50e27c5b11a210cc3345de5b",
+    "main": "44a99e51886cb64d50e27c5b11a210cc3345de5b"
+   },
+   "content/official": {
+    "tag": "a1c55faf240ff9dd966da24f004064b7aefbf88a",
+    "main": "a1c55faf240ff9dd966da24f004064b7aefbf88a"
+   }
+  },
+  "build": "849aa68658d8",
+  "buildNoteZh": "CI (run 49355055837) 與本機 node tools/build_site.mjs 產物同為 v0.15.6 build 849aa68658d8，228 個檔案 25.81 MB。",
+  "deploy": {
+   "workflowRun": 49355055837,
+   "commit": "5ce23982d12117aa0812aeaae815baa6b6bc4968",
+   "build": "success 18:01:52Z–18:23:27Z (UTC)",
+   "deploy": "success 18:23:31Z–18:23:41Z (UTC)",
+   "previousRun": 49340267666
+  },
+  "prs": {
+   "#27": "merged 2026-12-14T16:51:43Z → 9a5e142 (結案品質補修 v0.15.6)",
+   "#28": "merged 2026-12-14T18:01:45Z → 5ce2398 (結案紀錄)"
+  },
+  "openPullRequests": 0
+ },
+ "content": {
+  "officialEntries": 6012,
+  "perLevel": {
+   "1": 1002,
+   "2": 1002,
+   "3": 1002,
+   "4": 1002,
+   "5": 1002,
+   "6": 1002
+  },
+  "activeBatches": 66,
+  "batchFiles": 98,
+  "supersededBatches": 32,
+  "approvedSenses": 10189,
+  "approvedSensesByLevel": {
+   "1": 2215,
+   "2": 1815,
+   "3": 1622,
+   "4": 1558,
+   "5": 1531,
+   "6": 1448
+  },
+  "retiredSenses": {
+   "count": 1,
+   "list": [
+    "CEEC108-L3-0140-S003 chest n. 一組裝有特定物品的箱子；箱櫃"
+   ],
+   "referencedByApprovedQuestions": []
+  },
+  "idCounts": {
+   "entryId": 6012,
+   "formId": 6205,
+   "senseId": 10190,
+   "exampleId": 10262,
+   "collocationId": 20481
+  },
+  "duplicateIds": 0,
+  "stats": {
+   "entries": 6012,
+   "forms": 6205,
+   "derivatives": 5958,
+   "confusables": 3078,
+   "usageNotes": 1105,
+   "pron_ipa": 6364,
+   "pron_kk": 6364,
+   "pronunciationRecords": 6364,
+   "formsWithIPA": 6205,
+   "formsWithKK": 6205,
+   "approvedSenses": 10189,
+   "examples": 10261,
+   "collocations": 20479,
+   "particleCollocations": 1544,
+   "synonyms": 520,
+   "antonyms": 514,
+   "rareSensesConfirmed": 829
+  }
+ },
+ "questions": {
+  "authoredAll": 11021,
+  "authoredApproved": 10990,
+  "authoredHeld": 31,
+  "authoredApprovedByType": {
+   "cloze-choice": 3183,
+   "rare-sense": 747,
+   "polysemy": 4632,
+   "preposition": 815,
+   "gsat-mock": 1613
+  },
+  "derivedAuthorized": 4,
+  "derivedAuthorizedIds": [
+   "Q-CEEC108-L3-0003-S001-MAD01",
+   "Q-CEEC108-L5-0037-S001-MAD01",
+   "Q-CEEC108-L6-0058-S001-MAD01",
+   "Q-CEEC108-L6-0065-S001-MAD01"
+  ],
+  "derivedCandidates": 58804,
+  "studentSideTotal": 10994,
+  "distractorRationales": 32970,
+  "authoredDependencies": 35771,
+  "staleDependencies": 0,
+  "missingDependencies": 0,
+  "runtimeByLevelType": {
+   "L1/cloze-choice": 522,
+   "L1/gsat-mock": 187,
+   "L1/polysemy": 1324,
+   "L1/preposition": 165,
+   "L1/rare-sense": 166,
+   "L2/cloze-choice": 555,
+   "L2/gsat-mock": 231,
+   "L2/polysemy": 883,
+   "L2/preposition": 132,
+   "L2/rare-sense": 151,
+   "L3/cloze-choice": 550,
+   "L3/gsat-mock": 254,
+   "L3/matching": 1,
+   "L3/polysemy": 686,
+   "L3/preposition": 134,
+   "L3/rare-sense": 144,
+   "L4/cloze-choice": 512,
+   "L4/gsat-mock": 293,
+   "L4/polysemy": 631,
+   "L4/preposition": 147,
+   "L4/rare-sense": 124,
+   "L5/cloze-choice": 513,
+   "L5/gsat-mock": 324,
+   "L5/matching": 1,
+   "L5/polysemy": 597,
+   "L5/preposition": 128,
+   "L5/rare-sense": 92,
+   "L6/cloze-choice": 531,
+   "L6/gsat-mock": 324,
+   "L6/matching": 2,
+   "L6/polysemy": 511,
+   "L6/preposition": 109,
+   "L6/rare-sense": 70
+  }
+ },
+ "coverage": {
+  "approvedSenses": 10189,
+  "heldSenses": 138,
+  "heldIndexTotal": 139,
+  "heldIndexNotApproved": [
+   "CEEC108-L3-0140-S003"
+  ],
+  "eligibleSenses": 10051,
+  "coveredEligible": 10051,
+  "coveredByApprovedQuestion": 10036,
+  "coveredByVariantEquivalence": 15,
+  "uncoveredEligible": 0,
+  "coverageRate": 100.0
+ },
+ "holdsAndExceptions": {
+  "assessmentHoldIndex": 139,
+  "assessmentHoldNoteZh": "139 列＝138 個核准字義＋1 個已停用字義 (CEEC108-L3-0140-S003)，可命題字義 10,189−138＝10,051",
+  "authoredQuestionHolds": 31,
+  "authoredHoldsReleased": 2,
+  "officialPosFormalExceptions": 9,
+  "sensePosOutsideOfficialIncluded": 4,
+  "collocationCountExceptions": 3,
+  "variantCoverageEquivalence": 15,
+  "derivedHolds": 11,
+  "derivedHoldsReleased": 7,
+  "derivedAnswerVariantDecisions": 2,
+  "derivedExclusions": 0
+ },
+ "phase4Closure": {
+  "issues612": {
+   "resolved": 610,
+   "accepted-low-risk": 2
+  },
+  "existingRevisedQuestions": 149,
+  "existingRevisedNoteZh": "v0.15.6 修訂的 149 題 questionId／senseId／dedupeGroup 與標籤一致 (本次以 9a5e142 為基準重跑，revision 未再變動，符合凍結)"
+ },
+ "identity": {
+  "idScheme": "ceec108-v1",
+  "entryId": "CEEC108-L{1-6}-{0001-1002}",
+  "senseId": "{entryId}-S{001-999}",
+  "questionId": "Q-{senseId}-{MC|WC|SP|CC|CT|LI|LS|PO|PY|RS|MA|PR|GM}{D?}{NN}",
+  "quizTypeKeys": [
+   "meaning-choice",
+   "word-choice",
+   "spelling",
+   "cloze-choice",
+   "cloze-typing",
+   "listening",
+   "listen-spell",
+   "pos-choice",
+   "polysemy",
+   "rare-sense",
+   "matching",
+   "preposition",
+   "gsat-mock"
+  ],
+  "indexedDB": {
+   "name": "vocab6000-lab",
+   "version": 1,
+   "stores": [
+    "entryStates",
+    "senseStates",
+    "reviewStates",
+    "reviewLogs",
+    "quizResults",
+    "studyPlans",
+    "wordLists",
+    "meta"
+   ]
+  },
+  "localStoragePrefix": "vocab6000Lab.",
+  "cachePrefix": "vocab6000-lab-",
+  "broadcastPrefix": "vocab6000-lab",
+  "swScope": "/highschoolvocab6000/",
+  "backupFormat": "vocab6000-lab/progress",
+  "backupFormatVersion": 6,
+  "quizResultVersion": 1,
+  "fsrsParamsId": "vocab6000-fsrs6-default-r90-max365-v1",
+  "fsrsLibrary": "ts-fsrs 5.4.2 (FSRS-6)",
+  "scheduleFromQuiz": false
+ },
+ "site": {
+  "coreFiles": 118,
+  "coreRawMB": 3.69,
+  "coreGzipMB": 1.04,
+  "coreBrotliMB": 0.95,
+  "levelFiles": 108,
+  "levelRawMB": 22.08,
+  "allLevelsGzipMB": 7.02,
+  "allLevelsBrotliMB": 5.92,
+  "deployFiles": 228,
+  "deployMB": 25.81
+ },
+ "tests": {
+  "ci": {
+   "pythonUnittest": "76 項 OK (1,090.5 秒)",
+   "nodeUnit": "6 項通過 (ids-namespace)",
+   "checkUiText": "100 檔通過",
+   "checkIsolation": "93 檔通過",
+   "buildDataCheck": "10,994 題重建一致、58,804 候選題可重建",
+   "buildDerivedCheck": "142 檔一致",
+   "buildOfflineCheck": "一致"
+  },
+  "local20261215": {
+   "buildDataCheck": "pass (76 秒)",
+   "buildDerivedCheck": "pass (58,802 題重新組題＋2 題 pinned)",
+   "buildOfflineCheck": "pass",
+   "checkUiText": "pass",
+   "checkIsolation": "pass",
+   "nodeUnit": "6/6",
+   "buildSite": "build 849aa68658d8",
+   "phase4ClosureChecks": {
+    "runtime-counts": true,
+    "held-not-in-runtime": true,
+    "count-reconciliation": true,
+    "existing-149-preserved": false,
+    "issues-612": true,
+    "equivalence-and-holds": true,
+    "revision-dependsOn": true
+   }
+  },
+  "e2eNoteZh": "E2E (phase2-quiz、phase3、scenarios、retired-sense、isolation、final_smoke) 不在 CI；Phase 4 結案時全部通過 (content/review/phase4-final-remediation/post_merge_checks.json)。Phase 5.0 未改程式，未重跑 E2E。"
+ },
+ "fileSha256": {
+  "data/manifest.json": "754758806df5460690d19f3f5c59d67ecec43920da8b4785939e2dd77cf249fe",
+  "data/quiz/index.json": "a7b69e78f1de81798db2bb17da3b4d6f0bdb5ef9045a2526845a013fa7eca02a",
+  "data/official.json": "063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",
+  "content/official/Vocabulary6000_CEEC108_official.json": "bd6fcf29b32e3cd7a65ba1be940ffb8e9df7e2f64d9173f475cb592331063fe9",
+  "content/quiz-rules.json": "60ad3e9050d01598e335cf4948fabf6cb7a7f502fafd2218801f6f73d5dd38ba",
+  "content/derived-pinned.json": "1f4c9ace85fd32472e94eb4a4fb1b8a4a925d5d47e8aad2aedd98549de8356d1",
+  "content/derived-holds.json": "52ce68a2376cd69d19c3f39f566be560788abfa97e8bbb024a4fbc52a43e299b",
+  "content/derived-answer-variants.json": "b6adf3e3d2cbe2b3fe0cd333ad5d2bc8059745f9887e7dd6932e47d7556b07f2",
+  "content/authored-holds.json": "e0f2c96cffe5fe12f250f9312628aa4a0f2f61a7bcdb132bd60d5ef50a83ecdc",
+  "content/review/assessment_holds_index.json": "7523b1e609de0bcdc19510b1ec588b26fe4791743adc7901cbedbec49ab86db6",
+  "content/review/official_pos_gap_index.json": "da5da185ef80213dca79e9744c1e9236721ac28468cb44aaf0994ac767b07ae5",
+  "content/review/collocation_count_exceptions.json": "5700a16ad2b5ab8a88527c9b96f50a42674499b222e603266391e88cf5072ada",
+  "content/review/phase4-final-remediation/variant_coverage_equivalence.json": "c412c29266b453c16f1760415454261e497a6b9e06f741858799b64d9d48610d",
+  "content/review/phase4-final-remediation/phase4_closure_record.json": "e1f3424590b2c4d2771857b157f8b87b1340f4b3db0593b02b7776d33bd7d956",
+  "schema/vocabulary-content.schema.json": "d179e367caaa429121d06a37741ff9fa89104cf9d380bf7dcbc1a5c0079d72ac",
+  "schema/vocabulary-question.schema.json": "3802ed2660ed282b586ff5a3db6026825253ed9cb583d6e80439cfdd63e4aae9",
+  "sw.js": "b22d0bc89a766cb7c0f9d3ae1a275ba4b9028f2d3c78d067e344cf76240b6328",
+  "manifest.webmanifest": "2321abf555cb965bd70b59a6fea7e20501a2c6ff9f10ad39a4b5c160a035a941",
+  "js/site.js": "64220370b6453177c00aaa12738deb3238fdf1371336614d933c9e637214794d",
+  "js/ids.js": "6145b56706838c6c1e86f87beca779949ef73f871916403683125c5357f25177",
+  "js/namespace.js": "052854ce911cd04443a5a18b56e39790911b07b8eb44b6524284760196e76d12",
+  "js/store.js": "56d2276145f432f2dd52aed365460ba742c07b08b2ea5c4ba9f9de3243c10ca0",
+  "js/backup.js": "4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",
+  "js/quiz/types.js": "3cf1606bead135769985ec26ea779db10ee10d34ad20cdcbb7b9838481f6c2ae",
+  "js/quiz/qstore.js": "25e65e999223bfa346dfb1e430c74cc81525336981b6092e900df2104f7eadb4",
+  "js/srs/fsrs.js": "1bdfc4c788b8ffa18aa75039b6bd9b10e073a355de077d702b807c225f0d9188",
+  "js/srs/evidence.js": "51a68a1612ef21b5a956962a9397db6986abc05966d49fa85398607b4200519f"
+ },
+ "changeControlZh": [
+  "官方詞條、教材、題目、字義、例句、搭配詞的固定 ID 不得重新編號、刪除或重複使用；停用一律用 retired 並跑 retired-sense 回歸。",
+  "已核准教材及 Authored 題目內容 Phase 5 不修改 (Phase 4 已凍結)；如需修訂，另案經 Howard 核准並沿用 revision／dependsOn 機制。",
+  "Assessment Hold 139、Authored 暫緩 31、官方詞性例外 9、等效覆蓋 15 維持；解除須 Howard 決定並更新各輪來源檔。",
+  "Derived 只能經 Howard 以 authorize_rules.py 分批授權擴大；不得把 58,804 題整批設為開放。",
+  "IndexedDB 名稱與版本 1、localStorage 前綴、備份 format、Service Worker scope、manifest id、題型 key、FSRS PARAMS_ID 不得更改；需要新增資料時沿用預留 store／meta 並升備份 formatVersion (7)，保留 1～6 匯入。",
+  "每個 Phase 5 子階段獨立分支與 PR，未經 Howard 確認不得合併；部署只經 GitHub Actions main 流程。"
+ ]
+}
