@@ -4,9 +4,10 @@
  "generatedBy": "Claude",
  "generatedFrom": "有效且已核准的教材批次 vs content/official 官方詞性",
  "description": "全字庫官方詞性差異追蹤清單：官方詞性中，已核准教材尚無對應字義的詞性。官方原始紀錄 (officialPos) 不修改；不為補足詞性杜撰字義，也不強制出題。status：formal-exception (Howard 決定暫列正式例外)、pending-howard (待確認)、untracked (自動比對發現、尚待複核)。日後依辭典查核結果及高中階段教學價值決定是否補充字義；補充後重新產生本表即自動移除。",
- "count": 8,
+ "count": 9,
  "byStatus": {
-  "formal-exception": 8
+  "formal-exception": 8,
+  "pending-howard": 1
  },
  "items": [
   {
@@ -41,6 +42,22 @@
    "decidedAt": "2026-12-14",
    "noteZh": "Howard 2026-12-14 確認：保留用法說明，維持本輪不出題 (比照第五輪 initiate adj.、initiative adj. 正式例外)，保留官方詞性及追蹤紀錄。",
    "sourceFile": "content/review/phase4-round7/content_revision_record_r7.json"
+  },
+  {
+   "entryId": "CEEC108-L3-0946",
+   "level": 3,
+   "headword": "unique",
+   "officialPos": "adj./n.",
+   "missingPos": "n.",
+   "contentPos": [
+    "adj."
+   ],
+   "batchId": "B-L3-010",
+   "status": "pending-howard",
+   "decidedBy": null,
+   "decidedAt": null,
+   "noteZh": "MW、Oxford Learner's、Cambridge 皆只列形容詞；Collins 列名詞「獨一無二的人或物」但標為罕用，高中語境不會出現；不補字義，以用法說明處理，待 Howard 確認。",
+   "sourceFile": "content/review/phase4-round10/content_revision_record_r10.json"
   },
   {
    "entryId": "CEEC108-L5-0464",

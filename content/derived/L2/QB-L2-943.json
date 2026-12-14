@@ -15,6 +15,7 @@
   "B-L1-007",
   "B-L1-008",
   "B-L1-009",
+  "B-L1-010",
   "B-L2-000-R01",
   "B-L2-001",
   "B-L2-002-R01",
@@ -25,6 +26,7 @@
   "B-L2-007",
   "B-L2-008",
   "B-L2-009",
+  "B-L2-010",
   "B-L3-000-R01",
   "B-L3-001",
   "B-L3-002-R01",
@@ -34,11 +36,12 @@
   "B-L3-006",
   "B-L3-007",
   "B-L3-008",
-  "B-L3-009"
+  "B-L3-009",
+  "B-L3-010"
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:29:49+08:00",
+ "createdAt": "2026-12-14T12:57:17+08:00",
  "notes": [
   "Derived 候選題：cloze-typing (R-cloze-typing 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -26450,60 +26453,6 @@
    ]
   },
   {
-   "questionId": "Q-CEEC108-L2-0891-S001-CTD01",
-   "questionType": "cloze-typing",
-   "entryId": "CEEC108-L2-0891",
-   "formId": "CEEC108-L2-0891-F01",
-   "senseId": "CEEC108-L2-0891-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "Modern _____ allows students to learn about distant countries without leaving their classrooms.",
-   "options": [],
-   "correctAnswer": "technology",
-   "acceptedAnswers": [
-    "technology"
-   ],
-   "translation": "現代科技讓學生不必離開教室就能了解遙遠國家。",
-   "explanation": "空格答案是 technology，即 technology(n.)「科技；技術」在本句的詞形。",
-   "partOfSpeech": "n.",
-   "hint": {
-    "firstLetter": "t",
-    "letterCount": 10
-   },
-   "exampleId": "CEEC108-L2-0891-S001-EX01",
-   "dedupeGroup": "DG-CEEC108-L2-0891-S001-EX01",
-   "source": "derived",
-   "ruleId": "R-cloze-typing",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0891-S001",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0891-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0891",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0891-S001-EX01",
-     "revision": 1,
-     "role": "stem"
-    }
-   ]
-  },
-  {
    "questionId": "Q-CEEC108-L2-0892-S001-CTD01",
    "questionType": "cloze-typing",
    "entryId": "CEEC108-L2-0892",
@@ -27038,6 +26987,60 @@
     },
     {
      "id": "CEEC108-L2-0898-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0900-S001-CTD01",
+   "questionType": "cloze-typing",
+   "entryId": "CEEC108-L2-0900",
+   "formId": "CEEC108-L2-0900-F01",
+   "senseId": "CEEC108-L2-0900-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The police caught the _____ who had stolen several bicycles from the train station.",
+   "options": [],
+   "correctAnswer": "thief",
+   "acceptedAnswers": [
+    "thief"
+   ],
+   "translation": "警方抓到從火車站偷走數輛腳踏車的小偷。",
+   "explanation": "空格答案是 thief，即 thief(n.)「小偷」在本句的詞形。",
+   "partOfSpeech": "n.",
+   "hint": {
+    "firstLetter": "t",
+    "letterCount": 5
+   },
+   "exampleId": "CEEC108-L2-0900-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0900-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-cloze-typing",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0900-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0900-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0900",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0900-S001-EX01",
      "revision": 1,
      "role": "stem"
     }

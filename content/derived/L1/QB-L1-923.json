@@ -1,0 +1,657 @@
+{
+ "format": "vocab6000-lab/question-bank",
+ "formatVersion": 1,
+ "schemaVersion": "1.0.1",
+ "batchId": "QB-L1-923",
+ "datasetId": "ceec108-vocabulary6000",
+ "contentBatchIds": [
+  "B-L1-000-R01",
+  "B-L1-001",
+  "B-L1-002-R01",
+  "B-L1-003-R01",
+  "B-L1-004-R01",
+  "B-L1-005",
+  "B-L1-006",
+  "B-L1-007",
+  "B-L1-008",
+  "B-L1-009",
+  "B-L1-010",
+  "B-L2-000-R01",
+  "B-L2-001",
+  "B-L2-002-R01",
+  "B-L2-003-R01",
+  "B-L2-004-R01",
+  "B-L2-005",
+  "B-L2-006",
+  "B-L2-007",
+  "B-L2-008",
+  "B-L2-009",
+  "B-L2-010"
+ ],
+ "level": 1,
+ "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdAt": "2026-12-14T12:57:17+08:00",
+ "notes": [
+  "Derived 候選題：word-choice (R-word-choice 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L1-0997-S002-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-0997",
+   "formId": "CEEC108-L1-0997-F01",
+   "senseId": "CEEC108-L1-0997-S002",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "n. 昨天；過去",
+   "options": [
+    {
+     "key": "A",
+     "text": "childhood",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0153-S001",
+     "formId": "CEEC108-L2-0153-F01"
+    },
+    {
+     "key": "B",
+     "text": "existence",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0328-S001",
+     "formId": "CEEC108-L2-0328-F01"
+    },
+    {
+     "key": "C",
+     "text": "yesterday",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0997-S002",
+     "formId": "CEEC108-L1-0997-F01"
+    },
+    {
+     "key": "D",
+     "text": "attention",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0054-S001",
+     "formId": "CEEC108-L2-0054-F01"
+    }
+   ],
+   "correctAnswer": "yesterday",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "yesterday"
+   ],
+   "explanation": "「昨天；過去」(n.)對應的英文是 yesterday。其他選項：attention(n. 注意力；關注)、childhood(n. 童年；兒童時期)、existence(n. 存在；生存)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-0997-S002-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0997-S002",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0997-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0997",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0054-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0054-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0153-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0153-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0328-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0328-F01",
+     "revision": 1,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0998-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-0998",
+   "formId": "CEEC108-L1-0998-F01",
+   "senseId": "CEEC108-L1-0998-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "adv. 還；尚未",
+   "options": [
+    {
+     "key": "A",
+     "text": "yet",
+     "partOfSpeech": "adv.",
+     "senseId": "CEEC108-L1-0998-S001",
+     "formId": "CEEC108-L1-0998-F01"
+    },
+    {
+     "key": "B",
+     "text": "ill",
+     "partOfSpeech": "adv.",
+     "senseId": "CEEC108-L2-0446-S002",
+     "formId": "CEEC108-L2-0446-F01"
+    },
+    {
+     "key": "C",
+     "text": "low",
+     "partOfSpeech": "adv.",
+     "senseId": "CEEC108-L1-0509-S002",
+     "formId": "CEEC108-L1-0509-F01"
+    },
+    {
+     "key": "D",
+     "text": "due",
+     "partOfSpeech": "adv.",
+     "senseId": "CEEC108-L2-0282-S004",
+     "formId": "CEEC108-L2-0282-F01"
+    }
+   ],
+   "correctAnswer": "yet",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "yet"
+   ],
+   "explanation": "「還；尚未」(adv.)對應的英文是 yet。其他選項：low(adv. 低地；低聲地)、due(adv. 正(指方位))、ill(adv. 不善地；不好地)。",
+   "partOfSpeech": "adv.",
+   "dedupeGroup": "DG-CEEC108-L1-0998-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-0998-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0998-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0998",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0509-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0509-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0282-S004",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0282-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0446-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0446-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-1000-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-1000",
+   "formId": "CEEC108-L1-1000-F01",
+   "senseId": "CEEC108-L1-1000-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "adj. 年輕的；幼小的",
+   "options": [
+    {
+     "key": "A",
+     "text": "equal",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0315-S001",
+     "formId": "CEEC108-L2-0315-F01"
+    },
+    {
+     "key": "B",
+     "text": "happy",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L1-0377-S001",
+     "formId": "CEEC108-L1-0377-F01"
+    },
+    {
+     "key": "C",
+     "text": "young",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L1-1000-S001",
+     "formId": "CEEC108-L1-1000-F01"
+    },
+    {
+     "key": "D",
+     "text": "comic",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0177-S001",
+     "formId": "CEEC108-L2-0177-F01"
+    }
+   ],
+   "correctAnswer": "young",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "young"
+   ],
+   "explanation": "「年輕的；幼小的」(adj.)對應的英文是 young。其他選項：happy(adj. 快樂的；滿意的)、equal(adj. 相等的；平等的)、comic(adj. 滑稽的；喜劇的)。",
+   "partOfSpeech": "adj.",
+   "dedupeGroup": "DG-CEEC108-L1-1000-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-1000-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1000-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1000",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0377-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0377-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0315-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0315-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0177-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0177-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-1000-S002-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-1000",
+   "formId": "CEEC108-L1-1000-F01",
+   "senseId": "CEEC108-L1-1000-S002",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "n. 幼獸；幼鳥",
+   "options": [
+    {
+     "key": "A",
+     "text": "young",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-1000-S002",
+     "formId": "CEEC108-L1-1000-F01"
+    },
+    {
+     "key": "B",
+     "text": "chart",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0146-S001",
+     "formId": "CEEC108-L2-0146-F01"
+    },
+    {
+     "key": "C",
+     "text": "while",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0968-S002",
+     "formId": "CEEC108-L1-0968-F01"
+    },
+    {
+     "key": "D",
+     "text": "guava",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0415-S001",
+     "formId": "CEEC108-L2-0415-F01"
+    }
+   ],
+   "correctAnswer": "young",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "young"
+   ],
+   "explanation": "「幼獸；幼鳥」(n.)對應的英文是 young。其他選項：chart(n. 圖表；表格)、while(n. 一段時間)、guava(n. 芭樂；番石榴)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-1000-S002-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-1000-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1000-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1000",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0146-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0146-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0968-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0968-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0415-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0415-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-1001-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-1001",
+   "formId": "CEEC108-L1-1001-F01",
+   "senseId": "CEEC108-L1-1001-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "n. 零",
+   "options": [
+    {
+     "key": "A",
+     "text": "zero",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-1001-S001",
+     "formId": "CEEC108-L1-1001-F01"
+    },
+    {
+     "key": "B",
+     "text": "hour",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0414-S001",
+     "formId": "CEEC108-L1-0414-F01"
+    },
+    {
+     "key": "C",
+     "text": "camp",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0138-S001",
+     "formId": "CEEC108-L1-0138-F01"
+    },
+    {
+     "key": "D",
+     "text": "kind",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0455-S002",
+     "formId": "CEEC108-L1-0455-F01"
+    }
+   ],
+   "correctAnswer": "zero",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "zero"
+   ],
+   "explanation": "「零」(n.)對應的英文是 zero。其他選項：hour(n. 小時)、kind(n. 種類)、camp(n. 營地；營隊)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-1001-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-1001-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1001-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-0414-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0414-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0455-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0455-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0138-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0138-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L1-1002-S001-WCD01",
+   "questionType": "word-choice",
+   "entryId": "CEEC108-L1-1002",
+   "formId": "CEEC108-L1-1002-F01",
+   "senseId": "CEEC108-L1-1002-S001",
+   "officialLevel": 1,
+   "cefr": "A2",
+   "questionText": "n. 動物園",
+   "options": [
+    {
+     "key": "A",
+     "text": "zoo",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-1002-S001",
+     "formId": "CEEC108-L1-1002-F01"
+    },
+    {
+     "key": "B",
+     "text": "kid",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0453-S001",
+     "formId": "CEEC108-L1-0453-F01"
+    },
+    {
+     "key": "C",
+     "text": "aid",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0019-S001",
+     "formId": "CEEC108-L2-0019-F01"
+    },
+    {
+     "key": "D",
+     "text": "guy",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0369-S001",
+     "formId": "CEEC108-L1-0369-F01"
+    }
+   ],
+   "correctAnswer": "zoo",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "zoo"
+   ],
+   "explanation": "「動物園」(n.)對應的英文是 zoo。其他選項：aid(n. 援助；救助)、guy(n. 傢伙；男子(口語))、kid(n. 小孩)。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L1-1002-S001-WORD",
+   "source": "derived",
+   "ruleId": "R-word-choice",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L1-1002-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1002-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L1-1002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0019-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0019-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0369-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0369-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0453-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0453-F01",
+     "revision": 0,
+     "role": "distractor"
+    }
+   ]
+  }
+ ]
+}

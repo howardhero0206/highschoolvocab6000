@@ -15,6 +15,7 @@
   "B-L2-007",
   "B-L2-008",
   "B-L2-009",
+  "B-L2-010",
   "B-L3-000-R01",
   "B-L3-001",
   "B-L3-002-R01",
@@ -25,6 +26,7 @@
   "B-L3-007",
   "B-L3-008",
   "B-L3-009",
+  "B-L3-010",
   "B-L4-000-R01",
   "B-L4-001",
   "B-L4-002",
@@ -34,11 +36,12 @@
   "B-L4-006",
   "B-L4-007",
   "B-L4-008",
-  "B-L4-009"
+  "B-L4-009",
+  "B-L4-010"
  ],
  "level": 3,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:29:49+08:00",
+ "createdAt": "2026-12-14T12:57:17+08:00",
  "notes": [
   "Derived 候選題：pos-choice (R-pos-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -29270,6 +29273,6774 @@
     },
     {
      "id": "CEEC108-L3-0917-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0918-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0918",
+   "formId": "CEEC108-L3-0918-F01",
+   "senseId": "CEEC108-L3-0918-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Tourism provides jobs for many local people, but it can also increase pressure on the natural environment.",
+   "highlight": {
+    "text": "Tourism",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "觀光業為當地許多人提供工作，但也可能增加自然環境的壓力。",
+   "explanation": "例句中的 Tourism 是名詞(n.)，意思是「觀光業」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0918-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0918-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0918-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0918-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0918",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0918-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0919-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0919",
+   "formId": "CEEC108-L3-0919-F01",
+   "senseId": "CEEC108-L3-0919-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Every tourist receives a map that shows the safest walking routes through the historic part of town.",
+   "highlight": {
+    "text": "tourist",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "每位觀光客都拿到標示城鎮歷史區最安全步行路線的地圖。",
+   "explanation": "例句中的 tourist 是名詞(n.)，意思是「觀光客」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0919-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0919-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0919-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0919-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0919",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0919-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0920-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0920",
+   "formId": "CEEC108-L3-0920-F01",
+   "senseId": "CEEC108-L3-0920-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We had to pay for a tow after our old car broke down on the highway.",
+   "highlight": {
+    "text": "tow",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "舊車在高速公路故障後，我們不得不支付拖吊費。",
+   "explanation": "例句中的 tow 是名詞(n.)，意思是「拖吊」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0920-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0920-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0920-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0920-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0920",
+   "formId": "CEEC108-L3-0920-F01",
+   "senseId": "CEEC108-L3-0920-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A rescue boat arrived to tow the damaged fishing boat back to the harbor before nightfall.",
+   "highlight": {
+    "text": "tow",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "救援船抵達，在天黑前將受損漁船拖回港口。",
+   "explanation": "例句中的 tow 是動詞(vt.)，意思是「拖曳」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0920-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0920-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0920-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0920-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0921-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0921",
+   "formId": "CEEC108-L3-0921-F01",
+   "senseId": "CEEC108-L3-0921-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Visitors can climb the old tower to enjoy a wonderful view of the city and the river.",
+   "highlight": {
+    "text": "tower",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "遊客可爬上老塔欣賞城市和河流的美景。",
+   "explanation": "例句中的 tower 是名詞(n.)，意思是「高塔」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0921-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0921-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0921-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0921-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0921",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0921-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0922-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0922",
+   "formId": "CEEC108-L3-0922-F01",
+   "senseId": "CEEC108-L3-0922-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The hikers found no trace of the missing dog along the narrow path through the mountain forest.",
+   "highlight": {
+    "text": "trace",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "登山者沿山林小徑未發現失蹤狗隻的任何蹤跡。",
+   "explanation": "例句中的 trace 是名詞(n.)，意思是「痕跡」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0922-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0922-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0922-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0922-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0922",
+   "formId": "CEEC108-L3-0922-F01",
+   "senseId": "CEEC108-L3-0922-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The family used old photographs and letters to trace their history back to a small coastal village.",
+   "highlight": {
+    "text": "trace",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "一家人用舊照片和信件將家族歷史追溯至海邊小村。",
+   "explanation": "例句中的 trace 是動詞(vt.)，意思是「追溯；追查」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0922-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0922-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0922-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0922-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0922",
+   "formId": "CEEC108-L3-0922-F01",
+   "senseId": "CEEC108-L3-0922-S003",
+   "officialLevel": 3,
+   "cefr": "B2",
+   "questionText": "The laboratory found a trace of salt in the water collected from the newly opened well.",
+   "highlight": {
+    "text": "trace",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "實驗室在新開水井取樣水中發現微量鹽。",
+   "explanation": "例句中的 trace 是名詞(n.)，意思是「微量」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0922-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0922-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0922-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0922-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0923-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0923",
+   "formId": "CEEC108-L3-0923-F01",
+   "senseId": "CEEC108-L3-0923-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The local trader buys fresh fruit directly from farmers and sells it at the busy morning market.",
+   "highlight": {
+    "text": "trader",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "當地商人直接向農民買新鮮水果，在繁忙早市出售。",
+   "explanation": "例句中的 trader 是名詞(n.)，意思是「商人；交易員」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0923-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0923-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0923-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0923-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0923",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0923-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0924-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0924",
+   "formId": "CEEC108-L3-0924-F01",
+   "senseId": "CEEC108-L3-0924-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We followed a clearly marked trail that led us through the forest to a beautiful mountain lake.",
+   "highlight": {
+    "text": "trail",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們沿著標示清楚的小徑穿過森林抵達美麗山湖。",
+   "explanation": "例句中的 trail 是名詞(n.)，意思是「小徑；蹤跡」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0924-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0924-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0924-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0924-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0924",
+   "formId": "CEEC108-L3-0924-F01",
+   "senseId": "CEEC108-L3-0924-S002",
+   "officialLevel": 3,
+   "cefr": "B2",
+   "questionText": "Our team began to trail behind the other runners after the first difficult part of the race.",
+   "highlight": {
+    "text": "trail",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "賽事首段艱難路程後，我隊開始落後其他跑者。",
+   "explanation": "例句中的 trail 是動詞(vi.)，意思是「落後；跟在後面」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0924-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0924-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0924-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0924-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0925-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0925",
+   "formId": "CEEC108-L3-0925-F01",
+   "senseId": "CEEC108-L3-0925-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The city plans to improve public transport so that fewer people need to drive their own cars.",
+   "highlight": {
+    "text": "transport",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "城市計畫改善公共運輸，讓較少人需要開私家車。",
+   "explanation": "例句中的 transport 是名詞(n.)，意思是「交通運輸」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0925-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0925-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0925-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0925-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0925",
+   "formId": "CEEC108-L3-0925-F01",
+   "senseId": "CEEC108-L3-0925-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Special trucks transport fresh vegetables from the farms to supermarkets in different parts of the country daily.",
+   "highlight": {
+    "text": "transport",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "專用卡車每天將新鮮蔬菜從農場運往各地超市。",
+   "explanation": "例句中的 transport 是動詞(vt.)，意思是「運送」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0925-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0925-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0925-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0925-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0926-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0926",
+   "formId": "CEEC108-L3-0926-F01",
+   "senseId": "CEEC108-L3-0926-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "An experienced traveler always keeps a copy of important documents in a safe place during a trip.",
+   "highlight": {
+    "text": "traveler",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "有經驗的旅行者旅途中總將重要文件副本放在安全處。",
+   "explanation": "例句中的 traveler 是名詞(n.)，意思是「旅行者」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0926-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0926-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0926-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0926-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0926",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0926-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0927-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0927",
+   "formId": "CEEC108-L3-0927-F01",
+   "senseId": "CEEC108-L3-0927-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The waiter placed a tray of hot drinks on the table before bringing us the food we ordered.",
+   "highlight": {
+    "text": "tray",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "服務生先將一托盤熱飲放桌上，再送上點的食物。",
+   "explanation": "例句中的 tray 是名詞(n.)，意思是「托盤」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0927-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0927-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0927-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0927-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0927",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0927-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0928-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0928",
+   "formId": "CEEC108-L3-0928-F01",
+   "senseId": "CEEC108-L3-0928-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The growing trend toward online learning has changed the way many students prepare for their school exams.",
+   "highlight": {
+    "text": "trend",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "線上學習日益普遍的趨勢改變許多學生準備考試的方式。",
+   "explanation": "例句中的 trend 是名詞(n.)，意思是「趨勢」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0928-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0928-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0928-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0928-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0928",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0928-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0929-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0929",
+   "formId": "CEEC108-L3-0929-F01",
+   "senseId": "CEEC108-L3-0929-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The museum displays traditional tools and clothing that belonged to a tribe living in the surrounding mountains.",
+   "highlight": {
+    "text": "tribe",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "博物館展示周圍山區一個部落的傳統工具和服飾。",
+   "explanation": "例句中的 tribe 是名詞(n.)，意思是「部落；族群」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0929-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0929-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0929-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0929-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0929",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0929-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0930-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0930",
+   "formId": "CEEC108-L3-0930-F01",
+   "senseId": "CEEC108-L3-0930-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "This question is tricky because several answers appear correct until you read the final sentence very carefully.",
+   "highlight": {
+    "text": "tricky",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "這道題棘手，因為仔細讀最後一句前幾個答案似乎都對。",
+   "explanation": "例句中的 tricky 是形容詞(adj.)，意思是「棘手的；難處理的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0930-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0930-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0930-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0930-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0930",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0930-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0931-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0931",
+   "formId": "CEEC108-L3-0931-F01",
+   "senseId": "CEEC108-L3-0931-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A troop of monkeys crossed the road while our bus was traveling slowly through the national park.",
+   "highlight": {
+    "text": "troop",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "巴士緩慢穿過國家公園時，一群猴子穿越道路。",
+   "explanation": "例句中的 troop 是名詞(n.)，意思是「部隊；一群」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0931-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0931-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0931-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0931-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0931",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0931-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0932-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0932",
+   "formId": "CEEC108-L3-0932-F01",
+   "senseId": "CEEC108-L3-0932-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Many tropical plants need plenty of sunlight and water in order to grow well throughout the year.",
+   "highlight": {
+    "text": "tropical",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "許多熱帶植物需要充足陽光和水才能全年生長良好。",
+   "explanation": "例句中的 tropical 是形容詞(adj.)，意思是「熱帶的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0932-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0932-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0932-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0932-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0932",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0932-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0933-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0933",
+   "formId": "CEEC108-L3-0933-F01",
+   "senseId": "CEEC108-L3-0933-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "My cousin practices the trumpet every evening because he hopes to join the school band next semester.",
+   "highlight": {
+    "text": "trumpet",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "表親每天晚上練小號，希望下學期加入校樂團。",
+   "explanation": "例句中的 trumpet 是名詞(n.)，意思是「小號」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0933-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0933-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0933-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0933-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0933",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0933-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0934-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0934",
+   "formId": "CEEC108-L3-0934-F01",
+   "senseId": "CEEC108-L3-0934-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We put our bags in the trunk of the car before starting our journey to the mountains.",
+   "highlight": {
+    "text": "trunk",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們出發前往山區前把包放進汽車後車廂。",
+   "explanation": "例句中的 trunk 是名詞(n.)，意思是「汽車後車廂」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0934-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0934-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0934-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0934-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0934",
+   "formId": "CEEC108-L3-0934-F01",
+   "senseId": "CEEC108-L3-0934-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The children rested against the thick trunk of an old tree while waiting for their teacher.",
+   "highlight": {
+    "text": "trunk",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "孩子們靠著老樹粗樹幹休息，等候老師。",
+   "explanation": "例句中的 trunk 是名詞(n.)，意思是「樹幹」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0934-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0934-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0934-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0934-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0934",
+   "formId": "CEEC108-L3-0934-F01",
+   "senseId": "CEEC108-L3-0934-S003",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The elephant used its long trunk to pick up a piece of fruit from the ground.",
+   "highlight": {
+    "text": "trunk",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "大象用長鼻從地面拾起水果。",
+   "explanation": "例句中的 trunk 是名詞(n.)，意思是「象鼻」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0934-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0934-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0934-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0934-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0935-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0935",
+   "formId": "CEEC108-L3-0935-F01",
+   "senseId": "CEEC108-L3-0935-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The teacher encouraged everyone to be truthful about their mistakes instead of trying to blame other students.",
+   "highlight": {
+    "text": "truthful",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "老師鼓勵大家誠實面對錯誤，而非試圖怪罪其他學生。",
+   "explanation": "例句中的 truthful 是形容詞(adj.)，意思是「誠實的；如實的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0935-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0935-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0935-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0935-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0935",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0935-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0936-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0936",
+   "formId": "CEEC108-L3-0936-F01",
+   "senseId": "CEEC108-L3-0936-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The children filled a large tub with water so they could wash the vegetables from the garden.",
+   "highlight": {
+    "text": "tub",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "孩子們在大盆裡裝水，以便清洗花園採來的蔬菜。",
+   "explanation": "例句中的 tub 是名詞(n.)，意思是「浴缸；盆」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0936-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0936-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0936-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0936-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0936",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0936-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0937-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0937",
+   "formId": "CEEC108-L3-0937-F01",
+   "senseId": "CEEC108-L3-0937-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The little dog gave its rope a sudden tug when it saw another dog across the street.",
+   "highlight": {
+    "text": "tug",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "小狗看見街對面的另一隻狗時突然用力拉繩子。",
+   "explanation": "例句中的 tug 是名詞(n.)，意思是「用力拉」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0937-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0937-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0937-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0937-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0937",
+   "formId": "CEEC108-L3-0937-F01",
+   "senseId": "CEEC108-L3-0937-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The child began to tug at his mother's sleeve when he noticed an ice cream shop nearby.",
+   "highlight": {
+    "text": "tug",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "孩子注意到附近冰淇淋店時開始拉媽媽袖子。",
+   "explanation": "例句中的 tug 是動詞(v.)，意思是「用力拉扯」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0937-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0937-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0937-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0937-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0938-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0938",
+   "formId": "CEEC108-L3-0938-F01",
+   "senseId": "CEEC108-L3-0938-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "My grandmother often sings a familiar tune when she prepares dinner for the rest of the family.",
+   "highlight": {
+    "text": "tune",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "祖母為全家準備晚餐時常唱熟悉的曲調。",
+   "explanation": "例句中的 tune 是名詞(n.)，意思是「曲調」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0938-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0938-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0938-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0938-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0938",
+   "formId": "CEEC108-L3-0938-F01",
+   "senseId": "CEEC108-L3-0938-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The musician took a few minutes to tune her guitar before the audience entered the small theater.",
+   "highlight": {
+    "text": "tune",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "觀眾進入小劇場前，音樂家花幾分鐘為吉他調音。",
+   "explanation": "例句中的 tune 是動詞(vt.)，意思是「調音；調整」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0938-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0938-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0938-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0938-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0939-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0939",
+   "formId": "CEEC108-L3-0939-F01",
+   "senseId": "CEEC108-L3-0939-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The new tunnel will shorten the journey between the two towns and make travel much more convenient.",
+   "highlight": {
+    "text": "tunnel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "新隧道將縮短兩鎮間行程並讓交通方便許多。",
+   "explanation": "例句中的 tunnel 是名詞(n.)，意思是「隧道」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0939-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0939-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0939-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0939-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0939",
+   "formId": "CEEC108-L3-0939-F01",
+   "senseId": "CEEC108-L3-0939-S002",
+   "officialLevel": 3,
+   "cefr": "B2",
+   "questionText": "Some small animals tunnel through the soil to create safe places where they can rest and hide.",
+   "highlight": {
+    "text": "tunnel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "一些小動物鑽過土壤建造可休息躲藏的安全處。",
+   "explanation": "例句中的 tunnel 是動詞(vi.)，意思是「挖掘隧道」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0939-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0939-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0939-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0939-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0940-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0940",
+   "formId": "CEEC108-L3-0940-F01",
+   "senseId": "CEEC108-L3-0940-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A patient tutor helped my brother understand the math problems that had confused him for several weeks.",
+   "highlight": {
+    "text": "tutor",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "耐心的家教幫哥哥理解困擾他數週的數學題。",
+   "explanation": "例句中的 tutor 是名詞(n.)，意思是「家教；指導老師」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0940-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0940-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0940-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0940-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0940",
+   "formId": "CEEC108-L3-0940-F01",
+   "senseId": "CEEC108-L3-0940-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Older students volunteer to tutor younger children who need extra help with reading and writing after school.",
+   "highlight": {
+    "text": "tutor",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "年長學生自願在放學後指導閱讀寫作需額外幫助的孩子。",
+   "explanation": "例句中的 tutor 是動詞(vt.)，意思是「個別指導」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0940-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0940-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0940-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0940-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0941-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0941",
+   "formId": "CEEC108-L3-0941-F01",
+   "senseId": "CEEC108-L3-0941-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Although my cousin has an identical twin, their interests and personalities are surprisingly different from each other.",
+   "highlight": {
+    "text": "twin",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "雖然表親有同卵雙胞胎手足，兩人的興趣和個性卻出奇不同。",
+   "explanation": "例句中的 twin 是名詞(n.)，意思是「雙胞胎之一」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0941-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0941-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0941-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0941-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0941",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0941-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0942-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0942",
+   "formId": "CEEC108-L3-0942-F01",
+   "senseId": "CEEC108-L3-0942-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The story takes an unexpected twist when the main character discovers a letter hidden beneath the floor.",
+   "highlight": {
+    "text": "twist",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "主角發現地板下藏的信時，故事出現意外轉折。",
+   "explanation": "例句中的 twist 是名詞(n.)，意思是「扭轉；轉折」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0942-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0942-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0942-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0942-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0942",
+   "formId": "CEEC108-L3-0942-F01",
+   "senseId": "CEEC108-L3-0942-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Be careful not to twist your ankle when you walk down these narrow steps in the dark.",
+   "highlight": {
+    "text": "twist",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "黑暗中走下狹窄階梯時小心不要扭傷腳踝。",
+   "explanation": "例句中的 twist 是動詞(vt.)，意思是「扭轉；扭傷」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0942-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0942-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0942-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0942-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0943-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0943",
+   "formId": "CEEC108-L3-0943-F01",
+   "senseId": "CEEC108-L3-0943-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We need to understand the causes underlying the problem before we can suggest a solution that works.",
+   "highlight": {
+    "text": "underlying",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "我們需了解問題背後的原因才能提出有效解方。",
+   "explanation": "例句中的 underlying 是動詞(v.)，意思是「構成……的基礎；潛藏在……之下(underlie的現在分詞)」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0943-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0943-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0943-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0943-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0943",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0943-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0944-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0944",
+   "formId": "CEEC108-L3-0944-F01",
+   "senseId": "CEEC108-L3-0944-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Remember to pack enough clean underwear and socks for the five days we will spend at camp.",
+   "highlight": {
+    "text": "underwear",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "記得為五天露營帶足乾淨內衣褲和襪子。",
+   "explanation": "例句中的 underwear 是名詞(n.)，意思是「內衣褲」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0944-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0944-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0944-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0944-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0944",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0944-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0945-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0945",
+   "formId": "CEEC108-L3-0945-F01",
+   "senseId": "CEEC108-L3-0945-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The workers formed a union to discuss their concerns about working conditions with the company more effectively.",
+   "highlight": {
+    "text": "union",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "工人成立工會，更有效地與公司討論對工作條件的憂慮。",
+   "explanation": "例句中的 union 是名詞(n.)，意思是「聯盟；工會」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0945-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0945-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0945-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0945-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0945",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0945-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0946-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0946",
+   "formId": "CEEC108-L3-0946-F01",
+   "senseId": "CEEC108-L3-0946-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Each student brings a unique set of skills and experiences to the group, making the project more interesting.",
+   "highlight": {
+    "text": "unique",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "每位學生帶來獨特技能和經驗，讓專題更有趣。",
+   "explanation": "例句中的 unique 是形容詞(adj.)，意思是「獨一無二的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0946-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0946-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0946-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0946-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0946",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0946-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0947-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0947",
+   "formId": "CEEC108-L3-0947-F01",
+   "senseId": "CEEC108-L3-0947-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The school festival helped unite students from different classes as they worked together toward a common goal.",
+   "highlight": {
+    "text": "unite",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "校慶讓不同班級學生為共同目標合作，團結起來。",
+   "explanation": "例句中的 unite 是動詞(v.)，意思是「團結；聯合」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0947-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0947-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0947-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0947-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0947",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0947-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0948-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0948",
+   "formId": "CEEC108-L3-0948-F01",
+   "senseId": "CEEC108-L3-0948-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The team's strong sense of unity allowed its members to overcome many difficulties during the final competition.",
+   "highlight": {
+    "text": "unity",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "隊伍強烈的團結感讓成員在決賽克服許多困難。",
+   "explanation": "例句中的 unity 是名詞(n.)，意思是「團結；一致」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0948-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0948-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0948-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0948-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0948",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0948-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0949-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0949",
+   "formId": "CEEC108-L3-0949-F01",
+   "senseId": "CEEC108-L3-0949-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Many urban areas need more public parks where residents can exercise and spend time with their families.",
+   "highlight": {
+    "text": "urban",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "許多城市區域需要更多公共公園供居民運動及與家人相處。",
+   "explanation": "例句中的 urban 是形容詞(adj.)，意思是「城市的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0949-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0949-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0949-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0949-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0949",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0949-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0950-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0950",
+   "formId": "CEEC108-L3-0950-F01",
+   "senseId": "CEEC108-L3-0950-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The hotel receptionist told us that only one vacant room was available for the entire weekend ahead.",
+   "highlight": {
+    "text": "vacant",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "飯店櫃檯告訴我們接下來整個週末只有一間空房。",
+   "explanation": "例句中的 vacant 是形容詞(adj.)，意思是「空著的；空缺的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0950-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0950-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0950-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0950-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0950",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0950-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0951-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0951",
+   "formId": "CEEC108-L3-0951-F01",
+   "senseId": "CEEC108-L3-0951-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We rented a large van to carry all the equipment needed for our class camping trip this weekend.",
+   "highlight": {
+    "text": "van",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們租大廂型車運送本週末班級露營所需設備。",
+   "explanation": "例句中的 van 是名詞(n.)，意思是「廂型車」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0951-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0951-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0951-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0951-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0951",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0951-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0952-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0952",
+   "formId": "CEEC108-L3-0952-F01",
+   "senseId": "CEEC108-L3-0952-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The fog began to vanish as the morning sun rose above the mountains and warmed the valley.",
+   "highlight": {
+    "text": "vanish",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "朝陽升上山頭溫暖山谷時，霧開始消散。",
+   "explanation": "例句中的 vanish 是動詞(vi.)，意思是「消失」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0952-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0952-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0952-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0952-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0952",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0952-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0953-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0953",
+   "formId": "CEEC108-L3-0953-F01",
+   "senseId": "CEEC108-L3-0953-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The market sells a wide variety of fresh vegetables that come from farms in the nearby hills.",
+   "highlight": {
+    "text": "variety",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "市場販售來自附近山丘農場的各式新鮮蔬菜。",
+   "explanation": "例句中的 variety 是名詞(n.)，意思是「多樣性；種類」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0953-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0953-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0953-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0953-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0953",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0953-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0954-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0954",
+   "formId": "CEEC108-L3-0954-F01",
+   "senseId": "CEEC108-L3-0954-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Students from various schools shared their ideas about protecting the environment during the discussion at the conference.",
+   "highlight": {
+    "text": "various",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "不同學校的學生在會議討論中分享環保想法。",
+   "explanation": "例句中的 various 是形容詞(adj.)，意思是「各式各樣的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0954-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0954-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0954-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0954-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0954",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0954-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0955-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0955",
+   "formId": "CEEC108-L3-0955-F01",
+   "senseId": "CEEC108-L3-0955-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The prices of fresh fruit vary according to the season and the amount available at the market.",
+   "highlight": {
+    "text": "vary",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "新鮮水果價格依季節和市場供應量而異。",
+   "explanation": "例句中的 vary 是動詞(v.)，意思是「變化；不同」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0955-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0955-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0955-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0955-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0955",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0955-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0956-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0956",
+   "formId": "CEEC108-L3-0956-F01",
+   "senseId": "CEEC108-L3-0956-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "She placed the fresh flowers in a beautiful vase that had belonged to her grandmother for years.",
+   "highlight": {
+    "text": "vase",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "她把鮮花放進祖母擁有多年的美麗花瓶。",
+   "explanation": "例句中的 vase 是名詞(n.)，意思是「花瓶」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0956-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0956-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0956-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0956-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0956",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0956-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0957-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0957",
+   "formId": "CEEC108-L3-0957-F01",
+   "senseId": "CEEC108-L3-0957-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Every vehicle must stop at the crossing when the traffic lights turn red, even late at night.",
+   "highlight": {
+    "text": "vehicle",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "即使深夜，號誌轉紅時每輛車都必須在路口停下。",
+   "explanation": "例句中的 vehicle 是名詞(n.)，意思是「交通工具」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0957-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0957-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0957-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0957-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0957",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0957-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0958-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0958",
+   "formId": "CEEC108-L3-0958-F01",
+   "senseId": "CEEC108-L3-0958-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The students learned the first verse of the song before practicing the melody together in the classroom.",
+   "highlight": {
+    "text": "verse",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "學生先學會歌曲第一段，再在教室一起練旋律。",
+   "explanation": "例句中的 verse 是名詞(n.)，意思是「詩句；歌曲的段落」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0958-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0958-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0958-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0958-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0958",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0958-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0959-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0959",
+   "formId": "CEEC108-L3-0959-F01",
+   "senseId": "CEEC108-L3-0959-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Everyone on the boat was required to wear a life vest for safety during the river trip.",
+   "highlight": {
+    "text": "vest",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "船上每個人都必須在河上行程中穿救生背心以保安全。",
+   "explanation": "例句中的 vest 是名詞(n.)，意思是「背心」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0959-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0959-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0959-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0959-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0959",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0959-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0960-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0960",
+   "formId": "CEEC108-L3-0960-F01",
+   "senseId": "CEEC108-L3-0960-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The local community collected food and clothes to help each victim of the flood rebuild their life.",
+   "highlight": {
+    "text": "victim",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "當地社區募集食物和衣物，協助每位水災受害者重建生活。",
+   "explanation": "例句中的 victim 是名詞(n.)，意思是「受害者」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0960-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0960-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0960-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0960-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0960",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0960-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0961-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0961",
+   "formId": "CEEC108-L3-0961-F01",
+   "senseId": "CEEC108-L3-0961-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The teacher reminded us that violence is never an acceptable way to solve disagreements between two people.",
+   "highlight": {
+    "text": "violence",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "老師提醒我們暴力絕非解決兩人意見分歧的可接受方式。",
+   "explanation": "例句中的 violence 是名詞(n.)，意思是「暴力」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0961-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0961-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0961-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0961-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0961",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0961-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0962-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0962",
+   "formId": "CEEC108-L3-0962-F01",
+   "senseId": "CEEC108-L3-0962-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A violent storm damaged several houses and left the small village without electricity for two long days.",
+   "highlight": {
+    "text": "violent",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "猛烈暴風雨破壞幾棟房屋，小村停電兩天。",
+   "explanation": "例句中的 violent 是形容詞(adj.)，意思是「暴力的；猛烈的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0962-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0962-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0962-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0962-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0962",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0962-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0964-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0964",
+   "formId": "CEEC108-L3-0964-F01",
+   "senseId": "CEEC108-L3-0964-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The stars were clearly visible above the mountains because there were no bright city lights near us.",
+   "highlight": {
+    "text": "visible",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "群星在山上清晰可見，因我們附近沒有明亮城市燈光。",
+   "explanation": "例句中的 visible 是形容詞(adj.)，意思是「看得見的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0964-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0964-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0964-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0964-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0964",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0964-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0965-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0965",
+   "formId": "CEEC108-L3-0965-F01",
+   "senseId": "CEEC108-L3-0965-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The new principal shared her vision for a school where every student felt respected and supported daily.",
+   "highlight": {
+    "text": "vision",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "新校長分享願景，希望學校每位學生每天都感到受尊重和支持。",
+   "explanation": "例句中的 vision 是名詞(n.)，意思是「願景」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0965-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0965-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0965-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0965-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0965",
+   "formId": "CEEC108-L3-0965-F01",
+   "senseId": "CEEC108-L3-0965-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Good vision is essential for this particular job because workers must notice small details very quickly.",
+   "highlight": {
+    "text": "vision",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "良好視力對此工作很重要，因員工須快速注意小細節。",
+   "explanation": "例句中的 vision 是名詞(n.)，意思是「視力」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0965-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0965-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0965-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0965-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0965",
+   "formId": "CEEC108-L3-0965-F01",
+   "senseId": "CEEC108-L3-0965-S003",
+   "officialLevel": 3,
+   "cefr": "B2",
+   "questionText": "The character has a strange vision of a distant island where she believes her brother lives.",
+   "highlight": {
+    "text": "vision",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "角色看到奇異幻象，認為弟弟住在遠島。",
+   "explanation": "例句中的 vision 是名詞(n.)，意思是「幻象；異象」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0965-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0965-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0965-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0965-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0966-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0966",
+   "formId": "CEEC108-L3-0966-F01",
+   "senseId": "CEEC108-L3-0966-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Eating a variety of fruits and vegetables helps us get each vitamin our body needs to stay healthy.",
+   "highlight": {
+    "text": "vitamin",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "吃各種蔬果有助取得身體維持健康所需的各種維生素。",
+   "explanation": "例句中的 vitamin 是名詞(n.)，意思是「維生素」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0966-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0966-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0966-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0966-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0966",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0966-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0967-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0967",
+   "formId": "CEEC108-L3-0967-F01",
+   "senseId": "CEEC108-L3-0967-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The writer used vivid descriptions of the busy night market to help readers imagine its sights and sounds.",
+   "highlight": {
+    "text": "vivid",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "作者用生動描述讓讀者想像繁忙夜市的景象和聲音。",
+   "explanation": "例句中的 vivid 是形容詞(adj.)，意思是「生動的；鮮明的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0967-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0967-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0967-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0967-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0967",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0967-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0968-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0968",
+   "formId": "CEEC108-L3-0968-F01",
+   "senseId": "CEEC108-L3-0968-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Reading regularly is a useful way to build vocabulary and learn how words are used in different situations.",
+   "highlight": {
+    "text": "vocabulary",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "經常閱讀是累積字彙並學習詞語不同情境用法的有效方法。",
+   "explanation": "例句中的 vocabulary 是名詞(n.)，意思是「字彙」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0968-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0968-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0968-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0968-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0968",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0968-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0969-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0969",
+   "formId": "CEEC108-L3-0969-F01",
+   "senseId": "CEEC108-L3-0969-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We played volleyball on the beach until the sun went down and the air became much cooler.",
+   "highlight": {
+    "text": "volleyball",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們在海灘打排球直到太陽下山、空氣變涼許多。",
+   "explanation": "例句中的 volleyball 是名詞(n.)，意思是「排球」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0969-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0969-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0969-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0969-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0969",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0969-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0970-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0970",
+   "formId": "CEEC108-L3-0970-F01",
+   "senseId": "CEEC108-L3-0970-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Please turn down the volume of the television so your little sister can concentrate on her homework.",
+   "highlight": {
+    "text": "volume",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "請降低電視音量，讓妹妹專心寫作業。",
+   "explanation": "例句中的 volume 是名詞(n.)，意思是「音量」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0970-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0970-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0970-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0970-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0970",
+   "formId": "CEEC108-L3-0970-F01",
+   "senseId": "CEEC108-L3-0970-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We calculated the volume of the container before deciding how much water it could safely hold.",
+   "highlight": {
+    "text": "volume",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們計算容器容積，再決定能安全裝多少水。",
+   "explanation": "例句中的 volume 是名詞(n.)，意思是「體積；容積」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0970-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0970-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0970-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0970-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0970",
+   "formId": "CEEC108-L3-0970-F01",
+   "senseId": "CEEC108-L3-0970-S003",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The final volume of the series explains what happened to the characters after their last journey.",
+   "highlight": {
+    "text": "volume",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "系列最後一卷解釋角色上次旅程後發生什麼。",
+   "explanation": "例句中的 volume 是名詞(n.)，意思是「冊；卷」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0970-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0970-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0970-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0970-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0971-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0971",
+   "formId": "CEEC108-L3-0971-F01",
+   "senseId": "CEEC108-L3-0971-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Each voter should learn about the candidates before making a decision that may affect the entire community.",
+   "highlight": {
+    "text": "voter",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "每位投票者都應了解候選人，再做可能影響整個社區的決定。",
+   "explanation": "例句中的 voter 是名詞(n.)，意思是「投票者」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0971-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0971-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0971-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0971-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0971",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0971-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0972-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0972",
+   "formId": "CEEC108-L3-0972-F01",
+   "senseId": "CEEC108-L3-0972-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The company agreed to pay a higher wage to workers who had completed the special training program.",
+   "highlight": {
+    "text": "wage",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "公司同意支付完成特殊訓練的工人較高工資。",
+   "explanation": "例句中的 wage 是名詞(n.)，意思是「工資」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0972-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0972-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0972-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0972-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0972",
+   "formId": "CEEC108-L3-0972-F02",
+   "senseId": "CEEC108-L3-0972-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "Many workers save part of their wages each month to prepare for unexpected expenses in the future.",
+   "highlight": {
+    "text": "wages",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "許多工人每月存下部分工資，準備未來意外支出。",
+   "explanation": "例句中的 wages 是名詞(n.)，意思是「工資(複數)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0972-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0972-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0972-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0972-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0973-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0973",
+   "formId": "CEEC108-L3-0973-F01",
+   "senseId": "CEEC108-L3-0973-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The farmer used a wooden wagon to carry baskets of apples from the orchard to his house.",
+   "highlight": {
+    "text": "wagon",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "農夫用木製四輪車將一籃籃蘋果從果園運回家。",
+   "explanation": "例句中的 wagon 是名詞(n.)，意思是「四輪貨車；手拉車」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0973-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0973-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0973-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0973-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0973",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0973-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0974-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0974",
+   "formId": "CEEC108-L3-0974-F01",
+   "senseId": "CEEC108-L3-0974-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We decided to wander through the old streets without a map and discover interesting places on our own.",
+   "highlight": {
+    "text": "wander",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "我們決定不帶地圖在老街漫遊，自己發現有趣地方。",
+   "explanation": "例句中的 wander 是動詞(vi.)，意思是「漫遊；徘徊」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0974-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0974-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0974-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0974-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0974",
+   "formId": "CEEC108-L3-0974-F01",
+   "senseId": "CEEC108-L3-0974-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "After dinner, we went for a quiet wander along the river and enjoyed the cool evening air.",
+   "highlight": {
+    "text": "wander",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "晚餐後我們沿河安靜漫步，享受涼爽晚風。",
+   "explanation": "例句中的 wander 是名詞(n.)，意思是「漫步」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0974-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0974-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0974-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0974-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0975-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0975",
+   "formId": "CEEC108-L3-0975-F01",
+   "senseId": "CEEC108-L3-0975-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The warmth of the afternoon sun made it pleasant to sit outside and read our favorite books.",
+   "highlight": {
+    "text": "warmth",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "午後陽光的溫暖讓坐戶外讀喜愛的書很愜意。",
+   "explanation": "例句中的 warmth 是名詞(n.)，意思是「溫暖；熱情」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0975-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0975-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0975-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0975-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0975",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0975-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0976-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0976",
+   "formId": "CEEC108-L3-0976-F01",
+   "senseId": "CEEC108-L3-0976-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The signs warn visitors not to climb the rocks because they can become slippery after heavy rain.",
+   "highlight": {
+    "text": "warn",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "標誌警告遊客不要爬岩石，因大雨後可能濕滑。",
+   "explanation": "例句中的 warn 是動詞(vt.)，意思是「警告」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0976-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0976-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0976-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0976-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0976",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0976-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0977-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0977",
+   "formId": "CEEC108-L3-0977-F01",
+   "senseId": "CEEC108-L3-0977-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We could hear the powerful sound of the waterfall long before we reached the end of the trail.",
+   "highlight": {
+    "text": "waterfall",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "到達步道終點前很久我們就聽見瀑布強大的聲音。",
+   "explanation": "例句中的 waterfall 是名詞(n.)，意思是「瀑布」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0977-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0977-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0977-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0977-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0977",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0977-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0978-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0978",
+   "formId": "CEEC108-L3-0978-F01",
+   "senseId": "CEEC108-L3-0978-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The artist used melted wax to create colorful shapes on the cloth before adding the final layers.",
+   "highlight": {
+    "text": "wax",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "藝術家用熔蠟在布上創造彩色圖形，再加入最後幾層。",
+   "explanation": "例句中的 wax 是名詞(n.)，意思是「蠟」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0978-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0978-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0978-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0978-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0978",
+   "formId": "CEEC108-L3-0978-F01",
+   "senseId": "CEEC108-L3-0978-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The owner asked us to wax the wooden floor before the guests arrived for the evening party.",
+   "highlight": {
+    "text": "wax",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "主人請我們在晚宴客人到來前為木地板打蠟。",
+   "explanation": "例句中的 wax 是動詞(vt.)，意思是「打蠟」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0978-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0978-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0978-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0978-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0978",
+   "formId": "CEEC108-L3-0978-F01",
+   "senseId": "CEEC108-L3-0978-S003",
+   "officialLevel": 3,
+   "cefr": "C1",
+   "questionText": "The moon will wax during the coming days until it reaches its full phase next week.",
+   "highlight": {
+    "text": "wax",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "未來幾天月亮會漸圓，下週滿月。",
+   "explanation": "例句中的 wax 是動詞(vi.)，意思是「增強；漸圓」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0978-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0978-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0978-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0978-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0979-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0979",
+   "formId": "CEEC108-L3-0979-F01",
+   "senseId": "CEEC108-L3-0979-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A lack of sleep can weaken our ability to concentrate and make it harder to remember important information.",
+   "highlight": {
+    "text": "weaken",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "睡眠不足可能削弱專注力，使記住重要資訊更難。",
+   "explanation": "例句中的 weaken 是動詞(v.)，意思是「削弱；變弱」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0979-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0979-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0979-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0979-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0979",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0979-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0980-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0980",
+   "formId": "CEEC108-L3-0980-F01",
+   "senseId": "CEEC108-L3-0980-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The wealthy businessman donated part of his money to build a new library for children in the village.",
+   "highlight": {
+    "text": "wealthy",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "富有商人捐出部分金錢為村中兒童建新圖書館。",
+   "explanation": "例句中的 wealthy 是形容詞(adj.)，意思是「富有的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L3-0980-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0980-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0980-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0980-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0980",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0980-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0981-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0981",
+   "formId": "CEEC108-L3-0981-F01",
+   "senseId": "CEEC108-L3-0981-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The museum displayed an ancient weapon and explained how its design reflected the technology of that period.",
+   "highlight": {
+    "text": "weapon",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "博物館展示古老武器，解釋其設計如何反映當時科技。",
+   "explanation": "例句中的 weapon 是名詞(n.)，意思是「武器」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0981-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0981-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0981-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0981-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0981",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0981-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0982-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0982",
+   "formId": "CEEC108-L3-0982-F01",
+   "senseId": "CEEC108-L3-0982-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The local artists weave colorful cloth by hand using traditional methods that have been passed down for generations.",
+   "highlight": {
+    "text": "weave",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "當地藝術家使用世代傳承的方法手工編織彩布。",
+   "explanation": "例句中的 weave 是動詞(vt.)，意思是「編織」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0982-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0982-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0982-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0982-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0982",
+   "formId": "CEEC108-L3-0982-F01",
+   "senseId": "CEEC108-L3-0982-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The fabric has a tight weave that makes it strong enough to withstand years of regular use.",
+   "highlight": {
+    "text": "weave",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "布料織法緊密，足以承受多年經常使用。",
+   "explanation": "例句中的 weave 是名詞(n.)，意思是「編織方式；織法」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0982-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0982-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0982-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0982-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0983-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0983",
+   "formId": "CEEC108-L3-0983-F01",
+   "senseId": "CEEC108-L3-0983-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "A spider built a delicate web between the two branches and waited quietly for insects to arrive.",
+   "highlight": {
+    "text": "web",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "蜘蛛在兩枝間結細網，靜等昆蟲到來。",
+   "explanation": "例句中的 web 是名詞(n.)，意思是「網」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0983-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0983-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0983-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0983-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0983",
+   "formId": "CEEC108-L3-0983-F01",
+   "senseId": "CEEC108-L3-0983-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The web provides access to useful resources, but students should always check the reliability of sources.",
+   "highlight": {
+    "text": "web",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "網路提供有用資源，但學生應一直檢查來源可靠性。",
+   "explanation": "例句中的 web 是名詞(n.)，意思是「網路；錯綜複雜的關係」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0983-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0983-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0983-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0983-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0984-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0984",
+   "formId": "CEEC108-L3-0984-F01",
+   "senseId": "CEEC108-L3-0984-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The couple planned to wed in a small garden with only their closest family members and friends present.",
+   "highlight": {
+    "text": "wed",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "新人計畫在小花園結婚，只邀最親近家友出席。",
+   "explanation": "例句中的 wed 是動詞(v.)，意思是「結婚；迎娶」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L3-0984-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0984-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0984-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0984-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0984",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0984-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0985-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0985",
+   "formId": "CEEC108-L3-0985-F01",
+   "senseId": "CEEC108-L3-0985-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "We spent Saturday morning removing every weed that had grown between the flowers in our small garden.",
+   "highlight": {
+    "text": "weed",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "我們週六早上清除小花園花間長出的每株雜草。",
+   "explanation": "例句中的 weed 是名詞(n.)，意思是「雜草」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0985-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0985-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0985-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0985-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0985",
+   "formId": "CEEC108-L3-0985-F01",
+   "senseId": "CEEC108-L3-0985-S002",
+   "officialLevel": 3,
+   "cefr": "B2",
+   "questionText": "My grandfather asked me to weed the garden before we planted the seeds for the new vegetables.",
+   "highlight": {
+    "text": "weed",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "祖父請我在播下新蔬菜種子前為花園除草。",
+   "explanation": "例句中的 weed 是動詞(vt.)，意思是「除草；剔除」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L3-0985-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0985-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0985-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0985-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0986-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0986",
+   "formId": "CEEC108-L3-0986-F01",
+   "senseId": "CEEC108-L3-0986-S002",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The club meets weekly to discuss books and share different opinions about the stories we have read.",
+   "highlight": {
+    "text": "weekly",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "副詞(adv.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "副詞(adv.)"
+   ],
+   "translation": "社團每週聚會討論書籍，分享對讀過故事的不同意見。",
+   "explanation": "例句中的 weekly 是副詞(adv.)，意思是「每週」。",
+   "partOfSpeech": "adv.",
+   "exampleId": "CEEC108-L3-0986-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0986-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0986-S002",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0986-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0986",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0986-S002-EX01",
+     "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0987-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0987",
+   "formId": "CEEC108-L3-0987-F01",
+   "senseId": "CEEC108-L3-0987-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "She began to weep quietly when she read the thoughtful letter that her classmates had written for her.",
+   "highlight": {
+    "text": "weep",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "讀同學為她寫的貼心信時，她開始默默哭泣。",
+   "explanation": "例句中的 weep 是動詞(vi.)，意思是「哭泣」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L3-0987-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0987-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0987-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0987-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0987",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0987-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0988-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0988",
+   "formId": "CEEC108-L3-0988-F01",
+   "senseId": "CEEC108-L3-0988-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The farmers grow wheat on the wide plains and sell most of it to companies that make flour.",
+   "highlight": {
+    "text": "wheat",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "農民在廣闊平原種小麥，多數賣給製麵粉公司。",
+   "explanation": "例句中的 wheat 是名詞(n.)，意思是「小麥」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0988-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0988-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0988-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0988-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0988",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0988-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0989-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L3-0989",
+   "formId": "CEEC108-L3-0989-F01",
+   "senseId": "CEEC108-L3-0989-S001",
+   "officialLevel": 3,
+   "cefr": "B1",
+   "questionText": "The old museum displayed a leather whip alongside other tools that farmers once used in the countryside.",
+   "highlight": {
+    "text": "whip",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "老博物館展示皮鞭及農民曾在鄉間使用的其他工具。",
+   "explanation": "例句中的 whip 是名詞(n.)，意思是「鞭子」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L3-0989-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L3-0989-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L3-0989-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0989-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0989",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L3-0989-S001-EX01",
      "revision": 1,
      "role": "stem"
     }

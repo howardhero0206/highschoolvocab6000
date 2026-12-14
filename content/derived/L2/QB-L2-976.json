@@ -15,6 +15,7 @@
   "B-L1-007",
   "B-L1-008",
   "B-L1-009",
+  "B-L1-010",
   "B-L2-000-R01",
   "B-L2-001",
   "B-L2-002-R01",
@@ -25,6 +26,7 @@
   "B-L2-007",
   "B-L2-008",
   "B-L2-009",
+  "B-L2-010",
   "B-L3-000-R01",
   "B-L3-001",
   "B-L3-002-R01",
@@ -34,11 +36,12 @@
   "B-L3-006",
   "B-L3-007",
   "B-L3-008",
-  "B-L3-009"
+  "B-L3-009",
+  "B-L3-010"
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:29:49+08:00",
+ "createdAt": "2026-12-14T12:57:17+08:00",
  "notes": [
   "Derived 候選題：pos-choice (R-pos-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -34526,6 +34529,1518 @@
     },
     {
      "id": "CEEC108-L2-0917-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0919-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0919",
+   "formId": "CEEC108-L2-0919-F01",
+   "senseId": "CEEC108-L2-0919-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "Our coach asked us to run three times around the track before practice.",
+   "highlight": {
+    "text": "track",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "教練要求我們練習前繞跑道跑三圈。",
+   "explanation": "例句中的 track 是名詞(n.)，意思是「跑道；軌道；鐵軌」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0919-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0919-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0919-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0919-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0919",
+   "formId": "CEEC108-L2-0919-F01",
+   "senseId": "CEEC108-L2-0919-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The app allows parents to track the location of the school bus.",
+   "highlight": {
+    "text": "track",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "應用程式讓家長追蹤校車的位置。",
+   "explanation": "例句中的 track 是動詞(vt.)，意思是「追蹤」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L2-0919-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0919-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0919-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0919-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0919",
+   "formId": "CEEC108-L2-0919-F01",
+   "senseId": "CEEC108-L2-0919-S003",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The hikers followed the animal tracks through the wet forest after the rain.",
+   "highlight": {
+    "text": "tracks",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "登山者在雨後濕林循動物足跡前進。",
+   "explanation": "例句中的 tracks 是名詞(n.)，意思是「蹤跡；足跡」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0919-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0919-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0919-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0919-S004-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0919",
+   "formId": "CEEC108-L2-0919-F01",
+   "senseId": "CEEC108-L2-0919-S004",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "My favorite track on the new album is the one about childhood memories.",
+   "highlight": {
+    "text": "track",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "新專輯中我最喜歡的一首歌關於童年回憶。",
+   "explanation": "例句中的 track 是名詞(n.)，意思是「歌曲；音軌」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0919-S004-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0919-S004-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0919-S004",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0919-S004-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0920-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0920",
+   "formId": "CEEC108-L2-0920-F01",
+   "senseId": "CEEC108-L2-0920-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "International trade helps local farmers sell their products to customers in other countries.",
+   "highlight": {
+    "text": "trade",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "國際貿易幫助本地農民把產品賣給他國顧客。",
+   "explanation": "例句中的 trade 是名詞(n.)，意思是「貿易；買賣」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0920-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0920-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0920-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0920-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0920",
+   "formId": "CEEC108-L2-0920-F01",
+   "senseId": "CEEC108-L2-0920-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The two children decided to trade their favorite stickers during the lunch break.",
+   "highlight": {
+    "text": "trade",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "兩個孩子決定午休時交換最喜歡的貼紙。",
+   "explanation": "例句中的 trade 是動詞(v.)，意思是「交易；交換」。",
+   "partOfSpeech": "v.",
+   "exampleId": "CEEC108-L2-0920-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0920-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0920-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0920-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0920",
+   "formId": "CEEC108-L2-0920-F01",
+   "senseId": "CEEC108-L2-0920-S003",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "He learned the trade from his father and became a skilled carpenter.",
+   "highlight": {
+    "text": "trade",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "他向父親學手藝，成為熟練木匠。",
+   "explanation": "例句中的 trade 是名詞(n.)，意思是「行業；手藝」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0920-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0920-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0920-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0920-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0921-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0921",
+   "formId": "CEEC108-L2-0921-F01",
+   "senseId": "CEEC108-L2-0921-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "It is a family tradition to share a special meal on New Year's Eve.",
+   "highlight": {
+    "text": "tradition",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "除夕共享特別餐點是家族傳統。",
+   "explanation": "例句中的 tradition 是名詞(n.)，意思是「傳統」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0921-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0921-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0921-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0921-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0921",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0921-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0922-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0922",
+   "formId": "CEEC108-L2-0922-F01",
+   "senseId": "CEEC108-L2-0922-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "My grandmother taught me how to prepare a traditional dish from her hometown.",
+   "highlight": {
+    "text": "traditional",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "祖母教我做她家鄉的傳統料理。",
+   "explanation": "例句中的 traditional 是形容詞(adj.)，意思是「傳統的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L2-0922-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0922-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0922-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0922-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0922",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0922-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0923-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0923",
+   "formId": "CEEC108-L2-0923-F01",
+   "senseId": "CEEC108-L2-0923-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The farmer set a trap to catch the mice inside the storage room.",
+   "highlight": {
+    "text": "trap",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "農夫設陷阱捕捉儲藏室的老鼠。",
+   "explanation": "例句中的 trap 是名詞(n.)，意思是「陷阱」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0923-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0923-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0923-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0923-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0923",
+   "formId": "CEEC108-L2-0923-F01",
+   "senseId": "CEEC108-L2-0923-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "Heavy snow can trap drivers on mountain roads for many hours at night.",
+   "highlight": {
+    "text": "trap",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "大雪可能讓駕駛夜間受困山路數小時。",
+   "explanation": "例句中的 trap 是動詞(vt.)，意思是「困住」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L2-0923-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0923-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0923-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0923-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0924-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0924",
+   "formId": "CEEC108-L2-0924-F01",
+   "senseId": "CEEC108-L2-0924-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "Please put your trash in the correct bin before you leave the park.",
+   "highlight": {
+    "text": "trash",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "離開公園前請將垃圾放入正確的桶子。",
+   "explanation": "例句中的 trash 是名詞(n.)，意思是「垃圾」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0924-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0924-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0924-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0924-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0924",
+   "formId": "CEEC108-L2-0924-F01",
+   "senseId": "CEEC108-L2-0924-S002",
+   "officialLevel": 2,
+   "cefr": "B2",
+   "questionText": "Some visitors began to trash the public garden instead of respecting the space.",
+   "highlight": {
+    "text": "trash",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "一些訪客開始破壞公共花園而不尊重空間。",
+   "explanation": "例句中的 trash 是動詞(vt.)，意思是「破壞；痛批(口語)」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L2-0924-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0924-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0924-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0924-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0925-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0925",
+   "formId": "CEEC108-L2-0925-F01",
+   "senseId": "CEEC108-L2-0925-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "We hope to travel around Taiwan by train during our summer vacation.",
+   "highlight": {
+    "text": "travel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "我們希望暑假搭火車環遊台灣。",
+   "explanation": "例句中的 travel 是動詞(vi.)，意思是「旅行」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L2-0925-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0925-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0925-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0925-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0925",
+   "formId": "CEEC108-L2-0925-F01",
+   "senseId": "CEEC108-L2-0925-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "Air travel has become easier for many families over the past few decades.",
+   "highlight": {
+    "text": "travel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "近幾十年航空旅行對許多家庭更方便了。",
+   "explanation": "例句中的 travel 是名詞(n.)，意思是「旅行」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0925-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0925-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0925-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0925-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0926-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0926",
+   "formId": "CEEC108-L2-0926-F01",
+   "senseId": "CEEC108-L2-0926-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The children imagined finding hidden treasure beneath the sand on the island.",
+   "highlight": {
+    "text": "treasure",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "孩子想像在島上沙地下找到隱藏寶藏。",
+   "explanation": "例句中的 treasure 是名詞(n.)，意思是「寶物；珍寶」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0926-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0926-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0926-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0926-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0926",
+   "formId": "CEEC108-L2-0926-F01",
+   "senseId": "CEEC108-L2-0926-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "I will always treasure the memories of our time together at this school.",
+   "highlight": {
+    "text": "treasure",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "我會一直珍惜在這所學校共度的回憶。",
+   "explanation": "例句中的 treasure 是動詞(vt.)，意思是「珍惜」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L2-0926-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0926-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0926-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0926-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0927-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0927",
+   "formId": "CEEC108-L2-0927-F01",
+   "senseId": "CEEC108-L2-0927-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The trial lasted three weeks before the judge finally announced the court's decision.",
+   "highlight": {
+    "text": "trial",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "審判持續三週，法官才宣布法院裁決。",
+   "explanation": "例句中的 trial 是名詞(n.)，意思是「審判」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0927-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0927-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0927-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0927-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0927",
+   "formId": "CEEC108-L2-0927-F01",
+   "senseId": "CEEC108-L2-0927-S002",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The new reading program will begin with a trial in three local schools.",
+   "highlight": {
+    "text": "trial",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "新閱讀計畫將先在三所地方學校試行。",
+   "explanation": "例句中的 trial 是名詞(n.)，意思是「試驗；試用」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0927-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0927-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0927-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0927-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0928-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0928",
+   "formId": "CEEC108-L2-0928-F01",
+   "senseId": "CEEC108-L2-0928-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "Draw a triangle with three equal sides in the middle of your paper.",
+   "highlight": {
+    "text": "triangle",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "在紙中央畫一個三邊等長的三角形。",
+   "explanation": "例句中的 triangle 是名詞(n.)，意思是「三角形」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0928-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0928-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0928-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0928-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0928",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0928-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0929-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L2-0929",
+   "formId": "CEEC108-L2-0929-F01",
+   "senseId": "CEEC108-L2-0929-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "The magician performed a clever trick that surprised everyone in the audience.",
+   "highlight": {
+    "text": "trick",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "魔術師表演巧妙把戲，讓觀眾都驚訝。",
+   "explanation": "例句中的 trick 是名詞(n.)，意思是「把戲；技巧」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L2-0929-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0929-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0929-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0929-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0929",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0929-S001-EX01",
      "revision": 1,
      "role": "stem"
     }
