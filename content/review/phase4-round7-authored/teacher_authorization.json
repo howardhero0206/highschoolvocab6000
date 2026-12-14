@@ -1,0 +1,36 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "decidedAt": "2026-12-14T15:39:37+08:00",
+    "explicitUserMessage": "決策卡「核准第七輪 923 題匯入，並合併 PR #22 部署為 v0.15.2 嗎？」選擇「核准匯入並合併」(選項說明：以 Howard Chang 名義核准 923 題，在 PR #22 正式匯入，CI 通過後合併並部署 v0.15.2，學生端增為 7,591 題)",
+    "scope": "第七輪 Authored 題庫 QB-L1-007～QB-L6-007 共 923 題：ChatGPT 編寫、Claude 獨立複核最終版 (cloze-choice 237、polysemy 341、rare-sense 38、preposition 90、gsat-mock 217)。第七輪 10 個暫緩字義維持、無題目；post adv. 正式例外維持；Derived 授權不變。",
+    "questionCount": 923,
+    "byType": {
+      "cloze-choice": 237,
+      "polysemy": 341,
+      "rare-sense": 38,
+      "preposition": 90,
+      "gsat-mock": 217
+    },
+    "claudeRevisedQuestions": 122,
+    "newHolds": 0,
+    "assessmentHoldsIndex": {
+      "before": 136,
+      "after": 136
+    },
+    "derivedRulesAuthorized": 0,
+    "sourceZip": "Vocabulary6000_Round7_Authored_Final_for_Claude.zip",
+    "sourceZipSha256": "a395a200048a5860c49017a8438000f116697006a1fcf0cba32bd15e1972681b",
+    "reviewedZip": "Vocabulary6000_Round7_Authored_Claude_Reviewed.zip",
+    "reviewedZipSha256": "7a569c296d40b65c67cc1174b7602f5d1280c086605a34e5c50a2690db3cc701",
+    "importId": "IMP-20261214-154000",
+    "basedOn": "main c8d585a (v0.15.1)",
+    "pullRequest": 22,
+    "version": "0.15.2"
+  }
+}
