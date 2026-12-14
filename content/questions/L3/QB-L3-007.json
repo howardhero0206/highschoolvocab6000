@@ -700,19 +700,19 @@
       "senseId": "CEEC108-L3-0631-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "Students cannot leave campus during lunch unless they first receive written _____ from the school office authorizing them to go outside the gate.",
+      "questionText": "Before repainting the shared hallway, the tenant asked whether the landlord would give her _____ to choose a different color for the walls.",
       "options": [
         {
+          "key": "A",
           "text": "criticism",
-          "rationaleZh": "批評是負面評價，不能賦予離校的權限。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "criticism是批評，不代表房東准許選色。"
         },
         {
+          "key": "B",
           "text": "information",
-          "rationaleZh": "information是資訊，只說明事實；authorizing them to go outside the gate需要的是校方的准許。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "information是資訊，不等於房東同意更改共用空間。"
         },
         {
           "text": "permission",
@@ -722,10 +722,10 @@
           "key": "C"
         },
         {
+          "key": "D",
           "text": "evidence",
-          "rationaleZh": "evidence是證明事實的證據；authorizing them to go outside the gate表示需要校方同意，不是證據。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "evidence是證據，題中要取得的是權限而非證明。"
         }
       ],
       "correctAnswer": "permission",
@@ -733,20 +733,20 @@
       "acceptedAnswers": [
         "permission"
       ],
-      "translation": "學生午餐時間不得離校，除非先收到校方授權他們走出校門的書面許可。",
-      "explanation": "authorizing them to go outside明示文件的功能是授權離校。",
+      "translation": "重新粉刷共用走廊前，房客詢問房東是否會允許她選擇不同牆面顏色。",
+      "explanation": "landlord would give her及to choose指出房東准許房客行動。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0631-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 B、D 解析以「不等於」「不能單獨充當」排除，改為引用 authorizing them to go outside the gate。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T15:39:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T15:40:14+08:00"
+        "approvedAt": "2026-12-14T22:46:20+08:00"
       },
       "dependsOn": [
         {
@@ -3233,7 +3233,7 @@
       "senseId": "CEEC108-L3-0707-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "To _____ the amount of plastic waste produced each day, the cafeteria replaced disposable cups with reusable ones that students return after lunch.",
+      "questionText": "To _____ the temperature inside the greenhouse by five degrees, the gardener installed shade cloth and opened additional vents along the roof.",
       "options": [
         {
           "text": "reduce",
@@ -3243,22 +3243,22 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "increase",
-          "rationaleZh": "重複使用杯子是為避免新增一次性垃圾，而非增加垃圾。",
           "partOfSpeech": "vt.",
-          "key": "B"
+          "rationaleZh": "increase表示升高，遮陰和通風是降溫措施。"
         },
         {
+          "key": "C",
           "text": "estimate",
-          "rationaleZh": "更換杯子會改變產生量，不是估算數量。",
           "partOfSpeech": "vt.",
-          "key": "C"
+          "rationaleZh": "estimate是估計，裝設備的目的是改變實際溫度。"
         },
         {
+          "key": "D",
           "text": "maintain",
-          "rationaleZh": "以可重複使用品取代免洗品意在降低原本的廢棄量。",
           "partOfSpeech": "vt.",
-          "key": "D"
+          "rationaleZh": "maintain是維持，by five degrees指出溫度要改變。"
         }
       ],
       "correctAnswer": "reduce",
@@ -3266,19 +3266,20 @@
       "acceptedAnswers": [
         "reduce"
       ],
-      "translation": "為減少每天產生的塑膠廢棄物，餐廳將一次性杯子換成學生午餐後歸還的可重複使用杯。",
-      "explanation": "reusable與disposable的對比指出目標是降低廢棄物。",
+      "translation": "為使溫室內溫度降低五度，園丁裝設遮陰布並打開屋頂的額外通風口。",
+      "explanation": "shade cloth與vents用於降溫。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L3-0707-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T15:39:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T15:40:14+08:00"
+        "approvedAt": "2026-12-14T22:46:20+08:00"
       },
       "dependsOn": [
         {

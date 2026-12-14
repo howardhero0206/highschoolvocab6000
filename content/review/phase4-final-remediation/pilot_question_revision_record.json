@@ -1,0 +1,770 @@
+{
+ "documentType": "question-revision-record",
+ "decidedBy": "Howard Chang",
+ "decidedAt": "2026-12-14",
+ "decisionNoteZh": "Phase 4 Final Quality Remediation：Howard 2026-12-14 指示匯入 ChatGPT 135 道既有題修訂稿 (Claude 逐題複核) 及 Claude 跨題洩答修訂，經 approve_batch 核准；本紀錄列出其中 Pilot 題庫 (QB-L?-000) 的題目，接在 Pilot 授權修訂鏈最後 (final_patch_record 之後)。",
+ "basisCommit": "8004a65",
+ "hashMethodZh": "去除核准欄位並還原 phase4-remediation-r10 的 dependsOn 同步後，json.dumps(sort_keys) 的 SHA-256",
+ "count": 9,
+ "changes": [
+  {
+   "questionId": "Q-CEEC108-L1-0041-S001-CC01",
+   "batchId": "QB-L1-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0133)，Claude 複核後再修訂",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "e26bb793e27681506035f28229ac79746bf302f7740ad565ac8f006da98ade8a",
+   "sha256After": "f6e6fd05150620ea464ffc0d0c68565d6a9c1b4083bb0f9be6498224215843d1",
+   "before": {
+    "questionId": "Q-CEEC108-L1-0041-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L1-0041",
+    "formId": "CEEC108-L1-0041-F01",
+    "senseId": "CEEC108-L1-0041-S001",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "A rainbow _____ in the sky after the rain stopped.",
+    "options": [
+     {
+      "key": "A",
+      "text": "melted",
+      "partOfSpeech": "vi.",
+      "rationaleZh": "melted 是融化，彩虹不是受熱融化的物體。"
+     },
+     {
+      "key": "B",
+      "text": "escaped",
+      "partOfSpeech": "vi.",
+      "rationaleZh": "escaped 是逃離，雨後彩虹不是逃走的生物。"
+     },
+     {
+      "key": "C",
+      "text": "appeared",
+      "partOfSpeech": "vi.",
+      "senseId": "CEEC108-L1-0041-S001",
+      "formId": "CEEC108-L1-0041-F01"
+     },
+     {
+      "key": "D",
+      "text": "collapsed",
+      "partOfSpeech": "vi.",
+      "rationaleZh": "collapsed 是倒塌，彩虹不是倒塌的結構。"
+     }
+    ],
+    "correctAnswer": "appeared",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "appeared"
+    ],
+    "translation": "雨停後，天空出現一道彩虹。",
+    "explanation": "appeared在此表示「出現；現身」。完整句意：雨停後，天空出現一道彩虹。",
+    "partOfSpeech": "vi.",
+    "dedupeGroup": "DG-CEEC108-L1-0041-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "exampleId": "CEEC108-L1-0041-S001-EX01",
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0041-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0041-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0041",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0041-S001-EX01",
+      "revision": 1,
+      "role": "stem"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0002-S001-GM01",
+   "batchId": "QB-L1-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0025、P4F-LEAK-0091、P4F-LEAK-0113)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "d31134b1bd04df517bd585cd67729042d69e12882f798eec5ae550f9c459e8b1",
+   "sha256After": "2d916ca2757233df1c937ff5e0dc841ecc369f3341387c3f3ec0810140555ac3",
+   "before": {
+    "questionId": "Q-CEEC108-L1-0002-S001-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L1-0002",
+    "formId": "CEEC108-L1-0002-F01",
+    "senseId": "CEEC108-L1-0002-S001",
+    "officialLevel": 1,
+    "cefr": "B2",
+    "questionText": "The scholarship interview is designed to assess each applicant's _____ to explain complex ideas clearly rather than simply recall facts from textbooks.",
+    "options": [
+     {
+      "key": "A",
+      "text": "permission",
+      "partOfSpeech": "n.",
+      "rationaleZh": "permission 是許可，面試評估的是表達能力，不是是否獲准。"
+     },
+     {
+      "key": "B",
+      "text": "obligation",
+      "partOfSpeech": "n.",
+      "rationaleZh": "obligation 是義務，題幹並未評估申請人的責任。"
+     },
+     {
+      "key": "C",
+      "text": "ability",
+      "partOfSpeech": "n.",
+      "senseId": "CEEC108-L1-0002-S001",
+      "formId": "CEEC108-L1-0002-F01"
+     },
+     {
+      "key": "D",
+      "text": "refusal",
+      "partOfSpeech": "n.",
+      "rationaleZh": "refusal 是拒絕，與面試評量解釋概念的能力不同。"
+     }
+    ],
+    "correctAnswer": "ability",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "ability"
+    ],
+    "translation": "面試的設計旨在評估每位申請人清楚解釋複雜概念的能力，而非單純回想課本知識。",
+    "explanation": "ability在此表示「能力；本領」。完整句意：面試的設計旨在評估每位申請人清楚解釋複雜概念的能力，而非單純回想課本知識。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0002-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0002-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0002-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0002",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0157-S004-GM01",
+   "batchId": "QB-L1-000",
+   "reasonZh": "ChatGPT 修訂稿 ()，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "162d4818b88c76b60aab1c55607bf01bfe4f8d5858c0f3dd3cb5855206a0fdc0",
+   "sha256After": "76ead2758342c26a55f899cd096d745ad2270b5a5f7898cad7b5a1cc8b68c0f9",
+   "before": {
+    "questionId": "Q-CEEC108-L1-0157-S004-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L1-0157",
+    "formId": "CEEC108-L1-0157-F01",
+    "senseId": "CEEC108-L1-0157-S004",
+    "officialLevel": 1,
+    "cefr": "B2",
+    "questionText": "The concert ticket cost eight dollars, so the cashier handed the customer two dollars in _____ after receiving a ten-dollar bill from her.",
+    "options": [
+     {
+      "key": "A",
+      "text": "change",
+      "partOfSpeech": "n.",
+      "senseId": "CEEC108-L1-0157-S004",
+      "formId": "CEEC108-L1-0157-F01"
+     },
+     {
+      "key": "B",
+      "text": "fees",
+      "partOfSpeech": "n.",
+      "rationaleZh": "fees 是費用，不是支付十元後找回的兩元。"
+     },
+     {
+      "key": "C",
+      "text": "credit",
+      "partOfSpeech": "n.",
+      "rationaleZh": "credit 是信用或帳戶額度，不是收銀員交還的零錢。"
+     },
+     {
+      "key": "D",
+      "text": "interest",
+      "partOfSpeech": "n.",
+      "rationaleZh": "interest 是利息，與八元票價的找零無關。"
+     }
+    ],
+    "correctAnswer": "change",
+    "correctOptionKey": "A",
+    "acceptedAnswers": [
+     "change"
+    ],
+    "translation": "音樂會門票八美元，所以收銀員收到顧客的十美元鈔票後，找給她兩美元。",
+    "explanation": "change在此表示「找回的零錢；找零」。完整句意：音樂會門票八美元，所以收銀員收到顧客的十美元鈔票後，找給她兩美元。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L1-0157-S004-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0157-S004",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0157-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0157",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0014-S001-CC01",
+   "batchId": "QB-L3-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0052、P4F-LEAK-0053)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "9b6ff00a4d8c6a807a53f3675707d4fa362c391d8944757079e1986cb803ea21",
+   "sha256After": "6d4b8025c5726a9aa889ff7e359072c51af5a3f14374acad602a29134a3e3cbd",
+   "before": {
+    "questionId": "Q-CEEC108-L3-0014-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L3-0014",
+    "formId": "CEEC108-L3-0014-F01",
+    "senseId": "CEEC108-L3-0014-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "Some families cannot _____ to buy new computers, even though their children need them for schoolwork.",
+    "options": [
+     {
+      "key": "A",
+      "text": "refuse",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "refuse表示拒絕；even though指出有需求卻無力購買，而非不肯購買。"
+     },
+     {
+      "key": "B",
+      "text": "afford",
+      "partOfSpeech": "vt.",
+      "senseId": "CEEC108-L3-0014-S001",
+      "formId": "CEEC108-L3-0014-F01"
+     },
+     {
+      "key": "C",
+      "text": "hesitate",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "hesitate表示猶豫；句中重點是購買能力不足，不是遲疑。"
+     },
+     {
+      "key": "D",
+      "text": "pretend",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "pretend表示假裝；句中沒有假裝購買的語境。"
+     }
+    ],
+    "correctAnswer": "afford",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "afford"
+    ],
+    "translation": "有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+    "explanation": "afford在此表示「負擔得起(金錢或時間)」。完整句意：有些家庭即使孩子需要電腦完成課業，也負擔不起購買新電腦的費用。",
+    "partOfSpeech": "vt.",
+    "dedupeGroup": "DG-CEEC108-L3-0014-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "教師最終核准修訂 (final_approved_patch.json)：補寫誘答解析；題幹、正解、翻譯及 dependsOn 不變"
+    },
+    "exampleId": "CEEC108-L3-0014-S001-EX01",
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0014-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0014-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0014",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0014-S001-EX01",
+      "revision": 1,
+      "role": "stem"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0001-S001-CC01",
+   "batchId": "QB-L4-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0093)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "569963dbd65258c6cffcd0e7af8fc8290bc6f7ea7a7998ea065caa939559dee6",
+   "sha256After": "c2aaa81d3f283fb72adcbd533ff1cd9b6f542f946a9c02ad89cb4ce0b402a533",
+   "before": {
+    "questionId": "Q-CEEC108-L4-0001-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L4-0001",
+    "formId": "CEEC108-L4-0001-F01",
+    "senseId": "CEEC108-L4-0001-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "Despite repeated setbacks, the group refused to _____ its plan and continued working toward the very same goal.",
+    "options": [
+     {
+      "key": "A",
+      "text": "pursue",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "pursue表示追求或持續執行；後文指出團隊仍朝同一目標努力，拒絕追求並非此處要表達的堅持。"
+     },
+     {
+      "key": "B",
+      "text": "announce",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "announce表示宣布；句中沒有提到對外公開計畫。"
+     },
+     {
+      "key": "C",
+      "text": "describe",
+      "partOfSpeech": "vt.",
+      "rationaleZh": "describe表示描述；句中重點是遭遇挫折仍不放棄，而非描述計畫。"
+     },
+     {
+      "key": "D",
+      "text": "abandon",
+      "partOfSpeech": "vt.",
+      "senseId": "CEEC108-L4-0001-S001",
+      "formId": "CEEC108-L4-0001-F01"
+     }
+    ],
+    "correctAnswer": "abandon",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "abandon"
+    ],
+    "translation": "儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
+    "explanation": "abandon在此表示「放棄(計畫、希望等)」。完整句意：儘管屢遭挫折，團隊拒絕放棄計畫，持續朝同一個目標努力。",
+    "partOfSpeech": "vt.",
+    "dedupeGroup": "DG-CEEC108-L4-0001-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "教師最終核准修訂 (final_approved_patch.json)：修訂誘答選項及解析；題幹、正解、翻譯及 dependsOn 不變"
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0001-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0001-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0001",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0008-S001-CC01",
+   "batchId": "QB-L4-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0074)，Claude 複核後再修訂",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "fbbdb4999501c5d8c2061affacccaa248e6fbee4a33cf40431a2587fbb50fd5c",
+   "sha256After": "3b7b4b67ac46f435c80976e064943228e79425d61e7307ad254f4a5210608390",
+   "before": {
+    "questionId": "Q-CEEC108-L4-0008-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L4-0008",
+    "formId": "CEEC108-L4-0008-F01",
+    "senseId": "CEEC108-L4-0008-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "Without reliable internet _____, students in remote areas may find it difficult to complete assignments that require online research.",
+    "options": [
+     {
+      "key": "A",
+      "text": "advertising",
+      "partOfSpeech": "n.",
+      "rationaleZh": "advertising 是廣告，不是偏遠學生上網研究所需的連線權限。"
+     },
+     {
+      "key": "B",
+      "text": "access",
+      "partOfSpeech": "n.",
+      "senseId": "CEEC108-L4-0008-S001",
+      "formId": "CEEC108-L4-0008-F01"
+     },
+     {
+      "key": "C",
+      "text": "traffic",
+      "partOfSpeech": "n.",
+      "rationaleZh": "traffic 是網路流量或交通，不等於能使用網路的 access。"
+     },
+     {
+      "key": "D",
+      "text": "entertainment",
+      "partOfSpeech": "n.",
+      "rationaleZh": "entertainment 是娛樂，不是完成網路研究的必要條件。"
+     }
+    ],
+    "correctAnswer": "access",
+    "correctOptionKey": "B",
+    "acceptedAnswers": [
+     "access"
+    ],
+    "translation": "沒有可靠的網路連線，偏遠地區的學生可能難以完成需要網路研究的作業。",
+    "explanation": "access在此表示「使用、接近或取得的機會；權限」。完整句意：沒有可靠的網路連線，偏遠地區的學生可能難以完成需要網路研究的作業。",
+    "partOfSpeech": "n.",
+    "dedupeGroup": "DG-CEEC108-L4-0008-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "exampleId": "CEEC108-L4-0008-S001-EX01",
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0008-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0008-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0008",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0008-S001-EX01",
+      "revision": 1,
+      "role": "stem"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L4-0878-S001-CC01",
+   "batchId": "QB-L4-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEAK-0083)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "7dbc4f7387f37851d26ae924c20856a5bb621f92c6049cb8d0c40c16a1828f9b",
+   "sha256After": "a695a8317cf5835ad9a343cc31492aa6002325d76635afa8eb1ff77aa9124254",
+   "before": {
+    "questionId": "Q-CEEC108-L4-0878-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L4-0878",
+    "formId": "CEEC108-L4-0878-F01",
+    "senseId": "CEEC108-L4-0878-S001",
+    "officialLevel": 4,
+    "cefr": "B2",
+    "questionText": "Children are more willing to explore unfamiliar ideas when they feel _____ in an environment that welcomes their questions.",
+    "options": [
+     {
+      "key": "A",
+      "text": "threatened",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "threatened 是受到威脅的，與願意探索及歡迎提問的環境相反。"
+     },
+     {
+      "key": "B",
+      "text": "isolated",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "isolated 是孤立的，不符合受接納而安心的語境。"
+     },
+     {
+      "key": "C",
+      "text": "secure",
+      "partOfSpeech": "adj.",
+      "senseId": "CEEC108-L4-0878-S001",
+      "formId": "CEEC108-L4-0878-F01"
+     },
+     {
+      "key": "D",
+      "text": "ashamed",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "ashamed 是羞愧的，不能解釋學生更願意探索。"
+     }
+    ],
+    "correctAnswer": "secure",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "secure"
+    ],
+    "translation": "在歡迎孩子提出問題的環境中，當他們感到安心時，更願意探索陌生的觀念。",
+    "explanation": "secure在此表示「安全的；安心的；穩固的」。完整句意：在歡迎孩子提出問題的環境中，當他們感到安心時，更願意探索陌生的觀念。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L4-0878-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "exampleId": "CEEC108-L4-0878-S001-EX01",
+    "dependsOn": [
+     {
+      "id": "CEEC108-L4-0878-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0878-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0878",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L4-0878-S001-EX01",
+      "revision": 1,
+      "role": "stem"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0608-S002-GM01",
+   "batchId": "QB-L5-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEG-0037)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "ff73686fa35a5feb4553a902b1ca3643d543ad33bdff665811eb6ecc6e057e08",
+   "sha256After": "65cce97cb6488aeb2ae2148447487be79d6373275116b36884ad2f5513bcb341",
+   "before": {
+    "questionId": "Q-CEEC108-L5-0608-S002-GM01",
+    "questionType": "gsat-mock",
+    "entryId": "CEEC108-L5-0608",
+    "formId": "CEEC108-L5-0608-F01",
+    "senseId": "CEEC108-L5-0608-S002",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "The two witnesses gave opposite answers to the same question, creating a _____ contradiction that even an inexperienced investigator could immediately identify.",
+    "options": [
+     {
+      "key": "A",
+      "text": "hidden",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "hidden指隱藏的，與立即辨認相反。"
+     },
+     {
+      "key": "B",
+      "text": "subtle",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "subtle指不易察覺的，與even an inexperienced investigator相反。"
+     },
+     {
+      "key": "C",
+      "text": "patent",
+      "partOfSpeech": "adj.",
+      "senseId": "CEEC108-L5-0608-S002",
+      "formId": "CEEC108-L5-0608-F01"
+     },
+     {
+      "key": "D",
+      "text": "imaginary",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "imaginary指想像的，但兩人確實給出相反答案。"
+     }
+    ],
+    "correctAnswer": "patent",
+    "correctOptionKey": "C",
+    "acceptedAnswers": [
+     "patent"
+    ],
+    "translation": "兩位證人對同一問題給出相反答案，形成連缺乏經驗的調查者也能立即辨認的明顯矛盾。",
+    "explanation": "opposite answers及immediately identify明示矛盾顯而易見；patent在此為形容詞。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L5-0608-S002-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Claude：minor與明顯矛盾可同時成立；以觀察者及反義誘答消除歧義。"
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0608-S002",
+      "revision": 2,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0608-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0608",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0961-S001-CC01",
+   "batchId": "QB-L6-000",
+   "reasonZh": "ChatGPT 修訂稿 (P4F-LEG-0038)，Claude 複核採納",
+   "revisionFrom": 1,
+   "revisionTo": 2,
+   "sha256Before": "faece699914c5981e0ab9217bcb4984dee39b109452a8c694e1228d70ddc6b63",
+   "sha256After": "6681db5df4c0a205b1a35e98d5ae12386d22ceb4386ce95b78cff09e147186b6",
+   "before": {
+    "questionId": "Q-CEEC108-L6-0961-S001-CC01",
+    "questionType": "cloze-choice",
+    "entryId": "CEEC108-L6-0961",
+    "formId": "CEEC108-L6-0961-F01",
+    "senseId": "CEEC108-L6-0961-S001",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "A _____ team member can contribute to a project in several different ways, from organizing information and solving problems to communicating ideas clearly.",
+    "options": [
+     {
+      "key": "A",
+      "text": "inflexible",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "inflexible 是不靈活的，與能以多種方式貢獻相反。"
+     },
+     {
+      "key": "B",
+      "text": "inexperienced",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "inexperienced 是缺乏經驗的，並非多方面能力的意思。"
+     },
+     {
+      "key": "C",
+      "text": "unreliable",
+      "partOfSpeech": "adj.",
+      "rationaleZh": "unreliable 是不可靠的，與可承擔多種工作不同。"
+     },
+     {
+      "key": "D",
+      "text": "versatile",
+      "partOfSpeech": "adj.",
+      "senseId": "CEEC108-L6-0961-S001",
+      "formId": "CEEC108-L6-0961-F01"
+     }
+    ],
+    "correctAnswer": "versatile",
+    "correctOptionKey": "D",
+    "acceptedAnswers": [
+     "versatile"
+    ],
+    "translation": "多才多藝的團隊成員能以多種方式為計畫做出貢獻，包括整理資訊、解決問題及清楚傳達想法。",
+    "explanation": "versatile在此表示「多才多藝的；能適應不同工作的」。完整句意：多才多藝的團隊成員能以多種方式為計畫做出貢獻，包括整理資訊、解決問題及清楚傳達想法。",
+    "partOfSpeech": "adj.",
+    "dedupeGroup": "DG-CEEC108-L6-0961-S001-CTX",
+    "source": "revised",
+    "review": {
+     "status": "ai-reviewed",
+     "author": "ChatGPT",
+     "aiReviewedBy": "ChatGPT",
+     "aiReviewedAt": "2026-12-13T00:45:21+08:00",
+     "revision": 1,
+     "changeNote": "Phase 2.1 誘答個別化解析 (Authored_252_rationale_patch.json，ChatGPT 審查提案；僅修改誘答 rationaleZh)"
+    },
+    "exampleId": "CEEC108-L6-0961-S001-EX01",
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0961-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0961-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0961",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0961-S001-EX01",
+      "revision": 1,
+      "role": "stem"
+     }
+    ]
+   }
+  }
+ ]
+}

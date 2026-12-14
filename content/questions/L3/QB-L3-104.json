@@ -95,7 +95,7 @@
       "senseId": "CEEC108-L3-0326-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "The chef added a small amount of lemon juice to give the soup a slightly sour _____ without changing its color or thickness.",
+      "questionText": "The customer chose the strawberry drink rather than the chocolate one because she preferred its fruity _____ to the rich taste of cocoa.",
       "options": [
         {
           "text": "flavor",
@@ -105,22 +105,22 @@
           "key": "A"
         },
         {
+          "key": "B",
           "text": "temperature",
           "partOfSpeech": "n.",
-          "rationaleZh": "sour不能形容溫度，加入少量檸檬汁也不會改變湯的溫度。",
-          "key": "B"
+          "rationaleZh": "temperature指溫度，兩種飲料的比較是水果與可可的味道。"
         },
         {
+          "key": "C",
           "text": "appearance",
           "partOfSpeech": "n.",
-          "rationaleZh": "sour不能形容外觀，且句中說明湯的顏色不變。",
-          "key": "C"
+          "rationaleZh": "appearance是外觀，題中明確比較taste。"
         },
         {
+          "key": "D",
           "text": "texture",
           "partOfSpeech": "n.",
-          "rationaleZh": "句中說明不改變濃稠度，sour也不是形容質地的字。",
-          "key": "D"
+          "rationaleZh": "texture是口感或質地，fruity與cocoa在此描述風味。"
         }
       ],
       "correctAnswer": "flavor",
@@ -128,20 +128,20 @@
       "acceptedAnswers": [
         "flavor"
       ],
-      "translation": "廚師加少量檸檬汁，使湯帶點酸味，但不改變顏色或濃稠度。",
-      "explanation": "sour描述味道。",
+      "translation": "顧客選了草莓飲料而非巧克力飲料，因為她更喜歡水果風味而非濃郁的可可味。",
+      "explanation": "fruity與taste of cocoa比較的是味道。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0326-S001-GM-104",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：三則誘答解析循環論證 (「外觀不是酸味」)，重寫並引用題幹線索。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿 strawberry ice cream…desserts 與既有 L6-0956-S001-CC01 (…a fragrant flavoring commonly used in cakes, custards, and ice cream) 情境相近，該題寫出答案詞形 flavoring；改為飲料，誘答 B 解析及譯文同步。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T08:50:47+08:00"
+        "approvedAt": "2026-12-14T22:46:20+08:00"
       },
       "dependsOn": [
         {
@@ -756,19 +756,19 @@
       "senseId": "CEEC108-L3-0352-S002",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "The scholarship program aims to narrow the _____ between students from wealthy families and those who cannot afford extra lessons outside of school.",
+      "questionText": "The accountant found a significant _____ between the company's projected sales and the actual revenue, which was nearly thirty percent below expectations.",
       "options": [
         {
+          "key": "A",
           "text": "bond",
           "partOfSpeech": "n.",
-          "rationaleZh": "關係紐帶通常應加強而非縮小。",
-          "key": "A"
+          "rationaleZh": "bond是連結或關係，不是兩個數值之間的差額。"
         },
         {
+          "key": "B",
           "text": "agreement",
           "partOfSpeech": "n.",
-          "rationaleZh": "協議非資源不平等。",
-          "key": "B"
+          "rationaleZh": "agreement是協議或一致，兩個營收數值顯然不一致。"
         },
         {
           "text": "gap",
@@ -778,10 +778,10 @@
           "key": "C"
         },
         {
+          "key": "D",
           "text": "exchange",
           "partOfSpeech": "n.",
-          "rationaleZh": "交流與縮小教育差距不同。",
-          "key": "D"
+          "rationaleZh": "exchange是交換，題中比較的是預估與實際數字。"
         }
       ],
       "correctAnswer": "gap",
@@ -789,19 +789,20 @@
       "acceptedAnswers": [
         "gap"
       ],
-      "translation": "獎學金計畫旨在縮小富裕家庭學生與無力負擔校外補習者之間的差距。",
-      "explanation": "narrow及兩種經濟背景指出差距。",
+      "translation": "會計師發現公司的預估銷售額與實際營收有明顯差距，實際營收低於預期近三成。",
+      "explanation": "projected與actual revenue之間相差近三成，指出差距。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0352-S002-GM-104",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T08:50:47+08:00"
+        "approvedAt": "2026-12-14T22:46:20+08:00"
       },
       "dependsOn": [
         {

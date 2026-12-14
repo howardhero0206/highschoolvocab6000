@@ -1485,32 +1485,32 @@
       "senseId": "CEEC108-L1-0374-S004",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The minute _____ on the kitchen clock moved normally, but the shorter one stayed stuck at twelve, so the clock never showed the correct hour.",
+      "questionText": "The nurse watched the second _____ sweep around the clock face as she measured the patient's pulse for exactly sixty seconds.",
       "options": [
         {
-          "text": "mark",
-          "partOfSpeech": "n.",
-          "rationaleZh": "刻度固定在錶面上，不會走動，也沒有長短兩根。",
-          "key": "A"
-        },
-        {
-          "text": "hand",
-          "senseId": "CEEC108-L1-0374-S004",
-          "formId": "CEEC108-L1-0374-F01",
-          "partOfSpeech": "n.",
-          "key": "B"
-        },
-        {
+          "key": "A",
           "text": "dial",
           "partOfSpeech": "n.",
-          "rationaleZh": "錶面只有一個，不會有較短的另一個卡在十二。",
-          "key": "C"
+          "rationaleZh": "dial是鐘面或刻度盤，不是繞著鐘面移動的指針。"
         },
         {
-          "text": "number",
+          "key": "B",
+          "text": "hand",
           "partOfSpeech": "n.",
-          "rationaleZh": "數字是固定的刻度標記，不會正常走動。",
-          "key": "D"
+          "senseId": "CEEC108-L1-0374-S004",
+          "formId": "CEEC108-L1-0374-F01"
+        },
+        {
+          "key": "C",
+          "text": "digit",
+          "partOfSpeech": "n.",
+          "rationaleZh": "digit是數字，固定在鐘面上而不旋轉。"
+        },
+        {
+          "key": "D",
+          "text": "mark",
+          "partOfSpeech": "n.",
+          "rationaleZh": "mark是刻度標記，固定在鐘面上而非指針。"
         }
       ],
       "correctAnswer": "hand",
@@ -1518,20 +1518,20 @@
       "acceptedAnswers": [
         "hand"
       ],
-      "translation": "廚房時鐘的分針正常走動，但較短的那根一直卡在十二，所以時鐘從未顯示正確的小時。",
-      "explanation": "minute hand指分針；moved normally與the shorter one顯示是會轉動、有長短之分的指針。",
+      "translation": "護理師觀察秒針繞著鐘面移動，同時精確測量病患六十秒的脈搏。",
+      "explanation": "second hand指會繞鐘面移動的秒針。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0374-S004-GM-104",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：題幹 the other pointer 不自然；改寫為 the shorter one，並同步改寫譯文、詳解及解析。",
+        "revision": 2,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T08:50:47+08:00"
+        "approvedAt": "2026-12-14T22:46:11+08:00"
       },
       "dependsOn": [
         {

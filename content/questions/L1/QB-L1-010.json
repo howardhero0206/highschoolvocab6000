@@ -13043,32 +13043,32 @@
       "senseId": "CEEC108-L1-0999-S002",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "Please write _____ own name here, not the name of another student.",
+      "questionText": "When you finish the meal, please return _____ tray to the counter.",
       "options": [
         {
+          "key": "A",
           "text": "you",
           "partOfSpeech": "pron.",
-          "rationaleZh": "主格不能直接修飾own name。",
-          "key": "A"
+          "rationaleZh": "you為主格或受格，不可直接修飾tray。"
         },
         {
+          "key": "B",
           "text": "your",
-          "senseId": "CEEC108-L1-0999-S002",
-          "formId": "CEEC108-L1-0999-F02",
           "partOfSpeech": "pron.",
-          "key": "B"
+          "senseId": "CEEC108-L1-0999-S002",
+          "formId": "CEEC108-L1-0999-F02"
         },
         {
+          "key": "C",
           "text": "yours",
           "partOfSpeech": "pron.",
-          "rationaleZh": "所有代名詞不能再接own name。",
-          "key": "C"
+          "rationaleZh": "yours是所有格代名詞，不能與tray一起作限定語。"
         },
         {
+          "key": "D",
           "text": "yourself",
           "partOfSpeech": "pron.",
-          "rationaleZh": "反身代名詞不能當所有格。",
-          "key": "D"
+          "rationaleZh": "yourself為反身代名詞，不能直接限定tray。"
         }
       ],
       "correctAnswer": "your",
@@ -13076,19 +13076,20 @@
       "acceptedAnswers": [
         "your"
       ],
-      "translation": "請在這裡寫你自己的名字，不要寫別的學生的。",
-      "explanation": "your修飾own name。",
+      "translation": "用完餐時，請把你的托盤交回櫃檯。",
+      "explanation": "tray前需所有格限定詞your，表示用餐者的托盤。",
       "partOfSpeech": "pron.",
       "dedupeGroup": "DG-CEEC108-L1-0999-S002-CC-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T17:45:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T17:46:33+08:00"
+        "approvedAt": "2026-12-14T22:46:10+08:00"
       },
       "dependsOn": [
         {

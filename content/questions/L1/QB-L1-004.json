@@ -5098,32 +5098,32 @@
       "senseId": "CEEC108-L1-0330-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "My best _____ lives next door and walks to school with me.",
+      "questionText": "My closest _____ and I talk on the phone every week and share our joys and worries.",
       "options": [
         {
+          "key": "A",
           "text": "stranger",
           "partOfSpeech": "n.",
-          "rationaleZh": "best stranger不構成親密關係。",
-          "key": "A"
+          "rationaleZh": "stranger指陌生人，與彼此分享心事矛盾。"
         },
         {
-          "text": "store",
+          "key": "B",
+          "text": "rival",
           "partOfSpeech": "n.",
-          "rationaleZh": "商店不是一起走路的人。",
-          "key": "B"
+          "rationaleZh": "rival指競爭對手，題中強調互相信任的友誼。"
         },
         {
-          "text": "wall",
+          "key": "C",
+          "text": "neighbor",
           "partOfSpeech": "n.",
-          "rationaleZh": "牆不會同行上學。",
-          "key": "C"
+          "rationaleZh": "neighbor指住在附近的人，題中強調彼此分享心事的親密友誼。"
         },
         {
+          "key": "D",
           "text": "friend",
-          "senseId": "CEEC108-L1-0330-S001",
-          "formId": "CEEC108-L1-0330-F01",
           "partOfSpeech": "n.",
-          "key": "D"
+          "senseId": "CEEC108-L1-0330-S001",
+          "formId": "CEEC108-L1-0330-F01"
         }
       ],
       "correctAnswer": "friend",
@@ -5131,21 +5131,21 @@
       "acceptedAnswers": [
         "friend"
       ],
-      "translation": "我最好的朋友住在隔壁，和我一起走路上學。",
-      "explanation": "住隔壁且一起上學的人是好友。",
+      "translation": "我和最親近的朋友每週通電話，分享彼此的喜悅與煩惱。",
+      "explanation": "closest及share our joys and worries指出親密的友誼。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0330-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 複核後再修訂 (H)：修訂稿 Although we live in different countries…still… 與既有 L4-0135-S001-CC01 (…still _____ the friendships…moving to different cities and countries) 情境相近並寫出 friendships；改寫題幹，誘答 C 解析、譯文及詳解同步。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
-      "exampleId": "CEEC108-L1-0330-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L1-0330-S001",
@@ -5161,11 +5161,6 @@
           "id": "CEEC108-L1-0330-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0330-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -5256,32 +5251,32 @@
       "senseId": "CEEC108-L1-0333-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "My uncle came home _____ work at six last night.",
+      "questionText": "The train travels _____ Taipei to Kaohsiung without stopping in Tainan.",
       "options": [
         {
+          "key": "A",
           "text": "onto",
           "partOfSpeech": "prep.",
-          "rationaleZh": "onto表示到表面上，工作地點是來源。",
-          "key": "A"
+          "rationaleZh": "onto表示移動到某物表面，不引出城市起點。"
         },
         {
-          "text": "of",
-          "partOfSpeech": "prep.",
-          "rationaleZh": "of不引出返家的起點。",
-          "key": "B"
-        },
-        {
+          "key": "B",
           "text": "under",
           "partOfSpeech": "prep.",
-          "rationaleZh": "under表示下方，與下班返家無關。",
-          "key": "C"
+          "rationaleZh": "under表示在下方，不表示出發地。"
         },
         {
-          "text": "from",
-          "senseId": "CEEC108-L1-0333-S001",
-          "formId": "CEEC108-L1-0333-F01",
+          "key": "C",
+          "text": "with",
           "partOfSpeech": "prep.",
-          "key": "D"
+          "rationaleZh": "with表示伴隨，不能與to Kaohsiung構成起訖搭配。"
+        },
+        {
+          "key": "D",
+          "text": "from",
+          "partOfSpeech": "prep.",
+          "senseId": "CEEC108-L1-0333-S001",
+          "formId": "CEEC108-L1-0333-F01"
         }
       ],
       "correctAnswer": "from",
@@ -5289,21 +5284,21 @@
       "acceptedAnswers": [
         "from"
       ],
-      "translation": "叔叔昨晚六點下班回家。",
-      "explanation": "from work表示下班後從工作地點返家。",
+      "translation": "這班列車從台北開往高雄，途中不停台南。",
+      "explanation": "from A to B指出起點及目的地，from引出出發地台北。",
       "partOfSpeech": "prep.",
       "dedupeGroup": "DG-CEEC108-L1-0333-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
-      "exampleId": "CEEC108-L1-0333-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L1-0333-S001",
@@ -5319,11 +5314,6 @@
           "id": "CEEC108-L1-0333-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0333-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -7177,25 +7167,25 @@
       "senseId": "CEEC108-L1-0347-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "The little _____ held her mother's hand tightly as they crossed the busy street.",
+      "questionText": "The young _____ introduced herself as Anna and told us she was eight years old.",
       "options": [
         {
+          "key": "A",
           "text": "boy",
           "partOfSpeech": "n.",
-          "rationaleZh": "her表示主詞是女性，boy是男孩，不相符。",
-          "key": "A"
+          "rationaleZh": "boy是男孩，與herself不一致。"
         },
         {
+          "key": "B",
           "text": "grandmother",
           "partOfSpeech": "n.",
-          "rationaleZh": "little描述的是需要牽著媽媽過馬路的小孩，祖母不會這樣描述。",
-          "key": "B"
+          "rationaleZh": "grandmother是祖母，與八歲兒童的身分不符。"
         },
         {
+          "key": "C",
           "text": "puppy",
           "partOfSpeech": "n.",
-          "rationaleZh": "小狗沒有手可以牽，也不會牽著媽媽的手過馬路。",
-          "key": "C"
+          "rationaleZh": "puppy是小狗，不能以口語介紹姓名與年齡。"
         },
         {
           "text": "girl",
@@ -7210,20 +7200,20 @@
       "acceptedAnswers": [
         "girl"
       ],
-      "translation": "小女孩過繁忙的馬路時緊緊牽著媽媽的手。",
-      "explanation": "little與her顯示牽著媽媽的手過馬路的是小女孩。",
+      "translation": "這名小女孩自我介紹叫Anna，並說她八歲。",
+      "explanation": "herself及eight years old指出女性兒童。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0347-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 pillow/river/door 過易、原題幹 held…hand across the street 不自然；改寫題幹並改用人物/動物誘答。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
       "dependsOn": [
         {
@@ -8535,25 +8525,25 @@
       "senseId": "CEEC108-L1-0359-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "My _____, my father's mother, makes delicious soup for the family on weekends.",
+      "questionText": "The woman in this photo is my father's mother, so she is my _____.",
       "options": [
         {
+          "key": "A",
           "text": "aunt",
           "partOfSpeech": "n.",
-          "rationaleZh": "姑姑是爸爸的姊妹，不是爸爸的母親。",
-          "key": "A"
+          "rationaleZh": "aunt是姑姨或伯嬸舅媽，並非父親的媽媽。"
         },
         {
+          "key": "B",
           "text": "grandfather",
           "partOfSpeech": "n.",
-          "rationaleZh": "祖父是男性，與mother不符。",
-          "key": "B"
+          "rationaleZh": "grandfather是祖父，題幹指女性。"
         },
         {
+          "key": "C",
           "text": "sister",
           "partOfSpeech": "n.",
-          "rationaleZh": "姊妹與自己同輩，不是爸爸的母親。",
-          "key": "C"
+          "rationaleZh": "sister是姊妹，父親的媽媽不是同輩姊妹。"
         },
         {
           "text": "grandmother",
@@ -8568,20 +8558,20 @@
       "acceptedAnswers": [
         "grandmother"
       ],
-      "translation": "我的奶奶(爸爸的母親)週末會為全家煮美味的湯。",
-      "explanation": "my father's mother指奶奶，即grandmother。",
+      "translation": "這張照片裡的女子是我爸爸的媽媽，所以她是我的祖母。",
+      "explanation": "father's mother是父系祖母的親屬關係。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0359-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 pencil/mountain/clock 過易；題幹補上 my father's mother 並改用親屬誘答。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
       "dependsOn": [
         {
@@ -11541,7 +11531,7 @@
       "senseId": "CEEC108-L1-0381-S003",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "We have a small garden behind our house with many flowers.",
+      "questionText": "We have two cats and a small garden full of flowers.",
       "options": [
         {
           "text": "前往",
@@ -11559,7 +11549,7 @@
         {
           "text": "吃；喝",
           "partOfSpeech": "vt.",
-          "rationaleZh": "花園不是食物或飲料。",
+          "rationaleZh": "貓和花園不是食物或飲料。",
           "senseId": "CEEC108-L1-0381-S002",
           "formId": "CEEC108-L1-0381-F01",
           "key": "C"
@@ -11567,7 +11557,7 @@
         {
           "text": "完成式助動詞",
           "partOfSpeech": "aux.",
-          "rationaleZh": "a small garden是名詞片語。",
+          "rationaleZh": "have後接two cats等名詞，不是過去分詞，不構成完成式。",
           "senseId": "CEEC108-L1-0381-S001",
           "formId": "CEEC108-L1-0381-F01",
           "key": "D"
@@ -11578,25 +11568,25 @@
       "acceptedAnswers": [
         "擁有"
       ],
-      "translation": "我們房子後面有個種了許多花的小花園。",
-      "explanation": "have a small garden表示擁有小花園。",
+      "translation": "我們有兩隻貓和一個開滿花的小花園。",
+      "explanation": "have two cats and a small garden表示擁有。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0381-S003-MEAN",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-LEAK-0136)：殘留組 P4F-LEAK-0136 判定仍有實際風險：同級 L1-0415-S001-CC01 (My grandparents live in a small _____ with a garden…) 的答案 house 及 small、garden 線索都在本題 small garden behind our house；改寫題幹，誘答 C、D 解析及譯文、詳解同步改寫。",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
       "highlight": {
         "text": "have",
         "occurrence": 1
       },
-      "exampleId": "CEEC108-L1-0381-S003-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L1-0381-S003",
@@ -11622,11 +11612,6 @@
           "id": "CEEC108-L1-0381-S001",
           "revision": 1,
           "role": "distractor"
-        },
-        {
-          "id": "CEEC108-L1-0381-S003-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ]
     },
@@ -13392,25 +13377,25 @@
       "senseId": "CEEC108-L1-0399-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "We climbed to the top of the _____ to see the beautiful sunset.",
+      "questionText": "The cyclists slowed down as they rode up the steep _____ behind the village.",
       "options": [
         {
+          "key": "A",
           "text": "valley",
           "partOfSpeech": "n.",
-          "rationaleZh": "山谷是低處，沒有可以爬上去的頂端。",
-          "key": "A"
+          "rationaleZh": "valley是山谷，題中向上騎過的是高起地形。"
         },
         {
+          "key": "B",
           "text": "lake",
           "partOfSpeech": "n.",
-          "rationaleZh": "湖是水域，不能爬到頂端。",
-          "key": "B"
+          "rationaleZh": "lake是湖，不能騎自行車爬上湖面。"
         },
         {
+          "key": "C",
           "text": "cave",
           "partOfSpeech": "n.",
-          "rationaleZh": "洞穴在地下或山裡，看不到夕陽。",
-          "key": "C"
+          "rationaleZh": "cave是洞穴，並非向上爬升的小山地形。"
         },
         {
           "text": "hill",
@@ -13425,20 +13410,20 @@
       "acceptedAnswers": [
         "hill"
       ],
-      "translation": "我們爬到山丘頂上看美麗的夕陽。",
-      "explanation": "可以爬到頂端看夕陽的是山丘。",
+      "translation": "自行車騎士騎上村後陡峭的小山丘時放慢速度。",
+      "explanation": "rode up及steep指出向上爬升的小山。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0399-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：誘答 bottle/pencil/ceiling 過易；題幹改為爬到頂端並改用地形誘答。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
       "dependsOn": [
         {
@@ -14444,13 +14429,13 @@
       "senseId": "CEEC108-L1-0410-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "The farmer jumped onto his _____ and rode it across the green field.",
+      "questionText": "The race _____ ran around the track with a rider on its back.",
       "options": [
         {
+          "key": "A",
           "text": "pig",
           "partOfSpeech": "n.",
-          "rationaleZh": "豬體型矮小，不能供人騎乘。",
-          "key": "A"
+          "rationaleZh": "pig是豬，並非供騎師參加賽馬的動物。"
         },
         {
           "text": "horse",
@@ -14460,16 +14445,16 @@
           "key": "B"
         },
         {
+          "key": "C",
           "text": "goat",
           "partOfSpeech": "n.",
-          "rationaleZh": "山羊太小，農夫不會騎牠穿越田野。",
-          "key": "C"
+          "rationaleZh": "goat是山羊，與騎師在跑道上策騎的運動不同。"
         },
         {
+          "key": "D",
           "text": "sheep",
           "partOfSpeech": "n.",
-          "rationaleZh": "綿羊無法讓大人騎乘。",
-          "key": "D"
+          "rationaleZh": "sheep是綿羊，不是賽馬運動中由騎師駕馭的動物。"
         }
       ],
       "correctAnswer": "horse",
@@ -14477,20 +14462,20 @@
       "acceptedAnswers": [
         "horse"
       ],
-      "translation": "農夫跳上他的馬，騎著牠穿越綠色田野。",
-      "explanation": "可以騎著穿越田野的動物是馬。",
+      "translation": "賽馬載著騎師沿跑道奔跑。",
+      "explanation": "race及rider on its back指出賽馬。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0410-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "Claude 複核修訂：三誘答皆海洋動物，刪去法即可作答；題幹改為騎乘並改用農場動物誘答。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T06:23:09+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T06:24:18+08:00"
+        "approvedAt": "2026-12-14T22:46:07+08:00"
       },
       "dependsOn": [
         {

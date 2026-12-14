@@ -624,7 +624,7 @@
       "senseId": "CEEC108-L5-0122-S002",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The report included a caution about interpreting the results, since the researchers had collected data from only a small number of participants.",
+      "questionText": "The report included a caution about interpreting the results, since only a small number of people had taken part in the study.",
       "options": [
         {
           "key": "A",
@@ -652,7 +652,7 @@
       "acceptedAnswers": [
         "警告；告誡"
       ],
-      "translation": "報告提醒應小心解讀結果，因為研究人員只從少數參與者蒐集資料。",
+      "translation": "報告提醒應小心解讀結果，因為只有少數人參與這項研究。",
       "dedupeGroup": "DG-CEEC108-L5-0122-S002-CTX",
       "source": "revised",
       "partOfSpeech": "n.",
@@ -660,11 +660,11 @@
         "status": "approved",
         "author": "ChatGPT",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；保留已複核題目及正解。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "revision": 2,
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-LEAK-0084)：殘留組 P4F-LEAK-0084 判定仍有實際風險：本題 the researchers had collected data from 與 L2-0225-S001-GM01 (The researchers collected _____ from hundreds of questionnaires) 同為研究者蒐集資料情境並寫出答案 data；改寫原因子句。",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:24+08:00"
+        "approvedAt": "2026-12-14T22:46:28+08:00"
       },
       "dependsOn": [
         {
@@ -678,12 +678,11 @@
           "role": "answer"
         }
       ],
-      "exampleId": "CEEC108-L5-0122-S002-EX01",
       "highlight": {
         "text": "caution",
         "occurrence": 1
       },
-      "explanation": "本句「報告提醒應小心解讀結果，因為研究人員只從少數參與者蒐集資料。」中，caution 的詞性為 n.，在此語境表示「警告；告誡」，須依句意區分其他用法。",
+      "explanation": "本句caution是報告中提醒讀者小心解讀結果的話，在此語境表示「警告；告誡」。",
       "correctOptionKey": "B"
     },
     {
@@ -7848,47 +7847,51 @@
       "senseId": "CEEC108-L5-0198-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Employees must keep _____ information secure because revealing personal details without permission may harm individuals and undermine the trust they place in the organization.",
+      "questionText": "The lawyer stored the client's _____ records in a locked cabinet because she was legally prohibited from sharing them with unauthorized people.",
       "options": [
         {
           "key": "A",
           "text": "public",
-          "rationaleZh": "public 是公開，revealing without permission 會傷害個人。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "public表示公開，與禁止向未授權人士分享相反。"
         },
         {
           "key": "B",
           "text": "accessible",
-          "rationaleZh": "accessible 表可取得，secure 強調限制未授權接觸。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "accessible指可取得的，題幹明確指出需要限制存取。"
         },
         {
           "key": "C",
           "text": "published",
-          "rationaleZh": "published 表已刊布，與保密資訊要求相反。"
+          "partOfSpeech": "adj.",
+          "rationaleZh": "published指已出版或公布，題中資料禁止向外分享。"
         },
         {
           "key": "D",
           "text": "confidential",
           "senseId": "CEEC108-L5-0198-S001",
-          "formId": "CEEC108-L5-0198-F01"
+          "formId": "CEEC108-L5-0198-F01",
+          "partOfSpeech": "adj."
         }
       ],
       "correctAnswer": "confidential",
       "acceptedAnswers": [
         "confidential"
       ],
-      "translation": "員工必須妥善保管機密資訊，因為未經許可透露個人資料可能傷害個人，並破壞他們對組織的信任。",
+      "translation": "律師將客戶的機密紀錄存放在上鎖的櫃子裡，因為法律禁止她與未授權人員分享。",
       "dedupeGroup": "DG-CEEC108-L5-0198-S001-CTX",
       "source": "revised",
       "partOfSpeech": "adj.",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。 (另補正解選項詞性)",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-13T23:30:00+08:00",
-        "revision": 1,
-        "changeNote": "逐一改寫三個誘答理由；保留已複核題目及正解。",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T23:09:24+08:00"
+        "approvedAt": "2026-12-14T22:46:28+08:00"
       },
       "dependsOn": [
         {
@@ -7902,8 +7905,7 @@
           "role": "answer"
         }
       ],
-      "exampleId": "CEEC108-L5-0198-S001-EX01",
-      "explanation": "本句「員工必須妥善保管機密資訊，因為未經許可透露個人資料可能傷害個人，並破壞他們對組織的信任。」的語境需要 adj.「機密的；保密的」，因此選 confidential。",
+      "explanation": "locked cabinet及prohibited from sharing指出機密資料。",
       "correctOptionKey": "D"
     },
     {

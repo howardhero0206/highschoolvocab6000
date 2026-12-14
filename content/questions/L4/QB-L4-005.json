@@ -2703,7 +2703,7 @@
       "senseId": "CEEC108-L4-0432-S002",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "The researchers agreed to furnish the committee with additional evidence before its members reached a final decision.",
+      "questionText": "The researchers agreed to furnish the committee with additional evidence before its next meeting.",
       "options": [
         {
           "text": "布置",
@@ -2732,7 +2732,7 @@
       "acceptedAnswers": [
         "提供(資訊、證據)"
       ],
-      "translation": "研究者同意在委員會作最終決定前提供額外證據。",
+      "translation": "研究者同意在委員會下次開會前提供額外證據。",
       "explanation": "furnish常指給房子添家具，此處furnish A with evidence是把所需證據提供給委員會。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L4-0432-S002-MEAN",
@@ -2740,14 +2740,13 @@
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "ChatGPT 重寫解析。",
+        "revision": 2,
+        "changeNote": "Claude 跨題洩答修訂 (Phase 4 結案補修，P4F-LEAK-0016)：殘留組 P4F-LEAK-0016 判定仍有實際風險：本題 committee…its members reached a final decision 與 L2-0229-S001-GM01 (The committee postponed its final _____ until members…) 同為委員會成員作最終決定情境，直接提示答案 decision；刪去 final decision。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T09:57:45+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T09:59:50+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0432-S002-EX01",
       "highlight": {
         "text": "furnish",
         "occurrence": 1
@@ -2767,11 +2766,6 @@
           "id": "CEEC108-L4-0432-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0432-S002-EX01",
-          "revision": 1,
-          "role": "stem"
         }
       ],
       "correctOptionKey": "B"
@@ -11625,13 +11619,13 @@
       "senseId": "CEEC108-L4-0501-S001",
       "officialLevel": 4,
       "cefr": "B2",
-      "questionText": "Visitors must show some form of _____ before entering the building where sensitive research materials are stored.",
+      "questionText": "Before collecting the registered parcel, Leo presented his photo _____ so the clerk could verify his identity.",
       "options": [
         {
+          "key": "A",
           "text": "encouragement",
-          "rationaleZh": "鼓勵是支持人的話，無法在門口核對身分。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "encouragement是鼓勵，不能證明領件人的身分。"
         },
         {
           "text": "identification",
@@ -11641,38 +11635,37 @@
           "key": "B"
         },
         {
+          "key": "C",
           "text": "transportation",
-          "rationaleZh": "交通方式不能證明訪客有權入內。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "transportation是運輸服務，不是附照片的證件。"
         },
         {
+          "key": "D",
           "text": "entertainment",
-          "rationaleZh": "娛樂不是進入存放敏感資料建物所需的憑證。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "entertainment是娛樂活動，與核實身分的文件不同。"
         }
       ],
       "correctAnswer": "identification",
       "acceptedAnswers": [
         "identification"
       ],
-      "translation": "訪客進入存放敏感研究資料的建築前須出示身分證明。",
-      "explanation": "show identification表示出示身分證明供查驗。",
+      "translation": "領取掛號包裹前，Leo出示附照片的身分證明，讓店員確認身分。",
+      "explanation": "photo及verify his identity指出身分證明。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L4-0501-S001-CTX",
       "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 1,
-        "changeNote": "ChatGPT 重寫解析。",
+        "revision": 2,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T09:57:45+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T09:59:50+08:00"
+        "approvedAt": "2026-12-14T22:46:23+08:00"
       },
-      "exampleId": "CEEC108-L4-0501-S001-EX01",
       "dependsOn": [
         {
           "id": "CEEC108-L4-0501-S001",
@@ -11688,11 +11681,6 @@
           "id": "CEEC108-L4-0501-F01",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L4-0501-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ],
       "correctOptionKey": "B"

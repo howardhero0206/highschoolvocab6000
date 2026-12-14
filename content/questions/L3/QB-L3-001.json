@@ -753,7 +753,7 @@
       "senseId": "CEEC108-L3-0013-S001",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "My academic _____ helped me choose courses that matched both my interests and my future career plans.",
+      "questionText": "Before her trip to Japan, Nina asked a travel _____ which train passes would save her the most money.",
       "options": [
         {
           "key": "A",
@@ -765,20 +765,20 @@
         {
           "key": "B",
           "text": "opponent",
-          "rationaleZh": "表示對手，非課程諮詢者。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "opponent是對手，不會為Nina的行程提供建議。"
         },
         {
           "key": "C",
           "text": "spectator",
-          "rationaleZh": "表示旁觀者或觀眾，非學業指導者。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "spectator是觀眾，不會回答購買通行證的問題。"
         },
         {
           "key": "D",
           "text": "applicant",
-          "rationaleZh": "表示申請人，非提供學業建議的角色。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "applicant是申請人，不是提供旅遊建議的人。"
         }
       ],
       "correctAnswer": "adviser",
@@ -786,19 +786,20 @@
       "acceptedAnswers": [
         "adviser"
       ],
-      "translation": "我的學業顧問幫助我選擇符合興趣與未來職涯計畫的課程。",
-      "explanation": "academic及choose courses指協助規劃課程的顧問。",
+      "translation": "去日本旅行前，Nina請教旅遊顧問哪種火車通行證最省錢。",
+      "explanation": "travel及asked…which train passes would save her the most money指出提供建議的顧問。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0013-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿 (Before investing her savings, Nina consulted a financial _____ who explained the risks…) 與同字義 L3-0013-S001-GM01 修訂稿 (Before investing her inheritance, Lena hired a financial _____ to explain the risks…) 幾乎相同；同字義兩題重複同一情境，改寫為旅遊諮詢情境 (避開 academic 及升學選系既有題幹)，誘答解析、譯文及詳解同步改寫。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -815,14 +816,8 @@
           "id": "CEEC108-L3-0013",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L3-0013-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L3-0013-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L3-0015-S001-CC01",
@@ -1440,19 +1435,19 @@
       "senseId": "CEEC108-L3-0024-S001",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "Someone called an _____ so that trained medical staff could treat the injured cyclist on the way to hospital.",
+      "questionText": "The injured cyclist was taken to hospital in the _____ while paramedics treated him during the journey.",
       "options": [
         {
           "key": "A",
           "text": "taxi",
-          "rationaleZh": "計程車不具備緊急醫療功能。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "計程車載客，不具題中救護人員提供途中醫療的功能。"
         },
         {
           "key": "B",
-          "text": "elevator",
-          "rationaleZh": "電梯不能將傷者送往醫院。",
-          "partOfSpeech": "n."
+          "text": "bus",
+          "partOfSpeech": "n.",
+          "rationaleZh": "公車提供大眾運輸，不是載患者接受途中救護的專用車。"
         },
         {
           "key": "C",
@@ -1463,9 +1458,9 @@
         },
         {
           "key": "D",
-          "text": "airline",
-          "rationaleZh": "航空公司不是緊急醫療車輛。",
-          "partOfSpeech": "n."
+          "text": "bicycle",
+          "partOfSpeech": "n.",
+          "rationaleZh": "自行車不具載送患者及途中提供醫療的專用車設備。"
         }
       ],
       "correctAnswer": "ambulance",
@@ -1473,19 +1468,20 @@
       "acceptedAnswers": [
         "ambulance"
       ],
-      "translation": "有人叫了救護車，讓受過訓練的醫護人員能在送醫途中治療受傷的騎士。",
-      "explanation": "騎士受傷無法站起，需要緊急醫療運送。",
+      "translation": "受傷的自行車騎士由救護車送往醫院，救護人員在途中為他治療。",
+      "explanation": "救護人員在車上治療患者，明確指ambulance。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0024-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -2089,13 +2085,13 @@
       "senseId": "CEEC108-L3-0033-S001",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "Before helping her grandmother prepare dinner, Lily put on an _____ to keep her new dress clean.",
+      "questionText": "Before mixing the flour, Lily tied her _____ around her waist to protect the front of her dress.",
       "options": [
         {
           "key": "A",
           "text": "scarf",
-          "rationaleZh": "圍巾主要圍在頸部。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "圍巾主要圍在頸部，不用來遮住洋裝正面。"
         },
         {
           "key": "B",
@@ -2107,14 +2103,14 @@
         {
           "key": "C",
           "text": "glove",
-          "rationaleZh": "手套只保護手部，非罩住衣服。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "手套戴在手上，不能覆蓋洋裝正面。"
         },
         {
           "key": "D",
-          "text": "helmet",
-          "rationaleZh": "安全帽保護頭部，非防止衣物沾污。",
-          "partOfSpeech": "n."
+          "text": "belt",
+          "partOfSpeech": "n.",
+          "rationaleZh": "腰帶可繫腰，但不具有大面積遮住衣服的布面。"
         }
       ],
       "correctAnswer": "apron",
@@ -2122,19 +2118,20 @@
       "acceptedAnswers": [
         "apron"
       ],
-      "translation": "幫祖母準備晚餐前，莉莉穿上圍裙，讓新洋裝保持乾淨。",
-      "explanation": "做飯時穿在衣服外防止弄髒的衣物是圍裙。",
+      "translation": "Lily在拌麵粉之前，將圍裙繫在腰間，保護洋裝正面。",
+      "explanation": "繫於腰間並覆蓋衣服正面的廚房用品是apron。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0033-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -2151,14 +2148,8 @@
           "id": "CEEC108-L3-0033",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L3-0033-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L3-0033-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L3-0034-S002-PY01",
@@ -3414,25 +3405,25 @@
       "senseId": "CEEC108-L3-0053-S001",
       "officialLevel": 3,
       "cefr": "B1",
-      "questionText": "We had an _____ experience at the hotel because the room was dirty and the service was poor.",
+      "questionText": "Our hotel stay was _____: the bed was filthy, the shower had no water, and we left early.",
       "options": [
         {
           "key": "A",
-          "text": "pleasant",
-          "rationaleZh": "表示愉快，與負面條件相反。",
-          "partOfSpeech": "adj."
+          "text": "peaceful",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "peaceful強調平靜，無法概括因住宿缺失提早離開的負面評價。"
         },
         {
           "key": "B",
-          "text": "wonderful",
-          "rationaleZh": "表示美好的，與題幹相反。",
-          "partOfSpeech": "adj."
+          "text": "comfortable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "comfortable表示舒適，與髒床及無法淋浴矛盾。"
         },
         {
           "key": "C",
-          "text": "enjoyable",
-          "rationaleZh": "表示令人愉快的，與不佳體驗不符。",
-          "partOfSpeech": "adj."
+          "text": "ordinary",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "ordinary指普通，題中多項嚴重缺失遠非一般住宿情況。"
         },
         {
           "key": "D",
@@ -3447,19 +3438,20 @@
       "acceptedAnswers": [
         "awful"
       ],
-      "translation": "我們在那家旅館的體驗很糟，因為房間髒且服務不佳。",
-      "explanation": "房間髒、服務差，住宿經驗糟糕。",
+      "translation": "我們的住宿經驗糟透了：床很髒、淋浴沒有水，而且我們提早離開。",
+      "explanation": "多項嚴重缺失及提早離開使awful成為適切的評價。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0053-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -3476,14 +3468,8 @@
           "id": "CEEC108-L3-0053",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L3-0053-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L3-0053-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L3-0054-S001-PY01",
@@ -9819,25 +9805,25 @@
       "senseId": "CEEC108-L3-0006-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "The registration fee covers accommodation and meals, but participants who wish to join the optional guided tour must pay an _____ charge.",
+      "questionText": "The museum charged _____ fees for the guided tour, on top of the admission price that visitors had already paid online.",
       "options": [
         {
           "key": "A",
-          "text": "identical",
-          "rationaleZh": "相同的，沒有指出另一筆費用與原費用相同。",
-          "partOfSpeech": "adj."
+          "text": "included",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "included指已包含在原票價中，on top of指出另計費。"
         },
         {
           "key": "B",
-          "text": "previous",
-          "rationaleZh": "先前的，非尚待支付的額外款項。",
-          "partOfSpeech": "adj."
+          "text": "waived",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "waived表示免收，charged表示實際收費。"
         },
         {
           "key": "C",
-          "text": "complimentary",
-          "rationaleZh": "免費提供的，與須支付費用矛盾。",
-          "partOfSpeech": "adj."
+          "text": "refunded",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "refunded表示已退還，題幹說明另收導覽費。"
         },
         {
           "key": "D",
@@ -9852,19 +9838,20 @@
       "acceptedAnswers": [
         "additional"
       ],
-      "translation": "報名費包含住宿及餐費，但想參加選修導覽的學員須支付額外費用。",
-      "explanation": "optional tour不在基本費用範圍內，須另付費。",
+      "translation": "博物館在訪客已於網路支付的門票之外，另外收取導覽費。",
+      "explanation": "on top of the admission price表示在原票價之外額外收費，符合additional。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0006-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -10257,13 +10244,13 @@
       "senseId": "CEEC108-L3-0013-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "Unsure which university courses would best prepare her for a career in engineering, Maya consulted an academic _____ before submitting her final choices.",
+      "questionText": "Before investing her inheritance, Lena hired a financial _____ to explain the risks of different investment products and recommend a suitable plan.",
       "options": [
         {
           "key": "A",
-          "text": "competitor",
-          "rationaleZh": "競爭者不是提供選課指導的角色。",
-          "partOfSpeech": "n."
+          "text": "cashier",
+          "partOfSpeech": "n.",
+          "rationaleZh": "cashier處理收付款，並非提供投資建議的專業人員。"
         },
         {
           "key": "B",
@@ -10274,15 +10261,15 @@
         },
         {
           "key": "C",
-          "text": "spectator",
-          "rationaleZh": "旁觀者非學業諮詢者。",
-          "partOfSpeech": "n."
+          "text": "auditor",
+          "partOfSpeech": "n.",
+          "rationaleZh": "auditor查核帳目及紀錄，而非根據客戶需求推薦投資計畫。"
         },
         {
           "key": "D",
-          "text": "applicant",
-          "rationaleZh": "申請者非提供專業課程建議的人。",
-          "partOfSpeech": "n."
+          "text": "borrower",
+          "partOfSpeech": "n.",
+          "rationaleZh": "borrower是借款人，而題中人員受聘提供建議。"
         }
       ],
       "correctAnswer": "adviser",
@@ -10290,19 +10277,20 @@
       "acceptedAnswers": [
         "adviser"
       ],
-      "translation": "Maya不確定哪些大學課程最能為工程職涯作準備，因此在提交最終選擇前諮詢學業顧問。",
-      "explanation": "consulted及選課需求指學業顧問。",
+      "translation": "在投資繼承財產之前，Lena聘請財務顧問解釋各項投資產品的風險，並推薦適合的計畫。",
+      "explanation": "explain the risks與recommend a suitable plan說明adviser提供專業建議的角色。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0013-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -10476,7 +10464,7 @@
       "senseId": "CEEC108-L3-0017-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "After the flight was unexpectedly canceled, the _____ arranged hotel rooms for the stranded passengers and offered them seats on the following morning's flight.",
+      "questionText": "The _____ operates more than fifty international flights a day and offers free meals on every route longer than three hours.",
       "options": [
         {
           "key": "A",
@@ -10488,20 +10476,20 @@
         {
           "key": "B",
           "text": "railway",
-          "rationaleZh": "鐵路不提供航空航班。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "railway是鐵路，不營運國際航班。"
         },
         {
           "key": "C",
           "text": "restaurant",
-          "rationaleZh": "餐廳不負責航班調度。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "restaurant雖然供餐，但不營運國際航班。"
         },
         {
           "key": "D",
           "text": "embassy",
-          "rationaleZh": "大使館非航班營運者。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "embassy是大使館，辦理外交事務而非營運航班。"
         }
       ],
       "correctAnswer": "airline",
@@ -10509,19 +10497,20 @@
       "acceptedAnswers": [
         "airline"
       ],
-      "translation": "航班意外取消後，航空公司為滯留旅客安排飯店房間並提供隔天早上的航班座位。",
-      "explanation": "安排替代航班的是航空公司。",
+      "translation": "這家航空公司每天營運五十多個國際航班，並在每條超過三小時的航線上提供免費餐點。",
+      "explanation": "operates…international flights指出航空公司。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L3-0017-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿含 boarding、passports 及 baggage exceeding the weight limit…fee，分別寫出既有 L2-0100-S002-GM01 (答案 board，護照登機) 的派生詞及與 L4-0032-S002-GM01 (the airline's baggage _____…extra weight…fee) 相同情境 (該題寫出 airline)；改寫為航班與餐點線索 (21 字)，誘答 C 解析、譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -11060,19 +11049,19 @@
       "senseId": "CEEC108-L3-0034-S002",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "_____ with accurate information about the new policy, the representatives were able to answer difficult questions raised by residents during the public meeting.",
+      "questionText": "The spokespeople, _____ with accurate information about the new policy, answered detailed questions from residents who were worried about its possible effects.",
       "options": [
         {
           "key": "A",
-          "text": "Deprived",
-          "rationaleZh": "deprived of表示被剝奪，與已掌握資訊相反。",
-          "partOfSpeech": "adj."
+          "text": "deprived",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "deprived of才表示被剝奪；且與掌握資訊回答問題矛盾。"
         },
         {
           "key": "B",
-          "text": "Overwhelmed",
-          "rationaleZh": "overwhelmed with強調難以應付，非準備充分。",
-          "partOfSpeech": "adj."
+          "text": "overwhelmed",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "overwhelmed表示不堪負荷，題中資訊是協助順利答覆的資源。"
         },
         {
           "key": "C",
@@ -11083,9 +11072,9 @@
         },
         {
           "key": "D",
-          "text": "Unfamiliar",
-          "rationaleZh": "unfamiliar with表示不熟悉，與能回答問題相反。",
-          "partOfSpeech": "adj."
+          "text": "unfamiliar",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "unfamiliar with表示不熟悉，與掌握正確資訊相反。"
         }
       ],
       "correctAnswer": "armed",
@@ -11093,19 +11082,20 @@
       "acceptedAnswers": [
         "armed"
       ],
-      "translation": "代表備有新政策的正確資訊，因此能回答居民在公開會議提出的難題。",
-      "explanation": "with accurate information表示備有資訊。",
+      "translation": "發言人們掌握新政策的正確資訊，回答了擔心政策可能影響的居民所提出的詳細問題。",
+      "explanation": "armed with表示備有足以應對問題的資訊。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0034-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-initial-case，同步核對選項、譯文及個別誘答解析。Claude 複核後再修訂 (H)：修訂稿 The representatives…detailed…residents…concerned 寫出 L4-0834-S001-CC01 (a detailed _____ of village life…local residents，答案 representation) 及 L4-0175-S001-CC01 (答案 concerning) 的答案詞形；主詞改為 spokespeople、concerned 改為 worried，譯文同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -11571,13 +11561,13 @@
       "senseId": "CEEC108-L3-0046-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "An _____ warning system was installed in the building so that residents would receive immediate alerts whenever sensors detected unusual levels of smoke indoors.",
+      "questionText": "The smoke alarms are _____, activating as soon as sensors detect dangerous particles without requiring anyone to press a button or switch.",
       "options": [
         {
           "key": "A",
           "text": "manual",
-          "rationaleZh": "手動的，與感測器自行觸發的語境不合。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "manual需要人工操作，與無須按鈕相反。"
         },
         {
           "key": "B",
@@ -11589,14 +11579,14 @@
         {
           "key": "C",
           "text": "temporary",
-          "rationaleZh": "暫時的，題幹沒有安裝期限。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "temporary表示暫時的，題幹描述的是啟動方式而非使用期間。"
         },
         {
           "key": "D",
-          "text": "defective",
-          "rationaleZh": "有缺陷的，與正常警示功能不符。",
-          "partOfSpeech": "adj."
+          "text": "portable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "portable表示可攜帶，與感測器自動啟動的機制無關。"
         }
       ],
       "correctAnswer": "automatic",
@@ -11604,19 +11594,20 @@
       "acceptedAnswers": [
         "automatic"
       ],
-      "translation": "大樓安裝自動警報系統，當感測器發現室內煙霧濃度異常時，居民便能立即收到警報。",
-      "explanation": "感測器偵測後即時發出警報，無須人工觸發。",
+      "translation": "這些煙霧警報器是自動的，一旦感測器偵測到危險微粒便啟動，無須任何人按鈕或開關。",
+      "explanation": "without requiring anyone to press a button直接說明automatic。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0046-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {
@@ -11863,25 +11854,25 @@
       "senseId": "CEEC108-L3-0054-S001",
       "officialLevel": 3,
       "cefr": "B2",
-      "questionText": "An _____ silence followed the manager's unexpected question, as none of the employees felt comfortable expressing their honest opinions in front of their colleagues.",
+      "questionText": "The silence became _____ when both colleagues realized they had criticized each other's proposals without knowing they would have to work together.",
       "options": [
         {
           "key": "A",
-          "text": "relaxing",
-          "rationaleZh": "令人放鬆的，與員工不自在相反。",
-          "partOfSpeech": "adj."
+          "text": "reassuring",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "reassuring表示讓人安心，與尷尬的合作處境相反。"
         },
         {
           "key": "B",
           "text": "peaceful",
-          "rationaleZh": "平靜安寧的，不能描述社交壓力。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "peaceful著重安寧，不能描述彼此批評造成的不自在。"
         },
         {
           "key": "C",
-          "text": "delightful",
-          "rationaleZh": "令人愉快的，與不自在不符。",
-          "partOfSpeech": "adj."
+          "text": "formal",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "formal表示正式，題幹不是描述會議禮儀，而是難堪情緒。"
         },
         {
           "key": "D",
@@ -11896,19 +11887,20 @@
       "acceptedAnswers": [
         "awkward"
       ],
-      "translation": "經理意外提問後出現尷尬的沉默，因為沒有員工願意自在地在同事面前表達真實意見。",
-      "explanation": "none felt comfortable指出社交上的尷尬。",
+      "translation": "兩位同事發現自己曾批評彼此的提案，卻不知道將一起共事，沉默因此變得尷尬。",
+      "explanation": "先前互相批評、如今必須合作造成社交窘迫，符合awkward。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L3-0054-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:00:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:56+08:00"
+        "approvedAt": "2026-12-14T22:46:17+08:00"
       },
       "dependsOn": [
         {

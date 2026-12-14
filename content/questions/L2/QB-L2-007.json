@@ -1460,32 +1460,32 @@
       "senseId": "CEEC108-L2-0646-S001",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "According to the latest census, the city's _____ has fallen from one million residents to eight hundred thousand over the past decade.",
+      "questionText": "The island's _____ doubled within twenty years, rising from fifty thousand residents to one hundred thousand as new jobs attracted workers.",
       "options": [
         {
+          "key": "A",
           "text": "population",
+          "partOfSpeech": "n.",
           "senseId": "CEEC108-L2-0646-S001",
-          "formId": "CEEC108-L2-0646-F01",
-          "partOfSpeech": "n.",
-          "key": "A"
+          "formId": "CEEC108-L2-0646-F01"
         },
         {
-          "text": "density",
-          "rationaleZh": "density是每單位面積的人口密度，不能直接用居民總人數表示。",
-          "partOfSpeech": "n.",
-          "key": "B"
-        },
-        {
+          "key": "B",
           "text": "income",
-          "rationaleZh": "income以貨幣衡量，而題中單位是居民人數。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "income指收入，以金額衡量而非居民人數。"
         },
         {
+          "key": "C",
           "text": "territory",
-          "rationaleZh": "territory指領土範圍，不以居民人數衡量。",
           "partOfSpeech": "n.",
-          "key": "D"
+          "rationaleZh": "territory指領土，以面積衡量而非居民人數。"
+        },
+        {
+          "key": "D",
+          "text": "output",
+          "partOfSpeech": "n.",
+          "rationaleZh": "output是產量，題中數值衡量島上居民。"
         }
       ],
       "correctAnswer": "population",
@@ -1493,19 +1493,20 @@
       "acceptedAnswers": [
         "population"
       ],
-      "translation": "根據最新人口普查，這座城市的人口在過去十年從一百萬人下降至八十萬人。",
-      "explanation": "census與residents指出人口總數。",
+      "translation": "新工作機會吸引勞工，使這座島的人口在二十年內倍增，從五萬名居民增至十萬名。",
+      "explanation": "residents是人口統計單位，符合population。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0646-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T15:39:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T15:40:13+08:00"
+        "approvedAt": "2026-12-14T22:46:15+08:00"
       },
       "dependsOn": [
         {
@@ -4021,25 +4022,25 @@
       "senseId": "CEEC108-L2-0635-S002",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "The school created an online _____ where students could upload their essays, exchange comments, and access all their classmates' work in one place.",
+      "questionText": "The research team created a digital _____ where scientists from different countries could share large sets of data and discuss their findings.",
       "options": [
         {
+          "key": "A",
           "text": "document",
-          "rationaleZh": "單一文件不是提供所有學生上傳與互動的服務。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "document是文件，不是供多方分享與討論的系統。"
         },
         {
+          "key": "B",
           "text": "password",
-          "rationaleZh": "密碼用於驗證身分，本身不是儲存與交流場所。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "password是密碼，只用來驗證存取權。"
         },
         {
+          "key": "C",
           "text": "keyboard",
-          "rationaleZh": "鍵盤是輸入裝置，不是線上共用空間。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "keyboard是鍵盤，是輸入裝置而非多方交流環境。"
         },
         {
           "text": "platform",
@@ -4054,19 +4055,20 @@
       "acceptedAnswers": [
         "platform"
       ],
-      "translation": "學校建立了線上平臺，學生可以在同一處上傳作文、交換意見並查看所有同學的作品。",
-      "explanation": "upload、exchange comments及access work說明共享服務平臺。",
+      "translation": "研究團隊建立一個數位平台，讓各國科學家分享大量資料並討論研究結果。",
+      "explanation": "share data及discuss findings指出支援互動的數位平台。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0635-S002-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T15:39:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T15:40:13+08:00"
+        "approvedAt": "2026-12-14T22:46:15+08:00"
       },
       "dependsOn": [
         {
@@ -11939,25 +11941,25 @@
       "senseId": "CEEC108-L2-0714-S001",
       "officialLevel": 2,
       "cefr": "B2",
-      "questionText": "The coastal _____ includes several fishing villages and two small towns that all share the same mild climate and similar local traditions.",
+      "questionText": "The mountain _____ consists of five small districts connected by winding roads, but its residents share a common language and culture.",
       "options": [
         {
+          "key": "A",
           "text": "building",
-          "rationaleZh": "村鎮不可能包含在單一建築內。",
           "partOfSpeech": "n.",
-          "key": "A"
+          "rationaleZh": "building是建物，不能由五個行政區組成。"
         },
         {
+          "key": "B",
           "text": "harbor",
-          "rationaleZh": "港口是區域中的設施，非涵蓋多個城鎮的範圍。",
           "partOfSpeech": "n.",
-          "key": "B"
+          "rationaleZh": "harbor是港口，題中描述山區的地理範圍。"
         },
         {
+          "key": "C",
           "text": "border",
-          "rationaleZh": "邊界是分隔線，不是包含聚落的地區。",
           "partOfSpeech": "n.",
-          "key": "C"
+          "rationaleZh": "border是邊界，不是包含五個行政區的區域。"
         },
         {
           "text": "region",
@@ -11972,19 +11974,20 @@
       "acceptedAnswers": [
         "region"
       ],
-      "translation": "沿海地區包含數個漁村與兩個小鎮，它們共享溫和氣候及相似地方傳統。",
-      "explanation": "數個聚落組成地理區域。",
+      "translation": "這片山區由五個小行政區組成，以蜿蜒道路相連，但居民共享語言和文化。",
+      "explanation": "five small districts指出由多個地區組成的區域。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L2-0714-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 複核後再修訂 (H)：修訂稿 The remote mountain _____…residents…winding roads 寫出 L3-0718-S001-GM01 (The village is so _____ that residents must travel…along mountain roads) 的答案 remote；刪去 remote (21 字)，譯文同步。",
         "aiReviewedBy": "Claude",
-        "aiReviewedAt": "2026-12-14T15:39:00+08:00",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-14T15:40:13+08:00"
+        "approvedAt": "2026-12-14T22:46:15+08:00"
       },
       "dependsOn": [
         {

@@ -45,8 +45,23 @@ def undo_later_deps(q):
     return q
 
 
+# Pilot 定稿後才發生的整題修訂 (Howard 核准；依時間先後)。比對 Phase 2.1 修訂鏈前先還原為修訂前狀態
+LATER_QREV_RECORDS = [ROOT / 'content' / 'review' / 'phase4-final-remediation' / 'pilot_question_revision_record.json']
+
+
+def undo_later_question_revisions(q):
+    """q 已去除核准欄位並還原 dependsOn 同步；依紀錄 (由新到舊) 核對 sha256After 後還原為 before。"""
+    for p in reversed(LATER_QREV_RECORDS):
+        if p.exists():
+            c = next((x for x in L.load_json(p)['changes'] if x['questionId'] == q['questionId']), None)
+            if c:
+                assert L.question_hash(q) == c['sha256After'], q['questionId']
+                q = json.loads(json.dumps(c['before']))
+    return q
+
+
 def before_final():
-    """Pilot 100 最終核准前的狀態：去除核准欄位 (approved → ai-reviewed)，並依 final_patch_record 還原 28 題最終修訂。
+    """Pilot 100 最終核准前的狀態：去除核准欄位 (approved → ai-reviewed)，還原 Pilot 定稿後的整題修訂，並依 final_patch_record 還原 28 題最終修訂。
     Phase 2.1 各輪修訂的測試以這個狀態核對；最終修訂及核准另見 test_pilot100.py。"""
     fin = {c['questionId']: c for c in L.load_json(FINAL)['changes']}
     out = []
@@ -55,6 +70,7 @@ def before_final():
         r = q['review']
         if r.get('status') == 'approved':
             r['status'] = 'ai-reviewed'; r.pop('approvedBy', None); r.pop('approvedAt', None)
+        q = undo_later_question_revisions(q)
         c = fin.get(q['questionId'])
         if c:
             assert L.question_hash(q) == c['sha256After'], q['questionId']

@@ -1099,13 +1099,13 @@
       "senseId": "CEEC108-L1-0019-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "Open the window and let some fresh _____ into the room.",
+      "questionText": "Divers carry tanks of _____ so they can breathe while swimming underwater.",
       "options": [
         {
           "key": "A",
           "text": "sand",
-          "rationaleZh": "沙子不會改善室內空氣。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "sand是沙子，不能用來呼吸。"
         },
         {
           "key": "B",
@@ -1117,14 +1117,14 @@
         {
           "key": "C",
           "text": "smoke",
-          "rationaleZh": "煙會降低空氣品質，與fresh的線索相反。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "smoke是煙，不是潛水員的安全呼吸氣體。"
         },
         {
           "key": "D",
           "text": "dust",
-          "rationaleZh": "灰塵不是開窗換氣所要引入的東西。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "dust是灰塵，不能作為水下呼吸來源。"
         }
       ],
       "correctAnswer": "air",
@@ -1132,20 +1132,20 @@
       "acceptedAnswers": [
         "air"
       ],
-      "translation": "打開窗戶，讓一些新鮮空氣進入房間。",
-      "explanation": "open the window與fresh表示讓新鮮空氣進入室內。 因此選擇air。",
+      "translation": "潛水員攜帶空氣瓶，以便在水下游泳時呼吸。",
+      "explanation": "breathe及underwater指出呼吸用的空氣。",
       "partOfSpeech": "n.",
-      "exampleId": "CEEC108-L1-0019-S001-EX01",
       "dedupeGroup": "DG-CEEC108-L1-0019-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:48:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -1162,11 +1162,6 @@
           "id": "CEEC108-L1-0019",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0019-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -2702,19 +2697,19 @@
       "senseId": "CEEC108-L1-0040-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "My aunt rents an _____ on the fifth floor of this building.",
+      "questionText": "My aunt lives in a rented _____ with a kitchen and two bedrooms.",
       "options": [
         {
           "key": "A",
           "text": "garage",
-          "rationaleZh": "車庫主要用於停車。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "車庫供停車，不是有臥室的住宅單位。"
         },
         {
           "key": "B",
           "text": "garden",
-          "rationaleZh": "花園是種植植物的空間，不是公寓住宅。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "花園是戶外種植空間，不是有廚房的住宅。"
         },
         {
           "key": "C",
@@ -2726,8 +2721,8 @@
         {
           "key": "D",
           "text": "factory",
-          "rationaleZh": "工廠供生產使用，而非私人住宅。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "工廠供製造商品，題幹描述的是住宅。"
         }
       ],
       "correctAnswer": "apartment",
@@ -2735,20 +2730,20 @@
       "acceptedAnswers": [
         "apartment"
       ],
-      "translation": "我阿姨在這棟大樓的五樓租了一間公寓。",
-      "explanation": "fifth floor與large building指大樓內的公寓住宅。 因此選擇apartment。",
+      "translation": "我阿姨住在一間有廚房及兩間臥室的出租公寓。",
+      "explanation": "apartment指獨立住宅單位，廚房與兩間臥室是線索。",
       "partOfSpeech": "n.",
-      "exampleId": "CEEC108-L1-0040-S001-EX01",
       "dedupeGroup": "DG-CEEC108-L1-0040-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:48:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -2765,11 +2760,6 @@
           "id": "CEEC108-L1-0040",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0040-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -5218,7 +5208,7 @@
       "senseId": "CEEC108-L1-0074-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "After medical school, she hopes to _____ a doctor herself.",
+      "questionText": "The caterpillar will _____ a butterfly after spending time inside its chrysalis.",
       "options": [
         {
           "key": "A",
@@ -5230,20 +5220,20 @@
         {
           "key": "B",
           "text": "remain",
-          "rationaleZh": "保持原本身分，但題幹描述未來職涯。",
-          "partOfSpeech": "v."
+          "partOfSpeech": "v.",
+          "rationaleZh": "remain指維持原狀，與由毛毛蟲變為蝴蝶相反。"
         },
         {
           "key": "C",
           "text": "visit",
-          "rationaleZh": "拜訪醫師，不表示取得職業身分。",
-          "partOfSpeech": "v."
+          "partOfSpeech": "v.",
+          "rationaleZh": "visit指拜訪，題中描述個體變化而非探訪其他蝴蝶。"
         },
         {
           "key": "D",
           "text": "avoid",
-          "rationaleZh": "避開醫師，與職涯志向相反。",
-          "partOfSpeech": "v."
+          "partOfSpeech": "v.",
+          "rationaleZh": "avoid指避開，題中是自身發育成蝴蝶。"
         }
       ],
       "correctAnswer": "become",
@@ -5251,20 +5241,20 @@
       "acceptedAnswers": [
         "become"
       ],
-      "translation": "她希望從醫學院畢業後，自己能成為一名醫師。",
-      "explanation": "wants to與doctor指出未來成為醫師。 因此選擇become。",
+      "translation": "毛毛蟲在蛹中度過一段時間後，將變成蝴蝶。",
+      "explanation": "由毛毛蟲轉變為蝴蝶，符合become。",
       "partOfSpeech": "v.",
-      "exampleId": "CEEC108-L1-0074-S001-EX01",
       "dedupeGroup": "DG-CEEC108-L1-0074-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:48:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 跨題洩答修訂提案：改用不同語境，保留固定 ID 及正解字義，。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -5281,11 +5271,6 @@
           "id": "CEEC108-L1-0074",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0074-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -5455,13 +5440,13 @@
       "senseId": "CEEC108-L1-0077-S001",
       "officialLevel": 1,
       "cefr": "A2",
-      "questionText": "A _____ flew back to the hive where it helps make honey.",
+      "questionText": "The little _____ collected nectar from flowers and carried it back to its hive.",
       "options": [
         {
           "key": "A",
           "text": "butterfly",
-          "rationaleZh": "蝴蝶不在蜂巢中製造蜂蜜。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "蝴蝶吸食花蜜，但不將花蜜帶回蜂巢。"
         },
         {
           "key": "B",
@@ -5473,14 +5458,14 @@
         {
           "key": "C",
           "text": "ant",
-          "rationaleZh": "螞蟻並非一般製造蜂蜜的蜜蜂。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "螞蟻群居於蟻巢，不以蜂巢儲蜜。"
         },
         {
           "key": "D",
           "text": "fly",
-          "rationaleZh": "蒼蠅不建蜂巢製蜜。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "蒼蠅沒有題幹所指的蜂巢採蜜行為。"
         }
       ],
       "correctAnswer": "bee",
@@ -5488,20 +5473,20 @@
       "acceptedAnswers": [
         "bee"
       ],
-      "translation": "一隻蜜蜂飛回牠協助製蜜的蜂巢。",
-      "explanation": "hive與make honey指蜜蜂。 因此選擇bee。",
+      "translation": "這隻小蜜蜂從花朵採集花蜜，並帶回蜂巢。",
+      "explanation": "採蜜並帶回蜂巢是bee的典型行為。",
       "partOfSpeech": "n.",
-      "exampleId": "CEEC108-L1-0077-S001-EX01",
       "dedupeGroup": "DG-CEEC108-L1-0077-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:48:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -5518,11 +5503,6 @@
           "id": "CEEC108-L1-0077",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L1-0077-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
       ]
     },
@@ -13184,13 +13164,13 @@
       "senseId": "CEEC108-L1-0040-S001",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "Unable to afford an entire house, the graduate rented a small _____ on the third floor of a building near her office.",
+      "questionText": "The building contains eight separate homes, and each _____ has its own front door, bathroom, kitchen, and mailbox for its residents.",
       "options": [
         {
           "key": "A",
           "text": "garage",
-          "rationaleZh": "garage是車庫，與樓上住宅語境不符。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "garage是車庫，並非配有廚浴的住宅單位。"
         },
         {
           "key": "B",
@@ -13202,14 +13182,14 @@
         {
           "key": "C",
           "text": "cabin",
-          "rationaleZh": "cabin通常為小屋或艙房，不是大樓中的公寓。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "cabin是獨立小屋或艙房，題中是同一大樓的住宅單位。"
         },
         {
           "key": "D",
           "text": "warehouse",
-          "rationaleZh": "warehouse是倉庫，不是一般住宅。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "warehouse是倉庫，主要用途是儲存物品而非住宅。"
         }
       ],
       "correctAnswer": "apartment",
@@ -13217,19 +13197,20 @@
       "acceptedAnswers": [
         "apartment"
       ],
-      "translation": "由於買不起整棟房屋，這名畢業生在辦公室附近的大樓三樓租了一間小公寓。",
-      "explanation": "rented、third floor和building指獨立公寓住宅。",
+      "translation": "這棟大樓包含八個獨立住宅單位，每間公寓都有自己的前門、浴室、廚房及住戶信箱。",
+      "explanation": "eight separate homes in one building指出公寓單位。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L1-0040-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -15009,25 +14990,25 @@
       "senseId": "CEEC108-L1-0090-S001",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "The research team found a strong connection _____ regular physical activity and improved concentration among students who took part in the yearlong study.",
+      "questionText": "The children divided the remaining cake _____ the two guests who had arrived late, giving each of them an equally large piece.",
       "options": [
         {
           "key": "A",
           "text": "during",
-          "rationaleZh": "during引出時間，不連結兩個研究變項。",
-          "partOfSpeech": "prep."
+          "partOfSpeech": "prep.",
+          "rationaleZh": "during表示時間，不用於兩名分配對象。"
         },
         {
           "key": "B",
           "text": "beneath",
-          "rationaleZh": "beneath表示在下方，不表示關聯。",
-          "partOfSpeech": "prep."
+          "partOfSpeech": "prep.",
+          "rationaleZh": "beneath表示在下方，不表示分配給兩人。"
         },
         {
           "key": "C",
           "text": "toward",
-          "rationaleZh": "toward表示朝向，不用於此雙項關聯搭配。",
-          "partOfSpeech": "prep."
+          "partOfSpeech": "prep.",
+          "rationaleZh": "toward表示朝向，不表示把蛋糕分給兩個人。"
         },
         {
           "key": "D",
@@ -15042,19 +15023,20 @@
       "acceptedAnswers": [
         "between"
       ],
-      "translation": "研究團隊在參與為期一年的研究的學生中，發現規律運動與專注力提升有密切關聯。",
-      "explanation": "connection between A and B表示兩者之間的關聯。",
+      "translation": "孩子們將剩下的蛋糕分給兩名晚到的客人，每人得到同樣大的一片。",
+      "explanation": "two guests及each of them指出在兩者之間分配。",
       "partOfSpeech": "prep.",
       "dedupeGroup": "DG-CEEC108-L1-0090-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {
@@ -15301,7 +15283,7 @@
       "senseId": "CEEC108-L1-0097-S003",
       "officialLevel": 1,
       "cefr": "B2",
-      "questionText": "A fallen tree completely _____ the narrow road after the storm, preventing vehicles from reaching the village until workers removed it the following morning.",
+      "questionText": "The large delivery truck _____ the entrance to our garage for nearly an hour, so we could not drive our car out.",
       "options": [
         {
           "key": "A",
@@ -15313,20 +15295,20 @@
         {
           "key": "B",
           "text": "widened",
-          "rationaleZh": "widened表示拓寬道路，與阻斷通行相反。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "widened是拓寬，應有利車輛進出。"
         },
         {
           "key": "C",
           "text": "repaired",
-          "rationaleZh": "repaired表示修復，道路仍無法通行。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "repaired是修理，卡車停在入口造成通行受阻。"
         },
         {
           "key": "D",
           "text": "marked",
-          "rationaleZh": "marked表示標記，不表示完全阻擋車輛。",
-          "partOfSpeech": "vt."
+          "partOfSpeech": "vt.",
+          "rationaleZh": "marked是標記，標記入口本身不會使車無法開出。"
         }
       ],
       "correctAnswer": "blocked",
@@ -15334,19 +15316,20 @@
       "acceptedAnswers": [
         "blocked"
       ],
-      "translation": "暴風雨後，一棵倒下的樹完全堵住狹窄道路，直到隔天早上工人將它移除，車輛才得以抵達村莊。",
-      "explanation": "preventing vehicles from reaching the village指出道路被阻擋。",
+      "translation": "大型送貨卡車堵住車庫入口將近一小時，因此我們無法將車開出去。",
+      "explanation": "could not drive our car out指出入口遭堵住。",
       "partOfSpeech": "vt.",
       "dedupeGroup": "DG-CEEC108-L1-0097-S003-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T11:52:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "PART05 跨題洩答修訂提案：另設語境，保留原固定 ID 及正解義項；待 Claude 獨立複核。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:55+08:00"
+        "approvedAt": "2026-12-14T22:46:06+08:00"
       },
       "dependsOn": [
         {

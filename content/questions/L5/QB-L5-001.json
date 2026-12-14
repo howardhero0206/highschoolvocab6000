@@ -25,13 +25,13 @@
       "senseId": "CEEC108-L5-0001-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The doctor ordered further tests after discovering an _____ heartbeat during a routine examination, although the patient had reported no discomfort.",
+      "questionText": "The doctor found the heartbeat _____: its rate was normal, but long pauses interrupted its rhythm every few seconds during the examination.",
       "options": [
         {
           "key": "A",
-          "text": "routine",
-          "rationaleZh": "例行的，不表示檢查發現異常。",
-          "partOfSpeech": "adj."
+          "text": "regular",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "regular指規律，long pauses interrupted its rhythm明示心律不規則。"
         },
         {
           "key": "B",
@@ -42,15 +42,15 @@
         },
         {
           "key": "C",
-          "text": "normal",
-          "rationaleZh": "正常的，與需進一步檢查的線索相反。",
-          "partOfSpeech": "adj."
+          "text": "rapid",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "rapid指過快，題幹明示速率正常。"
         },
         {
           "key": "D",
-          "text": "regular",
-          "rationaleZh": "規律的，未呈現心跳異常。",
-          "partOfSpeech": "adj."
+          "text": "slow",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "slow指過慢，題幹明示速率正常。"
         }
       ],
       "correctAnswer": "abnormal",
@@ -58,19 +58,20 @@
       "acceptedAnswers": [
         "abnormal"
       ],
-      "translation": "醫師在例行檢查中發現心跳異常，雖然病人未感不適，仍安排進一步檢查。",
-      "explanation": "額外檢查是因發現不正常的心跳。",
+      "translation": "醫師發現心跳異常：速率正常，但檢查時每隔數秒就有長時間停頓打斷心律。",
+      "explanation": "速率雖正常，節律卻有異常停頓，因此是abnormal。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0001-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -87,14 +88,8 @@
           "id": "CEEC108-L5-0001",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0001-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0001-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0002-S001-CC01",
@@ -576,7 +571,7 @@
       "senseId": "CEEC108-L5-0012-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "After months of difficult negotiations, the two countries finally reached an _____ that would protect shared water resources and prevent future conflicts.",
+      "questionText": "The two governments signed the peace _____, committing both countries to specific measures for ending the dispute and protecting their shared resources.",
       "options": [
         {
           "key": "A",
@@ -587,21 +582,21 @@
         },
         {
           "key": "B",
-          "text": "stalemate",
-          "rationaleZh": "僵局無法表示雙方達成協議。",
-          "partOfSpeech": "n."
+          "text": "ultimatum",
+          "partOfSpeech": "n.",
+          "rationaleZh": "最後通牒是單方提出的最終要求，不是雙方共同承諾。"
         },
         {
           "key": "C",
-          "text": "dispute",
-          "rationaleZh": "爭議不表示已解決衝突。",
-          "partOfSpeech": "n."
+          "text": "protest",
+          "partOfSpeech": "n.",
+          "rationaleZh": "抗議是表達反對，不是雙方簽署的和平協議。"
         },
         {
           "key": "D",
-          "text": "division",
-          "rationaleZh": "分裂與共同協議不同。",
-          "partOfSpeech": "n."
+          "text": "proposal",
+          "partOfSpeech": "n.",
+          "rationaleZh": "提案仍是待考慮的建議，而題中雙方已簽署承諾。"
         }
       ],
       "correctAnswer": "accord",
@@ -609,19 +604,20 @@
       "acceptedAnswers": [
         "accord"
       ],
-      "translation": "經過數月艱難談判，兩國終於達成協議，以保護共享水資源並防止未來衝突。",
-      "explanation": "談判後達成保護共享水資源的協議。",
+      "translation": "兩國政府簽署和平協議，承諾雙方採取具體措施終止爭端並保護共享資源。",
+      "explanation": "雙方簽署並共同承諾措施，符合accord協議。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0012-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -638,14 +634,8 @@
           "id": "CEEC108-L5-0012",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0012-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0012-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0013-S001-CC01",
@@ -971,13 +961,13 @@
       "senseId": "CEEC108-L5-0018-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The region is facing an _____ shortage of clean water after several months of unusually low rainfall and rising demand from farmers.",
+      "questionText": "The water shortage became so _____ that families received only two liters per day, far below the amount needed for basic daily activities.",
       "options": [
         {
           "key": "A",
           "text": "minor",
-          "rationaleZh": "輕微的，無法反映題幹的嚴重短缺。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "minor指輕微，與遠低於基本生活所需矛盾。"
         },
         {
           "key": "B",
@@ -989,14 +979,14 @@
         {
           "key": "C",
           "text": "imaginary",
-          "rationaleZh": "想像的，與實際降雨不足不同。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "imaginary指想像中的，配給量顯示實際短缺。"
         },
         {
           "key": "D",
-          "text": "negligible",
-          "rationaleZh": "微不足道的，與嚴重缺水相反。",
-          "partOfSpeech": "adj."
+          "text": "manageable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "manageable指尚可應付，兩公升遠低於基本需要。"
         }
       ],
       "correctAnswer": "acute",
@@ -1004,19 +994,20 @@
       "acceptedAnswers": [
         "acute"
       ],
-      "translation": "經過數月異常少雨，加上農民需求增加，該地區正面臨嚴重的潔淨水短缺問題。",
-      "explanation": "長期少雨及需求上升造成嚴重缺水。",
+      "translation": "缺水變得如此嚴重，以至於每戶每天只獲配兩公升，遠低於基本生活所需。",
+      "explanation": "far below基本所需顯示情況嚴重，符合acute。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0018-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -1033,14 +1024,8 @@
           "id": "CEEC108-L5-0018",
           "revision": 1,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0018-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0018-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0019-S001-CC01",
@@ -2329,19 +2314,19 @@
       "senseId": "CEEC108-L5-0036-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Several community organizations formed an _____ to demand better public transportation, believing that cooperation would give their concerns greater influence over local policy.",
+      "questionText": "The neighborhood groups built their _____ by signing a shared agreement to pool resources and campaign together for safer pedestrian crossings.",
       "options": [
         {
           "key": "A",
           "text": "rivalry",
-          "rationaleZh": "競爭與合作聯合相反。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "rivalry指競爭，與共同合作相反。"
         },
         {
           "key": "B",
-          "text": "division",
-          "rationaleZh": "分裂無法反映聯合行動。",
-          "partOfSpeech": "n."
+          "text": "committee",
+          "partOfSpeech": "n.",
+          "rationaleZh": "committee是為任務成立的委員會，題中重點是不同團體之間的結盟關係。"
         },
         {
           "key": "C",
@@ -2352,9 +2337,9 @@
         },
         {
           "key": "D",
-          "text": "conflict",
-          "rationaleZh": "衝突與共同爭取目標不同。",
-          "partOfSpeech": "n."
+          "text": "division",
+          "partOfSpeech": "n.",
+          "rationaleZh": "division指分裂，與簽署共同協議矛盾。"
         }
       ],
       "correctAnswer": "alliance",
@@ -2362,19 +2347,20 @@
       "acceptedAnswers": [
         "alliance"
       ],
-      "translation": "數個社區組織結成聯盟，要求改善大眾運輸，相信合作能讓其訴求更能影響地方政策。",
-      "explanation": "多個組織合作以加強影響力，形成聯盟。",
+      "translation": "各鄰里團體簽署共同協議，集中資源並攜手爭取更安全的人行穿越道，建立聯盟。",
+      "explanation": "pool resources及campaign together說明各組織結成alliance。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0036-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -2391,14 +2377,8 @@
           "id": "CEEC108-L5-0036",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0036-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0036-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0038-S001-PY01",
@@ -2965,7 +2945,7 @@
       "senseId": "CEEC108-L5-0045-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Students were invited to complete an _____ survey so that they could express their concerns about school policies without fear of being identified.",
+      "questionText": "The written survey was completely _____: respondents submitted comments without names, and the form deliberately omitted every field that could identify them.",
       "options": [
         {
           "key": "A",
@@ -2977,20 +2957,20 @@
         {
           "key": "B",
           "text": "signed",
-          "rationaleZh": "簽名的，會提供身分線索。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "signed表示有署名，與without names矛盾。"
         },
         {
           "key": "C",
-          "text": "named",
-          "rationaleZh": "具名的，與匿名相反。",
-          "partOfSpeech": "adj."
+          "text": "oral",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "oral表示口頭，written survey指書面問卷。"
         },
         {
           "key": "D",
-          "text": "identifiable",
-          "rationaleZh": "可辨認身分的，與保護身分相反。",
-          "partOfSpeech": "adj."
+          "text": "traceable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "traceable表示可追溯身分，題幹已刻意省略所有識別欄位。"
         }
       ],
       "correctAnswer": "anonymous",
@@ -2998,19 +2978,20 @@
       "acceptedAnswers": [
         "anonymous"
       ],
-      "translation": "學生受邀填寫匿名問卷，以便不必擔心身分曝光，便能表達對校規的疑慮。",
-      "explanation": "without fear of being identified說明調查不記名。",
+      "translation": "這份書面問卷完全匿名：填答者不署名提交意見，表單刻意省略所有可辨識身分的欄位。",
+      "explanation": "without names及省略所有識別欄位說明anonymous。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0045-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -3027,14 +3008,8 @@
           "id": "CEEC108-L5-0045",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0045-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0045-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0047-S001-CC01",
@@ -3281,25 +3256,25 @@
       "senseId": "CEEC108-L5-0050-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The teacher used an _____ comparison between teamwork and an orchestra to illustrate how individuals can contribute different strengths to a shared goal.",
+      "questionText": "The comparison proved particularly _____, since the two processes shared exactly the same three stages that the instructor wanted the class to understand.",
       "options": [
         {
           "key": "A",
-          "text": "irrelevant",
-          "rationaleZh": "不相關的，不能有效說明團隊合作。",
-          "partOfSpeech": "adj."
+          "text": "original",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "original表示有創意或原創，題中強調對應精確而非新穎。"
         },
         {
           "key": "B",
-          "text": "misleading",
-          "rationaleZh": "誤導的，不符合清楚說明的目的。",
-          "partOfSpeech": "adj."
+          "text": "vague",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "vague表示模糊，與明確對應三個階段相反。"
         },
         {
           "key": "C",
-          "text": "inappropriate",
-          "rationaleZh": "不恰當的，與有效比喻相反。",
-          "partOfSpeech": "adj."
+          "text": "misleading",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "misleading表示誤導，與準確呈現三個階段矛盾。"
         },
         {
           "key": "D",
@@ -3314,19 +3289,20 @@
       "acceptedAnswers": [
         "apt"
       ],
-      "translation": "教師以團隊合作與管弦樂團作恰當比喻，說明個人如何以不同優勢為共同目標作出貢獻。",
-      "explanation": "用樂團比喻團隊合作，表示適切的比較。",
+      "translation": "這項比喻特別貼切，因為兩個過程恰好共有教師希望全班理解的三個階段。",
+      "explanation": "exactly the same three stages表明比喻切合教學重點，符合apt。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0050-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -3343,14 +3319,8 @@
           "id": "CEEC108-L5-0050",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0050-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0050-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0051-S001-CC01",
@@ -4562,7 +4532,7 @@
       "senseId": "CEEC108-L5-0068-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The family consulted an _____ to understand their legal rights before signing a complicated agreement concerning the sale of their ancestral property.",
+      "questionText": "The family hired a licensed _____ to represent them in court after a long dispute with their landlord.",
       "options": [
         {
           "key": "A",
@@ -4573,21 +4543,21 @@
         },
         {
           "key": "B",
-          "text": "mechanic",
-          "rationaleZh": "技師修理機械，不提供法律建議。",
-          "partOfSpeech": "n."
+          "text": "accountant",
+          "partOfSpeech": "n.",
+          "rationaleZh": "會計師處理財務與帳務，而不是法庭上的法律代理人。"
         },
         {
           "key": "C",
-          "text": "dietitian",
-          "rationaleZh": "營養師處理飲食。",
-          "partOfSpeech": "n."
+          "text": "architect",
+          "partOfSpeech": "n.",
+          "rationaleZh": "建築師設計建築物，不負責當事人法律辯護。"
         },
         {
           "key": "D",
-          "text": "optician",
-          "rationaleZh": "眼鏡技師不處理產權合約。",
-          "partOfSpeech": "n."
+          "text": "mediator",
+          "partOfSpeech": "n.",
+          "rationaleZh": "調解人是協助雙方協商的中立人士，而題中要求代表一方出庭。"
         }
       ],
       "correctAnswer": "attorney",
@@ -4595,19 +4565,20 @@
       "acceptedAnswers": [
         "attorney"
       ],
-      "translation": "這個家庭在簽署出售祖產的複雜協議前諮詢律師，以了解自身法律權利。",
-      "explanation": "簽署複雜合約前諮詢法律權利，應找律師。",
+      "translation": "這家人與房東長期爭執後，聘請有執照的律師在法庭上代表他們。",
+      "explanation": "代表當事人出庭處理糾紛的是attorney。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0068-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 複核後再修訂 (H)：修訂稿 argue that the property contract violated their legal rights 在法院契約情境寫出修訂稿 L2-0498-S001-CC01 (The court ruled that the contract was not _____ because it violated a national law) 的答案 legal；改寫後半句，譯文及詳解同步。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -4624,14 +4595,8 @@
           "id": "CEEC108-L5-0068",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0068-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0068-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0070-S001-CC01",
@@ -4641,25 +4606,25 @@
       "senseId": "CEEC108-L5-0070-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The charity organized an _____ of donated artwork, hoping to raise enough money to provide educational resources for children from disadvantaged backgrounds.",
+      "questionText": "At the charity _____, people offered increasingly high bids for paintings until each work was sold to the highest bidder.",
       "options": [
         {
           "key": "A",
-          "text": "donation",
-          "rationaleZh": "捐贈不是以競價出售作品的活動。",
-          "partOfSpeech": "n."
+          "text": "exhibition",
+          "partOfSpeech": "n.",
+          "rationaleZh": "exhibition主要展示作品，並不以競價決定買家。"
         },
         {
           "key": "B",
-          "text": "inspection",
-          "rationaleZh": "檢查不直接出售作品。",
-          "partOfSpeech": "n."
+          "text": "raffle",
+          "partOfSpeech": "n.",
+          "rationaleZh": "raffle以抽籤決定得主，而非由最高出價者取得。"
         },
         {
           "key": "C",
-          "text": "cancellation",
-          "rationaleZh": "取消活動不能作為籌款方式。",
-          "partOfSpeech": "n."
+          "text": "exchange",
+          "partOfSpeech": "n.",
+          "rationaleZh": "交換會以互換物品為主，而非出價最高者購得畫作。"
         },
         {
           "key": "D",
@@ -4674,17 +4639,20 @@
       "acceptedAnswers": [
         "auction"
       ],
-      "translation": "慈善機構舉辦捐贈藝術品拍賣，希望籌得足夠款項為弱勢背景兒童提供教育資源。",
-      "explanation": "慈善組織透過競價出售捐贈作品籌款。",
+      "translation": "在慈善拍賣會上，人們為畫作提出愈來愈高的出價，直到每件作品賣給最高出價者。",
+      "explanation": "increasingly high bids及highest bidder明確指auction拍賣。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0070-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
-        "status": "ai-reviewed",
+        "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納；修訂已消除原暫緩理由 (加入 bids／highest bidder 線索)，Howard 2026-12-14 核准解除暫緩。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T23:49:42+08:00"
       },
       "dependsOn": [
         {
@@ -4701,14 +4669,8 @@
           "id": "CEEC108-L5-0070",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0070-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0070-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0071-S001-CC01",
@@ -5991,7 +5953,7 @@
       "senseId": "CEEC108-L5-0089-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "The witness described a _____ sequence of events that seemed impossible at first, yet several independent sources later confirmed her unusual account.",
+      "questionText": "The novel's most _____ scene involved a refrigerator delivering a speech to a crowd of dancing umbrellas inside a deserted train station.",
       "options": [
         {
           "key": "A",
@@ -6003,20 +5965,20 @@
         {
           "key": "B",
           "text": "ordinary",
-          "rationaleZh": "平常的，與seemed impossible相反。",
-          "partOfSpeech": "adj."
+          "partOfSpeech": "adj.",
+          "rationaleZh": "ordinary表示平常，與反常的擬人場景相反。"
         },
         {
           "key": "C",
-          "text": "routine",
-          "rationaleZh": "例行的，與unusual account不符。",
-          "partOfSpeech": "adj."
+          "text": "predictable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "predictable表示可預料，題中著重出乎常情的事件。"
         },
         {
           "key": "D",
-          "text": "predictable",
-          "rationaleZh": "可預測的，與起初難以相信不同。",
-          "partOfSpeech": "adj."
+          "text": "realistic",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "realistic表示符合現實，與無生命物品自行演說跳舞矛盾。"
         }
       ],
       "correctAnswer": "bizarre",
@@ -6024,19 +5986,20 @@
       "acceptedAnswers": [
         "bizarre"
       ],
-      "translation": "目擊者描述一連串奇異事件，起初似乎不可能，但後來數個獨立消息來源證實了她不尋常的敘述。",
-      "explanation": "起初難以相信、後來證實的事件非常奇異。",
+      "translation": "小說中最怪誕的一幕，是一台冰箱在荒廢火車站對一群跳舞的雨傘發表演說。",
+      "explanation": "會演說的冰箱及跳舞的雨傘形成怪異不尋常的場景，符合bizarre。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0089-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -6053,14 +6016,8 @@
           "id": "CEEC108-L5-0089",
           "revision": 0,
           "role": "answer"
-        },
-        {
-          "id": "CEEC108-L5-0089-S001-EX01",
-          "revision": 0,
-          "role": "stem"
         }
-      ],
-      "exampleId": "CEEC108-L5-0089-S001-EX01"
+      ]
     },
     {
       "questionId": "Q-CEEC108-L5-0090-S001-PY01",
@@ -9746,13 +9703,13 @@
       "senseId": "CEEC108-L5-0018-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Following weeks of interrupted deliveries, the hospital faced an _____ shortage of essential supplies, leaving doctors with barely enough materials for urgent operations.",
+      "questionText": "The shortage of medical oxygen became _____ after the storm, forcing the hospital to transfer patients whose treatment could no longer continue safely.",
       "options": [
         {
           "key": "A",
-          "text": "insignificant",
-          "rationaleZh": "不重要的，與緊急手術物資不足相反。",
-          "partOfSpeech": "adj."
+          "text": "minor",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "minor指輕微，與被迫轉送病患矛盾。"
         },
         {
           "key": "B",
@@ -9763,15 +9720,15 @@
         },
         {
           "key": "C",
-          "text": "imaginary",
-          "rationaleZh": "想像的，題幹描述實際短缺。",
-          "partOfSpeech": "adj."
+          "text": "temporary",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "temporary著重持續時間，題中線索凸顯危急程度。"
         },
         {
           "key": "D",
-          "text": "negligible",
-          "rationaleZh": "微不足道的，不能反映嚴重程度。",
-          "partOfSpeech": "adj."
+          "text": "routine",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "routine指例行，與醫療安全受到威脅的緊急處境不合。"
         }
       ],
       "correctAnswer": "acute",
@@ -9779,19 +9736,20 @@
       "acceptedAnswers": [
         "acute"
       ],
-      "translation": "數週供應中斷後，醫院面臨嚴重的必需品短缺，醫師幾乎沒有足夠物資進行緊急手術。",
-      "explanation": "barely enough說明短缺情況嚴重。",
+      "translation": "暴風雨後醫療用氧氣嚴重短缺，迫使醫院轉送無法安全繼續治療的病患。",
+      "explanation": "迫使醫院轉送患者顯示短缺已十分嚴重，符合acute。",
       "partOfSpeech": "adj.",
       "dedupeGroup": "DG-CEEC108-L5-0018-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -10111,7 +10069,7 @@
       "senseId": "CEEC108-L5-0027-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Before the meeting began, the chairperson distributed an _____ listing the topics in the order in which the committee planned to discuss them.",
+      "questionText": "The chairperson sent everyone the meeting _____, which listed the issues to be discussed in order, beginning with the proposed annual budget.",
       "options": [
         {
           "key": "A",
@@ -10122,21 +10080,21 @@
         },
         {
           "key": "B",
-          "text": "invoice",
-          "rationaleZh": "發票列出費用，不是會議議題。",
-          "partOfSpeech": "n."
+          "text": "minutes",
+          "partOfSpeech": "n.",
+          "rationaleZh": "minutes是會議後的紀錄，題中是尚待討論的項目。"
         },
         {
           "key": "C",
-          "text": "inventory",
-          "rationaleZh": "庫存清單列出物品。",
-          "partOfSpeech": "n."
+          "text": "invoice",
+          "partOfSpeech": "n.",
+          "rationaleZh": "invoice是請款單，不列會議討論次序。"
         },
         {
           "key": "D",
           "text": "directory",
-          "rationaleZh": "名錄列出人員或聯絡方式，不表示議程。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "directory是聯絡名錄，不是會議待議事項清單。"
         }
       ],
       "correctAnswer": "agenda",
@@ -10144,19 +10102,20 @@
       "acceptedAnswers": [
         "agenda"
       ],
-      "translation": "會議開始前，主席發下議程，按委員會預計討論的順序列出各議題。",
-      "explanation": "listing the topics in order指會議議程。",
+      "translation": "主席將會議議程寄給每個人，依序列出待討論的事項，從年度預算提案開始。",
+      "explanation": "待討論事項的順序表是agenda。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0027-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
@@ -10476,19 +10435,19 @@
       "senseId": "CEEC108-L5-0036-S001",
       "officialLevel": 5,
       "cefr": "B2",
-      "questionText": "Rather than competing for limited resources, the charities formed an _____ and agreed to share volunteers, equipment, and information to serve more families.",
+      "questionText": "The two independent research institutes created a strategic _____, agreeing to share laboratories and staff while retaining their separate identities and leadership structures.",
       "options": [
         {
           "key": "A",
           "text": "rivalry",
-          "rationaleZh": "競爭關係，與不競爭相反。",
-          "partOfSpeech": "n."
+          "partOfSpeech": "n.",
+          "rationaleZh": "rivalry是競爭關係，與共同共享資源相反。"
         },
         {
           "key": "B",
-          "text": "opposition",
-          "rationaleZh": "反對關係，不能表達合作。",
-          "partOfSpeech": "n."
+          "text": "merger",
+          "partOfSpeech": "n.",
+          "rationaleZh": "merger指組織合併，與保留各自獨立身分矛盾。"
         },
         {
           "key": "C",
@@ -10499,9 +10458,9 @@
         },
         {
           "key": "D",
-          "text": "isolation",
-          "rationaleZh": "孤立，與共享資源不同。",
-          "partOfSpeech": "n."
+          "text": "dispute",
+          "partOfSpeech": "n.",
+          "rationaleZh": "dispute表示爭端，與雙方同意合作矛盾。"
         }
       ],
       "correctAnswer": "alliance",
@@ -10509,19 +10468,20 @@
       "acceptedAnswers": [
         "alliance"
       ],
-      "translation": "這些慈善團體沒有爭奪有限資源，而是組成聯盟並同意共享志工、設備與資訊，以服務更多家庭。",
-      "explanation": "share及rather than competing指團體合作聯盟。",
+      "translation": "兩所獨立研究機構建立策略聯盟，同意共享實驗室與人員，同時保留各自的身分及領導架構。",
+      "explanation": "共享資源但保留獨立組織，明確指出alliance。",
       "partOfSpeech": "n.",
       "dedupeGroup": "DG-CEEC108-L5-0036-S001-CTX",
-      "source": "authored",
+      "source": "revised",
       "review": {
         "status": "approved",
         "author": "ChatGPT",
-        "aiReviewedBy": "ChatGPT",
-        "aiReviewedAt": "2026-12-13T12:30:00+08:00",
-        "revision": 0,
+        "revision": 1,
+        "changeNote": "ChatGPT 修訂提案：處理 quality-article，同步核對選項、譯文及個別誘答解析。Claude 獨立複核採納。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T22:46:00+08:00",
         "approvedBy": "Howard Chang",
-        "approvedAt": "2026-12-13T13:45:57+08:00"
+        "approvedAt": "2026-12-14T22:46:27+08:00"
       },
       "dependsOn": [
         {
