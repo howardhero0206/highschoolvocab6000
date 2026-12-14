@@ -9,8 +9,8 @@
   - 內容修訂：名詞可數性 69、CEFR 20、搭配詞 16、中文字義 8、用法說明 8、衍生字 6 (移除與本詞條同形或已列詞形者)、例句 4、用法標籤 4、同反義字詞性 4、易混淆字 1。
   - 多義字補強新增 13 個字義 (revision 0，author Claude)：over adv. 過來、paper n. 報紙、past prep. (時間)過了、place n. 名次、poor adj. 可憐的、practice n. 實踐；慣例、read vi. (文字)寫著、positive adj. 確定的、regard n. 問候 (regards)、pole n. (地球的)極、minister n. 牧師、premise n. 場所 (premises)、rail n. 鐵路。
   - 字義原為 draft、詞條及詞形原為 pending，Claude 複核完成後改為 ai-reviewed 再核准 (只改審查狀態)。
-- 指定查核：post 副詞義 (Merriam-Webster: with post-horses: express，古舊用法) 依第五輪 initiate adj. 前例只寫用法說明、不補字義，待 Howard 確認；perspective adj.、regardless adj.、peril vt. 以 Merriam-Webster 確認存在，屬低頻用法，保留字義並建議暫不出題；oriental 依 Merriam-Webster 用法說明 (用於人通常冒犯、用於文化有過時感) 加註 old-fashioned 並建議暫不出題。
-- 暫緩：教材 0 筆。建議暫不出題 10 個字義 (`assessment_holds.json`，status proposed，待 Howard 確認後加入 `content/review/assessment_holds_index.json`；保留在教材字庫，工具未強制)。
+- 指定查核：post 副詞義 (Merriam-Webster: with post-horses: express，古舊用法) 依第五輪 initiate adj. 前例只寫用法說明、不補字義；Howard 2026-12-14 確認為正式例外 (保留用法說明，本輪不出題，`content_revision_record_r7.json` 的 officialPosGaps)；perspective adj.、regardless adj.、peril vt. 以 Merriam-Webster 確認存在，屬低頻用法，保留字義並建議暫不出題；oriental 依 Merriam-Webster 用法說明 (用於人通常冒犯、用於文化有過時感) 加註 old-fashioned 並建議暫不出題。
+- 暫緩：教材 0 筆。暫緩命題 10 個字義 (`assessment_holds.json`，Howard 2026-12-14 確認，status decided、holdType deferred，非永久排除)：保留各自的 Sense ID、暫緩原因、不適用題型、其他可命題形式、解除條件及複審紀錄，已加入 `content/review/assessment_holds_index.json` (共 79 個)，供後續題庫建置時重新評估；教材保留在字庫，工具未強制。
 - 音標後續複核：461 個多音節詞形的重音未經權威美式字典逐筆確認，列於 `pronunciation_followup.json` (優先 A 90、B 50、C 321)，不阻擋部署。
 - 題庫：本輪未新增 Authored 題；Derived 候選題依既有規則重建，授權範圍不變。
 - 驗證警告 6 筆 (same-meaning-no-group：picnic、practice、rest、pat、regret、raid 不同詞性字義中文相同)，因詞性不同維持分開。
