@@ -1,0 +1,118 @@
+{
+ "generatedFor": "Phase 4 結案合併後核對",
+ "repoHead": "9a5e142458eb088c5b2bcaeedf580d7a6f1045bc",
+ "base": "8004a65",
+ "pass": true,
+ "failed": [],
+ "checks": {
+  "runtime-counts": {
+   "pass": true,
+   "runtimeQuestions": 10994,
+   "manifest": {
+    "official": 6012,
+    "contentEntries": 6012,
+    "completeEntries": 6012,
+    "approvedSenses": 10189,
+    "approvedQuestions": 10990,
+    "derivedQuestions": 4,
+    "derivedCandidates": 58804,
+    "derivedExcluded": 0
+   },
+   "officialEntries": 6012
+  },
+  "held-not-in-runtime": {
+   "pass": true,
+   "held": 31,
+   "leaked": []
+  },
+  "count-reconciliation": {
+   "pass": true,
+   "baseApprovedAuthored": 10574,
+   "baseRuntime": 10578,
+   "newQuestions": 415,
+   "newApproved": 415,
+   "previouslyHeldNowApproved": [
+    "Q-CEEC108-L5-0070-S001-CC01"
+   ],
+   "removed": [],
+   "approvedToUnapproved": [],
+   "currentApprovedAuthored": 10990,
+   "currentBank": 11021,
+   "currentHeldOrUnapproved": 31
+  },
+  "existing-149-preserved": {
+   "pass": true,
+   "count": 149,
+   "problems": [],
+   "jsFilesChanged": [
+    "js/site.js"
+   ],
+   "siteJsChangedLines": [
+    "-  version: '0.15.5',",
+    "+  version: '0.15.6',"
+   ],
+   "noteZh": "Question ID、senseId、dedupeGroup 不變且 revision 遞增；js 只改 site.js 版本字串，學習紀錄 (IndexedDB reviewStates 以 senseId 為鍵，quizResults／錯題本記錄 questionId)、FSRS、資料庫版本及備份格式程式碼未變動。"
+  },
+  "issues-612": {
+   "pass": true,
+   "statusCounts": {
+    "resolved": 610,
+    "accepted-low-risk": 2
+   },
+   "summary": {
+    "coverage/resolved": 433,
+    "cross-question-leak/accepted-low-risk": 2,
+    "cross-question-leak/resolved": 139,
+    "legacy-quality-warning/resolved": 38
+   },
+   "lowRisk": [
+    {
+     "issueId": "P4F-LEAK-0109",
+     "objectId": "Q-CEEC108-L3-0571-S001-GM01",
+     "finalStatus": "accepted-low-risk",
+     "claudeReasonZh": "the neighborhood 為一般名詞片語；街坊辦市集與藝廊興起是不同事件，混合測驗不構成答案提示 (跨級 L1／L3)。"
+    },
+    {
+     "issueId": "P4F-LEAK-0140",
+     "objectId": "Q-CEEC108-L1-0897-S001-CC01",
+     "finalStatus": "accepted-low-risk",
+     "claudeReasonZh": "to the 為一般介系詞結構，兩題句法與語意不同，屬機械命中。"
+    }
+   ],
+   "missingReason": [],
+   "linkedQuestionsApproved": true
+  },
+  "equivalence-and-holds": {
+   "pass": true,
+   "equivalences": 15,
+   "equivalenceMissingRuntime": [],
+   "holdIndexRows": 139,
+   "uniqueHeldSenses": 139,
+   "duplicateRows": [],
+   "newHolds": [
+    "CEEC108-L1-0178-S003",
+    "CEEC108-L2-0173-S002",
+    "CEEC108-L6-0087-S003"
+   ],
+   "newHoldRuntimeQuestions": {
+    "CEEC108-L1-0178-S003": [],
+    "CEEC108-L2-0173-S002": [],
+    "CEEC108-L6-0087-S003": []
+   },
+   "authoredHolds": 31,
+   "released": [
+    "Q-CEEC108-L4-0051-S002-GM01",
+    "Q-CEEC108-L5-0070-S001-CC01"
+   ]
+  },
+  "revision-dependsOn": {
+   "pass": true,
+   "activeBatches": 66,
+   "questions": 11021,
+   "dependencies": 35771,
+   "stale": [],
+   "missing": [],
+   "noDependsOn": []
+  }
+ }
+}
