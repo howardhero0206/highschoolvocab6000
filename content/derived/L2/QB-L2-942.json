@@ -13,6 +13,7 @@
   "B-L1-005",
   "B-L1-006",
   "B-L1-007",
+  "B-L1-008",
   "B-L2-000-R01",
   "B-L2-001",
   "B-L2-002-R01",
@@ -21,6 +22,7 @@
   "B-L2-005",
   "B-L2-006",
   "B-L2-007",
+  "B-L2-008",
   "B-L3-000-R01",
   "B-L3-001",
   "B-L3-002-R01",
@@ -28,7 +30,8 @@
   "B-L3-004-R01",
   "B-L3-005",
   "B-L3-006",
-  "B-L3-007"
+  "B-L3-007",
+  "B-L3-008"
  ],
  "level": 2,
  "createdBy": "tools/build_derived.mjs 1.1.0",
@@ -37,60 +40,6 @@
   "Derived 候選題：cloze-typing (R-cloze-typing 1.0.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
-  {
-   "questionId": "Q-CEEC108-L2-0252-S001-CTD01",
-   "questionType": "cloze-typing",
-   "entryId": "CEEC108-L2-0252",
-   "formId": "CEEC108-L2-0252-F01",
-   "senseId": "CEEC108-L2-0252-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "There is a big _____ between remembering a rule and using it correctly in conversation.",
-   "options": [],
-   "correctAnswer": "difference",
-   "acceptedAnswers": [
-    "difference"
-   ],
-   "translation": "記住規則與在對話中正確使用它之間有很大差異。",
-   "explanation": "空格答案是 difference，即 difference(n.)「差異；不同之處」在本句的詞形。",
-   "partOfSpeech": "n.",
-   "hint": {
-    "firstLetter": "d",
-    "letterCount": 10
-   },
-   "exampleId": "CEEC108-L2-0252-S001-EX01",
-   "dedupeGroup": "DG-CEEC108-L2-0252-S001-EX01",
-   "source": "derived",
-   "ruleId": "R-cloze-typing",
-   "ruleVersion": "1.0.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0252-S001",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0252-F01",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0252",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0252-S001-EX01",
-     "revision": 0,
-     "role": "stem"
-    }
-   ]
-  },
   {
    "questionId": "Q-CEEC108-L2-0252-S002-CTD01",
    "questionType": "cloze-typing",
@@ -27032,6 +26981,60 @@
     },
     {
      "id": "CEEC108-L2-0569-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L2-0570-S001-CTD01",
+   "questionType": "cloze-typing",
+   "entryId": "CEEC108-L2-0570",
+   "formId": "CEEC108-L2-0570-F01",
+   "senseId": "CEEC108-L2-0570-S001",
+   "officialLevel": 2,
+   "cefr": "B1",
+   "questionText": "It is _____ to bring enough water when you hike in hot weather.",
+   "options": [],
+   "correctAnswer": "necessary",
+   "acceptedAnswers": [
+    "necessary"
+   ],
+   "translation": "在炎熱天氣健行時有必要帶足夠的水。",
+   "explanation": "空格答案是 necessary，即 necessary(adj.)「必要的」在本句的詞形。",
+   "partOfSpeech": "adj.",
+   "hint": {
+    "firstLetter": "n",
+    "letterCount": 9
+   },
+   "exampleId": "CEEC108-L2-0570-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L2-0570-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-cloze-typing",
+   "ruleVersion": "1.0.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L2-0570-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0570-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0570",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L2-0570-S001-EX01",
      "revision": 1,
      "role": "stem"
     }
