@@ -1,0 +1,36 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "decidedAt": "2026-12-14T16:49:22+08:00",
+    "explicitUserMessage": "對決策卡「核准第八輪 965 題正式匯入並合併 PR #23 嗎？」(建議選項「核准匯入並合併」：以 Howard Chang 名義核准 965 題，在 PR #23 正式匯入，CI 通過後合併並確認部署) 回覆「核准」",
+    "scope": "第八輪 Authored 題庫 QB-L1-008～QB-L6-008 共 965 題：ChatGPT 編寫、Claude 獨立複核最終版 (cloze-choice 276、polysemy 490、rare-sense 43、preposition 31、gsat-mock 125)。第八輪 26 個暫緩字義維持、無題目；something n.、radiate adj.、reptile adj. 正式例外維持；Derived 授權不變。",
+    "questionCount": 965,
+    "byType": {
+      "cloze-choice": 276,
+      "polysemy": 490,
+      "rare-sense": 43,
+      "preposition": 31,
+      "gsat-mock": 125
+    },
+    "claudeRevisedQuestions": 460,
+    "newHolds": 0,
+    "assessmentHoldsIndex": {
+      "before": 136,
+      "after": 136
+    },
+    "derivedRulesAuthorized": 0,
+    "sourceZip": "Vocabulary6000_Round8_Authored_PART07_final_cumulative.zip",
+    "sourceZipSha256": "0ac744d421036d047a4104d3c07bd58a6ae7849339fba9be50e57f0c52a5b4e0",
+    "reviewedZip": "Vocabulary6000_Round8_Authored_Claude_Reviewed.zip",
+    "reviewedZipSha256": "3302a493110ed98ccf8b8ca96bca4eb3095347af89f07ea19c82cd15eb230870",
+    "importId": "IMP-20261214-165013",
+    "basedOn": "main 82f8be5 (v0.15.2)",
+    "pullRequest": 23,
+    "version": "0.15.3"
+  }
+}
