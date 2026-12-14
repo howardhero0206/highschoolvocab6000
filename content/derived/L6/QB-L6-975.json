@@ -11,6 +11,7 @@
   "B-L5-003-R01",
   "B-L5-004-R01",
   "B-L5-005",
+  "B-L5-006",
   "B-L5-009",
   "B-L6-000-R01",
   "B-L6-001",
@@ -18,11 +19,12 @@
   "B-L6-003-R01",
   "B-L6-004-R01",
   "B-L6-005",
+  "B-L6-006",
   "B-L6-009"
  ],
  "level": 6,
  "createdBy": "tools/build_derived.mjs 1.1.0",
- "createdAt": "2026-12-14T07:12:10+08:00",
+ "createdAt": "2026-12-14T07:29:49+08:00",
  "notes": [
   "Derived 候選題：pos-choice (R-pos-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
@@ -13271,6 +13273,8070 @@
     {
      "id": "CEEC108-L6-0514-S001-EX01",
      "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0516-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0516",
+   "formId": "CEEC108-L6-0516-F01",
+   "senseId": "CEEC108-L6-0516-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "During periods of severe drought, farmers may struggle to provide enough clean water and nutritious food for their livestock without increasing production costs significantly.",
+   "highlight": {
+    "text": "livestock",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "嚴重乾旱期間，農民可能難以在不大幅增加成本的情況下為家畜提供足夠潔淨飲水與營養食物。",
+   "explanation": "例句中的 livestock 是名詞(n.)，意思是「家畜」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0516-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0516-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0516-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0516-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0516",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0516-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0517-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0517",
+   "formId": "CEEC108-L6-0517-F01",
+   "senseId": "CEEC108-L6-0517-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The children remained completely still as a small lizard emerged from beneath a rock and moved slowly toward a patch of warm sunlight nearby.",
+   "highlight": {
+    "text": "lizard",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "孩子們一動不動，看著小蜥蜴從岩石下爬出，慢慢移向附近溫暖陽光處。",
+   "explanation": "例句中的 lizard 是名詞(n.)，意思是「蜥蜴」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0517-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0517-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0517-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0517-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0517",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0517-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0518-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0518",
+   "formId": "CEEC108-L6-0518-F01",
+   "senseId": "CEEC108-L6-0518-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Each student was assigned a locker in the hallway where personal belongings could be stored securely while they attended classes throughout the school day.",
+   "highlight": {
+    "text": "locker",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "每位學生獲分配走廊置物櫃，以便上課期間安全存放個人物品。",
+   "explanation": "例句中的 locker 是名詞(n.)，意思是「置物櫃」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0518-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0518-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0518-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0518-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0518",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0518-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0519-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0519",
+   "formId": "CEEC108-L6-0519-F01",
+   "senseId": "CEEC108-L6-0519-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The hikers spent the night at a wooden lodge in the mountains, where they enjoyed warm meals and shared stories with other travelers.",
+   "highlight": {
+    "text": "lodge",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "健行者在山中木造旅舍過夜，享用熱食並與其他旅客分享故事。",
+   "explanation": "例句中的 lodge 是名詞(n.)，意思是「旅舍；小屋」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0519-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0519-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0519-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0519-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0519",
+   "formId": "CEEC108-L6-0519-F01",
+   "senseId": "CEEC108-L6-0519-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Several residents decided to lodge a complaint with the local authorities after repeated requests for repairs to the damaged road had been ignored.",
+   "highlight": {
+    "text": "lodge",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "數名居民多次要求修繕受損道路遭忽視後，決定向地方主管機關正式申訴。",
+   "explanation": "例句中的 lodge 是動詞(vt.)，意思是「正式提出」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0519-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0519-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0519-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0519-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0519",
+   "formId": "CEEC108-L6-0519-F01",
+   "senseId": "CEEC108-L6-0519-S003",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "During the exchange program, several visiting students chose to lodge with local families so that they could experience everyday life in a different cultural setting.",
+   "highlight": {
+    "text": "lodge",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "交流計畫期間，數位來訪學生選擇寄宿當地家庭，以體驗不同文化環境的日常生活。",
+   "explanation": "例句中的 lodge 是動詞(vi.)，意思是「住宿；寄宿」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0519-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0519-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0519-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0519-S004-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0519",
+   "formId": "CEEC108-L6-0519-F01",
+   "senseId": "CEEC108-L6-0519-S004",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The strong wind could lodge small pieces of debris in the narrow spaces between the roof tiles, creating difficulties for workers inspecting the damage.",
+   "highlight": {
+    "text": "lodge",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "強風可能讓小碎片卡在屋瓦狹窄縫隙，給檢查損害的工人帶來困難。",
+   "explanation": "例句中的 lodge 是動詞(vt.)，意思是「使卡住；固定在某處」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0519-S004-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0519-S004-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0519-S004",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0519-S004-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0520-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0520",
+   "formId": "CEEC108-L6-0520-F01",
+   "senseId": "CEEC108-L6-0520-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Although the organization had lofty goals, its members understood that meaningful improvements would require realistic planning, consistent effort, and cooperation with the local community.",
+   "highlight": {
+    "text": "lofty",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "儘管組織目標崇高，成員明白有意義的改善需要務實規畫、持續努力及地方社區合作。",
+   "explanation": "例句中的 lofty 是形容詞(adj.)，意思是「崇高的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0520-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0520-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0520-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0520-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0520",
+   "formId": "CEEC108-L6-0520-F01",
+   "senseId": "CEEC108-L6-0520-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The ancient temple was built beneath lofty mountains, where visitors could enjoy the peaceful surroundings and admire the remarkable relationship between architecture and nature.",
+   "highlight": {
+    "text": "lofty",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "古老寺廟建於高聳山脈下，訪客可享受寧靜環境並欣賞建築與自然之間非凡關係。",
+   "explanation": "例句中的 lofty 是形容詞(adj.)，意思是「高聳的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0520-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0520-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0520-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0520-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0521-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0521",
+   "formId": "CEEC108-L6-0521-F01",
+   "senseId": "CEEC108-L6-0521-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The students designed a simple logo for their environmental campaign that could be easily recognized and reproduced on posters, notebooks, and reusable bags.",
+   "highlight": {
+    "text": "logo",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "學生為環保活動設計簡單標誌，容易辨識並可印製在海報、筆記本與環保袋上。",
+   "explanation": "例句中的 logo 是名詞(n.)，意思是「標誌；商標圖樣」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0521-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0521-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0521-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0521-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0521",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0521-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0522-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0522",
+   "formId": "CEEC108-L6-0522-F01",
+   "senseId": "CEEC108-L6-0522-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "After moving to a new town, she felt lonesome during the evenings until she joined a reading group and gradually made several close friends.",
+   "highlight": {
+    "text": "lonesome",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "搬到新城鎮後，她夜晚感到孤單，直到加入讀書會逐漸交到數位好友。",
+   "explanation": "例句中的 lonesome 是形容詞(adj.)，意思是「孤單的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0522-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0522-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0522-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0522-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0522",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0522-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0523-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0523",
+   "formId": "CEEC108-L6-0523-F01",
+   "senseId": "CEEC108-L6-0523-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Researchers are interested in the relationship between social connections and longevity, particularly among older adults who maintain active lifestyles and meaningful relationships with others.",
+   "highlight": {
+    "text": "longevity",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "研究者關注社交連結與長壽的關係，尤其是保持活躍生活及有意義人際關係的長者。",
+   "explanation": "例句中的 longevity 是名詞(n.)，意思是「長壽；長久性」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0523-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0523-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0523-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0523-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0523",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0523-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0524-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0524",
+   "formId": "CEEC108-L6-0524-F01",
+   "senseId": "CEEC108-L6-0524-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "By comparing the longitude and latitude of several locations, the students learned how geographic coordinates could help them identify places on a world map.",
+   "highlight": {
+    "text": "longitude",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "學生比較數處經緯度，學會地理座標如何幫助辨認世界地圖上的位置。",
+   "explanation": "例句中的 longitude 是名詞(n.)，意思是「經度」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0524-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0524-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0524-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0524-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0524",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0524-S001-EX01",
+     "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0525-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0525",
+   "formId": "CEEC108-L6-0525-F01",
+   "senseId": "CEEC108-L6-0525-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "She packed a small bottle of moisturizing lotion in her travel bag because the dry mountain air often made her skin feel uncomfortable.",
+   "highlight": {
+    "text": "lotion",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "她在旅行袋放一小瓶保濕乳液，因山中乾燥空氣常使皮膚不舒服。",
+   "explanation": "例句中的 lotion 是名詞(n.)，意思是「乳液」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0525-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0525-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0525-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0525-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0525",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0525-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0526-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0526",
+   "formId": "CEEC108-L6-0526-F01",
+   "senseId": "CEEC108-L6-0526-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Because the number of applicants exceeded the available spaces, the organizers used a lottery to give every eligible participant an equal chance of selection.",
+   "highlight": {
+    "text": "lottery",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "由於申請人數超過名額，主辦方採抽籤給每位合格參與者平等入選機會。",
+   "explanation": "例句中的 lottery 是名詞(n.)，意思是「彩券；抽籤」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0526-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0526-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0526-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0526-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0526",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0526-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0527-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0527",
+   "formId": "CEEC108-L6-0527-F01",
+   "senseId": "CEEC108-L6-0527-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "A beautiful pink lotus rose above the surface of the pond, inspiring the young photographer to capture the quiet scene in the morning light.",
+   "highlight": {
+    "text": "lotus",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "美麗粉紅蓮花挺立於池面上，啟發年輕攝影師以晨光捕捉寧靜景象。",
+   "explanation": "例句中的 lotus 是名詞(n.)，意思是「蓮花」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0527-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0527-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0527-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0527-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0527",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0527-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0528-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0528",
+   "formId": "CEEC108-L6-0528-F01",
+   "senseId": "CEEC108-L6-0528-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The school used a loudspeaker to announce a change in the sports day schedule so that students in distant parts of the campus could hear.",
+   "highlight": {
+    "text": "loudspeaker",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "學校使用擴音器公布運動會時程改變，讓校園遠處學生也能聽見。",
+   "explanation": "例句中的 loudspeaker 是名詞(n.)，意思是「擴音器；揚聲器」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0528-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0528-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0528-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0528-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0528",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0528-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0529-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0529",
+   "formId": "CEEC108-L6-0529-F01",
+   "senseId": "CEEC108-L6-0529-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Although the job appeared lucrative, she turned down the offer because it required extensive travel and left little time for her family or personal interests.",
+   "highlight": {
+    "text": "lucrative",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "雖然工作看似獲利豐厚，她仍拒絕邀約，因需大量出差且幾乎無時間留給家人或個人興趣。",
+   "explanation": "例句中的 lucrative 是形容詞(adj.)，意思是「有利可圖的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0529-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0529-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0529-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0529-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0529",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0529-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0530-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0530",
+   "formId": "CEEC108-L6-0530-F01",
+   "senseId": "CEEC108-L6-0530-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The mother sang a familiar lullaby while holding her tired baby, hoping that the gentle melody would help the child fall asleep more easily.",
+   "highlight": {
+    "text": "lullaby",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "母親抱著疲倦寶寶唱熟悉的搖籃曲，希望柔和旋律使孩子更容易入睡。",
+   "explanation": "例句中的 lullaby 是名詞(n.)，意思是「搖籃曲」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0530-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0530-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0530-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0530-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0530",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0530-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0531-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0531",
+   "formId": "CEEC108-L6-0531-F01",
+   "senseId": "CEEC108-L6-0531-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The science club organized a special evening event to observe the lunar eclipse and explain why the appearance of the moon changes during the phenomenon.",
+   "highlight": {
+    "text": "lunar",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "科學社籌辦特別晚間活動觀察月食，解釋此現象期間月亮外觀為何改變。",
+   "explanation": "例句中的 lunar 是形容詞(adj.)，意思是「月亮的；陰曆的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0531-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0531-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0531-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0531-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0531",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0531-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0532-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0532",
+   "formId": "CEEC108-L6-0532-F01",
+   "senseId": "CEEC108-L6-0532-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The lure of higher salaries often attracts graduates to large cities, although the cost of living may reduce the financial advantages of moving there.",
+   "highlight": {
+    "text": "lure",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "較高薪水的誘惑常吸引畢業生前往大城市，但生活費可能削弱搬遷的經濟優勢。",
+   "explanation": "例句中的 lure 是名詞(n.)，意思是「誘惑；誘餌」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0532-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0532-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0532-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0532-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0532",
+   "formId": "CEEC108-L6-0532-F01",
+   "senseId": "CEEC108-L6-0532-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Some online advertisements attempt to lure customers with unrealistic promises of discounts, so consumers should carefully examine the actual conditions before making any purchases.",
+   "highlight": {
+    "text": "lure",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "部分網路廣告企圖以不切實際折扣承諾引誘顧客，因此消費者購買前應仔細檢視實際條件。",
+   "explanation": "例句中的 lure 是動詞(vt.)，意思是「引誘」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0532-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0532-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0532-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0532-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0533-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0533",
+   "formId": "CEEC108-L6-0533-F01",
+   "senseId": "CEEC108-L6-0533-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "After weeks of heavy rainfall, the hills were covered with lush vegetation that provided shelter and abundant food for several species of wild animals.",
+   "highlight": {
+    "text": "lush",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "數週大雨後，山丘長滿茂盛植被，為數種野生動物提供遮蔽及豐富食物。",
+   "explanation": "例句中的 lush 是形容詞(adj.)，意思是「茂盛的；繁茂的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0533-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0533-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0533-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0533-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0533",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0533-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0534-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0534",
+   "formId": "CEEC108-L6-0534-F01",
+   "senseId": "CEEC108-L6-0534-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The hotel employee politely addressed the visitor as madam before explaining how she could obtain a replacement key for her room at the reception desk.",
+   "highlight": {
+    "text": "madam",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "飯店員工禮貌稱訪客為女士，再說明如何在櫃檯取得備用房間鑰匙。",
+   "explanation": "例句中的 madam 是名詞(n.)，意思是「女士(正式稱呼)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0534-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0534-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0534-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0534-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0534",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0534-S001-EX01",
+     "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0535-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0535",
+   "formId": "CEEC108-L6-0535-F01",
+   "senseId": "CEEC108-L6-0535-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Focusing exclusively on minor failures can magnify feelings of disappointment and prevent students from recognizing the genuine progress they have made over several months.",
+   "highlight": {
+    "text": "magnify",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "只關注小失敗可能放大失望感，讓學生無法認識數月來真正取得的進步。",
+   "explanation": "例句中的 magnify 是動詞(vt.)，意思是「誇大」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0535-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0535-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0535-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0535-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0535",
+   "formId": "CEEC108-L6-0535-F01",
+   "senseId": "CEEC108-L6-0535-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The students used a microscope to magnify the surface of a leaf and observe tiny structures that could not be seen with the naked eye.",
+   "highlight": {
+    "text": "magnify",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "學生用顯微鏡放大葉面，觀察肉眼無法看見的微小構造。",
+   "explanation": "例句中的 magnify 是動詞(vt.)，意思是「放大影像」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0535-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0535-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0535-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0535-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0537-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0537",
+   "formId": "CEEC108-L6-0537-F01",
+   "senseId": "CEEC108-L6-0537-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Residents of the small island rely on a regular ferry service to reach the mainland for medical appointments, shopping, and access to educational institutions.",
+   "highlight": {
+    "text": "mainland",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "小島居民依靠定期渡輪前往本土看診、購物及使用教育機構。",
+   "explanation": "例句中的 mainland 是名詞(n.)，意思是「大陸；本土」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0537-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0537-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0537-S001",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0537-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0537",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0537-S001-EX01",
+     "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0538-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0538",
+   "formId": "CEEC108-L6-0538-F01",
+   "senseId": "CEEC108-L6-0538-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The visitors fell silent as they approached the majestic waterfall, whose powerful streams of water descended from a high cliff into the valley below.",
+   "highlight": {
+    "text": "majestic",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "訪客接近雄偉瀑布時安靜下來，強勁水流從高崖落入下方山谷。",
+   "explanation": "例句中的 majestic 是形容詞(adj.)，意思是「雄偉的；莊嚴的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0538-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0538-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0538-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0538-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0538",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0538-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0539-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0539",
+   "formId": "CEEC108-L6-0539-F01",
+   "senseId": "CEEC108-L6-0539-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The documentary captures the majesty of the mountain range through carefully chosen images that reveal its immense scale and the diversity of its natural landscapes.",
+   "highlight": {
+    "text": "majesty",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "紀錄片透過精心選取影像捕捉山脈雄偉，呈現巨大規模及自然景觀多樣性。",
+   "explanation": "例句中的 majesty 是名詞(n.)，意思是「雄偉；威嚴；陛下」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0539-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0539-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0539-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0539-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0539",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0539-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0540-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0540",
+   "formId": "CEEC108-L6-0540-F01",
+   "senseId": "CEEC108-L6-0540-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Before submitting her manuscript to the publisher, the novelist asked several trusted readers to identify confusing passages and suggest ways to strengthen the story.",
+   "highlight": {
+    "text": "manuscript",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "小說家提交手稿給出版社前，請數位可信讀者辨認令人困惑的段落並建議強化故事的方法。",
+   "explanation": "例句中的 manuscript 是名詞(n.)，意思是「手稿」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0540-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0540-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0540-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0540-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0540",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0540-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0541-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0541",
+   "formId": "CEEC108-L6-0541-F01",
+   "senseId": "CEEC108-L6-0541-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "A large maple stood beside the school entrance, attracting students who enjoyed photographing its bright red leaves as the weather became cooler in autumn.",
+   "highlight": {
+    "text": "maple",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "校門旁有棵大楓樹，秋天轉涼時吸引喜歡拍攝鮮紅葉片的學生。",
+   "explanation": "例句中的 maple 是名詞(n.)，意思是「楓樹；楓木」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0541-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0541-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0541-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0541-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0541",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0541-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0542-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0542",
+   "formId": "CEEC108-L6-0542-F01",
+   "senseId": "CEEC108-L6-0542-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "A few careless remarks could mar an otherwise successful presentation, particularly when the audience includes people whose experiences differ significantly from those of the speaker.",
+   "highlight": {
+    "text": "mar",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "少數不慎言論可能破壞原本成功的報告，尤其觀眾包含經歷與講者顯著不同者時。",
+   "explanation": "例句中的 mar 是動詞(vt.)，意思是「損害；破壞」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0542-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0542-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0542-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0542-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0542",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0542-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0543-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0543",
+   "formId": "CEEC108-L6-0543-F01",
+   "senseId": "CEEC108-L6-0543-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The new teaching strategy produced only a marginal improvement in test scores, suggesting that additional support might be necessary to address deeper learning difficulties.",
+   "highlight": {
+    "text": "marginal",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "新教學策略只帶來微小分數改善，顯示可能需要額外支持處理更深層學習困難。",
+   "explanation": "例句中的 marginal 是形容詞(adj.)，意思是「微小的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0543-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0543-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0543-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0543-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0543",
+   "formId": "CEEC108-L6-0543-F01",
+   "senseId": "CEEC108-L6-0543-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The discussion focused on groups that had remained marginal to the political process, despite facing difficulties directly related to the policies under consideration.",
+   "highlight": {
+    "text": "marginal",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "討論聚焦於長期處於政治程序邊緣的群體，儘管面臨與考量中政策直接相關的困難。",
+   "explanation": "例句中的 marginal 是形容詞(adj.)，意思是「邊緣的；不重要的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0543-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0543-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0543-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0543-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0544-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0544",
+   "formId": "CEEC108-L6-0544-F01",
+   "senseId": "CEEC108-L6-0544-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The cultural festival included a martial arts demonstration that highlighted the importance of discipline, self-control, and respect for others rather than physical strength alone.",
+   "highlight": {
+    "text": "martial",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "文化節包含武術示範，強調紀律、自制及尊重他人的重要性，而非僅體力。",
+   "explanation": "例句中的 martial 是形容詞(adj.)，意思是「軍事的；武術的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0544-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0544-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0544-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0544-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0544",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0544-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0545-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0545",
+   "formId": "CEEC108-L6-0545-F01",
+   "senseId": "CEEC108-L6-0545-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The ancient bridge is considered an engineering marvel because it has remained remarkably stable despite centuries of exposure to floods, storms, and changing weather conditions.",
+   "highlight": {
+    "text": "marvel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "古橋被視為工程奇蹟，因數百年面對洪水、風暴及天氣變化仍相當穩固。",
+   "explanation": "例句中的 marvel 是名詞(n.)，意思是「令人驚嘆的人事物」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0545-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0545-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0545-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0545-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0545",
+   "formId": "CEEC108-L6-0545-F01",
+   "senseId": "CEEC108-L6-0545-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Visitors often marvel at the skill of the craftspeople who create remarkably detailed designs using simple tools and techniques passed down through several generations.",
+   "highlight": {
+    "text": "marvel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "訪客常驚嘆工匠使用簡單工具與代代相傳技術創造精細設計的能力。",
+   "explanation": "例句中的 marvel 是動詞(vi.)，意思是「驚嘆」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0545-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0545-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0545-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0545-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0546-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0546",
+   "formId": "CEEC108-L6-0546-F01",
+   "senseId": "CEEC108-L6-0546-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "True mastery of a foreign language requires sustained practice and meaningful communication, rather than relying solely on memorization of vocabulary lists and grammatical rules.",
+   "highlight": {
+    "text": "mastery",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "真正精通外語需要持續練習及有意義溝通，而非僅依靠背誦單字表與文法規則。",
+   "explanation": "例句中的 mastery 是名詞(n.)，意思是「精通；掌握」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0546-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0546-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0546-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0546-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0546",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0546-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0547-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0547",
+   "formId": "CEEC108-L6-0547-F01",
+   "senseId": "CEEC108-L6-0547-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "When disagreements arose among members of the group, a teacher volunteered to mediate and encourage everyone to explore possible solutions through respectful discussion together.",
+   "highlight": {
+    "text": "mediate",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "團體成員出現歧見時，老師主動調解，鼓勵大家透過尊重的討論共同探索解方。",
+   "explanation": "例句中的 mediate 是動詞(vi.)，意思是「調解」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0547-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0547-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0547-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0547-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0547",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0547-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0548-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0548",
+   "formId": "CEEC108-L6-0548-F01",
+   "senseId": "CEEC108-L6-0548-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The exhibition showcases medieval manuscripts that reveal how scholars preserved knowledge and exchanged ideas before printed books became widely available throughout much of Europe.",
+   "highlight": {
+    "text": "medieval",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "展覽展示中世紀手稿，揭示印刷書在歐洲許多地區普及前學者如何保存知識與交流觀念。",
+   "explanation": "例句中的 medieval 是形容詞(adj.)，意思是「中世紀的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0548-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0548-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0548-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0548-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0548",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0548-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0549-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0549",
+   "formId": "CEEC108-L6-0549-F01",
+   "senseId": "CEEC108-L6-0549-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Some students choose to meditate quietly for a few minutes before beginning their daily study sessions, finding that the practice helps them regain focus.",
+   "highlight": {
+    "text": "meditate",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "有些學生選擇每天開始讀書前安靜冥想幾分鐘，發現這個習慣幫助他們重新專注。",
+   "explanation": "例句中的 meditate 是動詞(vi.)，意思是「冥想；深思」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0549-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0549-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0549-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0549-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0549",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0549-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0550-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0550",
+   "formId": "CEEC108-L6-0550-F01",
+   "senseId": "CEEC108-L6-0550-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The workshop introduced several forms of meditation and encouraged participants to explore which practices helped them become more aware of their thoughts and emotions.",
+   "highlight": {
+    "text": "meditation",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "工作坊介紹數種冥想方式，鼓勵參與者探索何種練習幫助更覺察思想與情緒。",
+   "explanation": "例句中的 meditation 是名詞(n.)，意思是「冥想；沉思」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0550-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0550-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0550-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0550-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0550",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0550-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0552-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0552",
+   "formId": "CEEC108-L6-0552-F01",
+   "senseId": "CEEC108-L6-0552-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Developing a positive mentality can help students view mistakes as valuable opportunities to improve instead of interpreting every unsuccessful attempt as evidence of personal inadequacy.",
+   "highlight": {
+    "text": "mentality",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "培養成長心態能幫助學生把錯誤視為改善機會，而非將每次失敗解讀為個人不足。",
+   "explanation": "例句中的 mentality 是名詞(n.)，意思是「心態；思維模式」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0552-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0552-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0552-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0552-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0552",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0552-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0553-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0553",
+   "formId": "CEEC108-L6-0553-F01",
+   "senseId": "CEEC108-L6-0553-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The shop sells merchandise created by local artists, providing visitors with an opportunity to purchase unique products while supporting the livelihoods of the creative community.",
+   "highlight": {
+    "text": "merchandise",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "商店販售當地藝術家商品，讓訪客購買獨特產品同時支持創意社群生計。",
+   "explanation": "例句中的 merchandise 是名詞(n.)，意思是「商品」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0553-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0553-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0553-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0553-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0553",
+   "formId": "CEEC108-L6-0553-F01",
+   "senseId": "CEEC108-L6-0553-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Local artists learned how to merchandise their work effectively without sacrificing the cultural values and personal stories that made their creations unique and meaningful.",
+   "highlight": {
+    "text": "merchandise",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "當地藝術家學習如何有效推銷作品，而不犧牲使創作獨特且有意義的文化價值與個人故事。",
+   "explanation": "例句中的 merchandise 是動詞(vt.)，意思是「推銷；商品化」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0553-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0553-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0553-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0553-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0554-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0554",
+   "formId": "CEEC108-L6-0554-F01",
+   "senseId": "CEEC108-L6-0554-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "In the children's story, a curious mermaid explores the human world and gradually discovers that understanding unfamiliar cultures requires patience, openness, and genuine empathy.",
+   "highlight": {
+    "text": "mermaid",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "兒童故事中，好奇美人魚探索人類世界，逐漸發現理解陌生文化需要耐心、開放及真誠同理心。",
+   "explanation": "例句中的 mermaid 是名詞(n.)，意思是「美人魚」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0554-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0554-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0554-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0554-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0554",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0554-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0556-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0556",
+   "formId": "CEEC108-L6-0556-F01",
+   "senseId": "CEEC108-L6-0556-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The engineers designed a robot that could mimic the movements of certain insects, hoping to develop technology capable of exploring areas inaccessible to humans.",
+   "highlight": {
+    "text": "mimic",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "工程師設計能模仿某些昆蟲動作的機器人，希望發展可探索人類難以進入區域的技術。",
+   "explanation": "例句中的 mimic 是動詞(vt.)，意思是「模仿」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0556-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0556-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0556-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0556-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0556",
+   "formId": "CEEC108-L6-0556-F01",
+   "senseId": "CEEC108-L6-0556-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "As a talented mimic, the young performer entertained her classmates by recreating familiar voices while ensuring that nobody felt insulted or embarrassed by her impressions.",
+   "highlight": {
+    "text": "mimic",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "年輕表演者善於模仿，以重現熟悉聲音娛樂同學，同時確保無人因其模仿感到受辱或尷尬。",
+   "explanation": "例句中的 mimic 是名詞(n.)，意思是「善於模仿的人」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0556-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0556-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0556-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0556-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0557-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0557",
+   "formId": "CEEC108-L6-0557-F01",
+   "senseId": "CEEC108-L6-0557-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The exchange program encouraged students to mingle with visitors from different countries instead of spending all their time with classmates they already knew well.",
+   "highlight": {
+    "text": "mingle",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "交流計畫鼓勵學生與不同國家訪客交往，而非將所有時間花在熟悉同學身上。",
+   "explanation": "例句中的 mingle 是動詞(vi.)，意思是「交往；混合」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0557-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0557-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0557-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0557-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0557",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0557-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0558-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0558",
+   "formId": "CEEC108-L6-0558-F01",
+   "senseId": "CEEC108-L6-0558-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The child's seemingly miraculous recovery surprised many people, although the medical team attributed her improvement to timely treatment and carefully coordinated care over several weeks.",
+   "highlight": {
+    "text": "miraculous",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "孩子看似奇蹟般的康復讓許多人驚訝，醫療團隊則將改善歸因於數週及時治療與密切協調照護。",
+   "explanation": "例句中的 miraculous 是形容詞(adj.)，意思是「奇蹟般的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0558-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0558-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0558-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0558-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0558",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0558-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0559-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0559",
+   "formId": "CEEC108-L6-0559-F01",
+   "senseId": "CEEC108-L6-0559-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The organizers placed miscellaneous supplies in a separate container so that volunteers could easily locate items that did not belong to the main equipment categories.",
+   "highlight": {
+    "text": "miscellaneous",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "主辦方將雜項用品放入單獨容器，讓志工容易找到不屬於主要設備類別的物品。",
+   "explanation": "例句中的 miscellaneous 是形容詞(adj.)，意思是「各式各樣的；雜項的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0559-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0559-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0559-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0559-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0559",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0559-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0560-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0560",
+   "formId": "CEEC108-L6-0560-F01",
+   "senseId": "CEEC108-L6-0560-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The mischievous children tried to surprise their teacher with a harmless joke, but their excited laughter revealed the plan before she entered the classroom.",
+   "highlight": {
+    "text": "mischievous",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "淘氣孩子企圖以無害玩笑讓老師驚喜，但興奮笑聲在老師進教室前揭露計畫。",
+   "explanation": "例句中的 mischievous 是形容詞(adj.)，意思是「淘氣的；惡作劇的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0560-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0560-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0560-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0560-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0560",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0560-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0561-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0561",
+   "formId": "CEEC108-L6-0561-F01",
+   "senseId": "CEEC108-L6-0561-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The novel portrays a wealthy man's mistress as a complex character whose decisions reflect the limited opportunities available to women in that historical period.",
+   "highlight": {
+    "text": "mistress",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "小說將富人情婦描繪為複雜角色，其決定反映該歷史時期女性能取得的有限機會。",
+   "explanation": "例句中的 mistress 是名詞(n.)，意思是「情婦；女主人(舊用法)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0561-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0561-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0561-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0561-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0561",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0561-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0562-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0562",
+   "formId": "CEEC108-L6-0562-F01",
+   "senseId": "CEEC108-L6-0562-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The community managed to mobilize hundreds of volunteers within a few days, coordinating efforts to deliver food and essential supplies to families affected by flooding.",
+   "highlight": {
+    "text": "mobilize",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "社區數日內成功動員數百志工，協調努力為受洪災家庭送食物及必需用品。",
+   "explanation": "例句中的 mobilize 是動詞(vt.)，意思是「動員；調動」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0562-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0562-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0562-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0562-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0562",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0562-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0563-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0563",
+   "formId": "CEEC108-L6-0563-F01",
+   "senseId": "CEEC108-L6-0563-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The modernization of the railway system has improved travel efficiency while creating new challenges for communities that wish to preserve the character of historic stations.",
+   "highlight": {
+    "text": "modernization",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "鐵路系統現代化提升交通效率，同時為希望保存歷史車站特色的社區帶來新挑戰。",
+   "explanation": "例句中的 modernization 是名詞(n.)，意思是「現代化」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0563-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0563-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0563-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0563-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0563",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0563-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0564-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0564",
+   "formId": "CEEC108-L6-0564-F01",
+   "senseId": "CEEC108-L6-0564-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The school plans to modernize its library by introducing digital resources while maintaining traditional reading spaces where students can enjoy printed books without distractions.",
+   "highlight": {
+    "text": "modernize",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "學校計畫導入數位資源使圖書館現代化，同時保留可無干擾享受紙本書的傳統閱讀空間。",
+   "explanation": "例句中的 modernize 是動詞(vt.)，意思是「使現代化」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0564-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0564-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0564-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0564-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0564",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0564-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0565-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0565",
+   "formId": "CEEC108-L6-0565-F01",
+   "senseId": "CEEC108-L6-0565-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The project began to gain momentum when several community organizations offered their support and more residents recognized the potential benefits of participating in the initiative.",
+   "highlight": {
+    "text": "momentum",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "數個社區組織提供支持且更多居民認識參與倡議的潛在好處時，專案開始形成勢頭。",
+   "explanation": "例句中的 momentum 是名詞(n.)，意思是「動量；動能；勢頭」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0565-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0565-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0565-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0565-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0565",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0565-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0566-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0566",
+   "formId": "CEEC108-L6-0566-F01",
+   "senseId": "CEEC108-L6-0566-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The exhibition explores how the responsibilities of a monarch have changed over time as political institutions developed and citizens gained greater influence over public decisions.",
+   "highlight": {
+    "text": "monarch",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "展覽探討政治制度發展及公民公共決策影響力增加時，君主責任如何隨時間改變。",
+   "explanation": "例句中的 monarch 是名詞(n.)，意思是「君主」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0566-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0566-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0566-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0566-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0566",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0566-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0567-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0567",
+   "formId": "CEEC108-L6-0567-F01",
+   "senseId": "CEEC108-L6-0567-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Although the monetary value of the award was relatively small, receiving recognition from experienced professionals meant a great deal to the young artist personally.",
+   "highlight": {
+    "text": "monetary",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "儘管獎項金錢價值相對小，獲得資深專業人士肯定對年輕藝術家個人意義重大。",
+   "explanation": "例句中的 monetary 是形容詞(adj.)，意思是「貨幣的；金錢的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0567-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0567-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0567-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0567-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0567",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0567-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0568-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0568",
+   "formId": "CEEC108-L6-0568-F01",
+   "senseId": "CEEC108-L6-0568-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "To break the monotony of studying in the same environment every day, the students occasionally met at different locations to discuss their ideas and questions.",
+   "highlight": {
+    "text": "monotony",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "為打破每天在同一環境讀書的單調，學生偶爾在不同地點會面討論想法及問題。",
+   "explanation": "例句中的 monotony 是名詞(n.)，意思是「單調」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0568-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0568-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0568-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0568-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0568",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0568-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0569-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0569",
+   "formId": "CEEC108-L6-0569-F01",
+   "senseId": "CEEC108-L6-0569-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The residents opposed the construction of a monstrous concrete structure that would block their view of the mountains and alter the appearance of the neighborhood.",
+   "highlight": {
+    "text": "monstrous",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "居民反對興建巨大水泥建物，因會阻擋山景並改變鄰里外觀。",
+   "explanation": "例句中的 monstrous 是形容詞(adj.)，意思是「巨大的；駭人的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0569-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0569-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0569-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0569-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0569",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0569-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0570-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0570",
+   "formId": "CEEC108-L6-0570-F01",
+   "senseId": "CEEC108-L6-0570-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "When her normally cheerful brother became moody during the examination period, she listened patiently instead of assuming that his behavior reflected a lack of concern.",
+   "highlight": {
+    "text": "moody",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "平常開朗的弟弟考試期間變得情緒多變時，她耐心聆聽，而不假設其行為代表漠不關心。",
+   "explanation": "例句中的 moody 是形容詞(adj.)，意思是「情緒多變的；陰鬱的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0570-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0570-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0570-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0570-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0570",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0570-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0571-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0571",
+   "formId": "CEEC108-L6-0571-F01",
+   "senseId": "CEEC108-L6-0571-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The coach organized regular team discussions to boost morale after several disappointing results, encouraging athletes to recognize their progress and support each other more actively.",
+   "highlight": {
+    "text": "morale",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "數次結果令人失望後，教練安排定期團隊討論提升士氣，鼓勵選手認識進步並更積極互相支持。",
+   "explanation": "例句中的 morale 是名詞(n.)，意思是「士氣」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0571-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0571-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0571-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0571-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0571",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0571-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0573-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0573",
+   "formId": "CEEC108-L6-0573-F01",
+   "senseId": "CEEC108-L6-0573-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The documentary examines how social expectations surrounding motherhood influence women's career decisions, family relationships, and opportunities to pursue personal interests at different stages of life.",
+   "highlight": {
+    "text": "motherhood",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "紀錄片檢視母職相關社會期待如何影響女性在不同人生階段的職涯決定、家庭關係及追求個人興趣機會。",
+   "explanation": "例句中的 motherhood 是名詞(n.)，意思是「母親身分；母職」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0573-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0573-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0573-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0573-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0573",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0573-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0574-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0574",
+   "formId": "CEEC108-L6-0574-F01",
+   "senseId": "CEEC108-L6-0574-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The club adopted a simple motto that reminded members to value cooperation, respect different perspectives, and remain committed to learning from every challenge they encountered.",
+   "highlight": {
+    "text": "motto",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "社團採用簡單格言，提醒成員重視合作、尊重不同觀點並堅持從遇到的每個挑戰學習。",
+   "explanation": "例句中的 motto 是名詞(n.)，意思是「座右銘；格言」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0574-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0574-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0574-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0574-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0574",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0574-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0575-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0575",
+   "formId": "CEEC108-L6-0575-F01",
+   "senseId": "CEEC108-L6-0575-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The children climbed a small mound near the playground to watch the sunset, enjoying a peaceful moment away from the noise of the busy streets.",
+   "highlight": {
+    "text": "mound",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "孩子爬上遊樂場旁小土堆看夕陽，享受遠離繁忙街道噪音的寧靜時刻。",
+   "explanation": "例句中的 mound 是名詞(n.)，意思是「土堆；一堆」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0575-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0575-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0575-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0575-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0575",
+   "formId": "CEEC108-L6-0575-F01",
+   "senseId": "CEEC108-L6-0575-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The gardener decided to mound soil around the young plants to protect their roots and help them retain moisture during the unusually dry summer.",
+   "highlight": {
+    "text": "mound",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "園丁決定在幼株周圍堆土，保護根部並幫助異常乾燥夏季保留水分。",
+   "explanation": "例句中的 mound 是動詞(vt.)，意思是「堆成堆」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0575-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0575-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0575-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0575-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0576-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0576",
+   "formId": "CEEC108-L6-0576-F01",
+   "senseId": "CEEC108-L6-0576-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "People gathered in the town square to mourn the loss of a beloved community leader who had devoted many years to helping disadvantaged families.",
+   "highlight": {
+    "text": "mourn",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "人們聚集城鎮廣場哀悼深受愛戴的社區領袖，對方多年致力幫助弱勢家庭。",
+   "explanation": "例句中的 mourn 是動詞(vt.)，意思是「哀悼」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0576-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0576-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0576-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0576-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0576",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0576-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0577-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0577",
+   "formId": "CEEC108-L6-0577-F01",
+   "senseId": "CEEC108-L6-0577-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The musician played a mournful melody during the memorial ceremony, allowing those present to reflect quietly on the memories they shared with their departed friend.",
+   "highlight": {
+    "text": "mournful",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "音樂家於追思儀式演奏悲傷旋律，讓在場者安靜回想與已故朋友共享的記憶。",
+   "explanation": "例句中的 mournful 是形容詞(adj.)，意思是「悲傷的；哀悼的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0577-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0577-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0577-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0577-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0577",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0577-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0578-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0578",
+   "formId": "CEEC108-L6-0578-F01",
+   "senseId": "CEEC108-L6-0578-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The volunteers agreed to mow the grass in the community garden before the weekend festival so that visitors could enjoy a clean and welcoming space.",
+   "highlight": {
+    "text": "mow",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "志工同意在週末節慶前修剪社區花園草地，讓訪客享受乾淨親切的空間。",
+   "explanation": "例句中的 mow 是動詞(vt.)，意思是「割草」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0578-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0578-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0578-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0578-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0578",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0578-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0579-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0579",
+   "formId": "CEEC108-L6-0579-F01",
+   "senseId": "CEEC108-L6-0579-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "For many years, the natural landscape served as the artist's muse, inspiring paintings that reflected her changing emotions and deep appreciation of the surrounding environment.",
+   "highlight": {
+    "text": "muse",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "多年來自然景觀是藝術家靈感來源，啟發反映情緒變化與深刻欣賞環境的畫作。",
+   "explanation": "例句中的 muse 是名詞(n.)，意思是「靈感來源；繆思」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0579-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0579-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0579-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0579-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0579",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0579-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0580-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0580",
+   "formId": "CEEC108-L6-0580-F01",
+   "senseId": "CEEC108-L6-0580-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The actor grew a thick mustache to resemble the historical figure he was portraying in a film about the political changes of the previous century.",
+   "highlight": {
+    "text": "mustache",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "演員蓄濃密上唇鬍鬚，使自己更像描寫上世紀政治變遷電影中的歷史人物。",
+   "explanation": "例句中的 mustache 是名詞(n.)，意思是「上唇鬍鬚」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0580-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0580-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0580-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0580-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0580",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0580-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0581-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0581",
+   "formId": "CEEC108-L6-0581-F01",
+   "senseId": "CEEC108-L6-0581-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Participants should mute their microphones during the online conference whenever they are not speaking, so that background noise does not interfere with the discussion.",
+   "highlight": {
+    "text": "mute",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "線上會議參與者不發言時應將麥克風靜音，以免背景噪音干擾討論。",
+   "explanation": "例句中的 mute 是動詞(vt.)，意思是「使靜音；減弱」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0581-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0581-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0581-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0581-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0581",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0581-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0582-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0582",
+   "formId": "CEEC108-L6-0582-F01",
+   "senseId": "CEEC108-L6-0582-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Rather than nag about unfinished assignments every evening, the parents helped their child establish a realistic schedule that encouraged independent responsibility for daily schoolwork.",
+   "highlight": {
+    "text": "nag",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "父母不每天晚上嘮叨未完成作業，而幫孩子建立務實時程，鼓勵對每日課業負起獨立責任。",
+   "explanation": "例句中的 nag 是動詞(vi.)，意思是「嘮叨；不斷催促」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0582-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0582-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0582-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0582-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0582",
+   "formId": "CEEC108-L6-0582-F01",
+   "senseId": "CEEC108-L6-0582-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "He worried that his repeated reminders would make him seem like a nag, so he decided to discuss the problem calmly with his roommates.",
+   "highlight": {
+    "text": "nag",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "他擔心反覆提醒會讓自己像愛嘮叨的人，因此決定冷靜與室友討論問題。",
+   "explanation": "例句中的 nag 是名詞(n.)，意思是「愛嘮叨的人」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0582-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0582-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0582-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0582-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0583-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0583",
+   "formId": "CEEC108-L6-0583-F01",
+   "senseId": "CEEC108-L6-0583-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The students took turns to narrate the documentary they had produced, using clear descriptions and carefully selected details to help viewers understand the historical events.",
+   "highlight": {
+    "text": "narrate",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "學生輪流為自製紀錄片配旁白，以清楚描述及精選細節幫觀眾理解歷史事件。",
+   "explanation": "例句中的 narrate 是動詞(vt.)，意思是「敘述；為……配旁白」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0583-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0583-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0583-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0583-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0583",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0583-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0584-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0584",
+   "formId": "CEEC108-L6-0584-F01",
+   "senseId": "CEEC108-L6-0584-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The narrator gradually reveals information about the characters, encouraging readers to reconsider their initial impressions as they discover new details throughout the unfolding story.",
+   "highlight": {
+    "text": "narrator",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "敘述者逐漸揭露角色資訊，鼓勵讀者隨故事發展發現新細節時重新考慮最初印象。",
+   "explanation": "例句中的 narrator 是名詞(n.)，意思是「敘述者；旁白者」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0584-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0584-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0584-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0584-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0584",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0584-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0585-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0585",
+   "formId": "CEEC108-L6-0585-F01",
+   "senseId": "CEEC108-L6-0585-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The history lesson examined how nationalism influenced political movements in different regions and how its consequences varied according to the social conditions of each society.",
+   "highlight": {
+    "text": "nationalism",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "歷史課檢視民族主義如何影響不同地區政治運動，以及後果如何依各社會條件而異。",
+   "explanation": "例句中的 nationalism 是名詞(n.)，意思是「民族主義；國族主義」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0585-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0585-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0585-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0585-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0585",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0585-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0586-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0586",
+   "formId": "CEEC108-L6-0586-F01",
+   "senseId": "CEEC108-L6-0586-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "New students often need guidance to navigate unfamiliar school routines, especially when they are adjusting to different expectations and attempting to build new friendships.",
+   "highlight": {
+    "text": "navigate",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "新生常需要指引來應對陌生學校日常，尤其在適應不同期待並試圖建立新友誼時。",
+   "explanation": "例句中的 navigate 是動詞(vt.)，意思是「導航；設法應對」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0586-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0586-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0586-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0586-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0586",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0586-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0587-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0587",
+   "formId": "CEEC108-L6-0587-F01",
+   "senseId": "CEEC108-L6-0587-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The museum's exhibition explains how sailors developed methods of navigation using observations of the stars long before modern electronic instruments became available for ocean travel.",
+   "highlight": {
+    "text": "navigation",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "博物館展覽說明現代電子儀器可供航海使用前，水手如何利用觀察星星發展導航方法。",
+   "explanation": "例句中的 navigation 是名詞(n.)，意思是「導航；航行」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0587-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0587-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0587-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0587-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0587",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0587-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0588-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0588",
+   "formId": "CEEC108-L6-0588-F01",
+   "senseId": "CEEC108-L6-0588-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The teacher arranged for a nearsighted student to sit closer to the whiteboard until she could obtain suitable glasses and read the written instructions clearly.",
+   "highlight": {
+    "text": "nearsighted",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "老師安排近視學生坐近白板，直到她取得適合眼鏡並清楚讀到書面指示。",
+   "explanation": "例句中的 nearsighted 是形容詞(adj.)，意思是「近視的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0588-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0588-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0588-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0588-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0588",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0588-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0589-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0589",
+   "formId": "CEEC108-L6-0589-F01",
+   "senseId": "CEEC108-L6-0589-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The students examined a nickel during their science lesson to learn how different metals are used to produce coins that can withstand frequent handling.",
+   "highlight": {
+    "text": "nickel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "學生在科學課檢視一枚五分錢硬幣，了解不同金屬如何用於製作能承受頻繁接觸的硬幣。",
+   "explanation": "例句中的 nickel 是名詞(n.)，意思是「五分錢硬幣(美加)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0589-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0589-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0589-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0589-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0589",
+   "formId": "CEEC108-L6-0589-F01",
+   "senseId": "CEEC108-L6-0589-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The workshop uses specialized equipment to nickel certain metal components, giving their surfaces a protective coating that can help resist corrosion under normal conditions.",
+   "highlight": {
+    "text": "nickel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "工場用專業設備為某些金屬零件鍍鎳，使表面有在一般條件下抗腐蝕的保護層。",
+   "explanation": "例句中的 nickel 是動詞(vt.)，意思是「鍍鎳(少見)」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0589-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0589-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0589-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0589-S003-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0589",
+   "formId": "CEEC108-L6-0589-F01",
+   "senseId": "CEEC108-L6-0589-S003",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The laboratory tested the metal samples for nickel because its presence could influence the durability and corrosion resistance of the products made from them.",
+   "highlight": {
+    "text": "nickel",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "實驗室檢測金屬樣本是否含鎳，因鎳可能影響製成產品的耐用性與耐蝕性。",
+   "explanation": "例句中的 nickel 是名詞(n.)，意思是「鎳(金屬)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0589-S003-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0589-S003-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0589-S003",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0589-S003-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0590-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0590",
+   "formId": "CEEC108-L6-0590-F01",
+   "senseId": "CEEC108-L6-0590-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The doctor carefully examined each nostril to determine whether the child's difficulty breathing was related to swelling or another problem requiring further medical attention.",
+   "highlight": {
+    "text": "nostril",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "醫師仔細檢查每個鼻孔，判定孩子呼吸困難是否與腫脹或需進一步醫療處理的其他問題有關。",
+   "explanation": "例句中的 nostril 是名詞(n.)，意思是「鼻孔」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0590-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0590-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0590-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0590-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0590",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0590-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0592-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0592",
+   "formId": "CEEC108-L6-0592-F01",
+   "senseId": "CEEC108-L6-0592-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The road is notorious for severe traffic congestion during the holiday season, prompting local authorities to introduce measures that encourage visitors to use public transportation.",
+   "highlight": {
+    "text": "notorious",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "該道路因假期嚴重壅塞惡名昭彰，促使地方機關採取措施鼓勵訪客使用大眾運輸。",
+   "explanation": "例句中的 notorious 是形容詞(adj.)，意思是「惡名昭彰的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0592-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0592-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0592-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0592-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0592",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0592-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0593-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0593",
+   "formId": "CEEC108-L6-0593-F01",
+   "senseId": "CEEC108-L6-0593-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Supportive relationships can nourish a child's confidence and curiosity, creating conditions in which learning feels meaningful and mistakes become opportunities for growth rather than embarrassment.",
+   "highlight": {
+    "text": "nourish",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "支持性關係可滋養孩子自信與好奇心，創造讓學習有意義且錯誤成為成長機會而非尷尬的條件。",
+   "explanation": "例句中的 nourish 是動詞(vt.)，意思是「滋養；培養」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0593-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0593-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0593-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0593-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0593",
+   "formId": "CEEC108-L6-0593-F02",
+   "senseId": "CEEC108-L6-0593-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Young plants require adequate nourishment to develop strong roots, which allow them to survive periods when rainfall is limited and growing conditions become less favorable.",
+   "highlight": {
+    "text": "nourishment",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "幼株需足夠養分發展強健根系，才能在降雨有限且生長條件變差的期間生存。",
+   "explanation": "例句中的 nourishment 是名詞(n.)，意思是「營養；滋養」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0593-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0593-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0593-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593-F02",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0593-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0594-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0594",
+   "formId": "CEEC108-L6-0594-F01",
+   "senseId": "CEEC108-L6-0594-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Even a complete novice can learn the basic techniques of photography with clear guidance, consistent practice, and a willingness to experiment with different settings.",
+   "highlight": {
+    "text": "novice",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "即使完全新手也能在清楚指引、持續練習及願嘗試不同設定下學會攝影基本技巧。",
+   "explanation": "例句中的 novice 是名詞(n.)，意思是「新手；初學者」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0594-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0594-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0594-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0594-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0594",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0594-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0595-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0595",
+   "formId": "CEEC108-L6-0595-F01",
+   "senseId": "CEEC108-L6-0595-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "During the biology lesson, students examined diagrams of a cell to understand how its nucleus contains genetic material that helps regulate various cellular activities.",
+   "highlight": {
+    "text": "nucleus",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "生物課上學生檢視細胞圖，理解細胞核如何含有幫助調節不同細胞活動的遺傳物質。",
+   "explanation": "例句中的 nucleus 是名詞(n.)，意思是「細胞核；原子核」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0595-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0595-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0595-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0595-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0595",
+   "formId": "CEEC108-L6-0595-F01",
+   "senseId": "CEEC108-L6-0595-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "A small group of dedicated volunteers formed the nucleus of the organization, which later expanded to provide educational services throughout the entire region.",
+   "highlight": {
+    "text": "nucleus",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "一小群投入的志工形成組織核心，組織後來擴張至全區提供教育服務。",
+   "explanation": "例句中的 nucleus 是名詞(n.)，意思是「核心；核心群體」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0595-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0595-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0595-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0595-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0597-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0597",
+   "formId": "CEEC108-L6-0597-F01",
+   "senseId": "CEEC108-L6-0597-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Teachers can nurture students' creativity by providing a supportive environment in which unconventional ideas are welcomed and learners are encouraged to explore alternative solutions independently.",
+   "highlight": {
+    "text": "nurture",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "教師可透過提供歡迎非傳統想法、鼓勵學習者獨立探索替代解方的支持環境來培養創造力。",
+   "explanation": "例句中的 nurture 是動詞(vt.)，意思是「培養；養育」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0597-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0597-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0597-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0597-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0597",
+   "formId": "CEEC108-L6-0597-F01",
+   "senseId": "CEEC108-L6-0597-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The discussion about nature and nurture encouraged students to examine how biological factors and environmental influences can interact to shape a person's development over time.",
+   "highlight": {
+    "text": "nurture",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "關於先天與後天培養的討論鼓勵學生檢視生理因素及環境影響如何共同塑造人的長期發展。",
+   "explanation": "例句中的 nurture 是名詞(n.)，意思是「養育；後天培養」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0597-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0597-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0597-S002",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0597-S002-EX01",
+     "revision": 0,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0598-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0598",
+   "formId": "CEEC108-L6-0598-F01",
+   "senseId": "CEEC108-L6-0598-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The small public garden has become an oasis of calm for residents who seek a brief escape from the noise and pressure of urban life.",
+   "highlight": {
+    "text": "oasis",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "小公園已成為居民暫時逃離都市生活噪音及壓力的寧靜綠洲。",
+   "explanation": "例句中的 oasis 是名詞(n.)，意思是「綠洲；安寧之地」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0598-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0598-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0598-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0598-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0598",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0598-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0599-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0599",
+   "formId": "CEEC108-L6-0599-F01",
+   "senseId": "CEEC108-L6-0599-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Before taking office, the appointed official took an oath promising to fulfill her responsibilities honestly and serve the public to the best of her ability.",
+   "highlight": {
+    "text": "oath",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "新任官員就職前宣誓承諾誠實履責並盡力服務公眾。",
+   "explanation": "例句中的 oath 是名詞(n.)，意思是「誓言」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0599-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0599-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0599-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0599-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0599",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0599-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0600-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0600",
+   "formId": "CEEC108-L6-0600-F01",
+   "senseId": "CEEC108-L6-0600-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The family often prepares oatmeal for breakfast with fresh fruit and nuts because it is a convenient meal that can be adapted to different tastes.",
+   "highlight": {
+    "text": "oatmeal",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "家人常以燕麥粥搭配新鮮水果及堅果做早餐，因方便且可依不同口味調整。",
+   "explanation": "例句中的 oatmeal 是名詞(n.)，意思是「燕麥片；燕麥粥」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0600-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0600-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0600-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0600-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0600",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0600-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0601-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0601",
+   "formId": "CEEC108-L6-0601-F01",
+   "senseId": "CEEC108-L6-0601-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The new regulations oblige companies to provide accurate information about their products so that consumers can make informed decisions before spending their hard-earned money.",
+   "highlight": {
+    "text": "oblige",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "新規定要求公司提供產品準確資訊，讓消費者花辛苦賺來的錢前做明智決定。",
+   "explanation": "例句中的 oblige 是動詞(vt.)，意思是「迫使；使有義務」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0601-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0601-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0601-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0601-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0601",
+   "formId": "CEEC108-L6-0601-F01",
+   "senseId": "CEEC108-L6-0601-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "When the visitors asked whether they could see the historic garden after closing time, the caretaker was happy to oblige and unlock the gate.",
+   "highlight": {
+    "text": "oblige",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "訪客詢問閉園後是否能參觀歷史花園時，管理員樂意幫忙並開門。",
+   "explanation": "例句中的 oblige 是動詞(vi.)，意思是「幫忙；滿足請求」。",
+   "partOfSpeech": "vi.",
+   "exampleId": "CEEC108-L6-0601-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0601-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0601-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0601-S002-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0602-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0602",
+   "formId": "CEEC108-L6-0602-F01",
+   "senseId": "CEEC108-L6-0602-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Some students become so obsessed with minor details that they struggle to complete the entire assignment before the deadline set by their teacher.",
+   "highlight": {
+    "text": "obsessed",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "有些學生過度執著於細節，以致難以在老師設定的期限前完成整份作業。",
+   "explanation": "例句中的 obsessed 是動詞(vt.)，意思是「使著迷；使困擾」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0602-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0602-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0602-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0602-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0602",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0602-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0603-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0603",
+   "formId": "CEEC108-L6-0603-F01",
+   "senseId": "CEEC108-L6-0603-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "His obstinate refusal to consider alternative suggestions prevented the group from reaching an agreement, even though several proposals could have addressed everyone's concerns effectively.",
+   "highlight": {
+    "text": "obstinate",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "B",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "他固執拒絕考慮其他建議，阻礙團體達成共識，儘管數項提案能有效處理所有人的顧慮。",
+   "explanation": "例句中的 obstinate 是形容詞(adj.)，意思是「固執的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0603-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0603-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0603-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0603-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0603",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0603-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0604-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0604",
+   "formId": "CEEC108-L6-0604-F01",
+   "senseId": "CEEC108-L6-0604-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The sudden occurrence of power failures in the region prompted engineers to investigate whether aging equipment or unusually high demand was responsible for the interruptions.",
+   "highlight": {
+    "text": "occurrence",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "該區突然發生停電，促使工程師調查是老舊設備或異常高需求造成中斷。",
+   "explanation": "例句中的 occurrence 是名詞(n.)，意思是「發生；事件」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0604-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0604-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0604-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0604-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0604",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0604-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0605-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0605",
+   "formId": "CEEC108-L6-0605-F01",
+   "senseId": "CEEC108-L6-0605-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Marine researchers observed an octopus changing its color and texture to blend with the surrounding rocks, demonstrating an adaptation that helps protect it from predators.",
+   "highlight": {
+    "text": "octopus",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "海洋研究員觀察章魚改變顏色與質地融入岩石，展現幫助防範掠食者的非凡適應能力。",
+   "explanation": "例句中的 octopus 是名詞(n.)，意思是「章魚」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0605-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0605-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0605-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0605-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0605",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0605-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0606-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0606",
+   "formId": "CEEC108-L6-0606-F01",
+   "senseId": "CEEC108-L6-0606-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "A strange odor coming from the kitchen alerted the staff to a problem with the equipment, prompting them to investigate before serving any more food.",
+   "highlight": {
+    "text": "odor",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "廚房奇怪氣味提醒員工設備有問題，促使他們在繼續出餐前調查。",
+   "explanation": "例句中的 odor 是名詞(n.)，意思是「氣味(常指臭味)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0606-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0606-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0606-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0606-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0606",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0606-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0607-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0607",
+   "formId": "CEEC108-L6-0607-F01",
+   "senseId": "CEEC108-L6-0607-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The development of offshore wind farms could increase renewable energy production, but careful planning is necessary to minimize impacts on marine ecosystems and fishing communities.",
+   "highlight": {
+    "text": "offshore",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "發展離岸風場可增加再生能源產量，但需審慎規畫以降低對海洋生態及漁業社群的潛在影響。",
+   "explanation": "例句中的 offshore 是形容詞(adj.)，意思是「離岸的；境外的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0607-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0607-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0607-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0607-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0607",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0607-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0608-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0608",
+   "formId": "CEEC108-L6-0608-F01",
+   "senseId": "CEEC108-L6-0608-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Many species have developed complex strategies to protect their offspring during the early stages of life, when young animals are especially vulnerable to environmental threats.",
+   "highlight": {
+    "text": "offspring",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "B",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "許多物種發展複雜策略保護生命早期的後代，因幼小動物特別易受環境威脅。",
+   "explanation": "例句中的 offspring 是名詞(n.)，意思是「後代；子女」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0608-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0608-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0608-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0608-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0608",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0608-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0609-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0609",
+   "formId": "CEEC108-L6-0609-F01",
+   "senseId": "CEEC108-L6-0609-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The new safety procedures will become operative next month, giving staff enough time to familiarize themselves with the changes and receive any necessary additional training.",
+   "highlight": {
+    "text": "operative",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "形容詞(adj.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "形容詞(adj.)"
+   ],
+   "translation": "新安全程序下月生效，讓職員有時間熟悉改變並接受必要的額外訓練。",
+   "explanation": "例句中的 operative 是形容詞(adj.)，意思是「有效的；運作中的」。",
+   "partOfSpeech": "adj.",
+   "exampleId": "CEEC108-L6-0609-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0609-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0609-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0609-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0609",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0609-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0610-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0610",
+   "formId": "CEEC108-L6-0610-F01",
+   "senseId": "CEEC108-L6-0610-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The novel explores how social institutions can oppress vulnerable groups when laws and practices prevent individuals from accessing basic opportunities available to others in society.",
+   "highlight": {
+    "text": "oppress",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "動詞(v.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "小說探討法律與慣例阻礙個人取得社會他人擁有的基本機會時，社會制度如何壓迫弱勢群體。",
+   "explanation": "例句中的 oppress 是動詞(vt.)，意思是「壓迫」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0610-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0610-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0610-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0610-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0610",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0610-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0611-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0611",
+   "formId": "CEEC108-L6-0611-F01",
+   "senseId": "CEEC108-L6-0611-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The documentary presents personal accounts of people who experienced oppression and highlights the courage required to challenge unfair systems and demand equality under the law.",
+   "highlight": {
+    "text": "oppression",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "紀錄片呈現經歷壓迫者的個人敘述，強調挑戰不公平制度並要求法律平等對待所需勇氣。",
+   "explanation": "例句中的 oppression 是名詞(n.)，意思是「壓迫」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0611-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0611-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0611-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0611-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0611",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0611-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0612-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0612",
+   "formId": "CEEC108-L6-0612-F01",
+   "senseId": "CEEC108-L6-0612-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "Getting lost in an unfamiliar mountain area became a frightening ordeal for the hikers, who were eventually rescued after spending an uncomfortable night outdoors.",
+   "highlight": {
+    "text": "ordeal",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "C",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "D",
+     "text": "名詞(n.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "D",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "在陌生山區迷路成為健行者可怕考驗，戶外度過不舒適一晚後終於獲救。",
+   "explanation": "例句中的 ordeal 是名詞(n.)，意思是「嚴峻考驗；痛苦經歷」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0612-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0612-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0612-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0612-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0612",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0612-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0614-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0614",
+   "formId": "CEEC108-L6-0614-F01",
+   "senseId": "CEEC108-L6-0614-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The event organizer carefully coordinated the schedules of performers, volunteers, and visiting guests to ensure that each part of the cultural festival ran smoothly.",
+   "highlight": {
+    "text": "organizer",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "活動主辦者仔細協調表演者、志工及訪客時程，確保文化節每部分順利進行。",
+   "explanation": "例句中的 organizer 是名詞(n.)，意思是「主辦者；收納用品」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0614-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0614-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0614-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0614-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0614",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0614-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0615-S001-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0615",
+   "formId": "CEEC108-L6-0615-F01",
+   "senseId": "CEEC108-L6-0615-S001",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The historical exhibition examines how European travelers once used the term Orient to describe diverse Asian societies that they often misunderstood or represented inaccurately.",
+   "highlight": {
+    "text": "Orient",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "B",
+     "text": "副詞(adv.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "形容詞(adj.)"
+    }
+   ],
+   "correctAnswer": "名詞(n.)",
+   "correctOptionKey": "A",
+   "acceptedAnswers": [
+    "名詞(n.)"
+   ],
+   "translation": "歷史展覽檢視歐洲旅客過去如何用Orient稱呼常被其誤解或不準確呈現的多樣亞洲社會。",
+   "explanation": "例句中的 Orient 是名詞(n.)，意思是「東方(古稱；常大寫)」。",
+   "partOfSpeech": "n.",
+   "exampleId": "CEEC108-L6-0615-S001-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0615-S001-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0615-S001",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615-S001-EX01",
+     "revision": 1,
+     "role": "stem"
+    }
+   ]
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0615-S002-POD01",
+   "questionType": "pos-choice",
+   "entryId": "CEEC108-L6-0615",
+   "formId": "CEEC108-L6-0615-F01",
+   "senseId": "CEEC108-L6-0615-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "The school organized a series of activities to orient new students to campus life and help them feel more confident about their unfamiliar surroundings.",
+   "highlight": {
+    "text": "orient",
+    "occurrence": 1
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞(adj.)"
+    },
+    {
+     "key": "B",
+     "text": "名詞(n.)"
+    },
+    {
+     "key": "C",
+     "text": "動詞(v.)"
+    },
+    {
+     "key": "D",
+     "text": "副詞(adv.)"
+    }
+   ],
+   "correctAnswer": "動詞(v.)",
+   "correctOptionKey": "C",
+   "acceptedAnswers": [
+    "動詞(v.)"
+   ],
+   "translation": "學校籌辦系列活動讓新生熟悉校園生活，並幫助他們對陌生環境更有信心。",
+   "explanation": "例句中的 orient 是動詞(vt.)，意思是「使定位；使熟悉環境」。",
+   "partOfSpeech": "vt.",
+   "exampleId": "CEEC108-L6-0615-S002-EX01",
+   "dedupeGroup": "DG-CEEC108-L6-0615-S002-EX01",
+   "source": "derived",
+   "ruleId": "R-pos-choice",
+   "ruleVersion": "1.1.0",
+   "review": {
+    "status": "pending",
+    "author": "tools/build_derived.mjs",
+    "revision": 0
+   },
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0615-S002",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0615-S002-EX01",
+     "revision": 1,
      "role": "stem"
     }
    ]
