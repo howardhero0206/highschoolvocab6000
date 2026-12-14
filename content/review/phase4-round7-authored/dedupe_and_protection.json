@@ -1,0 +1,150 @@
+{
+ "format": "vocab6000-lab/round7-authored-dedupe-protection",
+ "basedOn": "main c8d585a (v0.15.1)",
+ "checkedAt": "2026-12-14",
+ "checker": "Claude",
+ "crossRoundDedupe": {
+  "comparedAgainst": {
+   "mainQuestions": 6696,
+   "otherPending": 0,
+   "derivedAuthorized": 4
+  },
+  "questionIdClash": [],
+  "dedupeGroupClash": [],
+  "stemClash": [],
+  "existingSensesReused": [],
+  "inBatchDuplicates": {
+   "questionId": [],
+   "dedupeGroup": [],
+   "stem": []
+  },
+  "similarStemsBeforeReview": 14,
+  "similarStemsAfterReview": 9,
+  "similarStemsAtLeast045": [
+   {
+    "score": 0.609,
+    "pair": [
+     "Q-CEEC108-L1-0630-S005-PY01",
+     "Q-CEEC108-L4-0639-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.585,
+    "pair": [
+     "Q-CEEC108-L1-0675-S004-PY01",
+     "Q-CEEC108-L1-0594-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.569,
+    "pair": [
+     "Q-CEEC108-L2-0638-S001-CC01",
+     "Q-CEEC108-L1-0484-S004-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.563,
+    "pair": [
+     "Q-CEEC108-L2-0638-S001-CC01",
+     "Q-CEEC108-L1-0250-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.537,
+    "pair": [
+     "Q-CEEC108-L2-0700-S002-PR01",
+     "Q-CEEC108-L1-0250-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.507,
+    "pair": [
+     "Q-CEEC108-L1-0707-S001-CC01",
+     "Q-CEEC108-L1-0142-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.488,
+    "pair": [
+     "Q-CEEC108-L3-0677-S001-GM01",
+     "Q-CEEC108-L1-0575-S002-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.479,
+    "pair": [
+     "Q-CEEC108-L4-0617-S002-PY01",
+     "Q-CEEC108-L1-0134-S005-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.452,
+    "pair": [
+     "Q-CEEC108-L2-0700-S002-PR01",
+     "Q-CEEC108-L1-0157-S004-GM01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   }
+  ],
+  "answerWordAppearsInOtherStem": {
+   "before": 203,
+   "after": 195,
+   "note": "多數為同詞條不同題型 (例如同字 CC 與 PY)，屬題型本質；跨詞條真正洩答者已改寫 (修訂類別 H)。"
+  },
+  "crossRoundNearDuplicatesRewritten": "人工比對跨輪近似題幹及互相提示，改寫 11 題 (修訂類別 H)，例如 L1-0710 reporter 與既有 L5-0491 journalist 題幹句型相同、L6-0665 pharmacist 與同輪 L5-0655 prescription 互相洩答、L4-0676 nutritious 題幹洩漏 L4-0638 mineral 答案。"
+ },
+ "existingDataProtection": {
+  "studentRuntimeExistingQuestions": {
+   "before": 6664,
+   "changed": 0,
+   "missing": 0,
+   "added": 923,
+   "addedNotApproved": 0
+  },
+  "derivedAuthorized": {
+   "before": 4,
+   "after": 4
+  },
+  "derivedCandidates": {
+   "before": 58798,
+   "after": 58798
+  },
+  "contentEntries": {
+   "before": 6012,
+   "after": 6012
+  },
+  "approvedSenses": {
+   "before": 10188,
+   "after": 10188
+  },
+  "unchangedPaths": [
+   "content/batches/** (各輪教材)",
+   "content/questions/** 既有 QB-L?-000～006、104",
+   "content/derived/**",
+   "content/review/assessment_holds_index.json 及各輪 assessment_holds.json",
+   "content/review/official_pos_gap_index.json",
+   "pinned 及 Derived 授權"
+  ],
+  "addedPaths": [
+   "content/questions/L1～L6/QB-L?-007.json",
+   "content/review/imports/IMP-*.json (匯入紀錄)",
+   "data/ (由 build 重建)",
+   "版本檔 js/site.js、sw.js、tools/build_data.py、data/changelog.json"
+  ],
+  "assessmentHolds": {
+   "total": 136,
+   "identicalToMainIndex": true,
+   "round7Held": 10,
+   "round7HeldQuestions": 0,
+   "postAdvException": "維持 (不出題)"
+  }
+ }
+}
