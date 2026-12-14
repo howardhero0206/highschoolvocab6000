@@ -1,0 +1,464 @@
+{
+ "documentType": "phase4-closure-leak-rescan",
+ "generatedAt": "2026-12-15T00:33:29+08:00",
+ "basisCommit": "2b5561d045a11198bf144031d3c1c12edb5511e6",
+ "standardsZh": {
+  "xleak_final": "正解整字出現在其他核准題題幹，且共用實詞 ≥3 或 Jaccard ≥0.2",
+  "xleak_ctx": "正解與左右搭配字一起出現在他題題幹 (141 組來源標準)",
+  "xleak_deriv": "正解的派生詞形 (共同詞根) 出現在他題題幹且共用實詞 ≥2；只列出與本次新增或修改題目有關的組合"
+ },
+ "residual13": [
+  {
+   "issueId": "P4F-LEAK-0016",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L4-0432-S002-RS01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0016 判定仍有實際風險：本題 committee…its members reached a final decision 與 L2-0229-S001-GM01 (The committee postponed its final _____ until members…) 同為委員會成員作最終決定情境，直接提示答案 decision；刪去 final decision。"
+  },
+  {
+   "issueId": "P4F-LEAK-0040",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L2-0138-S001-PY01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0040 判定仍有實際風險：本題 eat…some fresh fruit 與 L1-0335-S001-CC01 (We eat fresh _____ after lunch) 同為吃東西情境且含答案 fruit 及搭配 fresh；改為 a banana。"
+  },
+  {
+   "issueId": "P4F-LEAK-0051",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L2-0266-S001-GM01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0051 判定仍有實際風險：同級 L2-0593-S001-CC01 (travel thousands of kilometers across the open _____) 的答案 ocean 及搭配 open、kilometers across 全部出現在本題；open ocean 改為 water (仍 23 字)。"
+  },
+  {
+   "issueId": "P4F-LEAK-0069",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L5-0439-S001-CC01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0069 判定仍有實際風險：本題 has become a major concern for… 與 L2-0184-S001-CC01 (Air pollution is a major _____ for people…) 句型相同並寫出答案 concern；改寫為 is increasingly hard to find。"
+  },
+  {
+   "issueId": "P4F-LEAK-0072",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L4-0315-S001-CC01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0072 判定仍有實際風險：本題 smaller businesses cannot afford to advertise their products 與 L3-0011-S001-CC01 (Local businesses often _____ their products online) 同為企業推銷產品情境並寫出答案 advertise；改以銷售占比為線索，誘答 B、C 解析及譯文、詳解同步改寫。"
+  },
+  {
+   "issueId": "P4F-LEAK-0080",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L5-0462-S001-PR01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0080 判定仍有實際風險：本題 Before choosing a career 與 L3-0125-S001-GM01 (Rather than choosing a _____ solely for its high salary) 搭配相同並寫出答案 career；改寫主要子句 (避開 L2-0261-S001-GM01 的 discuss/class 情境)。"
+  },
+  {
+   "issueId": "P4F-LEAK-0084",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L5-0122-S002-PY01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0084 判定仍有實際風險：本題 the researchers had collected data from 與 L2-0225-S001-GM01 (The researchers collected _____ from hundreds of questionnaires) 同為研究者蒐集資料情境並寫出答案 data；改寫原因子句。"
+  },
+  {
+   "issueId": "P4F-LEAK-0109",
+   "finalStatus": "accepted-low-risk",
+   "revisedQuestionId": null,
+   "claudeReasonZh": "the neighborhood 為一般名詞片語；街坊辦市集與藝廊興起是不同事件，混合測驗不構成答案提示 (跨級 L1／L3)。"
+  },
+  {
+   "issueId": "P4F-LEAK-0115",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L5-0404-S001-CC01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0115 判定仍有實際風險：本題 The annual _____ brought together former students… 與 L4-0043-S001-CC01 (The _____ sports festival takes place every October) 同為學校年度活動並寫出答案 annual；改為 Last weekend's。"
+  },
+  {
+   "issueId": "P4F-LEAK-0118",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L3-0231-S001-GM01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0118 判定仍有實際風險：本題 affordable housing 是 L5-0439-S001-CC01 (Affordable _____) 的答案及固定搭配；並避免與同級 L3-0571-S001-GM01 (答案 neighborhood) 的居住情境重疊，改為 low living costs 及 the area (24 字)，誘答 A、B、D 解析及譯文同步改寫。"
+  },
+  {
+   "issueId": "P4F-LEAK-0136",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L1-0381-S003-PY01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0136 判定仍有實際風險：同級 L1-0415-S001-CC01 (My grandparents live in a small _____ with a garden…) 的答案 house 及 small、garden 線索都在本題 small garden behind our house；改寫題幹，誘答 C、D 解析及譯文、詳解同步改寫。"
+  },
+  {
+   "issueId": "P4F-LEAK-0139",
+   "finalStatus": "resolved",
+   "revisedQuestionId": "Q-CEEC108-L1-0140-S003-RS01",
+   "claudeReasonZh": "殘留組 P4F-LEAK-0139 判定仍有實際風險：同級 L1-0741-S001-CC01 (Our _____ has twenty classrooms…) 的答案 school 及 has、twenty、class 線索都在本題 The school has a cap of twenty students per class；改為烹飪工作坊情境，誘答 A、B 及譯文、詳解同步改寫。"
+  },
+  {
+   "issueId": "P4F-LEAK-0140",
+   "finalStatus": "accepted-low-risk",
+   "revisedQuestionId": null,
+   "claudeReasonZh": "to the 為一般介系詞結構，兩題句法與語意不同，屬機械命中。"
+  }
+ ],
+ "xleakFinal": {
+  "pairs": 101,
+  "contextMatches": 2,
+  "contextMatchPairs": [
+   [
+    "Q-CEEC108-L3-0571-S001-GM01",
+    "Q-CEEC108-L1-0819-S005-GM01",
+    [
+     "the neighborhood"
+    ]
+   ],
+   [
+    "Q-CEEC108-L1-0897-S001-CC01",
+    "Q-CEEC108-L1-0476-S001-PY01",
+    [
+     "to the"
+    ]
+   ]
+  ]
+ },
+ "derivativeAccepted": [
+  {
+   "answerQuestion": "Q-CEEC108-L1-0162-S001-CC01",
+   "answer": "child",
+   "form": [
+    "children"
+   ],
+   "stemQuestion": "Q-CEEC108-L1-0016-S001-PY01",
+   "shared": [
+    "six",
+    "under"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0080-S002-GM01",
+   "answer": "beauty",
+   "form": [
+    "beautiful"
+   ],
+   "stemQuestion": "Q-CEEC108-L2-0104-S003-PY01",
+   "shared": [
+    "villages",
+    "water"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0258-S001-GM01",
+   "answer": "disappear",
+   "form": [
+    "disappeared"
+   ],
+   "stemQuestion": "Q-CEEC108-L3-0329-S001-GM01",
+   "shared": [
+    "began",
+    "sun"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0332-S001-GM01",
+   "answer": "express",
+   "form": [
+    "expression"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0514-S001-CC01",
+   "shared": [
+    "alone",
+    "words"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0006-S001-CC01",
+   "answer": "active",
+   "form": [
+    "activities"
+   ],
+   "stemQuestion": "Q-CEEC108-L4-0360-S002-CC01",
+   "shared": [
+    "center",
+    "community"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0006-S001-CC01",
+   "answer": "active",
+   "form": [
+    "activities"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0104-S001-CC01",
+   "shared": [
+    "helping",
+    "local"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L2-0337-S001-GM01",
+   "answer": "failure",
+   "form": [
+    "failures"
+   ],
+   "stemQuestion": "Q-CEEC108-L2-0052-S001-GM01",
+   "shared": [
+    "despite",
+    "water"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L3-0675-S001-GM01",
+   "answer": "product",
+   "form": [
+    "produced"
+   ],
+   "stemQuestion": "Q-CEEC108-L3-0275-S001-CC01",
+   "shared": [
+    "company",
+    "new"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L4-0174-S001-CC01",
+   "answer": "concept",
+   "form": [
+    "concert"
+   ],
+   "stemQuestion": "Q-CEEC108-L1-0089-S002-PY01",
+   "shared": [
+    "among",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L4-0625-S001-GM01",
+   "answer": "memorial",
+   "form": [
+    "memories"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "shared": [
+    "former",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L4-0107-S001-CC01",
+   "answer": "broke",
+   "form": [
+    "broken"
+   ],
+   "stemQuestion": "Q-CEEC108-L1-0628-S001-CC01",
+   "shared": [
+    "completely",
+    "still"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0071-S001-CC01",
+   "answer": "authorize",
+   "form": [
+    "authority"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0007-S002-PY01",
+   "shared": [
+    "officials",
+    "personal"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L4-0183-S001-PY01",
+   "shared": [
+    "different",
+    "exchange",
+    "shared"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L4-0388-S001-PR01",
+   "shared": [
+    "exchange",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0082-S001-CC01",
+   "shared": [
+    "celebrate",
+    "generations",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0087-S004-RS01",
+   "shared": [
+    "exchange",
+    "students",
+    "together"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0926-S001-PR01",
+   "shared": [
+    "former",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0277-S002-CC01",
+   "shared": [
+    "exchange",
+    "shared",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L5-0404-S001-CC01",
+   "answer": "gathering",
+   "form": [
+    "gathered"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0576-S001-GM01",
+   "shared": [
+    "former",
+    "stories"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L3-0365-S002-GM01",
+   "shared": [
+    "examinations",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L3-0373-S001-GM01",
+   "shared": [
+    "careers",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0464-S001-PY01",
+   "shared": [
+    "examinations",
+    "preparing",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0921-S001-PR01",
+   "shared": [
+    "offers",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0161-S001-CC01",
+   "shared": [
+    "formal",
+    "professional",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0007-S001-CC01",
+   "answer": "academy",
+   "form": [
+    "academic"
+   ],
+   "stemQuestion": "Q-CEEC108-L6-0878-S001-CC01",
+   "shared": [
+    "preparing",
+    "students"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  },
+  {
+   "answerQuestion": "Q-CEEC108-L6-0639-S001-GM01",
+   "answer": "overwork",
+   "form": [
+    "overwhelming"
+   ],
+   "stemQuestion": "Q-CEEC108-L5-0052-S002-PY01",
+   "shared": [
+    "single",
+    "without"
+   ],
+   "claudeDecision": "accepted-low-risk"
+  }
+ ],
+ "nearDuplicates": {
+  "approvedQuestionsCompared": 10990,
+  "exactDuplicateStems": 0,
+  "exactPairs": [],
+  "highSimilarityPairs(j>=0.6)": 1,
+  "highSimilaritySameSense": 1,
+  "leakCandidates(j>=0.3,shared>=4)": 0
+ }
+}
