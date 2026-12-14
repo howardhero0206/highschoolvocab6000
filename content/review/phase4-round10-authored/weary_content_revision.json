@@ -1,0 +1,124 @@
+{
+ "format": "vocab6000-lab/content-revision-record",
+ "batchFrom": "B-L6-010",
+ "batchTo": "B-L6-010-R01",
+ "senseId": "CEEC108-L6-0987-S002",
+ "headword": "weary",
+ "revisionFrom": 1,
+ "revisionTo": 2,
+ "decision": "revised (Claude 依 ChatGPT languageFollowup 建議修訂，Howard Chang 名義核准，合併前請 Howard 確認)",
+ "problemZh": "S002「使疲倦；使厭倦」是及物 (使役) 用法，但 C02 收 weary of sth (不及物「厭倦某事」)，且 grammar.transitivity 標 both，教材內部不一致。",
+ "optionsConsideredZh": [
+  "新增不及物 vi. 字義「厭倦」並移入 weary of sth：需 ChatGPT 撰寫新字義、例句及題目，超出本輪範圍",
+  "刪除 C02：S002 只剩 1 組搭配詞，需再列搭配詞數量例外",
+  "保留 C02 ID，改為及物句型 weary sb with sth (如 I won't weary you with the details)：與字義一致、搭配數不變 (採用)"
+ ],
+ "reasonZh": "C02 原為 weary of sth (不及物「厭倦某事」)，與本字義「使疲倦；使厭倦」的及物用法不符；保留 C02 ID，改為及物句型 weary sb with sth「以某事使某人厭煩」，grammar.transitivity 由 both 改為 transitive。be weary of sth 已由 S001 C01 涵蓋 (Claude 2026-12-14 複核修訂，依 ChatGPT 第十輪 languageFollowup 建議)。",
+ "approvedBy": "Howard Chang",
+ "importId": "IMP-20261214-174620",
+ "affectedQuestions": [
+  {
+   "questionId": "Q-CEEC108-L6-0987-S002-GM01",
+   "id": "CEEC108-L6-0987-S002",
+   "role": "answer",
+   "from": 1,
+   "to": 2
+  }
+ ],
+ "affectedQuestionsNoteZh": "Q-CEEC108-L6-0987-S002-GM01 測 weary sb (及物)，內容不變，只同步 dependsOn S002 1→2；Q-CEEC108-L6-0987-S001-PR01 測 S001 C01 be weary of sth，不受影響。既有題庫沒有其他題目引用 weary。",
+ "before": {
+  "senseId": "CEEC108-L6-0987-S002",
+  "formId": "CEEC108-L6-0987-F01",
+  "pos": "v.",
+  "meaningZh": "使疲倦；使厭倦",
+  "cefr": "C1",
+  "examples": [
+   {
+    "exampleId": "CEEC108-L6-0987-S002-EX01",
+    "en": "Repetitive meetings with little practical outcome can weary even dedicated employees, especially when their suggestions are repeatedly ignored by those responsible for making decisions.",
+    "zh": "缺實際成果的重複會議可使敬業員工厭倦，尤其建議屢被決策者忽視。",
+    "target": {
+     "text": "weary",
+     "occurrence": 1
+    },
+    "wordCount": 24,
+    "source": "original-draft"
+   }
+  ],
+  "collocations": [
+   {
+    "collocationId": "CEEC108-L6-0987-S002-C01",
+    "text": "weary sb",
+    "meaningZh": "使某人疲倦",
+    "type": "pattern"
+   },
+   {
+    "collocationId": "CEEC108-L6-0987-S002-C02",
+    "text": "weary of sth",
+    "meaningZh": "厭倦某事",
+    "type": "pattern",
+    "particle": "of"
+   }
+  ],
+  "review": {
+   "status": "approved",
+   "author": "ChatGPT",
+   "revision": 1,
+   "aiReviewedBy": "Claude",
+   "aiReviewedAt": "2026-12-14T12:55:00+08:00",
+   "approvedBy": "Howard Chang",
+   "approvedAt": "2026-12-14T12:57:17+08:00"
+  },
+  "grammar": {
+   "transitivity": "both"
+  }
+ },
+ "after": {
+  "senseId": "CEEC108-L6-0987-S002",
+  "formId": "CEEC108-L6-0987-F01",
+  "pos": "v.",
+  "meaningZh": "使疲倦；使厭倦",
+  "cefr": "C1",
+  "examples": [
+   {
+    "exampleId": "CEEC108-L6-0987-S002-EX01",
+    "en": "Repetitive meetings with little practical outcome can weary even dedicated employees, especially when their suggestions are repeatedly ignored by those responsible for making decisions.",
+    "zh": "缺實際成果的重複會議可使敬業員工厭倦，尤其建議屢被決策者忽視。",
+    "target": {
+     "text": "weary",
+     "occurrence": 1
+    },
+    "wordCount": 24,
+    "source": "original-draft"
+   }
+  ],
+  "collocations": [
+   {
+    "collocationId": "CEEC108-L6-0987-S002-C01",
+    "text": "weary sb",
+    "meaningZh": "使某人疲倦",
+    "type": "pattern"
+   },
+   {
+    "collocationId": "CEEC108-L6-0987-S002-C02",
+    "text": "weary sb with sth",
+    "meaningZh": "以某事使某人厭煩",
+    "type": "pattern",
+    "particle": "with"
+   }
+  ],
+  "review": {
+   "status": "approved",
+   "author": "ChatGPT",
+   "revision": 2,
+   "aiReviewedBy": "Claude",
+   "aiReviewedAt": "2026-12-14T17:35:00+08:00",
+   "changeNote": "C02 原為 weary of sth (不及物「厭倦某事」)，與本字義「使疲倦；使厭倦」的及物用法不符；保留 C02 ID，改為及物句型 weary sb with sth「以某事使某人厭煩」，grammar.transitivity 由 both 改為 transitive。be weary of sth 已由 S001 C01 涵蓋 (Claude 2026-12-14 複核修訂，依 ChatGPT 第十輪 languageFollowup 建議)。",
+   "approvedBy": "Howard Chang",
+   "approvedAt": "2026-12-14T17:46:32+08:00"
+  },
+  "grammar": {
+   "transitivity": "transitive"
+  }
+ }
+}

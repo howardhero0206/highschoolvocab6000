@@ -1,0 +1,69 @@
+{
+ "basedOn": "6906cc6 (main f099858 v0.15.3 合併後、匯入前)",
+ "crossRoundDedupe": {
+  "comparedAgainst": "main 全庫 8584 題 (含第七輪 QB-L?-007、第八輪 QB-L?-008) 及第九輪 PR #24 head 3bedf2f 的 QB-L?-009 (1,231 題)",
+  "questionIdClash": 0,
+  "dedupeGroupClash": 0,
+  "identicalStemClash": 0,
+  "senseAlreadyCoveredByOtherRound": 0,
+  "crossQuestionLeakScreen": "答案字出現在他題題幹且情境相近 (xleak10)：原稿 70 筆候選，Claude 改寫 40 題 (類別 H)；其餘保留項目見 keptPairs",
+  "keptPairs": [
+   "NEWans-in-OLD 0.18 L2-0931-S001-CC01 trust <- L5-0084-S001-CC01 ['information', 'keep', 'private'] | You can _____ Mia to keep your secret because she never shares private information. || She felt deeply hurt when a close friend chose to _____ her trust by sharing personal info",
+   "NEWans-in-OLD 0.33 L1-0999-S002-CC01 your <- L2-0128-S003-PY01 ['name', 'please', 'write'] | Please write _____ own name here, not the name of another student. || Please write your family name in capital letters at the top of the form.",
+   "NEWans-in-OLD 0.25 L1-0999-S002-CC01 your <- L1-0212-S001-PY01 ['please', 'write'] | Please write _____ own name here, not the name of another student. || Please write the date at the top of your homework page.",
+   "NEWans-in-OLD 0.33 L1-0999-S002-CC01 your <- L1-0015-S001-CC01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || I did not hear your name, so please say it _____.",
+   "NEWans-in-OLD 0.5 L1-0999-S002-CC01 your <- L1-0055-S004-PY01 ['name', 'please', 'write'] | Please write _____ own name here, not the name of another student. || Please write your name on the back of the card.",
+   "NEWans-in-OLD 0.25 L1-0999-S002-CC01 your <- L1-0451-S004-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please key your name into the computer before the test starts.",
+   "NEWans-in-OLD 0.5 L1-0999-S002-CC01 your <- L1-0250-S002-PY01 ['name', 'please', 'write'] | Please write _____ own name here, not the name of another student. || Please write your name at the top of each page.",
+   "NEWans-in-OLD 0.2 L1-0999-S002-CC01 your <- L4-0531-S003-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please initial each correction on the form instead of signing your full name.",
+   "NEWans-in-OLD 0.22 L1-0999-S002-CC01 your <- L4-0534-S002-PY01 ['please', 'student'] | Please write _____ own name here, not the name of another student. || Please input your student number into the online form before you submit it.",
+   "NEWans-in-OLD 0.2 L1-0999-S002-CC01 your <- L3-0156-S003-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please clip the name tag onto your shirt so that other participants can identify you more ",
+   "NEWans-in-OLD 0.43 L1-0999-S002-CC01 your <- L2-0782-S001-PY01 ['name', 'please', 'write'] | Please write _____ own name here, not the name of another student. || Please write your name on a separate sheet of paper.",
+   "NEWans-in-OLD 0.25 L1-0999-S002-CC01 your <- L2-0806-S002-RS01 ['please', 'write'] | Please write _____ own name here, not the name of another student. || Please write your phone number on this slip of paper.",
+   "NEWans-in-OLD 0.29 L1-0999-S002-CC01 your <- L1-0777-S003-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please sign your name at the bottom of this form.",
+   "NEWans-in-OLD 0.33 L1-0999-S002-CC01 your <- L1-0817-S001-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Can you spell your last name for me, please?",
+   "NEWans-in-OLD 0.25 L1-0999-S002-CC01 your <- L1-0822-S001-PY01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please stand near the door until your name is called.",
+   "NEWans-in-OLD 0.14 L4-0936-S001-CC01 technician <- L5-0001-S001-GM01 ['functioning', 'machine', 'stopped'] | When the laboratory equipment stopped functioning, a qualified _____ was called in to diag || When the technician noticed _____ readings far outside the expected range, she stopped the",
+   "NEWans-in-OLD 0.1 L4-0964-S001-GM01 transportation <- L6-0295-S002-PY01 ['private', 'public', 'vehicles'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The newspaper published an editorial urging local authorities to improve public transporta",
+   "NEWans-in-OLD 0.1 L4-0964-S001-GM01 transportation <- L5-0271-S001-CC01 ['city', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The city has a high population _____, which makes efficient public transportation and care",
+   "NEWans-in-OLD 0.11 L4-0964-S001-GM01 transportation <- L5-0008-S001-CC01 ['congestion', 'public', 'reducing'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || Investment in public transportation could _____ the transition to cleaner energy while red",
+   "NEWans-in-OLD 0.11 L4-0964-S001-GM01 transportation <- L5-0210-S001-CC01 ['city', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The city conducted a public _____ before finalizing its transportation plan, allowing resi",
+   "NEWans-in-OLD 0.1 L4-0964-S001-GM01 transportation <- L5-0384-S001-CC01 ['city', 'public', 'without'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The city council reviewed its _____ policy to determine whether the proposed public transp",
+   "NEWans-in-OLD 0.13 L4-0964-S001-GM01 transportation <- L3-0194-S001-CC01 ['easily', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The _____ government plans to improve public transportation so that residents in rural are",
+   "NEWans-in-OLD 0.12 L4-0964-S001-GM01 transportation <- L5-0862-S001-CC01 ['easily', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The government introduced a _____ to make public transportation more affordable for studen",
+   "NEWans-in-OLD 0.19 L4-0964-S001-GM01 transportation <- L5-0885-S001-CC01 ['city', 'congestion', 'improving', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The city developed a long-term plan to _____ traffic congestion by improving public transp",
+   "NEWans-in-OLD 0.14 L3-0968-S001-GM01 vocabulary <- L5-0185-S006-PY01 ['meanings', 'unfamiliar', 'words'] | To expand her English _____, the student keeps a notebook of unfamiliar words and reviews  || The word toothpaste is a compound formed from two separate words, and understanding this s",
+   "NEW-NEW 0.25 L1-0999-S002-CC01 your <- L1-0926-S002-CC01 ['name', 'please'] | Please write _____ own name here, not the name of another student. || Please _____ your name using the keyboard before you send the email.",
+   "NEW-NEW 0.12 L4-0964-S001-GM01 transportation <- L6-0952-S001-PR01 ['city', 'public', 'residents'] | Improving public _____ would allow residents without private vehicles to reach hospitals,  || The introduction of affordable electric buses could usher _____ a new era of cleaner and q"
+  ],
+  "keptReasonZh": "your、transportation 等常用詞或 seat belt、betray one's trust 等固定搭配只共用字面，情境不同，不構成洩答 (沿用第九輪「只共用固定搭配不改」原則)",
+  "sameEntryContextScreen": "同詞條不同字義題幹共用情境字詞 4 組 (wander、volunteer、warm、use)，答案不互相透露，保留"
+ },
+ "existingDataProtection": {
+  "existingQuestionsCompared": 8584,
+  "existingQuestionsChanged": 0,
+  "questionsAdded": 791,
+  "questionFilesChanged": [
+   "?? content/questions/L1/QB-L1-010.json",
+   "?? content/questions/L2/QB-L2-010.json",
+   "?? content/questions/L3/QB-L3-010.json",
+   "?? content/questions/L4/QB-L4-010.json",
+   "?? content/questions/L5/QB-L5-010.json",
+   "?? content/questions/L6/QB-L6-010.json"
+  ],
+  "batchFilesChanged": [
+   "?? content/batches/L6/B-L6-010-R01.json"
+  ],
+  "sensesChanged": [
+   "CEEC108-L6-0987-S002"
+  ],
+  "sensesChangedNoteZh": "只有 weary CEEC108-L6-0987-S002 (B-L6-010-R01，revision 1→2)；B-L6-010 其餘 127 個字義與原檔相同",
+  "heldSensesWithNewQuestions": [],
+  "assessmentHoldsIndex": 136,
+  "derivedAuthorized": 4,
+  "derivedCandidates": 58798,
+  "studentQuestions": 9347,
+  "ids": "entryId、formId、senseId、exampleId、collocationId、questionId 全部保留；weary S002-C02 沿用原 ID",
+  "learningRecords": "學習紀錄、FSRS、錯題本、備份格式及 IndexedDB／localStorage／Cache Storage 命名不變 (E2E retired、isolation、phase2-quiz 驗證)"
+ }
+}
