@@ -1,0 +1,2377 @@
+{
+  "format": "vocab6000-lab/question-bank",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "batchId": "QB-L2-104",
+  "datasetId": "ceec108-vocabulary6000",
+  "contentBatchIds": [
+    "B-L2-004-R01"
+  ],
+  "level": 2,
+  "createdBy": "ChatGPT",
+  "createdAt": "2026-12-14T08:00:00+08:00",
+  "notes": [
+    "Round 4 supplementary authored questions; pending Claude review and Howard approval. Base main 77fa069 (v0.14.0)."
+  ],
+  "questions": [
+    {
+      "questionId": "Q-CEEC108-L2-0316-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0316",
+      "formId": "CEEC108-L2-0316-F01",
+      "senseId": "CEEC108-L2-0316-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The residents were able to _____ through an emergency door at the rear of the building before smoke blocked the main entrance completely.",
+      "options": [
+        {
+          "text": "enter",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "進入火場非脫離危險。",
+          "key": "A"
+        },
+        {
+          "text": "escape",
+          "senseId": "CEEC108-L2-0316-S001",
+          "formId": "CEEC108-L2-0316-F01",
+          "partOfSpeech": "vi.",
+          "key": "B"
+        },
+        {
+          "text": "gather",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "聚集不表示脫離煙霧威脅。",
+          "key": "C"
+        },
+        {
+          "text": "remain",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "留在原處不會經出口撤離。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "escape",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "escape"
+      ],
+      "translation": "居民得以在煙霧完全堵住主要入口前，從建築後方的緊急出口逃出。",
+      "explanation": "emergency door與煙霧指出逃離。",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0316-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0316-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0316",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0316-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0318-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0318",
+      "formId": "CEEC108-L2-0318-F01",
+      "senseId": "CEEC108-L2-0318-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "For the final assignment, students must write an argumentative _____ of eight hundred words that presents a clear position and supports it with evidence.",
+      "options": [
+        {
+          "text": "essay",
+          "senseId": "CEEC108-L2-0318-S001",
+          "formId": "CEEC108-L2-0318-F01",
+          "partOfSpeech": "n.",
+          "key": "A"
+        },
+        {
+          "text": "dialogue",
+          "partOfSpeech": "n.",
+          "rationaleZh": "對話由人物交談構成，非論述體裁。",
+          "key": "B"
+        },
+        {
+          "text": "summary",
+          "partOfSpeech": "n.",
+          "rationaleZh": "摘要重述原文，不要求提出立場。",
+          "key": "C"
+        },
+        {
+          "text": "poem",
+          "partOfSpeech": "n.",
+          "rationaleZh": "詩以意象與韻律表達情感，不是以證據支持明確立場的論說文體。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "essay",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "essay"
+      ],
+      "translation": "期末作業要求學生寫一篇八百字的論說文，提出明確立場並以證據支持。",
+      "explanation": "argumentative及字數指出essay。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0318-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 recipe 與寫作語境無關，一看即可刪去；改為同屬文體的 poem。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0318-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0318",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0318-F01",
+          "revision": 1,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0322-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0322",
+      "formId": "CEEC108-L2-0322-F01",
+      "senseId": "CEEC108-L2-0322-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The detective asked the witness for the _____ time she heard the scream, since a vague answer like \"after dinner\" was useless.",
+      "options": [
+        {
+          "text": "approximate",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "大約的時間仍是模糊的回答，與「模糊答案沒有用處」矛盾。",
+          "key": "A"
+        },
+        {
+          "text": "spare",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "spare time指空閒時間，無法說明她聽到尖叫聲的時間點。",
+          "key": "B"
+        },
+        {
+          "text": "exact",
+          "senseId": "CEEC108-L2-0322-S001",
+          "formId": "CEEC108-L2-0322-F01",
+          "partOfSpeech": "adj.",
+          "key": "C"
+        },
+        {
+          "text": "usual",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "usual time指平常固定的時間，尖叫聲是單一事件，不是例行發生的事。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "exact",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "exact"
+      ],
+      "translation": "警探向證人詢問她聽到尖叫聲的確切時間，因為像「晚餐後」這樣模糊的回答沒有用處。",
+      "explanation": "vague answer was useless指出需要確切的時間點，exact time即確切時間。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0322-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 average、maximum 放回原題幹都成立 (平均或最高溫度同樣可記錄到小數第一位)；改寫題幹，並改用 approximate、spare、usual。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0322-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0322",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0322-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0326-S002-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0326",
+      "formId": "CEEC108-L2-0326-F01",
+      "senseId": "CEEC108-L2-0326-S002",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The manager refused to accept his _____ for arriving late because the same traffic problem had been used to explain several previous delays.",
+      "options": [
+        {
+          "text": "reward",
+          "partOfSpeech": "n.",
+          "rationaleZh": "reward是獎賞，遲到不會得到獎賞，主管也不是要接受獎賞的一方。",
+          "key": "A"
+        },
+        {
+          "text": "excuse",
+          "senseId": "CEEC108-L2-0326-S002",
+          "formId": "CEEC108-L2-0326-F01",
+          "partOfSpeech": "n.",
+          "key": "B"
+        },
+        {
+          "text": "request",
+          "partOfSpeech": "n.",
+          "rationaleZh": "請求不是對遲到的辯解。",
+          "key": "C"
+        },
+        {
+          "text": "complaint",
+          "partOfSpeech": "n.",
+          "rationaleZh": "抱怨並非為自己遲到找理由。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "excuse",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "excuse"
+      ],
+      "translation": "主管拒絕接受他遲到的藉口，因為他先前數次延誤也用同樣的交通問題解釋。",
+      "explanation": "反覆用交通問題辯解指excuse。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0326-S002-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 apology 放回題幹可成立 (accept his apology for arriving late 為常見搭配)；改為 reward。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0326-S002",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0326",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0326-F01",
+          "revision": 1,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0327-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0327",
+      "formId": "CEEC108-L2-0327-F01",
+      "senseId": "CEEC108-L2-0327-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Many species that once lived on this island no longer _____ today because their natural habitats have been destroyed by decades of development.",
+      "options": [
+        {
+          "text": "exist",
+          "senseId": "CEEC108-L2-0327-S001",
+          "formId": "CEEC108-L2-0327-F01",
+          "partOfSpeech": "vi.",
+          "key": "A"
+        },
+        {
+          "text": "compete",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "競爭並非棲地破壞導致的消失。",
+          "key": "B"
+        },
+        {
+          "text": "arrive",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "抵達不說明物種滅絕。",
+          "key": "C"
+        },
+        {
+          "text": "disappear",
+          "partOfSpeech": "vi.",
+          "rationaleZh": "棲地遭破壞會使物種消失，不會使牠們「不再消失」，因果相反。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "exist",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "exist"
+      ],
+      "translation": "許多曾生活在這座島上的物種，如今已不存在，因為數十年開發摧毀了牠們的自然棲地。",
+      "explanation": "no longer exist指不再存在。",
+      "partOfSpeech": "vi.",
+      "dedupeGroup": "DG-CEEC108-L2-0327-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 migrate 放回題幹可成立 (棲地遭破壞也會使物種不再遷徙)；改為 disappear。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0327-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0327",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0327-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0330-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0330",
+      "formId": "CEEC108-L2-0330-F01",
+      "senseId": "CEEC108-L2-0330-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "When the family prepared its monthly budget, rent remained its largest _____, accounting for nearly half of the money they earned each month.",
+      "options": [
+        {
+          "text": "profit",
+          "partOfSpeech": "n.",
+          "rationaleZh": "利潤是扣除成本後所得。",
+          "key": "A"
+        },
+        {
+          "text": "income",
+          "partOfSpeech": "n.",
+          "rationaleZh": "收入是賺得的金錢，房租在此為支出。",
+          "key": "B"
+        },
+        {
+          "text": "investment",
+          "partOfSpeech": "n.",
+          "rationaleZh": "租金為每月生活開支，非購買資產。",
+          "key": "C"
+        },
+        {
+          "text": "expense",
+          "senseId": "CEEC108-L2-0330-S001",
+          "formId": "CEEC108-L2-0330-F01",
+          "partOfSpeech": "n.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "expense",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "expense"
+      ],
+      "translation": "家人編列每月預算時，房租仍是最大開銷，幾乎占每月收入的一半。",
+      "explanation": "rent占收入一半指出expense。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0330-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0330-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0330",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0330-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0331-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0331",
+      "formId": "CEEC108-L2-0331-F01",
+      "senseId": "CEEC108-L2-0331-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The committee invited an independent _____ in bridge engineering to assess whether the old structure could safely support the increasing volume of traffic.",
+      "options": [
+        {
+          "text": "beginner",
+          "partOfSpeech": "n.",
+          "rationaleZh": "初學者缺乏評估橋梁安全所需專長。",
+          "key": "A"
+        },
+        {
+          "text": "expert",
+          "senseId": "CEEC108-L2-0331-S001",
+          "formId": "CEEC108-L2-0331-F01",
+          "partOfSpeech": "n.",
+          "key": "B"
+        },
+        {
+          "text": "customer",
+          "partOfSpeech": "n.",
+          "rationaleZh": "顧客身份不代表工程能力。",
+          "key": "C"
+        },
+        {
+          "text": "witness",
+          "partOfSpeech": "n.",
+          "rationaleZh": "目擊者提供所見，而非專業評估。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "expert",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "expert"
+      ],
+      "translation": "委員會邀請獨立的橋梁工程專家評估舊橋能否安全承受日增的車流量。",
+      "explanation": "in bridge engineering指出具專業知識者。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0331-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0331-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0331",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0331-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0333-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0333",
+      "formId": "CEEC108-L2-0333-F01",
+      "senseId": "CEEC108-L2-0333-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Although the athlete tried to remain calm after losing the match, the disappointed _____ on her face revealed how much the result mattered.",
+      "options": [
+        {
+          "text": "expression",
+          "senseId": "CEEC108-L2-0333-S001",
+          "formId": "CEEC108-L2-0333-F01",
+          "partOfSpeech": "n.",
+          "key": "A"
+        },
+        {
+          "text": "gesture",
+          "partOfSpeech": "n.",
+          "rationaleZh": "手勢通常由身體動作表達。",
+          "key": "B"
+        },
+        {
+          "text": "remark",
+          "partOfSpeech": "n.",
+          "rationaleZh": "評論須以言語表達。",
+          "key": "C"
+        },
+        {
+          "text": "posture",
+          "partOfSpeech": "n.",
+          "rationaleZh": "姿勢涉及身體姿態，不是on her face所呈現的表情。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "expression",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "expression"
+      ],
+      "translation": "運動員輸掉比賽後雖試圖保持冷靜，臉上失望的表情卻顯示她多麼在乎結果。",
+      "explanation": "on her face與disappointed指表情。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0333-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0333-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0333",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0333-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0334-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0334",
+      "formId": "CEEC108-L2-0334-F01",
+      "senseId": "CEEC108-L2-0334-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The airline offered passengers _____ blankets when the temperature inside the cabin dropped, since the blankets already distributed were not enough to keep everyone warm.",
+      "options": [
+        {
+          "text": "thin",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "薄毯保暖效果差，無法解決已發放的毛毯不足以讓大家保暖的問題。",
+          "key": "A"
+        },
+        {
+          "text": "extra",
+          "senseId": "CEEC108-L2-0334-S001",
+          "formId": "CEEC108-L2-0334-F01",
+          "partOfSpeech": "adj.",
+          "key": "B"
+        },
+        {
+          "text": "used",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "是否使用過與數量不足無關。",
+          "key": "C"
+        },
+        {
+          "text": "personal",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "個人專用與補足數量不同。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "extra",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "extra"
+      ],
+      "translation": "機艙溫度下降時，航空公司提供旅客額外毛毯，因為已發放的毛毯不足以讓所有人保暖。",
+      "explanation": "already distributed及not enough指出額外提供。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0334-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 A 解析「未必」語氣不足以排除，重寫。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0334-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0334",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0334-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0336-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0336",
+      "formId": "CEEC108-L2-0336-F01",
+      "senseId": "CEEC108-L2-0336-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "A major _____ in the company's decision to relocate was the rising cost of electricity, which had significantly reduced its profits over several years.",
+      "options": [
+        {
+          "text": "factor",
+          "senseId": "CEEC108-L2-0336-S001",
+          "formId": "CEEC108-L2-0336-F01",
+          "partOfSpeech": "n.",
+          "key": "A"
+        },
+        {
+          "text": "result",
+          "partOfSpeech": "n.",
+          "rationaleZh": "結果是決定之後發生的事。",
+          "key": "B"
+        },
+        {
+          "text": "method",
+          "partOfSpeech": "n.",
+          "rationaleZh": "方法說明如何搬遷。",
+          "key": "C"
+        },
+        {
+          "text": "benefit",
+          "partOfSpeech": "n.",
+          "rationaleZh": "電費上升減少利潤，非好處。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "factor",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "factor"
+      ],
+      "translation": "公司決定搬遷的重要因素是電費上升，這在數年間大幅減少了利潤。",
+      "explanation": "電費上升是影響決定的因素。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0336-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0336-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0336",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0336-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0337-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0337",
+      "formId": "CEEC108-L2-0337-F01",
+      "senseId": "CEEC108-L2-0337-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The sudden _____ of the cooling system forced the factory to suspend production until technicians could restore the equipment to normal working condition.",
+      "options": [
+        {
+          "text": "installation",
+          "partOfSpeech": "n.",
+          "rationaleZh": "安裝並非系統突然失去功能。",
+          "key": "A"
+        },
+        {
+          "text": "improvement",
+          "partOfSpeech": "n.",
+          "rationaleZh": "改善與被迫停產的線索不合。",
+          "key": "B"
+        },
+        {
+          "text": "failure",
+          "senseId": "CEEC108-L2-0337-S001",
+          "formId": "CEEC108-L2-0337-F01",
+          "partOfSpeech": "n.",
+          "key": "C"
+        },
+        {
+          "text": "inspection",
+          "partOfSpeech": "n.",
+          "rationaleZh": "檢查不代表設備已故障。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "failure",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "failure"
+      ],
+      "translation": "冷卻系統突然故障，工廠被迫暫停生產，直到技術人員恢復設備正常運作。",
+      "explanation": "restore equipment指出系統失靈。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0337-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0337-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0337",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0337-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0338-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0338",
+      "formId": "CEEC108-L2-0338-F01",
+      "senseId": "CEEC108-L2-0338-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "To make the selection process _____, the judges evaluated every application using identical standards and were not informed of the applicants' personal backgrounds.",
+      "options": [
+        {
+          "text": "fair",
+          "senseId": "CEEC108-L2-0338-S001",
+          "formId": "CEEC108-L2-0338-F01",
+          "partOfSpeech": "adj.",
+          "key": "A"
+        },
+        {
+          "text": "rapid",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "相同標準並不必然加快程序。",
+          "key": "B"
+        },
+        {
+          "text": "difficult",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "使用相同標準並隱去背景，目的是避免偏見，不會讓遴選程序變困難。",
+          "key": "C"
+        },
+        {
+          "text": "secret",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "未告知背景不代表整個程序保密。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "fair",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "fair"
+      ],
+      "translation": "為使遴選程序公平，評審以相同標準評估每份申請，且不知道申請人的個人背景。",
+      "explanation": "identical standards與隱藏背景指公平。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0338-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 strict 放回題幹接近成立 (相同標準也可視為嚴格)；改為 difficult。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0338-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0338",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0338-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0339-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0339",
+      "formId": "CEEC108-L2-0339-F01",
+      "senseId": "CEEC108-L2-0339-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The newspaper removed the article after an investigation revealed that several claims were _____, as official court records clearly showed the opposite.",
+      "options": [
+        {
+          "text": "false",
+          "senseId": "CEEC108-L2-0339-S001",
+          "formId": "CEEC108-L2-0339-F01",
+          "partOfSpeech": "adj.",
+          "key": "A"
+        },
+        {
+          "text": "accurate",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "說法若準確，法院紀錄不會顯示相反的事實，報社也不必撤文。",
+          "key": "B"
+        },
+        {
+          "text": "brief",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "簡短只涉及篇幅，與紀錄顯示事實相反無關，也不構成撤文理由。",
+          "key": "C"
+        },
+        {
+          "text": "unusual",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "unusual只表示罕見，不能由紀錄「顯示相反」推論出來，也不足以讓報社撤文。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "false",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "translation": "調查發現數項說法不實，法院官方紀錄明確顯示事實正好相反，報社因此撤下文章。",
+      "explanation": "official court records clearly showed the opposite指出說法與事實相反，即false。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0339-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：原題幹「were _____ and had been contradicted」可接任何形容詞，unusual 也成立；改寫題幹使空格與後文因果相連。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0339-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0339",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0339-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0343-S002-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0343",
+      "formId": "CEEC108-L2-0343-F01",
+      "senseId": "CEEC108-L2-0343-S002",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Most members of the committee _____ the proposal to extend library hours, as the current schedule prevents many working adults from using the facilities.",
+      "options": [
+        {
+          "text": "oppose",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "反對提案無法順應後文改善需求。",
+          "key": "A"
+        },
+        {
+          "text": "ignore",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "忽視提案不是表達支持。",
+          "key": "B"
+        },
+        {
+          "text": "delay",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "延後提案不表示認同內容。",
+          "key": "C"
+        },
+        {
+          "text": "favor",
+          "senseId": "CEEC108-L2-0343-S002",
+          "formId": "CEEC108-L2-0343-F01",
+          "partOfSpeech": "vt.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "favor",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "favor"
+      ],
+      "translation": "多數委員支持延長圖書館開放時間的提案，因現行時段使許多上班族無法使用設施。",
+      "explanation": "指出現行時段缺點並支持改善提案。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0343-S002-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0343-S002",
+          "revision": 2,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0343",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0343-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0346-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0346",
+      "formId": "CEEC108-L2-0346-F01",
+      "senseId": "CEEC108-L2-0346-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The most distinctive _____ of this apartment is its unusually large balcony, which offers residents an open view of the mountains beyond the city.",
+      "options": [
+        {
+          "text": "condition",
+          "partOfSpeech": "n.",
+          "rationaleZh": "屋況描述維護或品質，不是獨特構造。",
+          "key": "A"
+        },
+        {
+          "text": "location",
+          "partOfSpeech": "n.",
+          "rationaleZh": "位置不是陽台本身。",
+          "key": "B"
+        },
+        {
+          "text": "price",
+          "partOfSpeech": "n.",
+          "rationaleZh": "價格不等於建築特徵。",
+          "key": "C"
+        },
+        {
+          "text": "feature",
+          "senseId": "CEEC108-L2-0346-S001",
+          "formId": "CEEC108-L2-0346-F01",
+          "partOfSpeech": "n.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "feature",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "feature"
+      ],
+      "translation": "這間公寓最鮮明的特色是異常寬敞的陽台，讓住戶能欣賞城市之外的山景。",
+      "explanation": "陽台是公寓的特色。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0346-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0346-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0346",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0346-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0347-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0347",
+      "formId": "CEEC108-L2-0347-F01",
+      "senseId": "CEEC108-L2-0347-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Visitors must pay an entrance _____ at the museum unless they hold a valid membership card, which allows them to enter without charge.",
+      "options": [
+        {
+          "text": "tax",
+          "partOfSpeech": "n.",
+          "rationaleZh": "稅款由政府依法徵收，不等於門票費。",
+          "key": "A"
+        },
+        {
+          "text": "deposit",
+          "partOfSpeech": "n.",
+          "rationaleZh": "押金通常可退還，句中為入場收費。",
+          "key": "B"
+        },
+        {
+          "text": "fee",
+          "senseId": "CEEC108-L2-0347-S001",
+          "formId": "CEEC108-L2-0347-F01",
+          "partOfSpeech": "n.",
+          "key": "C"
+        },
+        {
+          "text": "fine",
+          "partOfSpeech": "n.",
+          "rationaleZh": "罰款涉及違規，入場未涉及違規。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "fee",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "fee"
+      ],
+      "translation": "除非持有可免費入場的有效會員卡，遊客必須支付博物館的入場費。",
+      "explanation": "pay及without charge指出費用。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0347-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0347-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0347",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0347-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0352-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0352",
+      "formId": "CEEC108-L2-0352-F01",
+      "senseId": "CEEC108-L2-0352-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "After years of studying marine animals, Dr. Chen has become well known in her _____ and is frequently invited to speak at international conferences.",
+      "options": [
+        {
+          "text": "field",
+          "senseId": "CEEC108-L2-0352-S001",
+          "formId": "CEEC108-L2-0352-F01",
+          "partOfSpeech": "n.",
+          "key": "A"
+        },
+        {
+          "text": "company",
+          "partOfSpeech": "n.",
+          "rationaleZh": "公司是機構，未提任職公司。",
+          "key": "B"
+        },
+        {
+          "text": "laboratory",
+          "partOfSpeech": "n.",
+          "rationaleZh": "實驗室是工作場所，不表示研究領域。",
+          "key": "C"
+        },
+        {
+          "text": "office",
+          "partOfSpeech": "n.",
+          "rationaleZh": "辦公室指工作地點而非學術範疇。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "field",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "field"
+      ],
+      "translation": "多年研究海洋動物後，陳博士在她的專業領域享有盛名，常受邀於國際研討會演講。",
+      "explanation": "研究與國際會議指出專業領域。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0352-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0352-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0352",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0352-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0353-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0353",
+      "formId": "CEEC108-L2-0353-F01",
+      "senseId": "CEEC108-L2-0353-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The actual sales _____ published in the annual report show that demand increased by nearly twenty percent compared with the same period last year.",
+      "options": [
+        {
+          "text": "predictions",
+          "partOfSpeech": "n.",
+          "rationaleZh": "預測指未來，不是已公布的實際銷售結果。",
+          "key": "A"
+        },
+        {
+          "text": "complaints",
+          "partOfSpeech": "n.",
+          "rationaleZh": "抱怨紀錄不直接表示銷售量。",
+          "key": "B"
+        },
+        {
+          "text": "figures",
+          "senseId": "CEEC108-L2-0353-S001",
+          "formId": "CEEC108-L2-0353-F01",
+          "partOfSpeech": "n.",
+          "key": "C"
+        },
+        {
+          "text": "targets",
+          "partOfSpeech": "n.",
+          "rationaleZh": "目標不代表實際增幅。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "figures",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "figures"
+      ],
+      "translation": "年度報告公布的實際銷售數字顯示，需求比去年同期增加近百分之二十。",
+      "explanation": "百分比比較依據是統計數字。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0353-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0353-S001",
+          "revision": 2,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0353",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0353-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0356-S002-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0356",
+      "formId": "CEEC108-L2-0356-F01",
+      "senseId": "CEEC108-L2-0356-S002",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Despite pressure from several investors, the director remained _____ in her decision not to release the product before all safety tests were completed.",
+      "options": [
+        {
+          "text": "flexible",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "flexible表示願意調整，與頂住投資人壓力、堅持不提前推出產品的決定矛盾。",
+          "key": "A"
+        },
+        {
+          "text": "firm",
+          "senseId": "CEEC108-L2-0356-S002",
+          "formId": "CEEC108-L2-0356-F01",
+          "partOfSpeech": "adj.",
+          "key": "B"
+        },
+        {
+          "text": "uncertain",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "不確定與堅持決策矛盾。",
+          "key": "C"
+        },
+        {
+          "text": "indifferent",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "漠不關心不能說明堅守安全要求。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "firm",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "firm"
+      ],
+      "translation": "儘管數位投資人施壓，主管仍堅定地決定在全部安全測試完成前不推出產品。",
+      "explanation": "despite pressure且未改變決策指出firm。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0356-S002-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 A 解析語意不清，重寫。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0356-S002",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0356",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0356-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0365-S002-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0365",
+      "formId": "CEEC108-L2-0365-F01",
+      "senseId": "CEEC108-L2-0365-S002",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "During the examination, candidates should _____ on the questions in front of them rather than worry about how quickly other students are working.",
+      "options": [
+        {
+          "text": "depend",
+          "partOfSpeech": "v.",
+          "rationaleZh": "depend on表示依賴題目，非專注作答。",
+          "key": "A"
+        },
+        {
+          "text": "focus",
+          "senseId": "CEEC108-L2-0365-S002",
+          "formId": "CEEC108-L2-0365-F01",
+          "partOfSpeech": "v.",
+          "key": "B"
+        },
+        {
+          "text": "comment",
+          "partOfSpeech": "v.",
+          "rationaleZh": "comment on指評論，非完成考試。",
+          "key": "C"
+        },
+        {
+          "text": "insist",
+          "partOfSpeech": "v.",
+          "rationaleZh": "insist on指堅持，不能表達集中注意力。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "focus",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "focus"
+      ],
+      "translation": "考試時應試者應專注眼前的題目，而非擔心其他學生作答的速度。",
+      "explanation": "focus on指集中注意力。",
+      "partOfSpeech": "v.",
+      "dedupeGroup": "DG-CEEC108-L2-0365-S002-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0365-S002",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0365",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0365-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0371-S002-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0371",
+      "formId": "CEEC108-L2-0371-F01",
+      "senseId": "CEEC108-L2-0371-S002",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The sudden increase in production costs could _____ smaller businesses to raise their prices even if they would prefer to keep them unchanged.",
+      "options": [
+        {
+          "text": "invite",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "邀請不含強制性。",
+          "key": "A"
+        },
+        {
+          "text": "persuade",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "說服著重使人接受觀點，非成本壓力下不得不做。",
+          "key": "B"
+        },
+        {
+          "text": "allow",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "allow表示允許，但商家原本不想漲價，成本上升是逼迫而非允許。",
+          "key": "C"
+        },
+        {
+          "text": "force",
+          "senseId": "CEEC108-L2-0371-S002",
+          "formId": "CEEC108-L2-0371-F01",
+          "partOfSpeech": "vt.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "force",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "force"
+      ],
+      "translation": "生產成本突然上升可能迫使小企業提高價格，即使他們希望維持原價。",
+      "explanation": "even if they prefer otherwise指出被迫。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0371-S002-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 C 解析語意不清，重寫。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0371-S002",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0371",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0371-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0373-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0373",
+      "formId": "CEEC108-L2-0373-F01",
+      "senseId": "CEEC108-L2-0373-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "It took several months for her to _____ the friend who had betrayed her trust, although he had repeatedly apologized for his behavior.",
+      "options": [
+        {
+          "text": "defend",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "辯護不是受傷者接受道歉。",
+          "key": "A"
+        },
+        {
+          "text": "forgive",
+          "senseId": "CEEC108-L2-0373-S001",
+          "formId": "CEEC108-L2-0373-F01",
+          "partOfSpeech": "vt.",
+          "key": "B"
+        },
+        {
+          "text": "admire",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "欣賞並非接受道歉的結果。",
+          "key": "C"
+        },
+        {
+          "text": "avoid",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "躲避不表示放下怨恨。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "forgive",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "forgive"
+      ],
+      "translation": "她花了數月才原諒背叛她信任的朋友，雖然對方已多次為自己的行為道歉。",
+      "explanation": "betrayed her trust及apologized指原諒。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0373-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0373-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0373",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0373-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0375-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0375",
+      "formId": "CEEC108-L2-0375-F01",
+      "senseId": "CEEC108-L2-0375-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Applicants are expected to wear _____ clothes to the interview rather than casual items such as shorts or sandals that are suitable for holidays.",
+      "options": [
+        {
+          "text": "outdoor",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "戶外服飾不是正式場合穿著的要求。",
+          "key": "A"
+        },
+        {
+          "text": "comfortable",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "舒適不等於符合面試禮節。",
+          "key": "B"
+        },
+        {
+          "text": "colorful",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "色彩鮮豔與正式程度無必然關係。",
+          "key": "C"
+        },
+        {
+          "text": "formal",
+          "senseId": "CEEC108-L2-0375-S001",
+          "formId": "CEEC108-L2-0375-F01",
+          "partOfSpeech": "adj.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "formal",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "formal"
+      ],
+      "translation": "申請者面試時應穿正式服裝，而非適合度假的短褲或涼鞋等休閒服飾。",
+      "explanation": "rather than casual指出正式。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0375-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0375-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0375",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0375-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0376-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0376",
+      "formId": "CEEC108-L2-0376-F01",
+      "senseId": "CEEC108-L2-0376-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The company's _____ president returned to the office as a guest speaker after retiring from the position and moving abroad three years earlier.",
+      "options": [
+        {
+          "text": "acting",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "代理職務通常指現時暫代。",
+          "key": "A"
+        },
+        {
+          "text": "deputy",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "副職並非曾任總裁的身分。",
+          "key": "B"
+        },
+        {
+          "text": "former",
+          "senseId": "CEEC108-L2-0376-S001",
+          "formId": "CEEC108-L2-0376-F01",
+          "partOfSpeech": "adj.",
+          "key": "C"
+        },
+        {
+          "text": "current",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "現任與已退休不合。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "former",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "former"
+      ],
+      "translation": "公司前任總裁三年前退休移居海外後，以客座講者身分回到辦公室。",
+      "explanation": "retiring from the position指出前任。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0376-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0376-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0376",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0376-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0380-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0380",
+      "formId": "CEEC108-L2-0380-F01",
+      "senseId": "CEEC108-L2-0380-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The two researchers hope to _____ their own nonprofit organization that will provide free educational resources to children in remote areas of the country.",
+      "options": [
+        {
+          "text": "inspect",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "檢查只能針對已存在的機構，無法讓他們擁有自己的組織。",
+          "key": "A"
+        },
+        {
+          "text": "close",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "關閉與希望成立組織、提供資源的目標相反。",
+          "key": "B"
+        },
+        {
+          "text": "join",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "their own表示由兩人自己成立，加入是參與他人已成立的組織。",
+          "key": "C"
+        },
+        {
+          "text": "found",
+          "senseId": "CEEC108-L2-0380-S001",
+          "formId": "CEEC108-L2-0380-F01",
+          "partOfSpeech": "vt.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "found",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "found"
+      ],
+      "translation": "兩位研究人員希望創立自己的非營利組織，為國內偏遠地區的孩童提供免費教育資源。",
+      "explanation": "their own與will provide顯示組織尚未成立，found指創立。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0380-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 join 放回原題幹可成立 (加入一個將提供資源的組織)；題幹加入 their own。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0380-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0380",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0380-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0386-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0386",
+      "formId": "CEEC108-L2-0386-F01",
+      "senseId": "CEEC108-L2-0386-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The primary _____ of the emergency button is to stop the machine immediately when an operator notices a problem that could cause an injury.",
+      "options": [
+        {
+          "text": "shape",
+          "partOfSpeech": "n.",
+          "rationaleZh": "形狀非停止機器的作用。",
+          "key": "A"
+        },
+        {
+          "text": "cost",
+          "partOfSpeech": "n.",
+          "rationaleZh": "成本是價格，非用途。",
+          "key": "B"
+        },
+        {
+          "text": "function",
+          "senseId": "CEEC108-L2-0386-S001",
+          "formId": "CEEC108-L2-0386-F01",
+          "partOfSpeech": "n.",
+          "key": "C"
+        },
+        {
+          "text": "position",
+          "partOfSpeech": "n.",
+          "rationaleZh": "位置說明按鈕在哪裡。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "function",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "function"
+      ],
+      "translation": "緊急按鈕的主要功能是操作員發現可能致傷問題時立即停止機器。",
+      "explanation": "to stop the machine說明用途。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0386-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0386-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0386",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0386-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0389-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0389",
+      "formId": "CEEC108-L2-0389-F01",
+      "senseId": "CEEC108-L2-0389-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Through months of supervised practice, the trainees gradually _____ enough confidence to carry out complex tasks without needing constant assistance from experienced staff.",
+      "options": [
+        {
+          "text": "gain",
+          "senseId": "CEEC108-L2-0389-S001",
+          "formId": "CEEC108-L2-0389-F01",
+          "partOfSpeech": "vt.",
+          "key": "A"
+        },
+        {
+          "text": "question",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "質疑信心不表示信心有所增加。",
+          "key": "B"
+        },
+        {
+          "text": "lose",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "失去信心與能獨立工作矛盾。",
+          "key": "C"
+        },
+        {
+          "text": "hide",
+          "partOfSpeech": "vt.",
+          "rationaleZh": "隱藏信心不是練習累積的結果。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "gain",
+      "correctOptionKey": "A",
+      "acceptedAnswers": [
+        "gain"
+      ],
+      "translation": "經過數月有人指導的練習，受訓者逐漸獲得足夠信心，能執行複雜任務而不必經驗豐富的員工持續協助。",
+      "explanation": "gradually及可獨立操作指出獲得信心。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0389-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0389-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0389",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0389-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0395-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0395",
+      "formId": "CEEC108-L2-0395-F01",
+      "senseId": "CEEC108-L2-0395-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The donor was so _____ that she paid the entire cost of the new reading room without asking for any recognition in return.",
+      "options": [
+        {
+          "text": "poor",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "貧困的人難以負擔整間閱覽室的費用，so…that的因果不成立。",
+          "key": "A"
+        },
+        {
+          "text": "careful",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "謹慎不表示無私捐助。",
+          "key": "B"
+        },
+        {
+          "text": "generous",
+          "senseId": "CEEC108-L2-0395-S001",
+          "formId": "CEEC108-L2-0395-F01",
+          "partOfSpeech": "adj.",
+          "key": "C"
+        },
+        {
+          "text": "proud",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "驕傲與不求表揚的主旨不符。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "generous",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "generous"
+      ],
+      "translation": "捐款者十分慷慨，支付新閱覽室的全部費用，且不求任何表揚。",
+      "explanation": "全額支付而不求回報指出慷慨。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0395-S001-GM-104",
+      "source": "revised",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 1,
+        "changeNote": "Claude 複核修訂：誘答 wealthy 放回題幹可成立 (富有到可支付全部費用)；改為 poor。",
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0395-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0395",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0395-F01",
+          "revision": 1,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0407-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0407",
+      "formId": "CEEC108-L2-0407-F01",
+      "senseId": "CEEC108-L2-0407-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "Rather than introduce the new software overnight, the school chose a _____ transition that would allow teachers several months to adjust to the changes.",
+      "options": [
+        {
+          "text": "temporary",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "暫時性不表示變更逐步推行。",
+          "key": "A"
+        },
+        {
+          "text": "complete",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "完整轉換未說明進行速度。",
+          "key": "B"
+        },
+        {
+          "text": "sudden",
+          "partOfSpeech": "adj.",
+          "rationaleZh": "突然轉換與數月適應時間相反。",
+          "key": "C"
+        },
+        {
+          "text": "gradual",
+          "senseId": "CEEC108-L2-0407-S001",
+          "formId": "CEEC108-L2-0407-F01",
+          "partOfSpeech": "adj.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "gradual",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "gradual"
+      ],
+      "translation": "學校不一夜之間引入新軟體，而是選擇循序漸進的轉換，讓教師有數月時間適應。",
+      "explanation": "rather than overnight與several months指出逐步進行。",
+      "partOfSpeech": "adj.",
+      "dedupeGroup": "DG-CEEC108-L2-0407-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0407-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0407",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0407-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0413-S001-GM01",
+      "questionType": "gsat-mock",
+      "entryId": "CEEC108-L2-0413",
+      "formId": "CEEC108-L2-0413-F01",
+      "senseId": "CEEC108-L2-0413-S001",
+      "officialLevel": 2,
+      "cefr": "B2",
+      "questionText": "The rapid _____ of the city's population over the past decade has created a shortage of housing and increased demand for public transportation.",
+      "options": [
+        {
+          "text": "movement",
+          "partOfSpeech": "n.",
+          "rationaleZh": "移動指位置變化，非總數上升。",
+          "key": "A"
+        },
+        {
+          "text": "growth",
+          "senseId": "CEEC108-L2-0413-S001",
+          "formId": "CEEC108-L2-0413-F01",
+          "partOfSpeech": "n.",
+          "key": "B"
+        },
+        {
+          "text": "distribution",
+          "partOfSpeech": "n.",
+          "rationaleZh": "分布指人口在區域間的配置。",
+          "key": "C"
+        },
+        {
+          "text": "decline",
+          "partOfSpeech": "n.",
+          "rationaleZh": "人口下降不符合需求增加的因果。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "growth",
+      "correctOptionKey": "B",
+      "acceptedAnswers": [
+        "growth"
+      ],
+      "translation": "過去十年城市人口快速成長，造成住宅短缺並增加大眾運輸需求。",
+      "explanation": "人口增加導致更多住房需求。",
+      "partOfSpeech": "n.",
+      "dedupeGroup": "DG-CEEC108-L2-0413-S001-GM-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0413-S001",
+          "revision": 1,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0413",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0413-F01",
+          "revision": 0,
+          "role": "answer"
+        }
+      ]
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0342-S002-PR01",
+      "questionType": "preposition",
+      "entryId": "CEEC108-L2-0342",
+      "formId": "CEEC108-L2-0342-F01",
+      "senseId": "CEEC108-L2-0342-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The supervisor refused to fault the new employee _____ making a mistake on his first day, because he had received no proper training.",
+      "options": [
+        {
+          "text": "to",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "to不能直接接此處的making來表示責怪原因。",
+          "key": "A"
+        },
+        {
+          "text": "about",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "about可搭配complain等動詞談論問題，但fault sb for才引出某人的過失。",
+          "key": "B"
+        },
+        {
+          "text": "for",
+          "senseId": "CEEC108-L2-0342-S002",
+          "formId": "CEEC108-L2-0342-F01",
+          "partOfSpeech": "prep.",
+          "key": "C"
+        },
+        {
+          "text": "with",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "with可表示伴隨，但fault sb with不引出責怪的理由。",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "for",
+      "correctOptionKey": "C",
+      "acceptedAnswers": [
+        "for"
+      ],
+      "translation": "主管不願因新員工第一天犯錯而責怪他，因為他並未接受適當訓練。",
+      "explanation": "fault sb for doing sth以for引出責怪的原因。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0342-S002-PR-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0342-S002",
+          "revision": 2,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0342",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0342-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0342-S002-C01",
+          "revision": 2,
+          "role": "stem"
+        }
+      ],
+      "collocationId": "CEEC108-L2-0342-S002-C01"
+    },
+    {
+      "questionId": "Q-CEEC108-L2-0380-S002-PR01",
+      "questionType": "preposition",
+      "entryId": "CEEC108-L2-0380",
+      "formId": "CEEC108-L2-0380-F01",
+      "senseId": "CEEC108-L2-0380-S002",
+      "officialLevel": 2,
+      "cefr": "B1",
+      "questionText": "The entire argument is founded _____ the assumption that resources are unlimited, a belief that recent scientific findings have called into serious question.",
+      "options": [
+        {
+          "text": "toward",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "toward表示方向，不能引出論點的基礎。",
+          "key": "A"
+        },
+        {
+          "text": "through",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "through表示途徑，並非論述所根據的假設。",
+          "key": "B"
+        },
+        {
+          "text": "from",
+          "partOfSpeech": "prep.",
+          "rationaleZh": "from表示來源，但不構成founded from an assumption的標準搭配。",
+          "key": "C"
+        },
+        {
+          "text": "on",
+          "senseId": "CEEC108-L2-0380-S002",
+          "formId": "CEEC108-L2-0380-F01",
+          "partOfSpeech": "prep.",
+          "key": "D"
+        }
+      ],
+      "correctAnswer": "on",
+      "correctOptionKey": "D",
+      "acceptedAnswers": [
+        "on"
+      ],
+      "translation": "整個論點建立在資源無限的假設上，而近期科學發現已嚴重質疑此一信念。",
+      "explanation": "be founded on表示以某假設為基礎。",
+      "partOfSpeech": "vt.",
+      "dedupeGroup": "DG-CEEC108-L2-0380-S002-PR-104",
+      "source": "authored",
+      "review": {
+        "status": "approved",
+        "author": "ChatGPT",
+        "revision": 0,
+        "aiReviewedBy": "Claude",
+        "aiReviewedAt": "2026-12-14T08:49:37+08:00",
+        "approvedBy": "Howard Chang",
+        "approvedAt": "2026-12-14T08:50:47+08:00"
+      },
+      "dependsOn": [
+        {
+          "id": "CEEC108-L2-0380-S002",
+          "revision": 2,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0380",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0380-F01",
+          "revision": 0,
+          "role": "answer"
+        },
+        {
+          "id": "CEEC108-L2-0380-S002-C01",
+          "revision": 2,
+          "role": "stem"
+        }
+      ],
+      "collocationId": "CEEC108-L2-0380-S002-C01"
+    }
+  ]
+}
