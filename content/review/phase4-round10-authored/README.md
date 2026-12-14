@@ -1,6 +1,6 @@
 # 第十輪 Authored 題庫 (QB-L1-010～QB-L6-010)：Claude 最終複核及核准匯入
 
-狀態：**依 Howard 2026-12-14 17:03 指示以 Howard Chang 名義核准，IMP-20261214-174620 匯入，v0.15.5 (PR #25)；合併及部署待 Howard 確認**。正式題目在 `content/questions/L1～L6/QB-L?-010.json`。
+狀態：**依 Howard 2026-12-14 17:03 指示以 Howard Chang 名義核准，IMP-20261214-174620 匯入；Howard 18:43 合併 PR #25 (main db1ea48，v0.15.5)，GitHub Pages 19:11 部署成功**。正式題目在 `content/questions/L1～L6/QB-L?-010.json`。
 
 - 基準：main f099858 (v0.15.3，含第七、八輪) 匯入，之後合併 main adb641d (v0.15.4，第九輪) 重建；ChatGPT 交付 `Vocabulary6000_Round10_Authored_PART07_FINAL.zip` (SHA-256 e3db7b3d…)
 - 791 題逐題複核 (不抽樣)：通過 416、Claude 內容修訂 287、只採納 ChatGPT 提案 13、只改介系詞題 partOfSpeech 欄位 75。題幹改寫 55、誘答更換 40。全部保留 Question ID、Sense ID、dedupeGroup 及正解選項，修訂題 revision +1、source revised、review.changeNote 記錄原因。
