@@ -9,7 +9,7 @@
   - 內容修訂：中文字義 58 (其中 35 個為多義字拆分後字義重疊)、例句 8、搭配詞文字 36 個字義、可數性 39、CEFR 22、用法標籤 15、文法說明 9 (審查用語改為學生說明)、用法說明 8、易混淆字 60 個詞條 (kind 更正、刪除 6 組低價值項目、補官方 ID)、衍生字 29 個詞條 (刪除 15 筆：自身詞形、名詞片語、反義字、屈折形；relation 更正)、字義群組 4、同反義字 3。
   - 多義字補強新增 1 個字義 (revision 0，author Claude)：temple n.「太陽穴」(熟字僻義)。
   - 字義原為 draft、詞條及詞形原為 pending，Claude 複核後改為 ai-reviewed 再核准 (只改審查狀態)；原檔 quizEnabled 欄位依匯入指南移除 (7 筆)。
-- review_gaps 7 筆低頻/特殊義項：sour S003、stone S002、steady S004、suck S002 修訂後保留教材並列為暫不出題提案；steel S002 (steel oneself)、steady S003 (副詞)、synthetic S002 (名詞 synthetics) 修訂說明後正常使用。
+- review_gaps 7 筆低頻/特殊義項：sour S003、stone S002、steady S004、suck S002 修訂後保留教材並列為暫不出題 (Howard 已確認)；steel S002 (steel oneself)、steady S003 (副詞)、synthetic S002 (名詞 synthetics) 修訂說明後正常使用。
 - 官方詞性缺口：subjective n.、suppress n.。不杜撰字義，只加學生可讀用法說明，記錄於 `content_revision_record_r9.json` 的 officialPosGaps。Howard 2026-12-14 決策卡確認列為正式例外 (formal-exception)，已納入全字庫追蹤清單 `content/review/official_pos_gap_index.json` (正式例外共 8)。
 - 暫緩：教材 0 筆。暫不出題 14 個字義 (`assessment_holds.json`)，保留完整教材；Howard 2026-12-14 決策卡照提案確認 (status decided)，已併入 `content/review/assessment_holds_index.json` (總表共 119)。
 - 音標後續複核：多音節詞形列於 `pronunciation_followup.json`，不阻擋部署。
