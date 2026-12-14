@@ -1,0 +1,223 @@
+{
+ "format": "vocab6000-lab/round8-authored-dedupe-protection",
+ "basedOn": "main c8d585a (v0.15.1)",
+ "checkedAt": "2026-12-14",
+ "checker": "Claude",
+ "chatgptBaselineOutdated": {
+  "chatgptBasedOn": "main 11673e1 (v0.14.5)",
+  "chatgptIndexes": {
+   "existingQuestions": 5796,
+   "assessmentHolds": 105,
+   "officialPosGaps": 6
+  },
+  "regeneratedFromMain": {
+   "existingQuestions": 6696,
+   "derivedAuthorized": 4,
+   "assessmentHolds": 136,
+   "officialPosGaps": 9
+  },
+  "note": "ChatGPT 的舊索引只作參考；正式匯入沿用 main 的 assessment_holds_index.json 及 official_pos_gap_index.json，不以第八輪舊基準覆蓋"
+ },
+ "crossRoundDedupe": {
+  "comparedAgainst": {
+   "mainQuestions": 6696,
+   "derivedAuthorized": 4,
+   "round7AuthoredPending": 923,
+   "round9AuthoredPending": 1231
+  },
+  "questionIdClash": [],
+  "dedupeGroupClash": [],
+  "stemClash": [],
+  "existingSensesReused": [],
+  "inBatchDuplicates": {
+   "questionId": [],
+   "dedupeGroup": [],
+   "stem": []
+  },
+  "round7And9PendingClash": {
+   "questionId": 0,
+   "dedupeGroup": 0,
+   "stem": 0
+  },
+  "similarStemsAtLeast045": [
+   {
+    "score": 0.605,
+    "pair": [
+     "Q-CEEC108-L1-0761-S001-PY01",
+     "Q-CEEC108-L1-0207-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.507,
+    "pair": [
+     "Q-CEEC108-L1-0771-S001-PY01",
+     "Q-CEEC108-L5-0792-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.506,
+    "pair": [
+     "Q-CEEC108-L1-0745-S002-PY01",
+     "Q-CEEC108-L1-0403-S004-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.485,
+    "pair": [
+     "Q-CEEC108-L1-0732-S006-RS01",
+     "Q-CEEC108-L5-0601-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.481,
+    "pair": [
+     "Q-CEEC108-L2-0808-S002-PY01",
+     "Q-CEEC108-L2-0474-S002-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.476,
+    "pair": [
+     "Q-CEEC108-L1-0813-S001-PY01",
+     "Q-CEEC108-L1-0588-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.474,
+    "pair": [
+     "Q-CEEC108-L3-0730-S001-CC01",
+     "Q-CEEC108-L3-0481-S003-GM01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.474,
+    "pair": [
+     "Q-CEEC108-L2-0782-S001-PY01",
+     "Q-CEEC108-L1-0055-S004-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.469,
+    "pair": [
+     "Q-CEEC108-L3-0736-S002-PY01",
+     "Q-CEEC108-L2-0488-S003-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.465,
+    "pair": [
+     "Q-CEEC108-L4-0784-S002-PR01",
+     "Q-CEEC108-L5-0584-S001-PR01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.452,
+    "pair": [
+     "Q-CEEC108-L6-0755-S001-PY01",
+     "Q-CEEC108-L6-0556-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   }
+  ],
+  "crossQuestionLeakRewritten": {
+   "againstMain": [
+    "Q-CEEC108-L1-0729-S001-CC01",
+    "Q-CEEC108-L1-0740-S001-CC01",
+    "Q-CEEC108-L1-0762-S001-PY01",
+    "Q-CEEC108-L1-0773-S004-RS01",
+    "Q-CEEC108-L2-0744-S001-CC01",
+    "Q-CEEC108-L2-0750-S001-CC01",
+    "Q-CEEC108-L2-0761-S001-PY01",
+    "Q-CEEC108-L2-0801-S001-CC01",
+    "Q-CEEC108-L3-0751-S001-CC01",
+    "Q-CEEC108-L3-0788-S001-PY01",
+    "Q-CEEC108-L4-0784-S001-PY01",
+    "Q-CEEC108-L4-0792-S001-GM01"
+   ],
+   "againstRound7And9Pending": [
+    "Q-CEEC108-L1-0731-S001-CC01",
+    "Q-CEEC108-L1-0751-S001-CC01",
+    "Q-CEEC108-L1-0757-S001-PY01",
+    "Q-CEEC108-L2-0749-S001-CC01",
+    "Q-CEEC108-L4-0744-S001-CC01",
+    "Q-CEEC108-L4-0783-S001-CC01"
+   ]
+  },
+  "crossQuestionLeakKept": [
+   {
+    "question": "Q-CEEC108-L1-0330-S001-CC01",
+    "answer": "friend",
+    "otherQuestion": "Q-CEEC108-L1-0724-S003-PY01",
+    "decision": "共用固定搭配 best friend，兩題情境不同 (鄰居上學／校外教學同房)，保留"
+   },
+   {
+    "question": "Q-CEEC108-L6-0719-S001-GM01",
+    "answer": "qualification",
+    "otherQuestion": "Q-CEEC108-L5-0340-S002-GM01",
+    "decision": "舊題 equivalent 句不含本題情境線索 (teaching qualification 應徵職位)，保留"
+   },
+   {
+    "question": "Q-CEEC108-L1-0740-S001-CC01",
+    "answer": "say",
+    "otherQuestion": "Q-CEEC108-L1-0015-S001-CC01",
+    "decision": "say 為 Level 1 基本動詞，舊題 (please say it _____) 測副詞，不構成洩答，保留"
+   },
+   {
+    "question": "Q-CEEC108-L1-0741-S001-CC01",
+    "answer": "school",
+    "otherQuestion": "Q-CEEC108-L1-0140-S003-RS01",
+    "decision": "school 為基本名詞，各題情境不同，保留"
+   },
+   {
+    "question": "Q-CEEC108-L3-0768-S001-CC01",
+    "answer": "scissors",
+    "otherQuestion": "Q-CEEC108-L6-0089-S002-GM01",
+    "decision": "舊題測 blunt，scissors 為共同名詞；本題測剪紙用具，情境不同，保留"
+   },
+   {
+    "question": "Q-CEEC108-L1-0741-S001-CC01",
+    "answer": "school",
+    "otherQuestion": "Q-CEEC108-L1-0910-S002-PY01 (第九輪待審)",
+    "decision": "school 為基本名詞，各題情境不同，保留"
+   }
+  ],
+  "sameSenseScenarioCheck": "同字義 PY/RS 題幹與 PR/GM 情境重複者以 scanH 篩出後逐對判斷；剩 9 組為同詞條不同字義、不洩答，保留"
+ },
+ "existingDataProtection": {
+  "questionIdChanged": 0,
+  "dedupeGroupChanged": 0,
+  "senseIdChanged": 0,
+  "correctAnswerChanged": 0,
+  "existingStudentQuestions": {
+   "old": 6664,
+   "new": 7629,
+   "existingChanged": 0,
+   "existingMissing": 0,
+   "added": 965,
+   "addedNotApproved": 0,
+   "sample": []
+  },
+  "assessmentHoldsIndex": "main 136 筆不變；第八輪 26 筆與 ChatGPT 交付逐字相同；暫緩字義目標題 0、誘答 0",
+  "officialPosGapIndex": "main 9 筆不變；第八輪 something n.、radiate adj.、reptile adj. 為 formal-exception，無題目測這些詞性",
+  "derivedPinned": "content/derived-pinned.json 4 筆不變 (沙盒 Derived 授權 4 → 4)",
+  "refreshment": "L6-0740-S004 有 Q-CEEC108-L6-0740-S004-PY01；L6-0741-S001 維持暫緩、無題目；L6-0741-S002 有 PY01",
+  "contentRevisionAndDependsOn": {
+   "staleDependsOn": 0,
+   "exampleIdAdded": [
+    "Q-CEEC108-L1-0777-S003-PY01 (題幹＝例句，補 exampleId 及 dependsOn role stem)"
+   ],
+   "materialFilesChanged": 0
+  },
+  "learningRecords": "既有題目 questionId、dedupeGroup 及內容不變；不改程式、IndexedDB/localStorage 結構及備份格式"
+ }
+}

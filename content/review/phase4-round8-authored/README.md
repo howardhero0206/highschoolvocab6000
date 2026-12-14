@@ -1,0 +1,19 @@
+# 第八輪 Authored 題庫 (QB-L1-008～QB-L6-008)：Claude 獨立複核 (待核准)
+
+狀態：**Claude 複核、修訂、驗證及沙盒匯入預演完成；全部仍為 pending，待 Howard 核准後才正式匯入**。學生網站目前不受影響。
+
+- 基準：main c8d585a (v0.15.1)；ChatGPT 交付 `Vocabulary6000_Round8_Authored_PART07_final_cumulative.zip` (SHA-256 0ac744d4…)，其 v0.14.5 索引 (5,796 題、holds 105、POS 例外 6) 已過時，全部以 main 重產 (6,696 題、holds 136、POS 例外 9)。
+- 965 題逐題複核：通過 506、修訂 459 (第二答案 123、解析不具體/hedge/循環 308、跨題洩答 18、冠詞洩題 10、其他 8，計次)；刪除 0、暫緩 0。保留全部 Question ID、dedupeGroup、senseId 及正解，revision 0→1。
+- 2,895 則誘答解析：通過 2,222、改寫 605、誘答更換 68；題幹改寫 97 題。PART 07 修訂 14 題：通過 7、再修 7。
+- 991 字義：可命題 965 個 100% 覆蓋；第八輪 26 個暫不出題字義目標題 0、誘答 0 (main 總表 136 不變)。
+- 跨題洩答：對 main 6,696 題＋Derived 4 題、第七輪待審 923 題及第九輪待審 1,231 題雙向比對。
+- 驗證：六級 validate_content 錯誤 0、警告 0；沙盒 stage→approve (模擬)→lock→promote 通過，學生端 6,668 → 7,633，既有 6,664 題逐題不變；CI 等同檢查全過；E2E phase3 32/32、phase2-quiz 98/98、scenarios 64/64、停用字義 58/58、GSAT 隔離 29/29；單元 Node 6/6、Python 76/76。
+
+| 檔案 | 內容 |
+|---|---|
+| `questions_pending/QB-L?-008.json` | 修訂後題庫 (pending；核准匯入時移到 `content/questions/L?/`) |
+| `question_revision_record.json` | 459 題修訂前後完整題目、SHA-256、類別、原因 |
+| `validation.json` | 匯入前驗證、沙盒、測試及全庫統計 |
+| `sense_coverage_register.json` | 991 字義覆蓋登記 |
+| `holds_and_pos_exceptions.json` | 26 個暫不出題字義、3 個官方詞性正式例外、refreshment 檢查 |
+| `dedupe_and_protection.json` | 跨輪去重、跨題洩答判定及既有資料保護 |
