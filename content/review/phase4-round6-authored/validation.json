@@ -1,0 +1,863 @@
+{
+ "format": "vocab6000-lab/round6-authored-validation",
+ "basedOn": "main 11673e1 (v0.14.5)",
+ "validatedAt": "2026-12-14",
+ "validator": "Claude",
+ "overall": "PASS",
+ "checks": {
+  "基準": "main 11673e1 (v0.14.5，含第五輪 Authored QB-L?-005 及第八輪教材)；未沿用 ChatGPT 的 v0.14.1 索引；複核期間 main 由 1aaf003 前進到 11673e1，已全部重驗",
+  "交付檔 SHA256SUMS": "26/26 相符",
+  "題庫 Schema 及內容驗證 (validate_content questions，六級)": {
+   "QB-L1-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L2-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L3-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L4-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L5-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   },
+   "QB-L6-006": {
+    "schema": "通過",
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  "品質警告 (冠詞、大小寫、選項重疊、解析模板)": "修訂前 16 筆 quality-article、1 筆 distractor-same-group 錯誤 → 修訂後 0",
+  "字義覆蓋": {
+   "senses": 903,
+   "held": 17,
+   "assessable": 886,
+   "covered": 886,
+   "missing": [],
+   "extra": []
+  },
+  "熟字僻義覆蓋": {
+   "confirmedRareEligible": 49,
+   "RSquestions": 49,
+   "missing": []
+  },
+  "介系詞題": {
+   "PRquestions": 93,
+   "answerNotParticle": [],
+   "duplicateCollocation": []
+  },
+  "題型分布": {
+   "rare-sense": 49,
+   "cloze-choice": 254,
+   "polysemy": 363,
+   "preposition": 93,
+   "gsat-mock": 137
+  },
+  "固定 ID": {
+   "questionIdClash": [],
+   "dedupeGroupClash": [],
+   "stemClash": [],
+   "existingSensesReused": [],
+   "inBatchDuplicates": []
+  },
+  "跨輪/跨題型/同字義去重 (比對對象)": {
+   "mainQuestions": 5796,
+   "round5Pending": 0,
+   "derivedAuthorized": 4
+  },
+  "相似題幹 (≥0.45) 人工判定": [
+   {
+    "pair": [
+     "Q-CEEC108-L3-0536-S002-PY01",
+     "Q-CEEC108-L3-0536-S001-PY01"
+    ],
+    "score": 0.566,
+    "decision": "保留 (同字不同義)"
+   },
+   {
+    "pair": [
+     "Q-CEEC108-L3-0530-S002-PY01",
+     "Q-CEEC108-L1-0123-S003-RS01"
+    ],
+    "score": 0.518,
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "pair": [
+     "Q-CEEC108-L1-0532-S002-PY01",
+     "Q-CEEC108-L1-0339-S001-PY01"
+    ],
+    "score": 0.499,
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "pair": [
+     "Q-CEEC108-L1-0616-S002-PY01",
+     "Q-CEEC108-L1-0431-S002-PY01"
+    ],
+    "score": 0.487,
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "pair": [
+     "Q-CEEC108-L1-0517-S001-CC01",
+     "Q-CEEC108-L1-0574-S001-PY01"
+    ],
+    "score": 0.452,
+    "decision": "保留 (目標字不同、不洩答)"
+   }
+  ],
+  "教材—題目完整性 (dependsOn、senseId/formId/entryId、例句/搭配詞 revision)": "0 問題 (validate_content 及 import_batch stage 檢查)",
+  "revision 分布": {
+   "0/authored": 551,
+   "1/revised": 338,
+   "1/authored": 6,
+   "2/revised": 1
+  },
+  "暫緩總表重產": {
+   "basedOn": "main 11673e1 (v0.14.5)",
+   "perRoundTotal": 105,
+   "perRound": {
+    "phase4-round1": 6,
+    "phase4-round2": 5,
+    "phase4-round3": 5,
+    "phase4-round4": 14,
+    "phase4-round5": 22,
+    "phase4-round6": 17,
+    "phase4-round7": 10,
+    "phase4-round8": 26
+   },
+   "mainIndexCount": 105,
+   "identical": true,
+   "onlyInIndex": [],
+   "onlyInRoundFiles": [],
+   "holdSensesMissingFromContent": [],
+   "activeQuestionsOnHeldSenses": []
+  },
+  "暫緩字義出題": "0 (17 個 held 字義無題目)",
+  "既有題目索引": {
+   "basedOn": "main 11673e1 (v0.14.5)",
+   "total": 5796,
+   "counts": {
+    "approved-active": 5764,
+    "held-or-not-approved": 32
+   },
+   "derivedAuthorized": 4
+  },
+  "沙盒整合 (git worktree，main 11673e1＋本輪，版本暫標 0.14.6)": {
+   "worktree": "git worktree (detached) main 11673e1 (v0.14.5)，版本暫標 0.14.6，未提交、未推送",
+   "importId": "IMP-20261214-114903 (沙盒；approve 以 Howard Chang 名義僅為模擬流程，非正式核准)",
+   "stage": "6 個檔案，錯誤 0、警告 0；題目 896",
+   "approve+lock": "896 題",
+   "promoteDryRun": "可以移入",
+   "promote": "通過：Derived 候選產生、build_data、build_offline、build_data --check、build_derived --check、build_offline --check、單元測試",
+   "earlierBase": "複核期間 main 由 1aaf003 前進到 11673e1；先前 1aaf003 沙盒 (IMP-20261214-111049) 也已通過。當時第一次 promote 在單元測試 test_production_data_has_no_mock 失敗並完整還原：137 題學測模擬 dedupeGroup 字尾 -MOCK 進入 data/ 觸發防護；技術修正為 -GM-R6 後通過",
+   "holdsPinnedBatchesChanged": false,
+   "contentDerivedChanged": false
+  },
+  "測試": {
+   "unit (tests/unit，76 項)": "76/76 通過 (promote 內建，main 11673e1 沙盒)",
+   "batch (tests/batch/test_import_batch.py)": "11/11 通過 (約 22 分鐘，於 1aaf003 沙盒；11673e1 的 tools/、tests/、js/ 只改版本號，未重跑)",
+   "e2e phase3": "32/32 通過",
+   "e2e phase2-quiz": "98/98 通過",
+   "e2e scenarios (partial＋large 模擬資料)": "64/64 通過",
+   "e2e isolation (GSAT Vocabulary Lab 唯讀匿名 clone 640f588)": "29/29 通過",
+   "e2e retired-sense (預設：舊批次核准版本 → 停用)": "58/58 通過",
+   "e2e retired-sense --old-ref main 1aaf003 (於 1aaf003 沙盒)": "54/58；4 項失敗都是「停用字義應在舊版字庫中」「字義總數＝舊版減停用字義」等比較。唯一的停用字義 chest S003 在 main 已停用，本輪只加題目、沒有新停用字義，屬預期結果，非回歸",
+   "check-isolation.mjs": "通過 (93 個檔案)",
+   "check-ui-text.mjs": "通過"
+  },
+  "學生端題數 (data/quiz)": {
+   "before_main": {
+    "byLevel": {
+     "1": {
+      "cloze-choice": 252,
+      "gsat-mock": 153,
+      "polysemy": 594,
+      "preposition": 95,
+      "rare-sense": 111
+     },
+     "2": {
+      "cloze-choice": 299,
+      "gsat-mock": 153,
+      "polysemy": 420,
+      "preposition": 54,
+      "rare-sense": 94
+     },
+     "3": {
+      "cloze-choice": 309,
+      "gsat-mock": 153,
+      "matching": 1,
+      "polysemy": 314,
+      "preposition": 57,
+      "rare-sense": 106
+     },
+     "4": {
+      "cloze-choice": 301,
+      "gsat-mock": 154,
+      "polysemy": 321,
+      "preposition": 59,
+      "rare-sense": 86
+     },
+     "5": {
+      "cloze-choice": 351,
+      "gsat-mock": 153,
+      "matching": 1,
+      "polysemy": 231,
+      "preposition": 52,
+      "rare-sense": 56
+     },
+     "6": {
+      "cloze-choice": 316,
+      "gsat-mock": 154,
+      "matching": 2,
+      "polysemy": 259,
+      "preposition": 57,
+      "rare-sense": 50
+     }
+    },
+    "byType": {
+     "cloze-choice": 1828,
+     "gsat-mock": 920,
+     "polysemy": 2139,
+     "preposition": 374,
+     "rare-sense": 503,
+     "matching": 4
+    },
+    "total": 5768
+   },
+   "after_sandbox": {
+    "byLevel": {
+     "1": {
+      "cloze-choice": 306,
+      "gsat-mock": 160,
+      "polysemy": 711,
+      "preposition": 105,
+      "rare-sense": 119
+     },
+     "2": {
+      "cloze-choice": 352,
+      "gsat-mock": 166,
+      "polysemy": 474,
+      "preposition": 70,
+      "rare-sense": 108
+     },
+     "3": {
+      "cloze-choice": 362,
+      "gsat-mock": 171,
+      "matching": 1,
+      "polysemy": 374,
+      "preposition": 66,
+      "rare-sense": 115
+     },
+     "4": {
+      "cloze-choice": 334,
+      "gsat-mock": 181,
+      "polysemy": 363,
+      "preposition": 85,
+      "rare-sense": 91
+     },
+     "5": {
+      "cloze-choice": 377,
+      "gsat-mock": 187,
+      "matching": 1,
+      "polysemy": 286,
+      "preposition": 70,
+      "rare-sense": 64
+     },
+     "6": {
+      "cloze-choice": 351,
+      "gsat-mock": 192,
+      "matching": 2,
+      "polysemy": 294,
+      "preposition": 71,
+      "rare-sense": 55
+     }
+    },
+    "byType": {
+     "cloze-choice": 2082,
+     "gsat-mock": 1057,
+     "polysemy": 2502,
+     "preposition": 467,
+     "rare-sense": 552,
+     "matching": 4
+    },
+    "total": 6664
+   }
+  },
+  "既有學生端題目": "學生端既有 5,764 題 (依 defaults 還原後) 逐題相同 (main 11673e1 對沙盒)；新增 896 題全部 reviewStatus approved (沙盒)",
+  "Derived": {
+   "authorized": 4,
+   "candidates_before": 48078,
+   "candidates_after": 48078,
+   "content/derived 變更": 0
+  }
+ },
+ "libraryStats": {
+  "main": {
+   "manifest": {
+    "dataVersion": "0.14.5",
+    "counts": {
+     "official": 6012,
+     "contentEntries": 4900,
+     "completeEntries": 4900,
+     "approvedSenses": 8335,
+     "approvedQuestions": 5764,
+     "derivedQuestions": 4,
+     "derivedCandidates": 48078,
+     "derivedExcluded": 0
+    }
+   },
+   "studentQuiz": {
+    "byLevel": {
+     "1": {
+      "cloze-choice": 252,
+      "gsat-mock": 153,
+      "polysemy": 594,
+      "preposition": 95,
+      "rare-sense": 111
+     },
+     "2": {
+      "cloze-choice": 299,
+      "gsat-mock": 153,
+      "polysemy": 420,
+      "preposition": 54,
+      "rare-sense": 94
+     },
+     "3": {
+      "cloze-choice": 309,
+      "gsat-mock": 153,
+      "matching": 1,
+      "polysemy": 314,
+      "preposition": 57,
+      "rare-sense": 106
+     },
+     "4": {
+      "cloze-choice": 301,
+      "gsat-mock": 154,
+      "polysemy": 321,
+      "preposition": 59,
+      "rare-sense": 86
+     },
+     "5": {
+      "cloze-choice": 351,
+      "gsat-mock": 153,
+      "matching": 1,
+      "polysemy": 231,
+      "preposition": 52,
+      "rare-sense": 56
+     },
+     "6": {
+      "cloze-choice": 316,
+      "gsat-mock": 154,
+      "matching": 2,
+      "polysemy": 259,
+      "preposition": 57,
+      "rare-sense": 50
+     }
+    },
+    "byType": {
+     "cloze-choice": 1828,
+     "gsat-mock": 920,
+     "polysemy": 2139,
+     "preposition": 374,
+     "rare-sense": 503,
+     "matching": 4
+    },
+    "total": 5768
+   },
+   "materialRounds": {
+    "000": {
+     "entries": 100,
+     "senses": 321,
+     "batches": [
+      "B-L1-000-R01",
+      "B-L2-000-R01",
+      "B-L3-000-R01",
+      "B-L4-000-R01",
+      "B-L5-000-R01",
+      "B-L6-000-R01"
+     ]
+    },
+    "001": {
+     "entries": 600,
+     "senses": 1101,
+     "batches": [
+      "B-L1-001",
+      "B-L2-001",
+      "B-L3-001",
+      "B-L4-001",
+      "B-L5-001",
+      "B-L6-001"
+     ]
+    },
+    "002": {
+     "entries": 600,
+     "senses": 1132,
+     "batches": [
+      "B-L1-002-R01",
+      "B-L2-002-R01",
+      "B-L3-002-R01",
+      "B-L4-002",
+      "B-L5-002-R01",
+      "B-L6-002"
+     ]
+    },
+    "003": {
+     "entries": 600,
+     "senses": 1135,
+     "batches": [
+      "B-L1-003-R01",
+      "B-L2-003-R01",
+      "B-L3-003-R01",
+      "B-L4-003-R01",
+      "B-L5-003-R01",
+      "B-L6-003-R01"
+     ]
+    },
+    "004": {
+     "entries": 600,
+     "senses": 908,
+     "batches": [
+      "B-L1-004-R01",
+      "B-L2-004-R01",
+      "B-L3-004-R01",
+      "B-L4-004-R01",
+      "B-L5-004-R01",
+      "B-L6-004-R01"
+     ]
+    },
+    "005": {
+     "entries": 600,
+     "senses": 913,
+     "batches": [
+      "B-L1-005",
+      "B-L2-005",
+      "B-L3-005",
+      "B-L4-005",
+      "B-L5-005",
+      "B-L6-005"
+     ]
+    },
+    "006": {
+     "entries": 600,
+     "senses": 903,
+     "batches": [
+      "B-L1-006",
+      "B-L2-006",
+      "B-L3-006",
+      "B-L4-006",
+      "B-L5-006",
+      "B-L6-006"
+     ]
+    },
+    "007": {
+     "entries": 600,
+     "senses": 932,
+     "batches": [
+      "B-L1-007",
+      "B-L2-007",
+      "B-L3-007",
+      "B-L4-007",
+      "B-L5-007",
+      "B-L6-007"
+     ]
+    },
+    "008": {
+     "entries": 600,
+     "senses": 991,
+     "batches": [
+      "B-L1-008",
+      "B-L2-008",
+      "B-L3-008",
+      "B-L4-008",
+      "B-L5-008",
+      "B-L6-008"
+     ]
+    }
+   },
+   "questionBatches": {
+    "000": {
+     "total": 300,
+     "approved": 300,
+     "cloze-choice": 100,
+     "rare-sense": 40,
+     "polysemy": 60,
+     "preposition": 50,
+     "gsat-mock": 50
+    },
+    "001": {
+     "total": 1100,
+     "approved": 1068,
+     "polysemy": 222,
+     "cloze-choice": 469,
+     "preposition": 14,
+     "rare-sense": 95,
+     "gsat-mock": 300,
+     "ai-reviewed": 32
+    },
+    "002": {
+     "total": 1159,
+     "approved": 1159,
+     "polysemy": 651,
+     "cloze-choice": 308,
+     "rare-sense": 164,
+     "preposition": 18,
+     "gsat-mock": 18
+    },
+    "003": {
+     "total": 1130,
+     "approved": 1130,
+     "cloze-choice": 178,
+     "polysemy": 459,
+     "rare-sense": 108,
+     "preposition": 85,
+     "gsat-mock": 300
+    },
+    "004": {
+     "total": 894,
+     "approved": 894,
+     "rare-sense": 37,
+     "cloze-choice": 381,
+     "polysemy": 339,
+     "preposition": 125,
+     "gsat-mock": 12
+    },
+    "005": {
+     "total": 1028,
+     "approved": 1028,
+     "cloze-choice": 404,
+     "polysemy": 428,
+     "rare-sense": 59,
+     "gsat-mock": 60,
+     "preposition": 77
+    },
+    "104": {
+     "total": 185,
+     "approved": 185,
+     "gsat-mock": 180,
+     "preposition": 5
+    }
+   }
+  },
+  "afterImportSandbox": {
+   "manifest": {
+    "dataVersion": "0.14.6",
+    "counts": {
+     "official": 6012,
+     "contentEntries": 4900,
+     "completeEntries": 4900,
+     "approvedSenses": 8335,
+     "approvedQuestions": 6660,
+     "derivedQuestions": 4,
+     "derivedCandidates": 48078,
+     "derivedExcluded": 0
+    }
+   },
+   "studentQuiz": {
+    "byLevel": {
+     "1": {
+      "cloze-choice": 306,
+      "gsat-mock": 160,
+      "polysemy": 711,
+      "preposition": 105,
+      "rare-sense": 119
+     },
+     "2": {
+      "cloze-choice": 352,
+      "gsat-mock": 166,
+      "polysemy": 474,
+      "preposition": 70,
+      "rare-sense": 108
+     },
+     "3": {
+      "cloze-choice": 362,
+      "gsat-mock": 171,
+      "matching": 1,
+      "polysemy": 374,
+      "preposition": 66,
+      "rare-sense": 115
+     },
+     "4": {
+      "cloze-choice": 334,
+      "gsat-mock": 181,
+      "polysemy": 363,
+      "preposition": 85,
+      "rare-sense": 91
+     },
+     "5": {
+      "cloze-choice": 377,
+      "gsat-mock": 187,
+      "matching": 1,
+      "polysemy": 286,
+      "preposition": 70,
+      "rare-sense": 64
+     },
+     "6": {
+      "cloze-choice": 351,
+      "gsat-mock": 192,
+      "matching": 2,
+      "polysemy": 294,
+      "preposition": 71,
+      "rare-sense": 55
+     }
+    },
+    "byType": {
+     "cloze-choice": 2082,
+     "gsat-mock": 1057,
+     "polysemy": 2502,
+     "preposition": 467,
+     "rare-sense": 552,
+     "matching": 4
+    },
+    "total": 6664
+   },
+   "materialRounds": {
+    "000": {
+     "entries": 100,
+     "senses": 321,
+     "batches": [
+      "B-L1-000-R01",
+      "B-L2-000-R01",
+      "B-L3-000-R01",
+      "B-L4-000-R01",
+      "B-L5-000-R01",
+      "B-L6-000-R01"
+     ]
+    },
+    "001": {
+     "entries": 600,
+     "senses": 1101,
+     "batches": [
+      "B-L1-001",
+      "B-L2-001",
+      "B-L3-001",
+      "B-L4-001",
+      "B-L5-001",
+      "B-L6-001"
+     ]
+    },
+    "002": {
+     "entries": 600,
+     "senses": 1132,
+     "batches": [
+      "B-L1-002-R01",
+      "B-L2-002-R01",
+      "B-L3-002-R01",
+      "B-L4-002",
+      "B-L5-002-R01",
+      "B-L6-002"
+     ]
+    },
+    "003": {
+     "entries": 600,
+     "senses": 1135,
+     "batches": [
+      "B-L1-003-R01",
+      "B-L2-003-R01",
+      "B-L3-003-R01",
+      "B-L4-003-R01",
+      "B-L5-003-R01",
+      "B-L6-003-R01"
+     ]
+    },
+    "004": {
+     "entries": 600,
+     "senses": 908,
+     "batches": [
+      "B-L1-004-R01",
+      "B-L2-004-R01",
+      "B-L3-004-R01",
+      "B-L4-004-R01",
+      "B-L5-004-R01",
+      "B-L6-004-R01"
+     ]
+    },
+    "005": {
+     "entries": 600,
+     "senses": 913,
+     "batches": [
+      "B-L1-005",
+      "B-L2-005",
+      "B-L3-005",
+      "B-L4-005",
+      "B-L5-005",
+      "B-L6-005"
+     ]
+    },
+    "006": {
+     "entries": 600,
+     "senses": 903,
+     "batches": [
+      "B-L1-006",
+      "B-L2-006",
+      "B-L3-006",
+      "B-L4-006",
+      "B-L5-006",
+      "B-L6-006"
+     ]
+    },
+    "007": {
+     "entries": 600,
+     "senses": 932,
+     "batches": [
+      "B-L1-007",
+      "B-L2-007",
+      "B-L3-007",
+      "B-L4-007",
+      "B-L5-007",
+      "B-L6-007"
+     ]
+    },
+    "008": {
+     "entries": 600,
+     "senses": 991,
+     "batches": [
+      "B-L1-008",
+      "B-L2-008",
+      "B-L3-008",
+      "B-L4-008",
+      "B-L5-008",
+      "B-L6-008"
+     ]
+    }
+   },
+   "questionBatches": {
+    "000": {
+     "total": 300,
+     "approved": 300,
+     "cloze-choice": 100,
+     "rare-sense": 40,
+     "polysemy": 60,
+     "preposition": 50,
+     "gsat-mock": 50
+    },
+    "001": {
+     "total": 1100,
+     "approved": 1068,
+     "polysemy": 222,
+     "cloze-choice": 469,
+     "preposition": 14,
+     "rare-sense": 95,
+     "gsat-mock": 300,
+     "ai-reviewed": 32
+    },
+    "002": {
+     "total": 1159,
+     "approved": 1159,
+     "polysemy": 651,
+     "cloze-choice": 308,
+     "rare-sense": 164,
+     "preposition": 18,
+     "gsat-mock": 18
+    },
+    "003": {
+     "total": 1130,
+     "approved": 1130,
+     "cloze-choice": 178,
+     "polysemy": 459,
+     "rare-sense": 108,
+     "preposition": 85,
+     "gsat-mock": 300
+    },
+    "004": {
+     "total": 894,
+     "approved": 894,
+     "rare-sense": 37,
+     "cloze-choice": 381,
+     "polysemy": 339,
+     "preposition": 125,
+     "gsat-mock": 12
+    },
+    "005": {
+     "total": 1028,
+     "approved": 1028,
+     "cloze-choice": 404,
+     "polysemy": 428,
+     "rare-sense": 59,
+     "gsat-mock": 60,
+     "preposition": 77
+    },
+    "006": {
+     "total": 896,
+     "approved": 896,
+     "rare-sense": 49,
+     "cloze-choice": 254,
+     "polysemy": 363,
+     "preposition": 93,
+     "gsat-mock": 137
+    },
+    "104": {
+     "total": 185,
+     "approved": 185,
+     "gsat-mock": 180,
+     "preposition": 5
+    }
+   }
+  },
+  "rounds": {
+   "Pilot (000)": {
+    "materials": "100 詞條，已上線",
+    "questions": "QB-L?-000 300 題，已上線",
+    "status": "已部署"
+   },
+   "第一輪 (001)": {
+    "materials": "600 詞條，已上線",
+    "questions": "QB-L?-001 1,100 題 (暫緩 32)，已上線",
+    "status": "已部署"
+   },
+   "第二輪 (002)": {
+    "materials": "600 詞條，已上線",
+    "questions": "QB-L?-002 1,159 題，已上線",
+    "status": "已部署"
+   },
+   "第三輪 (003)": {
+    "materials": "600 詞條，已上線",
+    "questions": "QB-L?-003 1,130 題，已上線",
+    "status": "已部署"
+   },
+   "第四輪 (004)": {
+    "materials": "600 詞條，已上線",
+    "questions": "QB-L?-004 894 題＋增補 QB-L?-104 185 題，已上線",
+    "status": "已部署 (COMPLETED)"
+   },
+   "第五輪 (005)": {
+    "materials": "600 詞條，已上線",
+    "questions": "QB-L?-005 1,028 題，v0.14.4 已上線 (PR #19)",
+    "status": "已部署"
+   },
+   "第六輪 (006)": {
+    "materials": "600 詞條／903 字義，已上線",
+    "questions": "QB-L?-006 896 題：Claude 複核完成，pending",
+    "status": "待 Howard 核准匯入"
+   },
+   "第七輪 (007)": {
+    "materials": "600 詞條／932 字義，v0.14.3 已上線 (PR #15)",
+    "questions": "QB-L?-007 待 ChatGPT 命題",
+    "status": "教材已部署"
+   },
+   "第八輪 (008)": {
+    "materials": "600 詞條／991 字義，v0.14.5 已上線 (PR #14，原 v0.13.0)",
+    "questions": "QB-L?-008 待 ChatGPT 命題",
+    "status": "教材已部署"
+   },
+   "第九輪 (009)": {
+    "materials": "600 詞條，PR #17 (v0.15.0) 待合併",
+    "questions": "未開始 (由 ChatGPT 命題)",
+    "status": "教材待合併"
+   }
+  }
+ }
+}

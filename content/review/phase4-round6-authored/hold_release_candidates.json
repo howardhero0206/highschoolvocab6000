@@ -1,0 +1,293 @@
+{
+ "format": "vocab6000-lab/round6-hold-release-candidates",
+ "basedOn": "main 11673e1 (v0.14.5)",
+ "author": "Claude",
+ "status": "proposal",
+ "note": "僅為提案：4 個字義仍為 held、releaseAuthorized=false，題目未放入 questions_pending、不匯入。Howard 確認解除後，才移除第六輪暫緩紀錄、重產總表，並依正常流程 (複核→核准→匯入) 處理這 4 題。題目已通過 validate_content (錯誤 0、警告 0)，questionId、dedupeGroup 與全庫及本輪 896 題不衝突。",
+ "candidates": [
+  {
+   "questionId": "Q-CEEC108-L4-0558-S002-PY01",
+   "questionType": "polysemy",
+   "entryId": "CEEC108-L4-0558",
+   "formId": "CEEC108-L4-0558-F01",
+   "senseId": "CEEC108-L4-0558-S002",
+   "officialLevel": 4,
+   "cefr": "B2",
+   "questionText": "An intimate of the writer was trusted with letters that were never shared with the public.",
+   "options": [
+    {
+     "text": "親密的；私密的(形容詞)",
+     "rationaleZh": "An intimate of the writer 前有冠詞 An、後接 of 片語並當主詞，是名詞，不是修飾名詞的形容詞。",
+     "key": "A"
+    },
+    {
+     "text": "密友(較正式)",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L4-0558-S002",
+     "formId": "CEEC108-L4-0558-F01",
+     "key": "B"
+    },
+    {
+     "text": "仇人",
+     "rationaleZh": "was trusted with letters 表示此人受作家信任，仇人不會被託付私人信件。",
+     "key": "C"
+    },
+    {
+     "text": "陌生人",
+     "rationaleZh": "能保管 letters that were never shared with the public 的人與作家關係很近，不是陌生人。",
+     "key": "D"
+    }
+   ],
+   "correctAnswer": "密友(較正式)",
+   "acceptedAnswers": [
+    "密友(較正式)"
+   ],
+   "translation": "作家的一位密友受託保管從未公開的信件。",
+   "explanation": "An intimate of the writer 是「冠詞＋名詞＋of」的名詞用法；was trusted with letters that were never shared with the public 顯示此人深受作家信任。屬較正式用法。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L4-0558-S002-MEAN",
+   "source": "authored",
+   "review": {
+    "status": "pending",
+    "author": "Claude",
+    "revision": 0,
+    "changeNote": "Claude 暫緩解除候選題 (提案)：Howard 確認解除前不得匯入。"
+   },
+   "correctOptionKey": "B",
+   "dependsOn": [
+    {
+     "id": "CEEC108-L4-0558",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0558-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L4-0558-S002",
+     "revision": 1,
+     "role": "answer"
+    }
+   ],
+   "highlight": {
+    "text": "intimate",
+    "occurrence": 1
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0595-S003-PY01",
+   "questionType": "polysemy",
+   "entryId": "CEEC108-L5-0595",
+   "formId": "CEEC108-L5-0595-F01",
+   "senseId": "CEEC108-L5-0595-S003",
+   "officialLevel": 5,
+   "cefr": "B2",
+   "questionText": "Before painting the fence, he put on an old overall to keep paint off his clothes.",
+   "options": [
+    {
+     "text": "整體的(形容詞)",
+     "rationaleZh": "an old overall 由冠詞與形容詞 old 修飾，是 put on 的受詞名詞，不是修飾其他名詞的形容詞。",
+     "key": "A"
+    },
+    {
+     "text": "整體而言(副詞)",
+     "rationaleZh": "overall 在此是 put on 的受詞，前有 an old，不是修飾整句的副詞。",
+     "key": "B"
+    },
+    {
+     "text": "手套",
+     "rationaleZh": "手套只保護手，題幹 to keep paint off his clothes 要遮住的是衣服。",
+     "key": "C"
+    },
+    {
+     "text": "工作服；罩衣",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L5-0595-S003",
+     "formId": "CEEC108-L5-0595-F01",
+     "key": "D"
+    }
+   ],
+   "correctAnswer": "工作服；罩衣",
+   "acceptedAnswers": [
+    "工作服；罩衣"
+   ],
+   "translation": "油漆圍籬前，他穿上一件舊罩衣，以免油漆沾到衣服。",
+   "explanation": "put on an old overall 表示穿上一件衣物，to keep paint off his clothes 說明它罩在衣服外面防髒。單數 an overall 指罩衣是英式用法，美式多用 overalls 指吊帶工作褲。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L5-0595-S003-MEAN",
+   "source": "authored",
+   "review": {
+    "status": "pending",
+    "author": "Claude",
+    "revision": 0,
+    "changeNote": "Claude 暫緩解除候選題 (提案)：Howard 確認解除前不得匯入。"
+   },
+   "correctOptionKey": "D",
+   "dependsOn": [
+    {
+     "id": "CEEC108-L5-0595",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0595-F01",
+     "revision": 1,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L5-0595-S003",
+     "revision": 1,
+     "role": "answer"
+    }
+   ],
+   "highlight": {
+    "text": "overall",
+    "occurrence": 1
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0536-S002-PY01",
+   "questionType": "polysemy",
+   "entryId": "CEEC108-L6-0536",
+   "formId": "CEEC108-L6-0536-F01",
+   "senseId": "CEEC108-L6-0536-S002",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "In the old folktale, a humble maiden leaves her village to earn money for her sick mother.",
+   "options": [
+    {
+     "text": "首次的(形容詞)",
+     "rationaleZh": "a humble maiden 前有冠詞及形容詞 humble，maiden 是句子主詞名詞，不是 maiden voyage 那種修飾名詞的「首次的」。",
+     "key": "A"
+    },
+    {
+     "text": "少女(文學或古語)",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L6-0536-S002",
+     "formId": "CEEC108-L6-0536-F01",
+     "key": "B"
+    },
+    {
+     "text": "國王",
+     "rationaleZh": "後文 her village、her sick mother 用 her，主角是女性，不是國王。",
+     "key": "C"
+    },
+    {
+     "text": "嬰兒",
+     "rationaleZh": "主角能自己 leaves her village to earn money，不可能是嬰兒。",
+     "key": "D"
+    }
+   ],
+   "correctAnswer": "少女(文學或古語)",
+   "acceptedAnswers": [
+    "少女(文學或古語)"
+   ],
+   "translation": "在古老的民間故事裡，一位出身卑微的少女離開村莊，去為生病的母親賺錢。",
+   "explanation": "In the old folktale 標出文學故事語境；a humble maiden 是名詞，her village 及 her sick mother 顯示主角是女性。maiden 指「少女」屬文學或古語用法，現代口語少用。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L6-0536-S002-MEAN",
+   "source": "authored",
+   "review": {
+    "status": "pending",
+    "author": "Claude",
+    "revision": 0,
+    "changeNote": "Claude 暫緩解除候選題 (提案)：Howard 確認解除前不得匯入。"
+   },
+   "correctOptionKey": "B",
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0536",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0536-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0536-S002",
+     "revision": 1,
+     "role": "answer"
+    }
+   ],
+   "highlight": {
+    "text": "maiden",
+    "occurrence": 1
+   }
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0581-S003-RS01",
+   "questionType": "rare-sense",
+   "entryId": "CEEC108-L6-0581",
+   "formId": "CEEC108-L6-0581-F01",
+   "senseId": "CEEC108-L6-0581-S003",
+   "officialLevel": 6,
+   "cefr": "C1",
+   "questionText": "During the quiet love song, the trumpet player inserted a mute to make his instrument sound softer.",
+   "options": [
+    {
+     "text": "無聲的；沉默的",
+     "rationaleZh": "a mute 前有冠詞 a 並當 inserted 的受詞，是名詞；小號仍在演奏，並非無聲。",
+     "key": "A"
+    },
+    {
+     "text": "譜架",
+     "rationaleZh": "譜架用來放樂譜，不能 inserted 到小號裡讓聲音 softer。",
+     "key": "B"
+    },
+    {
+     "text": "弱音器",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L6-0581-S003",
+     "formId": "CEEC108-L6-0581-F01",
+     "key": "C"
+    },
+    {
+     "text": "擴音器",
+     "rationaleZh": "擴音器會放大聲音，與 to make his instrument sound softer 相反。",
+     "key": "D"
+    }
+   ],
+   "correctAnswer": "弱音器",
+   "acceptedAnswers": [
+    "弱音器"
+   ],
+   "translation": "在那首安靜的情歌中，小號手插入弱音器，讓樂器的聲音更柔和。",
+   "explanation": "inserted a mute 表示把一個物件放進小號，to make his instrument sound softer 說明它的作用是降低音量，所以 mute 是「弱音器」。",
+   "partOfSpeech": "n.",
+   "dedupeGroup": "DG-CEEC108-L6-0581-S003-RARE",
+   "source": "authored",
+   "review": {
+    "status": "pending",
+    "author": "Claude",
+    "revision": 0,
+    "changeNote": "Claude 暫緩解除候選題 (提案)：Howard 確認解除前不得匯入。"
+   },
+   "correctOptionKey": "C",
+   "dependsOn": [
+    {
+     "id": "CEEC108-L6-0581",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0581-F01",
+     "revision": 0,
+     "role": "answer"
+    },
+    {
+     "id": "CEEC108-L6-0581-S003",
+     "revision": 1,
+     "role": "answer"
+    }
+   ],
+   "highlight": {
+    "text": "mute",
+    "occurrence": 1
+   }
+  }
+ ]
+}

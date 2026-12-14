@@ -1,0 +1,132 @@
+{
+ "format": "vocab6000-lab/round6-authored-dedupe-protection",
+ "basedOn": "main 11673e1 (v0.14.5)",
+ "checkedAt": "2026-12-14",
+ "checker": "Claude",
+ "mainAdvancedDuringReview": {
+  "from": "1aaf003 (v0.14.4)",
+  "to": "11673e1 (v0.14.5，第八輪教材 PR #14)",
+  "redone": [
+   "existing_question_index",
+   "assessment_holds_index",
+   "validate_content 六級",
+   "跨輪去重",
+   "沙盒 stage→approve→lock→promote",
+   "學生端統計",
+   "E2E"
+  ],
+  "dedupeResultIdenticalToPrevious": {
+   "idClashExisting": true,
+   "dgClashExisting": true,
+   "stemClashExisting": true,
+   "existingSensesReused": true,
+   "covered": true,
+   "missing": true,
+   "similarPairs": true
+  }
+ },
+ "crossRoundDedupe": {
+  "comparedAgainst": {
+   "mainQuestions": 5796,
+   "round5Pending": 0,
+   "derivedAuthorized": 4
+  },
+  "questionIdClash": [],
+  "dedupeGroupClash": [],
+  "stemClash": [],
+  "existingSensesReused": [],
+  "inBatchDuplicates": {
+   "questionId": [],
+   "dedupeGroup": [],
+   "stem": []
+  },
+  "similarStemsAtLeast045": [
+   {
+    "score": 0.566,
+    "pair": [
+     "Q-CEEC108-L3-0536-S002-PY01",
+     "Q-CEEC108-L3-0536-S001-PY01"
+    ],
+    "decision": "保留 (同字不同義)"
+   },
+   {
+    "score": 0.518,
+    "pair": [
+     "Q-CEEC108-L3-0530-S002-PY01",
+     "Q-CEEC108-L1-0123-S003-RS01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.499,
+    "pair": [
+     "Q-CEEC108-L1-0532-S002-PY01",
+     "Q-CEEC108-L1-0339-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.487,
+    "pair": [
+     "Q-CEEC108-L1-0616-S002-PY01",
+     "Q-CEEC108-L1-0431-S002-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   },
+   {
+    "score": 0.452,
+    "pair": [
+     "Q-CEEC108-L1-0517-S001-CC01",
+     "Q-CEEC108-L1-0574-S001-PY01"
+    ],
+    "decision": "保留 (目標字不同、不洩答)"
+   }
+  ],
+  "crossRoundNearDuplicatesRewritten": "複核時另以人工比對跨輪近似題幹及互相提示，改寫 10 題 (修訂類別 H，例如 L6-0560 mischievous 與第二輪 naughty 題幹幾乎相同、L3-0522 題幹洩漏既有 L4-0413 答案 formula)"
+ },
+ "existingDataProtection": {
+  "studentRuntimeExistingQuestions": {
+   "before": 5764,
+   "changed": 0,
+   "missing": 0,
+   "added": 896,
+   "addedNotApproved": 0
+  },
+  "derivedAuthorized": {
+   "before": 4,
+   "after": 4
+  },
+  "derivedCandidates": {
+   "before": 48078,
+   "after": 48078
+  },
+  "contentEntries": {
+   "before": 4900,
+   "after": 4900
+  },
+  "approvedSenses": {
+   "before": 8335,
+   "after": 8335
+  },
+  "unchangedPaths": [
+   "content/batches/** (各輪教材)",
+   "content/questions/** 既有 QB-L?-000～005、104",
+   "content/derived/**",
+   "content/review/assessment_holds_index.json 及各輪 assessment_holds.json",
+   "content/review/official_pos_gap_index.json",
+   "pinned 及 Derived 授權"
+  ],
+  "addedPaths": [
+   "content/questions/L1～L6/QB-L?-006.json",
+   "content/review/imports/IMP-*.json (匯入紀錄)",
+   "data/ (由 build 重建)",
+   "版本檔 js/site.js、sw.js、tools/build_data.py、data/changelog.json"
+  ],
+  "assessmentHolds": {
+   "total": 105,
+   "identicalToMainIndex": true,
+   "round6Held": 17,
+   "round6HeldQuestions": 0
+  }
+ }
+}
