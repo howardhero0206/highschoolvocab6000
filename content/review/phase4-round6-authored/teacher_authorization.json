@@ -1,0 +1,42 @@
+{
+  "format": "vocab6000-lab/teacher-authorization-record",
+  "formatVersion": 1,
+  "schemaVersion": "1.0.1",
+  "purpose": "Separate teacher authorization record; not an importable content batch.",
+  "teacherAuthorization": {
+    "teacher": "Howard Chang",
+    "date": "2026-12-14",
+    "decidedAt": "2026-12-14T12:49:07+08:00",
+    "explicitUserMessage": "決策卡「核准第六輪題庫匯入,並合併 PR #20 部署為 v0.14.6 嗎?」選擇「核准 896 題+解除 4 個暫緩」(選項說明：以 Howard Chang 名義匯入 900 題 (含 4 題候選題)，移除這 4 個字義的暫緩紀錄並重產總表，測試後合併部署 v0.14.6)",
+    "scope": "第六輪 Authored 題庫 QB-L1-006～QB-L6-006 共 900 題：ChatGPT 編寫、Claude 獨立複核最終版 896 題 (cloze-choice 254、polysemy 363、rare-sense 49、preposition 93、gsat-mock 137)，加上 Howard 確認解除暫緩的 4 個字義各 1 題 (Claude 命題：polysemy 3、rare-sense 1)。Derived 授權不變。",
+    "questionCount": 900,
+    "byType": {
+      "cloze-choice": 254,
+      "polysemy": 366,
+      "rare-sense": 50,
+      "preposition": 93,
+      "gsat-mock": 137
+    },
+    "claudeRevisedQuestions": 261,
+    "dedupeGroupTechnicalFix": 137,
+    "releasedHolds": [
+      "CEEC108-L4-0558-S002 intimate n.",
+      "CEEC108-L5-0595-S003 overall n.",
+      "CEEC108-L6-0536-S002 maiden n.",
+      "CEEC108-L6-0581-S003 mute n."
+    ],
+    "assessmentHoldsIndex": {
+      "before": 105,
+      "after": 101
+    },
+    "derivedRulesAuthorized": 0,
+    "sourceZip": "Vocabulary6000_Round6_Authored_for_Claude.zip",
+    "sourceZipSha256": "2cbc73d22c552e7f7333fb6ec0aeb80e7a246ffee500930128928f486958a6d8",
+    "reviewedZip": "Vocabulary6000_Round6_Authored_Claude_Reviewed.zip",
+    "reviewedZipSha256": "e11b35e9224ee4a98e2599264cf5c2b4aeabda48a517774899056de4a962c902",
+    "importId": "IMP-20261214-125043",
+    "basedOn": "main 11673e1 (v0.14.5)",
+    "pullRequest": 20,
+    "version": "0.14.6"
+  }
+}
