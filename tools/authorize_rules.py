@@ -16,6 +16,16 @@
   同一級別及規則日後新增或內容改變的題目不會沿用授權。
 - --exclude 把個別候選題列為退回，建置工具永遠不輸出；ID 必須存在於 content/derived/。
 - 本工具不產生、不修改任何題目或英文內容。完成後請執行 python3 tools/build_data.py 及 node tools/build_offline.mjs。
+
+Phase 5.1a (G0-1、G0-5、G0-7)：
+- 正式暫不出題字義 (assessment_holds_index.json；配對題 4 組字義全部檢查) 及依 H-1 排除的熟字僻義題目一律不可授權：
+  逐題授權列出這類題目 → 拒絕；整批授權 → 不列入雜湊快照並列出略過數。
+- quiz-rules.json authorizationPolicy.requireReviewRecord=true 時，--questions 與 --levels／--rules 都必須附
+  --review-record <tools/derived_review_pack.py backfill 產生的審查決定紀錄>：
+    逐題：每題必須在紀錄中「程式驗證通過＋ChatGPT 審查通過＋Howard 核准」三種狀態皆成立，且紀錄的內容雜湊＝目前候選題雜湊
+          (審查後題目內容改變 → 舊審查失效，拒絕)。
+    整批：紀錄的批次不可是逐題限定批次 (D1)，且 Howard 已在紀錄中核准該 (級別、規則、版本) 單位。
+  撤銷 (--revoke) 與退回 (--exclude) 不需要審查紀錄。
 """
 import argparse
 import json
@@ -41,6 +51,7 @@ def main():
     ap.add_argument('--revoke', action='store_true')
     ap.add_argument('--note', default='')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--review-record', default='', help='tools/derived_review_pack.py backfill 產生的審查決定紀錄 (Phase 5.1a)')
     a = ap.parse_args()
     if a.by not in L.APPROVERS:
         sys.exit(f'拒絕：只有 {"、".join(sorted(L.APPROVERS))} 可以授權組題規則。')
@@ -57,6 +68,26 @@ def main():
     now = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
     auth = doc.setdefault('authorized', [])
     changes = []
+    # Phase 5.1a：資格閘門 (暫不出題字義、H-1 熟字僻義) 與審查紀錄
+    cix = L.content_index(L.active_content_docs(content))
+    blocker = L.derived_policy_blocker(content, doc, cix)
+    policy = doc.get('authorizationPolicy') or {}
+    granting = (a.levels and rules and not a.revoke) or bool(a.questions)
+    record = None
+    if granting and policy.get('requireReviewRecord'):
+        if not a.review_record:
+            sys.exit('拒絕：Phase 5 起授權 Derived 題目必須附 --review-record (tools/derived_review_pack.py backfill 產生的審查決定紀錄)。')
+        record = L.load_review_record(a.review_record)
+    elif a.review_record:
+        record = L.load_review_record(a.review_record)
+    if a.levels and rules and not a.revoke and record is not None:
+        if record.get('batch') in (policy.get('perQuestionOnlyBatches') or []):
+            sys.exit(f'拒絕：{record.get("batch")} 批次只能逐題授權 (--questions)，不可整級授權。')
+        units = {(u.get('level'), u.get('ruleId'), u.get('ruleVersion')) for u in record.get('units') or []
+                 if (u.get('howardDecision') or {}).get('decision') == 'approved' and (u.get('howardDecision') or {}).get('decidedBy') in L.APPROVERS}
+        missing = [(n, r) for n in a.levels for r in rules if (n, r, versions[r]) not in units]
+        if missing:
+            sys.exit(f'拒絕：審查紀錄中 Howard 沒有核准這些 (級別、規則) 單位的整級授權：{missing}')
     for n in a.levels:
         for r in rules:
             cur = [x for x in auth if x.get('level') == n and x.get('ruleId') == r]
@@ -70,10 +101,16 @@ def main():
             # Phase 3.4：整批授權也限制在「目前已審查的候選題」：記錄每題內容雜湊，
             # 之後新增教材、誘答池改變或重新組題產生的題目不會默默沿用這次授權 (需重新審查、重新授權)。
             snap = []
+            blocked = 0
             for p in sorted((content / 'derived').glob(f'L{n}/*.json')):
                 for q in L.load_json(p).get('questions') or []:
                     if q.get('ruleId') == r and q.get('ruleVersion') == versions[r] and q.get('officialLevel') == n:
+                        if blocker(q):       # G0-1／G0-7：暫不出題字義、H-1 熟字僻義不列入授權快照
+                            blocked += 1
+                            continue
                         snap.append({'questionId': q['questionId'], 'sha256': L.question_hash(q)})
+            if blocked:
+                changes.append(f'L{n} {r}：略過 {blocked} 題 (暫不出題字義或 H-1 熟字僻義，不可授權)')
             if not snap:
                 changes.append(f'略過 L{n} {r}：沒有候選題')
                 continue
@@ -95,6 +132,13 @@ def main():
         if bad:
             sys.exit(f'content/derived 中沒有這些題目：{bad[:10]}')
         groups = {}
+        refused = [(qid, blocker(found[qid])) for qid in a.questions if blocker(found[qid])]
+        if refused:
+            sys.exit('拒絕：以下題目涉及正式暫不出題字義或 H-1 排除的熟字僻義，不可授權：' + '；'.join(f'{q} ({r})' for q, r in refused[:10]))
+        if record is not None:
+            bad = L.review_record_problems(record, {qid: found[qid] for qid in a.questions})
+            if bad:
+                sys.exit('拒絕：審查紀錄未核准或內容已改變 (舊審查失效)：' + '；'.join(f'{q} ({r})' for q, r in bad[:10]))
         for qid in a.questions:
             q = found[qid]
             if q.get('ruleVersion') != versions.get(q.get('ruleId')):

@@ -23,9 +23,13 @@ export const WORD_TYPES = [
   { key: 'phrase', label: '片語／慣用語／句型', test: e => e.type === 'phrase' },
 ];
 
+/*
+  Phase 5.1a (G0-3)：新使用者 (或按「重設」) 的題型由 typesAuto 標記，測驗設定畫面依目前範圍實際可出題的題型選取預設值
+  (defaultTypesFor)；學生自己勾選過題型 (typesAuto 不是 true，包括 v0.15.6 已儲存的設定) 一律保留原設定，不覆寫。
+*/
 export function defaultConfig() {
   return {
-    v: CONFIG_VERSION, mode: 'custom', types: ['meaning-choice'], style: 'practice',
+    v: CONFIG_VERSION, mode: 'custom', types: ['meaning-choice'], typesAuto: true, style: 'practice',
     size: 10, customSize: 25, timing: 'none', perSec: 20, wholeMin: 10, difficulty: 'mixed',
     source: 'all', years: [], parts: [], kinds: 'all', wordTypes: [], multiSense: false, multiPos: false, highFreq: false,
     levels: [], personal: [], listId: null, wlistKey: null,
@@ -39,6 +43,7 @@ export function sanitizeConfig(c) {
     v: CONFIG_VERSION,
     mode: ['custom', 'mixed', 'retest', 'weakness'].includes(c.mode) ? c.mode : d.mode,
     types: arr(c.types, t => !!TYPE_BY_KEY[t]),
+    typesAuto: c.typesAuto === true,
     style: c.style === 'exam' ? 'exam' : 'practice',
     size: SIZES.includes(c.size) || c.size === 'custom' ? c.size : d.size,
     customSize: Number.isInteger(c.customSize) && c.customSize >= 1 && c.customSize <= CUSTOM_SIZE_MAX ? c.customSize : d.customSize,
@@ -151,17 +156,38 @@ export const UNAVAILABLE_REASON = {
   'auto-not-reviewed': '熟字與僻義的判定需教師審查，通過審查的題目才會開放',
   'matching-scope': '配對題每題固定 4 組，目前範圍內沒有 4 組字義都在範圍中的題目',
   'not-open': '暫未開放：題目及出題規則尚待教師審查',
+  'policy-custom': '這個題型目前不開放自選 (教師設定)',
 };
 
-/* 依測驗模式決定實際使用的題型 */
-export function typesFor(cfg, avail) {
-  const ok = t => avail.byType[t] && avail.byType[t].questions > 0;
+/* 測驗情境 (題型開放策略)：自選題型＝custom；混合、錯題重測、弱點測驗＝mixed；學習計畫交接＝plan */
+export function contextOf(cfg, typeContext = null) {
+  if (typeContext && ['custom', 'mixed', 'plan'].includes(typeContext)) return typeContext;
+  return cfg && cfg.mode === 'custom' ? 'custom' : 'mixed';
+}
+/* 依測驗模式決定實際使用的題型 (Phase 5.1a：再依題型開放策略篩選，新題型取得授權不會自動加入混合測驗或學習計畫) */
+export function typesFor(cfg, avail, typeContext = null) {
+  const ctx = contextOf(cfg, typeContext);
+  const ok = t => avail.byType[t] && avail.byType[t].questions > 0 && bank.typeAllowed(t, ctx);
   if (cfg.mode === 'custom') return cfg.types.filter(ok);
   return QUIZ_TYPES.map(t => t.key).filter(ok);
 }
+/* 新使用者預設題型的優先順序 (Phase 5.1a G0-3)：取第一個在目前範圍可出題、且可自選的題型 */
+export const DEFAULT_TYPE_ORDER = ['meaning-choice', 'word-choice', 'cloze-choice', 'polysemy', 'preposition', 'rare-sense', 'spelling', 'cloze-typing',
+  'pos-choice', 'matching', 'gsat-mock', 'listening', 'listen-spell'];
+export function defaultTypesFor(avail) {
+  const t = DEFAULT_TYPE_ORDER.find(k => avail.byType[k] && avail.byType[k].questions > 0 && bank.typeAllowed(k, 'custom'));
+  return t ? [t] : null;
+}
+/* typesAuto 的設定依目前可用題數決定題型；學生自訂的設定原樣回傳 */
+export function resolveAutoTypes(cfg, avail) {
+  if (!cfg || cfg.mode !== 'custom' || cfg.typesAuto !== true) return cfg;
+  if (typesFor(cfg, avail).length) return cfg;
+  const d = defaultTypesFor(avail);
+  return d ? { ...cfg, types: d } : cfg;
+}
 /* 最多可出的題數(每個字義一題；配對題 4 個字義一題) */
-export function capacity(cfg, avail, scope) {
-  const types = typesFor(cfg, avail);
+export function capacity(cfg, avail, scope, typeContext = null) {
+  const types = typesFor(cfg, avail, typeContext);
   if (!types.length) return 0;
   const nonMatch = types.filter(t => t !== 'matching' && t !== 'gsat-mock');
   const ids = new Set();
@@ -182,7 +208,7 @@ export function estimateForConfig(cfg, types, n) {
 }
 
 /* ------------------------------ 題目快照 ------------------------------ */
-const KEEP = ['questionId', 'entryId', 'formId', 'senseId', 'origin', 'ruleId', 'ruleVersion', 'dedupeGroup', 'exampleId', 'questionType', 'questionText', 'correctAnswer', 'acceptedAnswers', 'explanation', 'translation',
+const KEEP = ['questionId', 'entryId', 'formId', 'senseId', 'origin', 'ruleId', 'ruleVersion', 'dedupeGroup', 'exampleId', 'questionType', 'questionText', 'correctAnswer', 'acceptedAnswers', 'answerVariants', 'explanation', 'translation',
   'partOfSpeech', 'difficulty', 'source', 'validationStatus', 'reviewStatus', 'reviewBy', 'audio', 'context', 'hint', 'form', 'lemma', 'group',
   'spans', 'highlight', 'multiPos', 'sameWordOptions', 'lookAlike', 'phrase', 'phraseBlank', 'author', 'bankId', 'bankTitle'];
 export function snapshot(q) {
@@ -254,8 +280,8 @@ export function buildQuiz(plan) {
   const { data, cfg, scope, avail } = plan;
   const seed = plan.seed || String(Date.now());
   const rnd = rngFor('quiz:' + seed);
-  const types = typesFor(cfg, avail);
-  const target = Math.min(sizeOf(cfg), capacity(cfg, avail, scope));
+  const types = typesFor(cfg, avail, plan.typeContext);
+  const target = Math.min(sizeOf(cfg), capacity(cfg, avail, scope, plan.typeContext));
   const used = new Set(), usedEntries = new Set(), usedStems = new Set();
   const out = [];
   if (!types.length || !target) return { questions: [], types, target: 0 };

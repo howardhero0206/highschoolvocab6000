@@ -41,6 +41,15 @@ export const QUIZ_TYPES = Object.freeze([
     prompt: '選出最適合填入空格的字詞', desc: '另行撰寫的學測程度 (CEFR B2) 詞彙題，經 Howard 核准後才會出現；不是學測原題。' },
 ]);
 export const TYPE_BY_KEY = Object.fromEntries(QUIZ_TYPES.map(t => [t.key, t]));
+/*
+  題型開放策略 (Phase 5.1a G0-4，Howard H-2)：每個題型分別設定三種測驗情境是否可用。
+    custom＝自選題型；mixed＝混合題型測驗、錯題重測、弱點測驗 (自動組合多種題型)；plan＝學習計畫及學習分析交接的測驗。
+  正式設定來自 content/quiz-type-policy.json (建置後寫入 data/quiz/index.json typePolicy)；下方預設值只在題庫索引沒有設定時使用，
+  與正式設定相同：尚未開放的 Derived 題型 (配對以外) 先只在自選題型提供，不改變混合測驗及學習計畫原本的題型組合。
+*/
+export const TYPE_CONTEXTS = Object.freeze(['custom', 'mixed', 'plan']);
+export const DEFAULT_TYPE_POLICY = Object.freeze(Object.fromEntries(QUIZ_TYPES.map(t => [t.key,
+  Object.freeze(t.origin === 'derived' && t.key !== 'matching' ? { custom: true, mixed: false, plan: false } : { custom: true, mixed: true, plan: true })])));
 export const TYPE_KEYS = QUIZ_TYPES.map(t => t.key);
 export const AUTO_TYPES = QUIZ_TYPES.filter(t => t.key !== 'gsat-mock').map(t => t.key);
 export const CHOICE_TYPES = new Set(QUIZ_TYPES.filter(t => t.input === 'choice').map(t => t.key));

@@ -1,0 +1,334 @@
+#!/usr/bin/env node
+/* ==========================================================================
+   Phase 5.1a (G0) 端對端測試 (Playwright Chromium)
+   用法：node tests/e2e/phase5-1a.mjs [--port 8795] [--old-ref 9a5e142] [--out <結果 JSON>]
+
+   網站副本 (只建在 /tmp/v6k-p51-<port>，repo 不會被修改)：
+     cur  ：目前 repo 網站 (正式資料：Derived 只有 4 題授權配對)
+     auth ：暫存 content 副本模擬「Level 1 拼字 (R-spelling) 取得授權」後重建 data 與 sw.js
+            (只為測試題型開放策略，不代表 Howard 授權；暫存副本關閉審查紀錄要求)
+     old  ：git --old-ref (預設 v0.15.6／9a5e142) 的網站 (程式與資料都是舊版)
+   測試：
+     G0-3 新使用者預設題型可直接開始；既有學生設定不被覆寫
+     G0-4 新授權題型只在自選題型出現；混合測驗、錯題重測、學習計畫的題型不變；學生明確指定題型時視同自選
+     G0-2 執行期拼字題依題目 answerVariants 判定 (centre 接受、colour 不接受並說明)、lemma／group 詞形判定
+     撤銷授權 (伺服器換回 cur) 後：舊測驗紀錄、作答結果、錯題本、學習分析仍正常顯示
+     回復 v0.15.6 (rollback) 再升級：IndexedDB 與 localStorage 學習紀錄逐筆保留，頁面無錯誤
+   ========================================================================== */
+import { createRequire } from 'node:module';
+import { spawn, execSync, execFileSync } from 'node:child_process';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]]) : a), []));
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const PORT = Number(args.port || 8795);
+const OLD_REF = args['old-ref'] || '9a5e142';
+const TMP = '/tmp/v6k-p51-' + PORT;
+const BASE = `http://localhost:${PORT}/highschoolvocab6000/`;
+const M = '/highschoolvocab6000/js/';
+const results = [];
+const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info: String(info) }); console.log(`${cond ? '✓' : '✗'} ${name}${info !== '' ? ' — ' + info : ''}`); };
+const ev = (p, fn, a) => p.evaluate(fn, a);
+const readJSON = p => JSON.parse(readFileSync(p, 'utf8'));
+
+/* ------------------------------ 網站副本 ------------------------------ */
+function copySite(dst) {
+  mkdirSync(dst, { recursive: true });
+  execSync(`tar -C "${ROOT}" --exclude=.git --exclude=content --exclude=tests --exclude=node_modules --exclude=docs -cf - . | tar -C "${dst}" -xf -`);
+}
+function l1Typed() {
+  const out = {};
+  for (const f of readdirSync(join(ROOT, 'content', 'derived', 'L1'))) for (const q of readJSON(join(ROOT, 'content', 'derived', 'L1', f)).questions) {
+    if (q.questionType !== 'spelling' || !q.answerVariants) continue;
+    for (const v of q.answerVariants) { const k = v.accepted ? 'accepted' : 'rejected'; if (!out[k]) out[k] = { qid: q.questionId, sid: q.senseId, answer: q.correctAnswer, variant: v.text }; }
+  }
+  return out;
+}
+function prepare() {
+  rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP, { recursive: true });
+  copySite(join(TMP, 'cur'));
+  // auth：L1 拼字授權 (暫存副本)
+  execSync(`tar -C "${ROOT}" -cf - content | tar -C "${TMP}" -xf -`);
+  const rp = join(TMP, 'content', 'quiz-rules.json');
+  const rd = readJSON(rp); rd.authorizationPolicy.requireReviewRecord = false; writeFileSync(rp, JSON.stringify(rd, null, 2) + '\n');
+  execFileSync('python3', [join(ROOT, 'tools', 'authorize_rules.py'), '--content', join(TMP, 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-spelling', '--note', 'E2E 暫存副本'], { stdio: 'ignore' });
+  cpSync(join(TMP, 'cur'), join(TMP, 'auth'), { recursive: true });
+  rmSync(join(TMP, 'auth', 'data'), { recursive: true, force: true });
+  execFileSync('python3', [join(ROOT, 'tools', 'build_data.py'), '--content', join(TMP, 'content'), '--out', join(TMP, 'auth', 'data'), '--quiet'], { stdio: 'inherit' });
+  cpSync(join(ROOT, 'data', 'changelog.json'), join(TMP, 'auth', 'data', 'changelog.json'));
+  mkdirSync(join(TMP, 'auth', 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools', 'build_offline.mjs'), join(TMP, 'auth', 'tools', 'build_offline.mjs'));
+  execSync(`node "${join(TMP, 'auth', 'tools', 'build_offline.mjs')}"`, { stdio: 'ignore' });
+  rmSync(join(TMP, 'auth', 'tools'), { recursive: true, force: true });
+  // old：v0.15.6
+  mkdirSync(join(TMP, 'old'));
+  execSync(`git -C "${ROOT}" archive ${OLD_REF} | tar -C "${join(TMP, 'old')}" -xf -`);
+}
+
+let server = null;
+async function serve(site) {
+  if (server) { server.kill(); await new Promise(r => setTimeout(r, 300)); }
+  server = spawn('node', [join(ROOT, 'tests', 'serve.mjs'), '--port', String(PORT), '--root', join(TMP, site)], { stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 500));
+}
+const booted = p => p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 90000 });
+const controlled = p => p.waitForFunction(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller), null, { timeout: 90000 });
+async function waitWaiting(p, timeout = 90000) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    const s = await ev(p, async () => { const r = await navigator.serviceWorker.getRegistration('./'); if (!r) return 'none'; try { await r.update(); } catch (e) { /* noop */ } return r.waiting ? 'waiting' : r.installing ? 'installing' : 'idle'; });
+    if (s === 'waiting') return true;
+    await p.waitForTimeout(700);
+  }
+  return false;
+}
+async function switchTo(p, site, label) {
+  await serve(site);
+  const w = await waitWaiting(p);
+  ok(`[${label}] 偵測到新版 Service Worker`, w);
+  if (w) await ev(p, async () => { const r = await navigator.serviceWorker.getRegistration('./'); r.waiting.postMessage({ type: 'SKIP_WAITING' }); });
+  await p.waitForTimeout(1500);
+  await p.goto(BASE); await booted(p); await controlled(p);
+  p.errs.length = 0;
+}
+async function newPage(ctx) {
+  const p = await ctx.newPage();
+  p.errs = [];
+  p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_INTERNET_DISCONNECTED/.test(m.text())) p.errs.push('console ' + m.text().slice(0, 200)); });
+  p.on('response', r => { if (r.status() >= 400) p.errs.push('http ' + r.status() + ' ' + r.url()); });
+  return p;
+}
+async function rawDump(p) {
+  return ev(p, async M => {
+    const store = await import(M + 'store.js');
+    const db = store.getDB();
+    const out = { idb: {}, ls: {}, version: db.version, stores: [...db.objectStoreNames] };
+    for (const name of [...db.objectStoreNames]) {
+      out.idb[name] = await new Promise((res, rej) => {
+        const t = db.transaction(name, 'readonly'); const os = t.objectStore(name); const k = os.getAllKeys(); const v = os.getAll();
+        t.oncomplete = () => res(k.result.map((key, i) => [String(key), v.result[i]])); t.onerror = () => rej(t.error);
+      });
+    }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(store.LS_PREFIX)) out.ls[k] = localStorage.getItem(k); }
+    return out;
+  }, M);
+}
+const stable = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x));
+const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+const volatileMeta = k => k === 'quizResultsCache' || k === 'quizDraft' || k.startsWith('analyticsDay:' + today());
+function diffDump(a, b) {
+  const bad = [];
+  for (const [name, rows] of Object.entries(a.idb)) {
+    const mb = new Map((b.idb[name] || []).map(([k, v]) => [k, v]));
+    for (const [k, v] of rows) {
+      if (name === 'meta' && volatileMeta(k)) continue;
+      if (!mb.has(k)) bad.push(`${name}:${k} 遺失`);
+      else if (stable(mb.get(k)) !== stable(v)) bad.push(`${name}:${k} 改變`);
+    }
+  }
+  for (const [k, v] of Object.entries(a.ls)) if (b.ls[k] !== v && !/quiz\.handoff|lastCheck|swUpdate|update/i.test(k)) bad.push(`localStorage ${k} ${b.ls[k] === undefined ? '遺失' : '改變'}`);
+  return bad;
+}
+const draftState = p => ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const d = S.peekDraft(); if (!d) return null; const q = d.questions[d.cur]; return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null }; }, M);
+async function answerAll(p, { wrongFirst = false, typed = null } = {}) {
+  const seen = [];
+  for (let k = 0; k < 250; k++) {
+    const st = await draftState(p);
+    if (!st) break;
+    if (!seen.some(x => x.cur === st.cur)) seen.push(st);
+    const wrong = wrongFirst && st.cur === 0;
+    if (st.type === 'matching') {
+      for (let i = 0; i < 4; i++) { const slot = st.mo.indexOf(wrong ? (i + 1) % 4 : i); await p.click(`[data-mw="${i}"]`); await p.click(`[data-mm="${slot}"]`); }
+    } else if (await p.locator('#qz-input').count()) await p.fill('#qz-input', typed && typed[st.qid] ? typed[st.qid] : wrong ? 'zzzz' : st.ca);
+    else await p.click(`[data-opt="${wrong ? (st.ci + 1) % 4 : st.ci}"]`);
+    await p.click('[data-qz="check"]');
+    await p.waitForSelector('[data-qz="next"]', { timeout: 5000 });
+    if (typed && typed[st.qid]) st.feedback = await p.locator('.qz-card').innerText();
+    await p.click('[data-qz="next"]');
+    await p.waitForTimeout(100);
+    if (await ev(p, async M => !(await import(M + 'quiz/qstore.js')).peekDraft(), M)) break;
+  }
+  await p.waitForTimeout(500);
+  const att = await ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const a = S.allAttempts()[0]; return a ? { id: a.attemptId, n: a.questions.length, correct: a.graded.filter(g => g.correct).length, types: [...new Set(a.questions.map(q => q.type))], verdicts: a.graded.map(g => g.verdict) } : null; }, M);
+  return { seen, att };
+}
+async function runCfg(p, cfg) {
+  await ev(p, async ({ M, c }) => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', c), { M, c: { style: 'practice', timing: 'none', ...cfg } });
+  await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+  const start = p.locator('[data-qa="start"]'); await start.waitFor({ timeout: 20000 });
+  if (await start.isDisabled()) return { error: 'start-disabled' };
+  await start.click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+  return answerAll(p);
+}
+async function queue(p, req) {
+  await p.goto(BASE + '#/'); await p.waitForTimeout(200);
+  await ev(p, async ({ M, req }) => (await import(M + 'views/quiz.js')).queueQuiz(req), { M, req });
+  return p.waitForSelector('.qz-card', { timeout: 20000 }).then(() => true).catch(() => false);
+}
+/* Level 1 範圍：各情境實際使用的題型 (與測驗設定畫面相同的計算) */
+const typesInPage = p => ev(p, async M => {
+  const D = (await import(M + 'data.js')).getData(); const B = await import(M + 'quiz/builder.js'); const bank = await import(M + 'quiz/bank.js');
+  const T = await import(M + 'quiz/types.js');
+  await bank.loadBase();
+  await bank.loadTypes(T.QUIZ_TYPES.map(t => t.key), [1]);
+  const cfg = B.sanitizeConfig({ ...B.defaultConfig(), mode: 'mixed' });
+  const scope = B.scopeSenses(D, cfg, {}).filter(x => x.s.ceecLevel === 1);
+  const avail = B.availability(scope, { speech: true });
+  return { mixed: B.typesFor(cfg, avail), weakness: B.typesFor({ ...cfg, mode: 'weakness' }, avail), plan: B.typesFor(cfg, avail, 'plan'),
+    custom: B.typesFor({ ...cfg, mode: 'custom', types: ['spelling', 'cloze-choice'] }, avail), spelling: avail.byType.spelling.questions };
+}, M);
+
+(async () => {
+  const T = l1Typed();
+  prepare();
+  console.log(`網站副本：${TMP} (cur／auth／old=${OLD_REF})；拼字變體：${JSON.stringify(T)}`);
+  const browser = await chromium.launch();
+  try {
+    /* ---------------- G0-3 新使用者預設題型 (cur，無 Service Worker) ---------------- */
+    await serve('cur');
+    {
+      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+      const p = await newPage(ctx);
+      await p.goto(BASE + '#/quiz'); await booted(p);
+      const start = p.locator('[data-qa="start"]'); await start.waitFor({ timeout: 20000 });
+      const st = await ev(p, async M => ({ checked: [...document.querySelectorAll('.qz-type[aria-checked="true"]')].map(b => b.dataset.v), saved: ((await import(M + 'quiz/qsettings.js')).getQz().lastConfig) || null }), M);
+      const dis = await start.isDisabled();
+      ok('[G0-3] 新使用者開啟測驗：預設題型依目前範圍選取可出題的題型，可直接開始', !dis && st.checked.length === 1 && st.checked[0] !== 'meaning-choice', JSON.stringify(st.checked));
+      ok('[G0-3] 自動選取的題型不寫入學生設定', !st.saved || st.saved.typesAuto !== false, JSON.stringify(st.saved && st.saved.types));
+      await start.click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      const r = await answerAll(p);
+      ok('[G0-3] 新使用者第一次測驗完成並計分', r.att && r.att.n >= 1 && r.att.correct === r.att.n, JSON.stringify(r.att));
+      // 既有學生 (v0.15.6 格式設定，選英翻中)：不覆寫
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { v: 1, mode: 'custom', types: ['meaning-choice'], size: 20, style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz'); await p.locator('[data-qa="start"]').waitFor({ timeout: 20000 });
+      const keep = await ev(p, async M => ({ saved: ((await import(M + 'quiz/qsettings.js')).getQz().lastConfig), checked: [...document.querySelectorAll('.qz-type[aria-checked="true"]')].map(b => b.dataset.v) }), M);
+      ok('[G0-3] 既有學生自選的題型設定不被覆寫', keep.saved.types.join() === 'meaning-choice' && !keep.checked.length && await p.locator('[data-qa="start"]').isDisabled(), JSON.stringify(keep));
+      ok('[G0-3] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+      await ctx.close();
+    }
+
+    /* ---------------- 主流程：同一個瀏覽器、同一個 origin (有 Service Worker) ---------------- */
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const p = await newPage(ctx);
+    await serve('cur');
+    await p.goto(BASE); await booted(p); await controlled(p);
+    const curTypes = await typesInPage(p);
+    ok('[cur] 正式資料：拼字題尚未開放，混合題型為 v0.15.6 已開放的題型', curTypes.spelling === 0 && curTypes.mixed.length >= 4 && curTypes.mixed.includes('cloze-choice'), JSON.stringify(curTypes));
+    // cur 上先做一份正常測驗 (之後回復 v0.15.6 也要看得到)
+    const base1 = await runCfg(p, { mode: 'custom', types: ['cloze-choice'], size: 5 });
+    ok('[cur] 克漏字測驗完成', base1.att && base1.att.n >= 1, JSON.stringify(base1.att || base1.error));
+
+    /* ---------------- auth：L1 拼字授權 ---------------- */
+    await switchTo(p, 'auth', '授權拼字');
+    const authTypes = await typesInPage(p);
+    ok('[G0-4] 授權後拼字在自選題型可出題', authTypes.spelling > 0 && authTypes.custom.includes('spelling'), JSON.stringify({ n: authTypes.spelling, custom: authTypes.custom }));
+    ok('[G0-4] 授權後混合測驗題型與授權前相同 (不含拼字)', authTypes.mixed.join() === curTypes.mixed.join() && !authTypes.mixed.includes('spelling'), authTypes.mixed.join());
+    ok('[G0-4] 弱點測驗、學習計畫題型與授權前相同', authTypes.weakness.join() === curTypes.weakness.join() && authTypes.plan.join() === curTypes.plan.join(), authTypes.plan.join());
+    await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'mixed', size: 10, style: 'practice', timing: 'none' }), M);
+    await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz'); await p.waitForSelector('[data-qa="start"]', { timeout: 20000 });
+    const hint = await p.locator('.qz-policy-hint').innerText().catch(() => '');
+    ok('[G0-4] 混合題型設定說明拼字只在自選題型提供', /拼字/.test(hint) && /自選題型/.test(hint), hint);
+    const mix = await runCfg(p, { mode: 'mixed', size: 40, years: [1] });
+    ok('[G0-4] Level 1 混合測驗不出拼字題', mix.att && mix.att.n >= 10 && !mix.att.types.includes('spelling'), JSON.stringify(mix.att && mix.att.types));
+    const sp = await runCfg(p, { mode: 'custom', types: ['spelling'], size: 8, years: [1] });
+    ok('[G0-4] 自選拼字測驗只出拼字題並計分', sp.att && sp.att.types.join() === 'spelling' && sp.att.correct === sp.att.n, JSON.stringify(sp.att || sp.error));
+    // 學習計畫 (未指定題型) → 不出拼字；明確指定拼字 → 出拼字
+    const planIds = [T.accepted.sid, T.rejected.sid];
+    await queue(p, { mode: 'plan', senseIds: planIds, size: 2, label: 'e2e 計畫' });
+    const planQ = await answerAll(p);
+    ok('[G0-4] 學習計畫 (未指定題型) 不自動納入拼字', planQ.att && !planQ.att.types.includes('spelling'), JSON.stringify(planQ.att && planQ.att.types));
+
+    /* ---------------- G0-2：拼字變體依題目規格判定 ---------------- */
+    const typed = { [T.accepted.qid]: T.accepted.variant, [T.rejected.qid]: T.rejected.variant };
+    const started = await queue(p, { mode: 'plan', senseIds: planIds, size: 2, types: ['spelling'], label: 'e2e 拼字變體' });
+    const vr = started ? await answerAll(p, { typed }) : { seen: [] };
+    const fa = vr.seen.find(x => x.qid === T.accepted.qid), fr = vr.seen.find(x => x.qid === T.rejected.qid);
+    ok('[G0-2] 學生明確指定拼字題型 (視同自選) 可出題', started && vr.att && vr.att.types.join() === 'spelling', JSON.stringify(vr.att));
+    ok(`[G0-2] ${T.accepted.variant} (題目規格接受) 判定正確並說明`, fa && /本題接受/.test(fa.feedback || '') && vr.att.verdicts[vr.seen.indexOf(fa)] === 'correct', fa && (fa.feedback || '').replace(/\s+/g, ' ').slice(0, 160));
+    ok(`[G0-2] ${T.rejected.variant} (題目規格不接受) 判錯並說明原因，不受全域英美拼法設定影響`, fr && /本題不接受/.test(fr.feedback || '') && vr.att.verdicts[vr.seen.indexOf(fr)] === 'variant-rejected', fr && (fr.feedback || '').replace(/\s+/g, ' ').slice(0, 160));
+    const rt = await ev(p, async ({ M, qid }) => {
+      const bank = await import(M + 'quiz/bank.js'); await bank.loadTypes(['spelling'], [1]);
+      const q = bank.autoQuestionsOf('spelling').find(x => x.questionId === qid);
+      const { grade } = await import(M + 'quiz/scoring.js');
+      return q ? { lemma: q.lemma, group: q.group, av: q.answerVariants, form: grade({ ...q, type: 'spelling' }, { value: q.correctAnswer + 's' }).verdict } : null;
+    }, { M, qid: T.accepted.qid });
+    ok('[G0-2] 執行期拼字題帶 answerVariants、lemma、group (詞形錯誤判定生效)', rt && rt.lemma && rt.group && rt.av && rt.av.length && rt.form === 'wrong-form', JSON.stringify(rt));
+    // 留一份含錯題的拼字測驗 (撤銷授權後檢查)
+    const spWrong = await (async () => {
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['spelling'], size: 5, years: [1], style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      return answerAll(p, { wrongFirst: true });
+    })();
+    ok('[auth] 拼字測驗 (第 1 題答錯) 完成', spWrong.att && spWrong.att.correct === spWrong.att.n - 1, JSON.stringify(spWrong.att));
+    ok('[auth] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+
+    /* ---------------- 撤銷授權：換回 cur ---------------- */
+    const beforeRevoke = await rawDump(p);
+    await switchTo(p, 'cur', '撤銷授權');
+    const afterRevoke = await rawDump(p);
+    const lost = diffDump(beforeRevoke, afterRevoke);
+    ok('[撤銷授權] 學習紀錄逐筆保留', !lost.length, lost.slice(0, 5).join('；'));
+    const sp2 = await typesInPage(p);
+    ok('[撤銷授權] 拼字題不再出題', sp2.spelling === 0, sp2.spelling);
+    for (const [label, hash] of [['作答結果', `#/quiz?result=${encodeURIComponent(spWrong.att.id)}`], ['試卷檢視', `#/quiz?result=${encodeURIComponent(spWrong.att.id)}&view=paper`],
+      ['測驗紀錄', '#/quiz?tab=history'], ['錯題本', '#/my?tab=errors'], ['學習分析', '#/analytics'], ['弱點分析', '#/quiz?tab=weak']]) {
+      p.errs.length = 0;
+      await p.goto(BASE + '#/'); await p.goto(BASE + hash); await p.waitForTimeout(1500);
+      const txt = await p.locator('main').innerText();
+      const good = !p.errs.length && txt.length > 40 && !/undefined|NaN/.test(txt);
+      ok(`[撤銷授權] ${label}頁面正常顯示`, good && (label !== '作答結果' || txt.includes(spWrong.seen[0].ca)), p.errs.slice(0, 1).join('') || txt.slice(0, 60).replace(/\s+/g, ' '));
+    }
+
+    /* ---------------- 回復 v0.15.6，再升級回 v0.16.0 ---------------- */
+    const beforeRollback = await rawDump(p);
+    await switchTo(p, 'old', `回復 ${OLD_REF}`);
+    const oldVer = await ev(p, async M => (await import(M + 'site.js')).SITE.version, M);
+    ok('[回復] 舊版網站啟動', /^0\.15\./.test(oldVer), oldVer);
+    const onOld = await rawDump(p);
+    ok('[回復] IndexedDB 版本與 store 不變', onOld.version === beforeRollback.version && onOld.stores.join() === beforeRollback.stores.join(), `${onOld.version} ${onOld.stores.join(',')}`);
+    const lost2 = diffDump(beforeRollback, onOld);
+    ok('[回復] 新版建立的學習紀錄在舊版逐筆保留', !lost2.length, lost2.slice(0, 5).join('；'));
+    for (const [label, hash] of [['作答結果', `#/quiz?result=${encodeURIComponent(spWrong.att.id)}`], ['測驗紀錄', '#/quiz?tab=history'], ['錯題本', '#/my?tab=errors'], ['學習分析', '#/analytics'], ['今日複習', '#/review']]) {
+      p.errs.length = 0;
+      await p.goto(BASE + '#/'); await p.goto(BASE + hash); await p.waitForTimeout(1500);
+      const txt = await p.locator('main').innerText();
+      ok(`[回復] 舊版 ${label}頁面正常顯示`, !p.errs.length && txt.length > 40 && !/undefined|NaN/.test(txt), p.errs.slice(0, 1).join('') || txt.slice(0, 60).replace(/\s+/g, ' '));
+    }
+    const bk = await ev(p, async M => { const B = await import(M + 'backup.js'); const o = await B.buildBackup(); return { format: o.format, v: o.formatVersion, n: JSON.stringify(o).length }; }, M);
+    ok('[回復] 舊版可匯出備份', bk.format === 'vocab6000-lab/progress' && bk.n > 1000, JSON.stringify(bk));
+    // 舊版上再做一份測驗，升級回新版
+    const oldQuiz = await runCfg(p, { mode: 'custom', types: ['cloze-choice'], size: 3 });
+    ok('[回復] 舊版測驗可作答', oldQuiz.att && oldQuiz.att.n >= 1, JSON.stringify(oldQuiz.att || oldQuiz.error));
+    const beforeUp = await rawDump(p);
+    await switchTo(p, 'cur', '再升級');
+    const afterUp = await rawDump(p);
+    const lost3 = diffDump(beforeUp, afterUp);
+    ok('[再升級] 學習紀錄逐筆保留', !lost3.length, lost3.slice(0, 5).join('；'));
+    const ver = await ev(p, async M => (await import(M + 'site.js')).SITE.version, M);
+    ok('[再升級] 新版網站啟動', ver !== oldVer, ver);
+    // 備份匯出→清除→匯入
+    const br = await ev(p, async M => {
+      const B = await import(M + 'backup.js'); const S = await import(M + 'quiz/qstore.js');
+      const before = { attempts: S.allAttempts().length, results: S.allResults().length };
+      const obj = await B.buildBackup();
+      const pp = await B.parseBackup(JSON.parse(JSON.stringify(obj)));
+      return { before, format: obj.format, v: obj.formatVersion, parsed: !!(pp && pp.ok !== false) };
+    }, M);
+    ok('[再升級] 備份格式不變且可重新解析', br.format === 'vocab6000-lab/progress' && br.v === 6 && br.parsed && br.before.attempts >= 5, JSON.stringify(br));
+    ok('[再升級] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+    await ctx.close();
+  } catch (e) {
+    ok('執行過程沒有例外', false, e.stack || e.message);
+  } finally {
+    if (server) server.kill();
+    await browser.close();
+  }
+  const fail = results.filter(r => !r.pass);
+  console.log(`\nPhase 5.1a E2E：${results.length - fail.length}/${results.length} 通過`);
+  if (args.out) writeFileSync(resolve(args.out), JSON.stringify({ test: 'phase5-1a', oldRef: OLD_REF, results }, null, 2));
+  process.exit(fail.length ? 1 : 0);
+})();

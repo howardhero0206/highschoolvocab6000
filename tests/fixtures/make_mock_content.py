@@ -100,6 +100,7 @@ def main():
     (out / 'official').mkdir(parents=True)
     shutil.copy(L.OFFICIAL_PATH, out / 'official' / 'Vocabulary6000_CEEC108_official.json')
     shutil.copy(ROOT / 'content' / 'quiz-rules.json', out / 'quiz-rules.json')
+    shutil.copy(ROOT / 'content' / 'quiz-type-policy.json', out / 'quiz-type-policy.json')   # Phase 5.1a 題型開放策略 (建置必要)
     pick = {1: 100, 2: 50} if scen == 'partial' else {n: 1002 for n in range(1, 7)}
     total = senses = 0
     for lv, n in pick.items():

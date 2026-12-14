@@ -5,11 +5,12 @@
    測試資料 (只建在 /tmp，不寫入 repo 的 data/ 或 content/)：
      official：正式 data/ (Pilot 100：321 字義、300 題 Authored 經 Howard 正式核准＋4 題逐題授權配對；其餘 7 種 Derived 題型「暫未開放」)
      partial ：暫存 content 副本中只核准 L1 前 10 題 authored、只授權 L1 英翻中及 L3 配對規則
-     full    ：暫存 content 副本中模擬「全部 300 題核准＋8 種規則全部授權」(只為測試題型引擎，不代表教師核准)
+     full    ：暫存 content 副本中模擬「全部 300 題核准＋8 種規則全部授權」(只為測試題型引擎，不代表教師核准)；
+               Phase 5.1a 起另模擬熟字僻義納入 Derived 及題型策略全部開放 (正式設定由 tests/e2e/phase5-1a.mjs 測試)
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
@@ -30,6 +31,21 @@ function makeFixture(name, setup) {
   setup(join(dir, 'content'));
   py('tools/build_data.py', '--content', join(dir, 'content'), '--out', join(dir, 'data'), '--quiet');
   return join(dir, 'data');
+}
+/* Phase 5.1a：暫存 fixture 只測題型引擎，不經審查包流程 (authorizationPolicy.requireReviewRecord=false)；
+   full 另模擬「日後 Howard 決定全部開放」：熟字僻義納入 Derived 並重新組題、題型策略全部情境開放 (正式設定見 content/quiz-type-policy.json)。 */
+function fixturePolicy(c, { openAll = false } = {}) {
+  const rp = join(c, 'quiz-rules.json');
+  const rd = JSON.parse(readFileSync(rp, 'utf8'));
+  rd.authorizationPolicy.requireReviewRecord = false;
+  if (openAll) rd.eligibilityPolicy.rareSense = 'include';
+  writeFileSync(rp, JSON.stringify(rd, null, 2) + '\n');
+  if (!openAll) return;
+  const tp = join(c, 'quiz-type-policy.json');
+  const td = JSON.parse(readFileSync(tp, 'utf8'));
+  Object.values(td.types).forEach(x => { x.custom = true; x.mixed = true; x.plan = true; });
+  writeFileSync(tp, JSON.stringify(td, null, 2) + '\n');
+  execFileSync('node', ['tools/build_derived.mjs', '--content', c], { cwd: ROOT, stdio: 'ignore' });
 }
 const qfiles = c => readdirSync(join(c, 'questions')).flatMap(l => readdirSync(join(c, 'questions', l)).map(f => join(c, 'questions', l, f)));
 
@@ -136,12 +152,14 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     const f = qfiles(c).find(x => x.includes('QB-L1-000'));
     const ids = JSON.parse(execFileSync('python3', ['-c', `import json;print(json.dumps([q['questionId'] for q in json.load(open('${f}'))['questions']][:10]))`], { encoding: 'utf8' }));
     py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--ids', ...ids);
+    fixturePolicy(c);
     py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice');
     // 規則 1.1.0 起配對只用單義詞形；Level 1 試行字義都是多義詞形，改授權 Level 3 配對
     py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '3', '--rules', 'R-matching');
   });
   const FULL = makeFixture('full', c => {
     qfiles(c).forEach(f => py('tools/approve_batch.py', f, '--by', 'Howard Chang', '--all'));
+    fixturePolicy(c, { openAll: true });
     py('tools/authorize_rules.py', '--content', c, '--by', 'Howard Chang', '--levels', '1', '2', '3', '4', '5', '6', '--all-rules');
   });
   const browser = await chromium.launch();

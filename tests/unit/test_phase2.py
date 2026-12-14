@@ -44,6 +44,15 @@ def tmp_content():
     return d
 
 
+def legacy_auth_policy(content):
+    """暫存副本關閉 Phase 5.1a「授權必須附審查紀錄」，只測試授權雜湊快照、退回、改版失效等底層機制
+    (審查紀錄流程另由 tests/phase5/test_phase51a.py 測試)。"""
+    rp = content / 'quiz-rules.json'
+    rd = L.load_json(rp)
+    rd['authorizationPolicy']['requireReviewRecord'] = False
+    rp.write_text(json.dumps(rd, ensure_ascii=False), encoding='utf-8')
+
+
 def active_batch_path(content, lv, prefix):
     """某級某系列 (如 B-L1-000) 目前生效的批次檔 (排除已被 supersedes 取代的舊版)。"""
     paths = sorted((content / 'batches' / f'L{lv}').glob(f'{prefix}*.json'))
@@ -229,9 +238,19 @@ class DerivedEngineTests(unittest.TestCase):
             if t in ('listening', 'listen-spell'):
                 self.assertLessEqual(len({p['ipa'] for p in f['pronunciations']}), 1, q['questionId'])
             if t in ('spelling', 'listen-spell', 'cloze-typing'):
-                want = [q['correctAnswer']] + ([VARIANTS[q['questionId']]] if q['questionId'] in VARIANTS else [])
+                # Phase 5.1a (G0-2)：acceptedAnswers＝正解＋題目逐題判定接受的拼法變體＋Howard 核定變體，與 answerVariants 一致
+                av = q.get('answerVariants') or []
+                want = [q['correctAnswer']]
+                for v in [x['text'] for x in av if x['accepted']] + ([VARIANTS[q['questionId']]] if q['questionId'] in VARIANTS else []):
+                    if v not in want:
+                        want.append(v)
                 self.assertEqual(q['acceptedAnswers'], want, q['questionId'])
                 self.assertTrue(q['hint']['firstLetter'] and q['hint']['letterCount'])
+                for v in av:
+                    n = len(re.sub(r'[^A-Za-z]', '', v['text']))
+                    ok = v['text'][0].lower() == q['hint']['firstLetter'].lower() and n == q['hint']['letterCount']
+                    self.assertEqual(v['accepted'], ok, (q['questionId'], v))
+                    self.assertTrue(v.get('reasonZh'), q['questionId'])
             if t in ('meaning-choice', 'word-choice', 'listening'):
                 others = [o for o in q['options'] if o['text'] != q['correctAnswer']]
                 self.assertEqual(len(others), 3)
@@ -293,6 +312,10 @@ class BuildAuthorizationTests(unittest.TestCase):
             self.assertEqual(m['counts']['derivedQuestions'], 4)
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'ChatGPT', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertNotEqual(r.returncode, 0, '只有 Howard 可以授權')
+            r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
+            self.assertNotEqual(r.returncode, 0, 'Phase 5.1a：沒有審查紀錄不可授權')
+            self.assertIn('--review-record', r.stdout + r.stderr)
+            legacy_auth_policy(tmp / 'content')
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             # 候選題超過 500 題時同題型會分檔 (QB-L1-901、QB-L1-909…)，依題型彙整全部檔案

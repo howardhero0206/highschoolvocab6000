@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 DETAIL_CHUNK = 100
-DATA_VERSION = '0.15.6'
+DATA_VERSION = '0.16.0'
 
 
 def dumps(o):
@@ -107,6 +107,7 @@ def detail_sense(s):
 
 
 TYPE_ORDER = list(L.TYPE_CODE.keys())
+POS_GROUP = {'n': 'n', 'v': 'v', 'vt': 'v', 'vi': 'v', 'adj': 'adj', 'adv': 'adv'}   # 與 js/quiz/derived-ref.js groupOf 相同
 
 
 def _spans(text, target, occurrence=1):
@@ -159,6 +160,19 @@ def runtime_question(q, cix=None):
     if qt in ('listening', 'listen-spell'):
         f = cix['forms'].get(q.get('formId')) if cix is not None else None
         out['audio'] = f[1].get('text') if f else q.get('questionText')
+    if qt in L.TYPED_TYPES:
+        # Phase 5.1a (G0-2)：輸入題帶入逐題判定的答案變體 (題目規格優先，H-3) 及詞形資訊 (lemma／group，詞形錯誤判定)
+        if q.get('answerVariants'):
+            out['answerVariants'] = [{**{'text': v['text'], 'accepted': bool(v.get('accepted'))},
+                                      **({'variety': v['variety']} if v.get('variety') else {}),
+                                      **({'reasonZh': v['reasonZh']} if v.get('reasonZh') else {})} for v in q['answerVariants']]
+        if q.get('source') == 'derived' and cix is not None:
+            f = cix['forms'].get(q.get('formId'))
+            es = cix['senses'].get(q.get('senseId'))
+            if f:
+                out['lemma'] = f[1].get('text')
+            if es:
+                out['group'] = POS_GROUP.get(L.pos_token(es[1].get('pos')), 'other')
     if qt == 'matching' and q.get('pairs'):
         pairs = []
         for p in q['pairs']:
@@ -172,8 +186,8 @@ def runtime_question(q, cix=None):
 # ---------------------------------------------------------------------------
 # Phase 3.1：Derived 題「引用式」執行期格式 (derived-ref)；重建器 js/quiz/derived-ref.js、驗證 tools/verify_runtime.mjs
 # ---------------------------------------------------------------------------
-REF_SUPPORTED = {'meaning-choice': {'1.1.0'}, 'listening': {'1.1.0'}, 'word-choice': {'1.0.0'}, 'spelling': {'1.0.0'},
-                 'listen-spell': {'1.0.0'}, 'cloze-typing': {'1.0.0'}, 'pos-choice': {'1.1.0'}, 'matching': {'1.1.0'}}
+REF_SUPPORTED = {'meaning-choice': {'1.1.0', '1.2.0'}, 'listening': {'1.1.0', '1.2.0'}, 'word-choice': {'1.0.0', '1.1.0'}, 'spelling': {'1.0.0', '1.1.0'},
+                 'listen-spell': {'1.0.0', '1.1.0'}, 'cloze-typing': {'1.0.0', '1.1.0'}, 'pos-choice': {'1.1.0'}, 'matching': {'1.1.0'}}
 DERIVED_LEVEL_CEFR = {1: 'A2', 2: 'A2', 3: 'B1', 4: 'B1', 5: 'B2', 6: 'B2'}   # 與 tools/build_derived.mjs 相同
 POS_OPTION_TEXT = ['名詞(n.)', '動詞(v.)', '形容詞(adj.)', '副詞(adv.)']
 POS_GROUP_INDEX = {'n': 0, 'v': 1, 'vt': 1, 'vi': 1, 'adj': 2, 'adv': 3}
@@ -494,7 +508,9 @@ def main():
                 per_level_type[(q['officialLevel'], q['questionType'])].append(runtime_question(q, cix))
     # ---- Derived 題：tools/build_derived.mjs 由已核准教材產生的候選題，只輸出 Howard 已授權的 (級別、規則、版本) ----
     excluded = {x.get('questionId') for x in rules.get('exclusions') or [] if x.get('decidedBy') in L.APPROVERS}
-    derived_stats = {'candidates': 0, 'authorized': 0, 'excluded': 0}
+    derived_stats = {'candidates': 0, 'authorized': 0, 'excluded': 0, 'blockedByPolicy': 0}
+    # Phase 5.1a 資格閘門 (G0-1、G0-7)：即使已授權，涉及正式暫不出題字義 (配對 4 組皆檢查) 或依 H-1 排除的熟字僻義題目也不輸出
+    blocked_reason = L.derived_policy_blocker(content_dir, rules, cix)
     approved_ids = set()
     for d in approved_docs:
         for e in d.get('entries') or []:
@@ -520,6 +536,9 @@ def main():
                 continue
             if q['questionId'] in excluded or L.status_of(q) in ('rejected', 'retired'):
                 derived_stats['excluded'] += 1
+                continue
+            if blocked_reason(q):
+                derived_stats['blockedByPolicy'] += 1
                 continue
             if any(x.get('id') not in approved_ids for x in q.get('dependsOn') or []):
                 sys.exit(f'Derived 題 {q["questionId"]} 引用未核准教材，停止建置。')
@@ -568,6 +587,8 @@ def main():
     for n in range(1, 7):
         if levels[n]['quiz']:
             levels[n]['questionBankVersion'] = sha(b''.join(files[r] for r in levels[n]['quiz']))[:12]
+    # Phase 5.1a (G0-4)：題型開放策略 (自選題型／混合／學習計畫分開設定)，網站依此決定各測驗方式可用的題型
+    quiz_index['typePolicy'] = L.load_type_policy(content_dir)
     files['quiz/index.json'] = dumps(quiz_index).encode()
 
     # ---- manifest ----
@@ -580,6 +601,7 @@ def main():
         'derivedQuestions': sum(levels[n]['derivedQuestions'] for n in levels),
         'derivedCandidates': derived_stats['candidates'],
         'derivedExcluded': derived_stats['excluded'],
+        'derivedBlockedByPolicy': derived_stats['blockedByPolicy'],
     }
     manifest = {
         'format': 'vocab6000-lab/data-manifest', 'formatVersion': 1, 'schemaVersion': L.SPEC_VERSION, 'dataVersion': DATA_VERSION,

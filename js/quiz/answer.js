@@ -3,7 +3,9 @@
    判定順序(只接受「經確認」的答案，不會因為相似就判為正確)：
      1. 正規化：去除前後空白、合併連續空白、彎引號→直引號、各種破折號→連字號、去除連字號兩側空白、去除句尾標點。
      2. 與標準答案(acceptedAnswers)完全相同 → 完全正確。
-     3. 美式／英式拼法：只接受下方對照表與 -ize／-ise、-yze／-yse 規則產生的變體；可在設定中關閉。
+     3a. 題目逐題判定的答案變體 (answerVariants，Phase 5.1a／H-3)：accepted:true → 正確；accepted:false → 不接受並說明原因。
+         題目規格優先於全域設定 (學生的「接受英美拼法」設定不影響已逐題判定的變體)。
+     3. 美式／英式拼法：題目沒有逐題判定時，只接受下方對照表與 -ize／-ise、-yze／-yse 規則產生的變體；可在設定中關閉。
      4. 大小寫：預設不分大小寫；開啟「區分大小寫」後，只有大小寫不同會判為錯誤並註明。
      5. 同一個字的其他詞形(例：答案 abused，寫成 abuse／abusing)→ 不適當詞形。
      5b. 同音異義字(stationary／stationery)→ 同音異義字(Phase 8.2.1；發音相同但意思不同，依中文字義判斷拼法)。
@@ -54,6 +56,21 @@ export function isHomophone(a, b) {
 
 /* -ize 系列字可寫成 -ise(英式)；反向不成立(advertise、surprise 只能寫 -ise) */
 const IZE = /(iz)(e|es|ed|ing|ation|ations|er|ers)$/;
+/* 字尾 -ize 不是 -ize／-ise 動詞字尾的字 (capsize、prize、seize、size…)，沒有 -ise 拼法 (Phase 5.1a) */
+const IZE_NOT = /^(capsiz|downsiz|oversiz|resiz|priz|seiz|siz)/;
+
+/* 對照表中這個字的拼法類別：'US'｜'UK'｜null(不在對照表；-ise 規則產生的變體視為 UK) */
+export function variantVariety(word) {
+  const w = normEn(word);
+  for (const row of US_UK.split('|')) {
+    const ws = row.trim().split(/\s+/);
+    const i = ws.indexOf(w);
+    if (i === 0) return 'US';
+    if (i > 0) return 'UK';
+  }
+  if (/is(e|es|ed|ing|ation|ations|er|ers)$/.test(w) && IZE.test(w.replace(/is(e|es|ed|ing|ation|ations|er|ers)$/, 'iz$1'))) return 'UK';
+  return null;
+}
 
 /* 某個標準答案的英美拼法變體(不含本身) */
 export function spellingVariants(answer) {
@@ -62,7 +79,7 @@ export function spellingVariants(answer) {
   const words = a.split(' ');
   words.forEach((w, i) => {
     const alts = new Set(VARIANT.get(w) || []);
-    if (IZE.test(w) && w.length > 5) alts.add(w.replace(IZE, 'is$2'));
+    if (IZE.test(w) && w.length > 5 && !IZE_NOT.test(w)) alts.add(w.replace(IZE, 'is$2'));
     alts.forEach(alt => { const ws = words.slice(); ws[i] = alt; out.add(ws.join(' ')); });
   });
   out.delete(a);
@@ -83,10 +100,16 @@ export function normalizeInput(s) {
 }
 
 /*
-  判定：opts = { caseSensitive:false, allowVariants:true, lemma, group }
+  判定：opts = { caseSensitive:false, allowVariants:true, lemma, group, variants }
+    variants：題目的 answerVariants [{ text, accepted, variety, reasonZh }] (Phase 5.1a／H-3：題目規格優先)
   回傳 { verdict, correct, matched, note, diff }
-    verdict：'correct'｜'variant'(接受的英美拼法)｜'case'｜'variant-off'｜'wrong-form'｜'hyphen'｜'spelling'｜'wrong'｜'empty'
+    verdict：'correct'｜'variant'(接受的變體)｜'case'｜'variant-off'｜'variant-rejected'(題目規格不接受的變體)｜'wrong-form'｜'hyphen'｜'spelling'｜'wrong'｜'empty'
 */
+const VARIETY_ZH = { US: '美式', UK: '英式' };
+function variantNote(v, std) {
+  const kind = VARIETY_ZH[v.variety] ? `${VARIETY_ZH[v.variety]}拼法` : '答案變體';
+  return v.accepted ? `本題接受這個${kind}(標準答案：${std})。` : `本題不接受這個${kind}${v.reasonZh ? `：${String(v.reasonZh).replace(/[。.]+$/, '')}` : ''}。標準答案為 ${std}。`;
+}
 export function checkTyped(input, accepted, opts = {}) {
   const raw = normalizeInput(input);
   if (!raw) return { verdict: 'empty', correct: false, note: '尚未作答' };
@@ -96,12 +119,27 @@ export function checkTyped(input, accepted, opts = {}) {
   const lower = raw.toLowerCase();
   const accLower = accs.map(a => a.toLowerCase());
 
+  const vars = (Array.isArray(opts.variants) ? opts.variants : []).filter(v => v && typeof v.text === 'string' && normalizeInput(v.text));
+  const varOf = t => vars.find(v => normalizeInput(v.text).toLowerCase() === t.toLowerCase()) || null;
+
   const exactIdx = accs.findIndex(a => (caseSensitive ? a === raw : a.toLowerCase() === lower));
-  if (exactIdx >= 0) return { verdict: 'correct', correct: true, matched: accs[exactIdx] };
+  if (exactIdx >= 0) {
+    // 列在 acceptedAnswers 的答案一律「完全正確」(含 Howard 核定的 sprung 等變體)；英美拼法變體另附說明
+    const v = exactIdx > 0 ? varOf(accs[exactIdx]) : null;
+    const note = v && v.accepted && variantVariety(accs[exactIdx]) ? variantNote(v, accs[0]) : undefined;
+    return { verdict: 'correct', correct: true, matched: accs[exactIdx], ...(note ? { note } : {}) };
+  }
   if (caseSensitive) {
     const ci = accLower.indexOf(lower);
     if (ci >= 0) return { verdict: 'case', correct: false, matched: accs[ci], note: '拼字正確，但大小寫不同(目前設定為區分大小寫)。' };
   }
+  // 題目逐題判定的變體 (優先於全域英美拼法設定)
+  const ev = varOf(lower);
+  if (ev && ev.accepted) {
+    // 規格標示接受、但未列入 acceptedAnswers 的舊資料：仍依題目規格判為正確
+    return { verdict: 'variant', correct: true, matched: accs[0], note: variantNote(ev, accs[0]) };
+  }
+  if (ev) return { verdict: 'variant-rejected', correct: false, matched: accs[0], note: variantNote(ev, accs[0]), diff: diffChars(lower, accLower[0]) };
   for (const a of accs) {
     const vs = spellingVariants(a);
     if (vs.includes(lower)) {
@@ -142,7 +180,7 @@ export function checkTyped(input, accepted, opts = {}) {
 }
 
 export const VERDICT_LABEL = {
-  correct: '完全正確', variant: '正確(英美拼法)', case: '大小寫不同', 'variant-off': '英美拼法(未接受)',
+  correct: '完全正確', variant: '正確(英美拼法)', case: '大小寫不同', 'variant-off': '英美拼法(未接受)', 'variant-rejected': '拼法變體(本題不接受)',
   'wrong-form': '不適當詞形', hyphen: '拼字錯誤(連字號)', spelling: '拼字錯誤', homophone: '同音異義字', wrong: '答錯', empty: '未作答',
 };
 

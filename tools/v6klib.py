@@ -360,6 +360,127 @@ def _scale_index(cix):
     return ix
 
 
+# ---------------------------------------------------------------------------
+# Phase 5.1a：Derived 資格閘門 (G0-1 Assessment Hold、G0-7 熟字僻義 H-1) 與題型開放策略 (G0-4)
+# ---------------------------------------------------------------------------
+RARE_EXCLUDED_DERIVED = ('word-choice', 'spelling', 'cloze-typing', 'listen-spell', 'pos-choice')
+QUIZ_TYPE_CONTEXTS = ('custom', 'mixed', 'plan')
+
+
+def assessment_holds(content_dir=None):
+    """正式暫不出題字義 {senseId: 紀錄} (content/review/assessment_holds_index.json，status=held)。"""
+    p = Path(content_dir or (ROOT / 'content')) / 'review' / 'assessment_holds_index.json'
+    if not p.exists():
+        return {}
+    return {h['senseId']: h for h in load_json(p).get('senses') or [] if (h.get('status') or 'held') == 'held'}
+
+
+def question_senses(q):
+    """題目實際測驗的字義：一般題為 senseId；配對題為 4 組 pairs 的 senseId (全部檢查)。"""
+    return [p.get('senseId') for p in q.get('pairs') or []] or [q.get('senseId')]
+
+
+def option_senses(q):
+    """選擇題誘答選項的字義 (Phase 5.1a：暫不出題字義也不當作誘答)。"""
+    return [o.get('senseId') for o in q.get('options') or [] if o.get('senseId') and o.get('senseId') != q.get('senseId')]
+
+
+def derived_policy_blocker(content_dir, rules, cix):
+    """回傳函式 q → 阻擋原因 (None＝可出題)。依 quiz-rules.json eligibilityPolicy (缺少時從嚴＝排除)。"""
+    pol = (rules or {}).get('eligibilityPolicy') or {}
+    held = assessment_holds(content_dir) if (pol.get('assessmentHold') or 'exclude') == 'exclude' else {}
+    rare_on = (pol.get('rareSense') or 'exclude') == 'exclude'
+    rare_types = set(pol.get('rareSenseExcludedTypes') or RARE_EXCLUDED_DERIVED)
+
+    def blocker(q):
+        if q.get('source') != 'derived':
+            return None
+        hs = [sid for sid in question_senses(q) if sid in held]
+        if hs:
+            return 'assessment-hold:' + ','.join(hs)
+        hd = [sid for sid in option_senses(q) if sid in held]
+        if hd:
+            return 'assessment-hold-distractor:' + ','.join(hd)
+        if rare_on and q.get('questionType') in rare_types:
+            es = cix['senses'].get(q.get('senseId')) if cix is not None else None
+            if es and es[1].get('isRareSense') and es[1].get('rareSenseStatus') == 'confirmed':
+                return 'rare-sense-excluded-h1'
+        return None
+    return blocker
+
+
+def load_type_policy(content_dir=None):
+    """content/quiz-type-policy.json → {題型: {custom, mixed, plan}}；缺少題型或欄位即停止 (不默默開放)。"""
+    p = Path(content_dir or (ROOT / 'content')) / 'quiz-type-policy.json'
+    if not p.exists():
+        raise SystemExit(f'缺少 {p} (Phase 5.1a 題型開放策略)。')
+    d = load_json(p)
+    out = {}
+    for t in TYPE_CODE:
+        x = (d.get('types') or {}).get(t)
+        if not isinstance(x, dict) or any(not isinstance(x.get(c), bool) for c in QUIZ_TYPE_CONTEXTS):
+            raise SystemExit(f'quiz-type-policy.json 題型 {t} 必須設定 custom／mixed／plan (true/false)。')
+        out[t] = {c: x[c] for c in QUIZ_TYPE_CONTEXTS}
+    unknown = set(d.get('types') or {}) - set(TYPE_CODE)
+    if unknown:
+        raise SystemExit(f'quiz-type-policy.json 有未知題型：{sorted(unknown)}')
+    return out
+
+
+REVIEW_RECORD_FORMAT = 'vocab6000-lab/derived-review-decisions'
+
+
+def active_content_docs(content_dir):
+    """content/batches 中現行 (未被 supersedes 取代) 的教材批次。"""
+    docs = [load_json(p) for p in sorted(Path(content_dir).glob('batches/L*/*.json'))]
+    sup = {b for d in docs for b in d.get('supersedes') or []}
+    return [d for d in docs if d.get('batchId') not in sup]
+
+
+def load_review_record(path):
+    """Derived 審查決定紀錄 (tools/derived_review_pack.py backfill 產生)；格式不符即停止。"""
+    import hashlib as _h
+    d = load_json(path)
+    if d.get('format') != REVIEW_RECORD_FORMAT:
+        raise SystemExit(f'{path} 不是 Derived 審查決定紀錄 ({REVIEW_RECORD_FORMAT})。')
+    body = {k: v for k, v in d.items() if k != 'recordSha256'}
+    if d.get('recordSha256') != _h.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest():
+        raise SystemExit(f'{path} 紀錄雜湊不符 (紀錄被手動修改；請用 tools/derived_review_pack.py 產生或核准)。')
+    return d
+
+
+def review_record_problems(record, questions):
+    """逐題授權前核對審查紀錄：三種狀態 (程式驗證、ChatGPT 審查、Howard 核准) 都成立，且審查時雜湊＝目前雜湊。
+    questions：{questionId: 目前候選題}。回傳 [(questionId, 原因)]。"""
+    items = {x.get('questionId'): x for x in record.get('items') or []}
+    out = []
+    for qid, q in questions.items():
+        x = items.get(qid)
+        if not x:
+            out.append((qid, '不在審查紀錄中'))
+            continue
+        if x.get('sha256') != question_hash(q):
+            out.append((qid, '審查後題目內容已改變，舊審查結果失效'))
+            continue
+        if x.get('schemaValidated') is not True:
+            out.append((qid, '程式驗證未通過'))
+        elif (x.get('aiReview') or {}).get('decision') != 'pass':
+            out.append((qid, f'ChatGPT 審查結果為 {(x.get("aiReview") or {}).get("decision") or "未審查"}'))
+        elif not ((x.get('howardDecision') or {}).get('decision') == 'approved' and (x.get('howardDecision') or {}).get('decidedBy') in APPROVERS):
+            out.append((qid, 'Howard 尚未核准'))
+    return out
+
+
+_HOLDS = None
+
+
+def _holds_cache():
+    global _HOLDS
+    if _HOLDS is None:
+        _HOLDS = assessment_holds()
+    return _HOLDS
+
+
 def validate_questions(doc, cix, rules, issues: Issues):
     stats = {'questions': 0, 'schemaValid': False, 'status': {}, 'approved': 0, 'byType': {}}
     v = schema_validator('vocabulary-question.schema.json')
@@ -407,6 +528,13 @@ def validate_questions(doc, cix, rules, issues: Issues):
             issues.err('ref-mismatch', qid, 'officialLevel 與詞條級別不一致。')
         if q.get('source') == 'derived' and (q.get('ruleId'), q.get('ruleVersion')) not in rule_versions:
             issues.err('rule-unknown', qid, f'組題規則 {q.get("ruleId")} {q.get("ruleVersion")} 不在 content/quiz-rules.json。')
+        if q.get('source') == 'derived':
+            hs = [x for x in question_senses(q) if x in _holds_cache()]
+            if hs:
+                issues.err('assessment-hold-derived', qid, f'Derived 題目涉及正式暫不出題字義 {hs} (G0-1)，不可列為候選題或授權。')
+            hd = [x for x in option_senses(q) if x in _holds_cache()]
+            if hd:
+                issues.err('assessment-hold-distractor', qid, f'Derived 題目以正式暫不出題字義 {hd} 當作誘答 (G0-1)。')
         opts = q.get('options') or []
         texts = [o.get('text') for o in opts]
         ca = q.get('correctAnswer')

@@ -5,7 +5,7 @@
      只有範圍包含該級別及題型時才下載。未核准或相依教材已修訂的題目不會出現在任何檔案中。
    - 本機教師題庫與本機審查決定 (qstore) 只影響這台裝置，不會修改網站上的公開題庫。
    ========================================================================== */
-import { TYPE_BY_KEY, AUTO_TYPES } from './types.js';
+import { TYPE_BY_KEY, AUTO_TYPES, DEFAULT_TYPE_POLICY } from './types.js';
 import { isUsable } from './validate.js';
 import * as qstore from './qstore.js';
 import { decodeQuizFileLazy } from './runtime-format.js';
@@ -168,6 +168,15 @@ export function matchingIndex(ids = null) {
 /* 題型是否已開放：公開題庫任一級別有已核准 (或依已授權規則產生) 的題目，或本機教師題庫有可用題目。
    未開放的題型仍顯示在測驗設定，但標示「暫未開放」且不能選取，不會組出無效測驗。 */
 export function isTypeOpen(t) { return levelsOf(t).length > 0 || teacherPool(t).length > 0; }
+/* Phase 5.1a (G0-4)：題型開放策略 { 題型: { custom, mixed, plan } }；題庫索引沒有設定時使用預設值 (從嚴) */
+export function typePolicy() {
+  const p = index && index.typePolicy;
+  return p && typeof p === 'object' ? p : DEFAULT_TYPE_POLICY;
+}
+export function typeAllowed(t, ctx) {
+  const x = typePolicy()[t] || DEFAULT_TYPE_POLICY[t];
+  return !!x && x[ctx] === true;
+}
 export function hasMatchingIndex() { return !!(index && index.matching && Object.keys(index.matching).length); }
 /* 配對題 (Phase 2)：每題是建置工具依已授權規則組好的固定 4 組 (pairs 皆記錄 senseId、formId)；
    ids 為可用字義範圍時，只回傳 4 組字義都在範圍內的題目 */

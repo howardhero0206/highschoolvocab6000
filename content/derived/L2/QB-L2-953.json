@@ -40,111 +40,12 @@
   "B-L3-010"
  ],
  "level": 2,
- "createdBy": "tools/build_derived.mjs 1.1.0",
+ "createdBy": "tools/build_derived.mjs 1.2.0",
  "createdAt": "2026-12-14T17:46:32+08:00",
  "notes": [
-  "Derived 候選題：listening (R-listening 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+  "Derived 候選題：listening (R-listening 1.2.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
-  {
-   "questionId": "Q-CEEC108-L2-0983-S001-LID01",
-   "questionType": "listening",
-   "entryId": "CEEC108-L2-0983",
-   "formId": "CEEC108-L2-0983-F01",
-   "senseId": "CEEC108-L2-0983-S001",
-   "officialLevel": 2,
-   "cefr": "B1",
-   "questionText": "willing",
-   "options": [
-    {
-     "key": "A",
-     "text": "黑色的",
-     "senseId": "CEEC108-L1-0095-S001",
-     "formId": "CEEC108-L1-0095-F01"
-    },
-    {
-     "key": "B",
-     "text": "安全的",
-     "senseId": "CEEC108-L1-0734-S001",
-     "formId": "CEEC108-L1-0734-F01"
-    },
-    {
-     "key": "C",
-     "text": "戶外的",
-     "senseId": "CEEC108-L3-0593-S001",
-     "formId": "CEEC108-L3-0593-F01"
-    },
-    {
-     "key": "D",
-     "text": "願意的",
-     "senseId": "CEEC108-L2-0983-S001",
-     "formId": "CEEC108-L2-0983-F01"
-    }
-   ],
-   "correctAnswer": "願意的",
-   "correctOptionKey": "D",
-   "acceptedAnswers": [
-    "願意的"
-   ],
-   "explanation": "播放的字是 willing(adj.)，意思是「願意的」。其他選項依序是 safe(adj.)、black(adj.)、outdoor(adj.) 的字義。",
-   "partOfSpeech": "adj.",
-   "dedupeGroup": "DG-CEEC108-L2-0983-S001-LISTEN",
-   "source": "derived",
-   "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
-   "review": {
-    "status": "pending",
-    "author": "tools/build_derived.mjs",
-    "revision": 0
-   },
-   "dependsOn": [
-    {
-     "id": "CEEC108-L2-0983-S001",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0983-F01",
-     "revision": 0,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L2-0983",
-     "revision": 1,
-     "role": "answer"
-    },
-    {
-     "id": "CEEC108-L1-0734-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0734-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0095-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0095-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0593-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0593-F01",
-     "revision": 0,
-     "role": "distractor"
-    }
-   ]
-  },
   {
    "questionId": "Q-CEEC108-L2-0984-S001-LID01",
    "questionType": "listening",
@@ -157,15 +58,15 @@
    "options": [
     {
      "key": "A",
-     "text": "多風的",
-     "senseId": "CEEC108-L2-0984-S001",
-     "formId": "CEEC108-L2-0984-F01"
-    },
-    {
-     "key": "B",
      "text": "嫉妒的",
      "senseId": "CEEC108-L3-0451-S001",
      "formId": "CEEC108-L3-0451-F01"
+    },
+    {
+     "key": "B",
+     "text": "深色的",
+     "senseId": "CEEC108-L1-0211-S003",
+     "formId": "CEEC108-L1-0211-F01"
     },
     {
      "key": "C",
@@ -175,22 +76,22 @@
     },
     {
      "key": "D",
-     "text": "深色的",
-     "senseId": "CEEC108-L1-0211-S003",
-     "formId": "CEEC108-L1-0211-F01"
+     "text": "多風的",
+     "senseId": "CEEC108-L2-0984-S001",
+     "formId": "CEEC108-L2-0984-F01"
     }
    ],
    "correctAnswer": "多風的",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "多風的"
    ],
-   "explanation": "播放的字是 windy(adj.)，意思是「多風的」。其他選項依序是 jealous(adj.)、dark(adj.)、joyful(adj.) 的字義。",
+   "explanation": "播放的字是 windy(adj.)，意思是「多風的」。其他選項：「嫉妒的」是 jealous(adj.)的字義；「深色的」是 dark(adj.)的字義；「歡樂的」是 joyful(adj.)的字義。",
    "partOfSpeech": "adj.",
    "dedupeGroup": "DG-CEEC108-L2-0984-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -256,9 +157,9 @@
    "options": [
     {
      "key": "A",
-     "text": "謎；神祕事物",
-     "senseId": "CEEC108-L3-0562-S001",
-     "formId": "CEEC108-L3-0562-F01"
+     "text": "汽車行李廂(英式)",
+     "senseId": "CEEC108-L3-0088-S002",
+     "formId": "CEEC108-L3-0088-F01"
     },
     {
      "key": "B",
@@ -268,15 +169,15 @@
     },
     {
      "key": "C",
-     "text": "小水珠；汗珠",
-     "senseId": "CEEC108-L3-0070-S002",
-     "formId": "CEEC108-L3-0070-F01"
+     "text": "一輪；一回合",
+     "senseId": "CEEC108-L1-0728-S002",
+     "formId": "CEEC108-L1-0728-F01"
     },
     {
      "key": "D",
-     "text": "吼聲；轟鳴聲",
-     "senseId": "CEEC108-L3-0735-S002",
-     "formId": "CEEC108-L3-0735-F01"
+     "text": "員工；受雇者",
+     "senseId": "CEEC108-L2-0303-S001",
+     "formId": "CEEC108-L2-0303-F01"
     }
    ],
    "correctAnswer": "金屬線；電線",
@@ -284,12 +185,12 @@
    "acceptedAnswers": [
     "金屬線；電線"
    ],
-   "explanation": "播放的字是 wire(n.)，意思是「金屬線；電線」。其他選項依序是 mystery(n.)、bead(n.)、roar(n.) 的字義。",
+   "explanation": "播放的字是 wire(n.)，意思是「金屬線；電線」。其他選項：「汽車行李廂(英式)」是 boot(n.)的字義；「一輪；一回合」是 round(n.)的字義；「員工；受雇者」是 employee(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0987-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -312,32 +213,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0562-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0562-F01",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0070-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0070-F01",
+     "id": "CEEC108-L2-0303-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0735-S002",
+     "id": "CEEC108-L2-0303-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0735-F01",
+     "id": "CEEC108-L1-0728-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0728-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0088-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0088-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -355,40 +256,40 @@
    "options": [
     {
      "key": "A",
-     "text": "網",
-     "senseId": "CEEC108-L3-0983-S001",
-     "formId": "CEEC108-L3-0983-F01"
+     "text": "雪",
+     "senseId": "CEEC108-L1-0797-S001",
+     "formId": "CEEC108-L1-0797-F01"
     },
     {
      "key": "B",
-     "text": "水",
-     "senseId": "CEEC108-L1-0950-S001",
-     "formId": "CEEC108-L1-0950-F01"
+     "text": "魚",
+     "senseId": "CEEC108-L1-0315-S001",
+     "formId": "CEEC108-L1-0315-F01"
     },
     {
      "key": "C",
-     "text": "根",
-     "senseId": "CEEC108-L1-0725-S001",
-     "formId": "CEEC108-L1-0725-F01"
-    },
-    {
-     "key": "D",
      "text": "狼",
      "senseId": "CEEC108-L2-0989-S001",
      "formId": "CEEC108-L2-0989-F01"
+    },
+    {
+     "key": "D",
+     "text": "度(溫度、角度單位)",
+     "senseId": "CEEC108-L2-0231-S001",
+     "formId": "CEEC108-L2-0231-F01"
     }
    ],
    "correctAnswer": "狼",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "狼"
    ],
-   "explanation": "播放的字是 wolf(n.)，意思是「狼」。其他選項依序是 web(n.)、root(n.)、water(n.) 的字義。",
+   "explanation": "播放的字是 wolf(n.)，意思是「狼」。其他選項：「雪」是 snow(n.)的字義；「魚」是 fish(n.)的字義；「度(溫度、角度單位)」是 degree(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0989-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -411,32 +312,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0983-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0983-F01",
+     "id": "CEEC108-L1-0315-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0725-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0725-F01",
+     "id": "CEEC108-L1-0315-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0950-S001",
+     "id": "CEEC108-L1-0797-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0950-F01",
+     "id": "CEEC108-L1-0797-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0231-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0231-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -454,9 +355,9 @@
    "options": [
     {
      "key": "A",
-     "text": "學位",
-     "senseId": "CEEC108-L2-0231-S002",
-     "formId": "CEEC108-L2-0231-F01"
+     "text": "成績",
+     "senseId": "CEEC108-L1-0357-S003",
+     "formId": "CEEC108-L1-0357-F01"
     },
     {
      "key": "B",
@@ -466,15 +367,15 @@
     },
     {
      "key": "C",
-     "text": "散步",
-     "senseId": "CEEC108-L1-0945-S002",
-     "formId": "CEEC108-L1-0945-F01"
+     "text": "州；邦",
+     "senseId": "CEEC108-L2-0842-S005",
+     "formId": "CEEC108-L2-0842-F01"
     },
     {
      "key": "D",
-     "text": "雜誌",
-     "senseId": "CEEC108-L2-0517-S001",
-     "formId": "CEEC108-L2-0517-F01"
+     "text": "上衣",
+     "senseId": "CEEC108-L1-0908-S004",
+     "formId": "CEEC108-L1-0908-F01"
     }
    ],
    "correctAnswer": "樹林",
@@ -482,12 +383,12 @@
    "acceptedAnswers": [
     "樹林"
    ],
-   "explanation": "播放的字是 woods(n.)，意思是「樹林」。其他選項依序是 walk(n.)、degree(n.)、magazine(n.) 的字義。",
+   "explanation": "播放的字是 woods(n.)，意思是「樹林」。其他選項：「成績」是 grade(n.)的字義；「州；邦」是 state(n.)的字義；「上衣」是 top(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0991-S002-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -510,32 +411,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0945-S002",
+     "id": "CEEC108-L1-0908-S004",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0945-F01",
+     "id": "CEEC108-L1-0908-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0231-S002",
+     "id": "CEEC108-L2-0842-S005",
+     "revision": 2,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0842-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0231-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0517-S001",
+     "id": "CEEC108-L1-0357-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0517-F01",
+     "id": "CEEC108-L1-0357-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -553,9 +454,9 @@
    "options": [
     {
      "key": "A",
-     "text": "偶數的",
-     "senseId": "CEEC108-L1-0270-S003",
-     "formId": "CEEC108-L1-0270-F01"
+     "text": "民主的",
+     "senseId": "CEEC108-L3-0228-S001",
+     "formId": "CEEC108-L3-0228-F01"
     },
     {
      "key": "B",
@@ -565,28 +466,28 @@
     },
     {
      "key": "C",
-     "text": "木製的",
-     "senseId": "CEEC108-L2-0992-S001",
-     "formId": "CEEC108-L2-0992-F01"
+     "text": "偶數的",
+     "senseId": "CEEC108-L1-0270-S003",
+     "formId": "CEEC108-L1-0270-F01"
     },
     {
      "key": "D",
-     "text": "民主的",
-     "senseId": "CEEC108-L3-0228-S001",
-     "formId": "CEEC108-L3-0228-F01"
+     "text": "木製的",
+     "senseId": "CEEC108-L2-0992-S001",
+     "formId": "CEEC108-L2-0992-F01"
     }
    ],
    "correctAnswer": "木製的",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "木製的"
    ],
-   "explanation": "播放的字是 wooden(adj.)，意思是「木製的」。其他選項依序是 democratic(adj.)、even(adj.)、sure(adj.) 的字義。",
+   "explanation": "播放的字是 wooden(adj.)，意思是「木製的」。其他選項：「民主的」是 democratic(adj.)的字義；「確定的」是 sure(adj.)的字義；「偶數的」是 even(adj.)的字義。",
    "partOfSpeech": "adj.",
    "dedupeGroup": "DG-CEEC108-L2-0992-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -652,15 +553,15 @@
    "options": [
     {
      "key": "A",
-     "text": "游泳(一次)",
-     "senseId": "CEEC108-L2-0879-S002",
-     "formId": "CEEC108-L2-0879-F01"
+     "text": "音樂",
+     "senseId": "CEEC108-L1-0567-S001",
+     "formId": "CEEC108-L1-0567-F01"
     },
     {
      "key": "B",
-     "text": "女士(不指明婚姻狀態)",
-     "senseId": "CEEC108-L1-0563-S001",
-     "formId": "CEEC108-L1-0563-F01"
+     "text": "眼淚",
+     "senseId": "CEEC108-L2-0890-S001",
+     "formId": "CEEC108-L2-0890-F01"
     },
     {
      "key": "C",
@@ -670,9 +571,9 @@
     },
     {
      "key": "D",
-     "text": "隊長",
-     "senseId": "CEEC108-L3-0123-S002",
-     "formId": "CEEC108-L3-0123-F01"
+     "text": "國王",
+     "senseId": "CEEC108-L1-0456-S001",
+     "formId": "CEEC108-L1-0456-F01"
     }
    ],
    "correctAnswer": "羊毛",
@@ -680,12 +581,12 @@
    "acceptedAnswers": [
     "羊毛"
    ],
-   "explanation": "播放的字是 wool(n.)，意思是「羊毛」。其他選項依序是 captain(n.)、Ms.(n.)、swim(n.) 的字義。",
+   "explanation": "播放的字是 wool(n.)，意思是「羊毛」。其他選項：「音樂」是 music(n.)的字義；「眼淚」是 tear(n.)的字義；「國王」是 king(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0993-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -708,32 +609,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0123-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0123-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0563-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0563-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0879-S002",
+     "id": "CEEC108-L1-0567-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0879-F01",
+     "id": "CEEC108-L1-0567-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0456-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0456-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0890-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0890-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -751,40 +652,40 @@
    "options": [
     {
      "key": "A",
-     "text": "指揮權；掌管",
-     "senseId": "CEEC108-L2-0178-S005",
-     "formId": "CEEC108-L2-0178-F01"
+     "text": "冰鞋；溜冰鞋",
+     "senseId": "CEEC108-L3-0801-S002",
+     "formId": "CEEC108-L3-0801-F01"
     },
     {
      "key": "B",
-     "text": "擦拭；濕紙巾",
-     "senseId": "CEEC108-L3-0993-S002",
-     "formId": "CEEC108-L3-0993-F01"
-    },
-    {
-     "key": "C",
      "text": "習作；練習簿",
      "senseId": "CEEC108-L2-0994-S001",
      "formId": "CEEC108-L2-0994-F01"
     },
     {
+     "key": "C",
+     "text": "畫家；油漆工",
+     "senseId": "CEEC108-L3-0604-S001",
+     "formId": "CEEC108-L3-0604-F01"
+    },
+    {
      "key": "D",
-     "text": "小水珠；汗珠",
-     "senseId": "CEEC108-L3-0070-S002",
-     "formId": "CEEC108-L3-0070-F01"
+     "text": "保齡球運動",
+     "senseId": "CEEC108-L3-0090-S001",
+     "formId": "CEEC108-L3-0090-F01"
     }
    ],
    "correctAnswer": "習作；練習簿",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "習作；練習簿"
    ],
-   "explanation": "播放的字是 workbook(n.)，意思是「習作；練習簿」。其他選項依序是 bead(n.)、wipe(n.)、command(n.) 的字義。",
+   "explanation": "播放的字是 workbook(n.)，意思是「習作；練習簿」。其他選項：「冰鞋；溜冰鞋」是 skate(n.)的字義；「畫家；油漆工」是 painter(n.)的字義；「保齡球運動」是 bowling(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0994-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -807,32 +708,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0070-S002",
+     "id": "CEEC108-L3-0604-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0070-F01",
+     "id": "CEEC108-L3-0604-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0993-S002",
+     "id": "CEEC108-L3-0801-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0993-F01",
+     "id": "CEEC108-L3-0801-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0178-S005",
+     "id": "CEEC108-L3-0090-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0178-F01",
+     "id": "CEEC108-L3-0090-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -850,40 +751,40 @@
    "options": [
     {
      "key": "A",
-     "text": "水分；濕氣",
-     "senseId": "CEEC108-L3-0548-S001",
-     "formId": "CEEC108-L3-0548-F01"
-    },
-    {
-     "key": "B",
      "text": "山藥；薯蕷",
      "senseId": "CEEC108-L2-1000-S001",
      "formId": "CEEC108-L2-1000-F01"
     },
     {
+     "key": "B",
+     "text": "方式；舉止",
+     "senseId": "CEEC108-L2-0524-S001",
+     "formId": "CEEC108-L2-0524-F01"
+    },
+    {
      "key": "C",
-     "text": "任務；事情",
-     "senseId": "CEEC108-L1-0443-S002",
-     "formId": "CEEC108-L1-0443-F01"
+     "text": "推動因素",
+     "senseId": "CEEC108-L1-0244-S002",
+     "formId": "CEEC108-L1-0244-F01"
     },
     {
      "key": "D",
-     "text": "駕駛；司機",
-     "senseId": "CEEC108-L1-0244-S001",
-     "formId": "CEEC108-L1-0244-F01"
+     "text": "押金；訂金",
+     "senseId": "CEEC108-L3-0229-S001",
+     "formId": "CEEC108-L3-0229-F01"
     }
    ],
    "correctAnswer": "山藥；薯蕷",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "山藥；薯蕷"
    ],
-   "explanation": "播放的字是 yam(n.)，意思是「山藥；薯蕷」。其他選項依序是 moisture(n.)、driver(n.)、job(n.) 的字義。",
+   "explanation": "播放的字是 yam(n.)，意思是「山藥；薯蕷」。其他選項：「方式；舉止」是 manner(n.)的字義；「推動因素」是 driver(n.)的字義；「押金；訂金」是 deposit(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-1000-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -906,18 +807,18 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0548-S001",
+     "id": "CEEC108-L3-0229-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0229-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0244-S002",
      "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0548-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0244-S001",
-     "revision": 0,
      "role": "distractor"
     },
     {
@@ -926,12 +827,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0443-S002",
-     "revision": 0,
+     "id": "CEEC108-L2-0524-S001",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0443-F01",
+     "id": "CEEC108-L2-0524-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -949,21 +850,21 @@
    "options": [
     {
      "key": "A",
-     "text": "培根",
-     "senseId": "CEEC108-L3-0056-S001",
-     "formId": "CEEC108-L3-0056-F01"
+     "text": "領域",
+     "senseId": "CEEC108-L2-0352-S001",
+     "formId": "CEEC108-L2-0352-F01"
     },
     {
      "key": "B",
-     "text": "利息",
-     "senseId": "CEEC108-L1-0432-S002",
-     "formId": "CEEC108-L1-0432-F01"
+     "text": "品質",
+     "senseId": "CEEC108-L2-0695-S001",
+     "formId": "CEEC108-L2-0695-F01"
     },
     {
      "key": "C",
-     "text": "櫻桃",
-     "senseId": "CEEC108-L3-0139-S001",
-     "formId": "CEEC108-L3-0139-F01"
+     "text": "甲板",
+     "senseId": "CEEC108-L3-0221-S001",
+     "formId": "CEEC108-L3-0221-F01"
     },
     {
      "key": "D",
@@ -977,12 +878,12 @@
    "acceptedAnswers": [
     "斑馬"
    ],
-   "explanation": "播放的字是 zebra(n.)，意思是「斑馬」。其他選項依序是 cherry(n.)、interest(n.)、bacon(n.) 的字義。",
+   "explanation": "播放的字是 zebra(n.)，意思是「斑馬」。其他選項：「領域」是 field(n.)的字義；「品質」是 quality(n.)的字義；「甲板」是 deck(n.)的字義。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-1002-S001-LISTEN",
    "source": "derived",
    "ruleId": "R-listening",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1005,32 +906,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0139-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0139-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0432-S002",
+     "id": "CEEC108-L2-0695-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0432-F01",
+     "id": "CEEC108-L2-0695-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0056-S001",
+     "id": "CEEC108-L2-0352-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0352-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0056-F01",
+     "id": "CEEC108-L3-0221-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0221-F01",
      "revision": 0,
      "role": "distractor"
     }

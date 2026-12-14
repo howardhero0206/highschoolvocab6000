@@ -9,14 +9,19 @@
    - 網站及建置驗證 (tools/verify_runtime.mjs) 共用本模組；建置時逐題比對重建結果與原始題目
      (含逐題授權的內容雜湊)，不一致即停止建置，因此網站重建結果與審查內容完全相同。
    - 無法以引用表示的題目 (例如未來規則版本) 以 {full, src} 完整保存，不會遺失內容。
+   - Phase 5.1a：英翻中／聽音辨義 1.2.0 解析逐一說明誘答選項 (不寫「依序」)；輸入題 (拼字、聽音拼字、例句填空) 的
+     執行期題目帶入 answerVariants (題目規格優先，H-3) 及 lemma／group (詞形錯誤判定)。
    ========================================================================== */
 export const REF_ENCODING = 'derived-ref';
 export const REF_VERSION = 1;
 /* 支援的 (題型 → 規則版本)；其他版本由建置工具以完整格式保存 */
 export const SUPPORTED = {
-  'meaning-choice': ['1.1.0'], listening: ['1.1.0'], 'word-choice': ['1.0.0'], spelling: ['1.0.0'],
-  'listen-spell': ['1.0.0'], 'cloze-typing': ['1.0.0'], 'pos-choice': ['1.1.0'], matching: ['1.1.0'],
+  'meaning-choice': ['1.1.0', '1.2.0'], listening: ['1.1.0', '1.2.0'], 'word-choice': ['1.0.0', '1.1.0'], spelling: ['1.0.0', '1.1.0'],
+  'listen-spell': ['1.0.0', '1.1.0'], 'cloze-typing': ['1.0.0', '1.1.0'], 'pos-choice': ['1.1.0'], matching: ['1.1.0'],
 };
+const TYPED = new Set(['spelling', 'listen-spell', 'cloze-typing']);
+/* 英翻中／聽音辨義 1.2.0 的誘答說明 (與 tools/build_derived.mjs otherOptionsZh 相同句型) */
+const otherOptionsZh = list => `其他選項：${list.map(c => `「${c.gloss}」是 ${c.target}(${c.pos})的字義`).join('；')}。`;
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
 const POS_ENUM = new Set(['n.', 'v.', 'vt.', 'vi.', 'adj.', 'adv.', 'prep.', 'conj.', 'pron.', 'art.', 'aux.', 'det.']);
 const GROUP_LABEL = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞' };
@@ -90,15 +95,18 @@ export function decodeSource(row, type, ruleVersion, level, T) {
   if (type === 'meaning-choice' || type === 'listening') {
     const picked = [S(row[1]), S(row[2]), S(row[3])];
     const { options, correctOptionKey } = arrange([optOf(info, info.gloss), ...picked.map(c => optOf(c, c.gloss))], row[4]);
-    const others = picked.map(c => `${c.target}(${c.pos})`).join('、');
+    // 1.1.0：「其他選項依序是 …」(誘答挑選順序)；1.2.0 起逐一說明每個誘答選項 (依選項排列)
+    const bySense = new Map(picked.map(c => [c.senseId, c]));
+    const others = ruleVersion === '1.1.0' ? `其他選項依序是 ${picked.map(c => `${c.target}(${c.pos})`).join('、')} 的字義。`
+      : otherOptionsZh(options.filter(o => o.senseId !== info.senseId).map(o => bySense.get(o.senseId)));
     const x = type === 'meaning-choice' && typeof row[5] === 'number' && row[5] >= 0 ? T.examples[row[5]] : null;
     const listening = type === 'listening';
     q = base(info, type, ruleVersion, {
       level, ...(x ? { questionText: x.en, highlight: { text: x.target, occurrence: 1 }, translation: x.zh, exampleId: x.exampleId } : { questionText: info.target }),
       options, correctAnswer: info.gloss, correctOptionKey,
-      explanation: x ? `例句中的 ${x.target} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
-        : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
-        : `${info.target}(${info.pos})的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`,
+      explanation: x ? `例句中的 ${x.target} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。${others}`
+        : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。${others}`
+        : `${info.target}(${info.pos})的意思是「${info.gloss}」。${others}`,
       dedupeGroup: `DG-${info.senseId}-${listening ? 'LISTEN' : 'MEAN'}`,
       dependsOn: deps(info, (x ? [[x.exampleId, info.rev, 'stem']] : []).concat(sensDeps(picked, 'distractor'))),
     });
@@ -191,6 +199,18 @@ export function toRuntime(q, T) {
     out.hint = rh;
   }
   if (q.questionType === 'listening' || q.questionType === 'listen-spell') out.audio = formText(q.formId) || q.questionText;
+  // Phase 5.1a (G0-2)：輸入題帶入題目逐題判定的答案變體及詞形資訊 (與 tools/build_data.py runtime_question 相同)
+  if (TYPED.has(q.questionType)) {
+    if (Array.isArray(q.answerVariants) && q.answerVariants.length) {
+      out.answerVariants = q.answerVariants.map(v => { const r = { text: v.text, accepted: !!v.accepted }; if (v.variety) r.variety = v.variety; if (v.reasonZh) r.reasonZh = v.reasonZh; return r; });
+    }
+    if (q.source === 'derived') {
+      const lemma = formText(q.formId);
+      const s = T && T.senseById ? T.senseById.get(q.senseId) : null;
+      if (lemma) out.lemma = lemma;
+      if (s) out.group = s.group;
+    }
+  }
   if (q.questionType === 'matching' && q.pairs) {
     out.pairs = q.pairs.map(p => { const s = T && T.senseById ? T.senseById.get(p.senseId) : null; return { senseId: p.senseId, entryId: p.entryId, formId: p.formId, word: p.en, meaning: p.zh, pos: s ? s.pos : '' }; });
   }

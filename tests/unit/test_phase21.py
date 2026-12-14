@@ -220,14 +220,17 @@ class Round4Tests(unittest.TestCase):
             shutil.rmtree(tmp)
 
     def test_spring_variants_accepted(self):
+        # Phase 5.1a：spring S004／S005 是熟字僻義，第一階段依 H-1 不產生 Derived 題 (略過原因 rare-sense-excluded-h1)；
+        # Howard 的 sprung 決定保留在 derived-answer-variants.json，日後開放時沿用 (tests/phase5 以暫存副本開放驗證)。
         qs = {q['questionId']: q for p in (ROOT / 'content' / 'derived').glob('L1/*.json') for q in L.load_json(p)['questions']}
+        dec = {v['questionId']: v for v in L.load_json(ROOT / 'content' / 'derived-answer-variants.json')['variants']}
         js = ("import { checkTyped } from './js/quiz/answer.js';"
               "const acc = JSON.parse(process.argv[1]);"
               "console.log(JSON.stringify(['sprang','sprung','Sprung','spring','sprunk'].map(x => checkTyped(x, acc).correct)));")
         for qid in ('Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'):
-            q = qs[qid]
-            self.assertEqual(q['acceptedAnswers'], ['sprang', 'sprung'])
-            r = run('node', '--input-type=module', '-e', js, json.dumps(q['acceptedAnswers']))
+            self.assertNotIn(qid, qs)
+            self.assertEqual((dec[qid]['text'], dec[qid]['decidedBy']), ('sprung', 'Howard Chang'))
+            r = run('node', '--input-type=module', '-e', js, json.dumps(['sprang', dec[qid]['text']]))
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [True, True, True, False, False])
 
@@ -305,7 +308,12 @@ class DerivedPolicyTests(unittest.TestCase):
 
     def test_rule_versions(self):
         rules = {r['ruleId']: r['version'] for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
-        for rid in ('R-meaning-choice', 'R-listening', 'R-pos-choice', 'R-matching'):
+        for rid in ('R-pos-choice', 'R-matching'):
+            self.assertEqual(rules[rid], '1.1.0')
+        # Phase 5.1a：英翻中／聽音辨義 1.2.0 (解析不依選項順序)；拼字類 1.1.0 (逐題答案變體)；R-matching 維持 1.1.0 (4 組授權不失效)
+        for rid in ('R-meaning-choice', 'R-listening'):
+            self.assertEqual(rules[rid], '1.2.0')
+        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice'):     # R-word-choice 1.1.0：誘答排除暫不出題字義
             self.assertEqual(rules[rid], '1.1.0')
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
         # 只有 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6)，沒有整級授權
@@ -332,6 +340,10 @@ class DerivedPolicyTests(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp(prefix='v6k-p21-'))
         try:
             shutil.copytree(ROOT / 'content', tmp / 'content')
+            rp = tmp / 'content' / 'quiz-rules.json'    # 只測執行期轉換：關閉 Phase 5.1a 審查紀錄要求 (流程另測)
+            rd = L.load_json(rp)
+            rd['authorizationPolicy']['requireReviewRecord'] = False
+            rp.write_text(json.dumps(rd, ensure_ascii=False), encoding='utf-8')
             r = run(sys.executable, 'tools/authorize_rules.py', '--content', str(tmp / 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-meaning-choice')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             r = run(sys.executable, 'tools/build_data.py', '--content', str(tmp / 'content'), '--out', str(tmp / 'data'), '--quiet')

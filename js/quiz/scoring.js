@@ -30,7 +30,8 @@ export function grade(q, a, opts = {}) {
     return { points: ok / q.pairs.length, correct: ok === q.pairs.length, outcome: ok === q.pairs.length ? 'correct' : 'wrong', verdict: ok === q.pairs.length ? 'correct' : 'partial', pairs, okCount: ok };
   }
   if (input === 'typed') {
-    const r = checkTyped(a.value, q.acceptedAnswers || [q.correctAnswer], { caseSensitive: !!opts.caseSensitive, allowVariants: opts.allowVariants !== false, lemma: q.lemma, group: q.group });
+    // Phase 5.1a：題目逐題判定的答案變體 (answerVariants) 優先於全域英美拼法設定 (H-3)
+    const r = checkTyped(a.value, q.acceptedAnswers || [q.correctAnswer], { caseSensitive: !!opts.caseSensitive, allowVariants: opts.allowVariants !== false, lemma: q.lemma, group: q.group, variants: q.answerVariants });
     let autoReason = null;
     if (!r.correct) {
       if (r.verdict === 'wrong-form') autoReason = 'form';
