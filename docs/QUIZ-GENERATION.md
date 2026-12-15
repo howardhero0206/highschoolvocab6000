@@ -90,6 +90,7 @@ python3 tools/authorize_rules.py --by "Howard Chang" --review-record <紀錄.jso
 
 - 撤銷授權 (從 `quiz-rules.json` 移除逐題或整級授權)、退回、列入暫不出題，或題目內容改變使逐題授權雜湊不符時，建置不再輸出這題，題庫索引也不再列出。
 - **核准內容指紋** (G0-R03／R04，`js/quiz/fingerprint.js`＝`tools/v6klib.py content_fingerprint`)：只投影影響題意或評分的欄位 (題型、題幹、正解、可接受答案、拼法變體 answerVariants、拼字提示、語音、例句語境、詞性、片語、詞形資訊、選項文字與字義、配對 4 組英文字詞／詞性／中文字義)，SHA-256 前 16 碼；解析、翻譯、難度不列入。建置時寫入核心離線索引 `data/quiz/index.json fingerprints` (已授權 Derived 題目)，`tools/verify_runtime.mjs` 每次建置逐題比對 Python 與網站的正規化字串 (含全部候選題)。新測驗快照記錄 `fp`。
+- Phase 5.1b：作答時就看得到中文翻譯的題型 (例句填空一律顯示；克漏字類可按提示顯示，`TRANSLATION_CUE`) 把 `translation` 列入指紋，翻譯改變視為內容已更新；英翻中、詞性辨識等作答後才顯示翻譯的題型不受影響。已授權 4 題配對的指紋不變 (仍為 fingerprintVersion 1)。
 - 學生端 (`js/quiz/availability.js`)：測驗紀錄、作答結果、完整試卷、錯題本、學習分析照常顯示題目快照，停止使用的題目標示「已停止使用」；學習紀錄與備份不刪除、不改寫。
 - 「重做同份測驗」及單次測驗的「錯題重測」只用目前仍可出題的題目：以快照內容重新計算的指紋 (舊紀錄沒有 `fp` 也可計算，向下相容) 比對核心索引；索引沒有這題 → 撤銷，指紋不同 → 內容已更新，無法計算且沒有記錄指紋 → 無法確認；三者都保留紀錄但不能重新作答。指紋表在核心離線快取中，離線也能判斷。全部停止使用時不開始並說明，部分停止使用時先確認題數。
 - 只適用 Derived 題；Authored 題維持原本行為 (Authored 題目的修訂依 Phase 4 停用字義規則處理，A-04 同字義多題列入 5.4)。
@@ -102,8 +103,32 @@ python3 tools/authorize_rules.py --by "Howard Chang" --review-record <紀錄.jso
 - 剩餘題目全部停止使用：有已作答題目 → 正常交卷結束 (`submitReason: 'voided'`)；完全沒有作答 → 結束這份草稿並說明 (沒有成績可保留)。
 - FSRS、錯題本、學習統計及字義熟悉度紀錄一律不刪除 (作廢題目尚未作答，本來就沒有作答結果)。
 - **限制**：離線且尚未取得更新的裝置無法立即得知撤銷，仍可作答及交卷；取得更新後，下次繼續作答時才套用上述規則，已交卷的成績保留，之後的重做／錯題重測不再出這些題目。
+- **無法取得檢查結果** (Phase 5.1b) 一律不靜默繼續：(1) 進入測驗頁時題庫索引讀不到 (離線且沒有快取、索引損毀)：測驗頁顯示「題庫載入失敗」，不提供繼續作答，並說明未完成的測驗已原樣保留 (不刪除、不計分)，連線重新整理後先確認題目是否仍然開放再繼續 (E2E 驗證)。(2) 檢查過程發生例外 (`checkDraft`)：草稿中有未作答的 Derived 題目 → 提示學生「暫時無法確認題目開放狀態」，二選一：「稍後再繼續」(草稿原樣保留，建議) 或「移除這些題目並繼續」(以 `unverifiable` 作廢、不計分，已作答題目照常保留)；沒有未作答的 Derived 題目時照常繼續。作廢原因分開說明 (撤銷授權／題目內容已更新／這台裝置無法驗證題目內容／無法確認開放狀態)。
 
 #### 新增配對題的使用情境 (G0-R05)
 
 - `content/quiz-type-policy.json` 的配對題：題型層級只開放自選題型；`allContextsQuestionIds` 列出的 Phase 4 已授權 4 題沿用全部情境 (混合、錯題重測、弱點測驗、學習計畫)。之後新增授權的 Derived 配對題只在自選題型出現，除非 Howard 另行核准 (增列 ID 或改題型層級設定)。
 - `allContextsQuestionIds` 只能用於配對題 (建置驗證)；混合／學習計畫的可出題數只計列出的題目 (`builder.contextQuestions`)。
+
+## Phase 5.1b (v0.16.1)：D1 Pilot 最終審查後的共同組題規則修正 (引擎 1.3.0)
+
+ChatGPT D1 Pilot 最終審查 (1,260 題；pass 1,184、rule-fix 74、hold 2) 指出的 76 筆問題以**共同規則**處理，不逐題替換內容；規則改版後全部候選題重新產生，所有雜湊改變的題目都要重新審查 (舊判定不可直接套用)。
+
+| 規則 | 版本 | 修正內容 |
+|---|---|---|
+| R-meaning-choice | 1.3.0 | 已知字義表排除 (WC-ALT 同理)；VALENCY 及物性相容；MC-DIST 例句語境名詞優先同語意類別 (`semClassesOf`)；PHRASE 以例句標示完整片語 |
+| R-word-choice | 1.2.0 | WC-ALT 已知字義表；WC-DIST 誘答彼此不同義；VALENCY；PHRASE 片語提示 |
+| R-spelling | 1.2.0 | SP-AMB 已知字義表 (含 `content/derived-competitors.json`)；PHRASE 片語提示 |
+| R-cloze-typing | 1.2.0 | CT-ALT 已知字義表；解析說明片語 |
+| R-listening | 1.3.0 | 同英翻中；片語依存字義不出；LS-HETERONYM 實機驗收前不出 |
+| R-listen-spell | 1.2.0 | 同拼字；LS-HETERONYM 實機驗收前不出 |
+| R-pos-choice | 1.2.0 | 解析說明片語 |
+| R-matching | 1.1.0 (不改版) | 4 題已授權配對的雜湊、指紋、授權與使用情境不變 |
+
+- **已知字義表**：教材已核准字義＋教材同義字／易混淆字的中文 (反義字不列入)＋`content/derived-competitors.json` (審查指出的教材外競爭字)。只用於「少出題」的排除，競爭字永遠不列入 acceptedAnswers 或 answerVariants。
+- **中文詞尾相同的近義字** (破裂／爆裂) 誤判率高 (裙子／鞋子)，不自動排除，改由審查包風險旗標 `near-synonym-hint` 標示抽審。
+- **審查暫緩只能新增**：`content/derived-holds.json` 新增 casual S002 例句相關 3 題 (待 Howard 決定是否修訂教材)；`tools/phase5_baseline_check.py` 核對既有暫緩逐筆不變、只在最後新增。
+- **配對題呈現**：左欄英文字詞也依種子重排 (`leftOrder`，與右欄獨立；舊紀錄沒有 leftOrder 以原順序顯示)，計分 (每組 0.25 分) 不變。
+- **聽力題授權閘門**：`tools/authorize_rules.py` 授權聽音辨義／聽音拼字前，每題播放文字都必須在 `content/derived-tts-evidence.json` 有 Howard 確認的 iOS／Android／桌機實機驗收紀錄 (mock 永遠不算)。流程見 [TTS-ACCEPTANCE.md](TTS-ACCEPTANCE.md)。
+- **審查包匯出器 5.1b-1**：例句的有效修訂號＝上層字義修訂號 (與 dependsOn 同一定義)，例句本身的修訂號另列 `ownRevision`；新增風險旗標 `phrase-cue`、`near-synonym-hint`、`tts-required`。`tools/derived_pack_diff.py` 產生新舊審查包逐題對照 (unchanged／version-only／content-changed／new／removed)。
+

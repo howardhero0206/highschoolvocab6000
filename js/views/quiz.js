@@ -737,9 +737,11 @@ export function createQuizView(root) {
     const el = root.querySelector(`#qz-tab-${t}`);
     if (el) el.focus({ preventScroll: true });
   }
+  /* 5.1b：題庫索引讀不到 (離線且沒有快取、索引損毀) 時無法確認未完成測驗的題目開放狀態 → 不提供繼續作答，並說明草稿已保留 */
   function renderError() {
     root.innerHTML = `<div class="view qz-view"><header class="page-head"><h1 class="page-title">自我測驗</h1></header>
       <div class="card error-box"><h2>題庫載入失敗</h2><p>無法讀取 <code>data/quiz/</code> 的題庫檔案(${esc(loadError.message || '')})。請確認網路連線，或確認網站檔案已完整上傳，然後重新整理。</p>
+      ${draft ? '<p>妳未完成的測驗已原樣保留 (不會刪除，也不會計分)。連上網路並重新整理後，系統會先確認題目是否仍然開放，再讓妳繼續作答。</p>' : ''}
       <p><button type="button" class="btn" data-qa="reload">${icon('refresh')}重新整理</button></p></div></div>`;
   }
 

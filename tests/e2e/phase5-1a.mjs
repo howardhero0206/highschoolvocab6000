@@ -14,6 +14,7 @@
      G0-2 執行期拼字題依題目 answerVariants 判定 (centre 接受、colour 不接受並說明)、lemma／group 詞形判定
      撤銷授權 (伺服器換回 cur) 後：舊測驗紀錄、作答結果、錯題本、學習分析仍正常顯示；撤銷的題目標示「已停止使用」，重做同份測驗及錯題重測不再出這些題目
      回復 v0.15.6 (rollback) 再升級：IndexedDB 與 localStorage 學習紀錄逐筆保留，頁面無錯誤
+     5.1b 無法取得授權檢查結果 (題庫索引讀不到)：未完成測驗不繼續、原樣保留並說明；恢復連線後先檢查再繼續
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execSync, execFileSync } from 'node:child_process';
@@ -207,6 +208,46 @@ const typesInPage = p => ev(p, async M => {
       const keep = await ev(p, async M => ({ saved: ((await import(M + 'quiz/qsettings.js')).getQz().lastConfig), checked: [...document.querySelectorAll('.qz-type[aria-checked="true"]')].map(b => b.dataset.v) }), M);
       ok('[G0-3] 既有學生自選的題型設定不被覆寫', keep.saved.types.join() === 'meaning-choice' && !keep.checked.length && await p.locator('[data-qa="start"]').isDisabled(), JSON.stringify(keep));
       ok('[G0-3] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+      await ctx.close();
+    }
+
+    /* ---------------- 5.1b：無法取得授權檢查結果 (題庫索引讀不到) 時，未完成測驗的安全處理 ---------------- */
+    {
+      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+      const p = await newPage(ctx);
+      await p.goto(BASE + '#/quiz'); await booted(p);
+      await p.locator('[data-qa="start"]').waitFor({ timeout: 20000 });
+      // 自選「配對＋克漏字」(配對為已授權的 Derived 題目)，開始後不作答就離開 → 草稿中有未作答的 Derived 題目
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['matching', 'cloze-choice'], size: 6, years: [3, 5, 6], style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+      const snap = () => ev(p, async M => {
+        const S = await import(M + 'quiz/qstore.js'); const { isDerivedSnapshot } = await import(M + 'quiz/availability.js');
+        const d = S.peekDraft() || await S.loadDraft();
+        return d ? { id: d.attemptId, n: d.questions.length, derived: d.questions.filter(isDerivedSnapshot).length, ids: d.questions.map(q => q.questionId).join(), voided: (d.voided || []).length } : null;
+      }, M);
+      const d0 = await snap();
+      ok('[5.1b] 未完成測驗含未作答的 Derived 題目 (已授權配對題)', d0 && d0.derived > 0 && d0.n > d0.derived, JSON.stringify(d0));
+      // 題庫索引讀不到 (模擬離線且沒有快取)：重新整理後進入測驗頁
+      p.errs.length = 0;
+      await ctx.route('**/data/quiz/index.json', r => r.abort('internetdisconnected'));
+      await p.goto(BASE + '#/quiz'); await p.reload(); await booted(p);
+      await p.locator('.error-box').waitFor({ timeout: 20000 }).catch(() => {});
+      const errTxt = await p.locator('.error-box').innerText().catch(() => '');
+      ok('[5.1b] 無法取得題庫索引：不繼續作答，畫面說明未完成的測驗已原樣保留、連線後先確認再繼續',
+        /題庫載入失敗/.test(errTxt) && /未完成的測驗已原樣保留/.test(errTxt) && /確認題目是否仍然開放/.test(errTxt) && !(await p.locator('.qz-card').count()) && !(await p.locator('[data-qa="resume"]').count()),
+        errTxt.replace(/\s+/g, ' ').slice(0, 160));
+      const d1 = await snap();
+      ok('[5.1b] 草稿未被修改 (題目、作答、作廢紀錄都不變)', d1 && d1.ids === d0.ids && d1.voided === 0 && d1.id === d0.id, JSON.stringify(d1));
+      // 恢復連線：繼續作答前完成授權檢查，已授權的配對題照常保留
+      await ctx.unroute('**/data/quiz/index.json');
+      p.errs.length = 0;
+      await p.goto(BASE + '#/'); await p.reload(); await booted(p); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="resume"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 }).catch(() => {});
+      const d2 = await snap();
+      ok('[5.1b] 恢復連線後檢查通過：已授權配對題照常保留並可繼續作答', d2 && d2.ids === d0.ids && d2.voided === 0 && (await p.locator('.qz-card').count()) > 0 && !(await p.locator('.modal').count()), JSON.stringify(d2));
+      ok('[5.1b] 無頁面錯誤', !p.errs.filter(e => !/index\.json/.test(e)).length, p.errs.slice(0, 2).join(' | '));
       await ctx.close();
     }
 

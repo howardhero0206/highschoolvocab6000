@@ -51,12 +51,13 @@ def load_review(p):
 
 
 def word_of(q):
-    if q.get('questionType') == 'matching':
+    """對照表的「字」欄：配對列英文；拼寫類為正解；例句題取標示字詞；聽力取播放文字；其餘為題幹"""
+    t = q.get('questionType')
+    if t == 'matching':
         return '／'.join(p.get('en', '') for p in q.get('pairs') or [])
-    for d in q.get('dependsOn') or []:
-        if d.get('role') == 'answer-form':
-            break
-    return q.get('correctAnswer') if q.get('questionType') in ('word-choice', 'spelling', 'listen-spell', 'cloze-typing') else q.get('questionText', '')
+    if t in ('word-choice', 'spelling', 'listen-spell', 'cloze-typing'):
+        return q.get('correctAnswer')
+    return (q.get('highlight') or {}).get('text') or (q.get('audio') or {}).get('text') or q.get('questionText', '')
 
 
 def changed_fields(a, b):
