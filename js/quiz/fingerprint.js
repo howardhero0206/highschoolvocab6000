@@ -7,8 +7,13 @@
    - 指紋＝SHA-256(正規化 JSON) 前 16 個十六進位字元；tools/v6klib.py content_fingerprint() 必須產生相同結果
      (tools/verify_runtime.mjs 在每次建置逐題比對 Python 與本檔的正規化字串)。
    - 建置時寫入核心離線索引 data/quiz/index.json fingerprints {questionId: 指紋}；新測驗快照記錄 fp。
+   - Phase 5.1b (Howard 2026-12-15)：中文翻譯在「作答時」可見、是辨義線索的題型 (TRANSLATION_CUE：例句填空一律顯示；
+     克漏字類可按提示顯示) 把 translation 列入指紋 (projection 最後附加 ['translation', 翻譯])，翻譯改變 → changed，
+     舊快照依快照內容重算指紋時也會比對翻譯。其他題型 (英翻中、詞性辨識等作答後才顯示翻譯) 不變。
+     目前已授權的 4 題配對及其他題型的指紋不變 (仍為 FP_VERSION 1)；從未授權過例句填空等題型，沒有舊指紋需要相容。
    ========================================================================== */
 export const FP_VERSION = 1;
+export const TRANSLATION_CUE = new Set(['cloze-typing', 'cloze-choice', 'preposition', 'gsat-mock']);
 
 /* 正規化 JSON：物件鍵排序、略過 null／undefined 值、陣列保留順序、分隔字元不加空白 */
 export function canon(v) {
@@ -36,9 +41,11 @@ export function projection(q) {
   const variants = arr(q.answerVariants).slice().sort((a, b) => cmp((a && a.text) || '', (b && b.text) || '') || cmp(canon(a), canon(b)));
   const opts = arr(q.options).map(o => [optText(o), (o && typeof o === 'object' && o.senseId) || null])
     .sort((a, b) => cmp(a[1] || '', b[1] || '') || cmp(a[0], b[0]));
-  return [FP_VERSION, t, nz(q.questionText), nz(q.correctAnswer), arr(q.acceptedAnswers).slice().sort(), variants,
+  const out = [FP_VERSION, t, nz(q.questionText), nz(q.correctAnswer), arr(q.acceptedAnswers).slice().sort(), variants,
     nz(q.hint), nz(q.audio), nz(q.context), nz(q.highlight), nz(q.spans), nz(q.partOfSpeech), nz(q.phrase), nz(q.phraseBlank),
     nz(q.form), nz(q.lemma), nz(q.group), opts];
+  if (TRANSLATION_CUE.has(t)) out.push(['translation', nz(q.translation)]);
+  return out;
 }
 export const fpCanon = q => canon(projection(q));
 

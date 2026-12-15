@@ -70,6 +70,27 @@ def ls_ref(ref, path):
     return res
 
 
+# 只能新增的檔案：審查暫緩只會減少候選題 (Phase 5.1b 依 D1 審查新增 casual 例句相關暫緩)
+APPEND_ONLY_FILES = {'content/derived-holds.json'}
+
+
+def append_only(ref, f):
+    """既有 holds／released 逐筆相同且順序不變、其他欄位相同；回傳 (是否符合, 新增的 questionId)。"""
+    if f not in ls_ref(ref, f):
+        return False, []
+    old = json.loads(git('show', f'{ref}:{f}'))
+    new = json.loads((ROOT / f).read_text(encoding='utf-8'))
+    if {k: v for k, v in old.items() if k != 'holds'} != {k: v for k, v in new.items() if k != 'holds'}:
+        return False, []
+    oh, nh = old.get('holds') or [], new.get('holds') or []
+    if nh[:len(oh)] != oh:
+        return False, []
+    added = nh[len(oh):]
+    ok = all(h.get('questionId') and h.get('reasonZh') and h.get('source') and h.get('heldAt') for h in added)
+    ok = ok and len({h['questionId'] for h in nh}) == len(nh)
+    return ok, [h.get('questionId') for h in added]
+
+
 def blob_sha(path):
     return git('hash-object', str(path)).strip()
 
@@ -165,8 +186,18 @@ def main():
     t['comparedWith'] = closure_commit
     chk('phase4-review-records-preserved', not t['changed'] and not t['removed'] and not t['disallowedAdded'], **t,
         noteZh='Phase 4 審查、稽核、結案紀錄不得覆寫或刪除；Phase 5 紀錄只能新增在 content/review/phase5*。')
-    diffs = {f: ls_ref(ref_commit, f).get(f) != blob_sha(ROOT / f) for f in IDENTICAL_FILES}
-    chk('holds-exceptions-decisions-identical', not any(diffs.values()), files={f: ('changed' if v else 'identical') for f, v in diffs.items()})
+    diffs = {f: ls_ref(ref_commit, f).get(f) != blob_sha(ROOT / f) for f in IDENTICAL_FILES if f not in APPEND_ONLY_FILES}
+    files = {f: ('changed' if v else 'identical') for f, v in diffs.items()}
+    appended = {}
+    for f in APPEND_ONLY_FILES:
+        ok, added = append_only(ref_commit, f)
+        files[f] = ('identical' if not added else 'append-only') if ok else 'changed'
+        diffs[f] = not ok
+        if added:
+            appended[f] = added
+    chk('holds-exceptions-decisions-identical', not any(diffs.values()), files=files, appended=appended,
+        noteZh='Phase 4 暫不出題、例外、決定紀錄與 v0.15.6 相同；content/derived-holds.json 只能「少出題」：既有暫緩及解除紀錄逐筆相同，'
+               'Phase 5 只能在最後新增暫緩 (須附 reasonZh、source、heldAt)，不得刪除或改寫。')
     learn = {}
     for p in LEARNING_CODE:
         base = ls_ref(ref_commit, p)

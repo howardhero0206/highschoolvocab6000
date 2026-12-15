@@ -7,7 +7,7 @@
     {
       "ruleId": "R-meaning-choice",
       "questionType": "meaning-choice",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "summaryZh": "英翻中四選一：題幹為已核准詞形，正解為該字義的中文字義；誘答取同級別或相鄰級別、同詞性群組 (名詞/動詞/形容詞/副詞) 的其他已核准字義。多義詞形 (同一拼字有 2 個以上已核准義群) 一律附已核准例句作語境並標示目標字。",
       "checksZh": [
         "誘答不同詞條、不同拼字、不同同義群 (senseGroupId)、不同詞族",
@@ -19,38 +19,48 @@
         "1.1.0：多義詞形沒有語境不能證明掌握指定字義，改用該字義第一個可用的已核准例句 (目標字恰好出現一次、有翻譯)；沒有可用例句不出題。單義詞形維持只顯示詞形",
         "1.1.0：作答前不顯示例句翻譯 (避免洩漏答案)；作答後顯示",
         "1.2.0 (Phase 5.1a)：解析逐一說明每個誘答選項是哪個字的字義 (「X」是 word(pos) 的字義)；測驗時選項位置會重新排列，因此不再寫「其他選項依序是…」",
-        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中"
+        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中",
+        "1.3.0 (Phase 5.1b，WC-ALT／MC-DIST)：誘答排除與正解「已知字義表」(教材已核准字義＋教材同義字／易混淆字的中文＋content/derived-competitors.json 審查指出的教材外競爭字) 重疊者",
+        "1.3.0 (VALENCY)：動詞題至少 2 個誘答與正解及物性相容 (vt./vi.；v. 依 grammar.transitivity；連綴動詞只配連綴動詞)，做不到不出題",
+        "1.3.0 (MC-DIST)：例句語境題的名詞誘答優先取與正解同語意類別 (js/quiz/lang.js semClassesOf) 的字義，避免三個誘答都能靠句子刪去；同類不足時以實際可用數為準並由審查包標示",
+        "1.3.0 (PHRASE)：片語依存字義 (固定用法、成對連接詞、介系詞依存不及物動詞) 一律以例句語境出題並標示完整片語，解析說明片語；沒有可用例句不出題"
       ]
     },
     {
       "ruleId": "R-word-choice",
       "questionType": "word-choice",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "中翻英四選一：題幹為詞性＋中文字義，正解為已核准詞形；誘答取同級別或相鄰級別、同詞性群組的其他已核准單字。",
       "checksZh": [
         "誘答不同詞條、不同拼字、不同同義群、不同詞族，且不是正解的同義字或易混淆字",
         "誘答英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊即排除 (避免第二個正解)",
         "只用單字；不足 3 個誘答時不出題",
-        "1.1.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項中"
+        "1.1.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項中",
+        "1.2.0 (Phase 5.1b，WC-ALT)：誘答英文字在「已知字義表」(含教材同義字／易混淆字的中文及審查指出的教材外競爭字) 中有與題幹中文重疊的字義即排除 (例：apply 塗抹 vs brush)",
+        "1.2.0 (WC-DIST)：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (例：annual／yearly 不同時出現)",
+        "1.2.0 (VALENCY)：動詞題至少 2 個誘答與正解及物性相容，做不到不出題",
+        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示 (只遮住要填的字)，解析說明本句用的片語；沒有可用片語句型不出題"
       ]
     },
     {
       "ruleId": "R-spelling",
       "questionType": "spelling",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "英文拼字：題幹為詞性＋中文字義，一律提供首字母及字母數；acceptedAnswers 列目標詞形及首字母、字母數都與提示相同的拼法變體；其他英美拼法變體列在 answerVariants 並說明不接受的原因。",
       "checksZh": [
         "教材中有其他已核准字義與正解同首字母、同字母數且字義相近 (字義項目相同或包含、或共用兩個連續實義字) 時不出題",
         "正解的同義字或同義群其他詞形同首字母、同字母數時不出題",
         "只出 3 個字母以上、不含大寫的單字",
         "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
-        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定",
+        "1.2.0 (Phase 5.1b，SP-AMB)：答案唯一性反查擴大到「已知字義表」：同首字母、同字母數、詞性相容且意思相近的教材同義字／易混淆字或審查指出的教材外競爭字 (content/derived-competitors.json) 存在時不出題；競爭字只用於排除，永遠不列入可接受答案或拼法變體",
+        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示，解析說明片語"
       ]
     },
     {
       "ruleId": "R-cloze-typing",
       "questionType": "cloze-typing",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "英文例句填空：以已核准例句及其 target 挖空 (每個字義取第一個通過檢查的例句)，附中文翻譯、首字母及字母數；正解為例句中的實際詞形。",
       "checksZh": [
         "target 在例句中恰好出現一次且為單字",
@@ -58,13 +68,15 @@
         "同義字或意思相近的已核准字義同首字母、且變化後字母數相同 (無法判斷時從嚴) 時不出題",
         "題目 ID 的流水號等於所用例句的 EX 編號",
         "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
-        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定",
+        "1.2.0 (Phase 5.1b，CT-ALT)：答案唯一性反查擴大到「已知字義表」(含審查指出的教材外競爭字)：同首字母、詞性相容、意思相近且變化後字母數相同時不出題",
+        "1.2.0 (PHRASE)：例句含片語依存字義時，解析說明本句用的片語"
       ]
     },
     {
       "ruleId": "R-listening",
       "questionType": "listening",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "summaryZh": "聽音辨義：同英翻中規則，題幹改為播放已核准詞形的英文語音 (裝置語音合成)。",
       "checksZh": [
         "同英翻中全部檢查",
@@ -74,26 +86,31 @@
         "1.1.0：多義詞形 (2 個以上已核准義群) 只聽發音無法判斷指定字義，不出題",
         "語音合成實際讀音須在 iOS／Android 實機確認後才建議授權",
         "1.2.0 (Phase 5.1a)：解析逐一說明每個誘答選項是哪個字的字義 (「X」是 word(pos) 的字義)；測驗時選項位置會重新排列，因此不再寫「其他選項依序是…」",
-        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中"
+        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中",
+        "1.3.0 (Phase 5.1b)：同英翻中 1.3.0 的誘答規則 (已知字義表、VALENCY)",
+        "1.3.0 (PHRASE)：片語依存字義只聽單字無法判斷，不出題",
+        "1.3.0 (LS-HETERONYM)：常見同形異音字 (js/quiz/lang.js KNOWN_HETERONYMS，如 affect) 在 content/derived-tts-evidence.json 沒有 Howard 確認的 iOS／Android／桌機實機語音驗收紀錄前不出題；mock 或無法播放語音的環境測試一律不算實機通過"
       ]
     },
     {
       "ruleId": "R-listen-spell",
       "questionType": "listen-spell",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "聽音拼字：播放已核准詞形的英文語音，附詞性＋中文字義、首字母及字母數；同英文拼字的唯一答案檢查。",
       "checksZh": [
         "同英文拼字全部檢查",
         "同音異義字必須附 hint.disambiguationZh (指明本題字義)",
         "同一詞形有多種音標時不出題",
         "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
-        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定",
+        "1.2.0 (Phase 5.1b)：同英文拼字 1.2.0 全部檢查 (SP-AMB 已知字義表、PHRASE 提示)",
+        "1.2.0 (LS-HETERONYM)：常見同形異音字沒有實機語音驗收紀錄前不出題 (原 affect 兩題因此維持不出題)"
       ]
     },
     {
       "ruleId": "R-pos-choice",
       "questionType": "pos-choice",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "詞性辨識：在已核准例句中標示 target，四個固定選項 (名詞、動詞、形容詞、副詞)；只在例句能唯一判定詞性時出題。",
       "checksZh": [
         "只出名詞、動詞、形容詞、副詞字義；官方詞性例外 (officialPosException) 不出題",
@@ -101,7 +118,8 @@
         "動詞的 -ing 形式一律不出 (動名詞/分詞)；-ed/過去分詞前面是冠詞、介系詞或 be/連綴動詞時不出",
         "名詞前面是 to 或助動詞時不出；形容詞、副詞只出原形",
         "target 在例句中恰好出現一次",
-        "1.1.0：名詞、形容詞字義的 -ing、-ed 詞形 (如 interested、building) 與分詞／動名詞邊界不清，不出題"
+        "1.1.0：名詞、形容詞字義的 -ing、-ed 詞形 (如 interested、building) 與分詞／動名詞邊界不清，不出題",
+        "1.2.0 (Phase 5.1b，PHRASE)：例句中的目標字屬片語依存字義時，解析說明本句用的片語及該字在片語中的意思"
       ]
     },
     {

@@ -37,6 +37,12 @@ Phase 5.1a 補修 2 (G0-R01、G0-R02)：
   (既有逐題授權完整保留)；只移除規則改版後已失效的舊版本項目並列出。
 - 逐題授權另立一筆逐題項目 (reviewRecord 記錄批次及紀錄雜湊)，不改動既有同版本項目；Pilot 相關題目必須使用 D1 紀錄。
 - requireReviewRecord=false 只供暫存測試 fixture (沿用舊式整級快照)；正式 content/ 不可關閉。
+
+Phase 5.1b：
+- 聽力題 (R-listening、R-listen-spell) 不論逐題或整級授權，每題的播放文字都必須在 content/derived-tts-evidence.json 有
+  Howard 確認、iOS／Android／桌機三類實機 (real=true，mock 永遠不算) 都 pass 的語音驗收紀錄 (v6klib.tts_gate_problems)；
+  驗收流程見 docs/TTS-ACCEPTANCE.md 及 tools/tts_acceptance.py。正式 content/ 一律適用；只有暫存測試 fixture 的舊式整級快照
+  (requireReviewRecord=false，正式 content/ 不可使用) 不檢查，以便 E2E 測試全部題型的執行期行為。
 """
 import argparse
 import json
@@ -105,6 +111,11 @@ def main():
                 snap, info, probs = P.verify_level_unit(ctx, record, n, r, versions[r])
                 problems += [f'L{n} {r}：{x}' for x in probs]
                 plans[(n, r)] = (snap, info)
+        # Phase 5.1b：聽力題整級授權也逐題核對實機語音驗收紀錄
+        for (n, r), (snap, info) in plans.items():
+            if r in ('R-listening', 'R-listen-spell') and snap:
+                qs = {x['questionId']: ctx.questions[x['questionId']] for x in snap if x['questionId'] in ctx.questions}
+                problems += [f'L{n} {r}：{q} {why}' for q, why in L.tts_gate_problems(content, cix, qs)]
         if problems:
             sys.exit('拒絕整級授權 (未寫入任何授權)：\n  ' + '\n  '.join(problems[:40]))
     for n in a.levels:
@@ -174,6 +185,10 @@ def main():
         refused = [(qid, blocker(found[qid])) for qid in a.questions if blocker(found[qid])]
         if refused:
             sys.exit('拒絕：以下題目涉及正式暫不出題字義或 H-1 排除的熟字僻義，不可授權：' + '；'.join(f'{q} ({r})' for q, r in refused[:10]))
+        # Phase 5.1b：聽力題必須有實機語音驗收紀錄 (mock 不算)
+        tts = L.tts_gate_problems(content, cix, {qid: found[qid] for qid in a.questions})
+        if tts:
+            sys.exit('拒絕：聽力題尚未完成實機語音驗收：' + '；'.join(f'{q} ({r})' for q, r in tts[:10]))
         if record is not None:
             bad = L.review_record_problems(record, {qid: found[qid] for qid in a.questions})
             if bad:

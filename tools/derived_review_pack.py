@@ -50,13 +50,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL_VERSION = '5.1a-2'
+TOOL_VERSION = '5.1b-1'
 LOCK_FORMAT = 1
 MODERATE_MAX_RATE = 0.02
 PACK_FORMAT = 'vocab6000-lab/derived-review-pack'
 DEFAULT_SEED = '20261215-phase5-1a'
 TYPES = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching']
-CODE = {'meaning-choice': 'MC', 'word-choice': 'WC', 'spelling': 'SP', 'cloze-typing': 'CT', 'listening': 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', 'matching': 'MA'}
 TYPE_ZH = {'meaning-choice': '英翻中選擇', 'word-choice': '中翻英選擇', 'spelling': '英文拼字', 'cloze-typing': '英文例句填空', 'listening': '聽音辨義',
            'listen-spell': '聽音拼字', 'pos-choice': '詞性辨識', 'matching': '英中配對'}
 MIN_PER_STRATUM = 20
@@ -78,7 +77,33 @@ FLAGS = {
     'disambiguation-hint': '聽音拼字附辨義提示',
     'inflected-answer': '例句填空答案為變化形',
     'official-pos-exception': '官方詞性例外字義',
+    # 5.1b-1 (D1 Pilot 共同規則修正後新增的抽審旗標)
+    'phrase-cue': '片語依存字義 (題幹附片語提示或解析說明片語)',
+    'near-synonym-hint': '教材有同首字母、同字母數、詞尾同義的近義字 (拼字提示可能不唯一，請確認)',
+    'tts-required': '語音題：授權前須有實機語音驗收紀錄',
 }
+# 中文義項詞尾 (趨向、結果補語及常見詞綴不算核心語意)；與 tools/build_derived.mjs meaningNear 相同
+WEAK_HEAD = set('上下來去出入起開到動成住好完掉走回過子兒頭們性化度者員類式型品物部處心感力法學然地的得著了為於見給定實際用')
+GROUP = {'n': 'n', 'v': 'v', 'vt': 'v', 'vi': 'v', 'adj': 'adj', 'adv': 'adv'}
+
+
+def gloss_items(g):
+    g = re.sub(r'[(（][^)）]*[)）]', '', g or '')
+    return [x.strip() for x in re.split(r'[；;、，,]', g) if x.strip()]
+
+
+def near_heads(gloss, group):
+    """(動詞、形容詞) 雙字義項的核心詞尾集合。"""
+    out = set()
+    if group not in ('v', 'adj'):
+        return out
+    for x in gloss_items(gloss):
+        if group == 'adj':
+            x = re.sub(r'的$', '', x)
+        if len(x) == 2 and re.match(r'[\u3400-\u9fff]', x[-1]) and x[-1] not in WEAK_HEAD:
+            out.add(x[-1])
+    return out
+
 DECISIONS = {'pass': '通過', 'rule-fix': '需修正組題規則', 'hold': '暫緩', 'reject': '退回'}
 SEVERITIES = {'none': '無缺陷', 'minor': '輕微', 'moderate': '中度', 'severe': '嚴重'}
 TEMPLATE_COLS = ['questionId', 'sha256', 'decision', 'severity', 'reasonZh', 'suggestionZh', 'reviewer']
@@ -138,6 +163,7 @@ class Ctx:
                 self.questions[q['questionId']] = q
                 self.file_of[q['questionId']] = p
         self._hash = {}
+        self._near = None
 
     def qhash(self, qid):
         if qid not in self._hash:
@@ -183,7 +209,40 @@ class Ctx:
         es = self.cix['senses'].get(q.get('senseId'))
         if es and es[1].get('officialPosException'):
             out.append('official-pos-exception')
+        if re.search(r'\((搭配|固定片語|句型)：', q.get('questionText', '')) or '本句用的是' in (q.get('explanation') or '') \
+                or (t == 'meaning-choice' and ' ' in ((q.get('highlight') or {}).get('text') or '')):
+            out.append('phrase-cue')
+        if t in ('spelling', 'listen-spell', 'cloze-typing') and self.near_synonym(q):
+            out.append('near-synonym-hint')
+        if t in ('listening', 'listen-spell'):
+            out.append('tts-required')
         return out
+
+    def near_synonym(self, q):
+        """教材中是否有其他已核准字義：詞形同首字母、同字母數、同詞性群，且 (動詞／形容詞) 有雙字義項詞尾相同 (例：破裂／爆裂)。
+        只作抽審旗標，不排除題目 (中文詞尾相同的誤判率高，見 D1_RULE_CHANGES.md)。"""
+        es = self.cix['senses'].get(q.get('senseId'))
+        if not es:
+            return []
+        e, s = es
+        grp = GROUP.get(str(s.get('pos') or '').replace('.', '').strip().lower())
+        heads = near_heads(s.get('meaningZh'), grp)
+        if not heads:
+            return []
+        f = self.cix['forms'].get(s.get('formId'))
+        word = (f[1].get('text') if f else '') or ''
+        key = (word[:1].lower(), len(re.sub(r'[^A-Za-z]', '', word)), grp)
+        if self._near is None:
+            self._near = defaultdict(list)
+            for sid, (e2, s2) in self.cix['senses'].items():
+                if not L.is_approved(s2):
+                    continue
+                f2 = self.cix['forms'].get(s2.get('formId'))
+                w2 = (f2[1].get('text') if f2 else '') or ''
+                g2 = GROUP.get(str(s2.get('pos') or '').replace('.', '').strip().lower())
+                self._near[(w2[:1].lower(), len(re.sub(r'[^A-Za-z]', '', w2)), g2)].append((e2['entryId'], w2, sid, s2.get('meaningZh')))
+        return [f'{w2}「{g2}」' for eid, w2, sid, g2 in self._near.get(key, [])
+                if eid != e['entryId'] and w2.lower() != word.lower() and heads & near_heads(g2, grp)]
 
     def material(self, ref):
         ix = self.cix
@@ -198,7 +257,10 @@ class Ctx:
                     'pronunciations': [p.get('ipa') for p in f.get('pronunciations') or []], 'status': (f.get('review') or {}).get('status')}
         if ref in ix['examples']:
             e, s, x = ix['examples'][ref]
-            return {'kind': 'example', 'id': ref, 'revision': L.revision_of(x), 'senseId': s['senseId'], 'en': x.get('en'), 'zh': x.get('zh'),
+            # 5.1b-1：例句的「有效修訂號」＝上層字義的修訂號 (v6klib.current_revision；例句隨字義一起審查與核准)，
+            # 與題目 dependsOn 記錄的修訂號同一定義。例句物件本身的 review.revision 另列 ownRevision 供追溯 (D1 審查 401 筆差異的來源)。
+            return {'kind': 'example', 'id': ref, 'revision': L.current_revision(ix, ref), 'revisionSource': 'parent-sense',
+                    'ownRevision': L.revision_of(x), 'senseId': s['senseId'], 'en': x.get('en'), 'zh': x.get('zh'),
                     'target': (x.get('target') or {}).get('text')}
         if ref in ix['entries']:
             e = ix['entries'][ref]
@@ -537,7 +599,9 @@ def write_xlsx(path, rows, held, stats, manifest):
 
 
 HELD_REASONS = {'assessment-hold': ('held', '正式暫不出題字義 (Assessment Hold)'), 'review-hold': ('held', '審查暫緩 (derived-holds.json)'),
-                'rare-sense-excluded-h1': ('excluded', '熟字僻義第一階段不開放 Derived (Howard H-1)')}
+                'rare-sense-excluded-h1': ('excluded', '熟字僻義第一階段不開放 Derived (Howard H-1)'),
+                'heteronym-tts-unverified': ('held', '常見同形異音字待實機語音驗收 (LS-HETERONYM，content/derived-tts-evidence.json)')}
+CODE = {'meaning-choice': 'MC', 'word-choice': 'WC', 'spelling': 'SP', 'cloze-typing': 'CT', 'listening': 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', 'matching': 'MA'}
 
 
 def held_rows(ctx, skipped_path, pilot_only):

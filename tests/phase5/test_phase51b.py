@@ -1,0 +1,272 @@
+"""
+Phase 5.1b 測試：D1 Pilot 最終審查 76 筆非 pass 問題的共同規則修正 (引擎 1.3.0)、審查包匯出器 5.1b-1、
+新舊審查包逐題對照、實機語音驗收閘門、暫緩檔只能新增。
+python3 -m unittest discover -s tests/phase5 -p 'test_*.py'   (由 .github/workflows/e2e.yml phase5 工作執行)
+所有寫入都在暫存資料夾進行，不會修改 repo。
+"""
+import csv
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import v6klib as L  # noqa: E402
+import derived_review_pack as P  # noqa: E402
+import phase5_baseline_check as B  # noqa: E402
+
+QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']}
+RULES = L.load_json(ROOT / 'content' / 'quiz-rules.json')
+VERS = {r['ruleId']: r['version'] for r in RULES['rules']}
+CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
+MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
+
+
+def run(*cmd):
+    return subprocess.run(list(cmd), cwd=ROOT, capture_output=True, text=True)
+
+
+def q(qid):
+    return QS.get(qid)
+
+
+def opt_words(x):
+    """中翻英選項的英文字 (不含正解)。"""
+    return {o['text'] for o in x['options'] if o['text'] != x['correctAnswer']}
+
+
+ISSUES = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd1_final_nonpass_issues.json')['issues']
+
+
+class RuleVersionTests(unittest.TestCase):
+    def test_versions_and_matching_unchanged(self):
+        self.assertEqual(VERS['R-matching'], '1.1.0')
+        self.assertEqual(VERS['R-meaning-choice'], '1.3.0')
+        self.assertEqual(VERS['R-listening'], '1.3.0')
+        for r in ('R-word-choice', 'R-spelling', 'R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
+            self.assertEqual(VERS[r], '1.2.0', r)
+        auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
+        self.assertEqual(sorted(auth), MATCH4)
+        for qid in MATCH4:
+            self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
+        self.assertEqual(len(QS), 54572)
+
+
+class D1DispositionTests(unittest.TestCase):
+    """D1 最終審查 76 筆：以共同規則處理 (不是逐題替換內容)；每一類至少檢查審查指出的題目。"""
+
+    def test_sp_amb_ct_alt_sense_heteronym_removed(self):
+        """SP-AMB 14、CT-ALT 3、LS-HETERONYM 2、CT-SENSE 1、PO-SENSE 1：新版不再產生 (規則排除或暫緩)。"""
+        gone = [x for x in ISSUES if x['ruleCategory'] in ('SP-AMB', 'CT-ALT', 'LS-HETERONYM', 'CT-SENSE', 'PO-SENSE')]
+        self.assertEqual(len(gone), 21)
+        self.assertEqual([x['questionId'] for x in gone if x['questionId'] in QS], [])
+
+    def test_no_issue_keeps_old_hash(self):
+        """76 筆仍存在的題目全部雜湊改變 (規則版本或內容)：舊判定不能直接套用。"""
+        same = [x['questionId'] for x in ISSUES if x['questionId'] in QS and L.question_hash(QS[x['questionId']]) == x['sha256']]
+        self.assertEqual(same, [])
+
+    def test_competitors_never_accepted(self):
+        comp = {c['word'].lower() for c in L.load_json(ROOT / 'content' / 'derived-competitors.json')['competitors']}
+        for x in QS.values():
+            for a in x.get('acceptedAnswers') or []:
+                if x['questionType'] in ('spelling', 'listen-spell', 'cloze-typing'):
+                    self.assertNotIn(a.lower(), comp - {x['correctAnswer'].lower()}, x['questionId'])
+            for v in x.get('answerVariants') or []:
+                self.assertNotIn(v['text'].lower(), comp, x['questionId'])
+
+    def test_affect_listening_held(self):
+        self.assertFalse([k for k in QS if k.startswith('Q-CEEC108-L2-0016-') and k[-5:-3] in ('LS', 'LI')])
+
+    def test_casual_sense_context_held_pending_howard(self):
+        holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        for qid in ('Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'):
+            self.assertIn(qid, holds)
+            self.assertNotIn(qid, QS)
+
+    def test_wc_alt_brush_and_wc_dist_annual(self):
+        x = QS[next(i['questionId'] for i in ISSUES if i['ruleCategory'] == 'WC-ALT')]
+        self.assertEqual(x['correctAnswer'], 'apply')
+        self.assertNotIn('brush', opt_words(x))
+        for v in QS.values():
+            if v['questionType'] == 'word-choice':
+                w = opt_words(v)
+                self.assertFalse({'annual', 'yearly'} <= w, v['questionId'])
+
+    def test_phrase_cues(self):
+        """PHRASE／SP-PHRASE／LS-PHRASE／PO-PHRASE 9 題：題幹附片語提示 (不露出答案) 或標示完整片語，解析說明片語。"""
+        ph = [x for x in ISSUES if x['ruleCategory'] in ('PHRASE', 'SP-PHRASE', 'LS-PHRASE', 'PO-PHRASE')]
+        self.assertEqual(len(ph), 9)
+        for i in ph:
+            v = QS[i['questionId']]
+            t = v['questionType']
+            if t in ('word-choice', 'spelling', 'listen-spell'):
+                self.assertRegex(v['questionText'], r'\((搭配|固定片語|句型)：[^)]*___[^)]*\)', v['questionId'])
+                self.assertNotIn(v['correctAnswer'].lower(), v['questionText'].lower(), v['questionId'])
+            if t == 'meaning-choice':
+                self.assertIn(' ', v['highlight']['text'], v['questionId'])      # 標示完整片語 (take advantage of)
+            self.assertRegex(v['explanation'], r'本句用的是|是(搭配|固定片語|句型)「', v['questionId'])
+        care = QS[next(i['questionId'] for i in ph if i['word'] == 'care' and i['type'] == 'spelling')]
+        self.assertIn('(搭配：___ for sb)', care['questionText'])
+        nei = QS[next(i['questionId'] for i in ph if i['word'] == 'neither')]
+        self.assertIn('(句型：___ A nor B)', nei['questionText'])
+
+    def test_valency_compatible_distractors(self):
+        """動詞題：誘答至少 2 個與正解及物性相容 (vt./vi. 標示；v. 為兩者皆可)。"""
+        def comp(a, b):
+            return a == b or 'v.' in (a, b)
+        bad = []
+        for v in QS.values():
+            if v['questionType'] not in ('meaning-choice', 'word-choice', 'listening') or v.get('partOfSpeech') not in ('vt.', 'vi.'):
+                continue
+            pos = [o.get('partOfSpeech') for o in v['options'] if o['text'] != v['correctAnswer']]
+            if all(pos) and sum(1 for p in pos if comp(p, v['partOfSpeech'])) < 2:
+                bad.append(v['questionId'])
+        self.assertEqual(bad, [])
+
+
+class ReviewPackTests(unittest.TestCase):
+    def test_example_effective_revision_is_parent_sense(self):
+        ctx = P.Ctx(ROOT / 'content')
+        n = 0
+        for ref, (e, s, x) in list(CIX['examples'].items())[:3000]:
+            m = ctx.material(ref)
+            self.assertEqual(m['revision'], L.revision_of(s))
+            self.assertEqual(m['revisionSource'], 'parent-sense')
+            self.assertEqual(m['ownRevision'], L.revision_of(x))
+            n += 1
+        self.assertGreater(n, 1000)
+        self.assertEqual(P.TOOL_VERSION, '5.1b-1')
+
+    def test_new_flags(self):
+        ctx = P.Ctx(ROOT / 'content')
+        care = QS[next(i['questionId'] for i in ISSUES if i['ruleCategory'] == 'SP-PHRASE' and i['word'] == 'care')]
+        self.assertIn('phrase-cue', ctx.flags(care))
+        li = next(v for v in QS.values() if v['questionType'] == 'listening')
+        self.assertIn('tts-required', ctx.flags(li))
+
+    def test_pack_diff_categories(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-diff-'))
+        try:
+            a, b = QS['Q-CEEC108-L1-0002-S001-MCD01'], QS['Q-CEEC108-L1-0002-S001-LSD01']
+            a_old = dict(a, ruleVersion='1.2.0')
+            b_old = dict(b, explanation=b.get('explanation', '') + '舊')
+            gone = dict(b, questionId='Q-X-GONE-LSD01')
+            for name, cands in (('old', [a_old, b_old, gone]), ('new', [a, b])):
+                d = tmp / name
+                d.mkdir()
+                (d / 'D1_manifest.json').write_text(json.dumps({'batch': 'D1', 'ruleVersions': {}}), encoding='utf-8')
+                (d / 'D1_candidates.json').write_text(json.dumps({'candidates': [
+                    {'reviewNo': i + 1, 'questionId': x['questionId'], 'sha256': L.question_hash(x), 'status': 'pending-review', 'question': x}
+                    for i, x in enumerate(cands)]}, ensure_ascii=False), encoding='utf-8')
+            with open(tmp / 'rev.csv', 'w', encoding='utf-8-sig', newline='') as f:
+                w = csv.writer(f)
+                w.writerow(['questionId', 'sha256', 'decision', 'severity', 'reasonZh', 'suggestionZh', 'reviewer'])
+                w.writerow([a_old['questionId'], L.question_hash(a_old), 'pass', 'none', '', '', 'ChatGPT'])
+                w.writerow([b_old['questionId'], L.question_hash(b_old), 'rule-fix', 'moderate', '', '', 'ChatGPT'])
+            r = run(sys.executable, 'tools/derived_pack_diff.py', '--old', str(tmp / 'old'), '--new', str(tmp / 'new'), '--old-review', str(tmp / 'rev.csv'),
+                    '--out', str(tmp / 'out'))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            rows = {x['questionId']: x for x in json.loads((tmp / 'out' / 'D1_hash_comparison.json').read_text(encoding='utf-8'))['rows']}
+            self.assertEqual(rows[a['questionId']]['category'], 'version-only')
+            self.assertEqual(rows[a['questionId']]['reReviewLevel'], 'confirm')
+            self.assertFalse(rows[a['questionId']]['oldReviewValidForNewHash'])     # 舊 pass 不可直接套用新雜湊
+            self.assertEqual(rows[b['questionId']]['category'], 'content-changed')
+            self.assertEqual(rows[b['questionId']]['changedFields'], ['explanation'])
+            self.assertEqual(rows[b['questionId']]['reReviewLevel'], 'full')
+            self.assertEqual(rows['Q-X-GONE-LSD01']['category'], 'removed')
+        finally:
+            shutil.rmtree(tmp)
+
+
+class TtsGateTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-tts-'))
+        (self.tmp / 'content').mkdir()
+        shutil.copy(ROOT / 'content' / 'derived-tts-evidence.json', self.tmp / 'content' / 'derived-tts-evidence.json')
+        self.li = next(v for v in QS.values() if v['questionType'] == 'listening')
+        self.text = L.tts_spoken_text(CIX, self.li)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def evidence(self, devices, confirmed=True):
+        p = self.tmp / 'content' / 'derived-tts-evidence.json'
+        d = json.loads(p.read_text(encoding='utf-8'))
+        rec = {'text': self.text, 'devices': devices}
+        if confirmed:
+            rec['howardConfirmed'] = {'by': 'Howard Chang', 'at': '2026-12-15T00:00:00+08:00'}
+        d['evidence'] = [rec]
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+
+    def gate(self):
+        return L.tts_gate_problems(self.tmp / 'content', CIX, {self.li['questionId']: self.li})
+
+    def test_repo_evidence_empty_and_gate_blocks(self):
+        self.assertEqual(L.load_json(ROOT / 'content' / 'derived-tts-evidence.json')['evidence'], [])
+        self.assertEqual(len(self.gate()), 1)
+
+    def test_mock_never_counts(self):
+        self.evidence([{'platform': p, 'real': True, 'mock': True, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS])
+        self.assertEqual(len(self.gate()), 1)
+        self.evidence([{'platform': p, 'real': False, 'mock': False, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS])
+        self.assertEqual(len(self.gate()), 1)
+
+    def test_all_platforms_and_howard_required(self):
+        real = [{'platform': p, 'real': True, 'mock': False, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS]
+        self.evidence(real[:2])
+        self.assertEqual(len(self.gate()), 1)
+        self.evidence(real, confirmed=False)
+        self.assertEqual(len(self.gate()), 1)
+        self.evidence(real)
+        self.assertEqual(self.gate(), [])
+        # 非聽力題不受影響
+        mc = next(v for v in QS.values() if v['questionType'] == 'meaning-choice')
+        self.assertEqual(L.tts_gate_problems(self.tmp / 'content', CIX, {mc['questionId']: mc}), [])
+
+    def test_import_refuses_mock_and_unplayed(self):
+        ev = self.tmp / 'content' / 'derived-tts-evidence.json'
+        run_ok = {'format': 'vocab6000-lab/tts-device-run', 'mock': False, 'device': {'platform': 'ios', 'speechSupported': True},
+                  'results': [{'text': self.text, 'result': 'pass', 'played': 0}]}
+        f = self.tmp / 'run.json'
+        f.write_text(json.dumps(dict(run_ok, mock=True)), encoding='utf-8')
+        r = run(sys.executable, 'tools/tts_acceptance.py', '--content', str(self.tmp / 'content'), 'import', '--run', str(f))
+        self.assertNotEqual(r.returncode, 0)
+        f.write_text(json.dumps(run_ok), encoding='utf-8')
+        r = run(sys.executable, 'tools/tts_acceptance.py', '--content', str(self.tmp / 'content'), 'import', '--run', str(f))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rec = json.loads(ev.read_text(encoding='utf-8'))['evidence'][0]
+        self.assertEqual((rec['devices'][0]['real'], rec['devices'][0]['result']), (False, 'not-played'))
+        r = run(sys.executable, 'tools/tts_acceptance.py', '--content', str(self.tmp / 'content'), 'confirm', '--by', 'ChatGPT', '--all-complete')
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_build_derived_heteronym_gate_matches_python(self):
+        """JS (build_derived.mjs ttsEvidenceOk) 與 Python (v6klib.tts_evidence_ok) 同一定義。"""
+        cases = [
+            {'devices': [{'platform': p, 'real': True, 'mock': False, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS], 'howardConfirmed': {'by': 'Howard Chang'}},
+            {'devices': [{'platform': p, 'real': True, 'mock': True, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS], 'howardConfirmed': {'by': 'Howard Chang'}},
+            {'devices': [{'platform': p, 'real': True, 'mock': False, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS], 'howardConfirmed': {'by': 'ChatGPT'}},
+            {'devices': [{'platform': 'ios', 'real': True, 'mock': False, 'result': 'pass'}], 'howardConfirmed': {'by': 'Howard Chang'}},
+        ]
+        js = ("import { ttsEvidenceOk } from './tools/build_derived.mjs';"
+              f"console.log(JSON.stringify({json.dumps(cases)}.map(ttsEvidenceOk)));")
+        r = run('node', '--input-type=module', '-e', js)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [L.tts_evidence_ok(c) for c in cases])
+        self.assertEqual([L.tts_evidence_ok(c) for c in cases], [True, False, False, False])
+
+
+class BaselineAppendOnlyTests(unittest.TestCase):
+    def test_holds_append_only(self):
+        ok, added = B.append_only(B.git('rev-parse', 'v0.15.6^{commit}').strip(), 'content/derived-holds.json')
+        self.assertTrue(ok)
+        self.assertEqual(added, ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
+
+
+if __name__ == '__main__':
+    unittest.main()

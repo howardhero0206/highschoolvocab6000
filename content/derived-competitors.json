@@ -1,0 +1,23 @@
+{
+ "format": "vocab6000-lab/derived-answer-competitors",
+ "formatVersion": 1,
+ "version": "5.1b-1",
+ "description": "Derived 組題「已知字義表」的補充 (Phase 5.1b，引擎 1.3.0)：審查指出、但教材沒有列出的競爭字或字義。tools/build_derived.mjs 只用它來「排除」題目 (拼字、聽音拼字、例句填空的答案唯一性；中翻英、英翻中、聽音辨義的誘答第二正解)，所以只會少出題：不是教材、不是可接受答案、不是拼法變體，也不出現在任何題目中。比對方式是通用規則 (同首字母、同字母數或變化後字母數、詞性相容、中文意思相近)，對全部 Derived 候選題生效，不以題目 ID 指定。新增或修改須經 ChatGPT 語言審查及 Howard 確認；evidence 記錄提出的審查紀錄。",
+ "source": "ChatGPT D1 Pilot 最終語言初審 (Vocabulary6000_Phase5_1_D1_PART06_FINAL_review.zip，D1_FINAL_nonpass_issues.json)",
+ "competitors": [
+  { "word": "covenant", "pos": "n.", "meaningZh": "契約；盟約", "evidence": "D1 Review No. 446、493 (SP-AMB、CT-ALT)" },
+  { "word": "covenant", "pos": "v.", "meaningZh": "訂約；訂立契約", "evidence": "D1 Review No. 447、448 (SP-AMB)" },
+  { "word": "allure", "pos": "n.", "meaningZh": "吸引力；魅力", "evidence": "D1 Review No. 669、701 (SP-AMB、CT-ALT)" },
+  { "word": "augment", "pos": "vt.", "meaningZh": "增強；擴大", "evidence": "D1 Review No. 1175、1194 (SP-AMB、CT-ALT)" },
+  { "word": "allege", "pos": "vt.", "meaningZh": "斷言；聲稱", "evidence": "D1 Review No. 1028 (SP-AMB)" },
+  { "word": "burst", "pos": "vi.", "meaningZh": "破裂", "evidence": "D1 Review No. 136 (SP-AMB)" },
+  { "word": "block", "pos": "vt.", "meaningZh": "阻斷；中斷(通訊、訊號)", "evidence": "D1 Review No. 139 (SP-AMB)" },
+  { "word": "arrive", "pos": "vi.", "meaningZh": "現身；到場", "evidence": "D1 Review No. 120 (SP-AMB)" },
+  { "word": "allow", "pos": "vt.", "meaningZh": "承認(某事為真)", "evidence": "D1 Review No. 414 (SP-AMB)" },
+  { "word": "appoint", "pos": "vt.", "meaningZh": "安排；指定(時間)", "evidence": "D1 Review No. 428 (SP-AMB)" },
+  { "word": "blocker", "pos": "n.", "meaningZh": "障礙；阻礙因素", "evidence": "D1 Review No. 869 (SP-AMB)" },
+  { "word": "bipartite", "pos": "adj.", "meaningZh": "雙邊的；兩方的", "evidence": "D1 Review No. 1178 (SP-AMB)" },
+  { "word": "brusk", "pos": "adj.", "meaningZh": "直率的；唐突的", "evidence": "D1 Review No. 1179 (SP-AMB；brusque 的低頻拼法)" },
+  { "word": "brush", "pos": "vt.", "meaningZh": "塗抹；刷上", "evidence": "D1 Review No. 368 (WC-ALT)" }
+ ]
+}

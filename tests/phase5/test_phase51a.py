@@ -95,9 +95,10 @@ class EligibilityTests(unittest.TestCase):
 
     def test_candidate_counts(self):
         c = Counter(q['questionType'] for q in QS)
-        self.assertEqual(len(QS), 54667)
-        self.assertEqual(c, Counter({'meaning-choice': 8985, 'word-choice': 8976, 'spelling': 8101, 'cloze-typing': 8418, 'listening': 3281,
-                                     'listen-spell': 7869, 'pos-choice': 8184, 'matching': 853}))
+        # Phase 5.1b 引擎 1.3.0 (D1 Pilot 共同規則修正) 後：54,667 → 54,572 (只移除 95 題、不新增；配對 853 不變)
+        self.assertEqual(len(QS), 54572)
+        self.assertEqual(c, Counter({'meaning-choice': 8979, 'word-choice': 8968, 'spelling': 8080, 'cloze-typing': 8402, 'listening': 3272,
+                                     'listen-spell': 7835, 'pos-choice': 8183, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):
         q = json.loads(json.dumps(next(x for x in QS if x['questionType'] == 'spelling')))
@@ -186,7 +187,7 @@ class ExplanationOrderTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] not in ('meaning-choice', 'listening'):
                 continue
-            self.assertEqual(q['ruleVersion'], '1.2.0')
+            self.assertEqual(q['ruleVersion'], '1.3.0')     # Phase 5.1b：1.3.0 沿用 1.2.0 的逐項解析
             self.assertNotIn('其他選項依序是', q['explanation'])
             for o in q['options']:
                 if o['text'] == q['correctAnswer']:
@@ -428,7 +429,7 @@ class HoldOverridesAuthorizationTests(unittest.TestCase):
             for qid in ('Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'):
                 self.assertEqual(rb[qid]['acceptedAnswers'], ['sprang', 'sprung'])
                 self.assertEqual([(v['text'], v['accepted']) for v in rb[qid]['answerVariants']], [('sprung', True)])
-            self.assertGreater(sum(1 for q in regen if q['questionType'] == 'cloze-typing'), 8418)
+            self.assertGreater(sum(1 for q in regen if q['questionType'] == 'cloze-typing'), 8402)     # 熟字僻義開放後多於目前候選數 (Phase 5.1b：8,402)
         finally:
             shutil.rmtree(tmp)
 

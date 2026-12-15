@@ -33,7 +33,7 @@ test('未作答且已撤銷的題目移除並記錄；已作答 (含已撤銷題
     [ans([0, 1, 2, 3], { checked: true }), ans(null), ans(cc.correctIndex, { checked: true }), ans([1, null, null, null]), ans(null), ans(null, { timedOut: true })], 1);
   // 第 4 題 (index 3) 也是撤銷題但已部分作答 → 保留
   const r = await V.voidRevokedUnanswered(d, 1700000000000);
-  assert.deepEqual(r, { changed: true, voided: 1, remaining: 5, unansweredLeft: 1, answered: 4 });
+  assert.deepEqual(r, { changed: true, voided: 1, remaining: 5, unansweredLeft: 1, answered: 4, byReason: { revoked: 1 } });
   assert.deepEqual(d.questions.map(q => q.questionId), [kept[0].questionId, cc.questionId, REVOKED, kept[1].questionId, cc.questionId]);
   assert.equal(d.answers.length, 5);
   assert.equal(d.cur, 1, '原本停在被移除的第 2 題 → 改為下一題');

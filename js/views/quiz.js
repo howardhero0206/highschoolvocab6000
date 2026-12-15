@@ -23,7 +23,7 @@ import { getQz, setQz, onQz, RATES, PLAY_LIMITS, CARD_FONTS } from '../quiz/qset
 import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
-import { voidRevokedUnanswered, VOID_REASON_ZH } from '../quiz/draft-void.js';
+import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -429,15 +429,32 @@ export function createQuizView(root) {
     draft = newDraft({ questions, config: c, style: c.style, timing, label, generator: GENERATOR_VERSION, seed, retakeOf });
     runDraft(draft);
   }
-  /* G0-R06：繼續未完成的測驗前，以最新題庫索引檢查；未作答且已停止使用的題目移除、不計分，並說明原因 */
+  /* G0-R06：繼續未完成的測驗前，以最新題庫索引檢查；未作答且已停止使用的題目移除、不計分，並說明原因
+     5.1b：無法取得檢查結果 (離線且沒有題庫索引、讀取失敗) 時不靜默繼續：有未作答的 Derived 題目就請學生選擇
+     「稍後再繼續」(草稿原樣保留) 或「移除這些題目並繼續」(不計分)；沒有未作答的 Derived 題目時照常繼續。 */
   async function resumeDraft(d) {
-    let info = null;
-    try { info = await voidRevokedUnanswered(d); } catch (e) { console.warn('[quiz] void check', e); }
+    let info = await checkDraft(d);
     if (destroyed) return;
-    if (!info || !info.changed) { runDraft(d); return; }
+    if (!info.checked) {
+      console.warn('[quiz] void check', info.error);
+      if (info.pending > 0) {
+        const v = await modal({ title: '暫時無法確認題目開放狀態', html: `<p>目前無法取得最新題庫索引 (可能是離線或網路不穩)，無法確認這份測驗中 ${fmtNum(info.pending)} 題尚未作答的程式組題題目是否仍然開放。</p>
+          <p>為避免作答已停止使用的題目，建議先保留這份測驗，連上網路後再繼續 (已作答的題目都會保留)。妳也可以移除這些題目後繼續作答其他題目，被移除的題目不列入計分。</p>`,
+          actions: [{ label: '稍後再繼續', value: 'later', kind: 'primary' }, { label: '移除這些題目並繼續', value: 'drop' }] });
+        if (destroyed) return;
+        if (v !== 'drop') {
+          toast('已保留這份未完成的測驗，連上網路後可以從「繼續作答」接續。', { duration: 6000 });
+          setHash('#/quiz'); tab = 'start'; renderTab();
+          return;
+        }
+        info = voidUnverifiable(d);
+      }
+    }
+    if (!info.changed) { runDraft(d); return; }
+    const why = reasonText(info.byReason);
     if (!d.questions.length) {
       await qstore.clearDraft(); draft = null;
-      toast(`這份未完成測驗的題目都已停止使用 (${VOID_REASON_ZH})，而且還沒有作答，測驗已結束 (沒有成績需要保留)。`, { duration: 7000 });
+      toast(`這份未完成測驗的題目都已停止使用 (${why})，而且還沒有作答，測驗已結束 (沒有成績需要保留)。`, { duration: 7000 });
       setHash('#/quiz'); tab = 'start'; renderTab();
       return;
     }
@@ -445,13 +462,13 @@ export function createQuizView(root) {
     draft = d;
     const kept = info.answered ? `已作答的 ${fmtNum(info.answered)} 題照常保留並計分。` : '';
     if (!info.unansweredLeft) {
-      await modal({ title: '剩餘題目都已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分。${kept}</p><p>剩餘題目都已作答，系統將直接交卷結束這份測驗。</p>`,
+      await modal({ title: '剩餘題目都已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${why})，已移除且不列入計分。${kept}</p><p>剩餘題目都已作答，系統將直接交卷結束這份測驗。</p>`,
         actions: [{ label: '交卷並查看結果', value: 'ok', kind: 'primary' }] });
       if (destroyed) return;
       runDraft(d, { autoSubmit: 'voided' });
       return;
     }
-    await modal({ title: '部分題目已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分 (題數、正確率都不計)。${kept}</p><p>其餘 ${fmtNum(info.unansweredLeft)} 題可以繼續作答。</p>`,
+    await modal({ title: '部分題目已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${why})，已移除且不列入計分 (題數、正確率都不計)。${kept}</p><p>其餘 ${fmtNum(info.unansweredLeft)} 題可以繼續作答。</p>`,
       actions: [{ label: '繼續作答', value: 'ok', kind: 'primary' }] });
     if (destroyed) return;
     runDraft(d);

@@ -31,12 +31,23 @@
      G0-7 熟字僻義 (rareSenseStatus=confirmed) 第一階段不產生中翻英、拼字、例句填空、聽音拼字、詞性辨識候選題 (Howard H-1；英翻中、聽音辨義、配對原本已排除)。
      英翻中、聽音辨義解析改為逐一說明每個誘答選項的字義 (不再寫「依序」，選項在測驗中會重新排列)。
      以上資格規則記錄在 content/quiz-rules.json eligibilityPolicy；排除的字義保留在教材及略過紀錄 (含原因)，不刪除任何教材或 Authored 題目。
+   - 1.3.0 (Phase 5.1b，D1 Pilot 最終審查 76 筆非 pass 問題的共同規則修正；配對規則 R-matching 不改版)：
+     SP-AMB／CT-ALT 答案唯一性反查擴大到「已知字義表」：教材已核准字義＋教材同義字／反義字／易混淆字的中文＋
+          content/derived-competitors.json (審查指出的教材外競爭字，只用於排除)；詞性須相容。競爭字永遠不列入可接受答案或拼法變體。
+          (中文詞尾相同的教材近義字誤判率高，不自動排除，改由審查包風險旗標 near-synonym-hint 標示供抽審。)
+     WC-ALT 中翻英誘答若在已知字義表中有與題幹重疊的字義 (brush＝塗抹) 則排除；英翻中同理排除正解的已知字義。
+     WC-DIST 中翻英三個誘答彼此中文不重疊、不是彼此的同義字 (annual／yearly 不同時出現)。
+     VALENCY 動詞題 (英翻中、中翻英、聽音辨義) 至少 2 個誘答與正解及物性相容 (vt./vi.；v. 依 grammar.transitivity)，做不到不出題。
+     MC-DIST 例句語境英翻中 (名詞) 優先選同語意類別 (js/quiz/lang.js semClassesOf) 的誘答，避免三個誘答都能靠句子刪去。
+     PHRASE 片語依存字義 (固定用法、成對連接詞、介系詞依存不及物動詞)：中翻英、拼字、聽音拼字附「搭配／固定片語：___ …」提示
+          (只遮住要填的字)；英翻中改以例句語境並標示完整片語；聽音辨義不出；詞性辨識、例句填空解析註明片語。
+     LS-HETERONYM 常見同形異音字 (affect 等) 沒有實機語音驗收紀錄 (content/derived-tts-evidence.json) 前，聽音辨義、聽音拼字不出。
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { zhOverlap, glossSig, unionSig, sigOverlap, isCleanGloss, normEn, sameFamily, homophones, homophonesOf } from '../js/quiz/lang.js';
+import { zhOverlap, glossSig, unionSig, sigOverlap, isCleanGloss, normEn, sameFamily, homophones, homophonesOf, isKnownHeteronym, semClassesOf, ZH_STOP } from '../js/quiz/lang.js';
 import { classifyForm, inflect } from '../js/quiz/inflect.js';
 import { rngFor, shuffle, lengthOutlier } from '../js/quiz/generate.js';
 import { spellingVariants, variantVariety } from '../js/quiz/answer.js';
@@ -47,7 +58,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (
 const CONTENT = resolve(args.content || join(ROOT, 'content'));
 const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
-export const ENGINE_VERSION = '1.2.0';
+export const ENGINE_VERSION = '1.3.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
@@ -133,6 +144,9 @@ export function loadApproved(contentDir) {
           variants: f.spellingVariants || [],
           examples: s.examples || [],
           clean: isCleanGloss(s.meaningZh),
+          trans: transitivityOf(s.pos, s.grammar || {}),           // 1.3.0 VALENCY
+          phrase: phraseBinding(s, target),                         // 1.3.0 PHRASE
+          sem: groupOf(s.pos) === 'n' ? semClassesOf(s.meaningZh) : new Set(),   // 1.3.0 MC-DIST
         });
       }
     }
@@ -147,6 +161,33 @@ export function loadApproved(contentDir) {
     x.ipas.forEach(ip => { const set = ipaWords.get(ip) || new Set(); set.add(x.tnorm); ipaWords.set(ip, set); });
     groupsOfWord.set(x.tnorm, (groupsOfWord.get(x.tnorm) || new Set()).add(x.group));
   }
+  /*
+    1.3.0 已知字義表 (SP-AMB／CT-ALT／WC-ALT)：英文字 → [{ zh, group }]，來源：
+    (a) 已核准教材的同義字 (中文是該英文字的意思；詞性群同所在字義)、詞條易混淆字 (有中文時)；
+        反義字不列入 (反義字的中文常與正解只差否定字，例：明顯的／不明顯的，會造成誤判)；
+    (b) content/derived-competitors.json：審查指出的教材外競爭字或教材未列的字義 (只用於排除，不是教材、不是可接受答案)。
+    教材本身的已核准字義另由 glossesOf 處理。
+  */
+  const ext = new Map();
+  const addExt = (w, zh, group, src) => {
+    const k = normEn(w);
+    if (!k || !zh || !SINGLE.test(k)) return;
+    const list = ext.get(k) || [];
+    if (!list.some(x => x.zh === zh && x.group === group)) list.push({ zh, group, src });
+    ext.set(k, list);
+  };
+  for (const x of infos) {
+    for (const w of x.s.synonyms || []) addExt(w.word, w.meaningZh, x.group, 'material-synonyms');
+  }
+  const seenEntry = new Set();
+  for (const x of infos) {
+    if (seenEntry.has(x.entryId)) continue;
+    seenEntry.add(x.entryId);
+    for (const w of x.e.confusables || []) addExt(w.word, w.meaningZh, null, 'material-confusable');
+  }
+  const compPath = join(contentDir, 'derived-competitors.json');
+  const competitors = existsSync(compPath) ? (loadJSON(compPath).competitors || []) : [];
+  for (const c of competitors) addExt(c.word, c.meaningZh, groupOf(c.pos), 'review-competitor');
   // 官方詞表中詞性含動詞的字 (只用於詞性辨識的分詞邊界判斷)
   const officialVerbs = new Set();
   const odir = join(contentDir, 'official');
@@ -155,13 +196,21 @@ export function loadApproved(contentDir) {
       if (officialTokens(e.officialPos).some(t => ['v', 'vt', 'vi'].includes(t))) (e.searchForms || []).forEach(w => officialVerbs.add(normEn(w)));
     }
   }
-  const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs };
+  const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs, ext, competitors };
   buildScaleIndexes(ix);
+  ix.extBySpell = new Map();
+  for (const w of ext.keys()) pushTo(ix.extBySpell, letterKey(w), w);
+  ix.extByFirst = new Map();
+  for (const w of ext.keys()) pushTo(ix.extByFirst, w[0], w);
   infos.forEach(x => {
     // 正解「已知字義」集合：同拼字的所有已核准字義＋本字義的同義字及詞條易混淆字的中文 (含這些字在教材中的已核准字義)
     const list = (glossesOf.get(x.tnorm) || []).slice();
     x.syn.concat(x.conf).forEach(w => { if (w.zh) list.push(w.zh); (glossesOf.get(w.word) || []).forEach(g => list.push(g)); });
     x.knownSig = unionSig(list);
+    // 1.3.0：另含已知字義表中這個字及其同義字、易混淆字的字義 (英翻中、中翻英、聽音辨義使用；配對 1.1.0 仍用 knownSig，不改版)
+    const extList = list.slice();
+    [x.tnorm, ...x.syn.map(w => w.word), ...x.conf.map(w => w.word)].forEach(w => (ext.get(w) || []).forEach(m => extList.push(m.zh)));
+    x.knownSigExt = unionSig(extList);
     x.nearWords = new Set(x.syn.map(w => w.word).concat(x.conf.map(w => w.word)));
     x.synWords = new Set(x.syn.map(w => w.word));
     x.heteronym = x.ipas.size > 1;
@@ -236,6 +285,119 @@ function meaningClose(a, b) {
   return false;
 }
 
+/*
+  1.3.0 (SP-AMB)：拼字／填空答案唯一性用的「意思相近」：meaningClose，或 (動詞、形容詞) 兩個雙字義項的詞尾相同且詞尾是核心語意
+  (例：破裂／爆裂、堅稱／聲稱)。名詞不用詞尾判斷 (裙子／鞋子、盒子／袋子是同類而非同義)；
+  趨向、結果補語及常見詞綴 (上下來去出入起開到動成…) 不算核心語意。只用於「少出題」的唯一性判斷。
+*/
+const WEAK_HEAD = new Set([...'上下來去出入起開到動成住好完掉走回過子兒頭們性化度者員類式型品物部處心感力法學然地的得著了為於見給定實際用']);
+const CJK_CHAR = /[㐀-鿿]/;
+export function meaningNear(a, b, group = null) {
+  if (meaningClose(a, b)) return true;
+  if (group !== 'v' && group !== 'adj') return false;
+  const strip = x => (group === 'adj' ? x.replace(/的$/, '') : x);
+  const ia = glossSig(a).items.map(strip), ib = glossSig(b).items.map(strip);
+  for (const x of ia) for (const y of ib) {
+    if (x.length !== 2 || y.length !== 2 || x === y) continue;
+    const h = x[1];
+    if (h === y[1] && CJK_CHAR.test(h) && !ZH_STOP.has(h) && !WEAK_HEAD.has(h)) return true;
+  }
+  return false;
+}
+
+/* ------------------------------ 1.3.0 VALENCY：及物性 ------------------------------ */
+/* 'T' 及物、'I' 不及物、'B' 兩者皆可、'L' 連綴、'U' 動詞但未標示；非動詞回傳 null */
+export function transitivityOf(pos, grammar = {}) {
+  const t = posToken(pos);
+  if (t === 'vt') return 'T';
+  if (t === 'vi') return 'I';
+  if (t !== 'v') return null;
+  const g = (grammar && grammar.transitivity) || '';
+  return { transitive: 'T', intransitive: 'I', both: 'B', linking: 'L' }[g] || 'U';
+}
+export const VALENCY_MIN_COMPATIBLE = 2;
+/* 誘答 c 與正解 t 的及物性是否相容 (詞性標籤／中文句型不會形成「全部誘答都不同」的排除線索) */
+export function valencyCompatible(t, c) {
+  if (!t || t === 'B' || t === 'U') return true;
+  if (t === 'L') return c === 'L';
+  return c === t || c === 'B' || c === 'U';
+}
+
+/* ------------------------------ 1.3.0 PHRASE：片語依存字義 ------------------------------ */
+const PLACEHOLDER = /^(sb|sth|someone|something|one's|oneself|sb's|a|b|doing|v|ving|n)$/i;
+/* 片語中把目標字 (或其屈折形) 換成 ___；找不到目標字回傳 null */
+export function blankPattern(text, target) {
+  const t = normEn(target);
+  const words = String(text || '').split(/\s+/);
+  let hit = -1;
+  words.forEach((w, i) => { const n = normEn(w).replace(/[^a-z'-]/g, ''); if (hit < 0 && (n === t || (n.startsWith(t) && n.length - t.length <= 3 && /^(s|es|ed|d|ing)$/.test(n.slice(t.length))))) hit = i; });
+  if (hit < 0) return null;
+  return words.map((w, i) => (i === hit ? '___' : w)).join(' ');
+}
+const FIXED_MARK = /固定用法|固定片語|特定片語/;
+const FIXED_NOTE = /(限定|只用)於?.{0,6}固定片語|此義限定/;
+/*
+  字義是否必須在片語中才成立 (D1 審查 PHRASE／SP-PHRASE／LS-PHRASE／PO-PHRASE)：
+  - fixed：中文字義標示「固定用法／固定片語／特定片語」，或文法說明限定於固定片語 (take advantage of)；
+  - correlative：成對連接詞 (中文字義有兩段「……」，例：既不……也不……)；
+  - particle：不及物動詞的全部搭配都是同一介系詞／副詞 (verb-prep／phrasal-verb)，且每個例句目標字後面就是該字 (care for)。
+  回傳 { kind, label, colText, colZh, pattern, core } 或 null。
+*/
+export function phraseBinding(s, target) {
+  const cols = s.collocations || [];
+  const notes = (s.grammarNotes || []).map(n => n.textZh || '').join(' ');
+  const gloss = String(s.meaningZh || '');
+  let kind = null;
+  if (FIXED_MARK.test(gloss) || FIXED_NOTE.test(notes)) kind = 'fixed';
+  else if (posToken(s.pos) === 'conj' && /[㐀-鿿]……[^…]+……/.test(gloss)) kind = 'correlative';
+  else if (posToken(s.pos) === 'vi' && cols.length && cols.every(c => ['verb-prep', 'phrasal-verb'].includes(c.type) && c.particle)
+    && new Set(cols.map(c => normEn(c.particle))).size === 1 && (s.examples || []).length) {
+    const part = normEn(cols[0].particle);
+    const ok = (s.examples || []).every(x => {
+      const surf = (x.target || {}).text;
+      if (!surf) return false;
+      const sp = spansOf(x.en, surf);
+      return sp.length === 1 && nextToken(x.en, sp[0][1]) === part;
+    });
+    if (ok) kind = 'particle';
+  }
+  if (!kind) return null;
+  // 片語提示優先用含代稱 (sb、sth、A、B) 的通用搭配，其次依教材順序
+  const usable = cols.filter(c => blankPattern(c.text, target) && (kind !== 'fixed' || c.type === 'fixed-phrase' || /\s/.test(c.text)));
+  const col = usable.find(c => c.text.split(/\s+/).some(w => PLACEHOLDER.test(w.replace(/[^A-Za-z']/g, '')))) || usable[0] || null;
+  const particle = kind === 'particle' ? normEn(cols[0].particle) : null;
+  if (!col) return { kind, label: LABEL_OF[kind], colText: null, colZh: null, pattern: null, core: null, particle };
+  const pattern = blankPattern(col.text, target);
+  // 片語核心 (去掉 sb、sth、A、B 等代稱)，用來在例句中標示完整片語
+  const core = col.text.split(/\s+/).filter(w => !PLACEHOLDER.test(w.replace(/[^A-Za-z']/g, ''))).join(' ');
+  return { kind, label: LABEL_OF[kind], colText: col.text, colZh: col.meaningZh || '', pattern, core, particle };
+}
+const LABEL_OF = { fixed: '固定片語', correlative: '句型', particle: '搭配' };
+/* 例句中標示片語 (回傳例句中的原文片段；找不到回傳 null)：
+   - particle：目標字＋介系詞／副詞 (cares for)；
+   - correlative：成對連接詞不連續，只標示目標字 (解析另寫完整句型)；
+   - fixed：固定片語核心 (去掉 sb、sth 等代稱；目標字換成例句詞形) 中包含目標字、恰好出現一次的最長連續片段 (至少 2 個字)。 */
+function phraseSpanIn(sentence, ph, target, surface) {
+  if (!ph) return null;
+  const once = phrase => { const sp = spansOf(sentence, phrase); return sp.length === 1 ? sentence.slice(sp[0][0], sp[0][1]) : null; };
+  if (ph.kind === 'particle') return ph.particle ? once(`${surface} ${ph.particle}`) : null;
+  if (ph.kind === 'correlative') return once(surface);
+  if (!ph.core) return null;
+  const t = normEn(target);
+  const words = ph.core.split(/\s+/).map(w => (normEn(w) === t ? surface : w));
+  const at = words.findIndex(w => w === surface);
+  if (at < 0) return null;
+  for (let len = words.length; len >= 2; len--) {
+    for (let i = Math.max(0, at - len + 1); i <= at && i + len <= words.length; i++) {
+      const hit = once(words.slice(i, i + len).join(' '));
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+const phraseCueZh = ph => (ph && ph.pattern ? ` (${ph.label}：${ph.pattern})` : '');
+const phraseNoteZh = ph => (ph && ph.colText ? `本句用的是${ph.label}「${ph.colText}」${ph.colZh ? `(${ph.colZh})` : ''}。` : '');
+
 const BIGRAMS = new Map();
 function bigrams(g) {
   const k = String(g);
@@ -246,17 +408,30 @@ function bigrams(g) {
 const known = (ix, word) => unionSig(ix.glossesOf.get(normEn(word)) || []);
 
 /* ------------------------------ 誘答選擇 ------------------------------ */
-function pick(cands, k, rnd, { len, lenOf, mutual }) {
+/*
+  prefer (1.3.0)：偏好的候選 (VALENCY 及物性相容、MC-DIST 同語意類別) 排在前面；minPrefer：選出的誘答中至少要有幾個偏好候選
+  (偏好候選不足時以實際可用數為準；required=true 時不足即不出題)。未指定 prefer 時與 1.2.0 完全相同 (同一亂數序列)。
+*/
+function pick(cands, k, rnd, { len, lenOf, mutual, prefer = null, minPrefer = 0, required = false }) {
   if (cands.length < k) return null;
-  const sorted = cands.map(c => ({ c, r: -Math.abs(lenOf(c) - len) * 0.35 + rnd() * 1.2 })).sort((a, b) => b.r - a.r).map(x => x.c);
+  const bonus = c => (prefer && prefer(c) ? 100 : 0);
+  const sorted = cands.map(c => ({ c, r: -Math.abs(lenOf(c) - len) * 0.35 + rnd() * 1.2 + bonus(c) })).sort((a, b) => b.r - a.r).map(x => x.c);
+  const avail = prefer ? cands.filter(prefer).length : 0;
+  if (prefer && required && avail < minPrefer) return null;
+  const need = prefer ? Math.min(minPrefer, avail) : 0;
+  const npref = prefer ? sorted.filter(prefer).length : 0;
   for (let t = 0; t < 30; t++) {
-    const start = t === 0 ? 0 : Math.floor(rnd() * Math.min(sorted.length, 12));
-    const order = sorted.slice(start).concat(sorted.slice(0, start));
+    // 有偏好時只在偏好候選的範圍內輪換起點，維持偏好排序
+    const span = prefer && npref >= k ? npref : sorted.length;
+    const start = t === 0 ? 0 : Math.floor(rnd() * Math.min(span, 12));
+    const order = sorted.slice(start, span).concat(sorted.slice(0, start), sorted.slice(span));
     const chosen = [];
     for (const c of order) { if (chosen.length >= k) break; if (chosen.every(x => mutual(x, c))) chosen.push(c); }
     if (chosen.length < k) return null;
-    if (!lengthOutlier(len, chosen.map(lenOf))) return chosen;
-    shuffle(sorted, rnd);
+    const ok = !prefer || chosen.filter(prefer).length >= need;
+    if (ok && !lengthOutlier(len, chosen.map(lenOf))) return chosen;
+    if (prefer) { const p = sorted.filter(prefer), o = sorted.filter(c => !prefer(c)); shuffle(p, rnd); shuffle(o, rnd); sorted.splice(0, sorted.length, ...p, ...o); }
+    else shuffle(sorted, rnd);
   }
   return null;
 }
@@ -276,7 +451,7 @@ function meaningPool(ix, info, listening) {
     if (!c.clean) { tallyAt(st, 'gloss-not-clean', i); continue; }
     if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
     if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
-    if (sigOverlap(glossSig(c.gloss), info.knownSig)) { tallyAt(st, 'gloss-overlaps-target-meanings', i); continue; }
+    if (sigOverlap(glossSig(c.gloss), info.knownSigExt)) { tallyAt(st, 'gloss-overlaps-target-meanings', i); continue; }
     if (listening && homophones(c.target, info.target)) { tallyAt(st, 'homophone', i); continue; }
     pool.push(c);
   }
@@ -339,6 +514,30 @@ function arrange(correct, others, rnd) {
 }
 const optOf = (c, text, withPos = false) => ({ text, ...(withPos ? { partOfSpeech: c.pos } : {}), senseId: c.senseId, formId: c.formId });
 
+/* 1.3.0：誘答偏好。動詞 (vt./vi.)：及物性相容至少 2 個 (VALENCY，做不到不出題)；
+   例句語境英翻中的名詞：同語意類別優先 (MC-DIST，最多 2 個；沒有同類候選時維持原選法) */
+function distractorPreference(info, context) {
+  if (info.group === 'v' && (info.trans === 'T' || info.trans === 'I' || info.trans === 'L')) {
+    return { prefer: c => valencyCompatible(info.trans, c.trans), minPrefer: VALENCY_MIN_COMPATIBLE, required: true };
+  }
+  if (context && info.group === 'n' && info.sem && info.sem.size) {
+    return { prefer: c => [...c.sem].some(k => info.sem.has(k)), minPrefer: 2, required: false };
+  }
+  return {};
+}
+/* 偏好為「盡量」(required=false) 時依序放寬：minPrefer → 1 → 不設偏好 (同一亂數序列，結果固定) */
+function pickPreferred(pool, rnd, opts, pref) {
+  if (!pref.prefer) return pick(pool, 3, rnd, opts);
+  let r = pick(pool, 3, rnd, { ...opts, ...pref });
+  if (r || pref.required) return r;
+  if (pref.minPrefer > 1) r = pick(pool, 3, rnd, { ...opts, ...pref, minPrefer: 1 });
+  return r || pick(pool, 3, rnd, opts);
+}
+/* 1.3.0：實機語音驗收紀錄 (content/derived-tts-evidence.json，Howard 確認) 中此詞形是否已通過 */
+function ttsVerified(ix, word) {
+  return !!(ix.ttsVerified && ix.ttsVerified.has(normEn(word)));
+}
+
 /* ------------------------------ 1. 英翻中 ／ 5. 聽音辨義 ------------------------------ */
 function genMeaning(ix, info, rules, listening) {
   const type = listening ? 'listening' : 'meaning-choice';
@@ -346,34 +545,45 @@ function genMeaning(ix, info, rules, listening) {
   if (!['n', 'v', 'adj', 'adv'].includes(info.group)) return { skip: 'pos-not-applicable' };
   if (!info.clean) return { skip: 'gloss-not-clean' };
   if (listening && info.polyForm) return { skip: 'polysemous-form-no-context' };
+  // 1.3.0 PHRASE：片語依存字義只聽單字無法判斷，聽音辨義不出；英翻中一律以例句語境並標示完整片語
+  if (listening && info.phrase) return { skip: 'phrase-bound-sense-no-context', note: info.phrase.colText || '' };
   let ctx = null;
-  if (!listening && info.polyForm) {
+  if (!listening && (info.polyForm || info.phrase)) {
     // 多義詞形：以已核准例句為語境 (目標字恰好出現一次、為單字)，沒有合適例句則不出題
     for (const x of info.examples) {
       const surface = (x.target || {}).text;
       if (!surface || !SINGLE.test(surface) || spansOf(x.en, surface).length !== 1 || !x.zh) continue;
-      ctx = { x, surface }; break;
+      if (info.phrase) {
+        const span = phraseSpanIn(x.en, info.phrase, info.target, surface);
+        if (!span) continue;
+        ctx = { x, surface, mark: span }; break;
+      }
+      ctx = { x, surface, mark: surface }; break;
     }
-    if (!ctx) return { skip: 'polysemous-form-no-usable-example' };
+    if (!ctx) return { skip: info.phrase ? 'phrase-bound-no-usable-example' : 'polysemous-form-no-usable-example' };
   }
   if (listening) {
     if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
     if (info.heteronym) return { skip: 'heteronym-multiple-pronunciations' };
+    // 1.3.0 LS-HETERONYM：常見同形異音字，沒有實機語音驗收紀錄前不出
+    if (isKnownHeteronym(info.target) && !ttsVerified(ix, info.target)) return { skip: 'heteronym-tts-unverified', note: '常見同形異音字，裝置語音可能採用其他讀音；待實機語音驗收' };
     const h = homophoneWords(ix, info);
     if (h.length) return { skip: 'homophone', note: h.join(', ') };
   }
   const rnd = rngFor(type + info.senseId);
   const { pool, excl } = meaningPool(ix, info, listening);
-  const picked = pick(pool, 3, rnd, { len: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutual: glossMutual });
-  if (!picked) return { skip: 'insufficient-distractors', pool, excl };
+  const pref = distractorPreference(info, !!ctx);
+  const picked = pickPreferred(pool, rnd, { len: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutual: glossMutual }, pref);
+  if (!picked) return { skip: pref.required && pool.length >= 3 ? 'insufficient-valency-compatible-distractors' : 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.gloss), picked.map(c => optOf(c, c.gloss)), rnd);
   // 1.2.0：逐一說明每個誘答選項是哪個字的字義 (測驗時選項會重新排列，不寫「依序」)
   const bySense = new Map(picked.map(c => [c.senseId, c]));
   const others = otherOptionsZh(options.filter(o => o.senseId !== info.senseId).map(o => bySense.get(o.senseId)));
-  const ctxFields = ctx ? { questionText: ctx.x.en, highlight: { text: ctx.surface, occurrence: 1 }, translation: ctx.x.zh, exampleId: ctx.x.exampleId } : { questionText: info.target };
+  const ctxFields = ctx ? { questionText: ctx.x.en, highlight: { text: ctx.mark, occurrence: 1 }, translation: ctx.x.zh, exampleId: ctx.x.exampleId } : { questionText: info.target };
   const q = base(ix, info, type, rules, {
     ...ctxFields, options, correctAnswer: info.gloss, correctOptionKey,
-    explanation: ctx ? `例句中的 ${ctx.surface} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。${others}`
+    explanation: ctx && info.phrase ? `例句中的 ${ctx.mark} 是${info.phrase.label}「${info.phrase.colText}」，${info.target}(${info.pos})在本句的意思是「${info.gloss}」。${others}`
+      : ctx ? `例句中的 ${ctx.surface} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。${others}`
       : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。${others}`
       : `${info.target}(${info.pos})的意思是「${info.gloss}」。${others}`,
     dedupeGroup: `DG-${info.senseId}-${listening ? 'LISTEN' : 'MEAN'}`,
@@ -401,18 +611,23 @@ function genWordChoice(ix, info, rules) {
     if (!SINGLE.test(c.target)) { tallyAt(st, 'not-single-word', i); continue; }
     if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
     if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
-    // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊 → 可能也是正解
-    if (sigOverlap(tsig, c.knownSig)) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
+    // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文；1.3.0 另含已知字義表) 與題幹中文重疊 → 可能也是正解
+    if (sigOverlap(tsig, c.knownSigExt)) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
     seen.add(c.tnorm);
     pool.push(c);
   }
   const excl = orderedExcl(b, st.firsts, st.counts);
-  const picked = pick(pool, 3, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: (a, b) => a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) });
-  if (!picked) return { skip: 'insufficient-distractors', pool, excl };
+  if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern', pool, excl };
+  // 1.3.0 WC-DIST：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (避免兩個誘答實質相同)
+  const wcMutual = (a, b) => a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) && !zhOverlap(a.gloss, b.gloss)
+    && !a.nearWords.has(b.tnorm) && !b.nearWords.has(a.tnorm);
+  const pref = distractorPreference(info, false);
+  const picked = pickPreferred(pool, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: wcMutual }, pref);
+  if (!picked) return { skip: pref.required && pool.length >= 3 ? 'insufficient-valency-compatible-distractors' : 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.target, true), picked.map(c => optOf(c, c.target, true)), rnd);
   const q = base(ix, info, type, rules, {
-    questionText: `${info.pos} ${info.gloss}`, options, correctAnswer: info.target, correctOptionKey,
-    explanation: `「${info.gloss}」(${info.pos})對應的英文是 ${info.target}。其他選項：${picked.map(c => `${c.target}(${c.pos} ${c.gloss})`).join('、')}。`,
+    questionText: `${info.pos} ${info.gloss}${phraseCueZh(info.phrase)}`, options, correctAnswer: info.target, correctOptionKey,
+    explanation: `「${info.gloss}」(${info.pos})對應的英文是 ${info.target}。${phraseNoteZh(info.phrase)}其他選項：${picked.map(c => `${c.target}(${c.pos} ${c.gloss})`).join('、')}。`,
     dedupeGroup: `DG-${info.senseId}-WORD`,
     dependsOn: deps(ix, info, picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']])),
   });
@@ -463,6 +678,44 @@ function spellClash(ix, info) {
     const sib = (ix.byGroupId.get(info.groupId) || []).find(c => c.groupId === info.groupId && c.tnorm !== w && same(c.tnorm));
     if (sib) return `${sib.target} (同義群)`;
   }
+  // (3) 1.3.0 SP-AMB：已知字義表 (教材同義字／反義字／易混淆字、審查指出的教材外競爭字) 同首字母、同字母數、詞性相容且意思相近
+  const ext = extCompetitor(ix, info, w, x => same(x));
+  if (ext) return ext;
+  return null;
+}
+/* 已知字義表的意思相近：某個義項相同，或一個義項只比另一個多 1 個非否定字 (小的／較小的)。
+   不用雙字片段比對 (熱切的／親切的、主要的／次要的 會誤判)。 */
+const NEG_CHARS = new Set([...'不無非未反沒否']);
+export function extClose(a, b) {
+  const ia = glossSig(a).items, ib = glossSig(b).items;
+  for (const x of ia) for (const y of ib) {
+    if (x === y) return true;
+    const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+    if (s.length >= 2 && l.length === s.length + 1) {
+      const extra = l.startsWith(s) ? l[l.length - 1] : l.endsWith(s) ? l[0] : null;
+      if (extra && !NEG_CHARS.has(extra) && extra !== '的') return true;
+    }
+  }
+  return false;
+}
+/* 已知字義表的詞性群：同義字／反義字用所在字義的詞性群；易混淆字 (沒有詞性) 用教材中該字的詞性群，教材沒有時依英文詞尾推定，推定不出視為相容 */
+const SUFFIX_GROUP = [[/(able|ible|ive|ous|ful|less|ical|ic|al|ary|ish)$/, 'adj'], [/(tion|sion|ment|ness|ity|ance|ence|ism|ship|hood)$/, 'n'], [/ly$/, 'adv']];
+function groupFits(ix, word, m, group) {
+  if (m.group) return m.group === group;
+  const inBank = ix.groupsOfWord.get(word);
+  if (inBank && inBank.size) return inBank.has(group);
+  const hit = SUFFIX_GROUP.find(([re]) => re.test(word));
+  return !hit || hit[1] === group;
+}
+/* 已知字義表中，與本字義意思相近、詞性相容、拼法符合 fit 的其他字 (不含本字的拼法變體)；回傳說明或 null */
+function extCompetitor(ix, info, w, fit, keys = null) {
+  const variants = new Set([w, ...spellingVariants(w), ...(info.variants || []).map(v => normEn(v.text))]);
+  const words = keys || ix.extBySpell.get(letterKey(w)) || [];
+  for (const x of words) {
+    if (variants.has(x) || !fit(x)) continue;
+    const m = (ix.ext.get(x) || []).find(m => groupFits(ix, x, m, info.group) && extClose(m.zh, info.gloss));
+    if (m) return `${x} (${m.src === 'review-competitor' ? '審查指出的教材外競爭字' : '教材同義字／反義字／易混淆字'}「${m.zh}」)`;
+  }
   return null;
 }
 function genSpelling(ix, info, rules, listening) {
@@ -474,16 +727,18 @@ function genSpelling(ix, info, rules, listening) {
   if (!info.clean) return { skip: 'gloss-not-clean' };
   const clash = spellClash(ix, info);
   if (clash) return { skip: 'hint-not-unique', note: clash };
+  if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern' };
   const hint = { firstLetter: w[0], letterCount: w.replace(/[^A-Za-z]/g, '').length, partOfSpeech: info.pos };
   if (listening) {
     if (info.heteronym) return { skip: 'heteronym-multiple-pronunciations' };
+    if (isKnownHeteronym(w) && !ttsVerified(ix, w)) return { skip: 'heteronym-tts-unverified', note: '常見同形異音字，裝置語音可能採用其他讀音；待實機語音驗收' };
     const h = homophoneWords(ix, info);
     if (h.length) hint.disambiguationZh = `本題要拼的是意思為「${info.gloss}」的字`;
   }
   const q = base(ix, info, type, rules, withVariants({
-    questionText: `${info.pos} ${info.gloss}`, correctAnswer: w, hint,
-    explanation: listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。`
-      : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。`,
+    questionText: `${info.pos} ${info.gloss}${phraseCueZh(info.phrase)}`, correctAnswer: w, hint,
+    explanation: (listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。`
+      : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。`) + phraseNoteZh(info.phrase),
     dedupeGroup: `DG-${info.senseId}-SPELL`,
     dependsOn: deps(ix, info),
   }, typedVariants(w, hint, info.variants)));
@@ -496,12 +751,18 @@ function altAnswer(ix, info, surface, tag) {
   const alts = new Set([...info.synWords]);
   // 只有首字母相同的字才可能被選為其他合理答案 (下方迴圈會跳過其他字)，因此只掃描 (詞性群、首字母) 相同的字義
   (ix.byGroupFirst.get(`${info.group}|${first}`) || []).forEach(c => { if (c.tnorm !== info.tnorm && c.group === info.group && meaningClose(c.gloss, info.gloss)) alts.add(c.tnorm); });
+  const fits = a => {
+    if (!tag) return true;
+    const f = inflect(a, tag, info.group);
+    return !f ? Math.abs(a.length - info.tnorm.length) <= 1 : f.length === surface.length;
+  };
   for (const a of alts) {
     if (!a || a[0] !== first || a === info.tnorm) continue;
-    if (!tag) return a;
-    const f = inflect(a, tag, info.group);
-    if (!f ? Math.abs(a.length - info.tnorm.length) <= 1 : f.length === surface.length) return a;
+    if (fits(a)) return a;
   }
+  // 1.3.0 CT-ALT：已知字義表 (含審查指出的教材外競爭字) 同首字母、詞性相容、意思相近且變化後字母數相同
+  const ext = extCompetitor(ix, info, info.tnorm, a => a[0] === first && a !== info.tnorm && fits(a), ix.extByFirst.get(first) || []);
+  if (ext) return ext;
   return null;
 }
 function genClozeTyping(ix, info, rules) {
@@ -524,7 +785,7 @@ function genClozeTyping(ix, info, rules) {
     const q = base(ix, info, type, rules, withVariants({
       questionId: qid(info, type, nn), questionText: stem, correctAnswer: surface, translation: x.zh,
       hint, exampleId: x.exampleId,
-      explanation: `空格答案是 ${surface}，即 ${info.target}(${info.pos})「${info.gloss}」在本句的詞形。`,
+      explanation: `空格答案是 ${surface}，即 ${info.target}(${info.pos})「${info.gloss}」在本句的詞形。${phraseNoteZh(info.phrase)}`,
       dedupeGroup: `DG-${x.exampleId}`,
       dependsOn: deps(ix, info, [[x.exampleId, 'stem']]),
     }, typedVariants(surface, hint, normEn(surface) === info.tnorm ? info.variants : [])));
@@ -568,7 +829,9 @@ function genPos(ix, info, rules) {
     const q = base(ix, info, type, rules, {
       questionId: qid(info, type, nn), questionText: x.en, highlight: { text: surface, occurrence: 1 }, options, correctAnswer: correct.text, correctOptionKey,
       translation: x.zh, exampleId: x.exampleId,
-      explanation: `例句中的 ${surface} 是${GROUP_LABEL[info.group]}(${info.pos})，意思是「${info.gloss}」。`,
+      explanation: info.phrase && info.phrase.colText
+        ? `例句中的 ${surface} 是${GROUP_LABEL[info.group]}(${info.pos})。${phraseNoteZh(info.phrase)}${info.target} 在這個${info.phrase.label}中的意思是「${info.gloss}」。`
+        : `例句中的 ${surface} 是${GROUP_LABEL[info.group]}(${info.pos})，意思是「${info.gloss}」。`,
       dedupeGroup: `DG-${x.exampleId}`,
       dependsOn: deps(ix, info, [[x.exampleId, 'stem']]),
     });
@@ -658,11 +921,28 @@ export function loadEligibility(contentDir, rulesDoc) {
   return { held, holdOn, rareOn, rareTypes, gate };
 }
 
+/* ------------------------------ 1.3.0 實機語音驗收紀錄 ------------------------------ */
+/* content/derived-tts-evidence.json：只有 Howard 確認、且 iOS、Android、桌機三類實機 (real=true、非 mock) 都通過的播放文字才算已驗收。
+   本檔只影響「同形異音字是否可以產生聽力候選題」；聽力題授權另由 tools/authorize_rules.py 的語音閘門逐題核對。 */
+export const TTS_REQUIRED_PLATFORMS = ['ios', 'android', 'desktop'];
+export function ttsEvidenceOk(rec) {
+  if (!rec || !rec.howardConfirmed || !APPROVERS.has(rec.howardConfirmed.by)) return false;
+  const devs = (rec.devices || []).filter(d => d && d.real === true && !d.mock && d.result === 'pass');
+  return TTS_REQUIRED_PLATFORMS.every(p => devs.some(d => d.platform === p));
+}
+export function loadTtsVerified(contentDir) {
+  const p = join(contentDir, 'derived-tts-evidence.json');
+  const out = new Set();
+  if (existsSync(p)) for (const r of loadJSON(p).evidence || []) if (ttsEvidenceOk(r)) out.add(normEn(r.text));
+  return out;
+}
+
 /* ------------------------------ 主程式 ------------------------------ */
 export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
   const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
   const ix = loadApproved(contentDir);
+  ix.ttsVerified = loadTtsVerified(contentDir);         // 1.3.0 LS-HETERONYM
   const elig = loadEligibility(contentDir, rulesDoc);
   ix.heldSenses = elig.holdOn ? elig.held : null;     // G0-1：誘答池也排除暫不出題字義
   ix.poolCache = new Map();

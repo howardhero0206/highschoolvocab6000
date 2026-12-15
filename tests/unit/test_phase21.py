@@ -308,13 +308,13 @@ class DerivedPolicyTests(unittest.TestCase):
 
     def test_rule_versions(self):
         rules = {r['ruleId']: r['version'] for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
-        for rid in ('R-pos-choice', 'R-matching'):
-            self.assertEqual(rules[rid], '1.1.0')
-        # Phase 5.1a：英翻中／聽音辨義 1.2.0 (解析不依選項順序)；拼字類 1.1.0 (逐題答案變體)；R-matching 維持 1.1.0 (4 組授權不失效)
+        # R-matching 維持 1.1.0 (4 組授權不失效)
+        self.assertEqual(rules['R-matching'], '1.1.0')
+        # Phase 5.1b (D1 Pilot 共同規則修正)：英翻中／聽音辨義 1.3.0；中翻英、拼字類、詞性辨識 1.2.0
         for rid in ('R-meaning-choice', 'R-listening'):
+            self.assertEqual(rules[rid], '1.3.0')
+        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice', 'R-pos-choice'):
             self.assertEqual(rules[rid], '1.2.0')
-        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice'):     # R-word-choice 1.1.0：誘答排除暫不出題字義
-            self.assertEqual(rules[rid], '1.1.0')
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
         # 只有 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6)，沒有整級授權
         self.assertEqual({(a['level'], a['ruleId'], a['version']) for a in auth}, {(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')})

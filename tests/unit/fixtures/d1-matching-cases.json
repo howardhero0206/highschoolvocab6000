@@ -1,0 +1,4087 @@
+{
+ "format": "vocab6000-lab/d1-matching-expected-cases",
+ "source": "ChatGPT D1_PART06_matching_review.json (expectedPermutationCases；mapping[i]＝左欄第 i 組 (canonical pairs 順序) 選到的中文組索引)",
+ "sourceSha256": "066fb0450cbc617ebc51b1f32a73ae5b2300cac8b3503c393558739e917b1781",
+ "questions": [
+  {
+   "reviewNo": 300,
+   "questionId": "Q-CEEC108-L1-0038-S001-MAD01",
+   "sha256": "d90d9159e1f3c571422c67079cea1a25b68623b4c3fea74901015763a4dd0f61",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L1-0038-S001",
+    "CEEC108-L1-0091-S001",
+    "CEEC108-L1-0342-S001",
+    "CEEC108-L1-0877-S005"
+   ],
+   "pairs": [
+    {
+     "en": "anybody",
+     "zh": "任何人；有人"
+    },
+    {
+     "en": "bicycle",
+     "zh": "腳踏車"
+    },
+    {
+     "en": "gate",
+     "zh": "大門；登機門"
+    },
+    {
+     "en": "themselves",
+     "zh": "他們自己(反身代名詞)"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 301,
+   "questionId": "Q-CEEC108-L1-0867-S001-MAD01",
+   "sha256": "ac46317dbbb104975b9d7f602af587dd139c9a2cc1da969f1ed5476a475209eb",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L1-0867-S001",
+    "CEEC108-L1-0002-S001",
+    "CEEC108-L1-0352-S001",
+    "CEEC108-L1-0769-S001"
+   ],
+   "pairs": [
+    {
+     "en": "terrible",
+     "zh": "可怕的；糟糕的"
+    },
+    {
+     "en": "ability",
+     "zh": "能力；本領"
+    },
+    {
+     "en": "glove",
+     "zh": "手套"
+    },
+    {
+     "en": "shorts",
+     "zh": "短褲"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 302,
+   "questionId": "Q-CEEC108-L1-0953-S001-MAD01",
+   "sha256": "5ed2e5a332190dcecc3ace5d12afb0bf2550ca8099a6b6e70a6faf709c0948e8",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L1-0953-S001",
+    "CEEC108-L1-0623-S001",
+    "CEEC108-L1-0006-S001",
+    "CEEC108-L1-0664-S001"
+   ],
+   "pairs": [
+    {
+     "en": "we",
+     "zh": "我們(主格)"
+    },
+    {
+     "en": "pair",
+     "zh": "一雙；一對"
+    },
+    {
+     "en": "abroad",
+     "zh": "在國外；到國外"
+    },
+    {
+     "en": "pond",
+     "zh": "池塘"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 796,
+   "questionId": "Q-CEEC108-L3-0003-S001-MAD01",
+   "sha256": "9ce391b08d9bd380429617afa7a0ad0d2654d9610e7b6ffbf590cd9440c95059",
+   "sourceStatus": "authorized-existing",
+   "pairSenseIds": [
+    "CEEC108-L3-0003-S001",
+    "CEEC108-L3-0005-S002",
+    "CEEC108-L3-0185-S001",
+    "CEEC108-L3-0052-S001"
+   ],
+   "pairs": [
+    {
+     "en": "accurate",
+     "zh": "準確的；正確的"
+    },
+    {
+     "en": "achievement",
+     "zh": "成就；達成"
+    },
+    {
+     "en": "considerable",
+     "zh": "相當大的；相當多的；顯著的"
+    },
+    {
+     "en": "aware",
+     "zh": "察覺的；知道的；意識到的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 797,
+   "questionId": "Q-CEEC108-L3-0977-S001-MAD01",
+   "sha256": "acb25670b9f92a4345698c72939d34064a0c77745d06f0f377ade208fab4724f",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L3-0977-S001",
+    "CEEC108-L3-0659-S001",
+    "CEEC108-L3-0005-S001",
+    "CEEC108-L3-0057-S001"
+   ],
+   "pairs": [
+    {
+     "en": "waterfall",
+     "zh": "瀑布"
+    },
+    {
+     "en": "poster",
+     "zh": "海報"
+    },
+    {
+     "en": "achieve",
+     "zh": "達成；實現；取得"
+    },
+    {
+     "en": "bacteria",
+     "zh": "細菌(複數)"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 946,
+   "questionId": "Q-CEEC108-L4-0011-S001-MAD01",
+   "sha256": "c1d50cb5f767375f9be6b90569ecc4fc42c5789b66b23b648cf9b5bb9d2fc149",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L4-0011-S001",
+    "CEEC108-L4-0511-S001",
+    "CEEC108-L4-0934-S001",
+    "CEEC108-L4-0337-S001"
+   ],
+   "pairs": [
+    {
+     "en": "accomplish",
+     "zh": "完成；達成"
+    },
+    {
+     "en": "imaginative",
+     "zh": "富想像力的"
+    },
+    {
+     "en": "sympathy",
+     "zh": "同情；慰問"
+    },
+    {
+     "en": "elementary",
+     "zh": "初級的；基本的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 947,
+   "questionId": "Q-CEEC108-L4-0150-S001-MAD01",
+   "sha256": "e1f69cf8c664c916f41a95ca6a7328b6d95bb2a4eb2630cbae6ab0a23d1f052b",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L4-0150-S001",
+    "CEEC108-L4-0563-S001",
+    "CEEC108-L4-0020-S001",
+    "CEEC108-L4-0521-S001"
+   ],
+   "pairs": [
+    {
+     "en": "cliff",
+     "zh": "懸崖；峭壁"
+    },
+    {
+     "en": "invest",
+     "zh": "投資；投入"
+    },
+    {
+     "en": "adequate",
+     "zh": "足夠的；合乎需求的"
+    },
+    {
+     "en": "incident",
+     "zh": "事件"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 948,
+   "questionId": "Q-CEEC108-L4-0234-S001-MAD01",
+   "sha256": "1d21cf6ab9c63b3c06f4fb5b7cd3327b6065e2a6414776e1a769b8d79955e42f",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L4-0234-S001",
+    "CEEC108-L4-0335-S001",
+    "CEEC108-L4-0035-S001",
+    "CEEC108-L4-0547-S001"
+   ],
+   "pairs": [
+    {
+     "en": "creativity",
+     "zh": "創造力"
+    },
+    {
+     "en": "electronics",
+     "zh": "電子學；電子產品"
+    },
+    {
+     "en": "ambiguous",
+     "zh": "含糊不清的；有歧義的"
+    },
+    {
+     "en": "intend",
+     "zh": "打算；意圖"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 949,
+   "questionId": "Q-CEEC108-L4-0850-S001-MAD01",
+   "sha256": "2962fb68b3ec067bff5f1af4e48d8e810df853bb2bd3e823971f312b00d23f9d",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L4-0850-S001",
+    "CEEC108-L4-0011-S002",
+    "CEEC108-L4-0870-S001",
+    "CEEC108-L4-0454-S001"
+   ],
+   "pairs": [
+    {
+     "en": "retain",
+     "zh": "保留；保持"
+    },
+    {
+     "en": "accomplishment",
+     "zh": "成就；完成"
+    },
+    {
+     "en": "satellite",
+     "zh": "衛星"
+    },
+    {
+     "en": "graceful",
+     "zh": "優雅的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 950,
+   "questionId": "Q-CEEC108-L4-0851-S002-MAD01",
+   "sha256": "59d92dd138f5b765ae166d8789781bece35ebbda526dc179d217139393c16a33",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L4-0851-S002",
+    "CEEC108-L4-0387-S001",
+    "CEEC108-L4-0202-S002",
+    "CEEC108-L4-0559-S001"
+   ],
+   "pairs": [
+    {
+     "en": "retirement",
+     "zh": "退休"
+    },
+    {
+     "en": "fantasy",
+     "zh": "幻想；奇幻作品"
+    },
+    {
+     "en": "contentment",
+     "zh": "滿足；知足"
+    },
+    {
+     "en": "intuition",
+     "zh": "直覺"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 1117,
+   "questionId": "Q-CEEC108-L5-0037-S001-MAD01",
+   "sha256": "bd044d24ff9f6c9cc2bf0750e0c3906841784e98a9fcbc6202895fe01df97c16",
+   "sourceStatus": "authorized-existing",
+   "pairSenseIds": [
+    "CEEC108-L5-0037-S001",
+    "CEEC108-L5-0083-S001",
+    "CEEC108-L5-0244-S001",
+    "CEEC108-L5-0006-S001"
+   ],
+   "pairs": [
+    {
+     "en": "allocate",
+     "zh": "分配；撥給(資源、時間等)"
+    },
+    {
+     "en": "beneficial",
+     "zh": "有益的；有利的"
+    },
+    {
+     "en": "criterion",
+     "zh": "標準；準則(單數)"
+    },
+    {
+     "en": "abundant",
+     "zh": "豐富的；充裕的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 1118,
+   "questionId": "Q-CEEC108-L5-0990-S001-MAD01",
+   "sha256": "863828e344af928b8e1019553832af8f7b475394e28276ce576540877d207743",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L5-0990-S001",
+    "CEEC108-L5-0244-S002",
+    "CEEC108-L5-0381-S001",
+    "CEEC108-L5-0940-S001"
+   ],
+   "pairs": [
+    {
+     "en": "widespread",
+     "zh": "廣泛的；普遍的"
+    },
+    {
+     "en": "criteria",
+     "zh": "標準；準則(複數)"
+    },
+    {
+     "en": "federal",
+     "zh": "聯邦的"
+    },
+    {
+     "en": "undermine",
+     "zh": "逐漸削弱；破壞"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 1258,
+   "questionId": "Q-CEEC108-L6-0058-S001-MAD01",
+   "sha256": "462ad2ea83205199c3cbb709cbd2849db829b80f0047d7004de10a3c386c9f19",
+   "sourceStatus": "authorized-existing",
+   "pairSenseIds": [
+    "CEEC108-L6-0058-S001",
+    "CEEC108-L6-0034-S001",
+    "CEEC108-L6-0127-S001",
+    "CEEC108-L6-0084-S001"
+   ],
+   "pairs": [
+    {
+     "en": "aspire",
+     "zh": "渴望；立志"
+    },
+    {
+     "en": "allege",
+     "zh": "聲稱；指稱(未經證實)"
+    },
+    {
+     "en": "catastrophe",
+     "zh": "大災難；嚴重失敗"
+    },
+    {
+     "en": "bilateral",
+     "zh": "雙邊的；兩側的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 1259,
+   "questionId": "Q-CEEC108-L6-0065-S001-MAD01",
+   "sha256": "f6796a8100c62d6994764f2a2f7b43e32b14090ba718e26eee9f85fa424cb34b",
+   "sourceStatus": "authorized-existing",
+   "pairSenseIds": [
+    "CEEC108-L6-0065-S001",
+    "CEEC108-L6-0038-S001",
+    "CEEC108-L6-0025-S001",
+    "CEEC108-L6-0041-S001"
+   ],
+   "pairs": [
+    {
+     "en": "attain",
+     "zh": "達到；取得"
+    },
+    {
+     "en": "ambiguity",
+     "zh": "歧義；含糊不清"
+    },
+    {
+     "en": "aesthetic",
+     "zh": "美學的；審美的；講究美感的"
+    },
+    {
+     "en": "analogy",
+     "zh": "類比；相似關係"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  },
+  {
+   "reviewNo": 1260,
+   "questionId": "Q-CEEC108-L6-0448-S001-MAD01",
+   "sha256": "5597ef6fa1cdc71ad5213a35d3a5dba6523830ea173233b3637a905367e8dc81",
+   "sourceStatus": "pending-review",
+   "pairSenseIds": [
+    "CEEC108-L6-0448-S001",
+    "CEEC108-L6-0161-S001",
+    "CEEC108-L6-0012-S001",
+    "CEEC108-L6-0365-S001"
+   ],
+   "pairs": [
+    {
+     "en": "infer",
+     "zh": "推論"
+    },
+    {
+     "en": "colloquial",
+     "zh": "口語的；非正式的"
+    },
+    {
+     "en": "accountable",
+     "zh": "負有責任的；須交代的"
+    },
+    {
+     "en": "frantic",
+     "zh": "慌亂的；瘋狂的"
+    }
+   ],
+   "cases": [
+    {
+     "mapping": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 4,
+     "expectedScoreFraction": 1.0
+    },
+    {
+     "mapping": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "expectedCorrectPairs": 1,
+     "expectedScoreFraction": 0.25
+    },
+    {
+     "mapping": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "expectedCorrectPairs": 2,
+     "expectedScoreFraction": 0.5
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    },
+    {
+     "mapping": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "expectedCorrectPairs": 0,
+     "expectedScoreFraction": 0.0
+    }
+   ]
+  }
+ ]
+}

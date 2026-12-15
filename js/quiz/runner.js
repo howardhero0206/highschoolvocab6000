@@ -15,6 +15,7 @@ import { esc, icon, fmtNum, toast, modal } from '../ui.js';
 import { TYPE_BY_KEY } from './types.js';
 import { getQz, reducedMotion } from './qsettings.js';
 import { grade, isAnswered, scoreAttempt, resultsOf } from './scoring.js';
+import { leftOrderOf, selectWord, assignMatch } from './matching.js';
 import { stemHTML, optionsHTML, explainHTML } from './render.js';
 import { LETTERS, fmtClock, sourceBadge } from './qview.js';
 import { lexiconLookups } from './validate.js';
@@ -138,7 +139,7 @@ export function createRunner(root, draft, hooks) {
   }
   function matchWord(i) {
     if (!canEdit()) return;
-    matchSel = matchSel === i ? null : i;
+    matchSel = selectWord({ value: [], sel: matchSel }, i).sel;
     renderBody();
   }
   function matchMeaning(slot) {
@@ -147,14 +148,12 @@ export function createRunner(root, draft, hooks) {
     const pi = q.meaningOrder[slot];
     const a = A();
     if (!Array.isArray(a.value)) a.value = q.pairs.map(() => null);
-    let w = matchSel;
-    if (w === null) w = a.value.findIndex(v => v === null || v === undefined);
-    if (w < 0) { const cur = a.value.findIndex(v => v === pi); if (cur >= 0) { a.value[cur] = null; matchSel = cur; save(); renderBody(); } return; }
-    a.value = a.value.map(v => (v === pi ? null : v));
-    a.value[w] = pi;
-    a.at = Date.now();
-    const nextEmpty = a.value.findIndex(v => v === null || v === undefined);
-    matchSel = nextEmpty >= 0 ? nextEmpty : null;
+    // Phase 5.1b：作答值以 canonical 組序保存；左欄依 leftOrder 顯示 (js/quiz/matching.js)
+    const before = a.value.slice();
+    const st = assignMatch({ value: a.value, sel: matchSel }, pi, leftOrderOf(q));
+    a.value = st.value;
+    matchSel = st.sel;
+    if (st.value.some((v, k) => v !== before[k]) && st.value.some((v, k) => v !== null && v !== undefined && v !== before[k])) a.at = Date.now();
     save();
     renderBody();
   }
@@ -467,7 +466,7 @@ export function createRunner(root, draft, hooks) {
     const q = Q();
     const up = k.toUpperCase();
     if (q.type === 'matching') {
-      if (/^[1-4]$/.test(k)) { e.preventDefault(); matchWord(Number(k) - 1); return; }
+      if (/^[1-4]$/.test(k)) { e.preventDefault(); matchWord(leftOrderOf(q)[Number(k) - 1]); return; }
       if (/^[A-D]$/.test(up) && k.length === 1) { e.preventDefault(); matchMeaning(LETTERS.indexOf(up)); return; }
     } else if ((TYPE_BY_KEY[q.type] || {}).input === 'choice') {
       if (/^[1-4]$/.test(k)) { e.preventDefault(); choose(Number(k) - 1); return; }

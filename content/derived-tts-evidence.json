@@ -1,0 +1,7 @@
+{
+ "format": "vocab6000-lab/derived-tts-evidence",
+ "formatVersion": 1,
+ "description": "Derived 聽力題 (聽音辨義、聽音拼字) 的實機語音驗收紀錄 (Phase 5.1b)。每筆以「播放文字」為單位，相同裝置、locale、語音 (voice)、網站版本及播放文字的實聽結果可由多題共用；每題的提示、語境及計分仍須逐題核對。只有 Howard 確認 (howardConfirmed.by＝Howard Chang)、且 iOS、Android、桌機三類實機 (real=true，不可為 mock) 都判定 pass 的播放文字才算已驗收。tools/build_derived.mjs 只在常見同形異音字 (js/quiz/lang.js isKnownHeteronym) 已驗收時才產生聽力候選題；tools/authorize_rules.py 授權任何聽力題前都核對本檔。無法實際播放語音的環境 (例如 CI 的無頭瀏覽器) 只能產生 mock 紀錄，mock 紀錄永遠不算通過。紀錄格式見 docs/TTS-ACCEPTANCE.md。",
+ "requiredPlatforms": ["ios", "android", "desktop"],
+ "evidence": []
+}
