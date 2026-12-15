@@ -1,6 +1,6 @@
 # Derived 聽力題實機語音驗收 (Phase 5.1b)
 
-聽音辨義 (listening) 與聽音拼字 (listen-spell) 使用裝置內建語音 (Web Speech API `speechSynthesis`)，實際讀音依平台、瀏覽器、語音而不同。**沒有實機驗收紀錄的聽力題不得正式授權**；無法實際播放語音的環境 (CI 無頭瀏覽器、mock) 不能當作實機通過。
+聽音辨義 (listening) 與聽音拼字 (listen-spell) 使用裝置內建語音 (Web Speech API `speechSynthesis`)，實際讀音依平台、瀏覽器、語音而不同。**沒有實機驗收紀錄的聽力題不得正式授權**，除非 Howard 逐題明示豁免 (見「Howard 豁免 TTS 實機驗收」)；無法實際播放語音的環境 (CI 無頭瀏覽器、mock) 不能當作實機通過。
 
 ## 紀錄格式：`content/derived-tts-evidence.json`
 
@@ -49,3 +49,28 @@
 ## 常見同形異音字 (LS-HETERONYM)
 
 `js/quiz/lang.js KNOWN_HETERONYMS` (affect、record、present…) 在 `derived-tts-evidence.json` 驗收前不產生聽力候選題 (原 affect 兩題 D1 No. 507／508 因此維持不出題)。驗收通過後重新產生候選題，產生的新題目仍須逐題審查。
+
+## Howard 豁免 TTS 實機驗收 (v0.16.2 起)
+
+Howard 可以明示豁免實機驗收，直接授權指定題目。豁免**不是驗收通過**，紀錄一律標為「Howard 豁免 TTS 實機驗收」。
+
+```json
+"waivers": [
+ {
+  "waiverId": "TTS-WAIVER-5.1b-STAGE2-20261215",
+  "kind": "howard-waived-tts-device-acceptance",
+  "labelZh": "Howard 豁免 TTS 實機驗收",
+  "waivedBy": "Howard Chang",
+  "waivedAt": "2026-12-15T22:25:06+08:00",
+  "statementZh": "豁免驗收，正式授權 182 題聽力並部署 v0.16.2",
+  "acceptanceStatusAtWaiver": {"platforms": {"desktop": {…}, "ios": {…}, "android": {…}}, "threePlatformPassTexts": 0},
+  "questions": [{"questionId": "…", "sha256": "…", "spokenText": "…"}]
+ }
+]
+```
+
+- 只採計 kind 正確、waivedBy＝Howard Chang、有 waivedAt 及 statementZh 的豁免 (`tools/v6klib.py tts_waivers`)。
+- 每題以 questionId＋目前題目內容 SHA-256＋播放文字綁定；任何一項不同即失效 (授權工具拒絕並說明「豁免紀錄與目前題目不符」)，不得把豁免套用到新內容。
+- 豁免只用於授權閘門 (`tts_gate_problems`)：不加入 `evidence`、不算已驗收播放文字，`tools/build_derived.mjs` 的常見同形異音字候選題不受影響 (affect 等仍不出題)。
+- 豁免題目仍須 ChatGPT 逐題審查 pass 及 Howard 逐題核准，並寫入 `content/review/phase5*/HOWARD_*_AUTHORIZATION.json` (`ttsAcceptance: "waived-by-howard"`)。
+- 之後若完成實機驗收，可照上方流程匯入裝置紀錄及 Howard 確認；豁免紀錄保留不改寫。

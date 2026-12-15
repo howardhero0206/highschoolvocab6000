@@ -26,6 +26,7 @@ VERS = {r['ruleId']: r['version'] for r in RULES['rules']}
 CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
+STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
 
 
 def run(*cmd):
@@ -52,8 +53,8 @@ class RuleVersionTests(unittest.TestCase):
         for r in ('R-word-choice', 'R-spelling', 'R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
             self.assertEqual(VERS[r], '1.2.0', r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題
-        for qid in MATCH4 + STAGE1:
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
+        for qid in MATCH4 + STAGE1 + STAGE2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
         self.assertEqual(len(QS), 54531)   # 5.1b Final：54,572 → 54,531 (tests/phase5/test_phase51b_final.py)
 
@@ -195,7 +196,10 @@ class TtsGateTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-tts-'))
         (self.tmp / 'content').mkdir()
-        shutil.copy(ROOT / 'content' / 'derived-tts-evidence.json', self.tmp / 'content' / 'derived-tts-evidence.json')
+        # 機制測試在沒有 Howard 豁免的副本上進行 (v0.16.2 正式豁免另由 TtsWaiverTests 及 test_phase51b_final.py 測試)
+        d = L.load_json(ROOT / 'content' / 'derived-tts-evidence.json')
+        d.pop('waivers', None)
+        (self.tmp / 'content' / 'derived-tts-evidence.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
         self.li = next(v for v in QS.values() if v['questionType'] == 'listening')
         self.text = L.tts_spoken_text(CIX, self.li)
 
@@ -216,7 +220,7 @@ class TtsGateTests(unittest.TestCase):
 
     def test_repo_evidence_empty_and_gate_blocks(self):
         self.assertEqual(L.load_json(ROOT / 'content' / 'derived-tts-evidence.json')['evidence'], [])
-        self.assertEqual(len(self.gate()), 1)
+        self.assertEqual(len(self.gate()), 1)      # 沒有實機紀錄、也沒有豁免 → 拒絕
 
     def test_mock_never_counts(self):
         self.evidence([{'platform': p, 'real': True, 'mock': True, 'result': 'pass'} for p in L.TTS_REQUIRED_PLATFORMS])
@@ -266,6 +270,74 @@ class TtsGateTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [L.tts_evidence_ok(c) for c in cases])
         self.assertEqual([L.tts_evidence_ok(c) for c in cases], [True, False, False, False])
+
+
+class TtsWaiverTests(unittest.TestCase):
+    """v0.16.2：Howard 豁免 TTS 實機驗收 (derived-tts-evidence.json waivers)。豁免以 questionId＋內容雜湊＋播放文字綁定，
+    只供授權閘門使用；不是實機驗收通過，不加入已驗收播放文字，也不影響 build_derived.mjs 的同形異音字候選題。"""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-waiver-'))
+        (self.tmp / 'content').mkdir()
+        self.base = L.load_json(ROOT / 'content' / 'derived-tts-evidence.json')
+        self.w = self.base['waivers'][0]
+        self.li = QS[self.w['questions'][0]['questionId']]
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def gate_with(self, mutate=None, questions=None):
+        d = json.loads(json.dumps(self.base))
+        if mutate:
+            mutate(d)
+        (self.tmp / 'content' / 'derived-tts-evidence.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+        return L.tts_gate_problems(self.tmp / 'content', CIX, questions or {self.li['questionId']: self.li})
+
+    def test_repo_waiver_only_listed_questions(self):
+        waived = {x['questionId'] for x in self.w['questions']}
+        self.assertEqual(waived, set(STAGE2))
+        listen = {k: v for k, v in QS.items() if v['questionType'] in L.TTS_TYPES}
+        self.assertEqual(L.tts_gate_problems(ROOT / 'content', CIX, {k: listen[k] for k in STAGE2}), [])
+        others = {k: v for k, v in listen.items() if k not in waived}
+        self.assertTrue(others)
+        some = dict(list(others.items())[:50])
+        self.assertEqual(len(L.tts_gate_problems(ROOT / 'content', CIX, some)), len(some))     # 未豁免的聽力題仍拒絕
+        basis = L.tts_gate_basis(ROOT / 'content', CIX, {k: listen[k] for k in STAGE2})
+        self.assertEqual(set(basis.values()), {'howard-waived'})                                # 依據是豁免，不是實機驗收
+
+    def test_waiver_bound_to_hash_and_spoken_text(self):
+        self.assertEqual(self.gate_with(), [])
+        def bad_sha(d):
+            d['waivers'][0]['questions'][0]['sha256'] = '0' * 64
+        r = self.gate_with(bad_sha)
+        self.assertEqual(len(r), 1)
+        self.assertIn('豁免紀錄與目前題目不符', r[0][1])
+        def bad_text(d):
+            d['waivers'][0]['questions'][0]['spokenText'] = 'something-else'
+        self.assertEqual(len(self.gate_with(bad_text)), 1)
+        changed = json.loads(json.dumps(self.li))
+        changed['explanation'] = (changed.get('explanation') or '') + '。'
+        self.assertEqual(len(self.gate_with(questions={self.li['questionId']: changed})), 1)  # 內容一改，豁免失效
+
+    def test_waiver_requires_howard_kind_time_statement(self):
+        for k, v in (('waivedBy', 'ChatGPT'), ('kind', 'device-acceptance-pass'), ('waivedAt', ''), ('statementZh', '')):
+            def m(d, k=k, v=v):
+                d['waivers'][0][k] = v
+            self.assertEqual(len(self.gate_with(m)), 1, k)
+
+    def test_waiver_is_not_device_evidence(self):
+        self.assertEqual(self.base['evidence'], [])
+        self.assertEqual(L.tts_verified_texts(ROOT / 'content'), set())
+        self.assertEqual(self.w['kind'], 'howard-waived-tts-device-acceptance')
+        self.assertEqual(self.w['labelZh'], 'Howard 豁免 TTS 實機驗收')
+        self.assertEqual(self.w['acceptanceStatusAtWaiver']['threePlatformPassTexts'], 0)
+        js = ("import { loadTtsVerified } from './tools/build_derived.mjs';"
+              "console.log(JSON.stringify([...loadTtsVerified('content')]));")
+        r = run('node', '--input-type=module', '-e', js)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), [])                    # 同形異音字候選題不受豁免影響
+        self.assertFalse({'Q-CEEC108-L2-0035-S001-LSD01', 'Q-CEEC108-L2-0035-S002-LSD01'} & {x['questionId'] for x in self.w['questions']})
+        self.assertNotIn('affect', {x['spokenText'] for x in self.w['questions']})
 
 
 class BaselineAppendOnlyTests(unittest.TestCase):

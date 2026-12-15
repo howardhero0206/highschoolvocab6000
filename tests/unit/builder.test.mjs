@@ -36,22 +36,25 @@ test('可用題數依正式題庫索引動態計算', () => {
   const senses = t => Object.values(index.senses).filter(m => m & (1 << index.types.indexOf(t))).length;
   for (const t of ['cloze-choice', 'polysemy', 'rare-sense', 'preposition']) assert.equal(av.byType[t].questions, senses(t), t);
   assert.equal(av.byType.matching.questions, Object.keys(index.matching).length, '配對題依固定 4 組計算');
-  // v0.16.1：Howard 逐題授權的 Derived 題 (英翻中、中翻英、拼字、例句填空、詞性辨識) 依索引計算；聽力題實機語音驗收前未開放
-  for (const t of ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice']) {
+  // v0.16.1：Howard 逐題授權的 Derived 題 (英翻中、中翻英、拼字、例句填空、詞性辨識) 依索引計算
+  // v0.16.2：聽力題 (聽音辨義 28、聽音拼字 154；Howard 豁免 TTS 實機驗收後逐題授權) 也依索引計算
+  for (const t of ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice', 'listening', 'listen-spell']) {
     assert.ok(senses(t) > 0, t);
     assert.equal(av.byType[t].questions, senses(t), t);
   }
-  for (const t of ['listening', 'listen-spell']) {
-    assert.equal(av.byType[t].questions, 0, t);
-    assert.equal(av.byType[t].reason, 'not-open', t);
-  }
+  assert.equal(senses('listening'), 28);
+  assert.equal(senses('listen-spell'), 154);
+  // 沒有英文語音的裝置：聽力題不出題 (其他題型不受影響)
   const noSpeech = B.availability(allScope, { speech: false });
   assert.ok(QUIZ_TYPES.filter(t => t.speech).every(t => noSpeech.byType[t.key].questions === 0));
+  assert.ok(QUIZ_TYPES.filter(t => !t.speech).every(t => noSpeech.byType[t.key].questions === av.byType[t.key].questions));
 });
 
 test('題型選擇：自選只用已勾選且可出題的題型；混合用全部可出題的題型', () => {
   const av = B.availability(allScope, { speech: true });
-  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'listen-spell'] }, av), ['cloze-choice']);
+  // v0.16.2 起聽音拼字已開放；沒有英文語音的裝置仍只用可出題的題型
+  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'listen-spell'] }, av), ['cloze-choice', 'listen-spell']);
+  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'listen-spell'] }, B.availability(allScope, { speech: false })), ['cloze-choice']);
   assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'spelling'] }, av), ['cloze-choice', 'spelling']);
   // 混合：全部可出題的題型，但新題型 (Derived 程式組題，只開放自選) 不納入；配對題只用原 4 題
   const CUSTOM_ONLY = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice', 'listening', 'listen-spell'];

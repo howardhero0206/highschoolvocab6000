@@ -178,26 +178,35 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
   });
   const browser = await chromium.launch();
 
-  /* ---------- official：正式資料 (Authored 已核准題＋原 4 題授權配對＋v0.16.1 Howard 逐題授權 990 題；聽力題暫未開放) ---------- */
+  /* ---------- official：正式資料 (Authored 已核准題＋原 4 題授權配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題) ---------- */
   await withServer(8791, null, async base => {
     // v0.16.1：新題型 (英翻中、中翻英、拼字、例句填空、詞性辨識、新配對) 只在自選題型；混合只用原本的 6 種題型
-    const OPEN = ['cloze-choice', 'cloze-typing', 'gsat-mock', 'matching', 'meaning-choice', 'polysemy', 'pos-choice', 'preposition', 'rare-sense', 'spelling', 'word-choice'];
+    // v0.16.2：聽力題 (聽音辨義、聽音拼字；Howard 豁免 TTS 實機驗收後逐題授權) 也只在自選題型。無頭瀏覽器的語音不是實機發音驗證
+    const OPEN = ['cloze-choice', 'cloze-typing', 'gsat-mock', 'listen-spell', 'listening', 'matching', 'meaning-choice', 'polysemy', 'pos-choice', 'preposition', 'rare-sense', 'spelling', 'word-choice'];
     const MIXED_OK = ['cloze-choice', 'gsat-mock', 'matching', 'polysemy', 'preposition', 'rare-sense'];
     const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
     const p = await page(browser, { viewport: { width: 1280, height: 860 } });
     await boot(p, base);
     const chips = await typeChips(p, base);
     ok('[official] 13 種題型都顯示在測驗設定', Object.keys(chips).length === 13, Object.keys(chips).length);
-    ok('[official] 自選開放已核准的 5 種 Authored 題型、配對題及 v0.16.1 逐題授權的 5 種新題型', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
-    /* Phase 5.2 (P05) 測試調整：狀態改為「圖示＋文字標籤」，未開放標籤文字為「尚未開放」(data-avail="not-open")，原因文字不再重複「暫未開放：」字首；
-       仍同時驗證：只有 2 種聽力題型停用、狀態類別、標籤文字及審查原因 */
-    const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.dataset.avail + '|' + b.querySelector('.qz-avail').textContent])));
-    ok('[official] 未授權的 2 種聽力題型標示「尚未開放」', Object.keys(labels).sort().join() === 'listen-spell,listening' && Object.values(labels).every(t => t.startsWith('not-open|尚未開放') && t.includes('尚待教師審查')), JSON.stringify(labels));
-    await p.click('.qz-type[data-v="listen-spell"]', { force: true });
-    const picked = await p.evaluate(() => document.querySelector('.qz-type[data-v="listen-spell"]').getAttribute('aria-checked'));
-    ok('[official] 點選暫未開放題型不會被選取', picked === 'false', picked);
-    const bad = await runQuiz(p, base, { mode: 'custom', types: ['listen-spell', 'listening'], size: 10 });
-    ok('[official] 只選暫未開放題型時不能開始測驗', bad.error === 'start-disabled', JSON.stringify(bad.error || bad.att));
+    ok('[official] 自選開放已核准的 5 種 Authored 題型、配對題、v0.16.1 逐題授權的 5 種新題型及 v0.16.2 的 2 種聽力題型', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
+    const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.querySelector('.qz-avail').textContent])));
+    ok('[official] 沒有標示「暫未開放」的題型', Object.keys(labels).length === 0, JSON.stringify(labels));
+    /* 沒有英文語音的裝置 (移除 speechSynthesis)：聽力題型不能選取、不能開始，其他題型不受影響 */
+    const ns = await page(browser, { viewport: { width: 1280, height: 860 } });
+    await ns.addInitScript(() => { try { delete window.speechSynthesis; delete window.SpeechSynthesisUtterance; } catch (e) { /* noop */ } Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); });
+    await boot(ns, base);
+    const nsChips = await typeChips(ns, base);
+    const nsLabels = await ns.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.querySelector('.qz-avail').textContent])));
+    ok('[official-無語音] 聽力 2 種題型標示「這台裝置沒有英文語音」，其他題型照常開放', Object.keys(nsLabels).sort().join() === 'listen-spell,listening' && Object.values(nsLabels).every(t => t.includes('沒有英文語音'))
+      && Object.entries(nsChips).every(([k, v]) => v === (OPEN.includes(k) && !['listening', 'listen-spell'].includes(k))), JSON.stringify(nsLabels));
+    await ns.click('.qz-type[data-v="listen-spell"]', { force: true });
+    const picked = await ns.evaluate(() => document.querySelector('.qz-type[data-v="listen-spell"]').getAttribute('aria-checked'));
+    ok('[official-無語音] 點選不能使用的聽力題型不會被選取', picked === 'false', picked);
+    const bad = await runQuiz(ns, base, { mode: 'custom', types: ['listen-spell', 'listening'], size: 10 });
+    ok('[official-無語音] 只選聽力題型時不能開始測驗', bad.error === 'start-disabled', JSON.stringify(bad.error || bad.att));
+    ok('[official-無語音] 無頁面錯誤', !ns.errs.length, ns.errs.slice(0, 2).join(' | '));
+    await ns.context().close();
     const idx = await p.evaluate(async () => { const r = await fetch('/highschoolvocab6000/data/quiz/index.json'); return r.json(); });
     const per = {}; Object.entries(idx.counts).forEach(([k, n]) => { const t = k.split('/')[1]; per[t] = (per[t] || 0) + n; });
     const mfc = (await p.evaluate(async () => (await fetch('/highschoolvocab6000/data/manifest.json')).json())).counts;
@@ -213,7 +222,7 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     }
     const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 30 }, { wrongFirst: false });
     const mixTypes = [...new Set(mix.seen.map(x => x.type))];
-    ok('[official] 混合測驗只出原有題型 (v0.16.1 新題型不納入、配對只用原 4 題) 且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => MIXED_OK.includes(t))
+    ok('[official] 混合測驗只出原有題型 (v0.16.1 新題型及 v0.16.2 聽力題不納入、配對只用原 4 題) 且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => MIXED_OK.includes(t))
       && mix.seen.filter(x => x.type === 'matching').every(x => MATCH4.includes(x.qid)) && mix.att && mix.att.correct === mix.att.n, mixTypes.join(',') + ' ' + JSON.stringify(mix.att));
     // v0.9.0：第三輪 Authored 新題可依指定字義 (學習計畫) 出題、作答並記錄
     {
