@@ -57,6 +57,11 @@ Derived 題不存完整題目，只存「參照」，由 `js/quiz/derived-ref.js
 
 列尾可附 `{acc, av}` (接受答案、答案變體)。無法以參照表示的題目以 `{"full": 題目}` 原樣保存。
 
+Phase 5.1a (v0.16.0)：
+- 輸入題 (spelling、listen-spell、cloze-typing) 執行期題目帶 `answerVariants: [{text, accepted, variety?, reasonZh?}]`，評分時優先於全域英美拼法設定；Derived 輸入題另帶 `lemma` (詞形原形) 與 `group` (詞性群組 n／v／adj／adv…)，供詞形錯誤判定。
+- meaning-choice／listening 規則 1.2.0 的解析逐一說明誘答選項 (不依選項順序)；1.1.0 舊句型仍可重建 (已授權題與舊快照不受影響)。
+- `data/quiz/index.json` 新增 `typePolicy` (`{題型: {custom, mixed, plan}}`，來源 `content/quiz-type-policy.json`)。舊版網站忽略此欄位。
+
 ### 重建驗證 (建置時強制)
 
 `tools/build_data.py` 每次建置都執行 `tools/verify_runtime.mjs`：把每個執行期檔案解碼回完整題目，與優化前格式**逐題比對**，並核對內容雜湊及逐題授權雜湊 (例如 4 組配對題)。任何一題不一致即停止建置。未授權 Derived 候選題也做同樣的可重建檢查 (只檢查、不輸出到 data/)。

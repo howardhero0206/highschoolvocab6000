@@ -1,0 +1,100 @@
+{
+  "format": "vocab6000-lab/quiz-type-policy",
+  "formatVersion": 1,
+  "version": "5.1a-2",
+  "description": "題型開放策略 (Phase 5.1a G0-4)：每個題型分別設定在三種測驗情境是否可用。題型要「已有可出的題目」(Authored 已核准或 Derived 已授權) 才會實際出現；本檔只能限制，不能讓未核准或未授權的題目出題。tools/build_data.py 驗證後寫入 data/quiz/index.json typePolicy。",
+  "contexts": {
+    "custom": "自我測驗「自選題型」：學生自行勾選題型",
+    "mixed": "自動組合多種題型：混合題型測驗 (第 14 種)、個人錯題重測 (第 15 種)、個人弱點測驗 (第 16 種)",
+    "plan": "學習計畫的自我測驗任務及學習分析交接的測驗"
+  },
+  "types": {
+    "meaning-choice": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "word-choice": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "spelling": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "cloze-choice": {
+      "custom": true,
+      "mixed": true,
+      "plan": true
+    },
+    "cloze-typing": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "listening": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "listen-spell": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "pos-choice": {
+      "custom": true,
+      "mixed": false,
+      "plan": false
+    },
+    "polysemy": {
+      "custom": true,
+      "mixed": true,
+      "plan": true
+    },
+    "rare-sense": {
+      "custom": true,
+      "mixed": true,
+      "plan": true
+    },
+    "matching": {
+      "custom": true,
+      "mixed": false,
+      "plan": false,
+      "allContextsQuestionIds": [
+        "Q-CEEC108-L3-0003-S001-MAD01",
+        "Q-CEEC108-L5-0037-S001-MAD01",
+        "Q-CEEC108-L6-0058-S001-MAD01",
+        "Q-CEEC108-L6-0065-S001-MAD01"
+      ],
+      "noteZh": "G0-R05：Phase 4 已授權的 4 題配對題 (allContextsQuestionIds) 維持原本用法 (自選、混合、錯題重測、弱點測驗、學習計畫)；之後新增授權的 Derived 配對題只在自選題型出現，除非 Howard 另行核准 (增列 ID 或改變題型層級設定)。"
+    },
+    "preposition": {
+      "custom": true,
+      "mixed": true,
+      "plan": true
+    },
+    "gsat-mock": {
+      "custom": true,
+      "mixed": true,
+      "plan": true
+    }
+  },
+  "decisions": [
+    {
+      "id": "H-2",
+      "decisionZh": "新開放的 Derived 題型先只在自我測驗 (自選題型) 提供，不自動納入混合測驗及學習計畫；取得授權不改變原混合測驗題型比例。納入混合或計畫需 Howard 另行決定並修改本檔。",
+      "decidedBy": "Howard Chang",
+      "decidedAt": "2026-12-15"
+    },
+    {
+      "id": "G0-R05",
+      "decisionZh": "新增 Derived 配對題只在自選題型開放，不自動加入混合、錯題重測、弱點測驗或學習計畫；原已授權 4 題配對沿用既有用法。",
+      "decidedBy": "Howard Chang",
+      "decidedAt": "2026-12-15"
+    }
+  ],
+  "noteZh": "v0.15.6 已開放的題型 (克漏字、多義字、熟字僻義、介系詞、學測模擬、配對 4 題) 維持原本在混合測驗及學習計畫中的使用方式，不改變學生既有體驗。"
+}

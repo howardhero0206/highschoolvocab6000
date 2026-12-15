@@ -6,6 +6,7 @@
      node tools/build_derived.mjs                       由已核准教材產生 content/derived/L{n}/QB-L{n}-9xx.json (候選題)
      node tools/build_derived.mjs --check               只檢查 content/derived/ 是否與目前教材一致 (不一致結束碼 1)
      node tools/build_derived.mjs --report <資料夾>     另外輸出候選題審查資料 (derived-candidates.json / .csv、略過原因、候選誘答集合)
+     node tools/build_derived.mjs --skipped <檔案.json>  另外輸出略過紀錄 (暫不出題、H-1 熟字僻義、審查暫緩及其他略過原因；審查包工具使用)
      node tools/build_derived.mjs --content <教材資料夾> --out <輸出資料夾>   測試用 (暫存 fixture)
 
    原則：
@@ -22,6 +23,14 @@
    - 1.1.0 (Phase 2.1)：多義詞形 (同一拼字有 2 個以上已核准義群) 沒有語境時不能證明學生掌握「指定字義」：
      英翻中改用已核准例句作語境 (標示目標字)，聽音辨義及配對不使用多義詞形；詞性辨識排除名詞／形容詞的 -ing、-ed 詞形；
      content/derived-holds.json 列出的候選題 (審查暫緩) 不產生。
+   - 1.2.0 (Phase 5.1a，G0)：
+     G0-1 正式暫不出題字義 (content/review/assessment_holds_index.json) 不產生任何題型的候選題；配對題 4 組字義都不可是暫不出題字義；
+          英翻中、中翻英、聽音辨義的誘答池也排除暫不出題字義 (不出現在選項及解析中)。
+     G0-2 輸入題 (拼字、聽音拼字、例句填空) 的 answerVariants 逐一列出教材拼法變體及英美拼法對照表的變體，依首字母及字母數提示判定：
+          首字母、字母數都相同 → 接受 (同時列入 acceptedAnswers；Howard H-3：不得只因字母數拒絕字母數相同的合理變體)；不同 → 不接受並說明原因。
+     G0-7 熟字僻義 (rareSenseStatus=confirmed) 第一階段不產生中翻英、拼字、例句填空、聽音拼字、詞性辨識候選題 (Howard H-1；英翻中、聽音辨義、配對原本已排除)。
+     英翻中、聽音辨義解析改為逐一說明每個誘答選項的字義 (不再寫「依序」，選項在測驗中會重新排列)。
+     以上資格規則記錄在 content/quiz-rules.json eligibilityPolicy；排除的字義保留在教材及略過紀錄 (含原因)，不刪除任何教材或 Authored 題目。
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
@@ -30,13 +39,15 @@ import { createHash } from 'node:crypto';
 import { zhOverlap, glossSig, unionSig, sigOverlap, isCleanGloss, normEn, sameFamily, homophones, homophonesOf } from '../js/quiz/lang.js';
 import { classifyForm, inflect } from '../js/quiz/inflect.js';
 import { rngFor, shuffle, lengthOutlier } from '../js/quiz/generate.js';
+import { spellingVariants, variantVariety } from '../js/quiz/answer.js';
+import { openSync, writeSync, closeSync } from 'node:fs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]]) : a), []));
 const CONTENT = resolve(args.content || join(ROOT, 'content'));
 const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
-export const ENGINE_VERSION = '1.1.0';
+export const ENGINE_VERSION = '1.2.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
@@ -183,10 +194,12 @@ function poolBase(ix, info) {
   const k = `${info.level}|${info.group}`;
   let b = ix.poolCache.get(k);
   if (!b) {
-    b = { list: [], notAdj: 0, notAdjFirst: -1, grp: 0, grpFirst: -1 };
+    b = { list: [], notAdj: 0, notAdjFirst: -1, grp: 0, grpFirst: -1, held: 0, heldFirst: -1 };
     ix.infos.forEach((c, i) => {
       if (Math.abs(c.level - info.level) > 1) { b.notAdj++; if (b.notAdjFirst < 0) b.notAdjFirst = i; }
       else if (c.group !== info.group) { b.grp++; if (b.grpFirst < 0) b.grpFirst = i; }
+      // Phase 5.1a G0-1：正式暫不出題字義也不當作誘答 (不出現在選項與解析中)
+      else if (ix.heldSenses && ix.heldSenses.has(c.senseId)) { b.held++; if (b.heldFirst < 0) b.heldFirst = i; }
       else b.list.push(c);
     });
     ix.poolCache.set(k, b);
@@ -198,6 +211,7 @@ function orderedExcl(b, firsts, counts) {
   const keys = [];
   if (b.notAdj) keys.push([b.notAdjFirst, 'level-not-adjacent', b.notAdj]);
   if (b.grp) keys.push([b.grpFirst, 'pos-group-differs', b.grp]);
+  if (b.held) keys.push([b.heldFirst, 'assessment-hold', b.held]);
   for (const [r, i] of firsts) keys.push([i, r, counts[r]]);
   keys.sort((x, y) => x[0] - y[0]);
   return Object.fromEntries(keys.map(([, r, n]) => [r, n]));
@@ -268,6 +282,8 @@ function meaningPool(ix, info, listening) {
   }
   return { pool, excl: orderedExcl(b, st.firsts, st.counts) };
 }
+/* 英翻中／聽音辨義 1.2.0 解析的誘答說明 (與 js/quiz/derived-ref.js 相同句型) */
+export const otherOptionsZh = list => `其他選項：${list.map(c => `「${c.gloss}」是 ${c.target}(${c.pos})的字義`).join('；')}。`;
 const glossMutual = (a, b) => !zhOverlap(a.gloss, b.gloss) && a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) && a.gloss !== b.gloss;
 
 /* 同音：教材音標相同的其他已核准詞形，或常見同音字表 */
@@ -298,7 +314,7 @@ function base(ix, info, type, rules, fields) {
   q.options = fields.options || [];
   q.correctAnswer = fields.correctAnswer;
   if (fields.correctOptionKey) q.correctOptionKey = fields.correctOptionKey;
-  q.acceptedAnswers = [fields.correctAnswer];
+  q.acceptedAnswers = [fields.correctAnswer].concat(fields.acceptedExtra || []);
   if (fields.translation) q.translation = fields.translation;
   q.explanation = fields.explanation;
   if (pos) q.partOfSpeech = pos;
@@ -351,13 +367,15 @@ function genMeaning(ix, info, rules, listening) {
   const picked = pick(pool, 3, rnd, { len: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutual: glossMutual });
   if (!picked) return { skip: 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.gloss), picked.map(c => optOf(c, c.gloss)), rnd);
-  const others = picked.map(c => `${c.target}(${c.pos})`).join('、');
+  // 1.2.0：逐一說明每個誘答選項是哪個字的字義 (測驗時選項會重新排列，不寫「依序」)
+  const bySense = new Map(picked.map(c => [c.senseId, c]));
+  const others = otherOptionsZh(options.filter(o => o.senseId !== info.senseId).map(o => bySense.get(o.senseId)));
   const ctxFields = ctx ? { questionText: ctx.x.en, highlight: { text: ctx.surface, occurrence: 1 }, translation: ctx.x.zh, exampleId: ctx.x.exampleId } : { questionText: info.target };
   const q = base(ix, info, type, rules, {
     ...ctxFields, options, correctAnswer: info.gloss, correctOptionKey,
-    explanation: ctx ? `例句中的 ${ctx.surface} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
-      : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`
-      : `${info.target}(${info.pos})的意思是「${info.gloss}」。其他選項依序是 ${others} 的字義。`,
+    explanation: ctx ? `例句中的 ${ctx.surface} 是 ${info.target}(${info.pos})，在本句的意思是「${info.gloss}」。${others}`
+      : listening ? `播放的字是 ${info.target}(${info.pos})，意思是「${info.gloss}」。${others}`
+      : `${info.target}(${info.pos})的意思是「${info.gloss}」。${others}`,
     dedupeGroup: `DG-${info.senseId}-${listening ? 'LISTEN' : 'MEAN'}`,
     dependsOn: deps(ix, info, (ctx ? [[ctx.x.exampleId, 'stem']] : []).concat(picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']]))),
   });
@@ -401,6 +419,36 @@ function genWordChoice(ix, info, rules) {
   return { q, pool, excl, picked };
 }
 
+/* ------------------------------ 輸入題答案變體 (G0-2／H-3) ------------------------------ */
+const VARIETY_ZH = { US: '美式拼法', UK: '英式拼法', other: '拼法變體' };
+const lettersOf = w => String(w).replace(/[^A-Za-z]/g, '').length;
+/* answer：本題正解 (拼字題為詞形，填空題為例句中的實際詞形)；hint：題目提示 { firstLetter, letterCount }；
+   material：教材詞形的 spellingVariants (只在正解就是教材詞形時使用)。回傳 answerVariants (沒有變體時 undefined) */
+export function typedVariants(answer, hint, material = []) {
+  const w = normEn(answer);
+  const cap = /^[A-Z]/.test(answer);
+  const found = new Map();
+  for (const v of material || []) {
+    const t = normEn(v.text);
+    if (t && t !== w && !found.has(t)) found.set(t, { text: v.text, variety: ['US', 'UK'].includes(v.variety) ? v.variety : 'other' });
+  }
+  for (const t of spellingVariants(answer)) if (t !== w && !found.has(t)) found.set(t, { text: t, variety: variantVariety(t) || 'other' });
+  if (!found.size) return undefined;
+  return [...found.values()].map(({ text, variety }) => {
+    const shown = cap ? text[0].toUpperCase() + text.slice(1) : text;
+    const kind = VARIETY_ZH[variety];
+    const first = String(hint.firstLetter || '').toLowerCase(), n = lettersOf(shown);
+    let accepted = true, reasonZh = `${kind}，首字母及字母數與提示相同，接受`;
+    if (first && shown[0].toLowerCase() !== first) { accepted = false; reasonZh = `${kind}首字母為 ${shown[0]}，與首字母提示 ${hint.firstLetter} 不符`; }
+    else if (hint.letterCount && n !== hint.letterCount) { accepted = false; reasonZh = `${kind}有 ${n} 個字母，與字母數提示 ${hint.letterCount} 不符`; }
+    return { text: shown, variety, accepted, reasonZh };
+  });
+}
+function withVariants(fields, variants) {
+  if (!variants) return fields;
+  return { ...fields, answerVariants: variants, acceptedExtra: variants.filter(v => v.accepted).map(v => v.text) };
+}
+
 /* ------------------------------ 3. 英文拼字 ／ 6. 聽音拼字 ------------------------------ */
 function spellClash(ix, info) {
   const w = info.tnorm, first = w[0], n = w.replace(/[^a-z]/g, '').length;
@@ -432,17 +480,13 @@ function genSpelling(ix, info, rules, listening) {
     const h = homophoneWords(ix, info);
     if (h.length) hint.disambiguationZh = `本題要拼的是意思為「${info.gloss}」的字`;
   }
-  const answerVariants = info.variants.length ? info.variants.map(v => ({
-    text: v.text, variety: ['US', 'UK'].includes(v.variety) ? v.variety : 'other', accepted: false,
-    reasonZh: `字母數提示為 ${hint.letterCount}，只接受 ${w}`,
-  })) : undefined;
-  const q = base(ix, info, type, rules, {
-    questionText: `${info.pos} ${info.gloss}`, correctAnswer: w, hint, answerVariants,
+  const q = base(ix, info, type, rules, withVariants({
+    questionText: `${info.pos} ${info.gloss}`, correctAnswer: w, hint,
     explanation: listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。`
       : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。`,
     dedupeGroup: `DG-${info.senseId}-SPELL`,
     dependsOn: deps(ix, info),
-  });
+  }, typedVariants(w, hint, info.variants)));
   return { q };
 }
 
@@ -476,14 +520,14 @@ function genClozeTyping(ix, info, rules) {
     const alt = altAnswer(ix, info, surface, tag);
     if (alt) { last = 'other-plausible-answer'; continue; }
     const stem = x.en.slice(0, sp[0][0]) + '_____' + x.en.slice(sp[0][1]);
-    const q = base(ix, info, type, rules, {
+    const hint = { firstLetter: surface[0], letterCount: surface.replace(/[^A-Za-z]/g, '').length };
+    const q = base(ix, info, type, rules, withVariants({
       questionId: qid(info, type, nn), questionText: stem, correctAnswer: surface, translation: x.zh,
-      hint: { firstLetter: surface[0], letterCount: surface.replace(/[^A-Za-z]/g, '').length },
-      exampleId: x.exampleId,
+      hint, exampleId: x.exampleId,
       explanation: `空格答案是 ${surface}，即 ${info.target}(${info.pos})「${info.gloss}」在本句的詞形。`,
       dedupeGroup: `DG-${x.exampleId}`,
       dependsOn: deps(ix, info, [[x.exampleId, 'stem']]),
-    });
+    }, typedVariants(surface, hint, normEn(surface) === info.tnorm ? info.variants : [])));
     return { q };
   }
   return { skip: last };
@@ -554,11 +598,13 @@ function matchOk(ix, a, b) {
     && !sigOverlap(glossSig(a.gloss), b.knownSig) && !sigOverlap(glossSig(b.gloss), a.knownSig)
     && !a.nearWords.has(b.tnorm) && !b.nearWords.has(a.tnorm);
 }
-function genMatching(ix, level, rules) {
+function genMatching(ix, level, rules, gate = () => null) {
   const skips = [];
   const elig = [];
   ix.infos.filter(x => x.level === level).forEach(x => {
-    if (x.rare) skips.push([x, 'rare-sense-needs-context']);
+    const g = gate(x, 'matching');
+    if (g) skips.push([x, g.reason, g.note]);
+    else if (x.rare) skips.push([x, 'rare-sense-needs-context']);
     else if (!x.clean) skips.push([x, 'gloss-not-clean']);
     else if (!SINGLE.test(x.target)) skips.push([x, 'not-single-word']);
     else if (x.polyForm) skips.push([x, 'polysemous-form-no-context']);
@@ -592,11 +638,34 @@ function genMatching(ix, level, rules) {
   return { qs, skips: skips.filter(([x]) => !used.has(x.senseId)) };
 }
 
+/* ------------------------------ Phase 5.1a 資格閘門 (G0-1、G0-7) ------------------------------ */
+/* content/quiz-rules.json eligibilityPolicy：assessmentHold、rareSense 皆為 "exclude" (預設；缺少設定時從嚴) */
+export const RARE_EXCLUDED_TYPES = ['word-choice', 'spelling', 'cloze-typing', 'listen-spell', 'pos-choice'];
+export function loadEligibility(contentDir, rulesDoc) {
+  const pol = (rulesDoc && rulesDoc.eligibilityPolicy) || {};
+  const hp = join(contentDir, 'review', 'assessment_holds_index.json');
+  const held = new Map();
+  if (existsSync(hp)) for (const h of loadJSON(hp).senses || []) if ((h.status || 'held') === 'held') held.set(h.senseId, h);
+  const holdOn = (pol.assessmentHold || 'exclude') === 'exclude';
+  const rareOn = (pol.rareSense || 'exclude') === 'exclude';
+  const rareTypes = new Set(pol.rareSenseExcludedTypes || RARE_EXCLUDED_TYPES);
+  // 回傳 null＝可以出題；否則 { reason, note } (略過紀錄保留原因)
+  const gate = (info, type) => {
+    if (holdOn && held.has(info.senseId)) return { reason: 'assessment-hold', note: held.get(info.senseId).reasonZh || '' };
+    if (rareOn && info.rare && rareTypes.has(type)) return { reason: 'rare-sense-excluded-h1', note: '熟字僻義第一階段不開放 Derived 題 (Howard H-1)，由 Authored 熟字僻義題測驗' };
+    return null;
+  };
+  return { held, holdOn, rareOn, rareTypes, gate };
+}
+
 /* ------------------------------ 主程式 ------------------------------ */
 export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
   const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
   const ix = loadApproved(contentDir);
+  const elig = loadEligibility(contentDir, rulesDoc);
+  ix.heldSenses = elig.holdOn ? elig.held : null;     // G0-1：誘答池也排除暫不出題字義
+  ix.poolCache = new Map();
   // 審查暫緩 (content/derived-holds.json)：只能「少出題」，列出的候選題不產生；移除暫緩須 Howard 確認
   const holdsPath = join(contentDir, 'derived-holds.json');
   const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
@@ -613,7 +682,9 @@ export function generate(contentDir) {
       if (h.firstLetter && !v.text.toLowerCase().startsWith(h.firstLetter.toLowerCase())) throw new Error(`答案變體 ${v.text} 與 ${q.questionId} 首字母提示不符`);
       if (h.letterCount && v.text.replace(/[^A-Za-z]/g, '').length !== h.letterCount) throw new Error(`答案變體 ${v.text} 與 ${q.questionId} 字母數提示不符`);
       if (!q.acceptedAnswers.includes(v.text)) q.acceptedAnswers.push(v.text);
-      q.answerVariants = (q.answerVariants || []).concat({ text: v.text, variety: v.variety, accepted: true, reasonZh: v.reasonZh });
+      // Howard 逐題核定優先：同一變體已由規則列出時以 Howard 的決定取代
+      const list = (q.answerVariants || []).filter(x => normEn(x.text) !== normEn(v.text));
+      q.answerVariants = list.concat({ text: v.text, variety: v.variety, accepted: true, reasonZh: v.reasonZh });
     }
   };
   const byLevel = {};
@@ -635,6 +706,8 @@ export function generate(contentDir) {
         ['pos-choice', () => genPos(ix, info, rules)],
       ];
       for (const [t, fn] of runs) {
+        const g = elig.gate(info, t);
+        if (g) { skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: g.reason, note: g.note }); continue; }
         const r = fn();
         if (r.pool) poolStats.push({ level: n, type: t, senseId: info.senseId, target: info.target, eligible: r.pool.length, excluded: r.excl,
           ...(KEEP_POOLS ? { eligibleWords: r.pool.map(c => `${c.target}:${c.senseId.slice(8)}`) } : {}) });
@@ -651,7 +724,7 @@ export function generate(contentDir) {
         } else skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: r.skip, note: r.note || '' });
       }
     }
-    const m = genMatching(ix, n, rules);
+    const m = genMatching(ix, n, rules, elig.gate);
     m.qs = m.qs.filter(q => {
       if (!holds.has(q.questionId)) return true;
       skipped.push({ level: n, type: 'matching', senseId: q.senseId, target: q.pairs[0].en, gloss: q.pairs[0].zh, pos: '', reason: 'review-hold', note: holds.get(q.questionId).reasonZh || '' });
@@ -659,7 +732,7 @@ export function generate(contentDir) {
     });
     byLevel[n].matching = m.qs;
     m.qs.forEach(q => review.push(reviewRow(q, ix.infos.find(x => x.senseId === q.senseId), {}, {})));
-    m.skips.forEach(([x, reason]) => skipped.push({ level: n, type: 'matching', senseId: x.senseId, target: x.target, gloss: x.gloss, pos: x.pos, reason, note: '' }));
+    m.skips.forEach(([x, reason, note]) => skipped.push({ level: n, type: 'matching', senseId: x.senseId, target: x.target, gloss: x.gloss, pos: x.pos, reason, note: note || '' }));
   }
   // Phase 4：已逐題授權的題目 (content/derived-pinned.json，由 authorize_rules.py 產生) 沿用授權時的內容，
   // 不因新增教材使誘答池或配對分組改變而重新組題；條件：雜湊與授權紀錄相同，且 dependsOn 修訂號全部仍是目前已核准教材的版本。
@@ -670,6 +743,8 @@ export function generate(contentDir) {
   const pinnedIds = new Set();
   for (const q of pins) {
     if (authSha.get(q.questionId) !== pyHash(q) || holds.has(q.questionId) || rules[q.ruleId] !== q.ruleVersion) continue;
+    // G0-1：已授權題目若涉及正式暫不出題字義 (含配對 4 組)，不保留 (之後由 build_data 一併排除)
+    if (elig.holdOn && [q.senseId, ...(q.pairs || []).map(p => p.senseId)].some(sid => elig.held.has(sid))) continue;
     if (!(q.dependsOn || []).every(d => ix.revs.has(d.id) && ix.revs.get(d.id) === d.revision)) continue;
     const list = (byLevel[q.officialLevel] || {})[q.questionType];
     if (!list) continue;
@@ -704,7 +779,7 @@ export function generate(contentDir) {
       }
     }
   }
-  return { files, review, skipped, poolStats, ix, levels };
+  return { files, review, skipped, poolStats, ix, levels, elig };
 }
 
 /* 與 Python tools/v6klib.py question_hash 相同：json.dumps(q, ensure_ascii=False, sort_keys=True) 的 SHA-256 */
@@ -731,6 +806,28 @@ function csv(rows, cols) {
   return '﻿' + [cols.join(',')].concat(rows.map(r => cols.map(c => esc(r[c])).join(','))).join('\n') + '\n';
 }
 
+/* 大型 JSON 串流輸出：head 的欄位照常輸出，arrays 的每個陣列逐筆 JSON.stringify 後寫入 (不在記憶體組成整份字串) */
+export function writeJSONStream(path, head, arrays) {
+  const fd = openSync(path, 'w');
+  try {
+    const keys = Object.keys(head);
+    writeSync(fd, '{\n');
+    keys.forEach(k => writeSync(fd, ` ${JSON.stringify(k)}: ${JSON.stringify(head[k])},\n`));
+    const names = Object.keys(arrays);
+    names.forEach((name, ni) => {
+      writeSync(fd, ` ${JSON.stringify(name)}: [`);
+      const arr = arrays[name] || [];
+      let buf = '';
+      arr.forEach((item, i) => {
+        buf += (i ? ',\n  ' : '\n  ') + JSON.stringify(item);
+        if (buf.length > 1 << 20) { writeSync(fd, buf); buf = ''; }
+      });
+      writeSync(fd, buf + (arr.length ? '\n ' : '') + ']' + (ni < names.length - 1 ? ',' : '') + '\n');
+    });
+    writeSync(fd, '}\n');
+  } finally { closeSync(fd); }
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   keepPools(!!args.report);
@@ -752,12 +849,18 @@ if (isMain) {
     g.review.forEach(r => { byType[r.type] = (byType[r.type] || 0) + 1; });
     console.log(`已產生 Derived 候選題 ${g.review.length} 題 → ${relative(ROOT, OUT) || OUT}`, JSON.stringify(byType));
   }
+  if (args.skipped && args.skipped !== true) {
+    const sp = resolve(args.skipped); mkdirSync(dirname(sp), { recursive: true });
+    writeFileSync(sp, JSON.stringify({ format: 'vocab6000-lab/derived-skipped', engineVersion: ENGINE_VERSION, skipped: g.skipped }) + '\n');
+    console.log(`略過紀錄 ${g.skipped.length} 筆 → ${sp}`);
+  }
   if (args.report && args.report !== true) {
     const dir = resolve(args.report); mkdirSync(dir, { recursive: true });
     const cols = ['level', 'type', 'questionId', 'senseId', 'word', 'pos', 'meaningZh', 'rare', 'questionText', 'highlight', 'options', 'correctAnswer', 'hint', 'translation', 'pairs', 'eligibleDistractors', 'nextToken', 'ruleId', 'ruleVersion', 'decision', 'noteZh'];
     writeFileSync(join(dir, 'derived-candidates.csv'), csv(g.review, cols));
     writeFileSync(join(dir, 'derived-skipped.csv'), csv(g.skipped, ['level', 'type', 'senseId', 'target', 'pos', 'gloss', 'reason', 'note']));
-    writeFileSync(join(dir, 'derived-candidates.json'), JSON.stringify({ engineVersion: ENGINE_VERSION, candidates: g.review, skipped: g.skipped, distractorPools: g.poolStats }, null, 1));
+    // G0-6：完整規模的審查資料超過 JavaScript 字串上限 (RangeError: Invalid string length)，改為逐筆串流寫入 (仍是單一合法 JSON)
+    writeJSONStream(join(dir, 'derived-candidates.json'), { engineVersion: ENGINE_VERSION }, { candidates: g.review, skipped: g.skipped, distractorPools: g.poolStats });
     console.log(`審查資料 → ${dir}`);
   }
 }

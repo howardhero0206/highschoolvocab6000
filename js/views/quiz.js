@@ -16,12 +16,14 @@ import { defaultState, sanitizeState, filterAndSort } from '../search.js';
 import { esc, icon, fmtNum, fmtTime, toast, modal, createDrawer } from '../ui.js';
 import { QUIZ_TYPES, TYPE_BY_KEY, QUIZ_MODES, SIZES, PER_QUESTION_SECONDS, WHOLE_MINUTES, DIFFICULTIES } from '../quiz/types.js';
 import {
-  defaultConfig, sanitizeConfig, sizeOf, scopeSenses, availability, typesFor, capacity, estimateForConfig, buildQuiz,
+  defaultConfig, sanitizeConfig, sizeOf, scopeSenses, availability, typesFor, capacity, estimateForConfig, buildQuiz, resolveAutoTypes, contextOf, contextQuestions,
   cloneQuestions, reshuffle, UNAVAILABLE_REASON, PERSONAL, WORD_TYPES, MULTI_SENSE_MIN, HIGH_FREQ_YEARS, CUSTOM_SIZE_MAX, GENERATOR_VERSION,
 } from '../quiz/builder.js';
 import { getQz, setQz, onQz, RATES, PLAY_LIMITS, CARD_FONTS } from '../quiz/qsettings.js';
 import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
+import { availabilityOf } from '../quiz/availability.js';
+import { voidRevokedUnanswered, VOID_REASON_ZH } from '../quiz/draft-void.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -122,7 +124,7 @@ export function createQuizView(root) {
     };
   }
   let mockLoading = null;
-  function preview(c) {
+  function preview(c, typeContext = null) {
     const scope = scopeSenses(data, c, scopeCtx(c));
     // Phase 3.2：學測詞彙模擬題依範圍級別載入；載入完成後重新顯示設定 (同一級別不重複請求)
     const lvls = [...new Set(scope.map(x => x.s.ceecLevel))];
@@ -131,8 +133,8 @@ export function createQuizView(root) {
         .catch(e => { mockLoading = null; console.error(e); });
     }
     const avail = availability(scope, { speech: speechOK, difficulty: c.difficulty });
-    const types = typesFor(c, avail);
-    const cap = capacity(c, avail, scope);
+    const types = typesFor(c, avail, typeContext);
+    const cap = capacity(c, avail, scope, typeContext);
     const n = Math.min(sizeOf(c), cap);
     return { scope, avail, types, cap, n, est: estimateForConfig(c, types, n) };
   }
@@ -226,9 +228,10 @@ export function createQuizView(root) {
   }
   function typeCard(t, avail, multi) {
     const a = avail.byType[t.key];
-    const dis = !a || !a.questions;
+    const policyOff = !!(a && a.questions) && !bank.typeAllowed(t.key, 'custom');
+    const dis = !a || !a.questions || policyOff;
     const on = cfg.types.includes(t.key);
-    const reason = dis ? (UNAVAILABLE_REASON[a && a.reason] || UNAVAILABLE_REASON.none) : `${t.key === 'matching' ? `可出 ${fmtNum(a.questions)} 題(每題 4 組)` : `可出 ${fmtNum(a.questions)} 題`}`;
+    const reason = policyOff ? UNAVAILABLE_REASON['policy-custom'] : dis ? (UNAVAILABLE_REASON[a && a.reason] || UNAVAILABLE_REASON.none) : `${t.key === 'matching' ? `可出 ${fmtNum(a.questions)} 題(每題 4 組)` : `可出 ${fmtNum(a.questions)} 題`}`;
     return `<button type="button" class="fc-mode qz-type" role="${multi ? 'checkbox' : 'radio'}" data-cfg="types" data-v="${t.key}" aria-checked="${on && !dis}" ${dis ? 'aria-disabled="true"' : ''}>
       <span class="qz-type-no" aria-hidden="true">${t.no}</span><span class="fc-mode-text"><span class="t">${esc(t.label)}</span><span class="d">${esc(t.desc)}</span><span class="d qz-avail ${dis ? 'off' : ''}">${esc(reason)}</span></span></button>`;
   }
@@ -236,7 +239,11 @@ export function createQuizView(root) {
     screen = 'setup';
     const sc = staticCounts();
     const lib = baseFor('library'), my = baseFor('my');
-    const p = preview(cfg);
+    let p = preview(cfg);
+    /* Phase 5.1a (G0-3)：新使用者或重設後的題型依目前範圍實際可出題的題型決定；學生自選過的題型不覆寫 */
+    const resolved = resolveAutoTypes(cfg, p.avail);
+    if (resolved !== cfg) { cfg = sanitizeConfig(resolved); p = preview(cfg); }
+    const customOnly = cfg.mode !== 'custom' ? QUIZ_TYPES.filter(t => p.avail.byType[t.key] && p.avail.byType[t.key].questions > contextQuestions(p.avail, t.key, contextOf(cfg))).map(t => t.short) : [];
     const lists = qstore.getLists();
     const ps = personalSets();
     const mockTotal = bank.mockAll().length, mockOk = bank.mockPool('mixed').length;
@@ -258,7 +265,8 @@ export function createQuizView(root) {
             </div>
             ${cfg.mode === 'custom' ? `<div class="fc-field qz-types-field"><div class="fc-label">題型 <span class="fc-label-note">可多選；數字是目前範圍可出的題數</span></div>
               <div class="fc-modes qz-types" role="group" aria-label="題型">${QUIZ_TYPES.map(t => typeCard(t, p.avail, true)).join('')}</div></div>` : `<div class="fc-field"><div class="fc-label">本次會使用的題型</div>
-              <div class="chips">${p.types.length ? p.types.map(t => `<span class="badge">${esc(typeLabel(t))}</span>`).join('') : '<span class="muted">目前範圍沒有可用題型</span>'}</div></div>`}
+              <div class="chips">${p.types.length ? p.types.map(t => `<span class="badge">${esc(typeLabel(t))}</span>`).join('') : '<span class="muted">目前範圍沒有可用題型</span>'}</div>
+              ${customOnly.length ? `<p class="fc-hint qz-policy-hint">${icon('info', 'icon-sm')}${esc(customOnly.join('、'))}目前只在「自選題型」提供，不列入混合題型、錯題重測及弱點測驗。</p>` : ''}</div>`}
             ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援英文語音(Web Speech API)，聽音辨義與聽音拼字暫不開放，其他題型不受影響。</p>` : ''}
             <p class="fc-hint">${icon('info', 'icon-sm')}學測詞彙模擬題共 ${mockTotal} 題，已通過教師審查 ${mockOk} 題；熟字僻義題目前 ${pendingRare} 題待教師審查。未通過審查的題目不會出現在測驗中。</p>
           </section>
@@ -378,6 +386,7 @@ export function createQuizView(root) {
       if (i === -1) next[g].push(v);
       else if (g === 'types' && next.types.length === 1) { toast('至少要選一種題型'); return true; }
       else next[g].splice(i, 1);
+      if (g === 'types') next.typesAuto = false;   // 學生自選題型後不再自動調整
     } else if (['multiSense', 'multiPos', 'highFreq'].includes(g)) next[g] = !next[g];
     else next[g] = v;
     if (g === 'source' && v === 'list' && !next.listId && qstore.getLists().length) next.listId = qstore.getLists()[0].id;
@@ -397,7 +406,7 @@ export function createQuizView(root) {
       if (v !== 'ok') return;
       await qstore.clearDraft(); draft = null;
     }
-    const p = preview(c);
+    const p = preview(c, plan.typeContext);
     const types = p.types;
     if (!types.length || !p.n) { toast('目前範圍沒有可用題目'); return; }
     showLoading('正在準備題目…');
@@ -407,7 +416,7 @@ export function createQuizView(root) {
     if (destroyed) return;
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
     perfMark('v6k-quiz-loaded');
-    const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, onlyOrdered: plan.onlyOrdered });
+    const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });
     perfMark('v6k-quiz-built');
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
     // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
@@ -420,14 +429,41 @@ export function createQuizView(root) {
     draft = newDraft({ questions, config: c, style: c.style, timing, label, generator: GENERATOR_VERSION, seed, retakeOf });
     runDraft(draft);
   }
-  function runDraft(d) {
+  /* G0-R06：繼續未完成的測驗前，以最新題庫索引檢查；未作答且已停止使用的題目移除、不計分，並說明原因 */
+  async function resumeDraft(d) {
+    let info = null;
+    try { info = await voidRevokedUnanswered(d); } catch (e) { console.warn('[quiz] void check', e); }
+    if (destroyed) return;
+    if (!info || !info.changed) { runDraft(d); return; }
+    if (!d.questions.length) {
+      await qstore.clearDraft(); draft = null;
+      toast(`這份未完成測驗的題目都已停止使用 (${VOID_REASON_ZH})，而且還沒有作答，測驗已結束 (沒有成績需要保留)。`, { duration: 7000 });
+      setHash('#/quiz'); tab = 'start'; renderTab();
+      return;
+    }
+    qstore.saveDraft(d, { force: true });
+    draft = d;
+    const kept = info.answered ? `已作答的 ${fmtNum(info.answered)} 題照常保留並計分。` : '';
+    if (!info.unansweredLeft) {
+      await modal({ title: '剩餘題目都已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分。${kept}</p><p>剩餘題目都已作答，系統將直接交卷結束這份測驗。</p>`,
+        actions: [{ label: '交卷並查看結果', value: 'ok', kind: 'primary' }] });
+      if (destroyed) return;
+      runDraft(d, { autoSubmit: 'voided' });
+      return;
+    }
+    await modal({ title: '部分題目已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分 (題數、正確率都不計)。${kept}</p><p>其餘 ${fmtNum(info.unansweredLeft)} 題可以繼續作答。</p>`,
+      actions: [{ label: '繼續作答', value: 'ok', kind: 'primary' }] });
+    if (destroyed) return;
+    runDraft(d);
+  }
+  function runDraft(d, opts = {}) {
     if (sub && sub.destroy) sub.destroy();
     screen = 'run';
     clearTimeout(inputTimer);
     setHash(`#/quiz?run=${encodeURIComponent(d.attemptId)}`);
     window.scrollTo(0, 0);
     sub = createRunner(root, d, {
-      data,
+      data, autoSubmit: opts.autoSubmit || null,
       onExit: () => { sub.destroy(); sub = null; draft = qstore.peekDraft(); setHash('#/quiz'); tab = 'start'; renderTab(); },
       onSubmitted: id => { if (sub) { sub.destroy(); sub = null; } draft = null; location.hash = `#/quiz?result=${encodeURIComponent(id)}`; },
     });
@@ -557,16 +593,38 @@ export function createQuizView(root) {
   }
 
   /* ------------------------------ 重做與重新出題 ------------------------------ */
-  function retake(a) { begin(cloneQuestions(a.questions), a.config, { seed: a.seed, label: `重做：${a.label || ''}`, retakeOf: a.attemptId }); }
+  /* Phase 5.1a：撤銷授權的 Derived 題目保留紀錄，但不能重新作答 (只用目前仍可出題的題目) */
+  async function playable(a, idxs, what) {
+    let res;
+    try { res = await availabilityOf(idxs.map(i => a.questions[i])); }
+    catch (e) { console.error(e); toast('題庫載入失敗，請確認網路連線後再試一次。'); return null; }
+    if (destroyed) return null;
+    const keep = idxs.filter((_, k) => res.ok[k]);
+    const blocked = idxs.length - keep.length;
+    if (!blocked) return keep;
+    if (!keep.length) { toast(`${what}的題目都已停止使用 (撤銷授權或題目內容已更新)。作答紀錄會保留，但不能重新作答。`, { duration: 6500 }); return null; }
+    const go = await modal({
+      title: '部分題目已停止使用',
+      html: `<p>${what}有 ${fmtNum(blocked)} 題已停止使用 (撤銷授權或題目內容已更新)。作答紀錄會保留，但這些題目不能重新作答。</p><p>要只用其餘 ${fmtNum(keep.length)} 題開始嗎？</p>`,
+      actions: [{ label: '取消', value: null }, { label: `開始 ${fmtNum(keep.length)} 題`, kind: 'primary', value: 'ok' }],
+    });
+    return go === 'ok' && !destroyed ? keep : null;
+  }
+  async function retake(a) {
+    const keep = await playable(a, a.questions.map((q, i) => i), '這份測驗');
+    if (!keep) return;
+    const qs = keep.length === a.questions.length ? a.questions : keep.map(i => a.questions[i]);
+    begin(cloneQuestions(qs), a.config, { seed: a.seed, label: `重做：${a.label || ''}`, retakeOf: a.attemptId });
+  }
   function again(a) {
     cfg = sanitizeConfig(a.config); setQz('lastConfig', cfg);
     if (cfg.mode === 'retest') startFrom(cfg, retestPlan(cfg));
     else if (cfg.mode === 'weakness') startFrom(cfg, weaknessPlan(null));
     else startFrom(cfg, { label: a.label });
   }
-  function retestWrong(a) {
-    const idx = wrongQuestionIdx(a);
-    if (!idx.length) return;
+  async function retestWrong(a) {
+    const idx = await playable(a, wrongQuestionIdx(a), '這次測驗的錯題');
+    if (!idx || !idx.length) return;
     const qs = reshuffle(idx.map(i => a.questions[i]), Date.now());
     const c = sanitizeConfig({ ...a.config, mode: 'retest', size: 'custom', customSize: Math.min(CUSTOM_SIZE_MAX, qs.length) });
     begin(qs, c, { seed: String(Date.now()), label: `錯題重測：${fmtTime(a.submittedAt)} 的測驗`, retakeOf: a.attemptId });
@@ -585,7 +643,7 @@ export function createQuizView(root) {
     d.body.innerHTML = `
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">拼字判定</h3></div>
         ${sw('caseSensitive', '區分大小寫', '開啟後，大小寫不同會判為錯誤(例：英文專有名詞)。預設不區分。')}
-        ${sw('allowVariants', '接受英美拼法差異', '只接受經確認的英美拼法變體(例：color／colour、organize／organise)，不會因為拼法「相似」就判對。')}
+        ${sw('allowVariants', '接受英美拼法差異', '只接受經確認的英美拼法變體(例：color／colour、organize／organise)，不會因為拼法「相似」就判對。題目已逐題判定的拼法變體(依首字母及字母數提示)以題目為準，不受這個設定影響。')}
         <p class="fgroup-hint">一律去除前後空白、統一引號與連字號寫法、忽略句尾標點；連字號、空白或撇號位置錯誤會判為拼字錯誤；拼字正確但詞形不對(時態、單複數)會判為「不適當詞形」。設定只套用到之後開始的測驗。</p></div>
       <div class="fgroup"><div class="fgroup-head"><h3 class="fgroup-title">練習模式</h3></div>
         ${sw('instantSubmit', '點選選項後立即公布答案', '關閉時需按「確認答案」或 Enter 才會公布，可以先想清楚再確認。')}
@@ -686,7 +744,7 @@ export function createQuizView(root) {
     if (!b || b.disabled) return;
     const act = b.dataset.qa;
     if (act === 'start') startCurrent();
-    else if (act === 'resume') { const d = draft; if (d) { draft = d; runDraft(d); } }
+    else if (act === 'resume') { const d = draft; if (d) { draft = d; resumeDraft(d); } }
     else if (act === 'abandon') {
       modal({ title: '放棄這份測驗？', html: '<p>未交卷的作答內容會被刪除，不會留下成績或錯題紀錄。</p>', actions: [{ label: '取消', value: null }, { label: '放棄', kind: 'danger-solid', value: 'ok' }] })
         .then(async v => { if (v === 'ok') { await qstore.clearDraft(); draft = null; toast('已放棄未完成的測驗'); renderSetup(); } });
@@ -789,7 +847,8 @@ export function createQuizView(root) {
         /* Phase 7：學習分析的弱點測驗可指定題型(例如表現較弱的題型、多義字辨識)；未指定時維持混合題型 */
         const ty = Array.isArray(h.types) ? h.types.filter(t => TYPE_BY_KEY[t] && t !== 'gsat-mock') : [];
         const c = sanitizeConfig({ ...defaultConfig(), mode: ty.length ? 'custom' : 'mixed', ...(ty.length ? { types: ty } : {}), size: 'custom', customSize: size, style: 'practice' });
-        startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗' });
+        /* Phase 5.1a (H-2)：未指定題型時依「學習計畫」題型策略組題 (新題型不自動納入)；學生明確指定題型時視同自選 */
+        startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: ty.length ? 'custom' : 'plan' });
         return;
       }
       if (h && Array.isArray(h.senseIds) && h.senseIds.length) {
@@ -800,7 +859,7 @@ export function createQuizView(root) {
         return;
       }
     }
-    if (q.run && draft && draft.attemptId === q.run && !qstore.ownedElsewhere(draft)) { runDraft(draft); return; }
+    if (q.run && draft && draft.attemptId === q.run && !qstore.ownedElsewhere(draft)) { await resumeDraft(draft); return; }
     if (q.run) setHash('#/quiz');
     renderTab();
   })();

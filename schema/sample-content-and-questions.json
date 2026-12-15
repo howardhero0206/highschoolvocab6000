@@ -617,7 +617,7 @@
         "partOfSpeech": "n.",
         "exampleId": "CEEC108-L1-0002-S001-EX01",
         "ruleId": "R-cloze-typing",
-        "ruleVersion": "1.0.0",
+        "ruleVersion": "1.1.0",
         "hint": {
           "firstLetter": "a",
           "letterCount": 7
@@ -640,7 +640,7 @@
           }
         ],
         "meta": {
-          "noteZh": "示範 derived 題：由建置工具依已授權規則 R-cloze-typing 1.0.0 從已核准例句挖空產生；ChatGPT 不需編寫。"
+          "noteZh": "示範 derived 題：由建置工具依已授權規則 R-cloze-typing 1.1.0 從已核准例句挖空產生；ChatGPT 不需編寫。"
         }
       },
       {
@@ -739,7 +739,7 @@
           "noteZh": "同義群 bicycle/bike：acceptedAnswers 只列 bicycle，不由義群自動推導。"
         },
         "ruleId": "R-spelling",
-        "ruleVersion": "1.0.0",
+        "ruleVersion": "1.1.0",
         "hint": {
           "firstLetter": "b",
           "letterCount": 7,
@@ -793,7 +793,7 @@
         "acceptedAnswers": [
           "能力"
         ],
-        "explanation": "ability (n.) 的字義是「能力」。",
+        "explanation": "ability(n.)的意思是「能力」。其他選項：「協議」是 agreement(n.)的字義；「腳踏車」是 bicycle(n.)的字義；「同意」是 agree(v.)的字義。",
         "dedupeGroup": "DG-CEEC108-L1-0002-S001-MEAN",
         "source": "derived",
         "review": {
@@ -807,7 +807,7 @@
           "noteZh": "示範 derived 題：誘答只取同級別、已核准、不同義群且不與正解語意重疊的字義 (實際規則見 content-import-guide 第 5.3 節)；格式範例中 D 詞性不同，正式組題會優先取同詞性。"
         },
         "ruleId": "R-meaning-choice",
-        "ruleVersion": "1.1.0",
+        "ruleVersion": "1.2.0",
         "dependsOn": [
           {
             "id": "CEEC108-L1-0002-S001",

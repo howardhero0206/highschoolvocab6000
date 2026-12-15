@@ -7,7 +7,7 @@
     {
       "ruleId": "R-meaning-choice",
       "questionType": "meaning-choice",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "英翻中四選一：題幹為已核准詞形，正解為該字義的中文字義；誘答取同級別或相鄰級別、同詞性群組 (名詞/動詞/形容詞/副詞) 的其他已核准字義。多義詞形 (同一拼字有 2 個以上已核准義群) 一律附已核准例句作語境並標示目標字。",
       "checksZh": [
         "誘答不同詞條、不同拼字、不同同義群 (senseGroupId)、不同詞族",
@@ -17,47 +17,54 @@
         "熟字僻義 (rareSenseStatus=confirmed) 沒有語境，不出此題型，由熟字僻義題負責",
         "只出名詞、動詞、形容詞、副詞；不足 3 個誘答時不出題",
         "1.1.0：多義詞形沒有語境不能證明掌握指定字義，改用該字義第一個可用的已核准例句 (目標字恰好出現一次、有翻譯)；沒有可用例句不出題。單義詞形維持只顯示詞形",
-        "1.1.0：作答前不顯示例句翻譯 (避免洩漏答案)；作答後顯示"
+        "1.1.0：作答前不顯示例句翻譯 (避免洩漏答案)；作答後顯示",
+        "1.2.0 (Phase 5.1a)：解析逐一說明每個誘答選項是哪個字的字義 (「X」是 word(pos) 的字義)；測驗時選項位置會重新排列，因此不再寫「其他選項依序是…」",
+        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中"
       ]
     },
     {
       "ruleId": "R-word-choice",
       "questionType": "word-choice",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summaryZh": "中翻英四選一：題幹為詞性＋中文字義，正解為已核准詞形；誘答取同級別或相鄰級別、同詞性群組的其他已核准單字。",
       "checksZh": [
         "誘答不同詞條、不同拼字、不同同義群、不同詞族，且不是正解的同義字或易混淆字",
         "誘答英文字在教材中的任一已核准字義 (含其同義字中文) 與題幹中文重疊即排除 (避免第二個正解)",
-        "只用單字；不足 3 個誘答時不出題"
+        "只用單字；不足 3 個誘答時不出題",
+        "1.1.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項中"
       ]
     },
     {
       "ruleId": "R-spelling",
       "questionType": "spelling",
-      "version": "1.0.0",
-      "summaryZh": "英文拼字：題幹為詞性＋中文字義，一律提供首字母及字母數；acceptedAnswers 只列目標詞形，英美拼法變體列在 answerVariants 並以字母數判定不接受。",
+      "version": "1.1.0",
+      "summaryZh": "英文拼字：題幹為詞性＋中文字義，一律提供首字母及字母數；acceptedAnswers 列目標詞形及首字母、字母數都與提示相同的拼法變體；其他英美拼法變體列在 answerVariants 並說明不接受的原因。",
       "checksZh": [
         "教材中有其他已核准字義與正解同首字母、同字母數且字義相近 (字義項目相同或包含、或共用兩個連續實義字) 時不出題",
         "正解的同義字或同義群其他詞形同首字母、同字母數時不出題",
-        "只出 3 個字母以上、不含大寫的單字"
+        "只出 3 個字母以上、不含大寫的單字",
+        "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
       ]
     },
     {
       "ruleId": "R-cloze-typing",
       "questionType": "cloze-typing",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summaryZh": "英文例句填空：以已核准例句及其 target 挖空 (每個字義取第一個通過檢查的例句)，附中文翻譯、首字母及字母數；正解為例句中的實際詞形。",
       "checksZh": [
         "target 在例句中恰好出現一次且為單字",
         "例句其他位置不可出現正解的同詞族字 (洩漏答案)",
         "同義字或意思相近的已核准字義同首字母、且變化後字母數相同 (無法判斷時從嚴) 時不出題",
-        "題目 ID 的流水號等於所用例句的 EX 編號"
+        "題目 ID 的流水號等於所用例句的 EX 編號",
+        "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
       ]
     },
     {
       "ruleId": "R-listening",
       "questionType": "listening",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summaryZh": "聽音辨義：同英翻中規則，題幹改為播放已核准詞形的英文語音 (裝置語音合成)。",
       "checksZh": [
         "同英翻中全部檢查",
@@ -65,18 +72,22 @@
         "同一詞形有多種音標 (依詞性改變重音，如 abuse、attribute) 時語音合成無法確定讀音，不出題",
         "誘答英文字不可與正解同音",
         "1.1.0：多義詞形 (2 個以上已核准義群) 只聽發音無法判斷指定字義，不出題",
-        "語音合成實際讀音須在 iOS／Android 實機確認後才建議授權"
+        "語音合成實際讀音須在 iOS／Android 實機確認後才建議授權",
+        "1.2.0 (Phase 5.1a)：解析逐一說明每個誘答選項是哪個字的字義 (「X」是 word(pos) 的字義)；測驗時選項位置會重新排列，因此不再寫「其他選項依序是…」",
+        "1.2.0 (Phase 5.1a)：誘答池排除正式暫不出題字義 (assessment_holds_index.json)，暫不出題字義不出現在選項及解析中"
       ]
     },
     {
       "ruleId": "R-listen-spell",
       "questionType": "listen-spell",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summaryZh": "聽音拼字：播放已核准詞形的英文語音，附詞性＋中文字義、首字母及字母數；同英文拼字的唯一答案檢查。",
       "checksZh": [
         "同英文拼字全部檢查",
         "同音異義字必須附 hint.disambiguationZh (指明本題字義)",
-        "同一詞形有多種音標時不出題"
+        "同一詞形有多種音標時不出題",
+        "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
+        "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定"
       ]
     },
     {
@@ -156,6 +167,44 @@
     }
   ],
   "exclusions": [],
+  "eligibilityPolicy": {
+    "version": "5.1a-1",
+    "assessmentHold": "exclude",
+    "assessmentHoldSource": "content/review/assessment_holds_index.json",
+    "rareSense": "exclude",
+    "rareSenseExcludedTypes": [
+      "word-choice",
+      "spelling",
+      "cloze-typing",
+      "listen-spell",
+      "pos-choice"
+    ],
+    "decisions": [
+      {
+        "id": "H-1",
+        "decisionZh": "第一階段排除全部熟字僻義相關 Derived 候選題，後續另案審查；不刪除教材或既有 Authored 熟字僻義題目。",
+        "decidedBy": "Howard Chang",
+        "decidedAt": "2026-12-15"
+      },
+      {
+        "id": "G0-1",
+        "decisionZh": "正式暫不出題字義 (Assessment Hold) 不產生任何題型的候選題；配對題 4 組字義都必須不是暫不出題字義；授權工具、建置工具及驗證工具同樣阻擋。",
+        "decidedBy": "Howard Chang",
+        "decidedAt": "2026-12-15"
+      }
+    ],
+    "noteZh": "Phase 5.1a 資格閘門：tools/build_derived.mjs 依此產生候選題 (排除的字義記錄在略過原因 assessment-hold／rare-sense-excluded-h1)；tools/authorize_rules.py 拒絕授權、tools/build_data.py 不輸出、tools/v6klib.py 驗證報錯。英翻中、聽音辨義、配對原本就不出熟字僻義 (rare-sense-needs-context)。"
+  },
+  "authorizationPolicy": {
+    "version": "5.1a-1",
+    "requireReviewRecord": true,
+    "reviewRecordFormat": "vocab6000-lab/derived-review-decisions",
+    "perQuestionOnlyBatches": [
+      "D1"
+    ],
+    "statusesZh": "三種狀態分開：schemaValidated (程式驗證通過，不代表核准)、aiReview (ChatGPT 逐題審查結果)、howardDecision (Howard 正式核准)。只有三者皆通過、且審查時的內容雜湊等於目前候選題雜湊的題目才可授權。",
+    "noteZh": "Phase 5.1a G0-5：tools/authorize_rules.py 的 --questions 及 --levels／--rules 都必須附 --review-record (tools/derived_review_pack.py backfill 產生)。D1 試行批次只能逐題授權，不可整級授權；D2～D5 的整級授權需紀錄中 Howard 核准該 (級別、規則) 單位。撤銷 (--revoke) 及退回 (--exclude) 不需要審查紀錄。"
+  },
   "authorizationFormat": {
     "authorized": "{ level: 1～6, ruleId, version, authorizedBy: \"Howard Chang\", authorizedAt: ISO 8601, noteZh? }",
     "exclusions": "{ questionId, reasonZh, decidedBy: \"Howard Chang\", decidedAt: ISO 8601 }"

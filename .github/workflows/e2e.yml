@@ -1,0 +1,99 @@
+# Phase 5.1a (H-4)：獨立的端對端與 Phase 5 回歸工作流程，不加長 Pages 建置工作 (pages.yml 35 分鐘上限)。
+# - pull_request (目標 main)、push 到 main、手動執行都會跑；只讀取 repo，不部署、不寫入任何資料。
+# - main 的 Ruleset (Howard 2026-12-15 設定) 把 build (Pages 工作流程)、phase5、e2e 三項設為 Required status checks，
+#   合併前必須通過 (H-4)；工作名稱 (name) 不可更改，否則 Ruleset 會一直等不到檢查結果。
+# - GSAT Vocabulary Lab 只以 actions/checkout 唯讀取得，供兩站隔離測試使用；不修改、不推送。
+name: E2E
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  phase5:
+    name: phase5
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0          # 基準保存檢查需要 v0.15.6 (9a5e142) 與結案紀錄 (5ce2398)
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Phase 5 基準保存檢查 (對 v0.15.6／9a5e142)
+        run: python3 tools/phase5_baseline_check.py --out phase5-baseline-preservation.json
+      - name: JS 單元測試
+        run: node --test tests/unit/*.test.mjs
+      - name: Phase 5.1a 測試 (資格閘門、答案變體、解析、題型策略、抽樣審查包與授權流程)
+        run: python3 -m unittest discover -s tests/phase5 -p 'test_*.py' -v
+      - name: 批次匯入操作測試 (獨立 test fixture，只在暫存沙箱)
+        run: python3 tests/batch/test_import_batch.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-baseline-preservation
+          path: phase5-baseline-preservation.json
+          if-no-files-found: ignore
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0          # phase5-1a.mjs 需要 v0.15.6 網站 (回復／再升級測試)
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 取得 GSAT Vocabulary Lab (唯讀，隔離測試用)
+        id: gsat
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          repository: howardhero0206/gsatvocabulary
+          path: _gsat
+          persist-credentials: false
+      - name: 準備模擬資料 (只在暫存資料夾)
+        run: |
+          python3 tests/fixtures/make_mock_content.py partial /tmp/v6k-mock-partial
+          python3 tools/build_data.py --content /tmp/v6k-mock-partial --out /tmp/v6k-mock-partial/data --quiet
+          python3 tests/fixtures/make_mock_content.py large /tmp/v6k-mock-large
+          python3 tools/build_data.py --content /tmp/v6k-mock-large --out /tmp/v6k-mock-large/data --quiet
+      - name: Phase 5.1a E2E (預設題型、題型策略、答案變體、撤銷授權、v0.15.6 回復／再升級)
+        run: node tests/e2e/phase5-1a.mjs --out e2e-phase5-1a.json
+      - name: 既有回歸：題型作答 (phase2-quiz)
+        run: node tests/e2e/phase2-quiz.mjs
+      - name: 既有回歸：Phase 3 規模與匯入 (phase3)
+        run: node tests/e2e/phase3.mjs
+      - name: 既有回歸：情境、響應式、手機摘要 (scenarios)
+        run: node tests/e2e/scenarios.mjs
+      - name: 既有回歸：停用字義與學習紀錄 (retired-sense)
+        run: node tests/e2e/retired-sense.mjs
+      - name: 兩站隔離 (isolation)
+        if: steps.gsat.outcome == 'success'
+        run: node tests/e2e/isolation.mjs --gsat "$GITHUB_WORKSPACE/_gsat/lab"
+      - name: 隔離測試未執行
+        if: steps.gsat.outcome != 'success'
+        run: echo "::warning::無法唯讀取得 gsatvocabulary，略過兩站隔離 E2E (靜態隔離檢查仍在 Pages 工作流程執行)。"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: e2e-*.json
+          if-no-files-found: ignore

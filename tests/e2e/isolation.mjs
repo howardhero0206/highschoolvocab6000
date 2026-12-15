@@ -11,14 +11,16 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');   // 使用環境已安裝的 Playwright (CommonJS 解析，支援 NODE_PATH)
 import { spawn, execFileSync } from 'node:child_process';
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(args.port || 8770);
-const GSAT = resolve(args.gsat || '/tmp/gsat-src/lab');
+/* GSAT 參考網站唯讀：先解析符號連結，複製時取實體檔案，之後只改暫存副本 (避免符號連結讓「新版 b」寫回參考資料夾) */
+const GSAT_ARG = resolve(args.gsat || '/tmp/gsat-src/lab');
+const GSAT = existsSync(GSAT_ARG) ? realpathSync(GSAT_ARG) : GSAT_ARG;
 const MOCK = resolve(args.mock || '/tmp/v6k-mock-partial/data');
 const TMP = '/tmp/v6k-iso';
 const ORIGIN = `http://localhost:${PORT}`;
@@ -42,7 +44,8 @@ function prepare() {
     execFileSync('node', [join(d, 'tools', 'build_offline.mjs')], { stdio: 'pipe' });
   }
   for (const v of ['a', 'b']) {
-    const d = join(TMP, 'gsat-' + v, 'lab'); cpSync(join(GSAT, '..'), join(TMP, 'gsat-' + v), { recursive: true, filter: s => !s.includes('/.git') });
+    const d = join(TMP, 'gsat-' + v, 'lab'); cpSync(join(GSAT, '..'), join(TMP, 'gsat-' + v), { recursive: true, dereference: true, filter: s => !s.includes('/.git') });
+    if (realpathSync(d).startsWith(realpathSync(join(GSAT, '..')) + '/')) throw new Error('GSAT 暫存副本指向參考資料夾，停止測試 (不得修改 GSAT)');
     if (v === 'b') {
       writeFileSync(join(d, 'css', 'app.css'), readFileSync(join(d, 'css', 'app.css'), 'utf8') + '\n/* e2e update b */\n');
       execFileSync('node', [join(d, 'tools', 'build_offline.mjs')], { stdio: 'pipe' });

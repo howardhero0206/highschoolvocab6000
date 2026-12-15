@@ -17,7 +17,7 @@ GSAT Vocabulary Lab 在建置時自動由字庫產生 12 種練習題。Vocabula
 - 各題型的檢查項目寫在 `content/quiz-rules.json` 的 `checksZh`；重點：
   - 英翻中、中翻英、聽音辨義的誘答只取同級別或相鄰級別、同詞性群組的已核准字義，排除同詞條、同拼字、同義群、同詞族、同義字、易混淆字及中文字義重疊者。
   - 熟字僻義沒有語境，不出英翻中、聽音辨義及配對題 (由 authored 熟字僻義題負責)。
-  - 拼字、聽音拼字、例句填空一律提供首字母及字母數；有其他合理答案 (同首字母、同字母數、意思相近) 時不出題；英美拼法變體列在 `answerVariants` 並標示不接受。
+  - 拼字、聽音拼字、例句填空一律提供首字母及字母數；有其他合理答案 (同首字母、同字母數、意思相近) 時不出題；英美拼法變體列在 `answerVariants` (Phase 5.1a 起依首字母及字母數提示判定接受與否，見下方)。
   - 聽音題排除同音字 (教材音標或常見同音字表) 及依詞性改變讀音的詞形 (語音合成無法確定讀音)；聽音拼字遇同音字附 `hint.disambiguationZh`。
   - 詞性辨識排除官方詞性例外、名詞／形容詞同形、動名詞／分詞等無法由例句唯一判定的情況。
   - 配對題每級固定 4 組一題，每個字義最多一組，4 組中文彼此不重疊。
@@ -43,3 +43,67 @@ GSAT Vocabulary Lab 在建置時自動由字庫產生 12 種練習題。Vocabula
 - 這樣已授權題目不會因重新組題而失效。
 - 與固定配對題共用字義的其他配對候選題不產生，維持「每個字義最多一組配對」。
 - 教材修訂或規則改版時，固定版本自動失效，需要重新審查及授權。
+
+## Phase 5.1a (v0.16.0)：Derived 開放前的品質關卡 (G0)
+
+本階段只建立程式前置條件，**沒有新增任何 Derived 授權**；學生端仍是 10,994 題 (Authored 10,990＋配對 4)。
+
+| 項目 | 規則 | 位置 |
+|---|---|---|
+| G0-1 暫不出題字義 | `content/review/assessment_holds_index.json` 的字義不產生任何題型的候選題；配對題 4 組字義全部檢查。已授權題目若日後字義列入暫不出題，建置一律不輸出 (manifest `derivedBlockedByPolicy`)，授權工具拒絕授權。 | `quiz-rules.json eligibilityPolicy`、`build_derived.mjs loadEligibility`、`v6klib.derived_policy_blocker`、`validate_questions` (`assessment-hold-derived`) |
+| G0-7 熟字僻義 (H-1) | 第一階段熟字僻義不產生中翻英、拼字、例句填空、聽音拼字、詞性辨識 Derived 題 (英翻中、聽音辨義、配對原本已排除)；教材及 Authored 熟字僻義題不變，略過原因 `rare-sense-excluded-h1`。 | 同上 |
+| G0-2 輸入題答案變體 (H-3) | 拼字、聽音拼字、例句填空的 `answerVariants` 逐一列出教材拼法變體及英美拼法對照表變體：首字母與字母數都符合提示 → 接受 (同時列入 `acceptedAnswers`)；不符合 → 不接受並寫明原因。評分時題目規格優先於全域「接受英美拼法」設定；沒有逐題規格的題目維持全域設定。Derived 輸入題在執行期帶 `lemma`／`group`，詞形錯誤判定生效。 | 規則 R-spelling／R-listen-spell／R-cloze-typing 1.1.0、`js/quiz/answer.js checkTyped({variants})` |
+| 解析與選項順序 | 英翻中、聽音辨義解析改為逐一說明每個誘答選項的字義 (「其他選項：「…」是 X(pos)的字義；…」)，不再寫「依序」(測驗時選項會重新排列)。 | 規則 R-meaning-choice／R-listening 1.2.0 |
+| G0-3 新使用者預設題型 | 測驗設定 `typesAuto=true` (新使用者、重設) 時，若目前題型在範圍內沒有題目，依 `DEFAULT_TYPE_ORDER` 選第一個可出題且可自選的題型；學生自己選過的題型 (含 v0.15.6 已儲存設定) 不覆寫。 | `js/quiz/builder.js resolveAutoTypes` |
+| G0-4 題型開放策略 (H-2) | `content/quiz-type-policy.json` 分別設定每個題型在「自選題型 (custom)」「混合／錯題重測／弱點 (mixed)」「學習計畫 (plan)」是否使用；新 Derived 題型預設只在自選題型。學習計畫交接未指定題型 → plan；學生明確指定題型 → custom。建置寫入 `data/quiz/index.json typePolicy`。 | `js/quiz/types.js DEFAULT_TYPE_POLICY`、`bank.typeAllowed` |
+| G0-5 審查包 | `tools/derived_review_pack.py`：plan／export／backfill／approve／verify (見工具說明)。D1＝Pilot 相關全部候選題 (只能逐題授權)，D2～D5 依「批次＋級別＋題型」分層固定種子抽樣，風險旗標比例不低於母體。 | `authorizationPolicy` (授權必須附 `--review-record`) |
+| G0-6 `--report` | 完整規模審查資料逐筆串流寫入 (不再 RangeError)；另有 `--skipped <檔案>` 只輸出略過紀錄。 | `build_derived.mjs writeJSONStream` |
+
+### Derived 授權流程 (Phase 5 起)
+
+```
+node tools/build_derived.mjs --skipped /tmp/skipped.json
+python3 tools/derived_review_pack.py export --batch D1 --out <審查包> --skipped /tmp/skipped.json      # 交 ChatGPT
+python3 tools/derived_review_pack.py backfill --pack <審查包> --review <回填.csv> --out <紀錄.json>   # 程式驗證＋ChatGPT 判定
+python3 tools/derived_review_pack.py approve --record <紀錄.json> --by "Howard Chang" --questions …   # 只有 Howard 決定後
+python3 tools/authorize_rules.py --by "Howard Chang" --review-record <紀錄.json> --questions …       # 授權工具再核對雜湊及三種狀態
+```
+
+- 三種狀態分開：`schemaValidated` (程式驗證)、`aiReview` (ChatGPT 判定 pass／rule-fix／hold／reject 及缺陷等級)、`howardDecision` (Howard 核准)。
+- 紀錄含 `recordSha256`，手動修改會被拒絕；題目在審查後內容改變 (教材修訂、重新組題、規則改版) → 雜湊不同 → 舊審查失效。
+- D1 只能逐題授權；D2～D5 的「級別×規則」整級授權需 Howard 在紀錄中核准該單位，且該單位樣本嚴重 0、中度 ≤ 2%。
+
+#### 整級授權的範圍與母體鎖定 (Phase 5.1a 補修 2：G0-R01、G0-R02)
+
+- **D1 不會經整級授權上線**：D2～D5 審查包的母體定義排除全部 Pilot 相關候選題，授權工具在寫入前再排除一次；Pilot 相關題目只能以 D1 審查紀錄逐題授權 (用其他批次紀錄逐題授權 Pilot 相關題目會被拒絕)。建置工具另有防線：整級授權項目 (`levelGrant`) 中若出現 Pilot 相關題目，建置停止。
+- **既有授權不會被整級授權撤銷**：整級授權另立一筆授權項目 (記錄批次、種子、紀錄雜湊、母體雜湊及統計)，既有同版本的逐題或整級授權項目完全不動；逐題授權也只新增項目、不改寫既有項目。只有規則改版後已失效的舊版本項目會移除 (並列出)。撤銷一律用 `--revoke`。
+- **母體鎖定**：D2～D5 審查包 manifest 的 `populationLock` 記錄每個 (級別、規則、版本) 單位的完整母體 (題目 ID→內容雜湊)、種子、依種子算出的必審樣本及風險旗標；回填時複製到紀錄單位。整級授權前重新核對，任一項不符即整批拒絕、不寫入任何授權：
+  - 紀錄是 `--allow-partial` 的部分回填 (只保存階段性進度；所有單位 `levelEligible=false`，也不能核准整級單位)；
+  - Howard 未核准該單位；紀錄沒有母體鎖定 (舊版工具產生)；
+  - 母體 ID 或內容雜湊改變、候選題消失、出現新的候選題、題目變成 Pilot 相關、風險旗標改變；
+  - 依種子重新計算的必審樣本與紀錄不同、樣本未全部審查、樣本雜湊失效；
+  - 嚴重缺陷 > 0、中度缺陷 > 2%、判定通過但程式驗證失敗、或有「需修正組題規則」(rule-fix) 等未處理阻擋事項。
+- 授權範圍＝鎖定母體中「樣本判定通過或未抽中、未退回、未受資格閘門阻擋 (暫不出題、H-1)、非 Pilot 相關、尚未授權」的題目，逐題記錄內容雜湊。
+- `requireReviewRecord=false` 只供暫存測試 fixture (沿用舊式整級快照)，正式 `content/` 不可關閉 (授權工具拒絕)。
+
+### 撤銷授權或內容更新後的學生紀錄 (Phase 5.1a 補修、補修 2)
+
+- 撤銷授權 (從 `quiz-rules.json` 移除逐題或整級授權)、退回、列入暫不出題，或題目內容改變使逐題授權雜湊不符時，建置不再輸出這題，題庫索引也不再列出。
+- **核准內容指紋** (G0-R03／R04，`js/quiz/fingerprint.js`＝`tools/v6klib.py content_fingerprint`)：只投影影響題意或評分的欄位 (題型、題幹、正解、可接受答案、拼法變體 answerVariants、拼字提示、語音、例句語境、詞性、片語、詞形資訊、選項文字與字義、配對 4 組英文字詞／詞性／中文字義)，SHA-256 前 16 碼；解析、翻譯、難度不列入。建置時寫入核心離線索引 `data/quiz/index.json fingerprints` (已授權 Derived 題目)，`tools/verify_runtime.mjs` 每次建置逐題比對 Python 與網站的正規化字串 (含全部候選題)。新測驗快照記錄 `fp`。
+- 學生端 (`js/quiz/availability.js`)：測驗紀錄、作答結果、完整試卷、錯題本、學習分析照常顯示題目快照，停止使用的題目標示「已停止使用」；學習紀錄與備份不刪除、不改寫。
+- 「重做同份測驗」及單次測驗的「錯題重測」只用目前仍可出題的題目：以快照內容重新計算的指紋 (舊紀錄沒有 `fp` 也可計算，向下相容) 比對核心索引；索引沒有這題 → 撤銷，指紋不同 → 內容已更新，無法計算且沒有記錄指紋 → 無法確認；三者都保留紀錄但不能重新作答。指紋表在核心離線快取中，離線也能判斷。全部停止使用時不開始並說明，部分停止使用時先確認題數。
+- 只適用 Derived 題；Authored 題維持原本行為 (Authored 題目的修訂依 Phase 4 停用字義規則處理，A-04 同字義多題列入 5.4)。
+
+#### 作答中的測驗遇到撤銷授權 (G0-R06，`js/quiz/draft-void.js`)
+
+- 已完成的測驗與歷史成績完整保留，不追溯修改。
+- 未完成測驗中已作答 (含已檢查、逾時) 的題目保留並照常計分。
+- 網站取得最新題庫索引後，「繼續作答」(或重新整理作答頁) 時檢查：未作答且已停止使用的題目從草稿移除、不能再作答，記錄在 `voided` (交卷後寫入 attempt)，不列入題數、得分及正確率分母；畫面先說明原因，結果頁也會說明。
+- 剩餘題目全部停止使用：有已作答題目 → 正常交卷結束 (`submitReason: 'voided'`)；完全沒有作答 → 結束這份草稿並說明 (沒有成績可保留)。
+- FSRS、錯題本、學習統計及字義熟悉度紀錄一律不刪除 (作廢題目尚未作答，本來就沒有作答結果)。
+- **限制**：離線且尚未取得更新的裝置無法立即得知撤銷，仍可作答及交卷；取得更新後，下次繼續作答時才套用上述規則，已交卷的成績保留，之後的重做／錯題重測不再出這些題目。
+
+#### 新增配對題的使用情境 (G0-R05)
+
+- `content/quiz-type-policy.json` 的配對題：題型層級只開放自選題型；`allContextsQuestionIds` 列出的 Phase 4 已授權 4 題沿用全部情境 (混合、錯題重測、弱點測驗、學習計畫)。之後新增授權的 Derived 配對題只在自選題型出現，除非 Howard 另行核准 (增列 ID 或改題型層級設定)。
+- `allContextsQuestionIds` 只能用於配對題 (建置驗證)；混合／學習計畫的可出題數只計列出的題目 (`builder.contextQuestions`)。
