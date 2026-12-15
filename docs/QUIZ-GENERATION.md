@@ -127,7 +127,8 @@ ChatGPT D1 Pilot 最終審查 (1,260 題；pass 1,184、rule-fix 74、hold 2) �
 
 - **已知字義表**：教材已核准字義＋教材同義字／易混淆字的中文 (反義字不列入)＋`content/derived-competitors.json` (審查指出的教材外競爭字)。只用於「少出題」的排除，競爭字永遠不列入 acceptedAnswers 或 answerVariants。
 - **中文詞尾相同的近義字** (破裂／爆裂) 誤判率高 (裙子／鞋子)，不自動排除，改由審查包風險旗標 `near-synonym-hint` 標示抽審。
-- **審查暫緩只能新增**：`content/derived-holds.json` 新增 casual S002 例句相關 3 題 (待 Howard 決定是否修訂教材)；`tools/phase5_baseline_check.py` 核對既有暫緩逐筆不變、只在最後新增。
+- **審查暫緩只能新增**：`content/derived-holds.json` 新增 casual S002 例句相關 3 題；`tools/phase5_baseline_check.py` 核對既有暫緩逐筆不變、只在最後新增。
+- **Howard 決定永久不出**：暫緩項目加上 `decision: "permanent-exclusion"`、`decidedBy: "Howard Chang"`、`decidedAt` 表示 Howard 決定永久不出 (略過原因記為 `howard-excluded`，審查包列為 excluded)；`decidedBy` 不是 Howard 時建置工具拒絕。casual S002 的 3 題依 Howard 2026-12-15 決策卡永久不出，不修訂 Phase 4 教材。(`authorize_rules.py --exclude` 只適用已產生的候選題。)
 - **配對題呈現**：左欄英文字詞也依種子重排 (`leftOrder`，與右欄獨立；舊紀錄沒有 leftOrder 以原順序顯示)，計分 (每組 0.25 分) 不變。
 - **聽力題授權閘門**：`tools/authorize_rules.py` 授權聽音辨義／聽音拼字前，每題播放文字都必須在 `content/derived-tts-evidence.json` 有 Howard 確認的 iOS／Android／桌機實機驗收紀錄 (mock 永遠不算)。流程見 [TTS-ACCEPTANCE.md](TTS-ACCEPTANCE.md)。
 - **審查包匯出器 5.1b-1**：例句的有效修訂號＝上層字義修訂號 (與 dependsOn 同一定義)，例句本身的修訂號另列 `ownRevision`；新增風險旗標 `phrase-cue`、`near-synonym-hint`、`tts-required`。`tools/derived_pack_diff.py` 產生新舊審查包逐題對照 (unchanged／version-only／content-changed／new／removed)。

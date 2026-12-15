@@ -22,7 +22,7 @@
    - 不足以構成四選一時不出題 (略過並記錄原因)，不使用假資料、未核准資料或任意誘答補足。
    - 1.1.0 (Phase 2.1)：多義詞形 (同一拼字有 2 個以上已核准義群) 沒有語境時不能證明學生掌握「指定字義」：
      英翻中改用已核准例句作語境 (標示目標字)，聽音辨義及配對不使用多義詞形；詞性辨識排除名詞／形容詞的 -ing、-ed 詞形；
-     content/derived-holds.json 列出的候選題 (審查暫緩) 不產生。
+     content/derived-holds.json 列出的候選題 (審查暫緩) 不產生；decision: permanent-exclusion 為 Howard 決定永久不出 (略過原因 howard-excluded)。
    - 1.2.0 (Phase 5.1a，G0)：
      G0-1 正式暫不出題字義 (content/review/assessment_holds_index.json) 不產生任何題型的候選題；配對題 4 組字義都不可是暫不出題字義；
           英翻中、中翻英、聽音辨義的誘答池也排除暫不出題字義 (不出現在選項及解析中)。
@@ -951,6 +951,15 @@ export function generate(contentDir) {
   // 審查暫緩 (content/derived-holds.json)：只能「少出題」，列出的候選題不產生；移除暫緩須 Howard 確認
   const holdsPath = join(contentDir, 'derived-holds.json');
   const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
+  // 5.1b：Howard 決定永久不出的題目 (decision: permanent-exclusion，decidedBy 須為 Howard) 以 howard-excluded 記錄略過原因 (同樣不產生)
+  const holdReason = qid => {
+    const h = holds.get(qid);
+    if (h.decision === 'permanent-exclusion') {
+      if (!APPROVERS.has(h.decidedBy)) throw new Error(`永久不出 ${qid} 不是 Howard 決定`);
+      return 'howard-excluded';
+    }
+    return 'review-hold';
+  };
   // Howard 逐題核定的可接受答案變體 (content/derived-answer-variants.json)
   const varPath = join(contentDir, 'derived-answer-variants.json');
   const answerVars = new Map();
@@ -995,7 +1004,7 @@ export function generate(contentDir) {
           ...(KEEP_POOLS ? { eligibleWords: r.pool.map(c => `${c.target}:${c.senseId.slice(8)}`) } : {}) });
         if (!KEEP_POOLS && r.pool) r.pool = { length: r.pool.length };   // 大型字庫：不保留每題的完整誘答池
         if (r.q && holds.has(r.q.questionId)) {
-          skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: 'review-hold', note: holds.get(r.q.questionId).reasonZh || '' });
+          skipped.push({ level: n, type: t, senseId: info.senseId, target: info.target, gloss: info.gloss, pos: info.pos, reason: holdReason(r.q.questionId), note: holds.get(r.q.questionId).reasonZh || '' });
           continue;
         }
         if (r.q) {
@@ -1009,7 +1018,7 @@ export function generate(contentDir) {
     const m = genMatching(ix, n, rules, elig.gate);
     m.qs = m.qs.filter(q => {
       if (!holds.has(q.questionId)) return true;
-      skipped.push({ level: n, type: 'matching', senseId: q.senseId, target: q.pairs[0].en, gloss: q.pairs[0].zh, pos: '', reason: 'review-hold', note: holds.get(q.questionId).reasonZh || '' });
+      skipped.push({ level: n, type: 'matching', senseId: q.senseId, target: q.pairs[0].en, gloss: q.pairs[0].zh, pos: '', reason: holdReason(q.questionId), note: holds.get(q.questionId).reasonZh || '' });
       return false;
     });
     byLevel[n].matching = m.qs;

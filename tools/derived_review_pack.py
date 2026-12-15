@@ -599,6 +599,7 @@ def write_xlsx(path, rows, held, stats, manifest):
 
 
 HELD_REASONS = {'assessment-hold': ('held', '正式暫不出題字義 (Assessment Hold)'), 'review-hold': ('held', '審查暫緩 (derived-holds.json)'),
+                'howard-excluded': ('excluded', 'Howard 決定永久不出 (derived-holds.json permanent-exclusion)'),
                 'rare-sense-excluded-h1': ('excluded', '熟字僻義第一階段不開放 Derived (Howard H-1)'),
                 'heteronym-tts-unverified': ('held', '常見同形異音字待實機語音驗收 (LS-HETERONYM，content/derived-tts-evidence.json)')}
 CODE = {'meaning-choice': 'MC', 'word-choice': 'WC', 'spelling': 'SP', 'cloze-typing': 'CT', 'listening': 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', 'matching': 'MA'}

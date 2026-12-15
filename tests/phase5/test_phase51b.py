@@ -267,6 +267,34 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(added, ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
 
+    def test_casual_permanent_exclusion_by_howard(self):
+        # Howard 2026-12-15 決策卡：casual S002 例句相關 3 題永久不出 (不修訂教材)
+        ids = ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01']
+        holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        for qid in ids:
+            self.assertEqual(holds[qid]['decision'], 'permanent-exclusion')
+            self.assertEqual(holds[qid]['decidedBy'], 'Howard Chang')
+            self.assertNotIn(qid, QS)
+        # 其他暫緩仍為一般審查暫緩 (沒有 decision)
+        self.assertFalse([q for q, h in holds.items() if q not in ids and h.get('decision')])
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-excl-'))
+        try:
+            r = run('node', 'tools/build_derived.mjs', '--out', str(tmp / 'derived'), '--skipped', str(tmp / 'skipped.json'))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            sk = [x for x in L.load_json(tmp / 'skipped.json')['skipped'] if x['senseId'] == 'CEEC108-L3-0131-S002' and x['reason'] == 'howard-excluded']
+            self.assertEqual(sorted(x['type'] for x in sk), ['cloze-typing', 'meaning-choice', 'pos-choice'])
+            # 不是 Howard 的決定 → 建置工具拒絕
+            c = tmp / 'content'
+            shutil.copytree(ROOT / 'content', c, ignore=shutil.ignore_patterns('derived'))
+            d = L.load_json(c / 'derived-holds.json')
+            next(h for h in d['holds'] if h['questionId'] == ids[0])['decidedBy'] = 'Someone'
+            (c / 'derived-holds.json').write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+            r = run('node', 'tools/build_derived.mjs', '--content', str(c), '--out', str(tmp / 'd2'))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('不是 Howard 決定', r.stderr)
+        finally:
+            shutil.rmtree(tmp)
+
 
 if __name__ == '__main__':
     unittest.main()
