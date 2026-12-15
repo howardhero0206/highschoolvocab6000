@@ -22,6 +22,7 @@ import v6klib as L  # noqa: E402
 import derived_review_pack as P  # noqa: E402
 
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
+STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 TYPED = ('spelling', 'listen-spell', 'cloze-typing')
 
 
@@ -31,6 +32,22 @@ def run(*cmd):
 
 def all_candidates(content=ROOT / 'content'):
     return [q for p in sorted((content / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']]
+
+
+def pre_stage1_authorization(content):
+    """Phase 5.1b 第一階段 (v0.16.1) 起 repo 已逐題授權 990 題。授權／審查流程的機制測試在暫存副本中
+    還原為 v0.16.0 的授權狀態 (只有原 4 題配對；quiz-rules.json authorized 與 derived-pinned.json 逐筆相同)，
+    正式授權狀態另由 tests/phase5/test_phase51b_final.py、tools/phase5_baseline_check.py 及 tests/e2e/phase5-1b-staged.mjs 檢查。"""
+    m4 = {'Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'}
+    content = Path(content)
+    rp = content / 'quiz-rules.json'
+    rd = L.load_json(rp)
+    rd['authorized'] = [a for a in rd.get('authorized') or [] if {x['questionId'] for x in a.get('questions') or []} <= m4]
+    rp.write_text(json.dumps(rd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    pp = content / 'derived-pinned.json'
+    pd = L.load_json(pp)
+    pd['questions'] = [q for q in pd.get('questions') or [] if q['questionId'] in m4]
+    pp.write_text(json.dumps(pd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 QS = all_candidates()
@@ -72,10 +89,10 @@ class EligibilityTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] == 'matching':
                 self.assertEqual(len(L.question_senses(q)), 4)
-        # 已授權 4 組配對都沒有暫不出題字義，雜湊未變
+        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題) 都沒有暫不出題字義，雜湊未變
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         byid = {q['questionId']: q for q in QS}
-        self.assertEqual(sorted(auth), MATCH4)
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1))
         for qid, h in auth.items():
             self.assertEqual(L.question_hash(byid[qid]), h)
 
@@ -95,9 +112,11 @@ class EligibilityTests(unittest.TestCase):
 
     def test_candidate_counts(self):
         c = Counter(q['questionType'] for q in QS)
-        self.assertEqual(len(QS), 54667)
-        self.assertEqual(c, Counter({'meaning-choice': 8985, 'word-choice': 8976, 'spelling': 8101, 'cloze-typing': 8418, 'listening': 3281,
-                                     'listen-spell': 7869, 'pos-choice': 8184, 'matching': 853}))
+        # Phase 5.1b 引擎 1.3.0 (D1 Pilot 共同規則修正) 後：54,667 → 54,572 (只移除 95 題、不新增；配對 853 不變)
+        # Phase 5.1b Final (D1 完整複審後)：54,572 → 54,531 (Howard 同意現階段暫不開放 39 題＋calm／cool 拼字及填空 2 題；不新增)
+        self.assertEqual(len(QS), 54531)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8966, 'spelling': 8079, 'cloze-typing': 8401, 'listening': 3272,
+                                     'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):
         q = json.loads(json.dumps(next(x for x in QS if x['questionType'] == 'spelling')))
@@ -186,7 +205,7 @@ class ExplanationOrderTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] not in ('meaning-choice', 'listening'):
                 continue
-            self.assertEqual(q['ruleVersion'], '1.2.0')
+            self.assertEqual(q['ruleVersion'], '1.3.0')     # Phase 5.1b：1.3.0 沿用 1.2.0 的逐項解析
             self.assertNotIn('其他選項依序是', q['explanation'])
             for o in q['options']:
                 if o['text'] == q['correctAnswer']:
@@ -287,6 +306,7 @@ class ReviewPackFlowTests(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp(prefix='v6k-p5pack-'))
         try:
             shutil.copytree(ROOT / 'content', tmp / 'content')
+            pre_stage1_authorization(tmp / 'content')
             C = str(tmp / 'content')
             r = run('node', 'tools/build_derived.mjs', '--content', C, '--out', str(tmp / 'scratch-derived'), '--skipped', str(tmp / 'skipped.json'))
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -391,6 +411,7 @@ class HoldOverridesAuthorizationTests(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp(prefix='v6k-p5hold-'))
         try:
             shutil.copytree(ROOT / 'content', tmp / 'content')
+            pre_stage1_authorization(tmp / 'content')
             byid = {q['questionId']: q for q in QS}
             m = byid[MATCH4[0]]
             target = m['pairs'][2]['senseId']
@@ -428,7 +449,7 @@ class HoldOverridesAuthorizationTests(unittest.TestCase):
             for qid in ('Q-CEEC108-L1-0819-S004-CTD01', 'Q-CEEC108-L1-0819-S005-CTD01'):
                 self.assertEqual(rb[qid]['acceptedAnswers'], ['sprang', 'sprung'])
                 self.assertEqual([(v['text'], v['accepted']) for v in rb[qid]['answerVariants']], [('sprung', True)])
-            self.assertGreater(sum(1 for q in regen if q['questionType'] == 'cloze-typing'), 8418)
+            self.assertGreater(sum(1 for q in regen if q['questionType'] == 'cloze-typing'), 8401)     # 熟字僻義開放後多於目前候選數 (Phase 5.1b Final：8,401)
         finally:
             shutil.rmtree(tmp)
 

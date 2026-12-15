@@ -130,9 +130,14 @@ test('G0-3 新使用者預設題型依目前範圍可出題的題型選取', () 
   const av = B.availability(allScope, { speech: true });
   const fresh = B.defaultConfig();
   assert.equal(fresh.typesAuto, true);
-  assert.equal(B.typesFor(fresh, av).length, 0, '重現 A-01：原預設英翻中尚未開放');
+  // v0.16.1 起英翻中 (Howard 逐題授權) 已開放：預設題型可直接出題 (A-01 已解決；未開放時的改選另以模擬範圍測試)
+  assert.deepEqual(B.typesFor(fresh, av), ['meaning-choice'], 'v0.16.1：預設英翻中可出題');
   const r = B.resolveAutoTypes(fresh, av);
-  assert.equal(r.types.length, 1);
+  assert.deepEqual(r.types, ['meaning-choice']);
+  const noMc = { byType: Object.fromEntries(Object.entries(av.byType).map(([k, v]) => [k, k === 'meaning-choice' ? { ...v, questions: 0 } : v])) };
+  assert.equal(B.typesFor(fresh, noMc).length, 0, '重現 A-01：英翻中不可出題時原預設為 0 題');
+  assert.equal(B.resolveAutoTypes(fresh, noMc).types.length, 1);
+  assert.ok(noMc.byType[B.resolveAutoTypes(fresh, noMc).types[0]].questions > 0);
   assert.ok(av.byType[r.types[0]].questions > 0);
   assert.ok(B.typesFor(r, av).length > 0 && B.capacity(r, av, allScope) > 0, '新使用者可直接開始測驗');
   // 依範圍：只有配對題可出時改選配對
@@ -174,6 +179,9 @@ test('G0-4 新題型取得授權後只在自選題型出現，混合與學習計
   const custom = { ...B.defaultConfig(), types: ['spelling', 'cloze-choice'], typesAuto: false };
   assert.deepEqual(B.typesFor(custom, opened), ['spelling', 'cloze-choice'], '自選題型可以選');
   assert.deepEqual(B.typesFor(custom, opened, 'plan'), ['cloze-choice'], '學習計畫指定題型時仍依計畫策略篩選');
-  // 混合測驗原本可用的題型 (v0.15.6) 全部保留
-  assert.deepEqual(B.typesFor(cfgMixed, base).sort(), QUIZ_TYPES.map(t => t.key).filter(t => base.byType[t].questions > 0).sort());
+  // 混合測驗原本可用的題型 (v0.15.6) 全部保留；v0.16.1 授權的新題型 (只開放自選) 不納入
+  const CUSTOM_ONLY = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice', 'listening', 'listen-spell'];
+  assert.deepEqual(B.typesFor(cfgMixed, base).sort(), QUIZ_TYPES.map(t => t.key).filter(t => base.byType[t].questions > 0 && !CUSTOM_ONLY.includes(t)).sort());
+  assert.ok(CUSTOM_ONLY.slice(0, 5).every(t => base.byType[t].questions > 0), 'v0.16.1：五種新題型在自選可出題');
+  assert.deepEqual(B.typesFor({ ...custom, types: CUSTOM_ONLY.slice(0, 5) }, base), CUSTOM_ONLY.slice(0, 5));
 });

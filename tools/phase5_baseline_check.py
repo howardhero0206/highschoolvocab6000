@@ -12,6 +12,9 @@ Vocabulary 6000 Lab Phase 5 基準保存檢查 (Baseline Preservation Check)
 - 固定 ID 與修訂號、6,012／66／10,189／10,990／31／139／15／32,970／10,051 等數字由資料動態計算，與基準相同。
 - v0.15.6 修訂的 149 道既有題與基準逐欄相同 (Phase 5 專用檢查；Phase 4 規則「revision 必須遞增」不適用)。
 - 學生端題目集合 (10,994 題) 相同；執行期題目只允許新增 answerVariants (輸入題) 及 lemma／group (Derived 輸入題) 欄位。
+- Phase 5.1b 起：Howard 逐題授權的 Derived 題目必須記錄在 content/review/phase5*/HOWARD_*_AUTHORIZATION.json
+  (清單雜湊重算一致、approvedBy Howard Chang、逐題授權並附審查紀錄)；只有這些題目可以新增到授權、pinned 及學生端，
+  其他既有授權、pinned 題目及排除規則必須逐筆不變，數字以「基準＋Howard 授權題數」核對。
 - 學習紀錄相關程式 (ID、命名空間、資料庫、備份、FSRS、熟悉度、測驗紀錄儲存) 與基準相同。
 本工具唯讀，不修改任何檔案 (除了 --out)。
 """
@@ -68,6 +71,72 @@ def ls_ref(ref, path):
         meta, name = line.split('\t', 1)
         res[name] = meta.split()[2]
     return res
+
+
+# 只能新增的檔案：審查暫緩只會減少候選題 (Phase 5.1b 依 D1 審查新增 casual 例句相關暫緩)
+APPEND_ONLY_FILES = {'content/derived-holds.json'}
+# 只能依 Howard 逐題授權紀錄新增題目的檔案 (既有 pinned 題目逐筆不變)
+AUTH_ADDITIVE_FILES = {'content/derived-pinned.json'}
+
+
+def append_only(ref, f):
+    """既有 holds／released 逐筆相同且順序不變、其他欄位相同；回傳 (是否符合, 新增的 questionId)。"""
+    if f not in ls_ref(ref, f):
+        return False, []
+    old = json.loads(git('show', f'{ref}:{f}'))
+    new = json.loads((ROOT / f).read_text(encoding='utf-8'))
+    if {k: v for k, v in old.items() if k != 'holds'} != {k: v for k, v in new.items() if k != 'holds'}:
+        return False, []
+    oh, nh = old.get('holds') or [], new.get('holds') or []
+    if nh[:len(oh)] != oh:
+        return False, []
+    added = nh[len(oh):]
+    ok = all(h.get('questionId') and h.get('reasonZh') and h.get('source') and h.get('heldAt') for h in added)
+    ok = ok and len({h['questionId'] for h in nh}) == len(nh)
+    return ok, [h.get('questionId') for h in added]
+
+
+HOWARD_NAME = 'Howard Chang'
+HOWARD_AUTH_FORMAT = 'vocab6000-lab/howard-authorization'
+
+
+def approval_list_sha(items):
+    """授權清單雜湊：依 questionId 排序，每行「questionId<TAB>sha256」，以換行連接後計算 SHA-256。"""
+    rows = sorted((x['questionId'], x['sha256']) for x in items)
+    return hashlib.sha256('\n'.join(f'{i}\t{h}' for i, h in rows).encode('utf-8')).hexdigest()
+
+
+def howard_authorizations(root=ROOT):
+    """讀取 content/review/phase5*/HOWARD_*_AUTHORIZATION.json；回傳 (questionId→sha256, 各檔摘要, 問題)。"""
+    allowed, info, problems = {}, [], []
+    for f in sorted(Path(root).glob('content/review/phase5*/HOWARD_*_AUTHORIZATION.json')):
+        rel = f.relative_to(root).as_posix()
+        d = json.loads(f.read_text(encoding='utf-8'))
+        qs = d.get('questions') or []
+        calc = approval_list_sha(qs) if all(isinstance(x, dict) and x.get('questionId') and x.get('sha256') for x in qs) else None
+        rec_path = Path(root) / (d.get('reviewRecord') or '')
+        rec_ok = bool(d.get('reviewRecord')) and rec_path.is_file()
+        rec_sha = json.loads(rec_path.read_text(encoding='utf-8')).get('recordSha256') if rec_ok else None
+        bad = []
+        if d.get('format') != HOWARD_AUTH_FORMAT:
+            bad.append('format')
+        if d.get('approvedBy') != HOWARD_NAME or not d.get('approvedAt'):
+            bad.append('approvedBy/approvedAt')
+        if calc is None or calc != d.get('approvalListSha256'):
+            bad.append('approvalListSha256')
+        if d.get('count') != len(qs) or len({x['questionId'] for x in qs}) != len(qs):
+            bad.append('count/duplicates')
+        if not rec_ok or not rec_sha:
+            bad.append('reviewRecord')
+        for x in qs:
+            if x['questionId'] in allowed and allowed[x['questionId']] != x['sha256']:
+                bad.append('conflict:' + x['questionId'])
+            allowed[x['questionId']] = x['sha256']
+        info.append({'file': rel, 'approvedBy': d.get('approvedBy'), 'approvedAt': d.get('approvedAt'), 'count': len(qs),
+                     'approvalListSha256': d.get('approvalListSha256'), 'recomputed': calc, 'reviewRecord': d.get('reviewRecord'),
+                     'reviewRecordSha256': rec_sha, 'problems': bad})
+        problems += [f'{rel}: {b}' for b in bad]
+    return allowed, info, problems
 
 
 def blob_sha(path):
@@ -165,8 +234,36 @@ def main():
     t['comparedWith'] = closure_commit
     chk('phase4-review-records-preserved', not t['changed'] and not t['removed'] and not t['disallowedAdded'], **t,
         noteZh='Phase 4 審查、稽核、結案紀錄不得覆寫或刪除；Phase 5 紀錄只能新增在 content/review/phase5*。')
-    diffs = {f: ls_ref(ref_commit, f).get(f) != blob_sha(ROOT / f) for f in IDENTICAL_FILES}
-    chk('holds-exceptions-decisions-identical', not any(diffs.values()), files={f: ('changed' if v else 'identical') for f, v in diffs.items()})
+    diffs = {f: ls_ref(ref_commit, f).get(f) != blob_sha(ROOT / f) for f in IDENTICAL_FILES if f not in APPEND_ONLY_FILES and f not in AUTH_ADDITIVE_FILES}
+    files = {f: ('changed' if v else 'identical') for f, v in diffs.items()}
+    appended = {}
+    for f in APPEND_ONLY_FILES:
+        ok, added = append_only(ref_commit, f)
+        files[f] = ('identical' if not added else 'append-only') if ok else 'changed'
+        diffs[f] = not ok
+        if added:
+            appended[f] = added
+    allowed, auth_info, auth_problems = howard_authorizations()
+    chk('howard-authorization-records', not auth_problems, records=auth_info, problems=auth_problems, authorizedAdditions=len(allowed),
+        noteZh='Phase 5 新增的 Derived 授權必須有 Howard 逐題授權紀錄 (HOWARD_*_AUTHORIZATION.json)：清單雜湊重算一致、逐題列出 questionId 與 sha256、附正式審查紀錄。')
+    for f in AUTH_ADDITIVE_FILES:
+        old = json.loads(git('show', f'{ref_commit}:{f}'))
+        new = json.loads((ROOT / f).read_text(encoding='utf-8'))
+        oq = {q['questionId']: q for q in old.get('questions') or []}
+        nq = {q['questionId']: q for q in new.get('questions') or []}
+        same_meta = {k: v for k, v in old.items() if k != 'questions'} == {k: v for k, v in new.items() if k != 'questions'}
+        kept = all(nq.get(i) == q for i, q in oq.items())
+        add = {i: q for i, q in nq.items() if i not in oq}
+        add_ok = set(add) == set(allowed) and all(L.question_hash(q) == allowed[i] for i, q in add.items())
+        ok = same_meta and kept and add_ok and len(nq) == len(new.get('questions') or [])
+        files[f] = ('identical' if not add else 'authorized-additions') if ok else 'changed'
+        diffs[f] = not ok
+        if add:
+            appended[f] = sorted(add)
+    chk('holds-exceptions-decisions-identical', not any(diffs.values()), files=files, appended={k: (v if len(v) <= 60 else {'count': len(v), 'first': v[:20]}) for k, v in appended.items()},
+        noteZh='Phase 4 暫不出題、例外、決定紀錄與 v0.15.6 相同；content/derived-holds.json 只能「少出題」：既有暫緩及解除紀錄逐筆相同，'
+               'Phase 5 只能在最後新增暫緩 (須附 reasonZh、source、heldAt)，不得刪除或改寫；content/derived-pinned.json 既有題目逐筆不變，'
+               '只能新增 Howard 逐題授權紀錄所列題目 (內容雜湊須一致)。')
     learn = {}
     for p in LEARNING_CODE:
         base = ls_ref(ref_commit, p)
@@ -180,8 +277,10 @@ def main():
         export_ref(ref_commit, ['content', 'data'], tmp)
         B = metrics(tmp)
     C = metrics(ROOT)
-    nums = {k: {'expected': v, 'baseline': B[k], 'current': C[k]} for k, v in EXPECT.items()}
-    chk('baseline-counts', all(x['expected'] == x['baseline'] == x['current'] for x in nums.values()), counts=nums,
+    plus = {'derivedAuthorized': len(allowed), 'studentSide': len(allowed)}
+    nums = {k: {'expected': v, 'baseline': B[k], 'howardAuthorizedAdditions': plus.get(k, 0), 'expectedCurrent': v + plus.get(k, 0), 'current': C[k]}
+            for k, v in EXPECT.items()}
+    chk('baseline-counts', all(x['expected'] == x['baseline'] and x['expectedCurrent'] == x['current'] for x in nums.values()), counts=nums,
         coverage={'baseline': [B['coverageByQuestion'], B['coverageByEquivalence']], 'current': [C['coverageByQuestion'], C['coverageByEquivalence']]})
     rb, rc = B['_revs'], C['_revs']
     rev_changed = sorted(i for i in rb if i in rc and rb[i] != rc[i])
@@ -194,10 +293,26 @@ def main():
     chk('existing-149-preserved-since-v0.15.6', len(ids149) == 149 and not diff149, count=len(ids149), changed=diff149,
         noteZh='Phase 5 專用：v0.15.6 修訂的 149 題與凍結基準逐欄相同 (revision 不再遞增)。Phase 4 結案時的同名檢查要求「revision 比 Phase 4 前增加」，'
                '以 v0.15.6 為基準重跑必然為 false，不適用 Phase 5，原 Phase 4 紀錄保留不覆寫。')
-    auth_same = B['_auth'] == C['_auth']
     rb_rules, rc_rules = B['_rules'], C['_rules']
-    chk('derived-authorization-preserved', auth_same and rb_rules.get('authorized') == rc_rules.get('authorized') and rb_rules.get('exclusions') == rc_rules.get('exclusions'),
-        authorized=sorted(C['_auth']), sha256Unchanged=auth_same)
+    base_kept = all(C['_auth'].get(i) == h for i, h in B['_auth'].items())
+    auth_added = {i: h for i, h in C['_auth'].items() if i not in B['_auth']}
+    added_ok = auth_added == allowed
+    ob, oc = rb_rules.get('authorized') or [], rc_rules.get('authorized') or []
+    canon = lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True)
+    entries_kept = collections.Counter(map(canon, ob)) - collections.Counter(map(canon, oc)) == collections.Counter()
+    oc_new = list((collections.Counter(map(canon, oc)) - collections.Counter(map(canon, ob))).elements())
+    rec_shas = {x['reviewRecordSha256'] for x in auth_info}
+    new_entries = [json.loads(x) for x in oc_new]
+    entries_ok = all(not e.get('levelGrant') and e.get('questions') and e.get('authorizedBy') == HOWARD_NAME and e.get('authorizedAt')
+                     and (e.get('reviewRecord') or {}).get('recordSha256') in rec_shas for e in new_entries)
+    entries_cover = sorted(x['questionId'] for e in new_entries for x in e.get('questions') or []) == sorted(auth_added)
+    excl_same = rb_rules.get('exclusions') == rc_rules.get('exclusions')
+    chk('derived-authorization-preserved', base_kept and added_ok and entries_kept and entries_ok and entries_cover and excl_same and not auth_problems,
+        baselineAuthorized=sorted(B['_auth']), baselineSha256Unchanged=base_kept, baselineEntriesPreserved=entries_kept,
+        howardAuthorizedAdded=len(auth_added), addedEqualsHowardList=added_ok, newEntries=len(new_entries),
+        newEntriesPerQuestionByHowardWithReviewRecord=entries_ok, newEntriesCoverAdded=entries_cover, exclusionsUnchanged=excl_same,
+        noteZh='原 4 題配對授權及雜湊逐筆不變；新增授權只能是 Howard 逐題授權紀錄所列題目 (questionId 與 sha256 完全一致)，'
+               '每筆為逐題授權 (不得 levelGrant)、authorizedBy Howard Chang 並附審查紀錄雜湊；排除規則不變。')
     vb = {r['ruleId']: r['version'] for r in rb_rules['rules']}
     vc = {r['ruleId']: r['version'] for r in rc_rules['rules']}
     R['rule-version-changes'] = {'pass': True, 'changes': {k: [vb.get(k), vc.get(k)] for k in sorted(set(vb) | set(vc)) if vb.get(k) != vc.get(k)},
@@ -218,10 +333,12 @@ def main():
             field_changes['+' + k] += 1
         if removed or changed or (added - RUNTIME_ADDED_OK):
             bad_rt.append({'questionId': i, 'removed': sorted(removed), 'changed': sorted(changed), 'added': sorted(added - RUNTIME_ADDED_OK)})
-    chk('student-side-runtime-preserved', set(rtb) == set(rtc) and len(rtc) == EXPECT['studentSide'] and not bad_rt,
-        baseline=len(rtb), current=len(rtc), removed=sorted(set(rtb) - set(rtc))[:20], added=sorted(set(rtc) - set(rtb))[:20],
+    rt_added = set(rtc) - set(rtb)
+    chk('student-side-runtime-preserved', set(rtb) <= set(rtc) and rt_added == set(allowed) and len(rtc) == EXPECT['studentSide'] + len(allowed) and not bad_rt,
+        baseline=len(rtb), current=len(rtc), howardAuthorizedAdditions=len(allowed), addedEqualsHowardList=rt_added == set(allowed),
+        removed=sorted(set(rtb) - set(rtc))[:20], added=len(rt_added), addedOutsideHowardList=sorted(rt_added - set(allowed))[:20],
         addedFields=dict(field_changes), problems=bad_rt[:20],
-        noteZh='學生端題目集合不變；只允許新增 answerVariants (題目已有的逐題拼法變體規格，G0-2) 及 Derived 輸入題 lemma／group。')
+        noteZh='學生端既有題目不變 (只允許新增 answerVariants 及 Derived 輸入題 lemma／group 欄位)；新增題目必須恰好是 Howard 逐題授權紀錄所列題目。')
     out = {'documentType': 'phase5-baseline-preservation', 'formatVersion': 1, 'ref': a.ref, 'refCommit': ref_commit, 'closureCommit': closure_commit,
            'head': git('rev-parse', 'HEAD').strip(), 'workingTreeDirty': bool(git('status', '--porcelain').strip()),
            'pass': not FAIL, 'failed': FAIL, 'checks': R}

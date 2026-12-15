@@ -202,3 +202,58 @@ export function singlePosGroup(pos) {
   return [...gs][0];
 }
 export const POS_GROUP_LABEL = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞', phr: '片語', other: '其他' };
+
+/* ------------------------------------------------------------------
+   Phase 5.1b (D1 規則修正 LS-HETERONYM)：常見同形異音字 (同一拼字依詞性或字義有不同讀音)。
+   教材音標只列出已核准字義的讀音 (例：affect 只有動詞 /əˈfekt/)，但裝置語音合成 (TTS) 讀單獨一個字時
+   可能採用另一個讀音 (affect 名詞 /ˈæfekt/)。表中的字在聽音辨義、聽音拼字一律暫緩，
+   直到 content/derived-tts-evidence.json 有 Howard 確認的實機語音驗收紀錄。只會「少出題」。
+   ------------------------------------------------------------------ */
+const HETERONYM_LIST = `abstract abuse address affect alternate annex appropriate associate attribute bass bow close combat
+compact compound compress conduct conflict console consort construct content contest contract contrast converse convert convict
+coordinate decrease defect delegate deliberate desert digest discount does dove duplicate elaborate entrance escort estimate excuse
+export extract frequent graduate house import impact incline increase insert insult intimate invalid lead live minute moderate
+object permit perfect present proceeds produce progress project protest read rebel record refund refuse reject row separate sewer
+sow subject subordinate suspect tear transfer transport upset use wind wound`;
+const HETERONYM_SET = new Set(HETERONYM_LIST.split(/\s+/).filter(Boolean));
+export function isKnownHeteronym(w) { return HETERONYM_SET.has(normEn(w)); }
+export const KNOWN_HETERONYMS = [...HETERONYM_SET].sort();
+
+/* ------------------------------------------------------------------
+   Phase 5.1b (D1 規則修正 MC-DIST)：中文名詞字義的語意類別 (依字義項目的詞尾判斷，例：腳踏車→交通工具、零錢→金錢)。
+   只用於「例句語境英翻中」挑選同語意領域的誘答 (誘答仍須通過全部不重疊檢查)；判斷不出類別時維持原本的選法。
+   ------------------------------------------------------------------ */
+const SEM_SUFFIX = {
+  animal: '熊 狗 貓 牛 馬 羊 豬 鳥 魚 鼠 虎 獅 象 猴 兔 蛇 狼 鹿 雞 鴨 鵝 蟲 蜂 蟻 蛙 龜 鯨 鯊 狐 豹 蝶 蚊 蠅 雀 鷹 鴿 駝 獸 禽 動物 寵物',
+  vehicle: '車 船 艇 舟 飛機 直升機 火箭 交通工具',
+  body: '頭 臉 手 腳 腿 臂 肩 背 胸 腰 腹 頸 眼 耳 鼻 嘴 唇 牙 齒 舌 指 趾 膝 肘 肺 心臟 肝 腦 骨 皮膚 頭髮 喉嚨 身體 部位',
+  time: '季 春天 夏天 秋天 冬天 季節 月 週 星期 年 時期 期間 世紀 早晨 早上 中午 下午 傍晚 晚上 夜 日子 假期 節日 刻鐘 分鐘 鐘頭 小時',
+  money: '錢 幣 費 款 金 資 稅 價 薪 租 債 額 預算 經費 成本 利潤 收入 存款 零錢 現金',
+  institution: '銀行 學校 醫院 公司 機構 政府 法院 博物館 圖書館 郵局 商店 餐廳 旅館 飯店 工廠 協會 組織',
+  place: '館 院 所 局 站 店 場 室 廳 廠 園 宮 殿 寺 廟 堂 樓 屋 房間 地方 場所 地點',
+  region: '州 邦 省 市 縣 國 區 鎮 村 城 鄉 洲 島 國家 地區 行政區',
+  person: '者 人 員 家 師 生 士 官 長 匠 夫 婦 女 男 孩 兒 友 客 民 兵 王 后 手 迷 星 人物',
+  document: '書 報 誌 信 函 冊 簿 卷 刊 稿 文件 單 證 照 票 卡 表 表格 紀錄 名單',
+  info: '地址 姓名 名字 號碼 電話號碼 日期 生日 年齡 密碼 帳戶 帳號 檔案 資料 資訊 簽名 國籍 職業 性別',   // 表單／帳戶資料
+  surface: '布告板 書寫板 黑板 白板 看板 告示板 布告欄 海報 螢幕 標誌 招牌',   // 書寫或展示面
+  device: '燈 機器 機 扇 箱 鐘 錶 筆 電話 電視 電腦 冰箱 相機 器 具 儀',
+  material: '木板 板 材 木 布 紙 石 鐵 鋼 玻璃 塑膠 金屬 磚 物質',
+  structure: '牆 門 橋 堤 壩 柵欄 圍牆 屏障 籬笆 隧道 障礙物 阻隔物',
+  object: '物 品 物品 東西 用品 工具 器材 容器',
+  method: '法 方法 方式 途徑 策略 手段 技巧 辦法 措施',
+  right: '權 權利 專利 版權 許可',
+  weather: '雨 雪 風 雲 霧 雷 天氣 氣候',
+  food: '飯 麵 餅 糕 菜 湯 肉 果 蛋 糖 茶 酒 奶 食物 點心',
+  plant: '樹 花 草 葉 根 林 植物',
+  clothing: '衣 褲 裙 帽 鞋 襪 外套 衣服 服裝',
+  light: '光 光線 光亮 亮光 照明 陰影 影子 黑暗 溫度 熱度 聲音 噪音 空氣',   // 物理環境條件 (光線、聲音、溫度…)
+};
+const SEM_RULES = Object.entries(SEM_SUFFIX).flatMap(([cls, s]) => s.split(/\s+/).filter(Boolean).map(x => [x, cls])).sort((a, b) => b[0].length - a[0].length);
+export function semClassesOf(gloss) {
+  const out = new Set();
+  for (const item of meaningItems(gloss)) {
+    const hit = SEM_RULES.find(([suf]) => item.endsWith(suf));
+    if (hit) out.add(hit[1]);
+  }
+  return out;
+}

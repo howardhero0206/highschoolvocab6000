@@ -13,6 +13,7 @@ import { stemHTML, optionsHTML, explainHTML } from './render.js';
 import { LETTERS, senseInfo, typeLabel, sourceBadge, fmtDuration, POS_GROUP_ZH } from './qview.js';
 import { lexiconLookups } from './validate.js';
 import { availabilityOf, BLOCKED_NOTE } from './availability.js';
+import { reasonText } from './draft-void.js';
 
 let LOOKUPS = null;
 const VIEW_FILTERS = [['all', '全部'], ['wrong', '答錯'], ['unanswered', '未作答'], ['correct', '答對'], ['flagged', '曾標記']];
@@ -133,7 +134,7 @@ export function createResultView(root, attempt, hooks) {
     return `<header class="page-head qz-res-head">
         <h1 class="page-title">${paper ? '完整試卷' : '測驗結果'}</h1>
         <p class="page-desc">${esc(fmtTime(attempt.submittedAt))}・${attempt.style === 'exam' ? '考試模式' : '練習模式'}・${esc(attempt.label || '')}${attempt.submitReason === 'time' ? '・時間到自動交卷' : attempt.submitReason === 'voided' ? '・剩餘題目都已停止使用，系統已交卷' : ''}</p>
-        ${Array.isArray(attempt.voided) && attempt.voided.length ? `<p class="notice qz-voided-note">${icon('info', 'icon-sm')}<span>作答期間有 ${fmtNum(attempt.voided.length)} 題尚未作答的題目停止使用 (撤銷授權或題目內容已更新)，已移除且不列入計分 (題數、正確率都不計)；已作答的題目照常計分。</span></p>` : ''}
+        ${Array.isArray(attempt.voided) && attempt.voided.length ? `<p class="notice qz-voided-note">${icon('info', 'icon-sm')}<span>作答期間有 ${fmtNum(attempt.voided.length)} 題尚未作答的題目停止使用或無法確認開放狀態 (${esc(reasonText(attempt.voided.reduce((m, v) => ({ ...m, [v.reason]: (m[v.reason] || 0) + 1 }), {})))})，已移除且不列入計分 (題數、正確率都不計)；已作答的題目照常計分。</span></p>` : ''}
       </header>
       ${paper ? '' : `<section class="card qz-score">
         <div class="qz-score-main"><div class="qz-score-pct">${s.pct}<span>分</span></div><div class="qz-score-sub">得分 ${s.points} / ${s.total}(正確率 ${s.pct}%)</div></div>

@@ -30,6 +30,7 @@ def authored():
 
 
 FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
+STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 # Pilot 定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
 LATER_DEP_RECORDS = [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json']
 
@@ -308,24 +309,27 @@ class DerivedPolicyTests(unittest.TestCase):
 
     def test_rule_versions(self):
         rules = {r['ruleId']: r['version'] for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
-        for rid in ('R-pos-choice', 'R-matching'):
-            self.assertEqual(rules[rid], '1.1.0')
-        # Phase 5.1a：英翻中／聽音辨義 1.2.0 (解析不依選項順序)；拼字類 1.1.0 (逐題答案變體)；R-matching 維持 1.1.0 (4 組授權不失效)
+        # R-matching 維持 1.1.0 (4 組授權不失效)
+        self.assertEqual(rules['R-matching'], '1.1.0')
+        # Phase 5.1b (D1 Pilot 共同規則修正)：英翻中／聽音辨義 1.3.0；中翻英、拼字類、詞性辨識 1.2.0
         for rid in ('R-meaning-choice', 'R-listening'):
+            self.assertEqual(rules[rid], '1.3.0')
+        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice', 'R-pos-choice'):
             self.assertEqual(rules[rid], '1.2.0')
-        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice'):     # R-word-choice 1.1.0：誘答排除暫不出題字義
-            self.assertEqual(rules[rid], '1.1.0')
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
-        # 只有 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6)，沒有整級授權
-        self.assertEqual({(a['level'], a['ruleId'], a['version']) for a in auth}, {(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')})
-        self.assertTrue(all(a.get('questions') for a in auth))
+        # 原 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6) 不變；v0.16.1 起加上 Howard 逐題授權的 990 題；沒有整級授權
+        self.assertTrue({(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')} <= {(a['level'], a['ruleId'], a['version']) for a in auth})
+        self.assertTrue(all(a.get('questions') and not a.get('levelGrant') for a in auth))
+        self.assertTrue(all(a['version'] == rules[a['ruleId']] for a in auth))
         self.assertEqual(sorted(x['questionId'] for a in auth for x in a['questions']),
-                         ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'])
+                         sorted(['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1))
         for q in self.qs:
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
     def test_holds_not_generated(self):
-        self.assertEqual(len(self.holds), 11)
+        # 11 筆 (Phase 4／5.1a) ＋ Phase 5.1b casual S002 例句相關 3 筆＋5.1b Final 現階段暫不開放 39 筆 (審查暫緩只能新增)
+        self.assertEqual(len(self.holds), 53)
+        self.assertTrue({'Q-CEEC108-L3-0131-S002-MCD01', 'Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01'} <= self.holds)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 
     def test_participle_boundary(self):
@@ -367,9 +371,9 @@ class OfficialDataIsolationTests(unittest.TestCase):
         appr = sorted(q['questionId'] for q in every if L.is_approved(q))
         self.assertEqual(len([q for q in authored() if L.is_approved(q)]), 300)
         self.assertEqual(m['counts']['approvedQuestions'], len(appr))
-        self.assertEqual(m['counts']['derivedQuestions'], 4)
+        self.assertEqual(m['counts']['derivedQuestions'], 4 + len(STAGE1))       # v0.16.1：994
         got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
-        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']))
+        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         self.assertFalse(holds & set(got))
         sw = (ROOT / 'sw.js').read_text(encoding='utf-8')

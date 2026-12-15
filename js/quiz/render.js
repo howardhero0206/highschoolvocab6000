@@ -6,6 +6,7 @@ import { esc, icon } from '../ui.js';
 import { TYPE_BY_KEY } from './types.js';
 import { VERDICT_LABEL, diffChars } from './answer.js';
 import { LETTERS, markSpans, blankHTML, hintHTML, optionDetail, senseInfo, relatedSenses, lexiconGlossOf } from './qview.js';
+import { leftOrderOf } from './matching.js';
 
 const inputOf = q => (TYPE_BY_KEY[q.type] || {}).input;
 
@@ -103,22 +104,25 @@ function matchingHTML(q, ans, mode, ctx) {
   const reveal = mode !== 'run';
   const sel = ctx && Number.isInteger(ctx.matchSel) ? ctx.matchSel : null;
   const slotOf = pi => q.meaningOrder.indexOf(pi); // 第 pi 組中文在右欄的位置
+  const left = leftOrderOf(q);                      // Phase 5.1b：左欄 (英文) 獨立重排；作答值仍以 canonical 組序保存
+  const posOf = i => left.indexOf(i);
   const g = ans && ans.result;
   return `<div class="qz-match" role="group" aria-label="配對題">
-    <div class="qz-match-col" aria-label="英文字詞">${q.pairs.map((p, i) => {
+    <div class="qz-match-col" aria-label="英文字詞">${left.map((i, k) => {
+      const p = q.pairs[i];
       const assigned = val[i];
       const ok = reveal && g && g.pairs ? g.pairs[i].ok : null;
       return `<button type="button" class="qz-mw${sel === i ? ' sel' : ''}${assigned !== null && assigned !== undefined ? ' done' : ''}${ok === true ? ' correct' : ok === false ? ' wrong' : ''}" data-mw="${i}" aria-pressed="${sel === i}" ${reveal ? 'aria-disabled="true"' : ''}>
-        <span class="qz-letter-badge" aria-hidden="true">${i + 1}</span><span class="t" lang="en">${esc(p.word)}</span>
+        <span class="qz-letter-badge" aria-hidden="true">${k + 1}</span><span class="t" lang="en">${esc(p.word)}</span>
         <span class="qz-mtag">${assigned !== null && assigned !== undefined ? `→ ${LETTERS[slotOf(assigned)]}` : ''}</span></button>`;
     }).join('')}</div>
     <div class="qz-match-col" aria-label="中文字義">${q.meaningOrder.map((pi, j) => {
       const who = val.findIndex(v => v === pi);
       return `<button type="button" class="qz-mm${who >= 0 ? ' done' : ''}" data-mm="${j}" ${reveal ? 'aria-disabled="true"' : ''}>
         <span class="qz-letter-badge" aria-hidden="true">${LETTERS[j]}</span><span class="t">${esc(q.pairs[pi].meaning)}</span>
-        <span class="qz-mtag">${who >= 0 ? `← ${who + 1}` : ''}</span></button>`;
+        <span class="qz-mtag">${who >= 0 ? `← ${posOf(who) + 1}` : ''}</span></button>`;
     }).join('')}</div>
-    ${reveal ? `<div class="qz-match-key"><div class="fc-label">正確配對</div><ul>${q.pairs.map((p, i) => `<li class="${g && g.pairs && g.pairs[i].ok ? 'ok' : 'bad'}"><span lang="en">${esc(p.word)}</span>(${esc(p.pos || '')})＝ ${esc(p.meaning)}${g && g.pairs && !g.pairs[i].ok ? `<span class="muted">　妳的配對：${val[i] !== null && val[i] !== undefined ? esc(q.pairs[val[i]].meaning) : '未配對'}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+    ${reveal ? `<div class="qz-match-key"><div class="fc-label">正確配對</div><ul>${left.map(i => [q.pairs[i], i]).map(([p, i]) => `<li class="${g && g.pairs && g.pairs[i].ok ? 'ok' : 'bad'}"><span lang="en">${esc(p.word)}</span>(${esc(p.pos || '')})＝ ${esc(p.meaning)}${g && g.pairs && !g.pairs[i].ok ? `<span class="muted">　妳的配對：${val[i] !== null && val[i] !== undefined ? esc(q.pairs[val[i]].meaning) : '未配對'}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
   </div>`;
 }
 

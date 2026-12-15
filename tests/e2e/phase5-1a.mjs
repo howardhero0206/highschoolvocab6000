@@ -4,7 +4,9 @@
    用法：node tests/e2e/phase5-1a.mjs [--port 8795] [--old-ref 9a5e142] [--out <結果 JSON>]
 
    網站副本 (只建在 /tmp/v6k-p51-<port>，repo 不會被修改)：
-     cur  ：目前 repo 網站 (正式資料：Derived 只有 4 題授權配對)
+     cur  ：目前 repo 網站程式；資料以 v0.16.0 授權狀態 (Derived 只有原 4 題配對) 重建。
+            Phase 5.1b 第一階段 (v0.16.1) 起 repo 已逐題授權 990 題；本檔測試 5.1a 機制，正式授權資料另由
+            tests/e2e/phase5-1b-staged.mjs (v0.16.0 → v0.16.1 升級、回復、六種新題型作答) 測試
      auth ：暫存 content 副本模擬「Level 1 拼字 (R-spelling) 取得授權」後重建 data 與 sw.js
             (只為測試題型開放策略，不代表 Howard 授權；暫存副本關閉審查紀錄要求)
      old  ：git --old-ref (預設 v0.15.6／9a5e142) 的網站 (程式與資料都是舊版)
@@ -14,6 +16,7 @@
      G0-2 執行期拼字題依題目 answerVariants 判定 (centre 接受、colour 不接受並說明)、lemma／group 詞形判定
      撤銷授權 (伺服器換回 cur) 後：舊測驗紀錄、作答結果、錯題本、學習分析仍正常顯示；撤銷的題目標示「已停止使用」，重做同份測驗及錯題重測不再出這些題目
      回復 v0.15.6 (rollback) 再升級：IndexedDB 與 localStorage 學習紀錄逐筆保留，頁面無錯誤
+     5.1b 無法取得授權檢查結果 (題庫索引讀不到)：未完成測驗不繼續、原樣保留並說明；恢復連線後先檢查再繼續
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execSync, execFileSync } from 'node:child_process';
@@ -47,12 +50,26 @@ function l1Typed() {
   }
   return out;
 }
+const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
+function rebuildSite(site) {
+  rmSync(join(TMP, site, 'data'), { recursive: true, force: true });
+  execFileSync('python3', [join(ROOT, 'tools', 'build_data.py'), '--content', join(TMP, 'content'), '--out', join(TMP, site, 'data'), '--quiet'], { stdio: 'inherit' });
+  cpSync(join(ROOT, 'data', 'changelog.json'), join(TMP, site, 'data', 'changelog.json'));
+  mkdirSync(join(TMP, site, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools', 'build_offline.mjs'), join(TMP, site, 'tools', 'build_offline.mjs'));
+  execSync(`node "${join(TMP, site, 'tools', 'build_offline.mjs')}"`, { stdio: 'ignore' });
+  rmSync(join(TMP, site, 'tools'), { recursive: true, force: true });
+}
 function prepare() {
   rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP, { recursive: true });
   copySite(join(TMP, 'cur'));
-  // auth：L1 拼字授權 (暫存副本)
   execSync(`tar -C "${ROOT}" -cf - content | tar -C "${TMP}" -xf -`);
+  // cur：v0.16.0 授權狀態 (quiz-rules.json authorized 與 derived-pinned.json 只留原 4 題配對，與 v0.16.0 逐筆相同)
   const rp = join(TMP, 'content', 'quiz-rules.json');
+  const r0 = readJSON(rp); r0.authorized = r0.authorized.filter(a => (a.questions || []).every(x => MATCH4.includes(x.questionId))); writeFileSync(rp, JSON.stringify(r0, null, 2) + '\n');
+  const pp = join(TMP, 'content', 'derived-pinned.json');
+  const p0 = readJSON(pp); p0.questions = p0.questions.filter(q => MATCH4.includes(q.questionId)); writeFileSync(pp, JSON.stringify(p0, null, 2) + '\n');
+  rebuildSite('cur');
+  // auth：L1 拼字授權 (暫存副本)
   const rd = readJSON(rp); rd.authorizationPolicy.requireReviewRecord = false; writeFileSync(rp, JSON.stringify(rd, null, 2) + '\n');
   execFileSync('python3', [join(ROOT, 'tools', 'authorize_rules.py'), '--content', join(TMP, 'content'), '--by', 'Howard Chang', '--levels', '1', '--rules', 'R-spelling', '--note', 'E2E 暫存副本'], { stdio: 'ignore' });
   cpSync(join(TMP, 'cur'), join(TMP, 'auth'), { recursive: true });
@@ -207,6 +224,46 @@ const typesInPage = p => ev(p, async M => {
       const keep = await ev(p, async M => ({ saved: ((await import(M + 'quiz/qsettings.js')).getQz().lastConfig), checked: [...document.querySelectorAll('.qz-type[aria-checked="true"]')].map(b => b.dataset.v) }), M);
       ok('[G0-3] 既有學生自選的題型設定不被覆寫', keep.saved.types.join() === 'meaning-choice' && !keep.checked.length && await p.locator('[data-qa="start"]').isDisabled(), JSON.stringify(keep));
       ok('[G0-3] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+      await ctx.close();
+    }
+
+    /* ---------------- 5.1b：無法取得授權檢查結果 (題庫索引讀不到) 時，未完成測驗的安全處理 ---------------- */
+    {
+      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+      const p = await newPage(ctx);
+      await p.goto(BASE + '#/quiz'); await booted(p);
+      await p.locator('[data-qa="start"]').waitFor({ timeout: 20000 });
+      // 自選「配對＋克漏字」(配對為已授權的 Derived 題目)，開始後不作答就離開 → 草稿中有未作答的 Derived 題目
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['matching', 'cloze-choice'], size: 6, years: [3, 5, 6], style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+      const snap = () => ev(p, async M => {
+        const S = await import(M + 'quiz/qstore.js'); const { isDerivedSnapshot } = await import(M + 'quiz/availability.js');
+        const d = S.peekDraft() || await S.loadDraft();
+        return d ? { id: d.attemptId, n: d.questions.length, derived: d.questions.filter(isDerivedSnapshot).length, ids: d.questions.map(q => q.questionId).join(), voided: (d.voided || []).length } : null;
+      }, M);
+      const d0 = await snap();
+      ok('[5.1b] 未完成測驗含未作答的 Derived 題目 (已授權配對題)', d0 && d0.derived > 0 && d0.n > d0.derived, JSON.stringify(d0));
+      // 題庫索引讀不到 (模擬離線且沒有快取)：重新整理後進入測驗頁
+      p.errs.length = 0;
+      await ctx.route('**/data/quiz/index.json', r => r.abort('internetdisconnected'));
+      await p.goto(BASE + '#/quiz'); await p.reload(); await booted(p);
+      await p.locator('.error-box').waitFor({ timeout: 20000 }).catch(() => {});
+      const errTxt = await p.locator('.error-box').innerText().catch(() => '');
+      ok('[5.1b] 無法取得題庫索引：不繼續作答，畫面說明未完成的測驗已原樣保留、連線後先確認再繼續',
+        /題庫載入失敗/.test(errTxt) && /未完成的測驗已原樣保留/.test(errTxt) && /確認題目是否仍然開放/.test(errTxt) && !(await p.locator('.qz-card').count()) && !(await p.locator('[data-qa="resume"]').count()),
+        errTxt.replace(/\s+/g, ' ').slice(0, 160));
+      const d1 = await snap();
+      ok('[5.1b] 草稿未被修改 (題目、作答、作廢紀錄都不變)', d1 && d1.ids === d0.ids && d1.voided === 0 && d1.id === d0.id, JSON.stringify(d1));
+      // 恢復連線：繼續作答前完成授權檢查，已授權的配對題照常保留
+      await ctx.unroute('**/data/quiz/index.json');
+      p.errs.length = 0;
+      await p.goto(BASE + '#/'); await p.reload(); await booted(p); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="resume"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 }).catch(() => {});
+      const d2 = await snap();
+      ok('[5.1b] 恢復連線後檢查通過：已授權配對題照常保留並可繼續作答', d2 && d2.ids === d0.ids && d2.voided === 0 && (await p.locator('.qz-card').count()) > 0 && !(await p.locator('.modal').count()), JSON.stringify(d2));
+      ok('[5.1b] 無頁面錯誤', !p.errs.filter(e => !/index\.json/.test(e)).length, p.errs.slice(0, 2).join(' | '));
       await ctx.close();
     }
 

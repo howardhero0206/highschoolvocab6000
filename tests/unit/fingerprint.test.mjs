@@ -1,6 +1,6 @@
 /* Phase 5.1a 補修 2 (G0-R03／G0-R04)：核准內容指紋 (js/quiz/fingerprint.js、tools/v6klib.py content_fingerprint)
    - 新測驗快照記錄 fp＝核心索引指紋；以快照內容重算的指紋也相同 (向下相容沒有 fp 的舊紀錄)。
-   - 正解、可接受答案、拼法變體、拼字提示、語音、配對英文／中文、選項改變 → changed；解析、翻譯改變不影響。
+   - 正解、可接受答案、拼法變體、拼字提示、語音、配對英文／中文、選項改變 → changed；解析不影響；翻譯只在作答時可見的題型 (例句填空、克漏字類，5.1b) 列入。
    - Python 與網站的正規化及指紋完全相同。 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +25,10 @@ const SYN_MC = {
 const fpSyn = await F.fingerprint(SYN);
 const fpMc = await F.fingerprint(SYN_MC);
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/quiz/index.json'), 'utf8'));
-assert.equal(Object.keys(idx.fingerprints).length, 4, '正式資料只有 4 題已授權 Derived 配對題');
+// v0.16.1：原 4 題配對＋Howard 逐題授權 990 題 (content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json)
+const STAGE1 = JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json'), 'utf8')).questions.map(x => x.questionId);
+assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一階段逐題授權');
+assert.ok(!idx.fingerprints[SYN.questionId] && !idx.fingerprints[SYN_MC.questionId], '測試用合成題不在正式授權中');
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-fp-'));
 writeFileSync(join(tmp, 'index.json'), JSON.stringify({ ...idx, fingerprints: { ...idx.fingerprints, [SYN.questionId]: fpSyn, [SYN_MC.questionId]: fpMc } }));
 installDiskFetch(ROOT, { 'data/quiz/index.json': join(tmp, 'index.json') });
@@ -46,7 +49,7 @@ for q in json.load(sys.stdin): print(L.fp_canon(q)); print(L.content_fingerprint
   assert.equal(f2, fpMc);
 });
 
-test('新測驗快照記錄核心索引指紋，且以快照內容重算的指紋相同 (配對題 4 題)', async () => {
+test('新測驗快照記錄核心索引指紋，且以快照內容重算的指紋相同 (配對題：原 4 題及 v0.16.1 新授權)', async () => {
   const levelOf = sid => Number(sid.split('-')[1].slice(1));
   const scope = Object.keys(idx.senses).map(sid => ({ s: { senseId: sid, ceecLevel: levelOf(sid) }, e: { entryId: sid.replace(/-S\d{3}$/, '') } }));
   const data = { senseToEntry: new Map(scope.map(x => [x.s.senseId, x.e.entryId])), senseById: new Map() };
@@ -55,7 +58,7 @@ test('新測驗快照記錄核心索引指紋，且以快照內容重算的指�
   const av = B.availability(scope, { speech: true });
   const quiz = B.buildQuiz({ data, cfg, scope, avail: av, seed: 'fp-seed' });
   const qs = (quiz.questions || quiz).filter(q => q.type === 'matching');
-  assert.equal(qs.length, 4);
+  assert.ok(qs.length >= 4, String(qs.length));
   for (const q of qs) {
     assert.equal(q.fp, idx.fingerprints[q.questionId], q.questionId);
     assert.equal(await F.fingerprint(q), idx.fingerprints[q.questionId], '以快照內容重算');
@@ -63,7 +66,7 @@ test('新測驗快照記錄核心索引指紋，且以快照內容重算的指�
   // 舊紀錄 (v0.15.6 快照沒有 fp)：以快照內容計算，照常可重做
   const old = qs.map(q => { const { fp, ...rest } = q; return rest; });
   const r = await A.availabilityOf(old);
-  assert.deepEqual(r.reasons, [null, null, null, null]);
+  assert.deepEqual(r.reasons, qs.map(() => null));
 });
 
 test('影響題意或評分的欄位改變 → 不能重新作答；解析、翻譯改變不影響', async () => {
@@ -101,4 +104,30 @@ test('配對題英文字詞或中文字義改變 → changed；快照記錄的�
   assert.deepEqual(r.reasons, [null, 'changed', 'changed', 'changed']);
   assert.equal(A.fpReason(snap, null, undefined), 'unverified', '瀏覽器無法計算且舊紀錄沒有 fp：不繞過檢查');
   assert.equal(A.fpReason(snap, null, idx.fingerprints[q.questionId]), null, '無法計算時使用快照記錄的 fp');
+});
+
+/* Phase 5.1b (Howard 2026-12-15)：作答時可見的中文翻譯是辨義線索 → 列入指紋 (例句填空、克漏字類)；作答後才顯示翻譯的題型不受影響 */
+test('例句填空：作答前就顯示的中文翻譯改變 → changed；英翻中 (作答後才顯示翻譯) 不受影響；Python＝網站', async () => {
+  const CT = { questionId: 'Q-CEEC108-L1-0071-S002-CTD01', questionType: 'cloze-typing', senseId: 'CEEC108-L1-0071-S002', source: 'lexicon-auto', origin: 'derived',
+    ruleId: 'R-cloze-typing', ruleVersion: '1.2.0', questionText: 'We saw a brown _____ at the zoo yesterday.', correctAnswer: 'bear', acceptedAnswers: ['bear'],
+    hint: { firstLetter: 'b', letterCount: 4 }, translation: '我們昨天在動物園看到一隻棕熊。', partOfSpeech: 'n.', lemma: 'bear', group: 'n' };
+  const base = await F.fingerprint(CT);
+  assert.notEqual(await F.fingerprint({ ...CT, translation: '我們昨天在動物園看到一隻野豬。' }), base, '翻譯改變 → 指紋不同');
+  assert.notEqual(await F.fingerprint({ ...CT, translation: undefined }), base, '移除翻譯 → 指紋不同');
+  assert.equal(await F.fingerprint({ ...CT, explanation: '修正解析' }), base, '解析不影響');
+  assert.ok(F.TRANSLATION_CUE.has('cloze-typing') && !F.TRANSLATION_CUE.has('meaning-choice') && !F.TRANSLATION_CUE.has('matching'));
+  assert.equal(await F.fingerprint({ ...SYN_MC, translation: '新翻譯' }), fpMc, '英翻中作答後才顯示翻譯：不影響');
+  // 已授權 4 題配對的指紋不變 (projection 不含翻譯)
+  for (const q of bank.matchingSets()) assert.equal(await F.fingerprint(q), idx.fingerprints[q.questionId], q.questionId);
+  // 舊快照 (沒有 fp) 以快照內容重算，翻譯也在比對範圍
+  const tmp2 = mkdtempSync(join(tmpdir(), 'v6k-fp-ct-'));
+  writeFileSync(join(tmp2, 'q.json'), JSON.stringify([CT, { ...CT, translation: '另一個翻譯' }]));
+  const py = `import sys, json; sys.path.insert(0, 'tools'); import v6klib as L
+for q in json.load(open(sys.argv[1])): print(L.fp_canon(q)); print(L.content_fingerprint(q))`;
+  const r = spawnSync('python3', ['-c', py, join(tmp2, 'q.json')], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const [c1, f1, , f2] = r.stdout.trim().split('\n');
+  assert.equal(c1, F.fpCanon(CT));
+  assert.equal(f1, base);
+  assert.equal(f2, await F.fingerprint({ ...CT, translation: '另一個翻譯' }));
 });

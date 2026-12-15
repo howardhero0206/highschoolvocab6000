@@ -444,6 +444,7 @@ def active_content_docs(content_dir):
 
 
 FP_VERSION = 1
+FP_TRANSLATION_CUE = {'cloze-typing', 'cloze-choice', 'preposition', 'gsat-mock'}   # 作答時可見翻譯的題型 (Phase 5.1b)
 
 
 def _fp_canon(v):
@@ -477,9 +478,13 @@ def fp_projection(q):
     variants = sorted(q.get('answerVariants') or [], key=lambda v: ((v or {}).get('text') or '', _fp_canon(v)))
     opts = sorted(([o if isinstance(o, str) else (o.get('text') or ''), None if isinstance(o, str) else (o.get('senseId') or None)]
                    for o in q.get('options') or []), key=lambda x: (x[1] or '', x[0]))
-    return [FP_VERSION, t, q.get('questionText'), q.get('correctAnswer'), sorted(q.get('acceptedAnswers') or []), variants,
-            q.get('hint'), q.get('audio'), q.get('context'), q.get('highlight'), q.get('spans'), q.get('partOfSpeech'),
-            q.get('phrase'), q.get('phraseBlank'), q.get('form'), q.get('lemma'), q.get('group'), opts]
+    out = [FP_VERSION, t, q.get('questionText'), q.get('correctAnswer'), sorted(q.get('acceptedAnswers') or []), variants,
+           q.get('hint'), q.get('audio'), q.get('context'), q.get('highlight'), q.get('spans'), q.get('partOfSpeech'),
+           q.get('phrase'), q.get('phraseBlank'), q.get('form'), q.get('lemma'), q.get('group'), opts]
+    # Phase 5.1b：作答時可見的中文翻譯 (辨義線索) 列入指紋；與 js/quiz/fingerprint.js TRANSLATION_CUE 相同
+    if t in FP_TRANSLATION_CUE:
+        out.append(['translation', q.get('translation')])
+    return out
 
 
 def fp_canon(q):
@@ -508,6 +513,51 @@ def load_review_record(path):
     if d.get('recordSha256') != _h.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest():
         raise SystemExit(f'{path} 紀錄雜湊不符 (紀錄被手動修改；請用 tools/derived_review_pack.py 產生或核准)。')
     return d
+
+
+# ------------------------------------------------------------------
+# Phase 5.1b：聽力題 (聽音辨義、聽音拼字) 實機語音驗收閘門 (content/derived-tts-evidence.json；格式見 docs/TTS-ACCEPTANCE.md)
+# 與 tools/build_derived.mjs ttsEvidenceOk 同一定義：Howard 確認，且 iOS、Android、桌機三類實機 (real=true、mock 不算) 都 pass。
+# ------------------------------------------------------------------
+TTS_EVIDENCE_FORMAT = 'vocab6000-lab/derived-tts-evidence'
+TTS_REQUIRED_PLATFORMS = ('ios', 'android', 'desktop')
+TTS_TYPES = ('listening', 'listen-spell')
+
+
+def tts_evidence_ok(rec):
+    if not rec or (rec.get('howardConfirmed') or {}).get('by') not in APPROVERS:
+        return False
+    devs = [d for d in rec.get('devices') or [] if d and d.get('real') is True and not d.get('mock') and d.get('result') == 'pass']
+    return all(any(d.get('platform') == p for d in devs) for p in TTS_REQUIRED_PLATFORMS)
+
+
+def tts_verified_texts(content):
+    p = Path(content) / 'derived-tts-evidence.json'
+    if not p.exists():
+        return set()
+    d = load_json(p)
+    if d.get('format') != TTS_EVIDENCE_FORMAT:
+        raise SystemExit(f'{p} 格式不符 ({TTS_EVIDENCE_FORMAT})。')
+    return {str(r.get('text') or '').strip().lower() for r in d.get('evidence') or [] if tts_evidence_ok(r)}
+
+
+def tts_spoken_text(cix, q):
+    """執行期實際播放的文字＝題目詞形 (js/quiz/derived-ref.js：formText(formId) || questionText)。"""
+    f = cix['forms'].get(q.get('formId')) if cix else None
+    return ((f[1].get('text') if f else None) or q.get('questionText') or '').strip()
+
+
+def tts_gate_problems(content, cix, questions):
+    """授權聽力題前核對：播放文字必須有 Howard 確認的三平台實機驗收紀錄。questions：{questionId: 題目}。回傳 [(questionId, 原因)]。"""
+    ok = tts_verified_texts(content)
+    out = []
+    for qid, q in questions.items():
+        if q.get('questionType') not in TTS_TYPES:
+            continue
+        t = tts_spoken_text(cix, q)
+        if t.lower() not in ok:
+            out.append((qid, f'「{t}」沒有 Howard 確認的 iOS／Android／桌機實機語音驗收紀錄 (mock 不算)'))
+    return out
 
 
 def review_record_problems(record, questions):

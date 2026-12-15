@@ -6,6 +6,7 @@
    ========================================================================== */
 import { QUIZ_TYPES, TYPE_BY_KEY, AUTO_TYPES, SIZES, PER_QUESTION_SECONDS, WHOLE_MINUTES } from './types.js';
 import { rngFor, shuffle, balancedPositions, composeMatching, buildIndex, GENERATOR_VERSION } from './generate.js';
+import { leftOrderOf } from './matching.js';
 import * as bank from './bank.js';
 
 export const CONFIG_VERSION = 1;
@@ -367,6 +368,8 @@ export function buildQuiz(plan) {
           questionText: q.questionText, options: [], difficulty: q.difficulty || null,
           pairs: q.pairs.map(p => ({ senseId: p.senseId, entryId: p.entryId, formId: p.formId, word: p.word, pos: p.pos, meaning: p.meaning, questionId: q.questionId })),
           meaningOrder: shuffle([0, 1, 2, 3], rnd),
+          // Phase 5.1b：左欄獨立重排 (另用以題目 ID 為種子的亂數，不影響本份測驗其他題目的抽題結果)
+          leftOrder: shuffle([0, 1, 2, 3], rngFor('left:' + seed + ':' + q.questionId)),
         };
         const fp = bank.fingerprintOf(q.questionId);
         if (fp) snap.fp = fp;
@@ -389,6 +392,7 @@ export function buildQuiz(plan) {
           questionId: 'matching:' + m.pairs.map(p => p.senseId).join('+'), type: 'matching', questionType: 'matching',
           senseId: m.pairs[0].senseId, entryId: m.pairs[0].entryId, source: 'lexicon-auto', reviewStatus: 'auto', validationStatus: 'passed',
           questionText: '配對英文字詞與中文字義', options: [], pairs: m.pairs, meaningOrder: m.meaningOrder, difficulty: null,
+          leftOrder: shuffle(m.pairs.map((_, k) => k), rngFor('left:' + seed + ':' + m.pairs.map(p => p.senseId).join('+'))),
         };
         out.push(snap);
         m.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
@@ -467,6 +471,8 @@ export function reshuffle(questions, seed) {
   const pos = balancedPositions(choice.length, rnd);
   choice.forEach((q, i) => placeAnswer(q, pos[i], rnd));
   qs.forEach(q => { if (q.type === 'matching') q.meaningOrder = shuffle(q.meaningOrder.slice(), rnd); });
+  // Phase 5.1b：左欄也重新排列 (獨立亂數，不改變既有的題序與選項排列結果)
+  qs.forEach(q => { if (q.type === 'matching') q.leftOrder = shuffle(leftOrderOf(q).slice(), rngFor('reshuffle-left:' + seed + ':' + q.questionId)); });
   qs.forEach((q, i) => { q.n = i; });
   return qs;
 }

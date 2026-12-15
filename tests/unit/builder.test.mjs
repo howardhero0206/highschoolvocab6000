@@ -36,7 +36,12 @@ test('可用題數依正式題庫索引動態計算', () => {
   const senses = t => Object.values(index.senses).filter(m => m & (1 << index.types.indexOf(t))).length;
   for (const t of ['cloze-choice', 'polysemy', 'rare-sense', 'preposition']) assert.equal(av.byType[t].questions, senses(t), t);
   assert.equal(av.byType.matching.questions, Object.keys(index.matching).length, '配對題依固定 4 組計算');
-  for (const t of ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice']) {
+  // v0.16.1：Howard 逐題授權的 Derived 題 (英翻中、中翻英、拼字、例句填空、詞性辨識) 依索引計算；聽力題實機語音驗收前未開放
+  for (const t of ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice']) {
+    assert.ok(senses(t) > 0, t);
+    assert.equal(av.byType[t].questions, senses(t), t);
+  }
+  for (const t of ['listening', 'listen-spell']) {
     assert.equal(av.byType[t].questions, 0, t);
     assert.equal(av.byType[t].reason, 'not-open', t);
   }
@@ -46,9 +51,12 @@ test('可用題數依正式題庫索引動態計算', () => {
 
 test('題型選擇：自選只用已勾選且可出題的題型；混合用全部可出題的題型', () => {
   const av = B.availability(allScope, { speech: true });
-  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'spelling'] }, av), ['cloze-choice']);
+  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'listen-spell'] }, av), ['cloze-choice']);
+  assert.deepEqual(B.typesFor({ ...B.defaultConfig(), types: ['cloze-choice', 'spelling'] }, av), ['cloze-choice', 'spelling']);
+  // 混合：全部可出題的題型，但新題型 (Derived 程式組題，只開放自選) 不納入；配對題只用原 4 題
+  const CUSTOM_ONLY = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice', 'listening', 'listen-spell'];
   const mixed = B.typesFor({ ...B.defaultConfig(), mode: 'mixed' }, av);
-  assert.deepEqual(mixed.sort(), QUIZ_TYPES.map(t => t.key).filter(t => av.byType[t].questions > 0).sort());
+  assert.deepEqual(mixed.sort(), QUIZ_TYPES.map(t => t.key).filter(t => av.byType[t].questions > 0 && !CUSTOM_ONLY.includes(t)).sort());
 });
 
 test('出題：固定種子可重現、每個字義最多一題、答案位置平均', async () => {

@@ -28,9 +28,23 @@ function makeFixture(name, setup) {
   const dir = `/tmp/v6k-p2-${name}`;
   rmSync(dir, { recursive: true, force: true });
   cpSync(join(ROOT, 'content'), join(dir, 'content'), { recursive: true });
+  preStage1Authorization(join(dir, 'content'));
   setup(join(dir, 'content'));
   py('tools/build_data.py', '--content', join(dir, 'content'), '--out', join(dir, 'data'), '--quiet');
   return join(dir, 'data');
+}
+/* Phase 5.1b 第一階段 (v0.16.1) 起 repo 已逐題授權 990 題；partial／full fixture 測試題型引擎，先還原為 v0.16.0 授權狀態
+   (quiz-rules.json authorized 與 derived-pinned.json 只留原 4 題配對，與 v0.16.0 逐筆相同)。正式資料另由 official 區塊測試。 */
+const MATCH4_ALL = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
+function preStage1Authorization(c) {
+  const rp = join(c, 'quiz-rules.json');
+  const rd = JSON.parse(readFileSync(rp, 'utf8'));
+  rd.authorized = rd.authorized.filter(a => (a.questions || []).every(x => MATCH4_ALL.includes(x.questionId)));
+  writeFileSync(rp, JSON.stringify(rd, null, 2) + '\n');
+  const pp = join(c, 'derived-pinned.json');
+  const pd = JSON.parse(readFileSync(pp, 'utf8'));
+  pd.questions = pd.questions.filter(q => MATCH4_ALL.includes(q.questionId));
+  writeFileSync(pp, JSON.stringify(pd, null, 2) + '\n');
 }
 /* Phase 5.1a：暫存 fixture 只測題型引擎，不經審查包流程 (authorizationPolicy.requireReviewRecord=false)；
    full 另模擬「日後 Howard 決定全部開放」：熟字僻義納入 Derived 並重新組題、題型策略全部情境開放 (正式設定見 content/quiz-type-policy.json)。 */
@@ -164,37 +178,41 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
   });
   const browser = await chromium.launch();
 
-  /* ---------- official：Pilot 100 正式資料 (已核准 300 題＋4 題授權配對；其餘題型暫未開放) ---------- */
+  /* ---------- official：正式資料 (Authored 已核准題＋原 4 題授權配對＋v0.16.1 Howard 逐題授權 990 題；聽力題暫未開放) ---------- */
   await withServer(8791, null, async base => {
-    const OPEN = ['cloze-choice', 'gsat-mock', 'matching', 'polysemy', 'preposition', 'rare-sense'];
+    // v0.16.1：新題型 (英翻中、中翻英、拼字、例句填空、詞性辨識、新配對) 只在自選題型；混合只用原本的 6 種題型
+    const OPEN = ['cloze-choice', 'cloze-typing', 'gsat-mock', 'matching', 'meaning-choice', 'polysemy', 'pos-choice', 'preposition', 'rare-sense', 'spelling', 'word-choice'];
+    const MIXED_OK = ['cloze-choice', 'gsat-mock', 'matching', 'polysemy', 'preposition', 'rare-sense'];
     const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
     const p = await page(browser, { viewport: { width: 1280, height: 860 } });
     await boot(p, base);
     const chips = await typeChips(p, base);
     ok('[official] 13 種題型都顯示在測驗設定', Object.keys(chips).length === 13, Object.keys(chips).length);
-    ok('[official] 只開放已核准的 5 種 Authored 題型及逐題授權的配對題', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
+    ok('[official] 自選開放已核准的 5 種 Authored 題型、配對題及 v0.16.1 逐題授權的 5 種新題型', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
     const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.querySelector('.qz-avail').textContent])));
-    ok('[official] 未授權的 7 種題型標示「暫未開放」', Object.keys(labels).length === 7 && Object.values(labels).every(t => t.startsWith('暫未開放')), JSON.stringify(labels));
-    await p.click('.qz-type[data-v="spelling"]', { force: true });
-    const picked = await p.evaluate(() => document.querySelector('.qz-type[data-v="spelling"]').getAttribute('aria-checked'));
+    ok('[official] 未授權的 2 種聽力題型標示「暫未開放」', Object.keys(labels).sort().join() === 'listen-spell,listening' && Object.values(labels).every(t => t.startsWith('暫未開放')), JSON.stringify(labels));
+    await p.click('.qz-type[data-v="listen-spell"]', { force: true });
+    const picked = await p.evaluate(() => document.querySelector('.qz-type[data-v="listen-spell"]').getAttribute('aria-checked'));
     ok('[official] 點選暫未開放題型不會被選取', picked === 'false', picked);
-    const bad = await runQuiz(p, base, { mode: 'custom', types: ['spelling', 'listening'], size: 10 });
+    const bad = await runQuiz(p, base, { mode: 'custom', types: ['listen-spell', 'listening'], size: 10 });
     ok('[official] 只選暫未開放題型時不能開始測驗', bad.error === 'start-disabled', JSON.stringify(bad.error || bad.att));
     const idx = await p.evaluate(async () => { const r = await fetch('/highschoolvocab6000/data/quiz/index.json'); return r.json(); });
     const per = {}; Object.entries(idx.counts).forEach(([k, n]) => { const t = k.split('/')[1]; per[t] = (per[t] || 0) + n; });
     const mfc = (await p.evaluate(async () => (await fetch('/highschoolvocab6000/data/manifest.json')).json())).counts;
     const total = Object.values(per).reduce((a, b) => a + b, 0);
-    ok(`[official] 題庫索引只含已核准及已授權題型 (共 ${total} 題，Pilot 304 題)`, Object.keys(per).sort().join() === OPEN.join() && total === mfc.approvedQuestions + mfc.derivedQuestions && total >= 304 && per.matching === 4, JSON.stringify(per));
+    ok(`[official] 題庫索引只含已核准及已授權題型 (共 ${total} 題，Pilot 304 題)`, Object.keys(per).sort().join() === OPEN.join() && total === mfc.approvedQuestions + mfc.derivedQuestions && total >= 304 && per.matching === Object.keys(idx.matching).length && MATCH4.every(q => idx.matching[q])
+      && JSON.stringify(idx.typePolicy.matching.allContextsQuestionIds) === JSON.stringify(MATCH4), JSON.stringify(per));
     for (const t of OPEN) {
       p.errs.length = 0;
       const r = await runQuiz(p, base, { mode: 'custom', types: [t], size: 5 });
       const good = r.att && r.att.n >= 1 && r.att.types.join() === t && r.att.correct === r.att.n - 1;
-      ok(`[official] ${t}：正式題目出題、作答、評分 (第 1 題答錯)`, good && (t !== 'matching' || r.seen.every(x => MATCH4.includes(x.qid))), JSON.stringify(r.att || r.error));
+      ok(`[official] ${t}：正式題目出題、作答、評分 (第 1 題答錯)`, good && (t !== 'matching' || r.seen.every(x => idx.matching[x.qid])), JSON.stringify(r.att || r.error));
       ok(`[official] ${t}：無頁面錯誤`, !p.errs.length, p.errs.slice(0, 2).join(' | '));
     }
     const mix = await runQuiz(p, base, { mode: 'mixed', types: TYPES, size: 30 }, { wrongFirst: false });
     const mixTypes = [...new Set(mix.seen.map(x => x.type))];
-    ok('[official] 混合測驗只出已開放題型且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => OPEN.includes(t)) && mix.att && mix.att.correct === mix.att.n, mixTypes.join(',') + ' ' + JSON.stringify(mix.att));
+    ok('[official] 混合測驗只出原有題型 (v0.16.1 新題型不納入、配對只用原 4 題) 且全部答對計分正確', mixTypes.length >= 3 && mixTypes.every(t => MIXED_OK.includes(t))
+      && mix.seen.filter(x => x.type === 'matching').every(x => MATCH4.includes(x.qid)) && mix.att && mix.att.correct === mix.att.n, mixTypes.join(',') + ' ' + JSON.stringify(mix.att));
     // v0.9.0：第三輪 Authored 新題可依指定字義 (學習計畫) 出題、作答並記錄
     {
       const R3 = { 'CEEC108-L4-0236-S001': 'Q-CEEC108-L4-0236-S001-PY01', 'CEEC108-L6-0255-S005': 'Q-CEEC108-L6-0255-S005-RS01', 'CEEC108-L5-0263-S001': 'Q-CEEC108-L5-0263-S001-CC01', 'CEEC108-L6-0219-S001': 'Q-CEEC108-L6-0219-S001-PR01', 'CEEC108-L1-0232-S002': 'Q-CEEC108-L1-0232-S002-PY01' };

@@ -2,7 +2,7 @@
  "format": "vocab6000-lab/data-manifest",
  "formatVersion": 1,
  "schemaVersion": "1.0.1",
- "dataVersion": "0.16.0",
+ "dataVersion": "0.16.1",
  "dataset": "ceec108-vocabulary6000",
  "sourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
  "generator": "tools/build_data.py",
@@ -12,8 +12,8 @@
   "completeEntries": 6012,
   "approvedSenses": 10189,
   "approvedQuestions": 10990,
-  "derivedQuestions": 4,
-  "derivedCandidates": 54667,
+  "derivedQuestions": 994,
+  "derivedCandidates": 54531,
   "derivedExcluded": 0,
   "derivedBlockedByPolicy": 0
  },
@@ -25,9 +25,9 @@
    "completeEntries": 1002,
    "approvedSenses": 2215,
    "approvedQuestions": 2364,
-   "derivedQuestions": 0,
+   "derivedQuestions": 223,
    "contentVersion": "98a8f68fb923",
-   "questionBankVersion": "317cb2bc4da6",
+   "questionBankVersion": "e3e214713dd2",
    "summary": "levels/L1/summary.json",
    "detail": [
     "levels/L1/detail-01.json",
@@ -44,10 +44,17 @@
    ],
    "quiz": [
     "quiz/L1/cloze-choice.json",
+    "quiz/L1/cloze-typing.json",
     "quiz/L1/gsat-mock.json",
+    "quiz/L1/matching.json",
+    "quiz/L1/meaning-choice.json",
     "quiz/L1/polysemy.json",
+    "quiz/L1/pos-choice.json",
     "quiz/L1/preposition.json",
-    "quiz/L1/rare-sense.json"
+    "quiz/L1/rare-sense.json",
+    "quiz/L1/spelling.json",
+    "quiz/L1/word-choice.json",
+    "quiz/L1/lex.json"
    ],
    "batches": [
     "B-L1-000-R02",
@@ -71,9 +78,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1815,
    "approvedQuestions": 1952,
-   "derivedQuestions": 0,
+   "derivedQuestions": 227,
    "contentVersion": "975ca3d22f8d",
-   "questionBankVersion": "0ab39ce7d6cf",
+   "questionBankVersion": "814c67a2624b",
    "summary": "levels/L2/summary.json",
    "detail": [
     "levels/L2/detail-01.json",
@@ -90,10 +97,16 @@
    ],
    "quiz": [
     "quiz/L2/cloze-choice.json",
+    "quiz/L2/cloze-typing.json",
     "quiz/L2/gsat-mock.json",
+    "quiz/L2/meaning-choice.json",
     "quiz/L2/polysemy.json",
+    "quiz/L2/pos-choice.json",
     "quiz/L2/preposition.json",
-    "quiz/L2/rare-sense.json"
+    "quiz/L2/rare-sense.json",
+    "quiz/L2/spelling.json",
+    "quiz/L2/word-choice.json",
+    "quiz/L2/lex.json"
    ],
    "batches": [
     "B-L2-000-R02",
@@ -117,9 +130,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1622,
    "approvedQuestions": 1768,
-   "derivedQuestions": 1,
+   "derivedQuestions": 165,
    "contentVersion": "80e2236d7d2c",
-   "questionBankVersion": "214d5c444b9d",
+   "questionBankVersion": "4b912c8947b0",
    "summary": "levels/L3/summary.json",
    "detail": [
     "levels/L3/detail-01.json",
@@ -136,11 +149,16 @@
    ],
    "quiz": [
     "quiz/L3/cloze-choice.json",
+    "quiz/L3/cloze-typing.json",
     "quiz/L3/gsat-mock.json",
     "quiz/L3/matching.json",
+    "quiz/L3/meaning-choice.json",
     "quiz/L3/polysemy.json",
+    "quiz/L3/pos-choice.json",
     "quiz/L3/preposition.json",
     "quiz/L3/rare-sense.json",
+    "quiz/L3/spelling.json",
+    "quiz/L3/word-choice.json",
     "quiz/L3/lex.json"
    ],
    "batches": [
@@ -165,9 +183,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1558,
    "approvedQuestions": 1707,
-   "derivedQuestions": 0,
+   "derivedQuestions": 129,
    "contentVersion": "b412fdb25223",
-   "questionBankVersion": "6c53fc4bc09c",
+   "questionBankVersion": "5261c6011cf2",
    "summary": "levels/L4/summary.json",
    "detail": [
     "levels/L4/detail-01.json",
@@ -184,10 +202,17 @@
    ],
    "quiz": [
     "quiz/L4/cloze-choice.json",
+    "quiz/L4/cloze-typing.json",
     "quiz/L4/gsat-mock.json",
+    "quiz/L4/matching.json",
+    "quiz/L4/meaning-choice.json",
     "quiz/L4/polysemy.json",
+    "quiz/L4/pos-choice.json",
     "quiz/L4/preposition.json",
-    "quiz/L4/rare-sense.json"
+    "quiz/L4/rare-sense.json",
+    "quiz/L4/spelling.json",
+    "quiz/L4/word-choice.json",
+    "quiz/L4/lex.json"
    ],
    "batches": [
     "B-L4-000-R01",
@@ -211,9 +236,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1531,
    "approvedQuestions": 1654,
-   "derivedQuestions": 1,
+   "derivedQuestions": 143,
    "contentVersion": "702854b18fcb",
-   "questionBankVersion": "3df0e0fe7f71",
+   "questionBankVersion": "35225ac26023",
    "summary": "levels/L5/summary.json",
    "detail": [
     "levels/L5/detail-01.json",
@@ -230,11 +255,16 @@
    ],
    "quiz": [
     "quiz/L5/cloze-choice.json",
+    "quiz/L5/cloze-typing.json",
     "quiz/L5/gsat-mock.json",
     "quiz/L5/matching.json",
+    "quiz/L5/meaning-choice.json",
     "quiz/L5/polysemy.json",
+    "quiz/L5/pos-choice.json",
     "quiz/L5/preposition.json",
     "quiz/L5/rare-sense.json",
+    "quiz/L5/spelling.json",
+    "quiz/L5/word-choice.json",
     "quiz/L5/lex.json"
    ],
    "batches": [
@@ -259,9 +289,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1448,
    "approvedQuestions": 1545,
-   "derivedQuestions": 2,
+   "derivedQuestions": 107,
    "contentVersion": "f9a640cf0a22",
-   "questionBankVersion": "5a3f4ce88669",
+   "questionBankVersion": "50a0ab122f97",
    "summary": "levels/L6/summary.json",
    "detail": [
     "levels/L6/detail-01.json",
@@ -278,11 +308,16 @@
    ],
    "quiz": [
     "quiz/L6/cloze-choice.json",
+    "quiz/L6/cloze-typing.json",
     "quiz/L6/gsat-mock.json",
     "quiz/L6/matching.json",
+    "quiz/L6/meaning-choice.json",
     "quiz/L6/polysemy.json",
+    "quiz/L6/pos-choice.json",
     "quiz/L6/preposition.json",
     "quiz/L6/rare-sense.json",
+    "quiz/L6/spelling.json",
+    "quiz/L6/word-choice.json",
     "quiz/L6/lex.json"
    ],
    "batches": [
@@ -703,14 +738,39 @@
    "sha256": "6999b34812ce851a22bf49ed0964e04dd8ae37f2f2b1fad07f3cf82ef72a1566"
   },
   {
+   "path": "quiz/L1/cloze-typing.json",
+   "bytes": 82724,
+   "sha256": "2199845faff7e5044f668ea2d777b4fe4e3114d864f7fc84090201ad3356eee0"
+  },
+  {
    "path": "quiz/L1/gsat-mock.json",
    "bytes": 186748,
    "sha256": "3600ff7b305efe603a967ef5e2ea04b75f031709f4c1c532fc3cd1374033eac9"
   },
   {
+   "path": "quiz/L1/lex.json",
+   "bytes": 1241,
+   "sha256": "11fcd2e09a6f095cfccfecd00d3b3255f08ce6dc3a600db6d0eff7daccca949f"
+  },
+  {
+   "path": "quiz/L1/matching.json",
+   "bytes": 248,
+   "sha256": "5efab5891bc4bb7cf6240003428226a16e40ad66b96262bfcc72f654b93088de"
+  },
+  {
+   "path": "quiz/L1/meaning-choice.json",
+   "bytes": 108348,
+   "sha256": "c2c43dce1b38058925d6984ec0bea583f2d20ef5304abc17ff9374886a1f1901"
+  },
+  {
    "path": "quiz/L1/polysemy.json",
    "bytes": 1312830,
    "sha256": "41669054f678758bad295e213a2110740599da7bdf60bc52ed44182adcef59b7"
+  },
+  {
+   "path": "quiz/L1/pos-choice.json",
+   "bytes": 99064,
+   "sha256": "613e000c301a1f4d6cad9812b8eccb72d28684a3d4f2eb45e5511dcee02f5d8c"
   },
   {
    "path": "quiz/L1/preposition.json",
@@ -723,9 +783,24 @@
    "sha256": "b2d858a26a79fc570bda7b783da9a9fc5777113732c4aac6038b5fc2ffb852c4"
   },
   {
+   "path": "quiz/L1/spelling.json",
+   "bytes": 68856,
+   "sha256": "5cb820b2cdc44ccf7057abac550f0b28ee7be44add21da69c6bd8663bc923b85"
+  },
+  {
+   "path": "quiz/L1/word-choice.json",
+   "bytes": 142649,
+   "sha256": "aaf1f2eb2dd2108e371055ba16d5de2e47628e9c11242f03877cfbc122671d15"
+  },
+  {
    "path": "quiz/L2/cloze-choice.json",
    "bytes": 513905,
    "sha256": "5480983b5a27d460a07dfc8dfd3d3cd565d1c5d1eee0fdef35bd95ba66773941"
+  },
+  {
+   "path": "quiz/L2/cloze-typing.json",
+   "bytes": 80054,
+   "sha256": "d465ffc35fe8bf649e87a9456d990df8f70aa4f78e3df93e5447450f068e490d"
   },
   {
    "path": "quiz/L2/gsat-mock.json",
@@ -733,9 +808,24 @@
    "sha256": "bb11948e809b8348f0999ff4476887c649e745031c9875f324dafee9f43f5ae6"
   },
   {
+   "path": "quiz/L2/lex.json",
+   "bytes": 104,
+   "sha256": "6b892efae736e66f57bc97214f7657685dd61e4fa5eccbe2db03a4af61167049"
+  },
+  {
+   "path": "quiz/L2/meaning-choice.json",
+   "bytes": 174417,
+   "sha256": "96c2802e9ca5270a67c05dc280cc4d59077380c4ecd9b1f688787131afed9ca2"
+  },
+  {
    "path": "quiz/L2/polysemy.json",
    "bytes": 900788,
    "sha256": "09bd6be34d39d0b83c49414fbdeb3dc4635bcce094b7c3e8fef8d05fa1e0fa6a"
+  },
+  {
+   "path": "quiz/L2/pos-choice.json",
+   "bytes": 97685,
+   "sha256": "f11c8137f0eaf0032fdf85d7592a9c341573fca25805418d351ad0f1958e3a4f"
   },
   {
    "path": "quiz/L2/preposition.json",
@@ -748,9 +838,24 @@
    "sha256": "8fb81b4a11a0d71749ef84d42b69581e2a430983bc4cf32c2c9ba03e2c0d2a4d"
   },
   {
+   "path": "quiz/L2/spelling.json",
+   "bytes": 62227,
+   "sha256": "d634eba25ba8eb3d8bfe0383f6baf7d9646050c9fda55b8881e3593a41dd7ab5"
+  },
+  {
+   "path": "quiz/L2/word-choice.json",
+   "bytes": 145059,
+   "sha256": "1ed30d5fe01fcd66a75e2c504631519c771b909536dfebca669c91ca860ef1f8"
+  },
+  {
    "path": "quiz/L3/cloze-choice.json",
    "bytes": 510620,
    "sha256": "5b4228a4b7fc88a7a5d85ed6355ca059bc022deaa309e6b12c964078b17a96ac"
+  },
+  {
+   "path": "quiz/L3/cloze-typing.json",
+   "bytes": 64857,
+   "sha256": "fd670a1d4d9dce53411e213c4e2a576649cbec85b418a588149363be34e14d0b"
   },
   {
    "path": "quiz/L3/gsat-mock.json",
@@ -759,18 +864,28 @@
   },
   {
    "path": "quiz/L3/lex.json",
-   "bytes": 547,
-   "sha256": "36c6a1a1faf941a8588584ba3e49f80e120e09990782065d56ed66b8247523be"
+   "bytes": 920,
+   "sha256": "8a7ecf496e109de4cfc0a8f108918a6c6ef5ec3a99922b8fec69d81c2f2cf831"
   },
   {
    "path": "quiz/L3/matching.json",
-   "bytes": 226,
-   "sha256": "94d68c909ad9f978247f0e7a870a94ae7db16e71df82788dc613e7212bc25e90"
+   "bytes": 236,
+   "sha256": "e7404c98911c7d433a63ebb41247447701a7bdb6715e58b4430681c94c558f6d"
+  },
+  {
+   "path": "quiz/L3/meaning-choice.json",
+   "bytes": 113408,
+   "sha256": "529cb9d2d27daa2c103a6c40d09761efc9dbdaeccb006ad80bbde47ba2bb48f6"
   },
   {
    "path": "quiz/L3/polysemy.json",
    "bytes": 717739,
    "sha256": "748fbcd78e247a929b54b866b20ae4b0e616d7fb040ba3c80a5e2142a9100cae"
+  },
+  {
+   "path": "quiz/L3/pos-choice.json",
+   "bytes": 78435,
+   "sha256": "c9f602165708df7abdf511a075c49bc07877bf6b00332cc53034a924b3344b54"
   },
   {
    "path": "quiz/L3/preposition.json",
@@ -783,9 +898,24 @@
    "sha256": "6a4e82f0f61122094cafe6b82fef11b38834e483d13d78802610c018d8939ed5"
   },
   {
+   "path": "quiz/L3/spelling.json",
+   "bytes": 47624,
+   "sha256": "31049f1be8c4603e2dc815e883b79f10e0717d44654a20cde8ba0cb6e328c373"
+  },
+  {
+   "path": "quiz/L3/word-choice.json",
+   "bytes": 105096,
+   "sha256": "8eda69a7d040b56cb14cc8002d8367f0a2dd01a0d64f957c013eeb2233de1030"
+  },
+  {
    "path": "quiz/L4/cloze-choice.json",
    "bytes": 509371,
    "sha256": "534e872fee8df66c0f21244462d8f3dc8bad64896b3a0c40e159a41804d29034"
+  },
+  {
+   "path": "quiz/L4/cloze-typing.json",
+   "bytes": 47392,
+   "sha256": "1536f5ffcd4cb1ab2035365523069778e7a810860f12fab0afd061c8aff66e55"
   },
   {
    "path": "quiz/L4/gsat-mock.json",
@@ -793,9 +923,29 @@
    "sha256": "78360e209e4cb11dabca65362b969d39aa82d8e1cd80771602b5aebeb586dfa0"
   },
   {
+   "path": "quiz/L4/lex.json",
+   "bytes": 2062,
+   "sha256": "7dd29314404b7dc64713f830a3de46542a2ecf1f5702f72ae8e3cc11cc7aca4f"
+  },
+  {
+   "path": "quiz/L4/matching.json",
+   "bytes": 276,
+   "sha256": "401fc4925e25401c63601f38c855d3a321e1dcf231a74371e819a425753908b8"
+  },
+  {
+   "path": "quiz/L4/meaning-choice.json",
+   "bytes": 103026,
+   "sha256": "c4eabda6c6ea6c086788c6ccabb4c60ef0f4ec0281507c4b362a1ccbbdd0b222"
+  },
+  {
    "path": "quiz/L4/polysemy.json",
    "bytes": 688901,
    "sha256": "66142a4864b3fc2ceabc09af0a0d0a375316c2039b3bebbb568286010459f906"
+  },
+  {
+   "path": "quiz/L4/pos-choice.json",
+   "bytes": 63937,
+   "sha256": "e1ed7e1d6558a28a9edddf750463a9e3c34247ddd06f7f6fcb7b554eb948c6c2"
   },
   {
    "path": "quiz/L4/preposition.json",
@@ -808,9 +958,24 @@
    "sha256": "66e4c8a56f54f3890ab5c476f7811331be45a722885d3e202152a263112f69fc"
   },
   {
+   "path": "quiz/L4/spelling.json",
+   "bytes": 30300,
+   "sha256": "55769a051f756dabb76254e10a6d3cb108bd05c31dc4325aefde77edecb19f80"
+  },
+  {
+   "path": "quiz/L4/word-choice.json",
+   "bytes": 80086,
+   "sha256": "df6b9c4ec805c7677c5f2f4c968c272b52ac49b8e4396459384d0a59415f947e"
+  },
+  {
    "path": "quiz/L5/cloze-choice.json",
    "bytes": 533433,
    "sha256": "fab74ff1c0a854c6b507bdad9a0d64e72b193a894a1f3a3b6588bf2f15fd875b"
+  },
+  {
+   "path": "quiz/L5/cloze-typing.json",
+   "bytes": 63032,
+   "sha256": "bd649db0b0e44ec62de8837041b4b26826aee735d8dda0416671ea40dde74f39"
   },
   {
    "path": "quiz/L5/gsat-mock.json",
@@ -819,18 +984,28 @@
   },
   {
    "path": "quiz/L5/lex.json",
-   "bytes": 534,
-   "sha256": "65afc6bd014ad118e1187340276bc894e0a90e83cc1fb1f38517fc8758fa012f"
+   "bytes": 939,
+   "sha256": "63812300cb1dea52bc33c6a54ec053330d929ed03ddc96606bb0e856b93d0608"
   },
   {
    "path": "quiz/L5/matching.json",
-   "bytes": 226,
-   "sha256": "713f1eb6411252edc532e841ce046e2f1bc86484a698a4e2f78de6ededc8697e"
+   "bytes": 236,
+   "sha256": "2db4989b2034f8b626b2f7268d9d18dd78b2f118059efaaafc92b4dd3cfa36ba"
+  },
+  {
+   "path": "quiz/L5/meaning-choice.json",
+   "bytes": 104770,
+   "sha256": "e840599b385529710ac02d41534d8cba38afe94df189472debe4dd31788b718b"
   },
   {
    "path": "quiz/L5/polysemy.json",
    "bytes": 669127,
    "sha256": "89a653e9adbcc7af343aaa0db7133dd92625876e7085151cfdb8cf09280979a1"
+  },
+  {
+   "path": "quiz/L5/pos-choice.json",
+   "bytes": 71275,
+   "sha256": "3ea196047821a85f141e89e210c613e34a2137ce1ebfa136e05f6e4d958a9f5f"
   },
   {
    "path": "quiz/L5/preposition.json",
@@ -843,9 +1018,24 @@
    "sha256": "04310bd43244472d9057fb530c991993620934ed4ab754f47550685570f18516"
   },
   {
+   "path": "quiz/L5/spelling.json",
+   "bytes": 41230,
+   "sha256": "8c41dd74c2187fdcc4fe200a5dc475520850342e9061c641170f71049c5e92a5"
+  },
+  {
+   "path": "quiz/L5/word-choice.json",
+   "bytes": 85689,
+   "sha256": "76fe7f02d5e1bd964748081f45b2dd2f812d0b6fc166fc4f920e20de6bc9796b"
+  },
+  {
    "path": "quiz/L6/cloze-choice.json",
    "bytes": 561929,
    "sha256": "28dea3b597709404399e432402e1c3452144244b2962429bb740adffb021d0ce"
+  },
+  {
+   "path": "quiz/L6/cloze-typing.json",
+   "bytes": 39028,
+   "sha256": "bdb17486df0ae1a8eea5c2fc95beff7a65c7222e4c0f64e3b2483277d9a5913c"
   },
   {
    "path": "quiz/L6/gsat-mock.json",
@@ -854,18 +1044,28 @@
   },
   {
    "path": "quiz/L6/lex.json",
-   "bytes": 941,
-   "sha256": "601e77641c210325e57146c086a77eba7a005663c8bc997cb7add322f8811a50"
+   "bytes": 1356,
+   "sha256": "a299fb42a8d6cfd1abf0c59bc237602b24346989d42cc241cbeab1938cd7d2c8"
   },
   {
    "path": "quiz/L6/matching.json",
-   "bytes": 236,
-   "sha256": "f6f3c75b1bae941792ef71c3f86256d401c15e665e55bbf67a438c7e34ab9fb9"
+   "bytes": 248,
+   "sha256": "0e1abfa6833e8fe9584cff4442b23c455321b27c03a1221c4a5f47272d48cee7"
+  },
+  {
+   "path": "quiz/L6/meaning-choice.json",
+   "bytes": 78722,
+   "sha256": "97d1e6607cabc6bc9366b91a70babc256f54d4a854315186c67efaf590637fe9"
   },
   {
    "path": "quiz/L6/polysemy.json",
    "bytes": 587332,
    "sha256": "e8bf051712cf00d005bdbcab07907d1c2db7510affaadb4075d580fe503becda"
+  },
+  {
+   "path": "quiz/L6/pos-choice.json",
+   "bytes": 64837,
+   "sha256": "b177d4258ed1ca9db904fb80b3fa98be24700f192a152c3ec1067194e5586d36"
   },
   {
    "path": "quiz/L6/preposition.json",
@@ -878,9 +1078,19 @@
    "sha256": "f55a21a55924431164b9482bf498e6f0ddd8b5bc185ba6e3632a9235f2feff8c"
   },
   {
+   "path": "quiz/L6/spelling.json",
+   "bytes": 22657,
+   "sha256": "3e41718a36b23c9885924e2321251b208dbc2fe51f887cffd4fddfa6ebcf54b4"
+  },
+  {
+   "path": "quiz/L6/word-choice.json",
+   "bytes": 71803,
+   "sha256": "b810e95b6befc812ae6f8525fbf18ec555b6415a666b197780c63c4d0d767d73"
+  },
+  {
    "path": "quiz/index.json",
-   "bytes": 270803,
-   "sha256": "934e030e4dfd38086efaaa017ee4d234218883479f91564fe1027708912922e2"
+   "bytes": 322987,
+   "sha256": "147b4f9d1c3d29dd7a17d1b937a7bba9cc69e437c48dc76b70ccd0e5d0e159d7"
   }
  ]
 }

@@ -17,8 +17,10 @@ const revokedIndex = { ...idx, matching: { ...idx.matching } };
 delete revokedIndex.matching[REVOKED];
 revokedIndex.fingerprints = { ...idx.fingerprints };
 delete revokedIndex.fingerprints[REVOKED];
-// 撤銷後建置不再輸出 Level 3 配對題檔案 (L3 只有這一題)
+// 模擬撤銷後的建置：Level 3 配對題檔案不再含這題。測試只關注原 4 題，因此直接不載入 Level 3 配對題檔案
+// (v0.16.1 起 L3 另有一題只在自選題型出現的新配對題，不影響本測試)
 revokedIndex.levels = { ...idx.levels, 3: idx.levels['3'].filter(t => t !== 'matching') };
+const LEGACY = idx.typePolicy.matching.allContextsQuestionIds;
 writeFileSync(join(tmp, 'index.json'), JSON.stringify(revokedIndex));
 const map = { 'data/quiz/index.json': join(tmp, 'index.json') };
 installDiskFetch(ROOT, map);
@@ -33,8 +35,8 @@ const matchingSnap = q => ({ questionId: q.questionId, type: 'matching', questio
 test('撤銷授權：索引不再列出的 Derived 題不能重新作答；仍授權的照常', async () => {
   await bank.loadBase();
   await bank.loadTypes(['matching'], [3, 5, 6]);
-  const kept = bank.matchingSets();
-  assert.equal(kept.length, 3, '撤銷後 3 組仍可出題');
+  const kept = bank.matchingSets().filter(q => LEGACY.includes(q.questionId));
+  assert.equal(kept.length, 3, '撤銷後原 4 題中的另外 3 組仍可出題');
   const revokedSnap = matchingSnap({ questionId: REVOKED, pairs: pairsOfRevoked.map(s => ({ senseId: s, word: 'x', meaning: 'y' })), source: 'lexicon-auto', ruleId: 'R-matching', ruleVersion: '1.1.0', questionText: '配對' });
   const qs = [revokedSnap, ...kept.map(matchingSnap)];
   const r = await A.availabilityOf(qs);

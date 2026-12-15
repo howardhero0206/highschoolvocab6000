@@ -40,10 +40,10 @@
   "B-L3-010"
  ],
  "level": 2,
- "createdBy": "tools/build_derived.mjs 1.2.0",
+ "createdBy": "tools/build_derived.mjs 1.3.0",
  "createdAt": "2026-12-14T17:46:32+08:00",
  "notes": [
-  "Derived 候選題：word-choice (R-word-choice 1.1.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
+  "Derived 候選題：word-choice (R-word-choice 1.2.0)。只由已核准教材組成；需 Howard 授權此規則及級別後才會出現在學生題庫。此檔由工具產生，請勿手動修改。"
  ],
  "questions": [
   {
@@ -58,24 +58,24 @@
    "options": [
     {
      "key": "A",
-     "text": "thumb",
+     "text": "carry",
      "partOfSpeech": "v.",
-     "senseId": "CEEC108-L3-0909-S002",
-     "formId": "CEEC108-L3-0909-F01"
+     "senseId": "CEEC108-L1-0146-S001",
+     "formId": "CEEC108-L1-0146-F01"
     },
     {
      "key": "B",
-     "text": "hurry",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L2-0442-S001",
-     "formId": "CEEC108-L2-0442-F01"
-    },
-    {
-     "key": "C",
      "text": "state",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L2-0842-S001",
      "formId": "CEEC108-L2-0842-F01"
+    },
+    {
+     "key": "C",
+     "text": "thumb",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L3-0909-S002",
+     "formId": "CEEC108-L3-0909-F01"
     },
     {
      "key": "D",
@@ -90,12 +90,12 @@
    "acceptedAnswers": [
     "trust"
    ],
-   "explanation": "「信任」(vt.)對應的英文是 trust。其他選項：hurry(vi. 匆忙)、state(vt. 陳述；說明)、thumb(v. 用拇指翻閱)。",
+   "explanation": "「信任」(vt.)對應的英文是 trust。其他選項：state(vt. 陳述；說明)、thumb(v. 用拇指翻閱)、carry(v. 攜帶；搬運)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0931-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -118,16 +118,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0442-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0442-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0842-S001",
      "revision": 1,
      "role": "distractor"
@@ -144,6 +134,16 @@
     },
     {
      "id": "CEEC108-L3-0909-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0146-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0146-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -198,7 +198,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0931-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -301,7 +301,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0932-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -367,44 +367,44 @@
    "options": [
     {
      "key": "A",
+     "text": "ring",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0717-S001",
+     "formId": "CEEC108-L1-0717-F01"
+    },
+    {
+     "key": "B",
+     "text": "pack",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0619-S001",
+     "formId": "CEEC108-L1-0619-F01"
+    },
+    {
+     "key": "C",
+     "text": "lick",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0490-S002",
+     "formId": "CEEC108-L3-0490-F01"
+    },
+    {
+     "key": "D",
      "text": "tube",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0933-S001",
      "formId": "CEEC108-L2-0933-F01"
-    },
-    {
-     "key": "B",
-     "text": "ride",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0715-S001",
-     "formId": "CEEC108-L1-0715-F01"
-    },
-    {
-     "key": "C",
-     "text": "sand",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0749-S001",
-     "formId": "CEEC108-L2-0749-F01"
-    },
-    {
-     "key": "D",
-     "text": "club",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0178-S001",
-     "formId": "CEEC108-L1-0178-F01"
     }
    ],
    "correctAnswer": "tube",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "tube"
    ],
-   "explanation": "「管子」(n.)對應的英文是 tube。其他選項：sand(n. 沙)、ride(n. 乘車；騎乘)、club(n. 社團；俱樂部)。",
+   "explanation": "「管子」(n.)對應的英文是 tube。其他選項：lick(n. 舔；一舐)、ring(n. 戒指)、pack(n. 一包；一盒)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0933-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -427,32 +427,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0749-S001",
+     "id": "CEEC108-L3-0490-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0490-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0717-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0749-F01",
+     "id": "CEEC108-L1-0717-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0715-S001",
+     "id": "CEEC108-L1-0619-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0715-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0178-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0178-F01",
+     "id": "CEEC108-L1-0619-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -507,7 +507,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0934-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -610,7 +610,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0935-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -713,7 +713,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0936-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -816,7 +816,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0937-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -919,7 +919,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0938-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1022,7 +1022,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0939-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1088,10 +1088,10 @@
    "options": [
     {
      "key": "A",
-     "text": "lily",
+     "text": "desk",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0494-S001",
-     "formId": "CEEC108-L3-0494-F01"
+     "senseId": "CEEC108-L1-0222-S001",
+     "formId": "CEEC108-L1-0222-F01"
     },
     {
      "key": "B",
@@ -1102,17 +1102,17 @@
     },
     {
      "key": "C",
-     "text": "desk",
+     "text": "limb",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0222-S001",
-     "formId": "CEEC108-L1-0222-F01"
+     "senseId": "CEEC108-L3-0495-S001",
+     "formId": "CEEC108-L3-0495-F01"
     },
     {
      "key": "D",
-     "text": "nail",
+     "text": "pick",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0563-S001",
-     "formId": "CEEC108-L2-0563-F01"
+     "senseId": "CEEC108-L1-0641-S003",
+     "formId": "CEEC108-L1-0641-F01"
     }
    ],
    "correctAnswer": "unit",
@@ -1120,12 +1120,12 @@
    "acceptedAnswers": [
     "unit"
    ],
-   "explanation": "「(執行特定任務的)小組；部隊」(n.)對應的英文是 unit。其他選項：desk(n. 書桌；辦公桌)、lily(n. 百合花)、nail(n. 釘子)。",
+   "explanation": "「(執行特定任務的)小組；部隊」(n.)對應的英文是 unit。其他選項：desk(n. 書桌；辦公桌)、limb(n. 肢體)、pick(n. 選擇；精選品)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0939-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1158,22 +1158,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0494-S001",
+     "id": "CEEC108-L3-0495-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0494-F01",
+     "id": "CEEC108-L3-0495-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0563-S001",
+     "id": "CEEC108-L1-0641-S003",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0563-F01",
+     "id": "CEEC108-L1-0641-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1228,7 +1228,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0940-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1331,7 +1331,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0941-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1404,24 +1404,24 @@
     },
     {
      "key": "B",
-     "text": "assist",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L3-0038-S001",
-     "formId": "CEEC108-L3-0038-F01"
+     "text": "damage",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0222-S002",
+     "formId": "CEEC108-L2-0222-F01"
     },
     {
      "key": "C",
+     "text": "settle",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0778-S001",
+     "formId": "CEEC108-L2-0778-F01"
+    },
+    {
+     "key": "D",
      "text": "expect",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L1-0282-S001",
      "formId": "CEEC108-L1-0282-F01"
-    },
-    {
-     "key": "D",
-     "text": "repair",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0723-S001",
-     "formId": "CEEC108-L2-0723-F01"
     }
    ],
    "correctAnswer": "upload",
@@ -1429,12 +1429,12 @@
    "acceptedAnswers": [
     "upload"
    ],
-   "explanation": "「上傳」(vt.)對應的英文是 upload。其他選項：assist(v. 協助；幫助)、repair(vt. 修理)、expect(vt. 預期；期待)。",
+   "explanation": "「上傳」(vt.)對應的英文是 upload。其他選項：settle(vt. 解決)、expect(vt. 預期；期待)、damage(vt. 損害；破壞)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0943-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1457,22 +1457,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0038-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0038-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0723-S001",
+     "id": "CEEC108-L2-0778-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0723-F01",
+     "id": "CEEC108-L2-0778-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -1483,6 +1473,16 @@
     },
     {
      "id": "CEEC108-L1-0282-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0222-S002",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0222-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1537,7 +1537,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0945-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1640,7 +1640,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0946-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1706,24 +1706,24 @@
    "options": [
     {
      "key": "A",
-     "text": "fault",
+     "text": "rumor",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0342-S002",
-     "formId": "CEEC108-L2-0342-F01"
+     "senseId": "CEEC108-L3-0748-S002",
+     "formId": "CEEC108-L3-0748-F01"
     },
     {
      "key": "B",
-     "text": "trade",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L2-0920-S002",
-     "formId": "CEEC108-L2-0920-F01"
+     "text": "weave",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L3-0982-S001",
+     "formId": "CEEC108-L3-0982-F01"
     },
     {
      "key": "C",
-     "text": "party",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L1-0629-S003",
-     "formId": "CEEC108-L1-0629-F01"
+     "text": "track",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0919-S002",
+     "formId": "CEEC108-L2-0919-F01"
     },
     {
      "key": "D",
@@ -1738,12 +1738,12 @@
    "acceptedAnswers": [
     "upset"
    ],
-   "explanation": "「使心煩；打亂」(vt.)對應的英文是 upset。其他選項：party(vi. 參加派對；狂歡)、trade(v. 交易；交換)、fault(vt. 挑剔；指責)。",
+   "explanation": "「使心煩；打亂」(vt.)對應的英文是 upset。其他選項：rumor(vt. 傳聞(通常被動))、weave(vt. 編織)、track(vt. 追蹤)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0946-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1766,32 +1766,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0629-S003",
+     "id": "CEEC108-L3-0748-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0629-F01",
+     "id": "CEEC108-L3-0748-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0920-S002",
+     "id": "CEEC108-L3-0982-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0920-F01",
+     "id": "CEEC108-L3-0982-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0342-S002",
-     "revision": 2,
+     "id": "CEEC108-L2-0919-S002",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0342-F01",
+     "id": "CEEC108-L2-0919-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -1846,7 +1846,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0947-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -1949,7 +1949,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0947-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2015,44 +2015,44 @@
    "options": [
     {
      "key": "A",
-     "text": "umbrella",
+     "text": "Internet",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0938-S001",
-     "formId": "CEEC108-L2-0938-F01"
+     "senseId": "CEEC108-L2-0471-S001",
+     "formId": "CEEC108-L2-0471-F01"
     },
     {
      "key": "B",
+     "text": "employee",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0303-S001",
+     "formId": "CEEC108-L2-0303-F01"
+    },
+    {
+     "key": "C",
      "text": "upstairs",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0947-S003",
      "formId": "CEEC108-L2-0947-F01"
     },
     {
-     "key": "C",
-     "text": "director",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0256-S001",
-     "formId": "CEEC108-L2-0256-F01"
-    },
-    {
      "key": "D",
-     "text": "strength",
+     "text": "universe",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0854-S001",
-     "formId": "CEEC108-L3-0854-F01"
+     "senseId": "CEEC108-L2-0940-S001",
+     "formId": "CEEC108-L2-0940-F01"
     }
    ],
    "correctAnswer": "upstairs",
-   "correctOptionKey": "B",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "upstairs"
    ],
-   "explanation": "「樓上部分」(n.)對應的英文是 upstairs。其他選項：strength(n. 力量；強度)、umbrella(n. 雨傘)、director(n. 主管；董事)。",
+   "explanation": "「樓上部分」(n.)對應的英文是 upstairs。其他選項：employee(n. 員工；受雇者)、universe(n. 宇宙)、Internet(n. 網際網路)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0947-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2075,33 +2075,33 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0854-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0854-F01",
+     "id": "CEEC108-L2-0303-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0938-S001",
+     "id": "CEEC108-L2-0303-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0938-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0256-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0256-F01",
+     "id": "CEEC108-L2-0940-S001",
      "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0940-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0471-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0471-F01",
+     "revision": 0,
      "role": "distractor"
     }
    ]
@@ -2155,7 +2155,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0948-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2235,21 +2235,21 @@
     },
     {
      "key": "C",
-     "text": "used",
-     "partOfSpeech": "adj.",
-     "senseId": "CEEC108-L2-0948-S002",
-     "formId": "CEEC108-L2-0948-F01"
-    },
-    {
-     "key": "D",
      "text": "iron",
      "partOfSpeech": "adj.",
      "senseId": "CEEC108-L2-0474-S004",
      "formId": "CEEC108-L2-0474-F01"
+    },
+    {
+     "key": "D",
+     "text": "used",
+     "partOfSpeech": "adj.",
+     "senseId": "CEEC108-L2-0948-S002",
+     "formId": "CEEC108-L2-0948-F01"
     }
    ],
    "correctAnswer": "used",
-   "correctOptionKey": "C",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "used"
    ],
@@ -2258,7 +2258,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0948-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2361,7 +2361,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0949-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2464,7 +2464,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0950-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2567,7 +2567,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0951-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2633,10 +2633,10 @@
    "options": [
     {
      "key": "A",
-     "text": "pressure",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0663-S002",
-     "formId": "CEEC108-L2-0663-F01"
+     "text": "decrease",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L3-0223-S001",
+     "formId": "CEEC108-L3-0223-F01"
     },
     {
      "key": "B",
@@ -2647,17 +2647,17 @@
     },
     {
      "key": "C",
-     "text": "decrease",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L3-0223-S001",
-     "formId": "CEEC108-L3-0223-F01"
+     "text": "recover",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L2-0710-S001",
+     "formId": "CEEC108-L2-0710-F01"
     },
     {
      "key": "D",
-     "text": "sentence",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L1-0752-S003",
-     "formId": "CEEC108-L1-0752-F01"
+     "text": "function",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L2-0386-S002",
+     "formId": "CEEC108-L2-0386-F01"
     }
    ],
    "correctAnswer": "vacation",
@@ -2665,12 +2665,12 @@
    "acceptedAnswers": [
     "vacation"
    ],
-   "explanation": "「度假」(vi.)對應的英文是 vacation。其他選項：pressure(vt. 施壓；迫使)、sentence(vt. 判刑)、decrease(v. 減少；降低)。",
+   "explanation": "「度假」(vi.)對應的英文是 vacation。其他選項：decrease(v. 減少；降低)、function(vi. 運作；發揮功能)、recover(vi. 恢復；康復)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L2-0951-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2693,32 +2693,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0663-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0663-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0752-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0752-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0223-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0223-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0386-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0386-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0710-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0710-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -2773,7 +2773,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0952-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2876,7 +2876,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0953-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -2942,17 +2942,17 @@
    "options": [
     {
      "key": "A",
-     "text": "truth",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0932-S001",
-     "formId": "CEEC108-L2-0932-F01"
-    },
-    {
-     "key": "B",
      "text": "piano",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L1-0640-S001",
      "formId": "CEEC108-L1-0640-F01"
+    },
+    {
+     "key": "B",
+     "text": "scarf",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0761-S001",
+     "formId": "CEEC108-L3-0761-F01"
     },
     {
      "key": "C",
@@ -2974,12 +2974,12 @@
    "acceptedAnswers": [
     "value"
    ],
-   "explanation": "「價值」(n.)對應的英文是 value。其他選項：piano(n. 鋼琴)、magic(n. 魔法；魅力)、truth(n. 真相；事實)。",
+   "explanation": "「價值」(n.)對應的英文是 value。其他選項：scarf(n. 圍巾)、piano(n. 鋼琴)、magic(n. 魔法；魅力)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0954-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3002,6 +3002,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0761-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0761-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0640-S001",
      "revision": 1,
      "role": "distractor"
@@ -3018,16 +3028,6 @@
     },
     {
      "id": "CEEC108-L1-0514-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0932-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0932-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3052,17 +3052,17 @@
     },
     {
      "key": "B",
+     "text": "steal",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L3-0840-S001",
+     "formId": "CEEC108-L3-0840-F01"
+    },
+    {
+     "key": "C",
      "text": "place",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L1-0650-S002",
      "formId": "CEEC108-L1-0650-F01"
-    },
-    {
-     "key": "C",
-     "text": "smoke",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L1-0795-S002",
-     "formId": "CEEC108-L1-0795-F01"
     },
     {
      "key": "D",
@@ -3077,12 +3077,12 @@
    "acceptedAnswers": [
     "value"
    ],
-   "explanation": "「重視；珍惜」(vt.)對應的英文是 value。其他選項：solve(vt. 解決；解答)、smoke(vi. 吸菸)、place(vt. 放置)。",
+   "explanation": "「重視；珍惜」(vt.)對應的英文是 value。其他選項：solve(vt. 解決；解答)、place(vt. 放置)、steal(vt. 偷竊)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0954-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3115,22 +3115,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0795-S002",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0795-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0650-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L1-0650-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0840-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0840-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3148,44 +3148,44 @@
    "options": [
     {
      "key": "A",
-     "text": "twist",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L3-0942-S002",
-     "formId": "CEEC108-L3-0942-F01"
+     "text": "unite",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L3-0947-S001",
+     "formId": "CEEC108-L3-0947-F01"
     },
     {
      "key": "B",
+     "text": "swing",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L2-0881-S002",
+     "formId": "CEEC108-L2-0881-F01"
+    },
+    {
+     "key": "C",
+     "text": "scare",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0753-S001",
+     "formId": "CEEC108-L2-0753-F01"
+    },
+    {
+     "key": "D",
      "text": "value",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L2-0954-S003",
      "formId": "CEEC108-L2-0954-F01"
-    },
-    {
-     "key": "C",
-     "text": "prove",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0685-S001",
-     "formId": "CEEC108-L2-0685-F01"
-    },
-    {
-     "key": "D",
-     "text": "sweep",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0878-S001",
-     "formId": "CEEC108-L2-0878-F01"
     }
    ],
    "correctAnswer": "value",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "value"
    ],
-   "explanation": "「估價」(vt.)對應的英文是 value。其他選項：prove(vt. 證明)、sweep(vt. 掃；清掃)、twist(vt. 扭轉；扭傷)。",
+   "explanation": "「估價」(vt.)對應的英文是 value。其他選項：swing(v. 擺動；揮動)、unite(v. 團結；聯合)、scare(vt. 嚇到)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0954-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3208,32 +3208,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0685-S001",
+     "id": "CEEC108-L2-0881-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0685-F01",
+     "id": "CEEC108-L2-0881-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0878-S001",
+     "id": "CEEC108-L3-0947-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0878-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0942-S002",
+     "id": "CEEC108-L3-0947-F01",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0942-F01",
+     "id": "CEEC108-L2-0753-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0753-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3288,7 +3288,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0955-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3391,7 +3391,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0956-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3457,44 +3457,44 @@
    "options": [
     {
      "key": "A",
-     "text": "hang",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L1-0375-S001",
-     "formId": "CEEC108-L1-0375-F01"
-    },
-    {
-     "key": "B",
      "text": "view",
      "partOfSpeech": "vt.",
      "senseId": "CEEC108-L2-0956-S002",
      "formId": "CEEC108-L2-0956-F01"
     },
     {
+     "key": "B",
+     "text": "mist",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L3-0544-S002",
+     "formId": "CEEC108-L3-0544-F01"
+    },
+    {
      "key": "C",
-     "text": "cage",
-     "partOfSpeech": "v.",
-     "senseId": "CEEC108-L2-0121-S002",
-     "formId": "CEEC108-L2-0121-F01"
+     "text": "bind",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L3-0079-S001",
+     "formId": "CEEC108-L3-0079-F01"
     },
     {
      "key": "D",
-     "text": "omit",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L3-0581-S001",
-     "formId": "CEEC108-L3-0581-F01"
+     "text": "hang",
+     "partOfSpeech": "v.",
+     "senseId": "CEEC108-L1-0375-S001",
+     "formId": "CEEC108-L1-0375-F01"
     }
    ],
    "correctAnswer": "view",
-   "correctOptionKey": "B",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "view"
    ],
-   "explanation": "「觀看；看待」(vt.)對應的英文是 view。其他選項：hang(v. 懸掛)、cage(v. 把……關進籠子)、omit(vt. 省略)。",
+   "explanation": "「觀看；看待」(vt.)對應的英文是 view。其他選項：hang(v. 懸掛)、bind(vt. 綁；束縛)、mist(vt. 噴上細霧)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0956-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3527,22 +3527,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0121-S002",
+     "id": "CEEC108-L3-0079-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0121-F01",
+     "id": "CEEC108-L3-0079-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0581-S001",
+     "id": "CEEC108-L3-0544-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0581-F01",
+     "id": "CEEC108-L3-0544-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3567,37 +3567,37 @@
     },
     {
      "key": "B",
+     "text": "vote",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0958-S001",
+     "formId": "CEEC108-L2-0958-F01"
+    },
+    {
+     "key": "C",
+     "text": "hell",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0396-S001",
+     "formId": "CEEC108-L3-0396-F01"
+    },
+    {
+     "key": "D",
      "text": "view",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0956-S003",
      "formId": "CEEC108-L2-0956-F01"
-    },
-    {
-     "key": "C",
-     "text": "clip",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0156-S001",
-     "formId": "CEEC108-L3-0156-F01"
-    },
-    {
-     "key": "D",
-     "text": "heel",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0395-S001",
-     "formId": "CEEC108-L3-0395-F01"
     }
    ],
    "correctAnswer": "view",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "view"
    ],
-   "explanation": "「觀點；看法」(n.)對應的英文是 view。其他選項：clip(n. 夾子；迴紋針)、girl(n. 女孩)、heel(n. 腳跟；鞋跟)。",
+   "explanation": "「觀點；看法」(n.)對應的英文是 view。其他選項：girl(n. 女孩)、hell(n. 地獄；極痛苦的經歷)、vote(n. 選票；投票)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0956-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3620,16 +3620,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0156-S001",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0156-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0347-S001",
      "revision": 1,
      "role": "distractor"
@@ -3640,12 +3630,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0395-S001",
+     "id": "CEEC108-L3-0396-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0395-F01",
+     "id": "CEEC108-L3-0396-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0958-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0958-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -3700,7 +3700,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0957-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3803,7 +3803,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0958-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3869,17 +3869,17 @@
    "options": [
     {
      "key": "A",
-     "text": "post",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0653-S003",
-     "formId": "CEEC108-L2-0653-F01"
-    },
-    {
-     "key": "B",
      "text": "jump",
      "partOfSpeech": "vi.",
      "senseId": "CEEC108-L1-0448-S001",
      "formId": "CEEC108-L1-0448-F01"
+    },
+    {
+     "key": "B",
+     "text": "sigh",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L3-0791-S001",
+     "formId": "CEEC108-L3-0791-F01"
     },
     {
      "key": "C",
@@ -3890,10 +3890,10 @@
     },
     {
      "key": "D",
-     "text": "lift",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0504-S001",
-     "formId": "CEEC108-L2-0504-F01"
+     "text": "star",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L1-0823-S003",
+     "formId": "CEEC108-L1-0823-F01"
     }
    ],
    "correctAnswer": "vote",
@@ -3901,12 +3901,12 @@
    "acceptedAnswers": [
     "vote"
    ],
-   "explanation": "「投票」(vi.)對應的英文是 vote。其他選項：post(vt. 張貼；發布)、jump(vi. 跳躍)、lift(vt. 抬起；舉起)。",
+   "explanation": "「投票」(vi.)對應的英文是 vote。其他選項：jump(vi. 跳躍)、sigh(vi. 嘆氣)、star(vi. 主演)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L2-0958-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -3929,16 +3929,6 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0653-S003",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0653-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L1-0448-S001",
      "revision": 1,
      "role": "distractor"
@@ -3949,12 +3939,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0504-S001",
+     "id": "CEEC108-L3-0791-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0791-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0504-F01",
+     "id": "CEEC108-L1-0823-S003",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0823-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4009,7 +4009,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0959-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4112,7 +4112,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0960-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4215,7 +4215,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0960-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4281,44 +4281,44 @@
    "options": [
     {
      "key": "A",
+     "text": "leader",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0477-S001",
+     "formId": "CEEC108-L1-0477-F01"
+    },
+    {
+     "key": "B",
+     "text": "canyon",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0121-S001",
+     "formId": "CEEC108-L3-0121-F01"
+    },
+    {
+     "key": "C",
+     "text": "regard",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0713-S001",
+     "formId": "CEEC108-L2-0713-F01"
+    },
+    {
+     "key": "D",
      "text": "wallet",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0961-S001",
      "formId": "CEEC108-L2-0961-F01"
-    },
-    {
-     "key": "B",
-     "text": "fridge",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0711-S002",
-     "formId": "CEEC108-L2-0711-F02"
-    },
-    {
-     "key": "C",
-     "text": "cookie",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0190-S001",
-     "formId": "CEEC108-L1-0190-F01"
-    },
-    {
-     "key": "D",
-     "text": "budget",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0105-S001",
-     "formId": "CEEC108-L3-0105-F01"
     }
    ],
    "correctAnswer": "wallet",
-   "correctOptionKey": "A",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "wallet"
    ],
-   "explanation": "「錢包」(n.)對應的英文是 wallet。其他選項：cookie(n. 餅乾)、fridge(n. 冰箱(口語))、budget(n. 預算；可支配的金額)。",
+   "explanation": "「錢包」(n.)對應的英文是 wallet。其他選項：leader(n. 領導者)、regard(n. 尊重；關注)、canyon(n. 峽谷)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0961-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4341,32 +4341,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L1-0190-S001",
+     "id": "CEEC108-L1-0477-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0190-F01",
+     "id": "CEEC108-L1-0477-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0711-S002",
+     "id": "CEEC108-L2-0713-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0711-F02",
+     "id": "CEEC108-L2-0713-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0105-S001",
-     "revision": 1,
+     "id": "CEEC108-L3-0121-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0105-F01",
+     "id": "CEEC108-L3-0121-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4421,7 +4421,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0962-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4487,10 +4487,10 @@
    "options": [
     {
      "key": "A",
-     "text": "omit",
+     "text": "cast",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L3-0581-S001",
-     "formId": "CEEC108-L3-0581-F01"
+     "senseId": "CEEC108-L3-0130-S001",
+     "formId": "CEEC108-L3-0130-F01"
     },
     {
      "key": "B",
@@ -4508,10 +4508,10 @@
     },
     {
      "key": "D",
-     "text": "ring",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L1-0717-S003",
-     "formId": "CEEC108-L1-0717-F01"
+     "text": "omit",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L3-0581-S001",
+     "formId": "CEEC108-L3-0581-F01"
     }
    ],
    "correctAnswer": "wash",
@@ -4519,12 +4519,12 @@
    "acceptedAnswers": [
     "wash"
    ],
-   "explanation": "「清洗」(vt.)對應的英文是 wash。其他選項：join(vt. 加入；參加)、ring(vi. 發出鈴聲)、omit(vt. 省略)。",
+   "explanation": "「清洗」(vt.)對應的英文是 wash。其他選項：join(vt. 加入；參加)、omit(vt. 省略)、cast(vt. 投擲；投射)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0963-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4557,22 +4557,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0717-S003",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0717-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L3-0581-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L3-0581-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0130-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0130-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4627,7 +4627,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0963-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4730,7 +4730,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0964-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4796,10 +4796,10 @@
    "options": [
     {
      "key": "A",
-     "text": "storm",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L2-0849-S002",
-     "formId": "CEEC108-L2-0849-F01"
+     "text": "print",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L2-0670-S002",
+     "formId": "CEEC108-L2-0670-F01"
     },
     {
      "key": "B",
@@ -4810,10 +4810,10 @@
     },
     {
      "key": "C",
-     "text": "print",
+     "text": "water",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L2-0670-S002",
-     "formId": "CEEC108-L2-0670-F01"
+     "senseId": "CEEC108-L1-0950-S002",
+     "formId": "CEEC108-L1-0950-F01"
     },
     {
      "key": "D",
@@ -4828,12 +4828,12 @@
    "acceptedAnswers": [
     "waste"
    ],
-   "explanation": "「浪費」(vt.)對應的英文是 waste。其他選項：solve(vt. 解決；解答)、storm(vi. 怒氣沖沖地走)、print(vt. 列印；印刷)。",
+   "explanation": "「浪費」(vt.)對應的英文是 waste。其他選項：solve(vt. 解決；解答)、print(vt. 列印；印刷)、water(vt. 澆水)。",
    "partOfSpeech": "vt.",
    "dedupeGroup": "DG-CEEC108-L2-0964-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -4866,22 +4866,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0849-S002",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0849-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
      "id": "CEEC108-L2-0670-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
      "id": "CEEC108-L2-0670-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0950-S002",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0950-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -4936,7 +4936,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0965-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5039,7 +5039,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0966-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5142,7 +5142,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0967-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5245,7 +5245,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0968-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5348,7 +5348,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0969-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5414,44 +5414,44 @@
    "options": [
     {
      "key": "A",
-     "text": "paint",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L1-0622-S002",
-     "formId": "CEEC108-L1-0622-F01"
-    },
-    {
-     "key": "B",
-     "text": "sweat",
-     "partOfSpeech": "vi.",
-     "senseId": "CEEC108-L3-0878-S002",
-     "formId": "CEEC108-L3-0878-F01"
-    },
-    {
-     "key": "C",
      "text": "weigh",
      "partOfSpeech": "v.",
      "senseId": "CEEC108-L2-0969-S002",
      "formId": "CEEC108-L2-0969-F01"
     },
     {
-     "key": "D",
-     "text": "punch",
+     "key": "B",
+     "text": "admit",
      "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L3-0685-S002",
-     "formId": "CEEC108-L3-0685-F01"
+     "senseId": "CEEC108-L2-0011-S001",
+     "formId": "CEEC108-L2-0011-F01"
+    },
+    {
+     "key": "C",
+     "text": "touch",
+     "partOfSpeech": "vt.",
+     "senseId": "CEEC108-L1-0911-S001",
+     "formId": "CEEC108-L1-0911-F01"
+    },
+    {
+     "key": "D",
+     "text": "apply",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L2-0041-S001",
+     "formId": "CEEC108-L2-0041-F01"
     }
    ],
    "correctAnswer": "weigh",
-   "correctOptionKey": "C",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "weigh"
    ],
-   "explanation": "「衡量；權衡」(v.)對應的英文是 weigh。其他選項：sweat(vi. 流汗)、paint(vt. 畫；塗漆)、punch(vt. 打孔)。",
+   "explanation": "「衡量；權衡」(v.)對應的英文是 weigh。其他選項：admit(vt. 承認)、apply(vi. 申請)、touch(vt. 觸碰)。",
    "partOfSpeech": "v.",
    "dedupeGroup": "DG-CEEC108-L2-0969-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5474,32 +5474,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0878-S002",
+     "id": "CEEC108-L2-0011-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0878-F01",
+     "id": "CEEC108-L2-0011-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-S002",
+     "id": "CEEC108-L2-0041-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-F01",
+     "id": "CEEC108-L2-0041-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0685-S002",
+     "id": "CEEC108-L1-0911-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0685-F01",
+     "id": "CEEC108-L1-0911-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5531,17 +5531,17 @@
     },
     {
      "key": "C",
-     "text": "ditch",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L3-0248-S002",
-     "formId": "CEEC108-L3-0248-F01"
+     "text": "sleep",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L1-0788-S001",
+     "formId": "CEEC108-L1-0788-F01"
     },
     {
      "key": "D",
-     "text": "paint",
-     "partOfSpeech": "vt.",
-     "senseId": "CEEC108-L1-0622-S002",
-     "formId": "CEEC108-L1-0622-F01"
+     "text": "swell",
+     "partOfSpeech": "vi.",
+     "senseId": "CEEC108-L3-0879-S001",
+     "formId": "CEEC108-L3-0879-F01"
     }
    ],
    "correctAnswer": "weigh",
@@ -5549,12 +5549,12 @@
    "acceptedAnswers": [
     "weigh"
    ],
-   "explanation": "「重達」(vi.)對應的英文是 weigh。其他選項：unite(v. 團結；聯合)、paint(vt. 畫；塗漆)、ditch(vt. 丟棄；放棄(非正式))。",
+   "explanation": "「重達」(vi.)對應的英文是 weigh。其他選項：unite(v. 團結；聯合)、swell(vi. 腫脹；膨脹)、sleep(vi. 睡覺)。",
    "partOfSpeech": "vi.",
    "dedupeGroup": "DG-CEEC108-L2-0969-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5587,22 +5587,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-S002",
+     "id": "CEEC108-L3-0879-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-F01",
+     "id": "CEEC108-L3-0879-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0248-S002",
-     "revision": 1,
+     "id": "CEEC108-L1-0788-S001",
+     "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0248-F01",
+     "id": "CEEC108-L1-0788-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5620,44 +5620,44 @@
    "options": [
     {
      "key": "A",
-     "text": "priest",
+     "text": "misery",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0665-S001",
-     "formId": "CEEC108-L2-0665-F01"
+     "senseId": "CEEC108-L3-0540-S001",
+     "formId": "CEEC108-L3-0540-F01"
     },
     {
      "key": "B",
+     "text": "second",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0746-S002",
+     "formId": "CEEC108-L1-0746-F01"
+    },
+    {
+     "key": "C",
+     "text": "purple",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0692-S002",
+     "formId": "CEEC108-L2-0692-F01"
+    },
+    {
+     "key": "D",
      "text": "weight",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0970-S001",
      "formId": "CEEC108-L2-0970-F01"
-    },
-    {
-     "key": "C",
-     "text": "wealth",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0966-S001",
-     "formId": "CEEC108-L2-0966-F01"
-    },
-    {
-     "key": "D",
-     "text": "spring",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0819-S001",
-     "formId": "CEEC108-L1-0819-F01"
     }
    ],
    "correctAnswer": "weight",
-   "correctOptionKey": "B",
+   "correctOptionKey": "D",
    "acceptedAnswers": [
     "weight"
    ],
-   "explanation": "「重量；體重」(n.)對應的英文是 weight。其他選項：wealth(n. 財富)、priest(n. 神職人員；神父)、spring(n. 春天)。",
+   "explanation": "「重量；體重」(n.)對應的英文是 weight。其他選項：purple(n. 紫色)、misery(n. 痛苦；悲慘)、second(n. 秒)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0970-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5680,32 +5680,32 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L2-0966-S001",
+     "id": "CEEC108-L2-0692-S002",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0966-F01",
+     "id": "CEEC108-L2-0692-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0665-S001",
+     "id": "CEEC108-L3-0540-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-0665-F01",
+     "id": "CEEC108-L3-0540-F01",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L1-0746-S002",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0819-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L1-0819-F01",
+     "id": "CEEC108-L1-0746-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -5760,7 +5760,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0971-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5863,7 +5863,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0972-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -5966,7 +5966,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0973-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6032,17 +6032,17 @@
    "options": [
     {
      "key": "A",
-     "text": "plane",
+     "text": "pants",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0020-S002",
-     "formId": "CEEC108-L1-0020-F02"
+     "senseId": "CEEC108-L1-0624-S001",
+     "formId": "CEEC108-L1-0624-F01"
     },
     {
      "key": "B",
-     "text": "brass",
+     "text": "world",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0092-S001",
-     "formId": "CEEC108-L3-0092-F01"
+     "senseId": "CEEC108-L1-0988-S001",
+     "formId": "CEEC108-L1-0988-F01"
     },
     {
      "key": "C",
@@ -6053,10 +6053,10 @@
     },
     {
      "key": "D",
-     "text": "paint",
+     "text": "plane",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0622-S001",
-     "formId": "CEEC108-L1-0622-F01"
+     "senseId": "CEEC108-L1-0020-S002",
+     "formId": "CEEC108-L1-0020-F02"
     }
    ],
    "correctAnswer": "wheel",
@@ -6064,12 +6064,12 @@
    "acceptedAnswers": [
     "wheel"
    ],
-   "explanation": "「輪子」(n.)對應的英文是 wheel。其他選項：plane(n. 飛機)、paint(n. 油漆；顏料)、brass(n. 黃銅)。",
+   "explanation": "「輪子」(n.)對應的英文是 wheel。其他選項：plane(n. 飛機)、pants(n. 長褲)、world(n. 世界)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0974-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6102,22 +6102,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-S001",
+     "id": "CEEC108-L1-0624-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0622-F01",
+     "id": "CEEC108-L1-0624-F01",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0092-S001",
-     "revision": 0,
+     "id": "CEEC108-L1-0988-S001",
+     "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0092-F01",
+     "id": "CEEC108-L1-0988-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -6172,7 +6172,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0976-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6238,35 +6238,35 @@
    "options": [
     {
      "key": "A",
-     "text": "T-shirt",
+     "text": "mistake",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0923-S001",
-     "formId": "CEEC108-L1-0923-F01"
+     "senseId": "CEEC108-L1-0545-S001",
+     "formId": "CEEC108-L1-0545-F01"
     },
     {
      "key": "B",
-     "text": "hostess",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0436-S002",
-     "formId": "CEEC108-L2-0436-F02"
-    },
-    {
-     "key": "C",
      "text": "whisper",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0977-S001",
      "formId": "CEEC108-L2-0977-F01"
     },
     {
-     "key": "D",
-     "text": "mistake",
+     "key": "C",
+     "text": "T-shirt",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0545-S001",
-     "formId": "CEEC108-L1-0545-F01"
+     "senseId": "CEEC108-L1-0923-S001",
+     "formId": "CEEC108-L1-0923-F01"
+    },
+    {
+     "key": "D",
+     "text": "hostess",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0436-S002",
+     "formId": "CEEC108-L2-0436-F02"
     }
    ],
    "correctAnswer": "whisper",
-   "correctOptionKey": "C",
+   "correctOptionKey": "B",
    "acceptedAnswers": [
     "whisper"
    ],
@@ -6275,7 +6275,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0977-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6378,7 +6378,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0977-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6481,7 +6481,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0979-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6547,24 +6547,24 @@
    "options": [
     {
      "key": "A",
-     "text": "ocean",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0593-S001",
-     "formId": "CEEC108-L2-0593-F01"
-    },
-    {
-     "key": "B",
      "text": "goose",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0404-S001",
      "formId": "CEEC108-L2-0404-F01"
     },
     {
-     "key": "C",
-     "text": "flood",
+     "key": "B",
+     "text": "flour",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0330-S001",
-     "formId": "CEEC108-L3-0330-F01"
+     "senseId": "CEEC108-L3-0331-S001",
+     "formId": "CEEC108-L3-0331-F01"
+    },
+    {
+     "key": "C",
+     "text": "ocean",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0593-S001",
+     "formId": "CEEC108-L2-0593-F01"
     },
     {
      "key": "D",
@@ -6579,12 +6579,12 @@
    "acceptedAnswers": [
     "whole"
    ],
-   "explanation": "「整體」(n.)對應的英文是 whole。其他選項：flood(n. 洪水)、goose(n. 鵝)、ocean(n. 海洋)。",
+   "explanation": "「整體」(n.)對應的英文是 whole。其他選項：flour(n. 麵粉)、goose(n. 鵝)、ocean(n. 海洋)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0979-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6607,12 +6607,12 @@
      "role": "answer"
     },
     {
-     "id": "CEEC108-L3-0330-S001",
+     "id": "CEEC108-L3-0331-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0330-F01",
+     "id": "CEEC108-L3-0331-F01",
      "revision": 0,
      "role": "distractor"
     },
@@ -6687,7 +6687,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0981-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6790,7 +6790,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0982-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6893,7 +6893,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0982-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -6996,7 +6996,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0982-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7099,7 +7099,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0983-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7202,7 +7202,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0984-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7305,7 +7305,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0985-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7408,7 +7408,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0986-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7511,7 +7511,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0986-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7591,17 +7591,17 @@
     },
     {
      "key": "C",
-     "text": "spot",
+     "text": "cone",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0837-S001",
-     "formId": "CEEC108-L2-0837-F01"
+     "senseId": "CEEC108-L3-0180-S001",
+     "formId": "CEEC108-L3-0180-F01"
     },
     {
      "key": "D",
-     "text": "stay",
+     "text": "gang",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0826-S003",
-     "formId": "CEEC108-L1-0826-F01"
+     "senseId": "CEEC108-L3-0351-S001",
+     "formId": "CEEC108-L3-0351-F01"
     }
    ],
    "correctAnswer": "wire",
@@ -7609,12 +7609,12 @@
    "acceptedAnswers": [
     "wire"
    ],
-   "explanation": "「金屬線；電線」(n.)對應的英文是 wire。其他選項：cool(n. 涼爽；陰涼)、stay(n. 停留期間)、spot(n. 地點)。",
+   "explanation": "「金屬線；電線」(n.)對應的英文是 wire。其他選項：cone(n. 圓錐體；錐形物)、cool(n. 涼爽；陰涼)、gang(n. 一群人；幫派)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0987-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7637,6 +7637,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L3-0180-S001",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L3-0180-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0191-S005",
      "revision": 0,
      "role": "distractor"
@@ -7647,22 +7657,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0826-S003",
+     "id": "CEEC108-L3-0351-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L1-0826-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0837-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0837-F01",
+     "id": "CEEC108-L3-0351-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -7717,7 +7717,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0988-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7820,7 +7820,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0989-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -7923,7 +7923,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0990-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8026,7 +8026,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0990-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8129,7 +8129,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0990-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8232,7 +8232,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0991-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8335,7 +8335,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0991-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8438,7 +8438,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0992-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8541,7 +8541,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0993-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8644,7 +8644,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0994-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8747,7 +8747,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0995-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8850,7 +8850,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0995-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -8953,7 +8953,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0996-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9056,7 +9056,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0996-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9159,7 +9159,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0996-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9262,7 +9262,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0997-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9365,7 +9365,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0997-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9468,7 +9468,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0997-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9571,7 +9571,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0998-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9644,37 +9644,37 @@
     },
     {
      "key": "B",
-     "text": "label",
+     "text": "zebra",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0474-S001",
-     "formId": "CEEC108-L3-0474-F01"
+     "senseId": "CEEC108-L2-1002-S001",
+     "formId": "CEEC108-L2-1002-F01"
     },
     {
      "key": "C",
-     "text": "youth",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-1001-S001",
-     "formId": "CEEC108-L2-1001-F01"
-    },
-    {
-     "key": "D",
      "text": "worth",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0998-S002",
      "formId": "CEEC108-L2-0998-F01"
+    },
+    {
+     "key": "D",
+     "text": "alley",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L3-0018-S001",
+     "formId": "CEEC108-L3-0018-F01"
     }
    ],
    "correctAnswer": "worth",
-   "correctOptionKey": "D",
+   "correctOptionKey": "C",
    "acceptedAnswers": [
     "worth"
    ],
-   "explanation": "「價值」(n.)對應的英文是 worth。其他選項：smoke(n. 煙)、label(n. 標籤)、youth(n. 青春；年輕時期)。",
+   "explanation": "「價值」(n.)對應的英文是 worth。其他選項：smoke(n. 煙)、alley(n. 小巷；窄巷)、zebra(n. 斑馬)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0998-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9707,22 +9707,22 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0474-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L3-0474-F01",
+     "id": "CEEC108-L3-0018-S001",
      "revision": 0,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-1001-S001",
+     "id": "CEEC108-L3-0018-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-1002-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L2-1001-F01",
+     "id": "CEEC108-L2-1002-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9740,44 +9740,44 @@
    "options": [
     {
      "key": "A",
-     "text": "waste",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L2-0964-S001",
-     "formId": "CEEC108-L2-0964-F01"
-    },
-    {
-     "key": "B",
-     "text": "drink",
-     "partOfSpeech": "n.",
-     "senseId": "CEEC108-L1-0242-S003",
-     "formId": "CEEC108-L1-0242-F01"
-    },
-    {
-     "key": "C",
      "text": "worth",
      "partOfSpeech": "n.",
      "senseId": "CEEC108-L2-0998-S003",
      "formId": "CEEC108-L2-0998-F01"
     },
     {
-     "key": "D",
-     "text": "spite",
+     "key": "B",
+     "text": "spray",
      "partOfSpeech": "n.",
-     "senseId": "CEEC108-L3-0825-S001",
-     "formId": "CEEC108-L3-0825-F01"
+     "senseId": "CEEC108-L3-0828-S001",
+     "formId": "CEEC108-L3-0828-F01"
+    },
+    {
+     "key": "C",
+     "text": "goose",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L2-0404-S001",
+     "formId": "CEEC108-L2-0404-F01"
+    },
+    {
+     "key": "D",
+     "text": "drink",
+     "partOfSpeech": "n.",
+     "senseId": "CEEC108-L1-0242-S003",
+     "formId": "CEEC108-L1-0242-F01"
     }
    ],
    "correctAnswer": "worth",
-   "correctOptionKey": "C",
+   "correctOptionKey": "A",
    "acceptedAnswers": [
     "worth"
    ],
-   "explanation": "「(某金額或時間的)分量」(n.)對應的英文是 worth。其他選項：drink(n. 飲料；一杯飲品)、spite(n. 惡意；怨恨)、waste(n. 廢棄物；浪費的東西)。",
+   "explanation": "「(某金額或時間的)分量」(n.)對應的英文是 worth。其他選項：goose(n. 鵝)、drink(n. 飲料；一杯飲品)、spray(n. 噴霧)。",
    "partOfSpeech": "n.",
    "dedupeGroup": "DG-CEEC108-L2-0998-S003-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9800,6 +9800,16 @@
      "role": "answer"
     },
     {
+     "id": "CEEC108-L2-0404-S001",
+     "revision": 1,
+     "role": "distractor"
+    },
+    {
+     "id": "CEEC108-L2-0404-F01",
+     "revision": 0,
+     "role": "distractor"
+    },
+    {
      "id": "CEEC108-L1-0242-S003",
      "revision": 0,
      "role": "distractor"
@@ -9810,22 +9820,12 @@
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0825-S001",
+     "id": "CEEC108-L3-0828-S001",
      "revision": 1,
      "role": "distractor"
     },
     {
-     "id": "CEEC108-L3-0825-F01",
-     "revision": 0,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0964-S001",
-     "revision": 1,
-     "role": "distractor"
-    },
-    {
-     "id": "CEEC108-L2-0964-F01",
+     "id": "CEEC108-L3-0828-F01",
      "revision": 0,
      "role": "distractor"
     }
@@ -9880,7 +9880,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0999-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -9983,7 +9983,7 @@
    "dedupeGroup": "DG-CEEC108-L2-0999-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -10086,7 +10086,7 @@
    "dedupeGroup": "DG-CEEC108-L2-1000-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -10189,7 +10189,7 @@
    "dedupeGroup": "DG-CEEC108-L2-1001-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -10292,7 +10292,7 @@
    "dedupeGroup": "DG-CEEC108-L2-1001-S002-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
@@ -10395,7 +10395,7 @@
    "dedupeGroup": "DG-CEEC108-L2-1002-S001-WORD",
    "source": "derived",
    "ruleId": "R-word-choice",
-   "ruleVersion": "1.1.0",
+   "ruleVersion": "1.2.0",
    "review": {
     "status": "pending",
     "author": "tools/build_derived.mjs",
