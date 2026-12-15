@@ -189,7 +189,7 @@ a.wl-card:hover { text-decoration: none; border-color: var(--border-strong); }
 .set-toc { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; }
 .set-toc ul { flex: 1 1 auto; }
 .set-toc a { min-height: 28px; display: inline-flex; align-items: center; }
-.set-folds-all { min-height: 32px; }
+.set-folds-all { min-height: 44px; }   /* Phase 5.2 補修 (V03)：主要操作 44px */
 /* Phase 5.2 (U-06)：設定分組摺疊 (details／summary；鍵盤 Enter／Space 可展開) */
 .settings-view .section { margin-top: 8px; }
 .set-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 48px; margin: 0; padding: 8px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }

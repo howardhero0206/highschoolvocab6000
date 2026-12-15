@@ -99,8 +99,9 @@ function renderNav() {
   const inTabs = tabs.some(r => r.key === key);
   document.getElementById('tab-nav').innerHTML = tabs.map(r =>
     `<a class="tab" href="#${r.path}" ${r.key === key ? 'aria-current="page"' : ''}>${icon(r.icon)}<span>${r.tab}</span></a>`).join('')
-    /* 「更多」：目前頁面在更多選單裡 (例如我的單字本、設定) 時標示為目前位置 (DF08) */
-    + `<button type="button" class="tab" data-act="more" aria-haspopup="dialog" aria-label="更多功能${!inTabs && key ? `(目前：${esc((ROUTES.find(r => r.key === key) || {}).label || '')})` : ''}" ${!inTabs && key ? 'aria-current="page"' : ''}>${icon('more')}<span>更多</span></button>`;
+    /* 「更多」：目前頁面在更多選單裡 (例如我的單字本、設定) 時標示為目前位置 (DF08)。
+       可存取名稱以可見文字「更多」開頭；錯題本 (#/my?tab=errors) 讀為「錯題本」 */
+    + `<button type="button" class="tab" data-act="more" aria-haspopup="dialog" aria-label="更多${!inTabs && key ? `(目前：${esc(key === 'my' && currentTab() === 'errors' ? '錯題本' : ((ROUTES.find(r => r.key === key) || {}).label || ''))})` : ''}" ${!inTabs && key ? 'aria-current="page"' : ''}>${icon('more')}<span>更多</span></button>`;
   if (moreSheet && moreSheet.isOpen) renderMoreSheet();
 }
 

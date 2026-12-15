@@ -90,7 +90,7 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
   .qz-summary .fc-start .fc-start-n { display: inline; margin-left: 2px; }   /* 半形括號，與「開始練習」保留一點距離 */
   .qz-summary .qz-side-links { margin: 4px 0 0; padding: 0; border-top: 1px solid var(--border); }
   .qz-summary .qz-side-links .quick-item {
-    display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 2px;
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px;
     background: none; border: 0; border-radius: 0; box-shadow: none;
   }
   .qz-summary .qz-side-links .qi-icon { width: 26px; height: 26px; border-radius: 7px; }
@@ -249,7 +249,7 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 .qz-ex { font-family: var(--font-serif); font-size: calc(15px * var(--fs)); margin: 6px 0 0 !important; }
 .qz-ex-zh { color: var(--text-2); margin: 2px 0 0 !important; }
 .qz-src-line { font-size: calc(12.5px * var(--fs)); color: var(--text-3); margin: 4px 0 0; }
-.qz-related summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); }
+.qz-related summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); min-height: 24px; }
 .qz-related ul { margin: 6px 0 0; padding-left: 18px; }
 .qz-related li { margin: 4px 0; }
 
@@ -406,7 +406,7 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 .eb-tools { margin-bottom: 12px; }
 .eb-tools .fc-field { margin-top: 12px; }
 .eb-more-filters { margin-top: 10px; }
-.eb-more-filters summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); }
+.eb-more-filters summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); min-height: 24px; }
 .eb-batch { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin-bottom: 10px; position: sticky; top: 8px; z-index: 6; border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .eb-list-head { display: flex; justify-content: space-between; align-items: center; color: var(--text-3); font-size: calc(13px * var(--fs)); margin: 4px 2px 8px; }
 .eb-items { display: flex; flex-direction: column; gap: 8px; }
@@ -458,3 +458,11 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 /* 文字中含 <strong>／<code>／連結的說明：改回一般段落排版(.fc-hint 預設為 flex，會把行內元素拆成獨立區塊) */
 .fc-hint.qz-flow { display: block; }
 .qz-voided-note { margin: 8px 0 0; }
+
+/* Phase 5.2 補修 (Q01／DF05)：學測模擬題載入失敗或離線未下載時的重新載入 */
+.qz-mock-retry { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.qz-mock-retry .btn { min-height: 44px; }
+.qz-mock-retry-note { color: var(--text-3); font-size: calc(13px * var(--fs)); }
+/* Phase 5.2 (V01)：結果頁分類表在 320px＋特大字時不超出畫面 */
+.qz-bd { max-width: 100%; overflow-x: auto; }
+@media (max-width: 400px) { .qz-bd .qz-table th, .qz-bd .qz-table td { padding-inline: 6px; } }

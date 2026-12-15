@@ -262,7 +262,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: background .12s, border-color .12s, color .12s;
 }
 .chip:hover { border-color: var(--border-strong); color: var(--text); }
-.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-ink); font-weight: 550; }
+/* Phase 5.2 (V06)：選取狀態邊框用完整強調色 (對背景 ≥ 3:1)，與題型／測驗方式卡片一致 */
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 550; }
 .chip .n { font-size: calc(11.5px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -412,7 +413,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .result-count strong { color: var(--text); font-size: calc(15px * var(--fs)); }
 .toggle-group { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 2px; gap: 2px; }
 .toggle-group button { border: 0; background: transparent; color: var(--text-3); padding: 5px 10px; border-radius: 7px; font-size: calc(13px * var(--fs)); display: inline-flex; align-items: center; gap: 5px; }
-.toggle-group button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+/* Phase 5.2 (V06)：選取的分段按鈕加強調色內框，選取狀態不只靠底色深淺 (≥ 3:1) */
+.toggle-group button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--accent); }
 .toggle-group button:hover { color: var(--text); }
 .toggle-group .icon { width: 15px; height: 15px; }
 .filter-btn .badge-count { background: var(--accent); color: #fff; border-radius: 999px; font-size: calc(11px * var(--fs)); min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; font-weight: 650; }

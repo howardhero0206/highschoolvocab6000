@@ -404,7 +404,9 @@ export function createRunner(root, draft, hooks) {
   function render() {
     document.body.classList.toggle('qz-focus', focus);
     document.body.classList.toggle('qz-running', true);
+    /* Phase 5.2 (V01)：作答頁補讀屏用的頁面標題 (每頁唯一 h1；畫面不變) */
     root.innerHTML = `<div class="view qz-run${reducedMotion() ? ' reduce' : ''}">
+      <h1 class="sr-only">自我測驗作答(${draft.style === 'exam' ? '考試' : '練習'}模式)</h1>
       <header class="qz-top">${topHTML()}</header>
       <div class="qz-body">${bodyHTML()}</div>
     </div>`;

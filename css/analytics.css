@@ -60,8 +60,10 @@
 .an-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .an-kpi .stat-value { font-size: calc(23px * var(--fs)); }
 .an-kpi .stat-foot { line-height: 1.5; }
+/* Phase 5.2 (V03)：統計卡片附註中的單獨連結，點擊範圍至少 24px (不改變行高) */
+.an-kpi .stat-foot > a { display: inline-block; padding-block: 3px; }
 .an-cum { font-size: calc(13px * var(--fs)); color: var(--text-2); margin: 10px 0 0; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; }
-.an-link { border: 0; background: none; color: var(--accent); padding: 0; font: inherit; font-size: calc(12.5px * var(--fs)); cursor: pointer; }
+.an-link { border: 0; background: none; color: var(--accent); padding: 0; font: inherit; font-size: calc(12.5px * var(--fs)); cursor: pointer; min-width: 24px; min-height: 24px; }
 .an-link:hover { text-decoration: underline; }
 .an-link.num { font-size: inherit; font-variant-numeric: tabular-nums; }
 .an-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

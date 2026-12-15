@@ -109,7 +109,7 @@ export function createLibraryView(root, { mode, listKey }) {
             <span class="toolrow-spacer"></span>
             <button type="button" class="btn sm" data-act="expand-all" aria-pressed="false" aria-label="展開全部">${icon('layers')}<span>展開全部</span></button>
             <button type="button" class="btn sm" data-act="open-display" aria-haspopup="dialog" aria-label="顯示">${icon('eye')}<span>顯示</span></button>
-            <button type="button" class="btn sm" data-act="select-mode" aria-pressed="false" aria-label="批次">${icon('check-square')}<span>批次</span></button>
+            <button type="button" class="btn sm" data-act="select-mode" aria-pressed="false" aria-label="批次操作">${icon('check-square')}<span>批次</span></button>
             ${isList ? '' : `<button type="button" class="btn sm fc-launch" data-act="flashcards" title="以目前的搜尋與篩選結果練習單字卡">${icon('cards')}<span>單字卡</span></button>`}
             <button type="button" class="btn sm" data-act="save-list" title="把目前的搜尋與篩選結果存成新的單字本">${icon('star')}<span>存成單字本</span></button>
             <button type="button" class="btn sm filter-btn" data-act="open-filters" aria-haspopup="dialog" aria-label="篩選">${icon('filter')}<span>篩選</span><span class="badge-count" hidden></span></button>
@@ -744,7 +744,7 @@ export function createLibraryView(root, { mode, listKey }) {
   function sayBtnHTML(e, f) {
     const ok = speech.supported();
     const named = S.showWord || (e.forms || []).length > 1;
-    const label = ok ? (named ? `播放 ${f.text} 的發音` : '播放英文發音') : '這台裝置不支援語音播放';
+    const label = ok ? (named ? `播放 ${f.text} 的發音` : '播放英文發音') : '這個瀏覽器不支援語音播放';
     return `<button type="button" class="icon-btn say-btn" data-act="say" data-say="${esc(f.text)}" aria-label="${esc(label)}" title="${esc(label)}"${ok ? '' : ' aria-disabled="true"'}>${icon('sound', 'icon-sm')}</button>`;
   }
   let sayingBtn = null;
@@ -753,14 +753,14 @@ export function createLibraryView(root, { mode, listKey }) {
     if (sayingBtn) { sayingBtn.classList.remove('speaking'); sayingBtn = null; }
   }
   function sayForm(btn) {
-    if (!speech.supported()) { toast('這台裝置的瀏覽器不支援語音播放，無法朗讀英文發音。'); return; }
+    if (!speech.supported()) { toast('這個瀏覽器不支援語音播放。'); return; }
     stopSaying();
     const fc = getFc();
     const done = () => { if (sayingBtn === btn) { btn.classList.remove('speaking'); sayingBtn = null; } };
     const started = speech.speak(btn.dataset.say, { accent: fc.accent, voiceURI: fc.voiceURI, rate: fc.rate, repeat: 1, onend: done });
     if (!started) { toast('無法播放這個詞形的發音。'); return; }
     sayingBtn = btn; btn.classList.add('speaking');
-    if (!speech.englishVoices().length) toast('找不到英文語音；能否朗讀依裝置與瀏覽器而定，可到「個人設定 > 語音」試聽。');
+    if (!speech.englishVoices().length) toast('目前找不到英文語音。請到「個人設定 → 語音」試聽或選擇其他語音。');
   }
   cleanups.push(stopSaying);
   function pendingHTML(e) {
@@ -1225,7 +1225,8 @@ export function createLibraryView(root, { mode, listKey }) {
   let lastQ = state.q;
   function update(opts = {}) {
     if (state.q !== lastQ) { exOverride.clear(); revealed.clear(); showAll.clear(); lastQ = state.q; }
-    result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList });
+    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂 */
+    result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList, exactFirst: !isMy && !isList });
     if (isList) renderListHead();
     stale = false;
     if (selectMode) {

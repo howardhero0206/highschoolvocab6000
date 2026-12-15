@@ -256,7 +256,7 @@ export function createSettingsView(root) {
       ${tg('音高', 'pitch', PITCHES.map(r => [r.value, r.label]), v.pitch, 'data-vv')}
       ${tg('音量', 'volume', VOLUMES.map(r => [r.value, r.label]), v.volume, 'data-vv')}
       ${tg('單字重複次數', 'repeat', REPEATS.map(r => [r, `${r} 次`]), fc.repeat, 'data-fcv')}
-      <div class="setting"><div class="setting-text"><div class="setting-desc">單字卡、智慧複習與自動朗讀共用這些設定(自我測驗另有自己的語音設定)。實際可用的語音、離線時能否朗讀、關閉螢幕後是否繼續播放，都由裝置與瀏覽器決定。</div></div>
+      <div class="setting"><div class="setting-text"><div class="setting-desc">單字卡、智慧複習、自動朗讀與字庫發音共用這些設定(字庫發音每次只念一次；自我測驗另有自己的語音設定)。實際可用的語音、離線時能否朗讀、關閉螢幕後是否繼續播放，都由裝置與瀏覽器決定。</div></div>
         <div class="setting-actions"><button type="button" class="btn sm" data-act="voice-test" ${speech.supported() ? '' : 'disabled'}>${icon('sound')}試聽</button></div></div>`;
   }
 
@@ -332,7 +332,7 @@ export function createSettingsView(root) {
       </details></section>
 
       <section class="section" data-section="display" aria-labelledby="h-display">
-        <details class="set-fold" data-set-fold="display" ${foldOpen('display')}><summary class="section-head set-sum"><h2 class="section-title" id="h-display" tabindex="-1">字庫顯示</h2><span class="section-note">也可在字庫頁工具列的「顯示」快速切換</span>${foldIcon}</summary>
+        <details class="set-fold" data-set-fold="display" ${foldOpen('display')}><summary class="section-head set-sum"><h2 class="section-title" id="h-display" tabindex="-1">字庫顯示</h2><span class="section-note">也可在字庫頁工具列的「顯示」快速切換。</span>${foldIcon}</summary>
         <div class="card settings-group">
           <div class="setting">
             <div class="setting-text"><div class="setting-title">檢視模式</div><div class="setting-desc">卡片：完整內容；清單：一行一詞、點擊展開；精簡：方格瀏覽、點擊開啟詳細內容。</div></div>
@@ -345,7 +345,7 @@ export function createSettingsView(root) {
       </details></section>
 
       <section class="section" data-section="voice" aria-labelledby="h-voice">
-        <details class="set-fold" data-set-fold="voice" ${foldOpen('voice')}><summary class="section-head set-sum"><h2 class="section-title" id="h-voice" tabindex="-1">語音</h2><span class="section-note">使用瀏覽器內建語音，不需要網路服務</span>${foldIcon}</summary>
+        <details class="set-fold" data-set-fold="voice" ${foldOpen('voice')}><summary class="section-head set-sum"><h2 class="section-title" id="h-voice" tabindex="-1">語音</h2><span class="section-note">使用瀏覽器內建語音。離線時能否播放，依妳的裝置與所選語音而定。</span>${foldIcon}</summary>
         <div class="card settings-group" data-voice>${voiceHTML()}</div>
       </details></section>
 
