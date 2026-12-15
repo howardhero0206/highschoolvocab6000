@@ -289,11 +289,16 @@ def compact_authored(qs):
 
 
 def authorized_hash(rules, q):
+    """授權紀錄中此題的內容雜湊 (同一題有多筆授權時取與目前內容相同者)。"""
+    h = L.question_hash(q)
+    first = None
     for a in (rules or {}).get('authorized') or []:
         for x in a.get('questions') or []:
             if x.get('questionId') == q.get('questionId'):
-                return x.get('sha256')
-    return None
+                if x.get('sha256') == h:
+                    return h
+                first = first or x.get('sha256')
+    return first
 
 
 def verify_runtime(files, expected, all_candidates, cix, rules, a):
@@ -319,7 +324,8 @@ def verify_runtime(files, expected, all_candidates, cix, rules, a):
                 row = encode_derived(q, lex, fv)
                 rq = runtime_question(q, cix)
                 rows.append(row if row is not None else {'full': rq, 'src': q})
-                cand_expected.append({'file': f'quiz/L{n}/{t}.json', 'questionId': q['questionId'], 'runtime': rq, 'sha256': L.question_hash(q)})
+                cand_expected.append({'file': f'quiz/L{n}/{t}.json', 'questionId': q['questionId'], 'runtime': rq, 'sha256': L.question_hash(q),
+                                      'fpCanon': L.fp_canon(rq)})
             pth = cand_dir / f'quiz/L{n}/{t}.json'
             pth.parent.mkdir(parents=True, exist_ok=True)
             pth.write_text(dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 2, 'encoding': 'derived-ref', 'encodingVersion': 1,
@@ -491,7 +497,8 @@ def main():
     # ---- 題庫 (authored；derived 依授權) ----
     rules = L.load_json(content_dir / 'quiz-rules.json') if (content_dir / 'quiz-rules.json').exists() else {'rules': [], 'authorized': []}
     cix = L.content_index(approved_docs)
-    quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}, 'matching': {}}
+    quiz_index = {'format': 'vocab6000-lab/quiz-index', 'formatVersion': 1, 'types': TYPE_ORDER, 'senses': {}, 'pending': {}, 'levels': {}, 'counts': {}, 'matching': {},
+                  'fingerprintVersion': L.FP_VERSION, 'fingerprints': {}}
     from collections import defaultdict
     per_level_type = defaultdict(list)
     derived_src = defaultdict(list)       # (級別, 題型) → 已授權的 derived 原始題目 (輸出為引用式)
@@ -511,6 +518,9 @@ def main():
     derived_stats = {'candidates': 0, 'authorized': 0, 'excluded': 0, 'blockedByPolicy': 0}
     # Phase 5.1a 資格閘門 (G0-1、G0-7)：即使已授權，涉及正式暫不出題字義 (配對 4 組皆檢查) 或依 H-1 排除的熟字僻義題目也不輸出
     blocked_reason = L.derived_policy_blocker(content_dir, rules, cix)
+    # G0-R01：整級授權項目 (levelGrant) 不得含 Pilot 相關 (D1) 題目；D1 只能逐題授權
+    pilot_senses = L.pilot_sense_ids(L.active_content_docs(content_dir))
+    level_grant_ids = {x.get('questionId') for a_ in rules.get('authorized') or [] if a_.get('levelGrant') for x in a_.get('questions') or []}
     approved_ids = set()
     for d in approved_docs:
         for e in d.get('entries') or []:
@@ -530,6 +540,8 @@ def main():
             print(f'✗ {p}：', *[f'  {x["code"]} {x["id"]} {x["message"]}' for x in issues.errors[:5]], sep='\n')
             sys.exit('Derived 候選題驗證有錯誤 (教材已修訂？請執行 node tools/build_derived.mjs 重新產生)，停止建置。')
         for q in d['questions']:
+            if q['questionId'] in level_grant_ids and any(s_ in pilot_senses for s_ in L.question_senses(q)):
+                sys.exit(f'Derived 題 {q["questionId"]} 屬於 D1 Pilot 相關題目，卻出現在整級授權 (levelGrant) 項目中；D1 只能逐題授權，停止建置。')
             derived_stats['candidates'] += 1
             all_candidates[(q['officialLevel'], q['questionType'])].append(q)
             if q.get('source') != 'derived' or not rule_authorized(rules, q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion'), q):
@@ -557,8 +569,10 @@ def main():
             for q, rq in zip(srcs, qs):
                 row = encode_derived(q, lex, fv)
                 rows.append(row if row is not None else {'full': rq, 'src': q})
+                fp = L.content_fingerprint(rq)        # G0-R03／R04：核准內容指紋 (核心離線索引＋新測驗快照)
+                quiz_index['fingerprints'][q['questionId']] = fp
                 expected.append({'file': rel, 'questionId': q['questionId'], 'runtime': rq, 'sha256': L.question_hash(q),
-                                 'authorizedSha256': authorized_hash(rules, q)})
+                                 'authorizedSha256': authorized_hash(rules, q), 'fpCanon': L.fp_canon(rq), 'fp': fp})
             files[rel] = dumps({'format': 'vocab6000-lab/quiz-level', 'formatVersion': 2, 'encoding': 'derived-ref', 'encodingVersion': 1,
                                 'level': n, 'type': t, 'ruleId': srcs[0].get('ruleId'), 'ruleVersion': fv,
                                 'lex': f'quiz/L{n}/lex.json', 'count': len(rows), 'rows': rows}).encode()
@@ -589,6 +603,7 @@ def main():
             levels[n]['questionBankVersion'] = sha(b''.join(files[r] for r in levels[n]['quiz']))[:12]
     # Phase 5.1a (G0-4)：題型開放策略 (自選題型／混合／學習計畫分開設定)，網站依此決定各測驗方式可用的題型
     quiz_index['typePolicy'] = L.load_type_policy(content_dir)
+    quiz_index['fingerprints'] = dict(sorted(quiz_index['fingerprints'].items()))
     files['quiz/index.json'] = dumps(quiz_index).encode()
 
     # ---- manifest ----

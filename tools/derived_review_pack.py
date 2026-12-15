@@ -24,6 +24,15 @@ Vocabulary 6000 Lab Phase 5.1a (G0-5)：Derived 候選題抽樣審查包匯出�
 - D1 只能逐題授權 (quiz-rules.json authorizationPolicy.perQuestionOnlyBatches)；任何批次都不可整級授權未經審查的題目。
 - 三種狀態分開記錄：schemaValidated (程式驗證)、aiReview (ChatGPT 審查)、howardDecision (Howard 核准)。
 - 本工具不產生、不修改任何英文內容或題目，也不修改 content/ 任何檔案。
+
+補修 2 (5.1a-2，G0-R01／G0-R02)：
+- D2～D5 審查包 manifest 加入「母體鎖定」populationLock：每個 (級別、規則、版本) 單位的完整母體 (題目 ID→內容雜湊)、
+  種子、依種子算出的必審樣本 ID 及風險旗標；backfill 把鎖定複製到紀錄單位並核對目前候選題。
+- backfill --allow-partial 只保存階段性審查進度：紀錄標 partial=true，所有單位 levelEligible=false，不可核准整級單位、不可整級授權。
+- 單位門檻 gatePassed＝樣本全部回填＋嚴重 0＋中度 ≤ 2%＋無失效題＋無程式驗證失敗＋無「需修正組題規則」。
+- verify_level_unit()：tools/authorize_rules.py 整級授權前重新核對 (紀錄完整、Howard 核准單位、母體 ID 與雜湊未變、
+  沒有新增候選題、依種子重算樣本＝紀錄樣本、樣本雜湊未失效、門檻、無未處理阻擋事項)，只授權鎖定母體中
+  「非 Pilot 相關、未退回、未暫緩、未受資格閘門阻擋、樣本判定通過」的題目；D1 (Pilot 相關) 永遠不在整級授權範圍。
 """
 import argparse
 import csv
@@ -41,7 +50,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL_VERSION = '5.1a-1'
+TOOL_VERSION = '5.1a-2'
+LOCK_FORMAT = 1
+MODERATE_MAX_RATE = 0.02
 PACK_FORMAT = 'vocab6000-lab/derived-review-pack'
 DEFAULT_SEED = '20261215-phase5-1a'
 TYPES = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching']
@@ -113,10 +124,12 @@ class Ctx:
         docs = L.active_content_docs(self.content)
         self.cix = L.content_index(docs)
         self.pilot_batches = sorted(d['batchId'] for d in docs if d['batchId'].split('-')[2][:3] == '000')
-        self.pilot = {s['senseId'] for d in docs if d['batchId'] in self.pilot_batches for e in d['entries'] for s in e.get('senses') or []}
+        self.pilot = L.pilot_sense_ids(docs)
         self.blocker = L.derived_policy_blocker(self.content, self.rules, self.cix)
         self.auth = {x['questionId']: (a, x['sha256']) for a in self.rules.get('authorized') or [] for x in a.get('questions') or []}
         self.excluded = {x['questionId']: x for x in self.rules.get('exclusions') or []}
+        hp = self.content / 'derived-holds.json'
+        self.review_holds = {x['questionId'] for x in (L.load_json(hp).get('holds') or [])} if hp.exists() else set()
         self.questions = {}
         self.file_of = {}
         for p in sorted((self.content / 'derived').glob('L*/*.json')):
@@ -248,6 +261,32 @@ def population(ctx, batch):
     return sorted(out)
 
 
+def stratum_choose(rate, seed, batch, ids, flags_of):
+    """單一分層 (級別×題型) 的抽樣：依排序鍵取基本樣本，再依風險旗標比例加抽。flags_of：{questionId: set(旗標)}。
+    只依 (抽查率、種子、批次、母體 ID、旗標) 決定，整級授權前可用鎖定的母體重新計算 (G0-R02)。"""
+    ids = sorted(ids, key=lambda x: sample_key(seed, batch, x))
+    n_pop = len(ids)
+    if rate >= 1:
+        base = n_pop
+    else:
+        base = min(n_pop, max(math.ceil(rate * n_pop), min(MIN_PER_STRATUM, n_pop)))
+    chosen = ids[:base]
+    chosen_set = set(chosen)
+    topups = {}
+    for f in FLAGS:
+        pop_f = sum(1 for x in ids if f in flags_of[x])
+        if not pop_f:
+            continue
+        need = math.ceil(pop_f * base / n_pop)
+        have = sum(1 for x in chosen if f in flags_of[x])
+        if have < need:
+            add = [x for x in ids if f in flags_of[x] and x not in chosen_set][:need - have]
+            chosen += add
+            chosen_set.update(add)
+            topups[f] = len(add)
+    return chosen, base, topups
+
+
 def plan_batch(ctx, batch, seed):
     """回傳 (樣本 [questionId…]、分層統計)。"""
     b = BATCHES[batch]
@@ -258,33 +297,144 @@ def plan_batch(ctx, batch, seed):
         strata[(q['officialLevel'], q['questionType'])].append(qid)
     sample, stats = [], []
     for (lv, t) in sorted(strata, key=lambda k: (k[0], TYPES.index(k[1]))):
-        ids = sorted(strata[(lv, t)], key=lambda x: sample_key(seed, batch, x))
-        n_pop = len(ids)
-        if b['rate'] >= 1:
-            base = n_pop
-        else:
-            base = min(n_pop, max(math.ceil(b['rate'] * n_pop), min(MIN_PER_STRATUM, n_pop)))
-        chosen = ids[:base]
-        chosen_set = set(chosen)
+        ids = strata[(lv, t)]
         fl = {qid: set(ctx.flags(ctx.questions[qid])) for qid in ids}
-        topups = {}
-        for f in FLAGS:
-            pop_f = sum(1 for x in ids if f in fl[x])
-            if not pop_f:
-                continue
-            need = math.ceil(pop_f * base / n_pop)
-            have = sum(1 for x in chosen if f in fl[x])
-            if have < need:
-                add = [x for x in ids if f in fl[x] and x not in chosen_set][:need - have]
-                chosen += add
-                chosen_set.update(add)
-                topups[f] = len(add)
+        chosen, base, topups = stratum_choose(b['rate'], seed, batch, ids, fl)
+        n_pop = len(ids)
         sample += chosen
         stats.append({'level': lv, 'type': t, 'code': CODE[t], 'ruleId': 'R-' + t, 'ruleVersion': ctx.versions['R-' + t], 'population': n_pop,
                       'rate': b['rate'], 'baseSample': base, 'flagTopUp': topups, 'sample': len(chosen),
                       'flagsInPopulation': dict(Counter(f for x in ids for f in fl[x])),
                       'flagsInSample': dict(Counter(f for x in chosen for f in fl[x]))})
     return sample, stats
+
+
+def unit_key(level, rule_id):
+    return f'L{level}:{rule_id}'
+
+
+def population_lock(ctx, batch, seed):
+    """G0-R02：D2～D5 每個 (級別、規則、版本) 單位的母體鎖定。D1 (逐題限定) 回傳 None。"""
+    b = BATCHES[batch]
+    if b.get('pilot') or b.get('perQuestionOnly'):
+        return None
+    strata = defaultdict(list)
+    for qid in population(ctx, batch):
+        q = ctx.questions[qid]
+        strata[(q['officialLevel'], q['questionType'])].append(qid)
+    units = {}
+    for (lv, t) in sorted(strata, key=lambda k: (k[0], TYPES.index(k[1]))):
+        ids = sorted(strata[(lv, t)])
+        fl = {qid: sorted(ctx.flags(ctx.questions[qid])) for qid in ids}
+        chosen, base, _ = stratum_choose(b['rate'], seed, batch, ids, {k: set(v) for k, v in fl.items()})
+        pop = {qid: ctx.qhash(qid) for qid in ids}
+        units[unit_key(lv, 'R-' + t)] = {
+            'level': lv, 'ruleId': 'R-' + t, 'ruleVersion': ctx.versions['R-' + t], 'seed': seed, 'batch': batch, 'rate': b['rate'],
+            'populationCount': len(ids), 'population': pop, 'populationSha256': canon_sha(pop),
+            'flags': {k: v for k, v in fl.items() if v},
+            'requiredSample': len(chosen), 'baseSample': base, 'sample': sorted(chosen), 'sampleSha256': canon_sha(sorted(chosen))}
+    return {'formatVersion': LOCK_FORMAT, 'batch': batch, 'seed': seed,
+            'definitionZh': '單位母體＝該批次題型、該級別、該規則目前版本、非 Pilot 相關、狀態為待審 (未授權、未退回、未受資格閘門阻擋) 的全部候選題。',
+            'units': units}
+
+
+def verify_level_unit(ctx, rec, level, rule_id, version):
+    """G0-R01／G0-R02：整級授權前重新核對。回傳 (授權快照 [{questionId, sha256}]、統計、拒絕原因 [..])。
+    任何拒絕原因存在時快照不可使用。"""
+    probs = []
+    batch = rec.get('batch')
+    b = BATCHES.get(batch)
+    if not b:
+        return [], {}, [f'紀錄批次 {batch} 不是 D1～D5']
+    if b.get('pilot') or b.get('perQuestionOnly') or rec.get('perQuestionOnly'):
+        return [], {}, [f'{batch} 只能逐題授權 (Pilot 相關題目不可整級授權)']
+    t = rule_id[2:] if rule_id.startswith('R-') else rule_id
+    if t not in b['types']:
+        return [], {}, [f'{rule_id} 不屬於 {batch} 批次題型']
+    if rec.get('partial') or rec.get('missing'):
+        probs.append(f'紀錄只回填部分樣本 (尚缺 {len(rec.get("missing") or [])} 題；--allow-partial 只保存進度，不可整級授權)')
+    unit = next((u for u in rec.get('units') or [] if u.get('level') == level and u.get('ruleId') == rule_id), None)
+    if not unit:
+        return [], {}, probs + ['紀錄中沒有此單位']
+    if unit.get('ruleVersion') != version:
+        probs.append(f'紀錄單位規則版本 {unit.get("ruleVersion")} ≠ 目前 {version}')
+    hd = unit.get('howardDecision') or {}
+    if not (hd.get('decision') == 'approved' and hd.get('decidedBy') in L.APPROVERS):
+        probs.append('Howard 尚未在紀錄中核准此單位')
+    lock = unit.get('populationLock')
+    if not lock:
+        return [], {}, probs + ['紀錄單位沒有母體鎖定 (請以 5.1a-2 以上版本重新匯出審查包並回填)']
+    if lock.get('seed') != rec.get('seed') or lock.get('batch') != batch:
+        probs.append('母體鎖定的種子或批次與紀錄不同')
+    pop = lock.get('population') or {}
+    if canon_sha(pop) != lock.get('populationSha256') or len(pop) != lock.get('populationCount'):
+        probs.append('母體鎖定內容與其雜湊不符')
+    changed, gone, held_gone, now_pilot, flag_changed = [], [], [], [], []
+    for qid, sha in sorted(pop.items()):
+        q = ctx.questions.get(qid)
+        if q is None:
+            (held_gone if qid in ctx.review_holds else gone).append(qid)
+            continue
+        if (ctx.qhash(qid) != sha or q.get('officialLevel') != level or q.get('ruleId') != rule_id or q.get('ruleVersion') != version):
+            changed.append(qid)
+        elif ctx.pilot_related(q):
+            now_pilot.append(qid)
+        elif sorted(ctx.flags(q)) != (lock.get('flags') or {}).get(qid, []):
+            flag_changed.append(qid)
+    cur = [qid for qid in population(ctx, batch)
+           if ctx.questions[qid].get('officialLevel') == level and ctx.questions[qid].get('ruleId') == rule_id]
+    added = [qid for qid in cur if qid not in pop]
+    for lst, why in ((changed, '題目內容雜湊已改變'), (gone, '候選題已不存在 (非審查暫緩)'), (added, '母體新增候選題'),
+                     (now_pilot, '已成為 Pilot 相關題目'), (flag_changed, '風險旗標與鎖定不同')):
+        if lst:
+            probs.append(f'審查母體已改變：{len(lst)} 題{why} (例：{lst[0]})')
+    fl = {qid: set((lock.get('flags') or {}).get(qid, [])) for qid in pop}
+    chosen, _, _ = stratum_choose(b['rate'], rec.get('seed'), batch, list(pop), fl)
+    sample = lock.get('sample') or []
+    if sorted(chosen) != sorted(sample) or canon_sha(sorted(sample)) != lock.get('sampleSha256') or len(sample) != lock.get('requiredSample'):
+        probs.append('依種子重新計算的必審樣本與紀錄不符')
+    items = {i['questionId']: i for i in rec.get('items') or []}
+    sset = set(sample)
+    not_reviewed = [q for q in sample if q not in items]
+    if not_reviewed:
+        probs.append(f'必審樣本 {len(sample)} 題中 {len(not_reviewed)} 題未審查 (例：{not_reviewed[0]})')
+    rev = [items[q] for q in sample if q in items]
+    stale = [i['questionId'] for i in rev if i.get('stale') or i.get('sha256') != pop.get(i['questionId'])
+             or (i['questionId'] in ctx.questions and ctx.qhash(i['questionId']) != i.get('sha256'))]
+    if stale:
+        probs.append(f'樣本雜湊失效 {len(stale)} 題 (審查後內容改變；例：{stale[0]})')
+    sev = Counter((i.get('aiReview') or {}).get('severity') for i in rev)
+    dec = Counter((i.get('aiReview') or {}).get('decision') for i in rev)
+    if sev['severe']:
+        probs.append(f'樣本有嚴重缺陷 {sev["severe"]} 題 (門檻 0)')
+    if sev['moderate'] > MODERATE_MAX_RATE * len(sample):
+        probs.append(f'樣本中度缺陷 {sev["moderate"]} 題，超過 {MODERATE_MAX_RATE:.0%} (樣本 {len(sample)} 題)')
+    if dec['rule-fix']:
+        probs.append(f'未處理阻擋事項：{dec["rule-fix"]} 題判定「需修正組題規則」(須改引擎、重新組題、重新審查)')
+    bad_schema = [i['questionId'] for i in rev if (i.get('aiReview') or {}).get('decision') == 'pass' and i.get('schemaValidated') is not True]
+    if bad_schema:
+        probs.append(f'判定通過但程式驗證未通過 {len(bad_schema)} 題')
+    snap, skipped = [], Counter()
+    for qid, sha in sorted(pop.items()):
+        q = ctx.questions.get(qid)
+        if q is None:
+            skipped['review-hold'] += 1
+        elif qid in sset and (items.get(qid, {}).get('aiReview') or {}).get('decision') != 'pass':
+            skipped['sample-not-pass'] += 1
+        elif qid in ctx.excluded:
+            skipped['excluded'] += 1
+        elif ctx.blocker(q):
+            skipped['eligibility-blocked'] += 1
+        elif ctx.pilot_related(q):
+            skipped['pilot-related'] += 1
+        elif qid in ctx.auth:
+            skipped['already-authorized'] += 1
+        else:
+            snap.append({'questionId': qid, 'sha256': sha})
+    info = {'batch': batch, 'seed': rec.get('seed'), 'recordSha256': rec.get('recordSha256'), 'populationSha256': lock.get('populationSha256'),
+            'population': len(pop), 'requiredSample': len(sample), 'reviewed': len(rev), 'passedInSample': dec['pass'],
+            'severities': {k: sev[k] for k in SEVERITIES if sev[k]}, 'skipped': dict(skipped), 'authorized': len(snap)}
+    return snap, info, probs
 
 
 def plan_all(ctx, seed):
@@ -444,6 +594,10 @@ def cmd_export(a):
         'questionHashes': {c['questionId']: c['sha256'] for c in cands},
     }
     manifest['candidateSetSha256'] = canon_sha(manifest['questionHashes'])
+    lock = population_lock(ctx, a.batch, a.seed)
+    if lock is not None:          # G0-R02：D2～D5 鎖定完整審查母體及必審樣本
+        manifest['populationLock'] = lock
+        manifest['populationLockSha256'] = canon_sha(lock)
     files = {}
     def dump(name, obj):
         p = out / name
@@ -507,7 +661,9 @@ def readme_text(batch, b, m):
 - decision：`pass` 通過／`rule-fix` 需修正組題規則 (同一成因可重現)／`hold` 暫緩／`reject` 退回
 - severity：`none`／`minor` 輕微 (用字、標點)／`moderate` 中度 (提示不足但可作答、誘答太容易、括號線索、字義與語境不完全一致)／
   `severe` 嚴重 (正解錯、有第二個合理答案、題幹洩答、誘答其實正確、判定讓正確作答被判錯)
-- 授權門檻：每個「級別×題型」單位樣本中嚴重 0 題、中度 ≤ 2%。
+- 授權門檻：每個「級別×題型」單位樣本中嚴重 0 題、中度 ≤ 2%，且必審樣本全部回填、沒有失效題及「需修正組題規則」判定。
+- D2～D5 的 manifest 含母體鎖定 (populationLock)：整級授權前重新核對母體 ID、內容雜湊及依種子重算的樣本，任何改變都需重新匯出審查包；
+  只回填部分樣本 (--allow-partial) 的紀錄不可作為整級授權依據。
 
 ## 狀態
 - `authorized-existing`：Phase 2 已逐題授權的題目 (目前 4 組配對)，內容雜湊與授權紀錄相同，仍請一併複核。
@@ -550,6 +706,9 @@ def cmd_backfill(a):
     if m.get('format') != PACK_FORMAT:
         sys.exit(f'{mf} 不是審查包 manifest')
     batch = m['batch']
+    lock = m.get('populationLock')
+    if lock is not None and canon_sha(lock) != m.get('populationLockSha256'):
+        sys.exit(f'{mf} 母體鎖定與其雜湊不符 (審查包被修改)，拒絕回填。')
     for name, h in (m.get('files') or {}).items():
         if (pack / name).exists() and sha_file(pack / name) != h and not name.endswith('.xlsx'):
             sys.exit(f'審查包檔案 {name} 與 manifest 雜湊不符 (審查包被修改)，拒絕回填。')
@@ -607,21 +766,13 @@ def cmd_backfill(a):
         sys.exit(1)
     if missing and not a.allow_partial:
         sys.exit(f'✗ 尚有 {len(missing)} 題未回填 (例：{missing[:5]})；確認只回填部分時加 --allow-partial。')
-    units = []
-    by_unit = defaultdict(list)
-    for it in items:
-        by_unit[(it['level'], it['ruleId'], it['ruleVersion'])].append(it)
-    for (lv, rid, ver), its in sorted(by_unit.items(), key=lambda k: (k[0][0] or 0, k[0][1] or '')):
-        sev = Counter(i['aiReview']['severity'] for i in its)
-        n = len(its)
-        gate = sev['severe'] == 0 and sev['moderate'] <= 0.02 * n and not any(i['stale'] for i in its)
-        units.append({'level': lv, 'ruleId': rid, 'ruleVersion': ver, 'reviewed': n, 'severe': sev['severe'], 'moderate': sev['moderate'], 'minor': sev['minor'],
-                      'moderateRate': round(sev['moderate'] / n, 4) if n else 0, 'stale': sum(1 for i in its if i['stale']), 'gatePassed': gate,
-                      'perQuestionOnly': bool(m.get('perQuestionOnly')), 'howardDecision': None})
+    partial = bool(missing)
+    units = build_units(ctx, m, items, partial)
     rec = {'format': L.REVIEW_RECORD_FORMAT, 'toolVersion': TOOL_VERSION, 'batch': batch, 'seed': m['seed'], 'packCandidateSetSha256': m['candidateSetSha256'],
            'packManifestSha256': sha_file(mf), 'ruleVersions': m['ruleVersions'], 'createdAt': now(), 'perQuestionOnly': bool(m.get('perQuestionOnly')),
            'statusesZh': {'schemaValidated': '程式驗證通過', 'aiReview': 'ChatGPT 審查完成 (decision)', 'howardDecision': 'Howard 正式核准'},
-           'items': items, 'units': units, 'missing': missing,
+           'items': items, 'units': units, 'missing': missing, 'partial': partial,
+           'partialNoteZh': '部分回填 (--allow-partial) 只保存階段性審查進度：全部單位不可核准整級授權，逐題授權仍逐題核對。' if partial else None,
            'summary': {'reviewed': len(items), 'missing': len(missing), 'decisions': dict(Counter(i['aiReview']['decision'] for i in items)),
                        'severities': dict(Counter(i['aiReview']['severity'] for i in items)), 'stale': sum(1 for i in items if i['stale']),
                        'schemaFailed': sum(1 for i in items if not i['schemaValidated'])}}
@@ -629,6 +780,63 @@ def cmd_backfill(a):
     rec['recordSha256'] = record_sha(rec)
     Path(a.out).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f"審查決定紀錄 → {a.out}：{json.dumps(rec['summary'], ensure_ascii=False)}")
+
+
+def build_units(ctx, m, items, partial):
+    """G0-R02：依審查包必審樣本計算每個 (級別、規則、版本) 單位的完成度與門檻；D2～D5 附母體鎖定並核對目前候選題。"""
+    lock = m.get('populationLock')
+    per_q_only = bool(m.get('perQuestionOnly'))
+    required = defaultdict(list)
+    if lock:
+        for u in lock['units'].values():
+            required[(u['level'], u['ruleId'], u['ruleVersion'])] = list(u['sample'])
+    else:
+        for qid in m['questionHashes']:
+            q = ctx.questions.get(qid)
+            if q:
+                required[(q.get('officialLevel'), q.get('ruleId'), q.get('ruleVersion'))].append(qid)
+    by_id = {i['questionId']: i for i in items}
+    keys = set(required) | {(i['level'], i['ruleId'], i['ruleVersion']) for i in items}
+    units = []
+    for (lv, rid, ver) in sorted(keys, key=lambda k: (k[0] or 0, k[1] or '', k[2] or '')):
+        req = required.get((lv, rid, ver), [])
+        its = [by_id[q] for q in req if q in by_id]
+        sev = Counter(i['aiReview']['severity'] for i in its)
+        dec = Counter(i['aiReview']['decision'] for i in its)
+        n_req = len(req)
+        stale = sum(1 for i in its if i['stale'])
+        schema_failed = sum(1 for i in its if i['aiReview']['decision'] == 'pass' and not i['schemaValidated'])
+        complete = n_req > 0 and len(its) == n_req
+        gate = complete and sev['severe'] == 0 and sev['moderate'] <= MODERATE_MAX_RATE * n_req and stale == 0 and schema_failed == 0 and dec['rule-fix'] == 0
+        u = {'level': lv, 'ruleId': rid, 'ruleVersion': ver, 'requiredSample': n_req, 'reviewed': len(its), 'missing': n_req - len(its),
+             'complete': complete, 'severe': sev['severe'], 'moderate': sev['moderate'], 'minor': sev['minor'],
+             'moderateRate': round(sev['moderate'] / n_req, 4) if n_req else 0, 'stale': stale, 'schemaFailed': schema_failed,
+             'decisions': dict(dec), 'gatePassed': gate, 'perQuestionOnly': per_q_only, 'howardDecision': None}
+        why = []
+        if per_q_only:
+            why.append('逐題限定批次 (D1)')
+        if partial:
+            why.append('紀錄只回填部分樣本 (--allow-partial)')
+        if not complete:
+            why.append(f'必審樣本尚缺 {n_req - len(its)} 題')
+        if not gate and complete:
+            why.append('未達門檻 (嚴重 0、中度 ≤ 2%、無失效、無程式驗證失敗、無需修正規則)')
+        lu = (lock or {}).get('units', {}).get(unit_key(lv, rid)) if lock else None
+        if lock and lu and lu.get('ruleVersion') == ver:
+            u['populationLock'] = lu
+            pop = lu['population']
+            drift = sum(1 for q, h in pop.items() if q not in ctx.questions or ctx.qhash(q) != h)
+            cur = [q for q in population(ctx, m['batch']) if ctx.questions[q].get('officialLevel') == lv and ctx.questions[q].get('ruleId') == rid]
+            added = sum(1 for q in cur if q not in pop)
+            u['populationCheck'] = {'lockedCount': len(pop), 'changedOrGone': drift, 'added': added, 'ok': drift == 0 and added == 0}
+            if drift or added:
+                why.append(f'審查母體已改變 (改變或消失 {drift}、新增 {added})')
+        elif not per_q_only:
+            why.append('審查包沒有母體鎖定 (需 5.1a-2 以上版本匯出)')
+        u['levelEligible'] = not why
+        u['levelIneligibleReasonsZh'] = why
+        units.append(u)
+    return units
 
 
 def proposals(rec):
@@ -683,8 +891,11 @@ def cmd_approve(a):
         hit = [x for x in rec['units'] if x['level'] == lv and x['ruleId'] == rid]
         if not hit:
             sys.exit(f'紀錄中沒有 {u} 單位')
-        if a.decision == 'approved' and not hit[0]['gatePassed']:
-            sys.exit(f'拒絕：{u} 未達授權門檻 (嚴重 0、中度 ≤ 2%、無失效題)。')
+        if a.decision == 'approved' and rec.get('partial'):
+            sys.exit(f'拒絕：紀錄只回填部分樣本 (--allow-partial)，{u} 不可核准整級授權。')
+        if a.decision == 'approved' and not (hit[0].get('gatePassed') and hit[0].get('levelEligible')):
+            why = '；'.join(hit[0].get('levelIneligibleReasonsZh') or ['紀錄由舊版工具產生 (無母體鎖定)'])
+            sys.exit(f'拒絕：{u} 不具整級授權資格：{why}')
         hit[0]['howardDecision'] = {'decision': a.decision, 'decidedBy': a.by, 'decidedAt': ts, 'noteZh': a.note}
     rec['recordSha256'] = record_sha(rec)
     Path(a.record).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync, brotliCompressSync, constants as Z } from 'node:zlib';
 import { decodeFile, decodeSources, lazyFile } from '../js/quiz/derived-ref.js';
 import { expandAuthored } from '../js/quiz/runtime-format.js';
+import { fpCanon } from '../js/quiz/fingerprint.js';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
@@ -57,13 +58,20 @@ function check(dataDir, expected, label) {
     return files.get(rel);
   };
   const bad = [];
-  let n = 0, hashOk = 0, authOk = 0;
+  let n = 0, hashOk = 0, authOk = 0, fpOk = 0;
   for (const x of expected) {
     n++;
     const { byId } = getFile(x.file);
     const got = byId.get(x.questionId);
     if (!got) { bad.push([x.questionId, 'missing']); continue; }
     if (canon(got.q) !== canon(x.runtime)) { bad.push([x.questionId, 'runtime-differs', canon(got.q).slice(0, 300), canon(x.runtime).slice(0, 300)]); continue; }
+    // G0-R03／R04：網站重建的題目以 js/quiz/fingerprint.js 正規化，必須與 Python (v6klib.fp_canon) 完全相同
+    if (x.fpCanon !== undefined) {
+      const c = fpCanon(got.q);
+      if (c !== x.fpCanon) { bad.push([x.questionId, 'fingerprint-canon-differs', c.slice(0, 300), x.fpCanon.slice(0, 300)]); continue; }
+      if (x.fp && sha(c).slice(0, 16) !== x.fp) { bad.push([x.questionId, 'fingerprint-differs']); continue; }
+      fpOk++;
+    }
     if (x.sha256) {
       const h = sha(pyJson(got.src));
       if (h !== x.sha256) { bad.push([x.questionId, 'hash-differs']); continue; }
@@ -74,7 +82,7 @@ function check(dataDir, expected, label) {
   const count = [...files.values()].reduce((s, v) => s + v.byId.size, 0);
   if (count !== expected.length) bad.push(['*', `file-question-count ${count} != expected ${expected.length}`]);
   bad.push(...lazyBad);
-  return { label, n, hashOk, authOk, bad, files };
+  return { label, n, hashOk, authOk, fpOk, bad, files };
 }
 
 function sizes(dataDir, expected, res) {
@@ -114,13 +122,13 @@ function sizes(dataDir, expected, res) {
 
 const report = {};
 const main = check(args.data, load(args.expected), '正式題庫');
-const lines = [`✓ 執行期題庫重建驗證：${main.n} 題與優化前完全一致 (內容雜湊 ${main.hashOk} 題、逐題授權雜湊 ${main.authOk} 題)`];
+const lines = [`✓ 執行期題庫重建驗證：${main.n} 題與優化前完全一致 (內容雜湊 ${main.hashOk} 題、逐題授權雜湊 ${main.authOk} 題、核准內容指紋 Python＝網站 ${main.fpOk} 題)`];
 let fail = main.bad;
 if (args['size-report']) report.published = sizes(args.data, load(args.expected), main);
 if (args.candidates && existsSync(args['candidates-expected'])) {
   const ce = load(args['candidates-expected']);
   const c = check(args.candidates, ce, 'derived 候選題');
-  lines.push(`✓ Derived 候選題 (含未授權，只檢查不輸出)：${c.n} 題可完整重建 (內容雜湊 ${c.hashOk} 題)`);
+  lines.push(`✓ Derived 候選題 (含未授權，只檢查不輸出)：${c.n} 題可完整重建 (內容雜湊 ${c.hashOk} 題、內容指紋正規化 Python＝網站 ${c.fpOk} 題)`);
   fail = fail.concat(c.bad.map(b => ['candidate', ...b]));
   if (args['size-report']) report.candidates = sizes(args.candidates, ce, c);
 }

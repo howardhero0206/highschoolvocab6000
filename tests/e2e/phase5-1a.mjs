@@ -273,6 +273,27 @@ const typesInPage = p => ev(p, async M => {
     })();
     const mixTypes = mixAtt.att ? mixAtt.att.types.slice().sort() : [];
     ok('[auth] 拼字＋克漏字混合測驗完成', mixTypes.join(',') === 'cloze-choice,spelling', JSON.stringify(mixAtt.att));
+    // G0-R06：留一份作答中的拼字＋克漏字測驗 (兩種題型都至少作答 1 題、仍有未作答的拼字題時離開)，撤銷授權後再繼續
+    const inprog = await (async () => {
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['spelling', 'cloze-choice'], size: 10, years: [1], style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      const doneTypes = new Set();
+      for (let k = 0; k < 8 && !(k >= 2 && doneTypes.size === 2); k++) {
+        const st = await draftState(p);
+        doneTypes.add(st.type);
+        if (await p.locator('#qz-input').count()) await p.fill('#qz-input', st.ca); else await p.click(`[data-opt="${st.ci}"]`);
+        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.click('[data-qz="next"]'); await p.waitForTimeout(150);
+      }
+      await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+      return ev(p, async M => {
+        const d = (await import(M + 'quiz/qstore.js')).peekDraft();
+        const done = i => !!(d.answers[i] && d.answers[i].checked);
+        return { id: d.attemptId, n: d.questions.length, answered: d.questions.filter((q, i) => done(i)).map(q => q.questionId), answeredSp: d.questions.filter((q, i) => done(i) && q.type === 'spelling').length,
+          spOpen: d.questions.filter((q, i) => !done(i) && q.type === 'spelling').map(q => q.questionId), ccOpen: d.questions.filter((q, i) => !done(i) && q.type === 'cloze-choice').length };
+      }, M);
+    })();
+    ok('[auth] 作答中的測驗：拼字與克漏字都已作答部分題目、仍有未作答的拼字題 (撤銷授權後繼續作答)', inprog.answered.length >= 2 && inprog.answeredSp >= 1 && inprog.spOpen.length > 0 && inprog.ccOpen > 0, JSON.stringify({ n: inprog.n, answered: inprog.answered.length, answeredSp: inprog.answeredSp, sp: inprog.spOpen.length, cc: inprog.ccOpen }));
     ok('[auth] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
 
     /* ---------------- 撤銷授權：換回 cur ---------------- */
@@ -283,6 +304,61 @@ const typesInPage = p => ev(p, async M => {
     ok('[撤銷授權] 學習紀錄逐筆保留', !lost.length, lost.slice(0, 5).join('；'));
     const sp2 = await typesInPage(p);
     ok('[撤銷授權] 拼字題不再出題', sp2.spelling === 0, sp2.spelling);
+
+    /* ---------------- G0-R06：作答中的測驗遇到撤銷授權 ---------------- */
+    {
+      const keepAtt = await ev(p, async ({ M, ids }) => { const S = await import(M + 'quiz/qstore.js'); return ids.map(id => { const a = S.getAttempt(id); return a ? [a.questions.length, a.graded.length, S.allResults().filter(r => r.attemptId === id).length].join('/') : null; }); }, { M, ids: [spWrong.att.id, mixAtt.att.id] });
+      p.errs.length = 0;
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="resume"]').click();
+      const dlg = p.locator('.modal'); await dlg.waitFor({ timeout: 15000 }).catch(() => {});
+      const dlgTxt = (await dlg.count()) ? await dlg.innerText() : '';
+      if (await dlg.count()) await p.click('.modal [data-i="0"]');
+      await p.waitForSelector('.qz-card', { timeout: 20000 }).catch(() => {});
+      const d1 = await ev(p, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); return d && { n: d.questions.length, ids: d.questions.map(q => q.questionId), voided: (d.voided || []).map(v => v.questionId), cur: d.cur, curChecked: !!(d.answers[d.cur] && d.answers[d.cur].checked) }; }, M);
+      ok('[G0-R06] 繼續作答前說明：未作答的已撤銷題目移除、不列入計分', /部分題目已停止使用/.test(dlgTxt) && new RegExp(`${inprog.spOpen.length} 題尚未作答`).test(dlgTxt) && /不列入計分/.test(dlgTxt), dlgTxt.replace(/\s+/g, ' ').slice(0, 140));
+      ok('[G0-R06] 草稿只移除未作答的已撤銷題目；已作答的 (含拼字) 保留，目前題目為未作答題',
+        d1 && d1.n === inprog.n - inprog.spOpen.length && inprog.answered.every(x => d1.ids.includes(x)) && d1.voided.slice().sort().join() === inprog.spOpen.slice().sort().join() && !d1.curChecked,
+        JSON.stringify({ d1, inprog }));
+      const fin = await answerAll(p);
+      const att = await ev(p, async ({ M, id }) => { const a = (await import(M + 'quiz/qstore.js')).getAttempt(id); return a && { n: a.questions.length, graded: a.graded.length, total: a.score.total, voided: (a.voided || []).map(v => v.questionId), ids: a.questions.map(q => q.questionId) }; }, { M, id: inprog.id });
+      ok('[G0-R06] 交卷：作廢題目不列入分母，已作答紀錄照常計分',
+        att && att.n === inprog.n - inprog.spOpen.length && att.graded === att.n && att.total === att.n && att.voided.length === inprog.spOpen.length && !att.voided.some(x => att.ids.includes(x)) && fin.att && fin.att.id === inprog.id,
+        JSON.stringify(att));
+      await p.waitForSelector('.qz-voided-note', { timeout: 15000 }).catch(() => {});
+      const note = await p.locator('.qz-voided-note').innerText().catch(() => '');
+      ok('[G0-R06] 結果頁說明作廢原因及不計分', new RegExp(`${inprog.spOpen.length} 題尚未作答`).test(note) && /不列入計分/.test(note), note.replace(/\s+/g, ' ').slice(0, 120));
+      const keepAfter = await ev(p, async ({ M, ids }) => { const S = await import(M + 'quiz/qstore.js'); return ids.map(id => { const a = S.getAttempt(id); return a ? [a.questions.length, a.graded.length, S.allResults().filter(r => r.attemptId === id).length].join('/') : null; }); }, { M, ids: [spWrong.att.id, mixAtt.att.id] });
+      ok('[G0-R06] 已完成的測驗與歷史成績完整保留', keepAtt.join() === keepAfter.join() && keepAfter.every(Boolean), JSON.stringify({ keepAtt, keepAfter }));
+      // 剩餘題目全部撤銷：有已作答 → 正常交卷；完全沒有作答 → 結束草稿
+      const craft = async (withAnswer) => ev(p, async ({ M, sp, mx, withAnswer }) => {
+        const S = await import(M + 'quiz/qstore.js'); const R = await import(M + 'quiz/runner.js'); const { grade } = await import(M + 'quiz/scoring.js');
+        const cc = S.getAttempt(mx).questions.find(q => q.type === 'cloze-choice');
+        const sps = S.getAttempt(sp).questions.slice(0, 2);
+        const qs = (withAnswer ? [cc] : []).concat(sps).map(q => JSON.parse(JSON.stringify(q)));
+        const d = R.newDraft({ questions: qs, config: { mode: 'custom', types: ['spelling', 'cloze-choice'], size: 10, style: 'practice', timing: 'none' }, style: 'practice', timing: { kind: 'none' }, label: 'E2E 撤銷', generator: 'e2e', seed: 'e2e' });
+        if (withAnswer) { const a = d.answers[0]; a.value = qs[0].correctIndex; a.checked = true; a.result = grade(qs[0], a, d.opts); }
+        d.cur = withAnswer ? 1 : 0;
+        S.saveDraft(d, { force: true }); S.flushDraft();
+        return d.attemptId;
+      }, { M, sp: spWrong.att.id, mx: mixAtt.att.id, withAnswer });
+      const id2 = await craft(true);
+      await p.goto(BASE + '#/'); await p.waitForTimeout(500); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="resume"]').click();
+      const dlg2 = p.locator('.modal'); await dlg2.waitFor({ timeout: 15000 }).catch(() => {});
+      const dlg2Txt = (await dlg2.count()) ? await dlg2.innerText() : '';
+      if (await dlg2.count()) await p.click('.modal [data-i="0"]');
+      await p.waitForSelector('.qz-voided-note', { timeout: 20000 }).catch(() => {});
+      const a2 = await ev(p, async ({ M, id }) => { const S = await import(M + 'quiz/qstore.js'); const a = S.getAttempt(id); return a && { n: a.questions.length, reason: a.submitReason, voided: (a.voided || []).length, total: a.score.total, correct: a.graded.filter(g => g.correct).length, draft: !!S.peekDraft() }; }, { M, id: id2 });
+      ok('[G0-R06] 剩餘題目全部撤銷且其餘已作答：正常交卷結束，作廢題目不計分', /剩餘題目都已停止使用/.test(dlg2Txt) && a2 && a2.n === 1 && a2.total === 1 && a2.correct === 1 && a2.voided === 2 && a2.reason === 'voided' && !a2.draft, JSON.stringify({ a2, dlg: dlg2Txt.replace(/\s+/g, ' ').slice(0, 80) }));
+      const id3 = await craft(false);
+      await p.goto(BASE + '#/'); await p.waitForTimeout(500); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="resume"]').click(); await p.waitForTimeout(2000);
+      const t3 = await p.locator('.toast-stack').innerText().catch(() => '');
+      const a3 = await ev(p, async ({ M, id }) => { const S = await import(M + 'quiz/qstore.js'); return { att: !!S.getAttempt(id), draft: !!S.peekDraft() }; }, { M, id: id3 });
+      ok('[G0-R06] 題目全部撤銷且沒有作答：結束草稿並說明，不產生成績', !a3.att && !a3.draft && /都已停止使用/.test(t3) && !(await p.locator('.qz-card').count()), JSON.stringify({ a3, t3: t3.replace(/\s+/g, ' ').slice(0, 100) }));
+      ok('[G0-R06] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
+    }
     for (const [label, hash] of [['作答結果', `#/quiz?result=${encodeURIComponent(spWrong.att.id)}`], ['試卷檢視', `#/quiz?result=${encodeURIComponent(spWrong.att.id)}&view=paper`],
       ['測驗紀錄', '#/quiz?tab=history'], ['錯題本', '#/my?tab=errors'], ['學習分析', '#/analytics'], ['弱點分析', '#/quiz?tab=weak']]) {
       p.errs.length = 0;

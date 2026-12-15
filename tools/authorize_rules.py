@@ -26,6 +26,17 @@ Phase 5.1a (G0-1、G0-5、G0-7)：
           (審查後題目內容改變 → 舊審查失效，拒絕)。
     整批：紀錄的批次不可是逐題限定批次 (D1)，且 Howard 已在紀錄中核准該 (級別、規則、版本) 單位。
   撤銷 (--revoke) 與退回 (--exclude) 不需要審查紀錄。
+
+Phase 5.1a 補修 2 (G0-R01、G0-R02)：
+- 整級授權 (--levels／--rules＋審查紀錄) 不再「重新掃描該級該規則全部候選題」：只授權紀錄中母體鎖定的題目，
+  並由 tools/derived_review_pack.py verify_level_unit() 重新核對：紀錄完整 (非 --allow-partial)、Howard 核准該單位、
+  母體 ID 與內容雜湊未變、沒有新增候選題、依種子重算的必審樣本＝紀錄樣本且全部審查、樣本雜湊未失效、
+  嚴重 0／中度 ≤ 2%、沒有「需修正組題規則」等未處理阻擋事項。任何一項不符即整批拒絕，不寫入任何授權。
+- D1 Pilot 相關候選題永遠不在整級授權範圍 (母體定義排除＋授權前再次排除)；只能用 D1 審查紀錄逐題授權。
+- 整級授權另立一筆授權項目 (levelGrant 記錄批次、種子、紀錄雜湊、母體雜湊及統計)，不移除、不合併既有同版本授權
+  (既有逐題授權完整保留)；只移除規則改版後已失效的舊版本項目並列出。
+- 逐題授權另立一筆逐題項目 (reviewRecord 記錄批次及紀錄雜湊)，不改動既有同版本項目；Pilot 相關題目必須使用 D1 紀錄。
+- requireReviewRecord=false 只供暫存測試 fixture (沿用舊式整級快照)；正式 content/ 不可關閉。
 """
 import argparse
 import json
@@ -74,20 +85,28 @@ def main():
     policy = doc.get('authorizationPolicy') or {}
     granting = (a.levels and rules and not a.revoke) or bool(a.questions)
     record = None
+    if granting and not policy.get('requireReviewRecord') and content.resolve() == (L.ROOT / 'content').resolve():
+        sys.exit('拒絕：正式 content/ 的 authorizationPolicy.requireReviewRecord 必須為 true (false 只供暫存測試 fixture)。')
     if granting and policy.get('requireReviewRecord'):
         if not a.review_record:
             sys.exit('拒絕：Phase 5 起授權 Derived 題目必須附 --review-record (tools/derived_review_pack.py backfill 產生的審查決定紀錄)。')
         record = L.load_review_record(a.review_record)
     elif a.review_record:
         record = L.load_review_record(a.review_record)
+    plans = {}
     if a.levels and rules and not a.revoke and record is not None:
-        if record.get('batch') in (policy.get('perQuestionOnlyBatches') or []):
+        import derived_review_pack as P
+        if record.get('batch') in (policy.get('perQuestionOnlyBatches') or []) or (P.BATCHES.get(record.get('batch')) or {}).get('pilot'):
             sys.exit(f'拒絕：{record.get("batch")} 批次只能逐題授權 (--questions)，不可整級授權。')
-        units = {(u.get('level'), u.get('ruleId'), u.get('ruleVersion')) for u in record.get('units') or []
-                 if (u.get('howardDecision') or {}).get('decision') == 'approved' and (u.get('howardDecision') or {}).get('decidedBy') in L.APPROVERS}
-        missing = [(n, r) for n in a.levels for r in rules if (n, r, versions[r]) not in units]
-        if missing:
-            sys.exit(f'拒絕：審查紀錄中 Howard 沒有核准這些 (級別、規則) 單位的整級授權：{missing}')
+        ctx = P.Ctx(content)
+        problems = []
+        for n in a.levels:
+            for r in rules:
+                snap, info, probs = P.verify_level_unit(ctx, record, n, r, versions[r])
+                problems += [f'L{n} {r}：{x}' for x in probs]
+                plans[(n, r)] = (snap, info)
+        if problems:
+            sys.exit('拒絕整級授權 (未寫入任何授權)：\n  ' + '\n  '.join(problems[:40]))
     for n in a.levels:
         for r in rules:
             cur = [x for x in auth if x.get('level') == n and x.get('ruleId') == r]
@@ -96,6 +115,26 @@ def main():
                     auth.remove(x)
                     changes.append(f'撤銷 L{n} {r} {x.get("version")}')
                 continue
+            if (n, r) in plans:
+                # G0-R01：既有同版本授權 (逐題或先前整級) 完整保留；只移除規則改版後已失效的舊版本項目
+                for x in cur:
+                    if x.get('version') != versions[r]:
+                        auth.remove(x)
+                        changes.append(f'移除 L{n} {r} 舊版本 {x.get("version")} 授權 (規則改版後已失效)')
+                snap, info = plans[(n, r)]
+                kept = sum(len(x.get('questions') or []) for x in cur if x.get('version') == versions[r])
+                if not snap:
+                    changes.append(f'略過 L{n} {r}：鎖定母體中沒有可授權題目 ({json.dumps(info.get("skipped"), ensure_ascii=False)})')
+                    continue
+                item = {'level': n, 'ruleId': r, 'version': versions[r], 'authorizedBy': a.by, 'authorizedAt': now,
+                        'questions': snap, 'levelGrant': info}
+                if a.note:
+                    item['noteZh'] = a.note
+                auth.append(item)
+                changes.append(f'整級授權 L{n} {r} {versions[r]} ({info["batch"]})：鎖定母體 {info["population"]} 題、必審樣本 {info["requiredSample"]} 題、'
+                               f'授權 {len(snap)} 題 (未列入 {json.dumps(info["skipped"], ensure_ascii=False)})；既有同版本授權 {kept} 題保留不變')
+                continue
+            # 以下為暫存測試 fixture (requireReviewRecord=false、未附紀錄) 的舊式整級快照
             for x in cur:      # 舊版授權移除 (同版本重新授權＝以目前候選題重新建立授權快照)
                 auth.remove(x)
             # Phase 3.4：整批授權也限制在「目前已審查的候選題」：記錄每題內容雜湊，
@@ -119,7 +158,7 @@ def main():
             if a.note:
                 item['noteZh'] = a.note
             auth.append(item)
-            changes.append(f'授權 L{n} {r} {versions[r]} (目前候選題 {len(snap)} 題，內容雜湊鎖定)')
+            changes.append(f'授權 L{n} {r} {versions[r]} (目前候選題 {len(snap)} 題，內容雜湊鎖定；測試 fixture 模式)')
     if a.questions:
         if a.levels or rules or a.revoke:
             sys.exit('--questions 不能與 --levels／--rules／--revoke 同時使用。')
@@ -139,19 +178,36 @@ def main():
             bad = L.review_record_problems(record, {qid: found[qid] for qid in a.questions})
             if bad:
                 sys.exit('拒絕：審查紀錄未核准或內容已改變 (舊審查失效)：' + '；'.join(f'{q} ({r})' for q, r in bad[:10]))
+            # G0-R01：Pilot 相關 (D1) 題目只能以 D1 審查紀錄逐題授權
+            pilot = L.pilot_sense_ids(L.active_content_docs(content))
+            pil = [qid for qid in a.questions if any(s_ in pilot for s_ in L.question_senses(found[qid]))]
+            if pil and record.get('batch') not in (policy.get('perQuestionOnlyBatches') or []):
+                sys.exit(f'拒絕：Pilot 相關題目必須使用 D1 審查紀錄逐題授權 (此紀錄為 {record.get("batch")})：' + '、'.join(pil[:10]))
         for qid in a.questions:
             q = found[qid]
             if q.get('ruleVersion') != versions.get(q.get('ruleId')):
                 sys.exit(f'{qid} 的規則版本與 quiz-rules.json 不同，請先重新產生候選題。')
             groups.setdefault((q['officialLevel'], q['ruleId']), []).append({'questionId': qid, 'sha256': L.question_hash(q)})
         for (n, r), items in sorted(groups.items()):
-            for x in [x for x in auth if x.get('level') == n and x.get('ruleId') == r]:
-                if not x.get('questions'):
-                    sys.exit(f'L{n} {r} 已有整級授權，不能改為逐題授權 (請先 --revoke)。')
-                auth.remove(x)
-                items = x['questions'] + [i for i in items if i['questionId'] not in {y['questionId'] for y in x['questions']}] if x.get('version') == versions[r] else items
+            cur = [x for x in auth if x.get('level') == n and x.get('ruleId') == r]
+            if any(not x.get('questions') for x in cur):
+                sys.exit(f'L{n} {r} 已有整級授權，不能改為逐題授權 (請先 --revoke)。')
+            for x in cur:
+                if x.get('version') != versions[r]:
+                    auth.remove(x)
+                    changes.append(f'移除 L{n} {r} 舊版本 {x.get("version")} 授權 (規則改版後已失效)')
+            # G0-R01：既有同版本授權項目 (逐題或整級) 一律不改動；已授權且雜湊相同的題目不重複授權，只新增一筆逐題項目
+            have = {(y['questionId'], y['sha256']) for x in cur if x.get('version') == versions[r] for y in x['questions']}
+            dup = [i['questionId'] for i in items if (i['questionId'], i['sha256']) in have]
+            if dup:
+                changes.append(f'L{n} {r}：{len(dup)} 題已授權 (含整級授權)，不重複授權')
+            items = [i for i in items if (i['questionId'], i['sha256']) not in have]
+            if not items:
+                continue
             item = {'level': n, 'ruleId': r, 'version': versions[r], 'authorizedBy': a.by, 'authorizedAt': now,
                     'questions': sorted(items, key=lambda i: i['questionId'])}
+            if record is not None:
+                item['reviewRecord'] = {'batch': record.get('batch'), 'recordSha256': record.get('recordSha256')}
             if a.note:
                 item['noteZh'] = a.note
             auth.append(item)

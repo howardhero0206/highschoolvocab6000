@@ -135,6 +135,10 @@ export function availability(scope, opts = {}) {
       const sets = bank.matchingIndex(ids);
       questions = sets.length; senses = sets.length * 4;
       if (!questions) reason = 'matching-scope';
+      const legacy = bank.legacyAllContexts('matching');      // G0-R05：混合／學習計畫只能用原 4 題
+      byType[t.key] = { senses, questions, reason, legacyQuestions: sets.filter(q => legacy.has(q)).length };
+      if (t.speech && !speech) { byType[t.key].reason = 'no-speech'; byType[t.key].questions = 0; byType[t.key].legacyQuestions = 0; }
+      return;
     } else {
       scope.forEach(({ s }) => { if (bank.hasAuto(s.senseId, t.key)) senses++; });
       senses += bank.teacherPool(t.key).filter(q => ids.has(q.senseId)).length;
@@ -164,10 +168,17 @@ export function contextOf(cfg, typeContext = null) {
   if (typeContext && ['custom', 'mixed', 'plan'].includes(typeContext)) return typeContext;
   return cfg && cfg.mode === 'custom' ? 'custom' : 'mixed';
 }
+/* 此情境實際可出的題數：題型層級開放時為全部；只有個別題目沿用全部情境時 (配對題原 4 題) 只計這些題目 (G0-R05) */
+export function contextQuestions(avail, t, ctx) {
+  const b = avail.byType[t];
+  if (!b) return 0;
+  if (bank.typeOpenIn(t, ctx)) return b.questions;
+  return bank.typeAllowed(t, ctx) ? (b.legacyQuestions || 0) : 0;
+}
 /* 依測驗模式決定實際使用的題型 (Phase 5.1a：再依題型開放策略篩選，新題型取得授權不會自動加入混合測驗或學習計畫) */
 export function typesFor(cfg, avail, typeContext = null) {
   const ctx = contextOf(cfg, typeContext);
-  const ok = t => avail.byType[t] && avail.byType[t].questions > 0 && bank.typeAllowed(t, ctx);
+  const ok = t => contextQuestions(avail, t, ctx) > 0 && bank.typeAllowed(t, ctx);
   if (cfg.mode === 'custom') return cfg.types.filter(ok);
   return QUIZ_TYPES.map(t => t.key).filter(ok);
 }
@@ -195,7 +206,7 @@ export function capacity(cfg, avail, scope, typeContext = null) {
   nonMatch.forEach(t => bank.teacherPool(t).forEach(q => ids.add('T:' + q.questionId)));
   let n = ids.size;
   if (types.includes('gsat-mock')) n += avail.byType['gsat-mock'].questions;
-  if (types.includes('matching')) n += avail.byType.matching.questions;
+  if (types.includes('matching')) n += contextQuestions(avail, 'matching', contextOf(cfg, typeContext));
   return n;
 }
 export function estimateSeconds(questions) {
@@ -216,6 +227,8 @@ export function snapshot(q) {
   KEEP.forEach(k => { if (q[k] !== undefined && q[k] !== null) out[k] = JSON.parse(JSON.stringify(q[k])); });
   out.type = q.questionType;
   out.options = Array.isArray(q.options) ? q.options.map(o => (typeof o === 'string' ? { text: o } : { text: o.text, ...(o.senseId ? { senseId: o.senseId } : {}), ...(o.rationaleZh ? { rationaleZh: o.rationaleZh } : {}) })) : [];
+  const fp = q.questionId ? bank.fingerprintOf(q.questionId) : null;   // G0-R03／R04：Derived 核准內容指紋
+  if (fp) out.fp = fp;
   return out;
 }
 /* 把正確答案放到指定位置(其餘選項以隨機順序排列) */
@@ -281,6 +294,7 @@ export function buildQuiz(plan) {
   const seed = plan.seed || String(Date.now());
   const rnd = rngFor('quiz:' + seed);
   const types = typesFor(cfg, avail, plan.typeContext);
+  const ctx = contextOf(cfg, plan.typeContext);
   const target = Math.min(sizeOf(cfg), capacity(cfg, avail, scope, plan.typeContext));
   const used = new Set(), usedEntries = new Set(), usedStems = new Set();
   const out = [];
@@ -310,7 +324,7 @@ export function buildQuiz(plan) {
     stemOf(type, q).forEach(k => usedStems.add(k));
   };
   // 題型配額：可用題數少的題型先分配，剩餘題數再平均分給其他題型
-  const cap = Object.fromEntries(types.map(t => [t, avail.byType[t].questions]));
+  const cap = Object.fromEntries(types.map(t => [t, contextQuestions(avail, t, ctx)]));
   const quota = Object.fromEntries(types.map(t => [t, 0]));
   let left = target;
   const sorted = types.slice().sort((a, b) => cap[a] - cap[b]);
@@ -337,9 +351,11 @@ export function buildQuiz(plan) {
     }
     if (type === 'matching' && bank.matchingSets().length) {
       // Phase 2：固定 4 組的配對題 (建置工具依已授權規則組題)；4 組字義都必須在範圍內且本次測驗尚未使用
+      // G0-R05：混合／錯題重測／弱點／學習計畫只用沿用全部情境的原 4 題；新增授權的配對題只在自選題型出現
       const rank = new Map(order.map((s, i) => [s, i]));
       const best = q => Math.min(...q.pairs.map(p => rank.get(p.senseId) ?? 1e9));
-      const pool = shuffle(bank.matchingSets(allowIds), rnd).sort((a, b) => (plan.senseOrder ? best(a) - best(b) : 0));
+      const pool = shuffle(bank.matchingSets(allowIds).filter(q => bank.questionAllowed('matching', q.questionId, ctx)), rnd)
+        .sort((a, b) => (plan.senseOrder ? best(a) - best(b) : 0));
       for (const pass of [0, 1]) for (const q of pool) {
         if (got >= n) return got;
         if (out.some(x => x.questionId === q.questionId)) continue;
@@ -352,6 +368,8 @@ export function buildQuiz(plan) {
           pairs: q.pairs.map(p => ({ senseId: p.senseId, entryId: p.entryId, formId: p.formId, word: p.word, pos: p.pos, meaning: p.meaning, questionId: q.questionId })),
           meaningOrder: shuffle([0, 1, 2, 3], rnd),
         };
+        const fp = bank.fingerprintOf(q.questionId);
+        if (fp) snap.fp = fp;
         out.push(snap);
         q.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
         got++;
@@ -359,6 +377,7 @@ export function buildQuiz(plan) {
       return got;
     }
     if (type === 'matching') {
+      if (!bank.typeOpenIn('matching', ctx)) return got;     // 動態組合的配對題不屬於沿用全部情境的原 4 題
       const items = order.filter(sid => !used.has(sid) && bank.hasAuto(sid, 'matching')).map(sid => bank.autoQuestion('matching', sid)).filter(q => q && bank.usable(q));
       const ix = ixFor(data);
       let pool = items.filter(q => !usedEntries.has(q.entryId)).concat(items.filter(q => usedEntries.has(q.entryId)));

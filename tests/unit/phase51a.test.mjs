@@ -158,6 +158,7 @@ test('G0-3 不覆寫學生自訂及 v0.15.6 已儲存的設定', () => {
 /* ------------------------------ G0-4：題型開放策略 ------------------------------ */
 test('G0-4 題型開放策略：正式設定與程式預設相同，且已寫入題庫索引', () => {
   const pol = JSON.parse(readFileSync(join(ROOT, 'content/quiz-type-policy.json'), 'utf8'));
+  Object.values(pol.types).forEach(x => delete x.noteZh);     // 說明文字不寫入題庫索引
   assert.deepEqual(pol.types, JSON.parse(JSON.stringify(DEFAULT_TYPE_POLICY)));
   assert.deepEqual(index.typePolicy, pol.types);
   assert.deepEqual(bank.typePolicy(), pol.types);

@@ -16,13 +16,14 @@ import { defaultState, sanitizeState, filterAndSort } from '../search.js';
 import { esc, icon, fmtNum, fmtTime, toast, modal, createDrawer } from '../ui.js';
 import { QUIZ_TYPES, TYPE_BY_KEY, QUIZ_MODES, SIZES, PER_QUESTION_SECONDS, WHOLE_MINUTES, DIFFICULTIES } from '../quiz/types.js';
 import {
-  defaultConfig, sanitizeConfig, sizeOf, scopeSenses, availability, typesFor, capacity, estimateForConfig, buildQuiz, resolveAutoTypes, contextOf,
+  defaultConfig, sanitizeConfig, sizeOf, scopeSenses, availability, typesFor, capacity, estimateForConfig, buildQuiz, resolveAutoTypes, contextOf, contextQuestions,
   cloneQuestions, reshuffle, UNAVAILABLE_REASON, PERSONAL, WORD_TYPES, MULTI_SENSE_MIN, HIGH_FREQ_YEARS, CUSTOM_SIZE_MAX, GENERATOR_VERSION,
 } from '../quiz/builder.js';
 import { getQz, setQz, onQz, RATES, PLAY_LIMITS, CARD_FONTS } from '../quiz/qsettings.js';
 import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
+import { voidRevokedUnanswered, VOID_REASON_ZH } from '../quiz/draft-void.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -242,7 +243,7 @@ export function createQuizView(root) {
     /* Phase 5.1a (G0-3)：新使用者或重設後的題型依目前範圍實際可出題的題型決定；學生自選過的題型不覆寫 */
     const resolved = resolveAutoTypes(cfg, p.avail);
     if (resolved !== cfg) { cfg = sanitizeConfig(resolved); p = preview(cfg); }
-    const customOnly = cfg.mode !== 'custom' ? QUIZ_TYPES.filter(t => p.avail.byType[t.key] && p.avail.byType[t.key].questions > 0 && !bank.typeAllowed(t.key, contextOf(cfg))).map(t => t.short) : [];
+    const customOnly = cfg.mode !== 'custom' ? QUIZ_TYPES.filter(t => p.avail.byType[t.key] && p.avail.byType[t.key].questions > contextQuestions(p.avail, t.key, contextOf(cfg))).map(t => t.short) : [];
     const lists = qstore.getLists();
     const ps = personalSets();
     const mockTotal = bank.mockAll().length, mockOk = bank.mockPool('mixed').length;
@@ -428,14 +429,41 @@ export function createQuizView(root) {
     draft = newDraft({ questions, config: c, style: c.style, timing, label, generator: GENERATOR_VERSION, seed, retakeOf });
     runDraft(draft);
   }
-  function runDraft(d) {
+  /* G0-R06：繼續未完成的測驗前，以最新題庫索引檢查；未作答且已停止使用的題目移除、不計分，並說明原因 */
+  async function resumeDraft(d) {
+    let info = null;
+    try { info = await voidRevokedUnanswered(d); } catch (e) { console.warn('[quiz] void check', e); }
+    if (destroyed) return;
+    if (!info || !info.changed) { runDraft(d); return; }
+    if (!d.questions.length) {
+      await qstore.clearDraft(); draft = null;
+      toast(`這份未完成測驗的題目都已停止使用 (${VOID_REASON_ZH})，而且還沒有作答，測驗已結束 (沒有成績需要保留)。`, { duration: 7000 });
+      setHash('#/quiz'); tab = 'start'; renderTab();
+      return;
+    }
+    qstore.saveDraft(d, { force: true });
+    draft = d;
+    const kept = info.answered ? `已作答的 ${fmtNum(info.answered)} 題照常保留並計分。` : '';
+    if (!info.unansweredLeft) {
+      await modal({ title: '剩餘題目都已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分。${kept}</p><p>剩餘題目都已作答，系統將直接交卷結束這份測驗。</p>`,
+        actions: [{ label: '交卷並查看結果', value: 'ok', kind: 'primary' }] });
+      if (destroyed) return;
+      runDraft(d, { autoSubmit: 'voided' });
+      return;
+    }
+    await modal({ title: '部分題目已停止使用', html: `<p>這份測驗有 ${fmtNum(info.voided)} 題尚未作答的題目已停止使用 (${VOID_REASON_ZH})，已移除且不列入計分 (題數、正確率都不計)。${kept}</p><p>其餘 ${fmtNum(info.unansweredLeft)} 題可以繼續作答。</p>`,
+      actions: [{ label: '繼續作答', value: 'ok', kind: 'primary' }] });
+    if (destroyed) return;
+    runDraft(d);
+  }
+  function runDraft(d, opts = {}) {
     if (sub && sub.destroy) sub.destroy();
     screen = 'run';
     clearTimeout(inputTimer);
     setHash(`#/quiz?run=${encodeURIComponent(d.attemptId)}`);
     window.scrollTo(0, 0);
     sub = createRunner(root, d, {
-      data,
+      data, autoSubmit: opts.autoSubmit || null,
       onExit: () => { sub.destroy(); sub = null; draft = qstore.peekDraft(); setHash('#/quiz'); tab = 'start'; renderTab(); },
       onSubmitted: id => { if (sub) { sub.destroy(); sub = null; } draft = null; location.hash = `#/quiz?result=${encodeURIComponent(id)}`; },
     });
@@ -574,10 +602,10 @@ export function createQuizView(root) {
     const keep = idxs.filter((_, k) => res.ok[k]);
     const blocked = idxs.length - keep.length;
     if (!blocked) return keep;
-    if (!keep.length) { toast(`${what}的題目都已停止使用 (撤銷授權)。作答紀錄會保留，但不能重新作答。`, { duration: 6500 }); return null; }
+    if (!keep.length) { toast(`${what}的題目都已停止使用 (撤銷授權或題目內容已更新)。作答紀錄會保留，但不能重新作答。`, { duration: 6500 }); return null; }
     const go = await modal({
       title: '部分題目已停止使用',
-      html: `<p>${what}有 ${fmtNum(blocked)} 題已停止使用 (撤銷授權)。作答紀錄會保留，但這些題目不能重新作答。</p><p>要只用其餘 ${fmtNum(keep.length)} 題開始嗎？</p>`,
+      html: `<p>${what}有 ${fmtNum(blocked)} 題已停止使用 (撤銷授權或題目內容已更新)。作答紀錄會保留，但這些題目不能重新作答。</p><p>要只用其餘 ${fmtNum(keep.length)} 題開始嗎？</p>`,
       actions: [{ label: '取消', value: null }, { label: `開始 ${fmtNum(keep.length)} 題`, kind: 'primary', value: 'ok' }],
     });
     return go === 'ok' && !destroyed ? keep : null;
@@ -716,7 +744,7 @@ export function createQuizView(root) {
     if (!b || b.disabled) return;
     const act = b.dataset.qa;
     if (act === 'start') startCurrent();
-    else if (act === 'resume') { const d = draft; if (d) { draft = d; runDraft(d); } }
+    else if (act === 'resume') { const d = draft; if (d) { draft = d; resumeDraft(d); } }
     else if (act === 'abandon') {
       modal({ title: '放棄這份測驗？', html: '<p>未交卷的作答內容會被刪除，不會留下成績或錯題紀錄。</p>', actions: [{ label: '取消', value: null }, { label: '放棄', kind: 'danger-solid', value: 'ok' }] })
         .then(async v => { if (v === 'ok') { await qstore.clearDraft(); draft = null; toast('已放棄未完成的測驗'); renderSetup(); } });
@@ -831,7 +859,7 @@ export function createQuizView(root) {
         return;
       }
     }
-    if (q.run && draft && draft.attemptId === q.run && !qstore.ownedElsewhere(draft)) { runDraft(draft); return; }
+    if (q.run && draft && draft.attemptId === q.run && !qstore.ownedElsewhere(draft)) { await resumeDraft(draft); return; }
     if (q.run) setHash('#/quiz');
     renderTab();
   })();

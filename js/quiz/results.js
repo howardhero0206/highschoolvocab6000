@@ -132,7 +132,8 @@ export function createResultView(root, attempt, hooks) {
     const types = [...new Set(attempt.questions.map(q => q.type))].map(typeLabel).join('、');
     return `<header class="page-head qz-res-head">
         <h1 class="page-title">${paper ? '完整試卷' : '測驗結果'}</h1>
-        <p class="page-desc">${esc(fmtTime(attempt.submittedAt))}・${attempt.style === 'exam' ? '考試模式' : '練習模式'}・${esc(attempt.label || '')}${attempt.submitReason === 'time' ? '・時間到自動交卷' : ''}</p>
+        <p class="page-desc">${esc(fmtTime(attempt.submittedAt))}・${attempt.style === 'exam' ? '考試模式' : '練習模式'}・${esc(attempt.label || '')}${attempt.submitReason === 'time' ? '・時間到自動交卷' : attempt.submitReason === 'voided' ? '・剩餘題目都已停止使用，系統已交卷' : ''}</p>
+        ${Array.isArray(attempt.voided) && attempt.voided.length ? `<p class="notice qz-voided-note">${icon('info', 'icon-sm')}<span>作答期間有 ${fmtNum(attempt.voided.length)} 題尚未作答的題目停止使用 (撤銷授權或題目內容已更新)，已移除且不列入計分 (題數、正確率都不計)；已作答的題目照常計分。</span></p>` : ''}
       </header>
       ${paper ? '' : `<section class="card qz-score">
         <div class="qz-score-main"><div class="qz-score-pct">${s.pct}<span>分</span></div><div class="qz-score-sub">得分 ${s.points} / ${s.total}(正確率 ${s.pct}%)</div></div>
@@ -151,7 +152,7 @@ export function createResultView(root, attempt, hooks) {
         <button type="button" class="btn primary" data-res="again">${icon('refresh')}重新測驗(同範圍新題目)</button>
         <button type="button" class="btn" data-res="retest-wrong" ${retestIdx().length ? '' : 'disabled'}>${icon('undo')}錯題重測(${retestIdx().length})</button>
         <button type="button" class="btn" data-res="retake" ${blocked.size && blocked.size >= attempt.questions.length ? 'disabled' : ''}>${icon('layers')}重做同份測驗</button>
-        ${blocked.size ? `<p class="fc-hint qz-blocked-sum">${icon('info', 'icon-sm')}這次測驗有 ${fmtNum(blocked.size)} 題已停止使用 (撤銷授權)：紀錄保留，但重做及錯題重測不會再出這些題目。</p>` : ''}
+        ${blocked.size ? `<p class="fc-hint qz-blocked-sum">${icon('info', 'icon-sm')}這次測驗有 ${fmtNum(blocked.size)} 題已停止使用 (撤銷授權或題目內容已更新)：紀錄保留，但重做及錯題重測不會再出這些題目。</p>` : ''}
         <button type="button" class="btn" data-res="paper">${icon('list')}完整試卷</button>
         <button type="button" class="btn" data-res="list" ${wrongSensesOf(attempt).length ? '' : 'disabled'}>${icon('star')}建立複習清單</button>
         <a class="btn ghost" href="#/my?tab=errors">${icon('book')}錯題本</a>

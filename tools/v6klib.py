@@ -410,7 +410,7 @@ def derived_policy_blocker(content_dir, rules, cix):
 
 
 def load_type_policy(content_dir=None):
-    """content/quiz-type-policy.json → {題型: {custom, mixed, plan}}；缺少題型或欄位即停止 (不默默開放)。"""
+    """content/quiz-type-policy.json → {題型: {custom, mixed, plan[, allContextsQuestionIds]}}；缺少題型或欄位即停止 (不默默開放)。"""
     p = Path(content_dir or (ROOT / 'content')) / 'quiz-type-policy.json'
     if not p.exists():
         raise SystemExit(f'缺少 {p} (Phase 5.1a 題型開放策略)。')
@@ -421,6 +421,12 @@ def load_type_policy(content_dir=None):
         if not isinstance(x, dict) or any(not isinstance(x.get(c), bool) for c in QUIZ_TYPE_CONTEXTS):
             raise SystemExit(f'quiz-type-policy.json 題型 {t} 必須設定 custom／mixed／plan (true/false)。')
         out[t] = {c: x[c] for c in QUIZ_TYPE_CONTEXTS}
+        legacy = x.get('allContextsQuestionIds')
+        if legacy is not None:
+            # G0-R05：題型層級關閉的情境中，只有列出的題目 (Phase 4 已授權的 4 題配對) 沿用全部情境；只支援固定 4 組的配對題
+            if t != 'matching' or not isinstance(legacy, list) or not all(isinstance(q, str) and re.fullmatch(r'Q-[A-Z0-9-]+-MAD\d{2}', q) for q in legacy):
+                raise SystemExit(f'quiz-type-policy.json 題型 {t} 的 allContextsQuestionIds 只能用於配對題，且必須是配對題 ID 清單。')
+            out[t]['allContextsQuestionIds'] = sorted(set(legacy))
     unknown = set(d.get('types') or {}) - set(TYPE_CODE)
     if unknown:
         raise SystemExit(f'quiz-type-policy.json 有未知題型：{sorted(unknown)}')
@@ -435,6 +441,61 @@ def active_content_docs(content_dir):
     docs = [load_json(p) for p in sorted(Path(content_dir).glob('batches/L*/*.json'))]
     sup = {b for d in docs for b in d.get('supersedes') or []}
     return [d for d in docs if d.get('batchId') not in sup]
+
+
+FP_VERSION = 1
+
+
+def _fp_canon(v):
+    """與 js/quiz/fingerprint.js canon() 相同：物件鍵排序、略過 None、分隔字元不加空白。"""
+    if v is None:
+        return 'null'
+    if isinstance(v, bool):
+        return 'true' if v else 'false'
+    if isinstance(v, float):
+        if v.is_integer():
+            return str(int(v))
+        return repr(v)
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, str):
+        return json.dumps(v, ensure_ascii=False)
+    if isinstance(v, (list, tuple)):
+        return '[' + ','.join(_fp_canon(x) for x in v) + ']'
+    if isinstance(v, dict):
+        return '{' + ','.join(json.dumps(k, ensure_ascii=False) + ':' + _fp_canon(v[k]) for k in sorted(v) if v[k] is not None) + '}'
+    raise TypeError(f'無法正規化 {type(v)}')
+
+
+def fp_projection(q):
+    """G0-R03／R04：只投影影響題意或評分的欄位 (與 js/quiz/fingerprint.js projection() 相同)。"""
+    t = q.get('questionType') or q.get('type')
+    if t == 'matching':
+        pairs = sorted(([p.get('senseId'), p.get('word'), p.get('pos'), p.get('meaning')] for p in q.get('pairs') or []),
+                       key=lambda x: (x[0] or '', x[1] or ''))
+        return [FP_VERSION, t, q.get('questionText'), pairs]
+    variants = sorted(q.get('answerVariants') or [], key=lambda v: ((v or {}).get('text') or '', _fp_canon(v)))
+    opts = sorted(([o if isinstance(o, str) else (o.get('text') or ''), None if isinstance(o, str) else (o.get('senseId') or None)]
+                   for o in q.get('options') or []), key=lambda x: (x[1] or '', x[0]))
+    return [FP_VERSION, t, q.get('questionText'), q.get('correctAnswer'), sorted(q.get('acceptedAnswers') or []), variants,
+            q.get('hint'), q.get('audio'), q.get('context'), q.get('highlight'), q.get('spans'), q.get('partOfSpeech'),
+            q.get('phrase'), q.get('phraseBlank'), q.get('form'), q.get('lemma'), q.get('group'), opts]
+
+
+def fp_canon(q):
+    return _fp_canon(fp_projection(q))
+
+
+def content_fingerprint(q):
+    """執行期題目 (build_data runtime_question 格式或學生端快照) 的核准內容指紋：SHA-256 前 16 個十六進位字元。"""
+    import hashlib as _h
+    return _h.sha256(fp_canon(q).encode('utf-8')).hexdigest()[:16]
+
+
+def pilot_sense_ids(docs):
+    """Pilot 100 詞條 (B-L?-000* 批次) 的字義 ID；涉及任一這類字義的 Derived 候選題＝D1 (只能逐題授權，G0-R01)。"""
+    return {s['senseId'] for d in docs if (d.get('batchId') or '').split('-')[2:3] and d['batchId'].split('-')[2][:3] == '000'
+            for e in d.get('entries') or [] for s in e.get('senses') or []}
 
 
 def load_review_record(path):

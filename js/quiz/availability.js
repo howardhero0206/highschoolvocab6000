@@ -5,10 +5,19 @@
    - 測驗紀錄、作答結果、試卷檢視、錯題本、學習分析照常顯示題目快照 (不刪除、不改寫紀錄)。
    - 「重做同份測驗」「錯題重測 (單次測驗)」只用目前仍可出題的題目；全部停止使用時不開始測驗。
    - Authored 題目維持原本行為 (題庫每個字義只取一題，不能用「目前抽得到」判斷是否仍核准；A-04 留待 5.4)。
-   - 離線時以核心快取中的題庫索引判斷 (撤銷授權後索引就不再列出這題)；題庫檔案可載入時再核對題目內容。
+
+   補修 2 (G0-R03／G0-R04)：以「核准內容指紋」判斷 (js/quiz/fingerprint.js)
+   - 核心離線索引 data/quiz/index.json 的 fingerprints 列出目前已授權、會輸出的每一題 Derived 題目的指紋；
+     新測驗快照另記錄 fp。重做／錯題重測前以「快照內容重新計算的指紋」比對索引：
+       索引沒有這題 (撤銷授權、退回、暫不出題) 或本機審查決定為不通過 → revoked；
+       指紋不同 (正解、可接受答案、拼法變體、拼字提示、語音、配對英文／中文內容等任何影響題意或評分的欄位改變) → changed；
+       無法計算也沒有記錄指紋 (無 Web Crypto 的舊瀏覽器) → unverified。三者都保留紀錄但不能重新作答。
+   - 指紋表在核心離線快取中，離線也能判斷，不需下載題庫檔案；舊紀錄 (沒有 fp) 以快照內容計算，向下相容。
+   - 題庫索引沒有指紋表 (舊格式) 時沿用索引＋題庫檔案內容比對 (contentKey)。
    ========================================================================== */
 import * as bank from './bank.js';
 import { levelOf } from '../ids.js';
+import { fingerprint } from './fingerprint.js';
 
 export function isDerivedSnapshot(q) {
   return !!(q && (q.ruleId || q.source === 'lexicon-auto' || q.source === 'example-auto'));
@@ -21,7 +30,19 @@ export function contentKey(q) {
   return JSON.stringify([q.questionText || '', q.correctAnswer || '', (q.options || []).map(optText).sort()]);
 }
 
-/* 單題 (需先 loadBase；有載入題庫檔案時另核對內容)：回傳 null＝可重新作答，否則為停止使用的原因 */
+const isDynamicMatching = q => String(q.questionId || '').startsWith('matching:');
+
+/* G0-R03／R04：以指紋判斷 (需先 loadBase，且索引有指紋表)。fp＝快照內容計算的指紋 (或快照記錄的 fp) */
+export function fpReason(q, fp, recorded = q.fp) {
+  const cur = bank.fingerprintOf(q.questionId);
+  if (!cur) return 'revoked';
+  if (bank.reviewOf({ questionId: q.questionId, reviewStatus: 'approved' }).status === 'rejected') return 'revoked';
+  if (recorded && recorded !== cur) return 'changed';
+  if (!fp) return recorded ? null : 'unverified';
+  return fp === cur ? null : 'changed';
+}
+
+/* 單題 (需先 loadBase；索引沒有指紋表時，有載入題庫檔案才另核對內容)：回傳 null＝可重新作答，否則為停止使用的原因 */
 export function blockReason(q) {
   if (!isDerivedSnapshot(q)) return null;
   const t = q.type || q.questionType;
@@ -49,15 +70,24 @@ export function blockReason(q) {
 export async function availabilityOf(questions) {
   const qs = questions || [];
   const ok = qs.map(() => true);
+  const reasons = qs.map(() => null);
   const derived = qs.map((q, i) => [q, i]).filter(([q]) => isDerivedSnapshot(q));
-  if (!derived.length) return { ok, blocked: 0 };
+  if (!derived.length) return { ok, blocked: 0, reasons };
   await bank.loadBase();
+  if (bank.hasFingerprints()) {
+    let blocked = 0;
+    for (const [q, i] of derived) {
+      const r = isDynamicMatching(q) ? blockReason(q) : fpReason(q, await fingerprint(q));
+      if (r) { ok[i] = false; reasons[i] = r; blocked++; }
+    }
+    return { ok, blocked, reasons };
+  }
   const types = [...new Set(derived.map(([q]) => q.type || q.questionType))];
   const levels = [...new Set(derived.flatMap(([q]) => sensesOf(q).map(levelOf)).filter(Boolean))];
   try { await bank.loadTypes(types, levels); } catch (e) { /* 離線且未下載：只用題庫索引判斷 */ }
   let blocked = 0;
-  derived.forEach(([q, i]) => { if (blockReason(q)) { ok[i] = false; blocked++; } });
-  return { ok, blocked };
+  derived.forEach(([q, i]) => { const r = blockReason(q); if (r) { ok[i] = false; reasons[i] = r; blocked++; } });
+  return { ok, blocked, reasons };
 }
 
-export const BLOCKED_NOTE = '已停止使用 (撤銷授權)：紀錄保留，但不能重新作答';
+export const BLOCKED_NOTE = '已停止使用 (撤銷授權或題目內容已更新)：紀錄保留，但不能重新作答';

@@ -1,5 +1,6 @@
 /* Phase 5.1a：撤銷授權的 Derived 題目保留紀錄、不能重新作答 (js/quiz/availability.js)
-   以暫存的題庫索引模擬「撤銷授權」：索引不再列出配對題 Q-CEEC108-L3-0003-S001-MAD01 (同 build_data 撤銷後的輸出)。 */
+   以暫存的題庫索引模擬「撤銷授權」：索引不再列出配對題 Q-CEEC108-L3-0003-S001-MAD01 (同 build_data 撤銷後的輸出：
+   matching、levels 及補修 2 的核准內容指紋 fingerprints 都不再有這題)。 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -14,6 +15,8 @@ const pairsOfRevoked = idx.matching[REVOKED];
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-avail-'));
 const revokedIndex = { ...idx, matching: { ...idx.matching } };
 delete revokedIndex.matching[REVOKED];
+revokedIndex.fingerprints = { ...idx.fingerprints };
+delete revokedIndex.fingerprints[REVOKED];
 // 撤銷後建置不再輸出 Level 3 配對題檔案 (L3 只有這一題)
 revokedIndex.levels = { ...idx.levels, 3: idx.levels['3'].filter(t => t !== 'matching') };
 writeFileSync(join(tmp, 'index.json'), JSON.stringify(revokedIndex));
@@ -37,6 +40,7 @@ test('撤銷授權：索引不再列出的 Derived 題不能重新作答；仍�
   const r = await A.availabilityOf(qs);
   assert.deepEqual(r.ok, [false, true, true, true]);
   assert.equal(r.blocked, 1);
+  assert.deepEqual(r.reasons, ['revoked', null, null, null]);
   assert.equal(A.blockReason(revokedSnap), 'revoked');
 });
 
@@ -46,12 +50,14 @@ test('內容改變 (逐題授權雜湊不符後重新授權的新內容) 時，�
   assert.equal(A.blockReason(snap), null);
   const changed = { ...snap, pairs: snap.pairs.map((p, i) => (i === 0 ? { ...p, senseId: 'CEEC108-L1-0001-S001' } : p)) };
   assert.equal(A.blockReason(changed), 'changed');
+  const r = await A.availabilityOf([snap, changed]);
+  assert.deepEqual(r.reasons, [null, 'changed']);
 });
 
 test('Derived 題型已不開放 (例：拼字題撤銷)：快照不能重做', async () => {
   const snap = { questionId: 'Q-CEEC108-L1-0153-S001-SPD01', type: 'spelling', questionType: 'spelling', senseId: 'CEEC108-L1-0153-S001', source: 'lexicon-auto', ruleId: 'R-spelling', ruleVersion: '1.1.0', questionText: '中心', correctAnswer: 'center', options: [] };
   const r = await A.availabilityOf([snap]);
-  assert.deepEqual(r, { ok: [false], blocked: 1 });
+  assert.deepEqual(r, { ok: [false], blocked: 1, reasons: ['revoked'] });
 });
 
 test('Authored 題目維持原本行為 (不因此停止重做)', async () => {
@@ -61,5 +67,5 @@ test('Authored 題目維持原本行為 (不因此停止重做)', async () => {
   assert.equal(A.isDerivedSnapshot(snap), false);
   const fake = { ...snap, questionId: snap.questionId + '-OLD', questionText: '已修訂的舊題' };
   const r = await A.availabilityOf([snap, fake]);
-  assert.deepEqual(r, { ok: [true, true], blocked: 0 });
+  assert.deepEqual(r, { ok: [true, true], blocked: 0, reasons: [null, null] });
 });

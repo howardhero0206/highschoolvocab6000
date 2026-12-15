@@ -276,6 +276,7 @@ export function createRunner(root, draft, hooks) {
       graded: graded.map(g => ({ points: g.points, correct: g.correct, outcome: g.outcome, verdict: g.verdict, note: g.note || null, autoReason: g.autoReason || null, chosenSenseId: g.chosenSenseId || null, lookAlike: !!g.lookAlike, pairs: g.pairs || null })),
       score, levelBefore: draft.levelBefore || {}, levelAfter, favAdded: draft.favAdded || [],
       generator: draft.generator, retakeOf: draft.retakeOf || null, seed: draft.seed,
+      ...(Array.isArray(draft.voided) && draft.voided.length ? { voided: draft.voided } : {}),   // G0-R06：作答中停止使用、未作答而移除的題目 (不計分)
     };
     const results = resultsOf(attempt, graded);
     let r;
@@ -518,8 +519,8 @@ export function createRunner(root, draft, hooks) {
 
   save(true);
   render();
-  startTimer();
-  autoPlay();
+  if (hooks.autoSubmit) { submit(hooks.autoSubmit); }   // G0-R06：剩餘題目都已停止使用且其餘都已作答 → 正常交卷
+  else { startTimer(); autoPlay(); }
 
   return {
     destroy() {

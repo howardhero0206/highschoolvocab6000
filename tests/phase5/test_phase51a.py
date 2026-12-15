@@ -211,8 +211,10 @@ class TypePolicyTests(unittest.TestCase):
         pol = L.load_type_policy(ROOT / 'content')
         for t in ('word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'meaning-choice'):
             self.assertEqual(pol[t], {'custom': True, 'mixed': False, 'plan': False}, t)
-        for t in ('cloze-choice', 'polysemy', 'rare-sense', 'preposition', 'gsat-mock', 'matching'):
+        for t in ('cloze-choice', 'polysemy', 'rare-sense', 'preposition', 'gsat-mock'):
             self.assertEqual(pol[t], {'custom': True, 'mixed': True, 'plan': True}, t)
+        # G0-R05：新增配對題只在自選題型；原已授權 4 題沿用全部情境
+        self.assertEqual(pol['matching'], {'custom': True, 'mixed': False, 'plan': False, 'allContextsQuestionIds': sorted(MATCH4)})
         idx = L.load_json(ROOT / 'data' / 'quiz' / 'index.json')
         self.assertEqual(idx['typePolicy'], pol)
 
@@ -223,6 +225,12 @@ class TypePolicyTests(unittest.TestCase):
                 L.load_type_policy(tmp)
             d = L.load_json(ROOT / 'content' / 'quiz-type-policy.json')
             del d['types']['spelling']['mixed']
+            (tmp / 'quiz-type-policy.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(SystemExit):
+                L.load_type_policy(tmp)
+            # 沿用全部情境的題目清單只能用於配對題
+            d = L.load_json(ROOT / 'content' / 'quiz-type-policy.json')
+            d['types']['spelling']['allContextsQuestionIds'] = ['Q-CEEC108-L1-0002-S001-SPD01']
             (tmp / 'quiz-type-policy.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
             with self.assertRaises(SystemExit):
                 L.load_type_policy(tmp)
