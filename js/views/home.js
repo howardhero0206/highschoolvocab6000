@@ -161,8 +161,9 @@ export function createHomeView(root) {
       </section>`;
   }
 
-  function reviewCard() {
-    if (!srs.isReady()) return '';
+  /* 智慧複習今日狀態：只讀取既有 FSRS 引擎的結果 (buildToday／todayStats)，首頁摘要與複習卡片共用同一次計算 */
+  function reviewInfo() {
+    if (!srs.isReady()) return null;
     const now = Date.now();
     const ps = peekReview();
     const active = ps && ps.status === 'active';
@@ -173,6 +174,12 @@ export function createHomeView(root) {
     const started = srs.allStates().length > 0;
     let next = null;
     if (!plan.order.length) srs.allStates().forEach(st => { if (st.due > now && (!next || st.due < next)) next = st.due; });
+    return { now, ps, active, ts, plan, due, started, next };
+  }
+
+  function reviewCard(info) {
+    if (!info) return '';
+    const { now, ps, active, ts, plan, due, started, next } = info;
     const t = active ? rvTally(ps) : null;
     const desc = active
       ? `上一輪已完成 <strong>${fmtNum(t.handled)}</strong> / ${fmtNum(t.total)} 張(${esc(relTime(ps.lastActionAt || ps.updatedAt))})，沒完成的字義不會消失。`
@@ -193,6 +200,63 @@ export function createHomeView(root) {
             ? `<a class="btn primary" href="#/review?start=1">開始今日複習${icon('arrow-right')}</a>`
             : `<a class="btn" href="#/review">查看智慧複習</a>`}
       </section>`;
+  }
+
+  /* ---------------- Phase 5.2 (U-03)：首屏「今天從這裡開始」 ----------------
+     依既有紀錄決定一個主要行動 (接續未交卷測驗 → 接續複習 → 接續單字卡 → 今日複習 → 第一次學習 → 自我測驗)；
+     只是連結，不會自動開始、不改變任何排程或測驗規則。另外提供單字卡／智慧複習／自我測驗直達入口。 */
+  function primaryAction(rv) {
+    const d = qstore.peekDraft();
+    if (d) return { key: 'quiz-draft', route: 'quiz', title: '繼續未完成的測驗', desc: `還有一份${d.style === 'exam' ? '考試' : '練習'}模式的測驗(${fmtNum(d.questions.length)} 題)，進度已自動儲存；按下後才會繼續。`, href: `#/quiz?run=${encodeURIComponent(d.attemptId)}`, label: '繼續作答' };
+    if (rv && rv.active) { const t = rvTally(rv.ps); return { key: 'review-resume', route: 'review', title: '繼續智慧複習', desc: `上一輪已完成 ${fmtNum(t.handled)} / ${fmtNum(t.total)} 張，沒完成的字義不會消失。`, href: '#/review?resume=1', label: '繼續上次複習' }; }
+    const fs = peekFlashcards();
+    if (fs && fs.status === 'active') { const t = fcTally(fs); return { key: 'flashcards-resume', route: 'flashcards', title: '繼續單字卡練習', desc: `${MODE_LABEL[fs.config && fs.config.mode] || '單字卡'}・已完成 ${fmtNum(t.handled)} / ${fmtNum(t.total)} 張。`, href: '#/flashcards?resume=1', label: '繼續練習' }; }
+    if (rv && rv.plan.order.length && rv.started) return { key: 'review-today', route: 'review', title: '今日智慧複習', desc: `今天待複習 ${fmtNum(rv.due)} 個字義、新字義 ${fmtNum(rv.plan.counts.fresh)} 個，依妳的記憶狀態安排。`, href: '#/review?start=1', label: '開始今日複習' };
+    if (rv && rv.plan.order.length) return { key: 'first-study', route: 'review', title: '開始第一次學習', desc: '智慧複習會先介紹幾個新字義，之後依妳記得的程度自動安排複習時間。也可以先到分級字庫瀏覽。', href: '#/review?start=1', label: '開始學習新字義' };
+    return { key: 'quiz', route: 'quiz', title: rv && rv.started ? '今天的複習都完成了' : '用自我測驗檢查', desc: rv && rv.started ? `可以用自我測驗檢查是否真的記得${rv.next ? `；下一個複習：${fmtDue(rv.next, rv.now)}` : ''}。` : '用多種題型檢查自己是否真的記得，答錯的字義會自動整理成錯題本。', href: '#/quiz', label: '開始測驗' };
+  }
+  function todayHTML(st, rv) {
+    const a = primaryAction(rv);
+    const direct = [['flashcards', '#/flashcards', '單字卡', 'cards'], ['review', '#/review', '智慧複習', 'refresh'], ['quiz', '#/quiz', '自我測驗', 'target']].filter(x => x[0] !== a.route);
+    const last = qstore.allAttempts().find(x => x.status === 'submitted');
+    const done = qstore.allAttempts().filter(x => x.status === 'submitted').length;
+    const kpi = (k, label, value, foot, href) => `<a class="home-kpi" href="${href}" data-kpi="${k}"><span class="home-kpi-label">${label}</span><span class="home-kpi-value">${value}</span><span class="home-kpi-foot">${foot}</span></a>`;
+    return `<section class="card home-today" aria-labelledby="h-today" data-home-today="${a.key}">
+        <div class="home-today-main">
+          <h2 class="home-today-title" id="h-today">${esc(a.title)}</h2>
+          <p class="home-today-desc">${esc(a.desc)}</p>
+          <a class="btn primary home-today-go" href="${a.href}" data-home-primary="${a.key}">${esc(a.label)}${icon('arrow-right')}</a>
+          <div class="home-direct" aria-label="直達">${direct.map(([k, h, l, i]) => `<a class="btn home-direct-link" href="${h}" data-home-direct="${k}">${icon(i)}${l}</a>`).join('')}</div>
+        </div>
+        <div class="home-kpis" aria-label="學習摘要">
+          ${kpi('due', '待複習字義', rv ? fmtNum(rv.due) : '—', rv ? (rv.started ? `新字義 ${fmtNum(rv.plan.counts.fresh)}` : '尚未開始複習') : '複習排程讀取中', '#/review')}
+          ${kpi('learned', '已學字義', fmtNum(st.learnedSenses), `可學習 ${fmtNum(st.senses)} 個字義`, '#/analytics?tab=levels')}
+          ${kpi('quiz', '測驗紀錄', `${fmtNum(done)}<span class="unit">次</span>`, last ? `最近一次 ${last.score && last.score.pct != null ? last.score.pct + ' 分' : '—'}` : '尚未測驗', '#/quiz?tab=history')}
+          ${kpi('fav', '收藏詞條', fmtNum(st.favEntries), st.favSenses ? `收藏字義 ${fmtNum(st.favSenses)}` : '還沒有收藏', '#/my')}
+        </div>
+      </section>`;
+  }
+  function shortcutsHTML() {
+    const open = notebookItems(bySense(qstore.allResults()), qstore.getNotes()).filter(x => !x.hidden && x.status !== 'improved').length;
+    const sc = (k, href, i, label, note) => `<a class="home-sc" href="${href}" data-home-sc="${k}">${icon(i)}<span class="home-sc-label">${label}</span>${note ? `<span class="home-sc-note">${note}</span>` : ''}</a>`;
+    return `<nav class="home-scs" aria-label="學習捷徑">
+        ${sc('errors', '#/my?tab=errors', 'flag', '錯題本', open ? `${fmtNum(open)} 待加強` : '')}
+        ${sc('my', '#/my', 'star', '我的單字本', '')}
+        ${sc('analytics', '#/analytics', 'chart', '學習分析', '')}
+        ${sc('planner', '#/planner', 'calendar', '學習計畫', pstore.primaryPlan() ? '' : '尚未建立')}
+      </nav>`;
+  }
+
+  /* Phase 5.2：首頁詳細學習統計 (字庫建置、學習統計、分析摘要、熟悉度分布、快速進入、各級進度、規則)；預設收合，記住上次狀態 */
+  function detailsOpen() {
+    const v = getSettings().homeDetails;
+    if (v === 'open') return true;
+    /* P01：詳細內容預設收合 (手機與桌面一致)；學生展開或收合後記住選擇 */
+    return false;
+  }
+  function detailsFoldHTML(open) {
+    return `<button type="button" class="home-fold home-details-fold" data-act="home-details" aria-expanded="${open}" aria-controls="home-details">
+        <span class="home-fold-text">${open ? '收合詳細學習統計' : '展開詳細學習統計'}</span>${icon('chevron', 'home-fold-icon')}</button>`;
   }
 
   /* Phase 8：首頁學習功能卡片群組(接續上次瀏覽～單字卡練習)一次收合／展開；新使用者手機收合、電腦展開，之後記住上次狀態 */
@@ -241,6 +305,9 @@ export function createHomeView(root) {
     const weakEntries = data.entries.filter(e => (e.senses || []).some(s => store.getSenseLevel(s.senseId) === 1)).length;
     const vagueEntries = data.entries.filter(e => (e.senses || []).some(s => store.getSenseLevel(s.senseId) === 2)).length;
     const isNew = !st.learnedSenses && !st.favEntries;
+    let rv = null;
+    try { rv = reviewInfo(); } catch (e) { console.error(e); }
+    const dOpen = detailsOpen();
 
     const tile = (label, value, foot, attrs = '') =>
       `<div class="card stat" ${attrs}><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`;
@@ -256,14 +323,16 @@ export function createHomeView(root) {
             ? '歡迎使用！在字庫中為每個字義標記熟悉度，這裡會即時統計妳的學習進度。'
             : `首次學習 ${esc(fmtTime(st.firstStudiedAt))}｜最近學習 ${esc(fmtTime(st.lastStudiedAt))}`}</p>
         </div>
-        <div class="hero-actions">
-          <a class="btn primary" href="#/library">${icon('book')}瀏覽分級字庫</a>
-          ${foldHTML(open)}
-        </div>
       </header>
+      ${todayHTML(st, rv)}
+      ${shortcutsHTML()}
       ${welcomeImportHTML()}
       ${guideCardHTML()}
       ${backupReminderHTML()}
+      <div class="home-folds">
+        <a class="btn ghost home-lib" href="#/library">${icon('book')}瀏覽分級字庫</a>
+        ${foldHTML(open)}
+      </div>
 
       <div class="home-tools" id="home-tools" ${open ? '' : 'hidden'}>
       <section class="card resume" aria-labelledby="h-resume">
@@ -280,11 +349,13 @@ export function createHomeView(root) {
       </section>
 
       ${planHomeCard()}
-      ${reviewCard()}
+      ${reviewCard(rv)}
       ${quizCard()}
       ${flashcardCard()}
       </div>
 
+      <div class="home-folds">${detailsFoldHTML(dOpen)}</div>
+      <div class="home-details" id="home-details" ${dOpen ? '' : 'hidden'}>
       ${contentStatusHTML(data)}
 
       <section class="section" aria-labelledby="h-stats">
@@ -367,12 +438,22 @@ export function createHomeView(root) {
           <ol>${RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
         </div></details>
       </section>
+      </div>
 
     </div>`;
   }
 
   function onClick(e) {
     if (e.target.closest('[data-act="home-fold"]')) { setFold(!toolsOpen(), true); return; }
+    if (e.target.closest('[data-act="home-details"]')) {
+      const open = !detailsOpen();
+      setSetting('homeDetails', open ? 'open' : 'closed');
+      const box = root.querySelector('#home-details');
+      if (box) box.hidden = !open;
+      const b = root.querySelector('[data-act="home-details"]');
+      if (b) { b.outerHTML = detailsFoldHTML(open); root.querySelector('[data-act="home-details"]').focus({ preventScroll: true }); }
+      return;
+    }
     if (handleWelcomeClick(e, render) || handleGuideClick(e, render) || handleReminderClick(e, render)) return;
     const pc = e.target.closest('[data-act="plan-continue"]');
     if (pc) { const p = pstore.getPlan(pc.dataset.plan); if (p) launchTask(p, pc.dataset.task); return; }

@@ -6,7 +6,7 @@ import * as store from './store.js';
 import { loadData, getData, ensureLevelText, allTextLoaded } from './data.js';
 import { applyTheme, applyFontScale, applyMotion, getSettings, setSetting, onSettings } from './settings.js';
 import { esc, icon, fmtNum, fmtTime, toast, createDrawer } from './ui.js';
-import { ROUTES, ROUTE_ALIASES } from './nav.js';
+import { ROUTES, ROUTE_ALIASES, NAV_GROUPS } from './nav.js';
 import { SITE, CREDIT, ABOUT_HREF } from './site.js';
 import { isFavAny } from './progress.js';
 import { createHomeView } from './views/home.js';
@@ -80,20 +80,38 @@ function navItem(r, key, cls) {
     + `</a>`;
 }
 
+function groupedNav(key) {
+  /* Phase 5.2：側邊欄分組 (學習／我的學習／資源)；未列入分組的路由放在最後，避免遺漏 */
+  const used = new Set();
+  const html = NAV_GROUPS.map(g => {
+    const items = g.keys.map(k => ROUTES.find(r => r.key === k)).filter(Boolean);
+    items.forEach(r => used.add(r.key));
+    return `<div class="nav-group" role="group" aria-labelledby="nav-g-${g.key}"><div class="nav-group-label" id="nav-g-${g.key}">${esc(g.label)}</div>${items.map(r => navItem(r, key, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('')}</div>`;
+  }).join('');
+  const rest = ROUTES.filter(r => !used.has(r.key));
+  return html + rest.map(r => navItem(r, key, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('');
+}
+
 function renderNav() {
   const key = currentKey;
-  document.getElementById('side-nav').innerHTML = ROUTES.map(r => navItem(r, key, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('');
+  document.getElementById('side-nav').innerHTML = groupedNav(key);
   const tabs = ROUTES.filter(r => r.tab);
   const inTabs = tabs.some(r => r.key === key);
   document.getElementById('tab-nav').innerHTML = tabs.map(r =>
     `<a class="tab" href="#${r.path}" ${r.key === key ? 'aria-current="page"' : ''}>${icon(r.icon)}<span>${r.tab}</span></a>`).join('')
-    + `<button type="button" class="tab" data-act="more" aria-haspopup="dialog" ${!inTabs && key ? 'aria-current="page"' : ''}>${icon('more')}<span>更多</span></button>`;
+    /* 「更多」：目前頁面在更多選單裡 (例如我的單字本、設定) 時標示為目前位置 (DF08) */
+    + `<button type="button" class="tab" data-act="more" aria-haspopup="dialog" aria-label="更多功能${!inTabs && key ? `(目前：${esc((ROUTES.find(r => r.key === key) || {}).label || '')})` : ''}" ${!inTabs && key ? 'aria-current="page"' : ''}>${icon('more')}<span>更多</span></button>`;
   if (moreSheet && moreSheet.isOpen) renderMoreSheet();
 }
 
 function renderMoreSheet() {
-  moreSheet.body.innerHTML = `<nav class="more-nav" aria-label="全部功能">${ROUTES.map(r => navItem(r, currentKey, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('')}</nav>
-    <div class="side-section"><div class="side-label">主題</div><div class="theme-switch" role="group" aria-label="主題">${themeButtons()}</div></div>
+  /* Phase 5.2 (U-04)：底部導覽已有的 5 個功能不重複列出；「更多」只放其餘功能 (單字本、學習計畫、學習分析、學測對照、工具、設定)，
+     另列錯題本捷徑 (#/my?tab=errors，與我的單字本同一份資料，不另建錯題資料庫) */
+  const more = ROUTES.filter(r => !r.tab);
+  const errorsCur = currentKey === 'my' && currentTab() === 'errors';
+  moreSheet.body.innerHTML = `<nav class="more-nav" aria-label="更多功能">${more.map(r => navItem(r, errorsCur ? null : currentKey, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('')}
+      <a class="nav-item" href="#/my?tab=errors" ${errorsCur ? 'aria-current="page"' : ''}>${icon('flag')}<span class="nav-label">錯題本</span></a></nav>
+    <div class="side-section"><div class="side-label" id="more-theme-label">主題</div><div class="theme-switch" role="group" aria-labelledby="more-theme-label">${themeButtons()}</div></div>
     ${creditLink()}`;
 }
 

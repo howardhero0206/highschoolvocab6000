@@ -13,7 +13,8 @@ export const SITE = Object.freeze({
      這是全站唯一的版本來源：sw.js 的快取版本由 tools/build_offline.mjs 從這裡讀取，data/changelog.json 最新版本必須相同。
      資料版本另見 data/manifest.json (dataVersion，以及各級別 contentVersion / questionBankVersion)。 */
   version: '0.16.1',
-  phase: 'Pilot 100 試行版',
+  /* 版本階段說明 (Phase 5.2，U-09)：移除過時的「Pilot 100 試行版」；6,012 詞條教材已全部開放，網站仍在 0.x 公開測試 */
+  phase: '公開測試版',
   releasedAt: '2026-12-14',
   /* 框架來源 (唯讀參考) */
   basedOn: Object.freeze({ name: 'GSAT Vocabulary Lab', version: '8.2.2', commit: '6bf9de1648bf2f34ed380b26879f63d871682235' }),

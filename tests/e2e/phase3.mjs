@@ -157,7 +157,8 @@ async function levelConsistent(p, lv) {
     await ev(p, async M => (await import(M + 'pwa.js')).removeLevel(3), M);
     lc = await levelConsistent(p, 3);
     ok('[離線] 移除 Level 3：標記與檔案都移除', !lc.marked && !lc.some, JSON.stringify(lc));
-    await p.goto(BASE + '#/settings'); await p.waitForTimeout(800);
+    /* Phase 5.2 (P11) 測試調整：設定頁改為分組收合，預設只展開目前區段；以 section 深層連結開啟「離線學習」區段後再檢查 */
+    await p.goto(BASE + '#/settings?section=offline'); await p.waitForTimeout(800);
     const setTxt = await p.locator('main').innerText();
     ok('[離線] 設定頁顯示分級下載狀態與大小', /Level 2/.test(setTxt) && /已下載|下載/.test(setTxt) && /MB|KB/.test(setTxt));
 

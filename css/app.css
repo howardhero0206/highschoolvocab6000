@@ -8,19 +8,20 @@
   --surface: #FFFFFF;
   --surface-2: #EAF0F7;
   --surface-3: #DFE7F1;
-  --border: #D9E1EC;
-  --border-strong: #BFCBDB;
+  --border: #B9C8D9;           /* Phase 5.2 token：卡片／分隔 (原 #D9E1EC) */
+  --border-strong: #97A8BD;    /* Phase 5.2：須比 --border 深 (原 #BFCBDB) */
   --text: #1A2433;
   --text-2: #4A5668;
-  --text-3: #66748A;
+  --text-3: #596579;          /* Phase 5.2 (U-02)：原 #66748A 在底色上對比 4.33:1，改為 5.38:1 (surface-2 5.14:1) */
   --accent: #203D63;
   --accent-hover: #345C8C;
   --accent-soft: #E1EAF5;
   --accent-ink: #203D63;
-  --danger: #A6574B;
+  --danger: #A33135;           /* Phase 5.2 token：錯誤／停止使用 (原 #A6574B) */
   --danger-soft: #F4E6E2;
   --mark: #F3E3A6;
-  --focus: rgba(52, 92, 140, .55);
+  --focus: #345C8C;            /* Phase 5.2：焦點框改為實色 (3px＋2px 間距，對比 ≥ 3:1) */
+  --control-border: #65778E;   /* Phase 5.2：輸入欄等可互動元件邊框 (非文字對比 ≥ 3:1) */
   --shadow-sm: 0 1px 2px rgba(16, 24, 39, .05);
   --shadow: 0 1px 2px rgba(16, 24, 39, .04), 0 6px 20px rgba(16, 24, 39, .06);
   --shadow-lg: 0 10px 40px rgba(16, 24, 39, .16);
@@ -58,19 +59,20 @@
   --surface: #1B293D;
   --surface-2: #223249;
   --surface-3: #2A3C56;
-  --border: #2C3D55;
-  --border-strong: #3D5270;
+  --border: #506681;           /* Phase 5.2 token (原 #2C3D55) */
+  --border-strong: #6A82A1;    /* Phase 5.2 (原 #3D5270) */
   --text: #E6EDF6;
-  --text-2: #B2C0D3;
-  --text-3: #8797AD;
+  --text-2: #C5D2E3;          /* Phase 5.2：次要文字改為 #B4C4DB 後，text-2 同步調亮以維持層次 (原 #B2C0D3) */
+  --text-3: #B4C4DB;          /* Phase 5.2 token (U-02)：原 #8797AD 在 #223249 上 4.36:1，改為 secondary #B4C4DB */
   --accent: #86A9D6;
   --accent-hover: #9DBBE0;
   --accent-soft: #1F3350;
   --accent-ink: #A9C4E6;
-  --danger: #D08D80;
+  --danger: #FFB6B8;           /* Phase 5.2 token (原 #D08D80) */
   --danger-soft: #3A2925;
   --mark: #5D5330;
-  --focus: rgba(134, 169, 214, .55);
+  --focus: #B5D4FF;
+  --control-border: #8DA4C1;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
   --shadow-lg: 0 12px 44px rgba(0, 0, 0, .5);
@@ -105,6 +107,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Phase 5.2 (V04 link-in-text-block)：句中連結不能只靠顏色區分 */
+:is(.notice, .section-note, .page-desc) a:not(.btn):not(.link-btn) { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 [hidden] { display: none !important; }
@@ -150,6 +154,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nav-item .count { margin-left: auto; font-size: calc(12px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .nav-item[aria-current="page"] .count { color: var(--accent-ink); }
 
+.nav-group + .nav-group { margin-top: 10px; }
+.nav-group-label { font-size: calc(11.5px * var(--fs)); font-weight: 600; letter-spacing: .04em; color: var(--text-3); padding: 6px 12px 4px; }
 .side-section { margin-top: 26px; }
 .side-label { font-size: calc(11.5px * var(--fs)); font-weight: 600; letter-spacing: .04em; color: var(--text-3); padding: 0 12px 6px; }
 .year-links { display: flex; flex-direction: column; gap: 1px; }
@@ -194,6 +200,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .main { margin-left: var(--rail-w); }
   .brand { padding: 0 0 18px; }
   .brand-text, .side-section, .save-status span:not(.save-dot), .theme-switch .lbl { display: none; }
+  .nav-group-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+  .nav-group + .nav-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
   .nav-item { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: calc(11px * var(--fs)); width: 68px; text-align: center; }
   .nav-item .count { display: none; }
   .side-foot { border-top: 0; align-items: center; }
@@ -237,6 +245,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
 .btn.danger:hover { background: var(--danger-soft); }
 .btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+:root[data-theme="dark"] .btn.danger-solid { color: #101827; } /* Phase 5.2：深色模式 danger 為淺色，文字改深色 */
 .btn.sm { padding: 5px 10px; font-size: calc(13px * var(--fs)); border-radius: 8px; }
 .btn .icon { width: 17px; height: 17px; }
 
@@ -264,13 +273,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .badge.outline { background: transparent; border: 1px solid var(--border); }
 
 .input {
-  width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
+  width: 100%; border: 1px solid var(--control-border); background: var(--surface); border-radius: 10px;
   padding: 9px 12px; font-size: calc(15px * var(--fs)); outline: none; transition: border-color .15s, box-shadow .15s;
 }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .select {
   appearance: none; -webkit-appearance: none;
-  border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9092' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid var(--control-border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9092' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
   border-radius: 9px; padding: 6px 30px 6px 11px; font-size: calc(13.5px * var(--fs)); color: var(--text);
 }
 .select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
@@ -295,7 +304,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lvseg { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 2px; gap: 2px; flex: none; }
 .lvseg button {
   border: 0; background: transparent; color: var(--text-3);
-  font-size: calc(12px * var(--fs)); line-height: 1; padding: 6px 8px; border-radius: 7px; min-width: 38px;
+  font-size: calc(12px * var(--fs)); line-height: 1; padding: 6px 8px; border-radius: 7px; min-width: 38px; min-height: 26px;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: background .12s, color .12s;
 }
@@ -305,7 +314,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lvseg button.lv-0[aria-pressed="true"] { background: var(--surface); color: var(--text-2); box-shadow: var(--shadow-sm); font-weight: 550; }
 :root[data-theme="dark"] .lvseg button.lv-0[aria-pressed="true"] { background: var(--surface-3); color: var(--text); }
 .lvseg button:disabled { opacity: .45; cursor: not-allowed; }
-.lvseg.sm button { font-size: calc(11px * var(--fs)); padding: 4px 6px; min-width: 32px; border-radius: 6px; }
+.lvseg.sm button { font-size: calc(11px * var(--fs)); padding: 4px 6px; min-width: 32px; min-height: 24px; border-radius: 6px; } /* Phase 5.2 (U-07)：觸控目標至少 24px */
 
 /* ------------------------------- 首頁 ------------------------------- */
 .hero { padding: 26px 0 6px; }
@@ -634,6 +643,40 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .resume-desc { margin: 2px 0 0; font-size: calc(13.5px * var(--fs)); color: var(--text-2); }
 .resume-word { font-family: var(--font-serif); font-size: calc(16px * var(--fs)); color: var(--text); }
 @media (max-width: 560px) { .resume { flex-wrap: wrap; } .resume .btn { width: 100%; } }
+
+/* Phase 5.2 (U-03)：首屏今日任務、2×2 學習摘要、直達入口與學習捷徑 */
+.home-today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px 24px; padding: 20px 22px; margin-bottom: 14px; }
+.home-today-title { font-size: calc(19px * var(--fs)); font-weight: 680; margin: 0; letter-spacing: -.01em; }
+.home-today-desc { margin: 6px 0 14px; color: var(--text-2); font-size: calc(14px * var(--fs)); }
+.home-today-go { min-height: 44px; padding: 10px 18px; font-size: calc(15px * var(--fs)); }
+.home-direct { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.home-direct-link { min-height: 44px; }
+.home-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.home-kpi { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.home-kpi:hover { border-color: var(--border-strong); text-decoration: none; }
+.home-kpi-label { font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
+.home-kpi-value { font-size: calc(22px * var(--fs)); font-weight: 680; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-kpi-value .unit { font-size: calc(12.5px * var(--fs)); font-weight: 500; color: var(--text-2); margin-left: 3px; }
+.home-kpi-foot { font-size: calc(12px * var(--fs)); color: var(--text-2); }
+.home-scs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.home-sc { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: calc(14px * var(--fs)); font-weight: 550; text-decoration: none; }
+.home-sc:hover { border-color: var(--border-strong); text-decoration: none; }
+.home-sc .icon { color: var(--accent); }
+.home-sc .icon { flex: none; }
+.home-sc-label { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.home-sc-note { margin-left: auto; font-size: calc(12px * var(--fs)); font-weight: 500; color: var(--text-2); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.home-folds { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; }
+.home-folds .home-fold { min-height: 44px; }
+.home-lib { min-height: 44px; }
+.home-details > .section:first-child { margin-top: 8px; }
+@media (max-width: 767px) {
+  .home-today { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
+  .home-today-go { width: 100%; }
+  .home-direct-link { flex: 1 1 0; }
+  .home-scs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-sc { padding: 8px 10px; gap: 6px; }
+  .home-sc-note { font-size: calc(11.5px * var(--fs)); }
+}
 .stat-value .unit { font-size: calc(13px * var(--fs)); font-weight: 500; color: var(--text-3); margin-left: 4px; letter-spacing: 0; }
 .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1099px) { .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -887,6 +930,10 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
 .entry-meta .ceec-badge + .content-pending, .entry-meta .content-pending + .phon, .entry-meta .ceec-badge + .phon { margin-left: 6px; }
 .phon { font-family: var(--font-sans); font-size: calc(13px * var(--fs)); color: var(--text-2); margin-right: 8px; }
 .phon-ipa { color: var(--text-3); }
+/* Phase 5.2 (U-05)：詞條詳細的英文發音按鈕 (每個詞形一個)；播放中以底色＋外框標示，不支援語音時淡化並以文字說明 */
+.say-btn { width: 32px; height: 32px; margin: -6px 8px -6px -4px; vertical-align: middle; color: var(--accent); }
+.say-btn.speaking { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.say-btn[aria-disabled="true"] { color: var(--text-3); opacity: .7; }
 .entry-detail { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
 .entry-detail.open h4 { margin: 10px 0 4px; font-size: calc(14px * var(--fs)); }
 .detail-label { margin: 8px 0 2px; font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--text-3); }

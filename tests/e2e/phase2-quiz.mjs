@@ -189,8 +189,10 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
     const chips = await typeChips(p, base);
     ok('[official] 13 種題型都顯示在測驗設定', Object.keys(chips).length === 13, Object.keys(chips).length);
     ok('[official] 自選開放已核准的 5 種 Authored 題型、配對題及 v0.16.1 逐題授權的 5 種新題型', Object.entries(chips).every(([k, v]) => v === OPEN.includes(k)), JSON.stringify(chips));
-    const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.querySelector('.qz-avail').textContent])));
-    ok('[official] 未授權的 2 種聽力題型標示「暫未開放」', Object.keys(labels).sort().join() === 'listen-spell,listening' && Object.values(labels).every(t => t.startsWith('暫未開放')), JSON.stringify(labels));
+    /* Phase 5.2 (P05) 測試調整：狀態改為「圖示＋文字標籤」，未開放標籤文字為「尚未開放」(data-avail="not-open")，原因文字不再重複「暫未開放：」字首；
+       仍同時驗證：只有 2 種聽力題型停用、狀態類別、標籤文字及審查原因 */
+    const labels = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qz-type[aria-disabled="true"]')].map(b => [b.dataset.v, b.dataset.avail + '|' + b.querySelector('.qz-avail').textContent])));
+    ok('[official] 未授權的 2 種聽力題型標示「尚未開放」', Object.keys(labels).sort().join() === 'listen-spell,listening' && Object.values(labels).every(t => t.startsWith('not-open|尚未開放') && t.includes('尚待教師審查')), JSON.stringify(labels));
     await p.click('.qz-type[data-v="listen-spell"]', { force: true });
     const picked = await p.evaluate(() => document.querySelector('.qz-type[data-v="listen-spell"]').getAttribute('aria-checked'));
     ok('[official] 點選暫未開放題型不會被選取', picked === 'false', picked);

@@ -3,19 +3,19 @@
    沿用 app.css 的色彩變數；選項與狀態色同時以圖示／文字區分，不只靠顏色。
    ========================================================================== */
 :root {
-  --qz-ok: #3E7F5E;
+  --qz-ok: #17664A;     /* Phase 5.2 token success (原 #3E7F5E) */
   --qz-ok-soft: #E3F0E8;
-  --qz-bad: #B0584A;
+  --qz-bad: #A33135;    /* Phase 5.2 token danger (原 #B0584A) */
   --qz-bad-soft: #F6E5E1;
-  --qz-flag: #B7862F;
+  --qz-flag: #815013;   /* Phase 5.2 token warning (原 #B7862F，白底 3.0:1) */
   --qz-flag-soft: #F6EDD9;
 }
 :root[data-theme="dark"] {
-  --qz-ok: #7FC29C;
+  --qz-ok: #A0E4C0;
   --qz-ok-soft: #1F3328;
-  --qz-bad: #DD9486;
+  --qz-bad: #FFB6B8;
   --qz-bad-soft: #3B2622;
-  --qz-flag: #D9AE5E;
+  --qz-flag: #F3CA8F;
   --qz-flag-soft: #3A3020;
 }
 .qz-view .muted, .qz-run .muted, .eb-view .muted { color: var(--text-3); }
@@ -44,6 +44,21 @@
 .qz-type[aria-checked="true"] .qz-type-no { background: var(--accent); color: #fff; }
 .qz-avail { margin-top: 2px; color: var(--accent-ink) !important; font-weight: 550; }
 .qz-avail.off { color: var(--text-3) !important; font-weight: 400; }
+/* Phase 5.2 (P05)：題型狀態標籤 (圖示＋文字)、題型三分組、更多範圍條件 */
+.qz-avail-tag { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; padding: 0 6px; border-radius: 6px; font-size: calc(11.5px * var(--fs)); font-weight: 650; line-height: 1.6; background: var(--accent-soft); color: var(--accent-ink); vertical-align: 1px; }
+.qz-avail-tag .icon { width: 13px; height: 13px; }
+.qz-avail.off .qz-avail-tag { background: var(--surface-2); color: var(--text-2); }
+.qz-tgroups { display: flex; flex-direction: column; gap: 10px; }
+.qz-tgroup > summary, .qz-adv > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); }
+.qz-tgroup > summary::-webkit-details-marker, .qz-adv > summary::-webkit-details-marker { display: none; }
+.qz-tgroup[open] > summary, .qz-adv[open] > summary { margin-bottom: 10px; }
+.qz-tgroup-title { font-weight: 650; font-size: calc(14px * var(--fs)); }
+.qz-tgroup-note, .qz-adv-note { font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
+.qz-tgroup-icon { margin-left: auto; flex: none; color: var(--text-2); transition: transform .15s ease; }
+details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
+.qz-adv { margin-top: 6px; }
+.qz-adv-sum > span:first-child { font-weight: 600; font-size: calc(14px * var(--fs)); white-space: nowrap; }
+.qz-adv-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qz-sub-seg { margin-top: 8px; }
 .qz-inline-field { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: calc(13.5px * var(--fs)); color: var(--text-2); }
 .qz-inline-field.grow { flex: 1; min-width: 200px; }
@@ -179,6 +194,8 @@
 .qz-opt.sel .qz-letter-badge { background: var(--accent); color: #fff; }
 .qz-opt.correct .qz-letter-badge { background: var(--qz-ok); color: #fff; }
 .qz-opt.wrong .qz-letter-badge { background: var(--qz-bad); color: #fff; }
+/* Phase 5.2：深色模式的強調色與狀態色都是淺色，徽章文字改深色 (原白字對比不足 3:1) */
+:root[data-theme="dark"] :is(.qz-type[aria-checked="true"] .qz-type-no, .qz-opt.sel .qz-letter-badge, .qz-opt.correct .qz-letter-badge, .qz-opt.wrong .qz-letter-badge) { color: #101827; }
 .qz-opt-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .qz-opt-text .t { word-break: break-word; }
 .qz-opt-text .d { font-size: calc(12.5px * var(--fs)); color: var(--text-2); margin-top: 2px; }
