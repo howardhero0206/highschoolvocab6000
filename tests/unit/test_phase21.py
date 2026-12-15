@@ -325,8 +325,8 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
     def test_holds_not_generated(self):
-        # 11 筆 (Phase 4／5.1a) ＋ Phase 5.1b casual S002 例句相關 3 筆 (審查暫緩只能新增)
-        self.assertEqual(len(self.holds), 14)
+        # 11 筆 (Phase 4／5.1a) ＋ Phase 5.1b casual S002 例句相關 3 筆＋5.1b Final 現階段暫不開放 39 筆 (審查暫緩只能新增)
+        self.assertEqual(len(self.holds), 53)
         self.assertTrue({'Q-CEEC108-L3-0131-S002-MCD01', 'Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01'} <= self.holds)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 

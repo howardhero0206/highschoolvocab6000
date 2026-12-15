@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL_VERSION = '5.1b-1'
+TOOL_VERSION = '5.1b-2'
 LOCK_FORMAT = 1
 MODERATE_MAX_RATE = 0.02
 PACK_FORMAT = 'vocab6000-lab/derived-review-pack'
@@ -600,6 +600,7 @@ def write_xlsx(path, rows, held, stats, manifest):
 
 HELD_REASONS = {'assessment-hold': ('held', '正式暫不出題字義 (Assessment Hold)'), 'review-hold': ('held', '審查暫緩 (derived-holds.json)'),
                 'howard-excluded': ('excluded', 'Howard 決定永久不出 (derived-holds.json permanent-exclusion)'),
+                'howard-phase-hold': ('held', 'Howard 同意現階段暫不開放 (derived-holds.json phase-hold；保留固定 ID、審查紀錄及重新審查資格)'),
                 'rare-sense-excluded-h1': ('excluded', '熟字僻義第一階段不開放 Derived (Howard H-1)'),
                 'heteronym-tts-unverified': ('held', '常見同形異音字待實機語音驗收 (LS-HETERONYM，content/derived-tts-evidence.json)')}
 CODE = {'meaning-choice': 'MC', 'word-choice': 'WC', 'spelling': 'SP', 'cloze-typing': 'CT', 'listening': 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', 'matching': 'MA'}

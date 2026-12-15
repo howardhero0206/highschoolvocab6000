@@ -54,7 +54,7 @@ class RuleVersionTests(unittest.TestCase):
         self.assertEqual(sorted(auth), MATCH4)
         for qid in MATCH4:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54572)
+        self.assertEqual(len(QS), 54531)   # 5.1b Final：54,572 → 54,531 (tests/phase5/test_phase51b_final.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -141,7 +141,7 @@ class ReviewPackTests(unittest.TestCase):
             self.assertEqual(m['ownRevision'], L.revision_of(x))
             n += 1
         self.assertGreater(n, 1000)
-        self.assertEqual(P.TOOL_VERSION, '5.1b-1')
+        self.assertEqual(P.TOOL_VERSION, '5.1b-2')
 
     def test_new_flags(self):
         ctx = P.Ctx(ROOT / 'content')
@@ -265,7 +265,9 @@ class BaselineAppendOnlyTests(unittest.TestCase):
     def test_holds_append_only(self):
         ok, added = B.append_only(B.git('rev-parse', 'v0.15.6^{commit}').strip(), 'content/derived-holds.json')
         self.assertTrue(ok)
-        self.assertEqual(added, ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
+        self.assertEqual(added[:3], ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
+        # 5.1b Final：Howard 同意現階段暫不開放 39 題 (D1 完整複審 35 hold＋4 rule-fix) 附加在最後
+        self.assertEqual(len(added), 3 + 39)
 
     def test_casual_permanent_exclusion_by_howard(self):
         # Howard 2026-12-15 決策卡：casual S002 例句相關 3 題永久不出 (不修訂教材)
@@ -275,8 +277,8 @@ class BaselineAppendOnlyTests(unittest.TestCase):
             self.assertEqual(holds[qid]['decision'], 'permanent-exclusion')
             self.assertEqual(holds[qid]['decidedBy'], 'Howard Chang')
             self.assertNotIn(qid, QS)
-        # 其他暫緩仍為一般審查暫緩 (沒有 decision)
-        self.assertFalse([q for q, h in holds.items() if q not in ids and h.get('decision')])
+        # 其他暫緩：一般審查暫緩 (沒有 decision) 或 Howard 同意現階段暫不開放 (phase-hold，不是永久排除)
+        self.assertFalse([q for q, h in holds.items() if q not in ids and h.get('decision') not in (None, 'phase-hold')])
         tmp = Path(tempfile.mkdtemp(prefix='v6k-51b-excl-'))
         try:
             r = run('node', 'tools/build_derived.mjs', '--out', str(tmp / 'derived'), '--skipped', str(tmp / 'skipped.json'))

@@ -22,7 +22,8 @@
    - 不足以構成四選一時不出題 (略過並記錄原因)，不使用假資料、未核准資料或任意誘答補足。
    - 1.1.0 (Phase 2.1)：多義詞形 (同一拼字有 2 個以上已核准義群) 沒有語境時不能證明學生掌握「指定字義」：
      英翻中改用已核准例句作語境 (標示目標字)，聽音辨義及配對不使用多義詞形；詞性辨識排除名詞／形容詞的 -ing、-ed 詞形；
-     content/derived-holds.json 列出的候選題 (審查暫緩) 不產生；decision: permanent-exclusion 為 Howard 決定永久不出 (略過原因 howard-excluded)。
+     content/derived-holds.json 列出的候選題 (審查暫緩) 不產生；decision: permanent-exclusion 為 Howard 決定永久不出 (略過原因 howard-excluded)，
+     decision: phase-hold 為 Howard 同意現階段暫不開放 (略過原因 howard-phase-hold，保留固定 ID 及重新審查資格)。
    - 1.2.0 (Phase 5.1a，G0)：
      G0-1 正式暫不出題字義 (content/review/assessment_holds_index.json) 不產生任何題型的候選題；配對題 4 組字義都不可是暫不出題字義；
           英翻中、中翻英、聽音辨義的誘答池也排除暫不出題字義 (不出現在選項及解析中)。
@@ -58,6 +59,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (
 const CONTENT = resolve(args.content || join(ROOT, 'content'));
 const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
+// 教材外競爭字可指定不套用的題型 (derived-competitors.json notFor)：只允許聽音拼字 (有實際發音可區分拼法不同的競爭字)
+const COMPETITOR_NOT_FOR = new Set(['listen-spell']);
 export const ENGINE_VERSION = '1.3.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
@@ -169,11 +172,11 @@ export function loadApproved(contentDir) {
     教材本身的已核准字義另由 glossesOf 處理。
   */
   const ext = new Map();
-  const addExt = (w, zh, group, src) => {
+  const addExt = (w, zh, group, src, opt = {}) => {
     const k = normEn(w);
     if (!k || !zh || !SINGLE.test(k)) return;
     const list = ext.get(k) || [];
-    if (!list.some(x => x.zh === zh && x.group === group)) list.push({ zh, group, src });
+    if (!list.some(x => x.zh === zh && x.group === group)) list.push({ zh, group, src, ...opt });
     ext.set(k, list);
   };
   for (const x of infos) {
@@ -187,7 +190,21 @@ export function loadApproved(contentDir) {
   }
   const compPath = join(contentDir, 'derived-competitors.json');
   const competitors = existsSync(compPath) ? (loadJSON(compPath).competitors || []) : [];
-  for (const c of competitors) addExt(c.word, c.meaningZh, groupOf(c.pos), 'review-competitor');
+  /*
+    5.1b Final (derived-competitors.json 選填欄位，只影響有填的項目；既有項目維持原判斷)：
+    notFor：只能是 listen-spell (聽音拼字有實際發音可區分拼法不同的競爭字；其他題型一律套用)；
+    matchMode: "close"：中翻英／英翻中／聽音辨義的誘答第二正解判斷只用「意思相近」(extClose：某個義項相同或只差 1 個非否定字)，
+      不用實義字重疊 (實義字重疊會連帶排除大量無關題目的誘答候選、改變已審查題目的亂數序列)。拼字、例句填空本來就用 extClose。
+  */
+  for (const c of competitors) {
+    const nf = c.notFor || null;
+    if (nf && (!Array.isArray(nf) || !nf.length || nf.some(t => !COMPETITOR_NOT_FOR.has(t)))) throw new Error(`derived-competitors.json ${c.word}：notFor 只能是 ${[...COMPETITOR_NOT_FOR].join('、')}`);
+    if (c.matchMode !== undefined && c.matchMode !== 'close') throw new Error(`derived-competitors.json ${c.word}：matchMode 只能是 close`);
+    const opt = {};
+    if (nf) opt.notFor = nf;
+    if (c.matchMode) opt.matchMode = c.matchMode;
+    addExt(c.word, c.meaningZh, groupOf(c.pos), 'review-competitor', opt);
+  }
   // 官方詞表中詞性含動詞的字 (只用於詞性辨識的分詞邊界判斷)
   const officialVerbs = new Set();
   const odir = join(contentDir, 'official');
@@ -209,7 +226,8 @@ export function loadApproved(contentDir) {
     x.knownSig = unionSig(list);
     // 1.3.0：另含已知字義表中這個字及其同義字、易混淆字的字義 (英翻中、中翻英、聽音辨義使用；配對 1.1.0 仍用 knownSig，不改版)
     const extList = list.slice();
-    [x.tnorm, ...x.syn.map(w => w.word), ...x.conf.map(w => w.word)].forEach(w => (ext.get(w) || []).forEach(m => extList.push(m.zh)));
+    x.closeExt = [];   // matchMode close 的已知字義 (只以 extClose 比對)
+    [x.tnorm, ...x.syn.map(w => w.word), ...x.conf.map(w => w.word)].forEach(w => (ext.get(w) || []).forEach(m => (m.matchMode === 'close' ? x.closeExt : extList).push(m.zh)));
     x.knownSigExt = unionSig(extList);
     x.nearWords = new Set(x.syn.map(w => w.word).concat(x.conf.map(w => w.word)));
     x.synWords = new Set(x.syn.map(w => w.word));
@@ -453,7 +471,7 @@ function meaningPool(ix, info, listening) {
     if (!c.clean) { tallyAt(st, 'gloss-not-clean', i); continue; }
     if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
     if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
-    if (sigOverlap(glossSig(c.gloss), info.knownSigExt)) { tallyAt(st, 'gloss-overlaps-target-meanings', i); continue; }
+    if (sigOverlap(glossSig(c.gloss), info.knownSigExt) || info.closeExt.some(zh => extClose(zh, c.gloss))) { tallyAt(st, 'gloss-overlaps-target-meanings', i); continue; }
     if (listening && homophones(c.target, info.target)) { tallyAt(st, 'homophone', i); continue; }
     pool.push(c);
   }
@@ -614,7 +632,7 @@ function genWordChoice(ix, info, rules) {
     if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
     if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
     // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文；1.3.0 另含已知字義表) 與題幹中文重疊 → 可能也是正解
-    if (sigOverlap(tsig, c.knownSigExt)) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
+    if (sigOverlap(tsig, c.knownSigExt) || c.closeExt.some(zh => extClose(zh, info.gloss))) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
     seen.add(c.tnorm);
     pool.push(c);
   }
@@ -667,7 +685,7 @@ function withVariants(fields, variants) {
 }
 
 /* ------------------------------ 3. 英文拼字 ／ 6. 聽音拼字 ------------------------------ */
-function spellClash(ix, info) {
+function spellClash(ix, info, type) {
   const w = info.tnorm, first = w[0], n = w.replace(/[^a-z]/g, '').length;
   const same = x => x && x[0] === first && x.replace(/[^a-z]/g, '').length === n && x !== w;
   // (1) 教材中任何已核准字義：同首字母、同字母數、中文字義重疊
@@ -681,7 +699,7 @@ function spellClash(ix, info) {
     if (sib) return `${sib.target} (同義群)`;
   }
   // (3) 1.3.0 SP-AMB：已知字義表 (教材同義字／反義字／易混淆字、審查指出的教材外競爭字) 同首字母、同字母數、詞性相容且意思相近
-  const ext = extCompetitor(ix, info, w, x => same(x));
+  const ext = extCompetitor(ix, info, w, x => same(x), null, type);
   if (ext) return ext;
   return null;
 }
@@ -710,12 +728,12 @@ function groupFits(ix, word, m, group) {
   return !hit || hit[1] === group;
 }
 /* 已知字義表中，與本字義意思相近、詞性相容、拼法符合 fit 的其他字 (不含本字的拼法變體)；回傳說明或 null */
-function extCompetitor(ix, info, w, fit, keys = null) {
+function extCompetitor(ix, info, w, fit, keys = null, type = null) {
   const variants = new Set([w, ...spellingVariants(w), ...(info.variants || []).map(v => normEn(v.text))]);
   const words = keys || ix.extBySpell.get(letterKey(w)) || [];
   for (const x of words) {
     if (variants.has(x) || !fit(x)) continue;
-    const m = (ix.ext.get(x) || []).find(m => groupFits(ix, x, m, info.group) && extClose(m.zh, info.gloss));
+    const m = (ix.ext.get(x) || []).find(m => !(m.notFor && m.notFor.includes(type)) && groupFits(ix, x, m, info.group) && extClose(m.zh, info.gloss));
     if (m) return `${x} (${m.src === 'review-competitor' ? '審查指出的教材外競爭字' : '教材同義字／反義字／易混淆字'}「${m.zh}」)`;
   }
   return null;
@@ -727,7 +745,7 @@ function genSpelling(ix, info, rules, listening) {
   if (w.replace(/[^A-Za-z]/g, '').length < 3) return { skip: 'too-short' };
   if (/[A-Z]/.test(w)) return { skip: 'capitalized' };
   if (!info.clean) return { skip: 'gloss-not-clean' };
-  const clash = spellClash(ix, info);
+  const clash = spellClash(ix, info, type);
   if (clash) return { skip: 'hint-not-unique', note: clash };
   if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern' };
   const hint = { firstLetter: w[0], letterCount: w.replace(/[^A-Za-z]/g, '').length, partOfSpeech: info.pos };
@@ -763,14 +781,14 @@ function altAnswer(ix, info, surface, tag) {
     if (fits(a)) return a;
   }
   // 1.3.0 CT-ALT：已知字義表 (含審查指出的教材外競爭字) 同首字母、詞性相容、意思相近且變化後字母數相同
-  const ext = extCompetitor(ix, info, info.tnorm, a => a[0] === first && a !== info.tnorm && fits(a), ix.extByFirst.get(first) || []);
+  const ext = extCompetitor(ix, info, info.tnorm, a => a[0] === first && a !== info.tnorm && fits(a), ix.extByFirst.get(first) || [], 'cloze-typing');
   if (ext) return ext;
   return null;
 }
 function genClozeTyping(ix, info, rules) {
   const type = 'cloze-typing';
   if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
-  let last = 'no-example';
+  let last = 'no-example', lastNote = '';
   for (const x of info.examples) {
     const nn = Number(x.exampleId.slice(-2));
     const surface = (x.target || {}).text;
@@ -781,7 +799,7 @@ function genClozeTyping(ix, info, rules) {
     if (!x.zh) { last = 'no-translation'; continue; }
     const tag = ['n', 'v', 'adj', 'adv'].includes(info.group) ? classifyForm(info.tnorm, surface.toLowerCase(), info.group) : null;
     const alt = altAnswer(ix, info, surface, tag);
-    if (alt) { last = 'other-plausible-answer'; continue; }
+    if (alt) { last = 'other-plausible-answer'; lastNote = `${x.exampleId}：${alt}`; continue; }
     const stem = x.en.slice(0, sp[0][0]) + '_____' + x.en.slice(sp[0][1]);
     const hint = { firstLetter: surface[0], letterCount: surface.replace(/[^A-Za-z]/g, '').length };
     const q = base(ix, info, type, rules, withVariants({
@@ -793,7 +811,7 @@ function genClozeTyping(ix, info, rules) {
     }, typedVariants(surface, hint, normEn(surface) === info.tnorm ? info.variants : [])));
     return { q };
   }
-  return { skip: last };
+  return lastNote && last === 'other-plausible-answer' ? { skip: last, note: lastNote } : { skip: last };
 }
 
 /* ------------------------------ 7. 詞性辨識 ------------------------------ */
@@ -952,12 +970,18 @@ export function generate(contentDir) {
   const holdsPath = join(contentDir, 'derived-holds.json');
   const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
   // 5.1b：Howard 決定永久不出的題目 (decision: permanent-exclusion，decidedBy 須為 Howard) 以 howard-excluded 記錄略過原因 (同樣不產生)
+  // 5.1b Final：Howard 同意現階段暫不開放的題目 (decision: phase-hold，保留重新審查資格，不是永久排除) 以 howard-phase-hold 記錄
   const holdReason = qid => {
     const h = holds.get(qid);
     if (h.decision === 'permanent-exclusion') {
       if (!APPROVERS.has(h.decidedBy)) throw new Error(`永久不出 ${qid} 不是 Howard 決定`);
       return 'howard-excluded';
     }
+    if (h.decision === 'phase-hold') {
+      if (!APPROVERS.has(h.decidedBy)) throw new Error(`現階段暫不開放 ${qid} 不是 Howard 決定`);
+      return 'howard-phase-hold';
+    }
+    if (h.decision) throw new Error(`暫緩 ${qid} 的 decision 不明：${h.decision}`);
     return 'review-hold';
   };
   // Howard 逐題核定的可接受答案變體 (content/derived-answer-variants.json)

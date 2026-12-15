@@ -133,3 +133,17 @@ ChatGPT D1 Pilot 最終審查 (1,260 題；pass 1,184、rule-fix 74、hold 2) �
 - **聽力題授權閘門**：`tools/authorize_rules.py` 授權聽音辨義／聽音拼字前，每題播放文字都必須在 `content/derived-tts-evidence.json` 有 Howard 確認的 iOS／Android／桌機實機驗收紀錄 (mock 永遠不算)。流程見 [TTS-ACCEPTANCE.md](TTS-ACCEPTANCE.md)。
 - **審查包匯出器 5.1b-1**：例句的有效修訂號＝上層字義修訂號 (與 dependsOn 同一定義)，例句本身的修訂號另列 `ownRevision`；新增風險旗標 `phrase-cue`、`near-synonym-hint`、`tts-required`。`tools/derived_pack_diff.py` 產生新舊審查包逐題對照 (unchanged／version-only／content-changed／new／removed)。
 
+
+### Phase 5.1b Final：D1 完整複審後的處置及分階段開放 (規則版本不變)
+
+ChatGPT 新版 1,218 題 D1 完整獨立複審：1,176 pass、7 rule-fix、35 hold。Howard 2026-12-15 17:39 (台北) 決定：
+
+- **3 題嚴重缺陷 (答案不唯一)** 以共同競爭字資料處理 (`content/derived-competitors.json` 5.1b-2，不以題目 ID 指定)：
+  - `cool` (vi.「冷靜下來；平靜下來」)：calm 拼字 (c／4 個字母) 及例句填空 (calmed／cooled) 不出 (略過原因 `hint-not-unique`、`other-plausible-answer`)；`notFor: ["listen-spell"]`：聽音拼字有實際發音可區分，calm 聽音拼字維持 (仍在實機語音驗收前不授權)。
+  - `strategy` (n.「方法；處理方式」)：approach「方法；處理方式」的中翻英換掉 strategy 誘答 (新雜湊，須重新審查，不在本次核准清單)。
+  - 兩筆都加 `matchMode: "close"`：中翻英／英翻中／聽音辨義的誘答第二正解只在中文義項相同或幾乎相同 (`extClose`) 時排除，不用實義字重疊。實義字重疊會連帶排除大量無關題目的誘答候選並改變亂數序列 (測過：全庫 212 題改變，其中 6 題是待核准的 990 題)；`close` 只改變 6 題 (D1 只有 approach 1 題)。既有 14 筆維持原判斷。
+  - `notFor` 只能是 `listen-spell`、`matchMode` 只能是 `close`，其他值建置工具拒絕。
+- **其餘 4 題 rule-fix 及 35 題 hold**：`content/derived-holds.json` 附加 39 筆 `decision: "phase-hold"` (`decidedBy: "Howard Chang"`、`decidedAt`、`reReviewEligible: true`、`reviewNo`、`reviewedSha256`)，略過原因 `howard-phase-hold`，審查包列為 held。是「現階段暫不開放」，不是永久排除，保留固定 ID、審查紀錄及重新審查資格。4 題 rule-fix 的安全修正須改規則版本 (會改變已通過題目的雜湊)，未來規則另列於暫緩原因 (MC-HYPERNYM、WC-FUNCTION、MC-PHRASE、PO-PHRASE-NOTE)。`decidedBy` 不是 Howard 或 decision 不明時建置工具拒絕。
+- **規則版本不變** (MC／LI 1.3.0、WC／SP／CT／LS／PO 1.2.0、配對 1.1.0)；候選題 54,572 → 54,531 (只減少)；D1 1,218 → 1,177 (1,176 題雜湊不變，舊判定仍有效)。
+- **分階段開放**：第一階段只開放 990 題非聽力 pass (英翻中 190、中翻英 224、英文拼字 174、例句填空 183、詞性辨識 208、配對 11；不含原 4 題已授權配對)，須 Howard 逐題核准後以 `derived_review_pack.py approve` ＋ `authorize_rules.py --questions … --review-record …` 授權 (不使用整級授權)。新題型只在自選測驗。第二階段 182 題聽力 (聽音辨義 28、聽音拼字 154) 須三平台實機語音驗收及 Howard 確認後另行授權。
+- `tests/phase5/test_phase51b_final.py`：失敗測試先紅後綠；990 題內容雜湊不變。`tests/e2e/phase5-1b-staged.mjs`：暫存副本模擬授權 990 題後，學生端 10,994 → 11,984、只在自選題型、聽力 0 題、升級保留學習紀錄。
