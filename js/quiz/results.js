@@ -12,6 +12,7 @@ import { breakdown, KEY } from './scoring.js';
 import { stemHTML, optionsHTML, explainHTML } from './render.js';
 import { LETTERS, senseInfo, typeLabel, sourceBadge, fmtDuration, POS_GROUP_ZH } from './qview.js';
 import { lexiconLookups } from './validate.js';
+import { availabilityOf, BLOCKED_NOTE } from './availability.js';
 
 let LOOKUPS = null;
 const VIEW_FILTERS = [['all', '全部'], ['wrong', '答錯'], ['unanswered', '未作答'], ['correct', '答對'], ['flagged', '曾標記']];
@@ -40,6 +41,10 @@ export function createResultView(root, attempt, hooks) {
   let filter = !paper && attempt.graded.some(g => !g.correct) ? 'wrong' : 'all';
   const ctx = { data, lookups: LOOKUPS, speechOK: false, playLimit: 0 };
   const ansOf = i => ({ ...(attempt.answers[i] || {}), result: attempt.graded[i], checked: true });
+  // Phase 5.1a：已停止使用 (撤銷授權) 的題目照常顯示紀錄，但標示出來且不列入重做／錯題重測
+  let blocked = new Set();
+  let destroyed = false;
+  const retestIdx = () => wrongQuestionIdx(attempt).filter(i => !blocked.has(i));
 
   function tableHTML(title, map, labelFn) {
     if (!map.size) return '';
@@ -86,9 +91,10 @@ export function createResultView(root, attempt, hooks) {
     const open = !paper && !g.correct;
     return `<details class="card qz-item ${g.correct ? 'ok' : 'bad'}" data-i="${i}" ${open || paper ? 'open' : ''}>
       <summary><span class="qz-item-no">${i + 1}</span><span class="badge">${esc(typeLabel(q.type))}</span><span class="qz-item-word" lang="en">${esc(summaryWord(q))}</span>
-        <span class="qz-item-status ${g.correct ? 'ok' : 'bad'}">${icon(g.correct ? 'check' : 'x', 'icon-sm')}${esc(status)}</span>${a.flagged ? `<span class="badge">${icon('flag', 'icon-sm')}曾標記</span>` : ''}<span class="qz-item-time">${fmtDuration(a.elapsedMs)}</span></summary>
+        <span class="qz-item-status ${g.correct ? 'ok' : 'bad'}">${icon(g.correct ? 'check' : 'x', 'icon-sm')}${esc(status)}</span>${blocked.has(i) ? '<span class="badge qz-blocked">已停止使用</span>' : ''}${a.flagged ? `<span class="badge">${icon('flag', 'icon-sm')}曾標記</span>` : ''}<span class="qz-item-time">${fmtDuration(a.elapsedMs)}</span></summary>
       <div class="qz-item-body">
         <div class="qz-card-head">${sourceBadge(q)}</div>
+        ${blocked.has(i) ? `<p class="fc-hint qz-blocked-note">${icon('info', 'icon-sm')}${esc(BLOCKED_NOTE)}。</p>` : ''}
         <p class="qz-prompt sm">${esc((TYPE_BY_KEY[q.type] || {}).prompt || '')}</p>
         <div class="qz-stem">${stemHTML(q, ansOf(i), 'review', ctx)}</div>
         ${optionsHTML(q, ansOf(i), 'review', ctx)}
@@ -143,8 +149,9 @@ export function createResultView(root, attempt, hooks) {
       <div class="qz-res-actions">
         ${paper ? `<button type="button" class="btn" data-res="back-result">${icon('arrow-left')}返回結果</button><button type="button" class="btn" data-res="print">${icon('download')}列印／存成 PDF</button>` : `
         <button type="button" class="btn primary" data-res="again">${icon('refresh')}重新測驗(同範圍新題目)</button>
-        <button type="button" class="btn" data-res="retest-wrong" ${wrongQuestionIdx(attempt).length ? '' : 'disabled'}>${icon('undo')}錯題重測(${wrongQuestionIdx(attempt).length})</button>
-        <button type="button" class="btn" data-res="retake">${icon('layers')}重做同份測驗</button>
+        <button type="button" class="btn" data-res="retest-wrong" ${retestIdx().length ? '' : 'disabled'}>${icon('undo')}錯題重測(${retestIdx().length})</button>
+        <button type="button" class="btn" data-res="retake" ${blocked.size && blocked.size >= attempt.questions.length ? 'disabled' : ''}>${icon('layers')}重做同份測驗</button>
+        ${blocked.size ? `<p class="fc-hint qz-blocked-sum">${icon('info', 'icon-sm')}這次測驗有 ${fmtNum(blocked.size)} 題已停止使用 (撤銷授權)：紀錄保留，但重做及錯題重測不會再出這些題目。</p>` : ''}
         <button type="button" class="btn" data-res="paper">${icon('list')}完整試卷</button>
         <button type="button" class="btn" data-res="list" ${wrongSensesOf(attempt).length ? '' : 'disabled'}>${icon('star')}建立複習清單</button>
         <a class="btn ghost" href="#/my?tab=errors">${icon('book')}錯題本</a>
@@ -208,6 +215,11 @@ export function createResultView(root, attempt, hooks) {
   }
   root.addEventListener('click', onClick);
   render();
-  return { destroy() { root.removeEventListener('click', onClick); } };
+  availabilityOf(attempt.questions).then(r => {
+    if (destroyed || !r.blocked) return;
+    blocked = new Set(r.ok.map((v, i) => (v ? -1 : i)).filter(i => i >= 0));
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  }).catch(e => console.warn('[quiz] availability', e));
+  return { destroy() { destroyed = true; root.removeEventListener('click', onClick); } };
 }
 export { LEVELS };

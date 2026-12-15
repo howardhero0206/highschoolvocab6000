@@ -12,7 +12,7 @@
      G0-3 新使用者預設題型可直接開始；既有學生設定不被覆寫
      G0-4 新授權題型只在自選題型出現；混合測驗、錯題重測、學習計畫的題型不變；學生明確指定題型時視同自選
      G0-2 執行期拼字題依題目 answerVariants 判定 (centre 接受、colour 不接受並說明)、lemma／group 詞形判定
-     撤銷授權 (伺服器換回 cur) 後：舊測驗紀錄、作答結果、錯題本、學習分析仍正常顯示
+     撤銷授權 (伺服器換回 cur) 後：舊測驗紀錄、作答結果、錯題本、學習分析仍正常顯示；撤銷的題目標示「已停止使用」，重做同份測驗及錯題重測不再出這些題目
      回復 v0.15.6 (rollback) 再升級：IndexedDB 與 localStorage 學習紀錄逐筆保留，頁面無錯誤
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -264,6 +264,15 @@ const typesInPage = p => ev(p, async M => {
       return answerAll(p, { wrongFirst: true });
     })();
     ok('[auth] 拼字測驗 (第 1 題答錯) 完成', spWrong.att && spWrong.att.correct === spWrong.att.n - 1, JSON.stringify(spWrong.att));
+    // 再留一份拼字＋克漏字混合的測驗 (撤銷授權後只有克漏字可重做)
+    const mixAtt = await (async () => {
+      await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['spelling', 'cloze-choice'], size: 10, years: [1], style: 'practice', timing: 'none' }), M);
+      await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
+      await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
+      return answerAll(p, { wrongFirst: true });
+    })();
+    const mixTypes = mixAtt.att ? mixAtt.att.types.slice().sort() : [];
+    ok('[auth] 拼字＋克漏字混合測驗完成', mixTypes.join(',') === 'cloze-choice,spelling', JSON.stringify(mixAtt.att));
     ok('[auth] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
 
     /* ---------------- 撤銷授權：換回 cur ---------------- */
@@ -282,6 +291,42 @@ const typesInPage = p => ev(p, async M => {
       const good = !p.errs.length && txt.length > 40 && !/undefined|NaN/.test(txt);
       ok(`[撤銷授權] ${label}頁面正常顯示`, good && (label !== '作答結果' || txt.includes(spWrong.seen[0].ca)), p.errs.slice(0, 1).join('') || txt.slice(0, 60).replace(/\s+/g, ' '));
     }
+
+    /* ---------------- 撤銷授權後：紀錄保留，但不能重新作答 ---------------- */
+    const peek = () => ev(p, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); return d ? { n: d.questions.length, types: [...new Set(d.questions.map(q => q.type))], ids: d.questions.map(q => q.questionId) } : null; }, M);
+    const openResult = async id => { p.errs.length = 0; await p.goto(BASE + '#/'); await p.goto(BASE + `#/quiz?result=${encodeURIComponent(id)}`); await p.waitForSelector('[data-res="retake"]', { timeout: 20000 }); await p.waitForTimeout(1500); };
+    await openResult(spWrong.att.id);
+    const spRes = await p.evaluate(() => ({ badges: document.querySelectorAll('.qz-blocked').length, retake: document.querySelector('[data-res="retake"]').disabled, rw: document.querySelector('[data-res="retest-wrong"]').disabled, rwText: document.querySelector('[data-res="retest-wrong"]').textContent.trim(), sum: (document.querySelector('.qz-blocked-sum') || {}).textContent || '' }));
+    ok('[撤銷授權] 結果頁標示已停止使用的題目，重做及錯題重測停用', spRes.retake && spRes.rw && /錯題重測\(0\)/.test(spRes.rwText) && spRes.badges >= 1 && new RegExp(`有 ${spWrong.att.n} 題已停止使用`).test(spRes.sum), JSON.stringify(spRes));
+    await ev(p, async ({ M, id }) => { const S = await import(M + 'quiz/qstore.js'); await S.clearDraft(); }, { M, id: spWrong.att.id });
+    p.errs.length = 0;
+    await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz?tab=history'); await p.waitForTimeout(1500);
+    const hr = p.locator(`[data-qa="h-retake"][data-id="${spWrong.att.id}"]`);
+    let toastTxt = '';
+    if (await hr.count()) { await hr.first().click(); await p.waitForTimeout(2500); toastTxt = await p.locator('.toast-stack').innerText().catch(() => ''); }
+    ok('[撤銷授權] 測驗紀錄「重做同份測驗」不開始作答並說明原因', (await hr.count()) > 0 && !(await peek()) && /停止使用/.test(toastTxt) && !(await p.locator('.qz-card').count()), toastTxt.replace(/\s+/g, ' ').slice(0, 120));
+    const rwDirect = await ev(p, async ({ M, id }) => {
+      const S = await import(M + 'quiz/qstore.js'); const a = S.getAttempt(id);
+      const { availabilityOf } = await import(M + 'quiz/availability.js');
+      const r = await availabilityOf(a.questions); return { blocked: r.blocked, n: a.questions.length };
+    }, { M, id: spWrong.att.id });
+    ok('[撤銷授權] 拼字測驗的題目全部判為停止使用', rwDirect.blocked === rwDirect.n, JSON.stringify(rwDirect));
+    await openResult(mixAtt.att.id);
+    const mixInfo = await ev(p, async ({ M, id }) => { const a = (await import(M + 'quiz/qstore.js')).getAttempt(id); return { cc: a.questions.filter(q => q.type === 'cloze-choice').map(q => q.questionId), sp: a.questions.filter(q => q.type === 'spelling').length }; }, { M, id: mixAtt.att.id });
+    const mixBadges = await p.locator('.qz-blocked').count();
+    await p.click('[data-res="retake"]');
+    const dlg = p.locator('.modal');
+    await dlg.waitFor({ timeout: 10000 }).catch(() => {});
+    const dlgTxt = (await dlg.count()) ? await dlg.innerText() : '';
+    if (await dlg.count()) await p.click('.modal [data-i="1"]');
+    await p.waitForSelector('.qz-card', { timeout: 20000 }).catch(() => {});
+    const partial = await peek();
+    ok('[撤銷授權] 混合測驗重做：先說明停止使用的題數，只用仍可出題的克漏字題', /部分題目已停止使用/.test(dlgTxt) && new RegExp(`有 ${mixInfo.sp} 題已停止使用`).test(dlgTxt) && partial && partial.types.join() === 'cloze-choice' && partial.n === mixInfo.cc.length && partial.ids.every(x => mixInfo.cc.includes(x)), JSON.stringify({ dlg: dlgTxt.replace(/\s+/g, ' ').slice(0, 100), partial, mixInfo, mixBadges }));
+    // 離開作答畫面 (作答中的進度會先寫入) 後再清除這份未完成的測驗，避免影響之後的回復測試
+    await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+    await ev(p, async M => { await (await import(M + 'quiz/qstore.js')).clearDraft(); }, M);
+    await p.reload(); await p.waitForTimeout(1500);
+    ok('[撤銷授權] 重做檢查無頁面錯誤，未完成的測驗已清除', !p.errs.length && !(await peek()), p.errs.slice(0, 2).join(' | '));
 
     /* ---------------- 回復 v0.15.6，再升級回 v0.16.0 ---------------- */
     const beforeRollback = await rawDump(p);

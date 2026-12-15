@@ -22,6 +22,7 @@ import {
 import { getQz, setQz, onQz, RATES, PLAY_LIMITS, CARD_FONTS } from '../quiz/qsettings.js';
 import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
+import { availabilityOf } from '../quiz/availability.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -564,16 +565,38 @@ export function createQuizView(root) {
   }
 
   /* ------------------------------ 重做與重新出題 ------------------------------ */
-  function retake(a) { begin(cloneQuestions(a.questions), a.config, { seed: a.seed, label: `重做：${a.label || ''}`, retakeOf: a.attemptId }); }
+  /* Phase 5.1a：撤銷授權的 Derived 題目保留紀錄，但不能重新作答 (只用目前仍可出題的題目) */
+  async function playable(a, idxs, what) {
+    let res;
+    try { res = await availabilityOf(idxs.map(i => a.questions[i])); }
+    catch (e) { console.error(e); toast('題庫載入失敗，請確認網路連線後再試一次。'); return null; }
+    if (destroyed) return null;
+    const keep = idxs.filter((_, k) => res.ok[k]);
+    const blocked = idxs.length - keep.length;
+    if (!blocked) return keep;
+    if (!keep.length) { toast(`${what}的題目都已停止使用 (撤銷授權)。作答紀錄會保留，但不能重新作答。`, { duration: 6500 }); return null; }
+    const go = await modal({
+      title: '部分題目已停止使用',
+      html: `<p>${what}有 ${fmtNum(blocked)} 題已停止使用 (撤銷授權)。作答紀錄會保留，但這些題目不能重新作答。</p><p>要只用其餘 ${fmtNum(keep.length)} 題開始嗎？</p>`,
+      actions: [{ label: '取消', value: null }, { label: `開始 ${fmtNum(keep.length)} 題`, kind: 'primary', value: 'ok' }],
+    });
+    return go === 'ok' && !destroyed ? keep : null;
+  }
+  async function retake(a) {
+    const keep = await playable(a, a.questions.map((q, i) => i), '這份測驗');
+    if (!keep) return;
+    const qs = keep.length === a.questions.length ? a.questions : keep.map(i => a.questions[i]);
+    begin(cloneQuestions(qs), a.config, { seed: a.seed, label: `重做：${a.label || ''}`, retakeOf: a.attemptId });
+  }
   function again(a) {
     cfg = sanitizeConfig(a.config); setQz('lastConfig', cfg);
     if (cfg.mode === 'retest') startFrom(cfg, retestPlan(cfg));
     else if (cfg.mode === 'weakness') startFrom(cfg, weaknessPlan(null));
     else startFrom(cfg, { label: a.label });
   }
-  function retestWrong(a) {
-    const idx = wrongQuestionIdx(a);
-    if (!idx.length) return;
+  async function retestWrong(a) {
+    const idx = await playable(a, wrongQuestionIdx(a), '這次測驗的錯題');
+    if (!idx || !idx.length) return;
     const qs = reshuffle(idx.map(i => a.questions[i]), Date.now());
     const c = sanitizeConfig({ ...a.config, mode: 'retest', size: 'custom', customSize: Math.min(CUSTOM_SIZE_MAX, qs.length) });
     begin(qs, c, { seed: String(Date.now()), label: `錯題重測：${fmtTime(a.submittedAt)} 的測驗`, retakeOf: a.attemptId });
