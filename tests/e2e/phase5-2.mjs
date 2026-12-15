@@ -2,7 +2,7 @@
 /* ==========================================================================
    Phase 5.2 UI/UX & Learning Experience 端對端測試 (正式 data/，新使用者＋實際操作產生的紀錄)
    用法：node tests/e2e/phase5-2.mjs [--out e2e-phase5-2.json] [--axe <axe.min.js 路徑>] [--shots <截圖資料夾>] [--old-ref d5821f3]
-   - --old-ref：回復測試用的上一個正式版本 (預設 v0.16.1／d5821f3，以 git archive 取到暫存資料夾；CI 需 fetch-depth 0)
+   - --old-ref：回復測試用的上一個正式版本 (預設 v0.16.2／95205ad，以 git archive 取到暫存資料夾；CI 需 fetch-depth 0)
    - axe-core 不是網站相依套件：CI 以 npm install --no-save 安裝；本機可用 --axe 指定。找不到時 axe 項目記為失敗 (不略過)。
    - 驗收矩陣對應：H01／H02／H05 (首頁、導覽)、L05 (字庫語音)、Q01／Q03 (測驗可用性、摘要)、O02 (設定分組)、
      V01 (5 種寬度×4 字級無水平溢位、唯一 h1)、V03 (觸控目標)、V04 (axe critical／serious 0，含作答、回饋、結果、錯題本)、V06 (深淺色)。
@@ -19,7 +19,7 @@ const { chromium, devices } = require('playwright');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 8752, PORT2 = 8753;
-const OLD_REF = args['old-ref'] || 'd5821f3';
+const OLD_REF = args['old-ref'] || '95205ad';
 const BASE = `http://localhost:${PORT}/highschoolvocab6000/`;
 const SHOTS = args.shots ? resolve(args.shots) : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -348,7 +348,7 @@ try {
     ok('[觸控] 主內容區互動元素皆 ≥ 24px (句中連結例外)', !targets.length, targets.slice(0, 8).join(' | '));
   }
 
-  /* ---------- 8. 資料相容與回復 (D02／D05)：5.2 → v0.16.1 → 5.2，同一 origin、同一瀏覽器儲存 ---------- */
+  /* ---------- 8. 資料相容與回復 (D02／D05)：5.2 → 上一個正式版本 (v0.16.2) → 5.2，同一 origin、同一瀏覽器儲存 ---------- */
   {
     const OLD = '/tmp/v6k-p52-old';
     rmSync(OLD, { recursive: true, force: true }); mkdirSync(OLD, { recursive: true });
@@ -386,14 +386,14 @@ try {
       const isOld = await p.evaluate(() => !document.querySelector('[data-home-today]')); // 舊版首頁沒有 Phase 5.2 今日任務區 (確認確實換成舊版程式)
       ok(`[回復] 回到 ${OLD_REF} (v${s161.v})：熟悉度、收藏、顯示設定全部保留且無錯誤`, isOld && s161.learned === s52.learned && s161.fav === s52.fav && s161.font === 'lg' && s52.learned.split(',').length === 3 && !p.errs.length, `${s161.v}／${s161.learned}／${p.errs.slice(0, 1)}`);
       const oldImp = await p.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); const x = await B.parseBackup(bk); return { ok: x.ok, err: x.error || null, rebk: (await B.buildBackup()).formatVersion }; }, made.bk);
-      ok('[回復] 舊版可讀取 5.2 匯出的備份 (不認得的設定欄位忽略)', oldImp.ok, JSON.stringify(oldImp));
+      ok('[回復] 上一版可讀取 5.2 匯出的備份 (不認得的設定欄位忽略)', oldImp.ok, JSON.stringify(oldImp));
       const oldBk = await p.evaluate(async () => (await import('/highschoolvocab6000/js/backup.js')).buildBackup());
       await serve2(null);
       await boot2();
       const sBack = await snap();
       const newImp = await p.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); const x = await B.parseBackup(bk); return { ok: x.ok, err: x.error || null }; }, oldBk);
       const home = await p.evaluate(() => ({ today: !!document.querySelector('[data-home-today]'), learned: document.querySelector('[data-kpi="learned"] .home-kpi-value').innerText.trim() }));
-      ok('[再升級] 回到 5.2：紀錄一致、首頁 2×2 已學字義＝3、可讀取 v0.16.1 備份、無錯誤', sBack.learned === s52.learned && sBack.fav === s52.fav && home.today && home.learned === '3' && newImp.ok && !p.errs.length, JSON.stringify({ home, newImp, errs: p.errs.slice(0, 1) }));
+      ok('[再升級] 回到 5.2：紀錄一致、首頁 2×2 已學字義＝3、可讀取上一版備份、無錯誤', sBack.learned === s52.learned && sBack.fav === s52.fav && home.today && home.learned === '3' && newImp.ok && !p.errs.length, JSON.stringify({ home, newImp, errs: p.errs.slice(0, 1) }));
     } finally {
       await ctx.close();
       if (srv2) srv2.kill();
