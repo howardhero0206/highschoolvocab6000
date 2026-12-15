@@ -27,6 +27,8 @@ APPROVAL = L.load_json(HERE / 'fixtures' / 'd1_rereview_final_approval_candidate
 HOLDS = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
 COMPETITORS = L.load_json(ROOT / 'content' / 'derived-competitors.json')['competitors']
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
+STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
+HOWARD_AUTH = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')
 
 WC_APPROACH = 'Q-CEEC108-L2-0043-S001-WCD01'
 SP_CALM = 'Q-CEEC108-L2-0123-S004-SPD01'
@@ -198,18 +200,79 @@ class PhaseHoldTests(unittest.TestCase):
 
 
 class PassedContentPreservedTests(unittest.TestCase):
-    """990 題非聽力 pass 候選題：內容雜湊不變；仍未授權 (待 Howard 逐題核准)。"""
+    """990 題非聽力 pass 候選題：內容雜湊不變；第一階段 (v0.16.1) 由 Howard 逐題授權，範圍恰好是核准清單。"""
 
     def test_990_hashes_unchanged(self):
         changed = [x['questionId'] for x in APPROVAL if x['questionId'] not in QS or L.question_hash(QS[x['questionId']]) != x['sha256']]
         self.assertEqual(changed, [])
 
-    def test_no_new_authorization(self):
+    def test_stage1_authorization_exactly_howard_list(self):
+        """授權＝原 4 題配對＋Howard 核准清單 990 題 (questionId 與 sha256 完全一致)；逐題授權、沒有整級授權；
+        聽力、phase-hold、永久排除、approach 新版都沒有授權。"""
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
         auth = rules.get('authorized', [])
-        self.assertEqual(sorted(q['questionId'] for a in auth for q in a.get('questions', [])), MATCH4)
-        self.assertEqual({a['ruleId'] for a in auth}, {'R-matching'})
+        got = {q['questionId']: q['sha256'] for a in auth for q in a.get('questions', [])}
+        self.assertEqual(sorted(got), sorted(MATCH4 + STAGE1))
+        self.assertEqual({x['questionId']: x['sha256'] for x in HOWARD_AUTH['questions']}, {i: got[i] for i in STAGE1})
+        self.assertEqual({x['questionId'] for x in APPROVAL}, set(STAGE1))
         self.assertFalse([a for a in auth if a.get('levelGrant')])
+        self.assertFalse([i for i in got if L.question_hash(QS[i]) != got[i]])
+        rec = L.load_json(ROOT / HOWARD_AUTH['reviewRecord'])
+        new = [a for a in auth if a['ruleId'] != 'R-matching' or any(q['questionId'] not in MATCH4 for q in a['questions'])]
+        self.assertTrue(new)
+        for a in new:
+            self.assertEqual(a['authorizedBy'], 'Howard Chang')
+            self.assertEqual(a['reviewRecord'], {'batch': 'D1', 'recordSha256': rec['recordSha256']})
+        self.assertFalse([i for i in got if QS[i]['questionType'] in ('listening', 'listen-spell')])
+        self.assertFalse(set(got) & (set(PHASE_HOLD) | set(CASUAL) | set(AFFECT_LS) | {WC_APPROACH, SP_CALM, CT_CALM}))
+        self.assertEqual(HOWARD_AUTH['approvedBy'], 'Howard Chang')
+        self.assertEqual(HOWARD_AUTH['approvalListSha256'], 'f4a8639c5afbba72acf22b7a435d2996f9e543dd4f77245a279505a991610867')
+        # 正式審查紀錄：990 題都有 Howard 核准決定；其他題目沒有
+        dec = {i['questionId'] for i in rec['items'] if (i.get('howardDecision') or {}).get('decision') == 'approved'}
+        self.assertEqual(dec, set(STAGE1))
+
+    def test_approach_separate_rereview_not_authorized(self):
+        """approach 新版另案複審 pass：只保存紀錄，不授權、不改變第一階段範圍。"""
+        v = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'approach-separate' / 'VERIFICATION.json')
+        self.assertEqual(v['question']['questionId'], WC_APPROACH)
+        self.assertEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
+        self.assertEqual(v['status'], 'reviewed-pass-not-authorized')
+        self.assertNotIn(WC_APPROACH, STAGE1)
+        pinned = {q['questionId'] for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+        self.assertNotIn(WC_APPROACH, pinned)
+        self.assertEqual(pinned, set(MATCH4 + STAGE1))
+
+
+class BaselineHowardAuthorizationTests(unittest.TestCase):
+    """基準保存檢查：只有 Howard 逐題授權紀錄所列題目可以新增；紀錄被竄改時偵測得到。"""
+
+    def test_records_valid(self):
+        import phase5_baseline_check as B
+        allowed, info, problems = B.howard_authorizations()
+        self.assertEqual(problems, [])
+        self.assertEqual(sorted(allowed), STAGE1)
+
+    def test_tampered_records_detected(self):
+        import phase5_baseline_check as B
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-51bauth-'))
+        try:
+            d = tmp / 'content' / 'review' / 'phase5-1b'
+            d.mkdir(parents=True)
+            shutil.copy(ROOT / HOWARD_AUTH['reviewRecord'], d / 'D1_FINAL_review_record.json')
+            def write(obj):
+                (d / 'HOWARD_STAGE1_AUTHORIZATION.json').write_text(json.dumps(obj, ensure_ascii=False), encoding='utf-8')
+                return B.howard_authorizations(tmp)[2]
+            self.assertEqual(write(HOWARD_AUTH), [])
+            x = json.loads(json.dumps(HOWARD_AUTH)); x['questions'][0]['sha256'] = '0' * 64        # 改雜湊 → 清單雜湊不符
+            self.assertTrue(any('approvalListSha256' in p for p in write(x)))
+            x = json.loads(json.dumps(HOWARD_AUTH)); x['questions'].append({'questionId': WC_APPROACH, 'sha256': L.question_hash(QS[WC_APPROACH])})
+            self.assertTrue(write(x))                                                                    # 擴大範圍 → 清單雜湊／題數不符
+            x = json.loads(json.dumps(HOWARD_AUTH)); x['approvedBy'] = 'ChatGPT'
+            self.assertTrue(any('approvedBy' in p for p in write(x)))
+            x = json.loads(json.dumps(HOWARD_AUTH)); x['reviewRecord'] = 'content/review/phase5-1b/missing.json'
+            self.assertTrue(any('reviewRecord' in p for p in write(x)))
+        finally:
+            shutil.rmtree(tmp)
 
 
 if __name__ == '__main__':

@@ -146,4 +146,20 @@ ChatGPT 新版 1,218 題 D1 完整獨立複審：1,176 pass、7 rule-fix、35 ho
 - **其餘 4 題 rule-fix 及 35 題 hold**：`content/derived-holds.json` 附加 39 筆 `decision: "phase-hold"` (`decidedBy: "Howard Chang"`、`decidedAt`、`reReviewEligible: true`、`reviewNo`、`reviewedSha256`)，略過原因 `howard-phase-hold`，審查包列為 held。是「現階段暫不開放」，不是永久排除，保留固定 ID、審查紀錄及重新審查資格。4 題 rule-fix 的安全修正須改規則版本 (會改變已通過題目的雜湊)，未來規則另列於暫緩原因 (MC-HYPERNYM、WC-FUNCTION、MC-PHRASE、PO-PHRASE-NOTE)。`decidedBy` 不是 Howard 或 decision 不明時建置工具拒絕。
 - **規則版本不變** (MC／LI 1.3.0、WC／SP／CT／LS／PO 1.2.0、配對 1.1.0)；候選題 54,572 → 54,531 (只減少)；D1 1,218 → 1,177 (1,176 題雜湊不變，舊判定仍有效)。
 - **分階段開放**：第一階段只開放 990 題非聽力 pass (英翻中 190、中翻英 224、英文拼字 174、例句填空 183、詞性辨識 208、配對 11；不含原 4 題已授權配對)，須 Howard 逐題核准後以 `derived_review_pack.py approve` ＋ `authorize_rules.py --questions … --review-record …` 授權 (不使用整級授權)。新題型只在自選測驗。第二階段 182 題聽力 (聽音辨義 28、聽音拼字 154) 須三平台實機語音驗收及 Howard 確認後另行授權。
-- `tests/phase5/test_phase51b_final.py`：失敗測試先紅後綠；990 題內容雜湊不變。`tests/e2e/phase5-1b-staged.mjs`：暫存副本模擬授權 990 題後，學生端 10,994 → 11,984、只在自選題型、聽力 0 題、升級保留學習紀錄。
+- `tests/phase5/test_phase51b_final.py`：失敗測試先紅後綠；990 題內容雜湊不變。
+
+### Phase 5.1b 第一階段正式開放 (v0.16.1，Howard 2026-12-15 19:40 逐題授權 990 題)
+
+- Howard 正式核准 `D1_FINAL_APPROVAL_LIST_990.json` (唯一有效清單 SHA-256 `f4a8639c…`，依 questionId 排序、每行「questionId<TAB>sha256」)。
+  紀錄在 `content/review/phase5-1b/`：`HOWARD_STAGE1_AUTHORIZATION.json` (Howard 授權、實際時間、990 題 ID 與雜湊)、`D1_FINAL_review_record.json`
+  (正式審查紀錄，990 題 `howardDecision: approved`)、ChatGPT 原始回填 CSV、核准清單及非 pass 清單。
+- 授權方式：`derived_review_pack.py approve --by "Howard Chang" --questions …` → `authorize_rules.py --by "Howard Chang" --questions … --review-record content/review/phase5-1b/D1_FINAL_review_record.json`；
+  35 筆逐題授權 (依級別、規則分組，每筆附審查紀錄雜湊)，沒有整級授權。原 4 題配對授權逐筆不變。`content/derived-pinned.json` 994 題。
+- 學生端 10,994 → 11,984 (Authored 10,990＋Derived 994)；聽力 0 題授權；新題型只在自選題型 (混合、弱點、錯題重測、學習計畫不變，配對沿用清單仍是原 4 題)。
+  分析頁「表現較弱的題型」若是新題型，該捷徑以自選題型 (mode custom) 出題，沿用 5.1a 設計 (G0-2：學生明確指定題型時視同自選)。
+- 基準保存檢查 (`tools/phase5_baseline_check.py`) 只接受 `content/review/phase5*/HOWARD_*_AUTHORIZATION.json` 所列的新增授權
+  (清單雜湊重算一致、approvedBy Howard Chang、逐題、附審查紀錄)；既有授權、pinned、排除規則逐筆不變，數字以「基準＋Howard 授權題數」核對。
+- approach 新版 (`Q-CEEC108-L2-0043-S001-WCD01`，SHA-256 `000a8ebb…`) 另案複審 pass：紀錄在 `content/review/phase5-1b/approach-separate/`，不授權、不在第一階段範圍。
+- 授權／審查機制的回歸測試在暫存副本還原為 v0.16.0 授權狀態 (原 4 題配對) 後執行 (`pre_stage1_authorization`；`tests/e2e/phase5-1a.mjs` 的 cur 網站同理)；
+  正式授權資料由 `tests/phase5/test_phase51b_final.py`、基準保存檢查及 `tests/e2e/phase5-1b-staged.mjs` (v0.16.0 → v0.16.1 升級、六種新題型作答、回復 v0.16.0 再升級) 檢查。
+- 撤銷 (須 Howard 決定)：個別題目 `authorize_rules.py --by "Howard Chang" --exclude <questionId> … --reason …`，同級別同規則整組 `--revoke --levels N --rules R-…`；之後重建 data 與 sw.js。學生已作答紀錄保留並標示「已停止使用」，重做及錯題重測不再出這些題目 (5.1a 補修機制)。版本回復則重新部署 v0.16.0 (main 03e7fa6) 的網站檔案，見部署報告回復方案。

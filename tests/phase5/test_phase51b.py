@@ -25,6 +25,7 @@ RULES = L.load_json(ROOT / 'content' / 'quiz-rules.json')
 VERS = {r['ruleId']: r['version'] for r in RULES['rules']}
 CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
+STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 
 
 def run(*cmd):
@@ -51,8 +52,8 @@ class RuleVersionTests(unittest.TestCase):
         for r in ('R-word-choice', 'R-spelling', 'R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
             self.assertEqual(VERS[r], '1.2.0', r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
-        self.assertEqual(sorted(auth), MATCH4)
-        for qid in MATCH4:
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題
+        for qid in MATCH4 + STAGE1:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
         self.assertEqual(len(QS), 54531)   # 5.1b Final：54,572 → 54,531 (tests/phase5/test_phase51b_final.py)
 

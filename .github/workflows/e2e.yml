@@ -77,7 +77,7 @@ jobs:
           python3 tools/build_data.py --content /tmp/v6k-mock-large --out /tmp/v6k-mock-large/data --quiet
       - name: Phase 5.1a E2E (預設題型、題型策略、答案變體、撤銷授權、v0.15.6 回復／再升級)
         run: node tests/e2e/phase5-1a.mjs --out e2e-phase5-1a.json
-      - name: Phase 5.1b Final E2E (第一階段非聽力 990 題模擬開放：題數對帳、只在自選題型、升級保留紀錄)
+      - name: Phase 5.1b 第一階段 E2E (v0.16.1 正式授權 990 題：題數對帳、只在自選題型、六題型作答、v0.16.0 升級與回復)
         run: node tests/e2e/phase5-1b-staged.mjs --out e2e-phase5-1b-staged.json
       - name: 既有回歸：題型作答 (phase2-quiz)
         run: node tests/e2e/phase2-quiz.mjs

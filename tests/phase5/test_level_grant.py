@@ -45,6 +45,22 @@ def reseal(rec):
     return rec
 
 
+def pre_stage1_authorization(content):
+    """Phase 5.1b 第一階段 (v0.16.1) 起 repo 已逐題授權 990 題。授權／審查流程的機制測試在暫存副本中
+    還原為 v0.16.0 的授權狀態 (只有原 4 題配對；quiz-rules.json authorized 與 derived-pinned.json 逐筆相同)，
+    正式授權狀態另由 tests/phase5/test_phase51b_final.py、tools/phase5_baseline_check.py 及 tests/e2e/phase5-1b-staged.mjs 檢查。"""
+    m4 = {'Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'}
+    content = Path(content)
+    rp = content / 'quiz-rules.json'
+    rd = L.load_json(rp)
+    rd['authorized'] = [a for a in rd.get('authorized') or [] if {x['questionId'] for x in a.get('questions') or []} <= m4]
+    rp.write_text(json.dumps(rd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    pp = content / 'derived-pinned.json'
+    pd = L.load_json(pp)
+    pd['questions'] = [q for q in pd.get('questions') or [] if q['questionId'] in m4]
+    pp.write_text(json.dumps(pd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 class LevelGrantTests(unittest.TestCase):
     """D2 審查包：母體鎖定、部分回填、門檻、母體/樣本改變、D1 排除、既有逐題授權保留"""
 
@@ -53,6 +69,7 @@ class LevelGrantTests(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp(prefix='v6k-p5lvl-'))
         cls.C = cls.tmp / 'content'
         shutil.copytree(ROOT / 'content', cls.C)
+        pre_stage1_authorization(cls.C)
         cls.pack = cls.tmp / 'pack'
         r = run(sys.executable, 'tools/derived_review_pack.py', '--content', cls.C, 'export', '--batch', 'D2', '--out', cls.pack, '--no-xlsx')
         assert r.returncode == 0, r.stdout + r.stderr

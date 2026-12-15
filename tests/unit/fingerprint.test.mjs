@@ -25,7 +25,10 @@ const SYN_MC = {
 const fpSyn = await F.fingerprint(SYN);
 const fpMc = await F.fingerprint(SYN_MC);
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/quiz/index.json'), 'utf8'));
-assert.equal(Object.keys(idx.fingerprints).length, 4, '正式資料只有 4 題已授權 Derived 配對題');
+// v0.16.1：原 4 題配對＋Howard 逐題授權 990 題 (content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json)
+const STAGE1 = JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json'), 'utf8')).questions.map(x => x.questionId);
+assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一階段逐題授權');
+assert.ok(!idx.fingerprints[SYN.questionId] && !idx.fingerprints[SYN_MC.questionId], '測試用合成題不在正式授權中');
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-fp-'));
 writeFileSync(join(tmp, 'index.json'), JSON.stringify({ ...idx, fingerprints: { ...idx.fingerprints, [SYN.questionId]: fpSyn, [SYN_MC.questionId]: fpMc } }));
 installDiskFetch(ROOT, { 'data/quiz/index.json': join(tmp, 'index.json') });
@@ -46,7 +49,7 @@ for q in json.load(sys.stdin): print(L.fp_canon(q)); print(L.content_fingerprint
   assert.equal(f2, fpMc);
 });
 
-test('新測驗快照記錄核心索引指紋，且以快照內容重算的指紋相同 (配對題 4 題)', async () => {
+test('新測驗快照記錄核心索引指紋，且以快照內容重算的指紋相同 (配對題：原 4 題及 v0.16.1 新授權)', async () => {
   const levelOf = sid => Number(sid.split('-')[1].slice(1));
   const scope = Object.keys(idx.senses).map(sid => ({ s: { senseId: sid, ceecLevel: levelOf(sid) }, e: { entryId: sid.replace(/-S\d{3}$/, '') } }));
   const data = { senseToEntry: new Map(scope.map(x => [x.s.senseId, x.e.entryId])), senseById: new Map() };
@@ -55,7 +58,7 @@ test('新測驗快照記錄核心索引指紋，且以快照內容重算的指�
   const av = B.availability(scope, { speech: true });
   const quiz = B.buildQuiz({ data, cfg, scope, avail: av, seed: 'fp-seed' });
   const qs = (quiz.questions || quiz).filter(q => q.type === 'matching');
-  assert.equal(qs.length, 4);
+  assert.ok(qs.length >= 4, String(qs.length));
   for (const q of qs) {
     assert.equal(q.fp, idx.fingerprints[q.questionId], q.questionId);
     assert.equal(await F.fingerprint(q), idx.fingerprints[q.questionId], '以快照內容重算');
@@ -63,7 +66,7 @@ test('新測驗快照記錄核心索引指紋，且以快照內容重算的指�
   // 舊紀錄 (v0.15.6 快照沒有 fp)：以快照內容計算，照常可重做
   const old = qs.map(q => { const { fp, ...rest } = q; return rest; });
   const r = await A.availabilityOf(old);
-  assert.deepEqual(r.reasons, [null, null, null, null]);
+  assert.deepEqual(r.reasons, qs.map(() => null));
 });
 
 test('影響題意或評分的欄位改變 → 不能重新作答；解析、翻譯改變不影響', async () => {
