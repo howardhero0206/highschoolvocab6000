@@ -31,6 +31,7 @@ def authored():
 
 FINAL = ROOT / 'content' / 'review' / 'phase2-1' / 'final_patch_record.json'
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
+STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
 # Pilot 定稿後才發生、只同步 dependsOn 修訂號的教材修訂紀錄 (依時間先後)
 LATER_DEP_RECORDS = [ROOT / 'content' / 'review' / 'phase4-remediation-r10' / 'content_revision_record.json']
 
@@ -317,12 +318,12 @@ class DerivedPolicyTests(unittest.TestCase):
         for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice', 'R-pos-choice'):
             self.assertEqual(rules[rid], '1.2.0')
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
-        # 原 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6) 不變；v0.16.1 起加上 Howard 逐題授權的 990 題；沒有整級授權
+        # 原 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6) 不變；v0.16.1 起加上 Howard 逐題授權的 990 題、v0.16.2 聽力 182 題；沒有整級授權
         self.assertTrue({(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')} <= {(a['level'], a['ruleId'], a['version']) for a in auth})
         self.assertTrue(all(a.get('questions') and not a.get('levelGrant') for a in auth))
         self.assertTrue(all(a['version'] == rules[a['ruleId']] for a in auth))
         self.assertEqual(sorted(x['questionId'] for a in auth for x in a['questions']),
-                         sorted(['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1))
+                         sorted(['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1 + STAGE2))
         for q in self.qs:
             self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
 
@@ -371,9 +372,9 @@ class OfficialDataIsolationTests(unittest.TestCase):
         appr = sorted(q['questionId'] for q in every if L.is_approved(q))
         self.assertEqual(len([q for q in authored() if L.is_approved(q)]), 300)
         self.assertEqual(m['counts']['approvedQuestions'], len(appr))
-        self.assertEqual(m['counts']['derivedQuestions'], 4 + len(STAGE1))       # v0.16.1：994
+        self.assertEqual(m['counts']['derivedQuestions'], 4 + len(STAGE1) + len(STAGE2))       # v0.16.1：994；v0.16.2：1,176
         got = sorted(q['questionId'] for q in L.runtime_questions(ROOT / 'data'))
-        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1))
+        self.assertEqual(got, sorted(appr + ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1 + STAGE2))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         self.assertFalse(holds & set(got))
         sw = (ROOT / 'sw.js').read_text(encoding='utf-8')

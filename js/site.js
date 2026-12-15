@@ -12,7 +12,7 @@ export const SITE = Object.freeze({
   /* 網站版本：0.x 為開發及試行階段 (Phase 1 框架 → 0.1.x；Phase 2 Pilot 100 試行 → 0.2.x)，6,012 詞條完整教材正式發布後才進入 1.0.0。
      這是全站唯一的版本來源：sw.js 的快取版本由 tools/build_offline.mjs 從這裡讀取，data/changelog.json 最新版本必須相同。
      資料版本另見 data/manifest.json (dataVersion，以及各級別 contentVersion / questionBankVersion)。 */
-  version: '0.16.1',
+  version: '0.16.2',
   phase: 'Pilot 100 試行版',
   releasedAt: '2026-12-14',
   /* 框架來源 (唯讀參考) */
