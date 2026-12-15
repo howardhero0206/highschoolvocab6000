@@ -32,7 +32,7 @@ const DEFAULTS = {
   showWord: true, showMeaning: true, showPos: true, showExEn: true, showExZh: true,
   showExtended: true, showSource: true, expandAll: false, showNotes: true,
   motion: 'system',    // Phase 8：system＝跟隨裝置｜reduce＝減少動態效果｜full＝一般
-  homeTools: null,     // Phase 8：首頁學習功能卡片群組 open｜closed；null＝依裝置預設(手機收合、電腦展開)
+  homeTools: null,     // Phase 8：首頁學習功能卡片群組 open｜closed。Phase 5.2 首頁改版後不再使用，保留欄位以相容舊設定與備份
   homeDetails: null,   // Phase 5.2：首頁「詳細學習統計」open｜closed；null＝預設收合。選填欄位，舊設定沒有時沿用預設
 };
 const BOOL_KEYS = DISPLAY_OPTIONS.map(o => o.key);

@@ -144,26 +144,33 @@ try {
     const p = await newPage(browser, { kind: 'mobile' });
     await boot(p);
     const h = await p.evaluate(() => {
-      const t = document.querySelector('[data-home-today]');
-      const r = t.getBoundingClientRect();
-      return { key: t.dataset.homeToday, primary: document.querySelector('[data-home-primary]').getAttribute('href'), primaryTop: document.querySelector('[data-home-primary]').getBoundingClientRect().bottom,
-        direct: [...document.querySelectorAll('[data-home-direct]')].map(a => a.dataset.homeDirect), kpis: [...document.querySelectorAll('[data-kpi]')].map(k => k.dataset.kpi + '=' + k.querySelector('.home-kpi-value').innerText.trim()),
-        kpiText: document.querySelector('.home-kpis').innerText, sc: [...document.querySelectorAll('[data-home-sc]')].map(a => a.dataset.homeSc), details: document.getElementById('home-details').hidden, vh: innerHeight, top: r.top };
+      const t = document.querySelector('[data-home-today]'); const tab = document.getElementById('tab-nav');
+      const pb = document.querySelector('[data-home-primary]').getBoundingClientRect();
+      return { key: t.dataset.homeToday, primary: document.querySelector('[data-home-primary]').getAttribute('href'), primaryBottom: pb.bottom, tabTop: tab && tab.getBoundingClientRect().height ? tab.getBoundingClientRect().top : innerHeight,
+        lib: (document.querySelector('.home-head a.home-lib') || {}).getAttribute?.('href'), times: document.querySelector('.home-head .home-times').innerText.trim(), timeEls: document.querySelectorAll('.home-head time').length,
+        hstats: [...document.querySelectorAll('[data-hstat]')].map(k => k.dataset.hstat + '=' + k.querySelector('.home-stat-value b').innerText.trim()),
+        statText: document.querySelector('.home-stats').innerText, sc: [...document.querySelectorAll('[data-home-sc]')].map(a => a.dataset.homeSc), details: document.getElementById('home-details').hidden,
+        order: [...document.querySelectorAll('#home-details h2')].map(x => x.id), nextAfterStats: !!document.querySelector('.home-progress + .home-next + .home-scs') };
     });
-    ok('[首頁] 新使用者：單一主要行動「開始第一次學習」', h.key === 'first-study' && h.primary === '#/review?start=1', JSON.stringify([h.key, h.primary]));
-    ok('[首頁] 主要行動在手機首屏內', h.primaryTop <= h.vh, `${Math.round(h.primaryTop)} ≤ ${h.vh}`);
-    ok('[首頁] 單字卡／複習／測驗三個直達入口 (主要行動＋其餘兩個)', ['flashcards', 'quiz'].every(k => h.direct.includes(k)) && h.direct.length === 2, h.direct.join());
-    ok('[首頁] 2×2 摘要：到期／已學／測驗紀錄／收藏，新使用者全為 0', h.kpis.join() === 'due=0,learned=0,quiz=0次,fav=0', h.kpis.join());
-    ok('[首頁] 無紀錄不顯示假百分比或正確率', !/%|％|正確率/.test(h.kpiText), h.kpiText.replace(/\s+/g, ' '));
-    ok('[首頁] 捷徑：錯題本、單字本、分析、計畫', h.sc.join() === 'errors,my,analytics,planner', h.sc.join());
-    ok('[首頁] 詳細學習統計預設收合', h.details === true);
+    ok('[首頁] 新使用者：單一主要行動「開始學習新字義」', h.key === 'first-study' && h.primary === '#/review?start=1', JSON.stringify([h.key, h.primary]));
+    ok('[首頁] 主要行動在手機首屏內且不被底部導覽遮住', h.primaryBottom <= h.tabTop, `${Math.round(h.primaryBottom)} ≤ ${Math.round(h.tabTop)}`);
+    ok('[首頁] 標語下方：新使用者顯示學習時間說明 (無假時間)，接著「瀏覽分級字庫」連到分級字庫', h.timeEls === 0 && /開始學習後/.test(h.times) && h.lib === '#/library', JSON.stringify([h.times, h.lib]));
+    ok('[首頁] 四格順序：字庫收錄／可學字義／已學字義／待複習字義，新使用者已學與待複習為 0', h.hstats.map(x => x.split('=')[0]).join() === 'entries,senses,learned,due' && h.hstats[2] === 'learned=0' && h.hstats[3] === 'due=0', h.hstats.join());
+    ok('[首頁] 無紀錄不顯示假百分比或正確率', !/%|％|正確率/.test(h.statText), h.statText.replace(/\s+/g, ' '));
+    ok('[首頁] 四格下方接續學習主按鈕，再接四個捷徑：錯題本、單字本、分析、計畫', h.nextAfterStats && h.sc.join() === 'errors,my,analytics,planner', h.sc.join());
+    ok('[首頁] 詳細學習統計預設收合，順序：各級學習進度 → 字義熟悉度分布 → 個人學習紀錄 → 熟悉度計算規則', h.details === true && h.order.join() === 'h-years,h-dist,h-personal,h-rules', h.order.join());
     await p.click('[data-act="home-details"]'); await p.waitForTimeout(300);
     const opened = await p.evaluate(() => ({ hidden: document.getElementById('home-details').hidden, exp: document.querySelector('[data-act="home-details"]').getAttribute('aria-expanded'), st: JSON.parse(localStorage.getItem('vocab6000Lab.settings.v1')).homeDetails }));
     ok('[首頁] 展開詳細統計：aria-expanded 及偏好 (settings.v1 選填欄位) 同步', !opened.hidden && opened.exp === 'true' && opened.st === 'open', JSON.stringify(opened));
     await p.reload(); await p.waitForFunction(() => window.__v6kBooted === true); await p.waitForTimeout(400);
     ok('[首頁] 重新整理後記住展開狀態', await p.evaluate(() => !document.getElementById('home-details').hidden));
-    const stat = await p.evaluate(async () => { const M = await import('/highschoolvocab6000/js/data.js'); const D = M.getData(); return { senses: D.entries.reduce((n, e) => n + e.senses.length, 0), txt: document.querySelector('[data-kpi="learned"] .home-kpi-foot').innerText }; });
-    ok('[首頁] 可學習字義數由資料動態計算', stat.txt.replace(/[^\d]/g, '') === String(stat.senses), `${stat.txt} / ${stat.senses}`);
+    await p.click('[data-act="home-details"]'); await p.waitForTimeout(300);
+    await p.reload(); await p.waitForFunction(() => window.__v6kBooted === true); await p.waitForTimeout(400);
+    const closed = await p.evaluate(() => ({ hidden: document.getElementById('home-details').hidden, st: JSON.parse(localStorage.getItem('vocab6000Lab.settings.v1')).homeDetails }));
+    ok('[首頁] 收合後重新整理仍記住收合', closed.hidden && closed.st === 'closed', JSON.stringify(closed));
+    await p.click('[data-act="home-details"]'); await p.waitForTimeout(300);
+    const stat = await p.evaluate(async () => { const M = await import('/highschoolvocab6000/js/data.js'); const D = M.getData(); return { senses: D.entries.reduce((n, e) => n + e.senses.length, 0), entries: D.entries.length, txt: document.querySelector('[data-hstat="learned"] .home-stat-foot').innerText, e: document.querySelector('[data-hstat="entries"] b').innerText, s: document.querySelector('[data-hstat="senses"] b').innerText }; });
+    ok('[首頁] 字庫收錄、可學字義及已學進度分母由資料動態計算', stat.txt.replace(/[^\d／]/g, '') === `0／${stat.senses}` && stat.e.replace(/\D/g, '') === String(stat.entries) && stat.s.replace(/\D/g, '') === String(stat.senses), `${stat.txt} / ${stat.e} / ${stat.s} / ${stat.entries} / ${stat.senses}`);
     if (SHOTS) await p.screenshot({ path: join(SHOTS, 'p52-home-mobile-new.png') });
 
     /* H05：從底部導覽開始測驗 ≤ 2 次操作 (有效預設) */
@@ -197,8 +204,8 @@ try {
     ok('[測驗] 完成後結果寫入一次', res && res.status === 'submitted', JSON.stringify(res));
     axeOk('[無障礙] 測驗結果畫面 axe critical／serious 0', await axeRun(p));
     await go(p, '');
-    const hk = await p.evaluate(() => ({ key: document.querySelector('[data-home-today]').dataset.homeToday, quiz: document.querySelector('[data-kpi="quiz"]').innerText.replace(/\s+/g, ' '), err: document.querySelector('[data-home-sc="errors"]').innerText.replace(/\s+/g, ' ') }));
-    ok('[首頁] 交卷後：測驗紀錄 1 次、最近分數與錯題本待加強數來自實際紀錄', /1\s*次/.test(hk.quiz) && /最近一次 \d+ 分/.test(hk.quiz) && /待加強/.test(hk.err) && hk.key !== 'quiz-draft', JSON.stringify(hk));
+    const hk = await p.evaluate(() => ({ key: document.querySelector('[data-home-today]').dataset.homeToday, quiz: document.querySelector('[data-stat="quiz"]').innerText.replace(/\s+/g, ' '), err: document.querySelector('[data-home-sc="errors"]').innerText.replace(/\s+/g, ' ') }));
+    ok('[首頁] 交卷後：個人學習紀錄的測驗 1 次、最近分數與錯題本待加強數來自實際紀錄', /1\s*次/.test(hk.quiz) && /最近一次 \d+ 分/.test(hk.quiz) && /待加強/.test(hk.err) && hk.key !== 'quiz-draft', JSON.stringify(hk));
     await go(p, 'my?tab=errors');
     axeOk('[無障礙] 錯題本 axe critical／serious 0', await axeRun(p));
     /* H02：單字卡、智慧複習進行中 → 首頁主要行動改為接續 (不自動開始、不重開) */
@@ -213,9 +220,13 @@ try {
     const fcPanel = await p.locator('[data-fc="resume"], [data-fc="exit"]').count();
     ok('[首頁] 單字卡進行中：主要行動「繼續練習」，回到同一輪練習 (不重開、不新增)', hf === 'flashcards-resume #/flashcards?resume=1' && fc1 && fc2 && fc1.id === fc2.id && fc2.st === 'active' && fcPanel >= 1, JSON.stringify({ hf, fc1, fc2, fcPanel }));
     await go(p, 'review?start=1'); await p.waitForTimeout(1200);
+    await p.click('[data-rv="flip"]'); await p.waitForTimeout(250); await p.click('[data-rate="good"]'); await p.waitForTimeout(500);
     await p.click('#tab-nav a[href="#/"]'); await p.waitForTimeout(600);
     const hr = await p.evaluate(() => document.querySelector('[data-home-today]').dataset.homeToday + ' ' + document.querySelector('[data-home-primary]').getAttribute('href'));
     ok('[首頁] 智慧複習進行中：主要行動「繼續上次複習」(優先於單字卡)', hr === 'review-resume #/review?resume=1', hr);
+    const hrec = await p.evaluate(async () => { const P = await import('/highschoolvocab6000/js/progress.js'); const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const st = P.computeStats(D);
+      return { text: document.querySelector('.home-next-text').innerText, times: [...document.querySelectorAll('.home-head time')].map(t => t.innerText), learned: document.querySelector('[data-hstat="learned"] b').innerText, foot: document.querySelector('[data-hstat="learned"] .home-stat-foot').innerText, due: document.querySelector('[data-hstat="due"] b').innerText, st: { learned: st.learnedSenses, senses: st.senses } }; });
+    ok('[首頁] 有學習紀錄：首次／最近學習時間、已學字義進度及待複習數依實際紀錄顯示，接續文字顯示已完成張數', hrec.times.length === 2 && hrec.times.every(t => /^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/.test(t)) && hrec.learned === String(hrec.st.learned) && hrec.st.learned >= 1 && hrec.foot.replace(/[^\d／]/g, '') === `${hrec.st.learned}／${hrec.st.senses}` && /^\d+$/.test(hrec.due) && /上次複習已完成 1／\d+ 張/.test(hrec.text), JSON.stringify(hrec));
     ok('[首頁／測驗] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
     await p.context().close();
   }
@@ -581,7 +592,7 @@ try {
       return { name, n: els.length, h: els.length ? Math.round(Math.min(...els.map(e => e.getBoundingClientRect().height))) : null, w: els.length ? Math.round(Math.min(...els.map(e => e.getBoundingClientRect().width))) : null };
     }), sels);
     const rows = [];
-    rows.push(...(await M([['底部導覽 6 鍵', '#tab-nav .tab'], ['首頁主要行動', '.home-today-go'], ['首頁直達入口', '.home-direct-link'], ['首頁摘要格', '.home-kpi'], ['首頁捷徑', '.home-sc']])));
+    rows.push(...(await M([['底部導覽 6 鍵', '#tab-nav .tab'], ['首頁主要行動', '.home-today-go'], ['瀏覽分級字庫', '.home-lib'], ['展開詳細學習統計', '.home-details-fold'], ['首頁捷徑', '.home-sc']])));
     await go(p, 'library'); rows.push(...(await M([['字庫搜尋框', 'main input[type="search"]']])));
     await go(p, 'flashcards'); rows.push(...(await M([['單字卡開始', '[data-fc="start"]']])));
     await go(p, 'review'); rows.push(...(await M([['智慧複習主要按鈕', 'main .btn.primary']])));
@@ -593,7 +604,7 @@ try {
     await go(p, ''); await p.click('#tab-nav [data-act="more"]'); await p.waitForTimeout(400);
     rows.push(...(await M([['更多選單項目', '#more-sheet .nav-item, .more-nav .nav-item']])));
     const small = rows.filter(r => !r.n || r.h < 44 || r.w < 44);
-    ok('[觸控] V03：主要操作 (底部導覽、首頁主要行動／直達／捷徑、開始測驗、題型、作答選項、設定標題、更多選單等 20 類) 皆 ≥ 44px', !small.length, (small.length ? small : rows).map(r => `${r.name} ${r.n} 個 ${r.w}×${r.h}`).join('；'));
+    ok('[觸控] V03：主要操作 (底部導覽、首頁主要行動／瀏覽分級字庫／捷徑／詳細統計、開始測驗、題型、作答選項、設定標題、更多選單等 19 類) 皆 ≥ 44px', !small.length, (small.length ? small : rows).map(r => `${r.name} ${r.n} 個 ${r.w}×${r.h}`).join('；'));
     if (args.out) writeFileSync(args.out.replace(/\.json$/, '') + '-v03-touch44.json', JSON.stringify(rows, null, 1));
     await p.context().close();
   }
@@ -692,8 +703,8 @@ try {
       await boot2();
       const sBack = await snap();
       const newImp = await p.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); const x = await B.parseBackup(bk); return { ok: x.ok, err: x.error || null }; }, oldBk);
-      const home = await p.evaluate(() => ({ today: !!document.querySelector('[data-home-today]'), learned: document.querySelector('[data-kpi="learned"] .home-kpi-value').innerText.trim() }));
-      ok('[再升級] 回到 5.2：紀錄一致、首頁 2×2 已學字義＝3、可讀取上一版備份、無錯誤', sBack.learned === s52.learned && sBack.fav === s52.fav && home.today && home.learned === '3' && newImp.ok && !p.errs.length, JSON.stringify({ home, newImp, errs: p.errs.slice(0, 1) }));
+      const home = await p.evaluate(() => ({ today: !!document.querySelector('[data-home-today]'), learned: document.querySelector('[data-hstat="learned"] .home-stat-value b').innerText.trim() }));
+      ok('[再升級] 回到 5.2：紀錄一致、首頁四格已學字義＝3、可讀取上一版備份、無錯誤', sBack.learned === s52.learned && sBack.fav === s52.fav && home.today && home.learned === '3' && newImp.ok && !p.errs.length, JSON.stringify({ home, newImp, errs: p.errs.slice(0, 1) }));
     } finally {
       await ctx.close();
       if (srv2) srv2.kill();

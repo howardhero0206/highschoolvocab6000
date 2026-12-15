@@ -322,12 +322,6 @@ export function createSettingsView(root) {
               ${[['system', '跟隨系統'], ['reduce', '減少'], ['full', '一般']].map(([v, l]) => `<button type="button" data-motion-set="${v}" aria-pressed="${st.motion === v}">${l}</button>`).join('')}
             </div></div>
           </div>
-          <div class="setting">
-            <div class="setting-text"><div class="setting-title">首頁學習功能卡片</div><div class="setting-desc">學習總覽上「接續上次瀏覽、學習計畫、智慧複習、測驗、單字卡」等卡片要展開或收合(也可以在首頁直接切換)。</div></div>
-            <div class="setting-actions"><div class="toggle-group" role="group" aria-label="首頁學習功能卡片">
-              ${[[null, '依裝置'], ['open', '展開'], ['closed', '收合']].map(([v, l]) => `<button type="button" data-home-tools="${v || ''}" aria-pressed="${st.homeTools === v}">${l}</button>`).join('')}
-            </div></div>
-          </div>
         </div>
       </details></section>
 
@@ -571,8 +565,6 @@ export function createSettingsView(root) {
     if (v) { setSetting('viewMode', v.dataset.view); return; }
     const mo = e.target.closest('button[data-motion-set]');
     if (mo) { setSetting('motion', mo.dataset.motionSet); return; }
-    const ht = e.target.closest('button[data-home-tools]');
-    if (ht) { setSetting('homeTools', ht.dataset.homeTools || null); return; }
     const fv = e.target.closest('button[data-fcv]');
     if (fv) { const k = fv.dataset.fcv; const val = k === 'accent' ? fv.dataset.v : Number(fv.dataset.v); setFc(k, val); if (k === 'accent') setFc('voiceURI', ''); return; }
     const vv = e.target.closest('button[data-vv]');

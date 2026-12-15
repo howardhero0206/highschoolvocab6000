@@ -635,7 +635,7 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .placeholder-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 
 /* 學習總覽 */
-.home-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.home-head { display: flex; flex-direction: column; align-items: flex-start; }
 .home-head .hero-actions { margin-top: 0; }
 .home-head .hero-eyebrow { margin-bottom: 4px; }
 .resume { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
@@ -646,38 +646,59 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .resume-word { font-family: var(--font-serif); font-size: calc(16px * var(--fs)); color: var(--text); }
 @media (max-width: 560px) { .resume { flex-wrap: wrap; } .resume .btn { width: 100%; } }
 
-/* Phase 5.2 (U-03)：首屏今日任務、2×2 學習摘要、直達入口與學習捷徑 */
-.home-today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px 24px; padding: 20px 22px; margin-bottom: 14px; }
-.home-today-title { font-size: calc(19px * var(--fs)); font-weight: 680; margin: 0; letter-spacing: -.01em; }
-.home-today-desc { margin: 6px 0 14px; color: var(--text-2); font-size: calc(14px * var(--fs)); }
-.home-today-go { min-height: 44px; padding: 10px 18px; font-size: calc(15px * var(--fs)); }
-.home-direct { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.home-direct-link { min-height: 44px; }
-.home-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
-.home-kpi { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
-.home-kpi:hover { border-color: var(--border-strong); text-decoration: none; }
-.home-kpi-label { font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
-.home-kpi-value { font-size: calc(22px * var(--fs)); font-weight: 680; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.home-kpi-value .unit { font-size: calc(12.5px * var(--fs)); font-weight: 500; color: var(--text-2); margin-left: 3px; }
-.home-kpi-foot { font-size: calc(12px * var(--fs)); color: var(--text-2); }
-.home-scs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-.home-sc { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: calc(14px * var(--fs)); font-weight: 550; text-decoration: none; }
+/* Phase 5.2 定稿：學習總覽 (標語與學習時間 → 瀏覽分級字庫 → 四格進度 → 接續學習 → 捷徑 → 詳細學習統計) */
+/* 首次／最近學習時間：換行時每一行開頭的分隔線被裁掉，只在同一行兩段之間顯示 */
+.home-times { overflow: hidden; margin-top: 8px; max-width: 100%; }
+.home-times-row { display: flex; flex-wrap: wrap; row-gap: 2px; margin: 0 0 0 -9px; color: var(--text-2); font-size: calc(13px * var(--fs)); line-height: 1.5; }
+.home-times-row.home-times-empty { display: block; margin-left: 0; }
+.home-time { padding: 0 8px; border-left: 1px solid var(--border-strong); }
+.home-time time { white-space: nowrap; font-weight: 600; color: var(--accent-ink); }
+.btn.home-lib { margin-top: 14px; min-height: 44px; background: transparent; border-color: var(--border); color: var(--accent-ink); font-weight: 600; }
+.btn.home-lib:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.btn.home-lib .icon { color: var(--accent); }
+.home-progress { margin-top: 24px; }
+.home-progress > .section-title { margin: 0 0 12px; }
+.home-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; container-type: inline-size; }
+.home-stat-label { font-size: calc(14px * var(--fs)); font-weight: 550; color: var(--text-2); }
+.home-stat-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; min-width: 0; }
+/* 數字依卡片寬度縮放 (窄螢幕＋特大字時不超出卡片) */
+.home-stat-value b { font-size: calc(28px * var(--fs)); font-size: clamp(calc(20px * var(--fs)), 18cqi, calc(28px * var(--fs))); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text); }
+.home-stat-value .unit { font-size: calc(13.5px * var(--fs)); font-weight: 500; color: var(--text-2); }
+.home-stat-foot { font-size: calc(13px * var(--fs)); color: var(--text-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.home-next { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; padding: 16px; }
+.home-next-text { margin: 0; font-size: calc(16px * var(--fs)); font-weight: 600; line-height: 1.45; color: var(--text); }
+.home-today-go { width: 100%; justify-content: center; min-height: 48px; padding: 10px 18px; font-size: calc(16px * var(--fs)); font-weight: 700; }
+@media (min-width: 768px) {
+  .home-next { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 18px 22px; }
+  .home-today-go { width: auto; min-width: 240px; flex: none; }
+}
+.home-scs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.home-sc { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; text-decoration: none; min-width: 0; }
 .home-sc:hover { border-color: var(--border-strong); text-decoration: none; }
-.home-sc .icon { color: var(--accent); }
-.home-sc .icon { flex: none; }
+.home-sc .icon { color: var(--accent); flex: none; }
 .home-sc-label { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .home-sc-note { margin-left: auto; font-size: calc(12px * var(--fs)); font-weight: 500; color: var(--text-2); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.home-folds { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; }
-.home-folds .home-fold { min-height: 44px; }
-.home-lib { min-height: 44px; }
+.home-folds { margin: 14px 0 10px; }
+.home-fold.home-details-fold { display: flex; width: 100%; justify-content: space-between; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; }
+.home-fold.home-details-fold:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.home-fold.home-details-fold .home-fold-icon { width: 20px; height: 20px; color: var(--text-2); }
 .home-details > .section:first-child { margin-top: 8px; }
+.home-details .content-stats { margin-bottom: 12px; }
+.home-dist-more { margin-top: 12px; }
+.home-lastview { margin-top: 12px; }
 @media (max-width: 767px) {
-  .home-today { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
-  .home-today-go { width: 100%; }
-  .home-direct-link { flex: 1 1 0; }
   .home-scs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-sc { padding: 8px 10px; gap: 6px; }
+  .home-sc { padding: 10px 12px; gap: 8px; }
   .home-sc-note { font-size: calc(11.5px * var(--fs)); }
+  .home-details .section-head { flex-wrap: wrap; row-gap: 2px; }
+  .home-details .section-head .section-title { flex-shrink: 0; }
+}
+.home-stat-foot .frac { white-space: nowrap; }
+@media (max-width: 640px) {
+  .home-details .year-table th, .home-details .year-table td { padding: 10px 6px; }
+  .home-details .year-table th[scope="row"] strong { white-space: nowrap; }
 }
 .stat-value .unit { font-size: calc(13px * var(--fs)); font-weight: 500; color: var(--text-3); margin-left: 4px; letter-spacing: 0; }
 .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -871,7 +892,7 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
   margin: 6px 0 0; font-family: var(--font-serif); font-style: italic;
   font-size: calc(15px * var(--fs)); color: var(--accent-ink); letter-spacing: .005em; line-height: 1.45;
 }
-.home-head .hero-motto + .page-desc { margin-top: 4px; }
+.home-head .hero-motto + .page-desc, .home-head .hero-motto + .home-times { margin-top: 6px; }
 
 /* 全站頁尾 */
 .site-footer { margin-left: var(--sidebar-w); padding: 0 32px 30px; color: var(--credit); }
