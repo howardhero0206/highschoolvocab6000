@@ -102,7 +102,13 @@ class D1DispositionTests(unittest.TestCase):
         """PHRASE／SP-PHRASE／LS-PHRASE／PO-PHRASE 9 題：題幹附片語提示 (不露出答案) 或標示完整片語，解析說明片語。"""
         ph = [x for x in ISSUES if x['ruleCategory'] in ('PHRASE', 'SP-PHRASE', 'LS-PHRASE', 'PO-PHRASE')]
         self.assertEqual(len(ph), 9)
+        # 5.1b Final：advantage 英翻中／詞性 2 題 ChatGPT 複審仍為 rule-fix，Howard 同意現階段暫不開放 (phase-hold，tests/phase5/test_phase51b_final.py)
+        phase_hold = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'] if h.get('decision') == 'phase-hold'}
+        self.assertEqual({i['questionId'] for i in ph} & phase_hold, {'Q-CEEC108-L3-0009-S002-MCD01', 'Q-CEEC108-L3-0009-S002-POD01'})
         for i in ph:
+            if i['questionId'] in phase_hold:
+                self.assertNotIn(i['questionId'], QS)
+                continue
             v = QS[i['questionId']]
             t = v['questionType']
             if t in ('word-choice', 'spelling', 'listen-spell'):
