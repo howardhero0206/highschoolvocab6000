@@ -26,8 +26,12 @@ const fpSyn = await F.fingerprint(SYN);
 const fpMc = await F.fingerprint(SYN_MC);
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/quiz/index.json'), 'utf8'));
 // v0.16.1：原 4 題配對＋Howard 逐題授權 990 題 (content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json)
-const STAGE1 = JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1b/HOWARD_STAGE1_AUTHORIZATION.json'), 'utf8')).questions.map(x => x.questionId);
-assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一階段逐題授權');
+// v0.16.2：＋聽力 182 題 (HOWARD_STAGE2_AUTHORIZATION.json，Howard 豁免 TTS 實機驗收)
+const howardList = f => JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1b', f), 'utf8')).questions.map(x => x.questionId);
+const STAGE1 = howardList('HOWARD_STAGE1_AUTHORIZATION.json');
+const STAGE2 = howardList('HOWARD_STAGE2_AUTHORIZATION.json');
+assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length + STAGE2.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一、二階段逐題授權');
+assert.ok(STAGE2.every(q => idx.fingerprints[q]), '第二階段聽力 182 題都有核准內容指紋');
 assert.ok(!idx.fingerprints[SYN.questionId] && !idx.fingerprints[SYN_MC.questionId], '測試用合成題不在正式授權中');
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-fp-'));
 writeFileSync(join(tmp, 'index.json'), JSON.stringify({ ...idx, fingerprints: { ...idx.fingerprints, [SYN.questionId]: fpSyn, [SYN_MC.questionId]: fpMc } }));

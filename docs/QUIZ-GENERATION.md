@@ -145,7 +145,7 @@ ChatGPT 新版 1,218 題 D1 完整獨立複審：1,176 pass、7 rule-fix、35 ho
   - `notFor` 只能是 `listen-spell`、`matchMode` 只能是 `close`，其他值建置工具拒絕。
 - **其餘 4 題 rule-fix 及 35 題 hold**：`content/derived-holds.json` 附加 39 筆 `decision: "phase-hold"` (`decidedBy: "Howard Chang"`、`decidedAt`、`reReviewEligible: true`、`reviewNo`、`reviewedSha256`)，略過原因 `howard-phase-hold`，審查包列為 held。是「現階段暫不開放」，不是永久排除，保留固定 ID、審查紀錄及重新審查資格。4 題 rule-fix 的安全修正須改規則版本 (會改變已通過題目的雜湊)，未來規則另列於暫緩原因 (MC-HYPERNYM、WC-FUNCTION、MC-PHRASE、PO-PHRASE-NOTE)。`decidedBy` 不是 Howard 或 decision 不明時建置工具拒絕。
 - **規則版本不變** (MC／LI 1.3.0、WC／SP／CT／LS／PO 1.2.0、配對 1.1.0)；候選題 54,572 → 54,531 (只減少)；D1 1,218 → 1,177 (1,176 題雜湊不變，舊判定仍有效)。
-- **分階段開放**：第一階段只開放 990 題非聽力 pass (英翻中 190、中翻英 224、英文拼字 174、例句填空 183、詞性辨識 208、配對 11；不含原 4 題已授權配對)，須 Howard 逐題核准後以 `derived_review_pack.py approve` ＋ `authorize_rules.py --questions … --review-record …` 授權 (不使用整級授權)。新題型只在自選測驗。第二階段 182 題聽力 (聽音辨義 28、聽音拼字 154) 須三平台實機語音驗收及 Howard 確認後另行授權。
+- **分階段開放**：第一階段只開放 990 題非聽力 pass (英翻中 190、中翻英 224、英文拼字 174、例句填空 183、詞性辨識 208、配對 11；不含原 4 題已授權配對)，須 Howard 逐題核准後以 `derived_review_pack.py approve` ＋ `authorize_rules.py --questions … --review-record …` 授權 (不使用整級授權)。新題型只在自選測驗。第二階段 182 題聽力 (聽音辨義 28、聽音拼字 154) 須三平台實機語音驗收及 Howard 確認後另行授權 (v0.16.2 由 Howard 明示豁免實機驗收後授權，見下節)。
 - `tests/phase5/test_phase51b_final.py`：失敗測試先紅後綠；990 題內容雜湊不變。
 
 ### Phase 5.1b 第一階段正式開放 (v0.16.1，Howard 2026-12-15 19:40 逐題授權 990 題)
@@ -161,5 +161,22 @@ ChatGPT 新版 1,218 題 D1 完整獨立複審：1,176 pass、7 rule-fix、35 ho
   (清單雜湊重算一致、approvedBy Howard Chang、逐題、附審查紀錄)；既有授權、pinned、排除規則逐筆不變，數字以「基準＋Howard 授權題數」核對。
 - approach 新版 (`Q-CEEC108-L2-0043-S001-WCD01`，SHA-256 `000a8ebb…`) 另案複審 pass：紀錄在 `content/review/phase5-1b/approach-separate/`，不授權、不在第一階段範圍。
 - 授權／審查機制的回歸測試在暫存副本還原為 v0.16.0 授權狀態 (原 4 題配對) 後執行 (`pre_stage1_authorization`；`tests/e2e/phase5-1a.mjs` 的 cur 網站同理)；
-  正式授權資料由 `tests/phase5/test_phase51b_final.py`、基準保存檢查及 `tests/e2e/phase5-1b-staged.mjs` (v0.16.0 → v0.16.1 升級、六種新題型作答、回復 v0.16.0 再升級) 檢查。
+  正式授權資料由 `tests/phase5/test_phase51b_final.py`、基準保存檢查及 `tests/e2e/phase5-1b-staged.mjs` (v0.16.1 當時為 v0.16.0 → v0.16.1 升級、六種新題型作答、回復 v0.16.0 再升級；v0.16.2 起改為 v0.16.1 → v0.16.2，見下節) 檢查。
 - 撤銷 (須 Howard 決定)：個別題目 `authorize_rules.py --by "Howard Chang" --exclude <questionId> … --reason …`，同級別同規則整組 `--revoke --levels N --rules R-…`；之後重建 data 與 sw.js。學生已作答紀錄保留並標示「已停止使用」，重做及錯題重測不再出這些題目 (5.1a 補修機制)。版本回復則重新部署 v0.16.0 (main 03e7fa6) 的網站檔案，見部署報告回復方案。
+
+### Phase 5.1b 第二階段聽力 (v0.16.2，Howard 2026-12-15 22:25 豁免 TTS 實機驗收後逐題授權 182 題)
+
+- Howard 2026-12-15 22:25:06 (台北)：「豁免驗收，正式授權 182 題聽力並部署 v0.16.2」。當時雲端驗收紀錄只有桌機 4／92、iOS 4／92 個播放文字有播放、Android 無紀錄
+  (三平台通過 0／92)；紀錄一律標為 **Howard 豁免 TTS 實機驗收**，不是實機驗收通過。
+- 豁免紀錄：`content/derived-tts-evidence.json` `waivers` (kind `howard-waived-tts-device-acceptance`、waivedBy Howard Chang、waivedAt、原話 statementZh、
+  豁免當時的驗收狀態、182 題 questionId＋SHA-256＋播放文字)。`v6klib.tts_gate_problems` 只在 questionId、目前內容雜湊及播放文字都相符時放行；
+  內容一改即失效。豁免不加入 `evidence`，`tts_verified_texts` 及 `tools/build_derived.mjs` 的同形異音字 (LS-HETERONYM) 候選題產生都不受影響，原 affect 兩題維持不出題。
+- Howard 授權紀錄 `content/review/phase5-1b/HOWARD_STAGE2_AUTHORIZATION.json` (清單 SHA-256 `decdd878…`，`ttsAcceptance: waived-by-howard`)；
+  審查紀錄 `D1_STAGE2_review_record.json`＝`D1_FINAL_review_record.json` (第一階段引用，`addc357b…` 保留不變) 的複本，只在 182 題加上 Howard 核准。
+- 授權方式與第一階段相同：`derived_review_pack.py approve` → `authorize_rules.py --questions … --review-record content/review/phase5-1b/D1_STAGE2_review_record.json`；
+  11 筆逐題授權 (L1～L6 聽音拼字、L1／L3～L6 聽音辨義)，沒有整級授權；`content/derived-pinned.json` 1,176 題。
+- 學生端 11,984 → 12,166 (Authored 10,990＋Derived 1,176)；聽力題只在自選題型 (`content/quiz-type-policy.json` 不變)；沒有英文語音的裝置聽力題型不能選取。
+- 測試：`tests/phase5/test_phase51b.py` TtsWaiverTests (豁免綁定雜湊／播放文字、須 Howard、未豁免題仍拒絕、不影響 build_derived)、
+  `tests/phase5/test_phase51b_final.py` Stage2AuthorizationTests、`tests/e2e/phase5-1b-staged.mjs` (v0.16.1 → v0.16.2 升級、聽力作答與播放文字攔截、回復再升級)。
+  機制測試 (`TtsGateTests`) 在移除豁免的副本上執行。無頭瀏覽器的語音只能攔截播放文字，不是實機發音驗證。
+- 撤銷 (須 Howard 決定)：`authorize_rules.py --by "Howard Chang" --exclude <questionId> … --reason …` 後重建；版本回復則重新部署 v0.16.1 (main d5821f3) 的網站檔案。

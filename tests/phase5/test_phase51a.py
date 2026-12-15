@@ -23,6 +23,7 @@ import derived_review_pack as P  # noqa: E402
 
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
+STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
 TYPED = ('spelling', 'listen-spell', 'cloze-typing')
 
 
@@ -89,10 +90,10 @@ class EligibilityTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] == 'matching':
                 self.assertEqual(len(L.question_senses(q)), 4)
-        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題) 都沒有暫不出題字義，雜湊未變
+        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題) 都沒有暫不出題字義，雜湊未變
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         byid = {q['questionId']: q for q in QS}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1))
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))
         for qid, h in auth.items():
             self.assertEqual(L.question_hash(byid[qid]), h)
 
