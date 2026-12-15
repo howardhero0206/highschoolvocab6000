@@ -1,7 +1,7 @@
 # Phase 5.1a (H-4)：獨立的端對端與 Phase 5 回歸工作流程，不加長 Pages 建置工作 (pages.yml 35 分鐘上限)。
 # - pull_request (目標 main)、push 到 main、手動執行都會跑；只讀取 repo，不部署、不寫入任何資料。
-# - 請在 GitHub「Settings → Branches → main 的保護規則」把「E2E / phase5」與「E2E / e2e」設為 Required status checks，
-#   合併前必須通過 (H-4)。
+# - main 的 Ruleset (Howard 2026-12-15 設定) 把 build (Pages 工作流程)、phase5、e2e 三項設為 Required status checks，
+#   合併前必須通過 (H-4)；工作名稱 (name) 不可更改，否則 Ruleset 會一直等不到檢查結果。
 # - GSAT Vocabulary Lab 只以 actions/checkout 唯讀取得，供兩站隔離測試使用；不修改、不推送。
 name: E2E
 
