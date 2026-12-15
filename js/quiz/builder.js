@@ -371,15 +371,15 @@ export function buildQuiz(plan) {
   const allowIds = plan.onlyOrdered ? new Set(order) : scopeIds;
 
   const stemOf = (type, q) => stemKeys({ ...q, type }, data);
-  const guard = quizGuard();      // Phase 5.1 D2：題面等價去重及答案洩露防護
-  const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k)) || !!guard.taken(type, q);
+  const qguard = quizGuard();     // Phase 5.1 D2：題面等價去重及答案洩露防護
+  const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k)) || !!qguard.taken(type, q);
   const make = (type, q) => {
     const snap = snapshot(q);
     snap.type = type;
     out.push(snap);
     used.add(q.senseId); usedEntries.add(q.entryId || entryOf(q.senseId));
     stemOf(type, q).forEach(k => usedStems.add(k));
-    guard.add(type, q);
+    qguard.add(type, q);
   };
   // 題型配額：可用題數少的題型先分配，剩餘題數再平均分給其他題型
   const cap = Object.fromEntries(types.map(t => [t, contextQuestions(avail, t, ctx)]));
@@ -419,7 +419,7 @@ export function buildQuiz(plan) {
         if (out.some(x => x.questionId === q.questionId)) continue;
         if (q.pairs.some(p => used.has(p.senseId))) continue;
         if (pass === 0 && q.pairs.some(p => usedEntries.has(p.entryId))) continue;
-        if (guard.taken('matching', q)) continue;
+        if (qguard.taken('matching', q)) continue;
         const snap = {
           questionId: q.questionId, type: 'matching', questionType: 'matching', senseId: q.pairs[0].senseId, entryId: q.pairs[0].entryId,
           source: q.source, origin: q.origin, ruleId: q.ruleId, ruleVersion: q.ruleVersion, reviewStatus: q.reviewStatus, validationStatus: 'passed',
@@ -433,7 +433,7 @@ export function buildQuiz(plan) {
         if (fp) snap.fp = fp;
         out.push(snap);
         q.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
-        guard.add('matching', snap);
+        qguard.add('matching', snap);
         got++;
       }
       return got;
@@ -455,7 +455,7 @@ export function buildQuiz(plan) {
         };
         out.push(snap);
         m.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
-        guard.add('matching', snap);
+        qguard.add('matching', snap);
         pool = pool.filter(q => !ids.has(q.senseId));
         got++;
       }

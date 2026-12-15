@@ -50,13 +50,18 @@ class RuleVersionTests(unittest.TestCase):
         self.assertEqual(VERS['R-matching'], '1.1.0')
         self.assertEqual(VERS['R-meaning-choice'], '1.3.0')
         self.assertEqual(VERS['R-listening'], '1.3.0')
-        for r in ('R-word-choice', 'R-spelling', 'R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
+        for r in ('R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
             self.assertEqual(VERS[r], '1.2.0', r)
+        # Phase 5.1 D2：中翻英、拼字改版 1.3.0；v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留 (雜湊不變，見下方逐題核對)
+        pinned = {r['ruleId']: r.get('pinnedVersions') for r in RULES['rules']}
+        for r in ('R-word-choice', 'R-spelling'):
+            self.assertEqual(VERS[r], '1.3.0', r)
+            self.assertEqual(pinned[r], ['1.2.0'], r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
         for qid in MATCH4 + STAGE1 + STAGE2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54531)   # 5.1b Final：54,572 → 54,531 (tests/phase5/test_phase51b_final.py)
+        self.assertEqual(len(QS), 54402)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402 (tests/phase5/test_phase51_d2.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -345,8 +350,16 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         ok, added = B.append_only(B.git('rev-parse', 'v0.15.6^{commit}').strip(), 'content/derived-holds.json')
         self.assertTrue(ok)
         self.assertEqual(added[:3], ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
-        # 5.1b Final：Howard 同意現階段暫不開放 39 題 (D1 完整複審 35 hold＋4 rule-fix) 附加在最後
-        self.assertEqual(len(added), 3 + 39)
+        # 5.1b Final：Howard 同意現階段暫不開放 39 題 (D1 完整複審 35 hold＋4 rule-fix) 附加在其後
+        # 5.1 D2 Remediation：ChatGPT D2 正式 3 題＋延伸 3 題 hold 依審查判定列為審查暫緩 (教材待審，不是 Howard 決定)，只附加在最後
+        d2 = ['Q-CEEC108-L3-0372-S001-SPD01', 'Q-CEEC108-L6-0931-S001-WCD01', 'Q-CEEC108-L6-0931-S001-SPD01',
+              'Q-CEEC108-L1-0870-S002-SPD01', 'Q-CEEC108-L1-0870-S002-WCD01', 'Q-CEEC108-L3-0372-S001-WCD01']
+        self.assertEqual(len(added), 3 + 39 + len(d2))
+        self.assertEqual(added[-len(d2):], d2)
+        holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        for qid in d2:
+            self.assertTrue(holds[qid].get('materialReview'))
+            self.assertIsNone(holds[qid].get('decision'))
 
     def test_casual_permanent_exclusion_by_howard(self):
         # Howard 2026-12-15 決策卡：casual S002 例句相關 3 題永久不出 (不修訂教材)

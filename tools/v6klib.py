@@ -915,3 +915,32 @@ def question_hash(q):
     """題目內容雜湊 (逐題授權用)：題目任何欄位 (含 dependsOn 修訂號) 改變，雜湊就不同，舊授權失效。"""
     import hashlib as _h
     return _h.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
+
+
+def revert_unauthorized_pinned(content_dir, audit_path=None):
+    """測試 fixture 用 (Phase 5.1 D2)：暫存 content 副本撤銷授權後，把不再有授權的固定題 (規則版本在 pinnedVersions) 換成目前規則產生的內容，
+    結果與撤銷授權後執行 node tools/build_derived.mjs 相同 (固定題稽核 content/review/phase5-1-d2/D2_PINNED_AUDIT.json 記錄目前規則的組題結果；
+    tests/phase5/test_phase51_d2.py 核對該稽核與引擎一致)。只改暫存副本，回傳換掉／移除的題數。"""
+    content_dir = Path(content_dir)
+    rules = load_json(content_dir / 'quiz-rules.json')
+    pinned_vers = {r['ruleId']: set(r.get('pinnedVersions') or []) for r in rules['rules']}
+    cur = {r['ruleId']: r['version'] for r in rules['rules']}
+    auth = {x['questionId']: x['sha256'] for a in rules.get('authorized') or [] for x in a.get('questions') or []}
+    audit = {x['questionId']: x for x in load_json(audit_path or (content_dir / 'review' / 'phase5-1-d2' / 'D2_PINNED_AUDIT.json'))['pinned']}
+    n = 0
+    for p in sorted((content_dir / 'derived').glob('L*/*.json')):
+        doc = load_json(p)
+        out, changed = [], False
+        for q in doc.get('questions') or []:
+            rid, ver, qid = q.get('ruleId'), q.get('ruleVersion'), q['questionId']
+            if ver != cur.get(rid) and ver in pinned_vers.get(rid, set()) and auth.get(qid) != question_hash(q):
+                a = audit[qid]
+                changed, n = True, n + 1
+                if a.get('currentRuleSkip'):
+                    continue
+                q = a['currentRuleContent'] if a.get('currentRuleContent') else dict(q, ruleVersion=a['currentRuleVersion'])
+            out.append(q)
+        if changed:
+            doc['questions'] = out
+            p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return n

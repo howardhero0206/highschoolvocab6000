@@ -461,6 +461,7 @@ export function loadCueRegister(contentDir, infos) {
   if (!existsSync(p)) return out;
   for (const r of loadJSON(p).entries || []) {
     if (!['cue', 'skip'].includes(r.action)) throw new Error(`derived-cue-register.json ${r.word}：action 只能是 cue 或 skip`);
+    if (r.types !== undefined && (!Array.isArray(r.types) || !r.types.length || r.types.some(t => !['word-choice', 'spelling'].includes(t)))) throw new Error(`derived-cue-register.json ${r.word}：types 只能是 word-choice、spelling`);
     const hits = infos.filter(x => x.tnorm === normEn(r.word) && x.pos === r.pos && x.gloss === r.meaningZh);
     if (hits.length !== 1) throw new Error(`derived-cue-register.json ${r.word} ${r.pos}「${r.meaningZh}」對應到 ${hits.length} 個已核准字義 (教材已修訂？須重新審查此登錄)`);
     const x = hits[0];
@@ -476,9 +477,10 @@ export function loadCueRegister(contentDir, infos) {
   return out;
 }
 /* 中翻英、拼字使用的構式提示：回傳 null (不需提示)、提示物件，或 { skip: 原因 } */
-export function d2Cue(ix, info) {
+export function d2Cue(ix, info, type) {
   if (info.phrase) return info.phrase.pattern ? info.phrase : { skip: 'phrase-bound-no-pattern' };
-  const r = ix.cueRegister && ix.cueRegister.get(info.senseId);
+  const r0 = ix.cueRegister && ix.cueRegister.get(info.senseId);
+  const r = r0 && (!r0.types || !type || r0.types.includes(type)) ? r0 : null;
   if (r) return r.action === 'skip' ? { skip: 'construction-bound-no-cue', note: r.evidence || '' } : r.cue;
   if (USAGE_NOTE.test(info.gloss)) {
     const cols = (info.s.collocations || []).filter(c => blankPattern(c.text, info.target));
@@ -490,7 +492,7 @@ export function d2Cue(ix, info) {
 
 /* ------------------------------ 1.4.0：SENSE-FORM-GATE (單複數詞形) ------------------------------ */
 /*
-  中文字義混合單數與複數詞形 (grocery「食品雜貨店；食品雜貨(複數)」、tropic「回歸線；熱帶地區(常用複數)」) 時，
+  中文字義混合單數義項與「(複數)」義項 (grocery「食品雜貨店；食品雜貨(複數)」) 時，
   中翻英、拼字只能提示教材詞形 (單數)，複數用法的義項無法正確作答 (groceries、the tropics 字母數不同)。
   教材疑慮由教材審查決定 (拆分字義或限定詞形)，不改教材修訂號、不把不同字母數的詞形加入答案；在此之前中翻英、拼字不出題。
   答案本身是複數詞形 (earrings、clothes、headphones) 或單一義項整體標示複數 (bacteria「細菌(複數)」) 不受影響。
@@ -498,47 +500,88 @@ export function d2Cue(ix, info) {
 const PLURAL_USAGE = /常用複數|通常複數|通常用複數|多用複數|用複數/;
 export function isPluralForm(x) {
   if ((x.f && x.f.formType) === 'plural') return true;
-  return /[^s]s$/.test(x.tnorm) && /複數/.test(x.gloss);
+  const g = String(x.gloss || '');
+  if (/[^s]s$/.test(x.tnorm) && /複數/.test(g)) return true;
+  // 不規則複數 (bacteria「細菌(複數)」)：每個義項都標示複數 (括號內)，且不是「常用複數」這類用法說明
+  const items = g.split(/[；;]/).filter(i => i.trim());
+  return !PLURAL_USAGE.test(g) && items.length > 0 && items.every(i => /[(（][^()（）]*複數[^()（）]*[)）]/.test(i));
 }
 export function numberFormGate(x) {
   if (isPluralForm(x)) return null;
-  if (PLURAL_USAGE.test(x.gloss)) return '中文字義標示常用複數，答案為單數詞形';
-  const items = String(x.gloss).split(/[；;]/).filter(s => s.trim());
-  const marked = items.filter(i => /複數/.test(i)).length;
-  if (marked && marked < items.length) return '中文字義混合單數及複數義項，答案為單數詞形';
+  // 同一字義並列單數義項與「(複數)」義項 (grocery「食品雜貨店；食品雜貨(複數)」)：提示混合詞形，答案只有單數詞形
+  // 「常用複數／通常複數」只是用法說明，單數仍合法 (direction「指示；說明(常用複數)」、ruin「廢墟(常用複數)；毀滅」、
+  // fume「煙霧；氣體(通常複數)」，D2 延伸審查判定 pass)，不據此排除；個別教材疑慮 (thank、tropic) 由審查暫緩處理，不以詞形全域禁用。
+  const items = String(x.gloss).split(/[；;]/).filter(i => i.trim());
+  const strict = items.filter(i => /[(（][^()（）]*複數[^()（）]*[)）]/.test(i) && !PLURAL_USAGE.test(i)).length;
+  if (strict && strict < items.length) return '中文字義混合單數及複數義項，答案為單數詞形';
   return null;
 }
 
 /* ------------------------------ 1.4.0：中翻英誘答功能相容 (WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION) ------------------------------ */
 /*
-  數詞、序數、分數 (third「三分之一」)、倍數、限定詞 (any、own、every…) 及複數詞形的正解，誘答必須是同一功能類別 (否則可不懂字義、只靠數量類別或詞形排除)；
-  不足 3 個同類誘答時不出題 (不退回不相容的誘答池)。一般正解則不用這四類功能字當誘答 (ill 的誘答 any、own)。
-  複數詞形的誘答在一般名詞題仍可使用 (單複數同形名詞、一般名詞不受影響)。類別由封閉詞類清單＋中文字義共同判定 (double「替身」、second「秒」是一般名詞；動詞 double「加倍」依一般動詞處理)。
+  正解屬於下列功能類別時，誘答必須功能相容 (否則可不懂字義、只靠數量類別、詞形或句法功能排除)；不足 3 個相容誘答時不出題
+  (不退回不相容的誘答池)。類別由封閉詞類清單＋中文字義共同判定，不以題目 ID 指定 (double「替身」、second「秒」是一般名詞)。
+  (a) 對稱類別 (SPECIAL_FUNCTION)：數詞、序數、分數 (third「三分之一」、quarter「四分之一」、half「一半」)、倍數 (twice、double 形容詞／名詞)、
+      限定詞 (any、own、every、this、these、only…)、時間定語 (then「當時的」)、疑問副詞 (whereabouts「在哪一帶」)：
+      正解的誘答必須同類；一般正解也不用這些字當誘答 (ill 的誘答 any、own；cute 的誘答 then)。
+  (b) 單向類別：複數詞形 (earrings、bacteria「細菌(複數)」)、數量時間單位 (quarter「一刻鐘」、decade「十年」)、文法術語 (plural「複數的」)：
+      正解的誘答必須同類；這些字當一般題的誘答不受限制。
+  (c) 倍數動詞 (triple「增至三倍」、double「加倍」)：一般動詞誘答合法 (延伸 No. 251)，選取時優先至少 1 個倍數動詞 (延伸 No. 321)；
+      動詞 double「加倍」也可當一般動詞的誘答。
+  另：誘答本身觸發單複數詞形閘門 (grocery「…(複數)」)，或誘答字義正在教材另案審查 (審查暫緩 materialReview：tropic、thank、grocery) 時不當誘答
+  (解析會重現待審詞形，D2 延伸 No. 378 salmon)。
 */
 const CARDINAL = new Set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion dozen'.split(' '));
 const ORDINAL = new Set('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth millionth billionth'.split(' '));
-const MULTIPLIER = new Set('double triple quadruple twice thrice half twofold threefold'.split(' '));
-const FRACTION = new Set([...ORDINAL, 'quarter']);   // third「三分之一」、quarter「四分之一」
-const DETERMINER = new Set('any some no every each all both either neither much many more most few fewer little less least several enough own other another such'.split(' '));
+const MULTIPLIER = new Set('double triple quadruple twice thrice twofold threefold'.split(' '));
+const FRACTION = new Set([...ORDINAL, 'quarter', 'half']);   // third「三分之一」、quarter「四分之一」、half「一半」
+const DETERMINER = new Set('any some no every each all both either neither much many more most few fewer little less least several enough own other another such this that these those only'.split(' '));
+const TEMPORAL_ADJ = new Set('former current present previous prior past recent latter future'.split(' '));
+const INTERROGATIVE = new Set('where when why how whereabouts whence whither'.split(' '));
+const TIME_UNIT = new Set('second minute hour day week month year decade century fortnight quarter millennium'.split(' '));
+const GRAMMAR_TERM = new Set('singular plural noun verb adjective adverb pronoun preposition conjunction article tense vowel consonant syllable prefix suffix grammar clause'.split(' '));
 const NUM_ZH = /[零一二三四五六七八九十百千萬億兩]|數詞|打/;
 const ORD_ZH = /第/;
-const MULT_ZH = /倍|一半|半/;
-const DET_ZH = /任何|每|所有|全部|一些|若干|許多|很多|大量|大多數|少|幾|數個|足夠|自己的|其他|另一|這樣|如此|兩者|任一|都不|皆非|更多|沒有/;
-export const SPECIAL_FUNCTION = new Set(['numeral', 'ordinal', 'fraction', 'multiplier', 'determiner']);
+const FRAC_ZH = /分之|一半|半個|^半/;
+const MULT_ZH = /倍/;
+const DET_ZH = /任何|每|所有|全部|一些|若干|許多|很多|大量|大多數|少|幾|數個|足夠|自己的|其他|另一|這樣|如此|兩者|任一|都不|皆非|更多|沒有|這|那|指示|唯一|僅/;
+const TEMPORAL_ZH = /當時|以前|先前|之前|當前|目前|現在|過去|最近|前任|未來|後者/;
+const INTERROG_ZH = /哪|何|為什麼|如何|怎/;
+const TIME_QTY_ZH = /刻鐘|十年|世紀|百年|兩週|兩星期|千年/;
+const TIME_ZH = /秒|分鐘|小時|天|日|週|星期|月|年|世紀|刻鐘/;
+const GRAMMAR_ZH = /複數|單數|詞|時態|母音|子音|音節|字首|字尾|文法|子句/;
+export const SPECIAL_FUNCTION = new Set(['numeral', 'ordinal', 'fraction', 'multiplier', 'determiner', 'temporal', 'interrogative']);
 export function functionClass(x) {
   const w = x.tnorm, g = String(x.gloss || '');
-  // 動詞 (double「加倍」、halve) 依一般動詞處理，不列入數量功能類別
-  if (x.group !== 'v') {
-    if (CARDINAL.has(w) && NUM_ZH.test(g)) return 'numeral';
-    if (ORDINAL.has(w) && ORD_ZH.test(g)) return 'ordinal';
-    if (FRACTION.has(w) && /分之/.test(g)) return 'fraction';
-    if (MULTIPLIER.has(w) && MULT_ZH.test(g)) return 'multiplier';
+  if (x.group === 'v') {
+    // 動詞 (double「加倍」) 當一般動詞的誘答不受限；正解是倍數動詞 (triple「增至三倍」) 時誘答須同類 (單向)
+    return (MULTIPLIER.has(w) || w === 'halve') && /倍|減半/.test(g) ? 'multiplier-verb' : 'regular';
   }
+  if (CARDINAL.has(w) && NUM_ZH.test(g)) return 'numeral';
+  if (ORDINAL.has(w) && ORD_ZH.test(g)) return 'ordinal';
+  if (FRACTION.has(w) && FRAC_ZH.test(g)) return 'fraction';
+  if (MULTIPLIER.has(w) && MULT_ZH.test(g)) return 'multiplier';
   if (x.group === 'adj' && DETERMINER.has(w) && DET_ZH.test(g)) return 'determiner';
+  if (x.group === 'adj' && w === 'then' && /當時/.test(g)) return 'temporal';
+  if (x.group === 'adv' && INTERROGATIVE.has(w) && INTERROG_ZH.test(g)) return 'interrogative';
+  if (x.group === 'n' && TIME_UNIT.has(w) && TIME_QTY_ZH.test(g)) return 'time-unit';
+  if (GRAMMAR_TERM.has(w) && GRAMMAR_ZH.test(g)) return 'grammar-term';
   if (x.group === 'n' && isPluralForm(x)) return 'plural';
   return 'regular';
 }
-const FUNCTION_ZH = { numeral: '數詞', ordinal: '序數', fraction: '分數', multiplier: '倍數', determiner: '限定詞', plural: '複數詞形' };
+/* 正解功能類別 fn 時，候選誘答 c 是否功能相容 */
+export function functionCompatible(fn, c) {
+  const cf = c.fn || (c.fn = functionClass(c));
+  if (fn === 'regular') return !SPECIAL_FUNCTION.has(cf);
+  if (fn === 'temporal') return c.group === 'adj' && (cf === 'temporal' || (TEMPORAL_ADJ.has(c.tnorm) && TEMPORAL_ZH.test(c.gloss)));
+  if (fn === 'time-unit') return c.group === 'n' && TIME_UNIT.has(c.tnorm) && TIME_ZH.test(c.gloss);
+  if (fn === 'grammar-term') return cf === 'grammar-term';
+  // 倍數動詞 (triple「增至三倍」、double「加倍」)：一般動詞誘答合法 (D2 延伸 No. 251 double v. 判定 pass)，另在選取時優先用倍數動詞 (No. 321)
+  if (fn === 'multiplier-verb') return !SPECIAL_FUNCTION.has(cf);
+  return cf === fn;
+}
+const FUNCTION_ZH = { numeral: '數詞', ordinal: '序數', fraction: '分數', multiplier: '倍數', determiner: '限定詞', plural: '複數詞形', temporal: '時間定語', interrogative: '疑問副詞',
+  'time-unit': '數量時間單位', 'grammar-term': '文法術語', 'multiplier-verb': '倍數動詞' };
 
 const BIGRAMS = new Map();
 function bigrams(g) {
@@ -748,7 +791,7 @@ function genWordChoice(ix, info, rules) {
   const nf = numberFormGate(info);
   if (nf) return { skip: 'sense-form-number-mixed', note: nf };
   // 1.4.0 CUE-CONSTRUCTION／SP-CUE-PRECISION：構式依存字義附已核准搭配提示，沒有可用搭配不出題
-  const cue = d2Cue(ix, info);
+  const cue = d2Cue(ix, info, type);
   if (cue && cue.skip) return { skip: cue.skip, note: cue.note || '' };
   // 1.4.0 WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION：誘答功能類別須與正解相容
   const fn = functionClass(info);
@@ -761,6 +804,9 @@ function genWordChoice(ix, info, rules) {
     const i = c.idx;
     if (c.entryId === info.entryId || c.tnorm === info.tnorm) { tallyAt(st, 'same-entry-or-spelling', i); continue; }
     if (info.groupId && c.groupId === info.groupId) { tallyAt(st, 'same-sense-group', i); continue; }
+    // 正解屬於特殊功能類別 (數詞、限定詞、倍數動詞…) 時，不相容的字義不佔用該英文字的位置 (double 形容詞不擋住 double 動詞)；
+    // 一般正解維持原候選池 (亂數序列不變)，不相容候選只在選取時略過
+    if (fn !== 'regular' && !functionCompatible(fn, c)) { tallyAt(st, 'function-class-incompatible', i); continue; }
     if (seen.has(c.tnorm)) { tallyAt(st, 'duplicate-word', i); continue; }
     if (!SINGLE.test(c.target)) { tallyAt(st, 'not-single-word', i); continue; }
     if (sameFamily(c.target, info.target)) { tallyAt(st, 'same-word-family', i); continue; }
@@ -768,13 +814,15 @@ function genWordChoice(ix, info, rules) {
     // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文；1.3.0 另含已知字義表) 與題幹中文重疊 → 可能也是正解
     if (sigOverlap(tsig, c.knownSigExt) || c.closeExt.some(zh => extClose(zh, info.gloss))) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
     // 功能類別不相容的候選留在候選池 (亂數序列不變)，只在選取時略過 (accept)；統計另記
-    const cf = c.fn || (c.fn = functionClass(c));
-    if (fn !== 'regular' ? cf !== fn : SPECIAL_FUNCTION.has(cf)) tallyAt(st, 'function-class-incompatible (選取時略過)', i);
+    if (!functionCompatible(fn, c)) tallyAt(st, 'function-class-incompatible (選取時略過)', i);
     seen.add(c.tnorm);
     pool.push(c);
   }
   // 誘答這個英文字的 exclusion selection 競爭字義與題幹中文相近 (recycle「加工」之於 process「處理；加工」) → 選取時略過
-  const fnOk = c => (fn !== 'regular' ? c.fn === fn : !SPECIAL_FUNCTION.has(c.fn)) && !c.selExt.some(zh => extClose(zh, info.gloss));
+  // 誘答本身觸發單複數詞形閘門 (grocery「…(複數)」) 也不當誘答 (D2 延伸 No. 378)
+  const formGated = c => (c.formGate === undefined ? (c.formGate = !!numberFormGate(c)) : c.formGate);
+  // 誘答的字義正在教材另案審查 (審查暫緩 materialReview，如 tropic) 時不當誘答 (解析會重現待審詞形，D2 延伸 No. 378 salmon)
+  const fnOk = c => functionCompatible(fn, c) && !formGated(c) && !(ix.materialReview && ix.materialReview.has(c.senseId)) && !c.selExt.some(zh => extClose(zh, info.gloss));
   const excl = orderedExcl(b, st.firsts, st.counts);
   // 1.3.0 WC-DIST：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (避免兩個誘答實質相同)；
   // 1.4.0 另含已知字義表 (matchMode close) 指出的重疊 (dense／tight 不同時當誘答)
@@ -782,7 +830,15 @@ function genWordChoice(ix, info, rules) {
     && !a.nearWords.has(b.tnorm) && !b.nearWords.has(a.tnorm)
     && !a.selExt.some(zh => extClose(zh, b.gloss)) && !b.selExt.some(zh => extClose(zh, a.gloss));
   const pref = distractorPreference(info, false);
-  const picked = pickPreferred(pool, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: wcMutual, accept: fnOk }, pref);
+  const wcOpts = { len: info.target.length, lenOf: c => c.target.length, mutual: wcMutual, accept: fnOk };
+  let picked = null;
+  if (fn === 'multiplier-verb') {
+    // 倍數動詞正解：先試「至少 1 個倍數動詞誘答」(仍須符合及物性偏好)；沒有可用的倍數動詞時才用一般動詞
+    const mv = c => (c.fn || (c.fn = functionClass(c))) === 'multiplier-verb';
+    const r = pick(pool, 3, rnd, { ...wcOpts, prefer: mv, minPrefer: 1, required: true });
+    if (r && (!pref.prefer || r.filter(pref.prefer).length >= pref.minPrefer)) picked = r;
+  }
+  if (!picked) picked = pickPreferred(pool, rnd, wcOpts, pref);
   if (!picked) {
     const nOk = pool.filter(fnOk).length;
     const why = fn !== 'regular' ? 'insufficient-function-compatible-distractors'
@@ -897,7 +953,7 @@ function genSpelling(ix, info, rules, listening) {
   if (!listening) {
     const nf = numberFormGate(info);
     if (nf) return { skip: 'sense-form-number-mixed', note: nf };
-    cue = d2Cue(ix, info);
+    cue = d2Cue(ix, info, type);
     if (cue && cue.skip) return { skip: cue.skip, note: cue.note || '' };
   } else if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern' };
   const hint = { firstLetter: w[0], letterCount: w.replace(/[^A-Za-z]/g, '').length, partOfSpeech: info.pos };
@@ -1134,6 +1190,11 @@ export function generate(contentDir) {
   // 審查暫緩 (content/derived-holds.json)：只能「少出題」，列出的候選題不產生；移除暫緩須 Howard 確認
   const holdsPath = join(contentDir, 'derived-holds.json');
   const holds = new Map(existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []).map(h => [h.questionId, h]) : []);
+  // 5.1 D2：教材另案審查中的字義 (審查暫緩 materialReview: true，須附 senseId) 不當中翻英 1.3.0 的誘答 (選取時略過，亂數序列不變)
+  ix.materialReview = new Set([...holds.values()].filter(h => h.materialReview).map(h => {
+    if (!h.senseId || !h.questionId.includes(h.senseId.replace(/^CEEC108-/, ''))) throw new Error(`審查暫緩 ${h.questionId} 的 materialReview 需要對應的 senseId`);
+    return h.senseId;
+  }));
   // 5.1b：Howard 決定永久不出的題目 (decision: permanent-exclusion，decidedBy 須為 Howard) 以 howard-excluded 記錄略過原因 (同樣不產生)
   // 5.1b Final：Howard 同意現階段暫不開放的題目 (decision: phase-hold，保留重新審查資格，不是永久排除) 以 howard-phase-hold 記錄
   const holdReason = qid => {

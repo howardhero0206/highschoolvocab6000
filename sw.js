@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.16.2';
-const BUILD = '87c40109359b';
+const BUILD = '9e67009714e9';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -37,7 +37,7 @@ const CORE = [
   ["data/levels/L4/summary.json","67d6e5c1ee961e50062327c78daeecb723346978589ca60cf5a5a331dfbad534",200528],
   ["data/levels/L5/summary.json","f776a234d03503393edd9536e69be45579512c1841e3a0c366bb4bec594300c4",199359],
   ["data/levels/L6/summary.json","cd1f23d82aa619554590456bc53852f48e9f2eaf9472886758017f462d1ce230",196214],
-  ["data/manifest.json","4b908954956cf6ec0a3ca60bc2ec631b8d1dc275e96b894b0925cbc56be6f9b0",32510],
+  ["data/manifest.json","df47797db8e354914ea8a55ad0502ec24c86738a513eb9bc64b3de6aed3eacc9",32510],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","d7fe7ce2287189d256766b42bb7641f9c0ac185bd86bc018df28d7ec90222ef0",332449],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
@@ -86,7 +86,7 @@ const CORE = [
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
   ["js/quiz/availability.js","2479426a94133ab2175725aa3910666fa02bdf3dca4cc4f0a34437763411c0d6",5797],
   ["js/quiz/bank.js","81537c995f1b7229ec398377690950e5d3ba87a02abb911d9d94044fe1813fc0",13402],
-  ["js/quiz/builder.js","fa1946557da472c3f2132cc728928b28920b991101d19c7f6a79cb67feb02a3b",26950],
+  ["js/quiz/builder.js","762d82279e8901e081033efabdaaadd3a54dd3dbf06e695334848e731d5df681",30757],
   ["js/quiz/derived-ref.js","328b820adf650f291b01dc9d8b8f1d015ea51975612cf48683289b03cf2bbbfa",16864],
   ["js/quiz/draft-void.js","062deaac589c9a012a6b7bba81aa5d278a81205eee6d924d80abf9fa853260f6",5918],
   ["js/quiz/fingerprint.js","ee93e82fb62019b93bf0f0f524b0d44543dd24d7899f1c31852fbb354de14c46",4166],

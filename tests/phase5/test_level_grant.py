@@ -59,6 +59,9 @@ def pre_stage1_authorization(content):
     pd = L.load_json(pp)
     pd['questions'] = [q for q in pd.get('questions') or [] if q['questionId'] in m4]
     pp.write_text(json.dumps(pd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # Phase 5.1 D2：中翻英、拼字改版 1.3.0 後，v0.16.1 授權題固定在 1.2.0 (pinnedVersions)；撤銷授權的暫存副本改用目前規則的組題結果
+    # (等同撤銷授權後重新執行 build_derived)，否則固定版本題目沒有授權會被驗證拒絕 (rule-pinned-unauthorized)
+    L.revert_unauthorized_pinned(content)
 
 
 class LevelGrantTests(unittest.TestCase):

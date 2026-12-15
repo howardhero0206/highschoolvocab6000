@@ -103,8 +103,10 @@ class SevereAmbiguityTests(unittest.TestCase):
         # 只在中文義項相同或幾乎相同時排除誘答 (不用實義字重疊，避免牽動其他已審查題目)
         self.assertEqual(cool.get('matchMode'), 'close')
         self.assertEqual(strategy.get('matchMode'), 'close')
-        # 既有 14 筆維持原判斷
-        self.assertFalse([c for c in COMPETITORS if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
+        # 既有 14 筆維持原判斷 (Phase 5.1 D2 新增的共同競爭字另由 tests/phase5/test_phase51_d2.py 檢查)
+        orig = [c for c in COMPETITORS if 'D2 FINAL' not in c.get('evidence', '') and 'D2 Extended' not in c.get('evidence', '')]
+        self.assertEqual(len(orig), 16)
+        self.assertFalse([c for c in orig if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
 
     def test_calm_cool_spelling_removed(self):
         self.assertFalse(SP_CALM in QS, SP_CALM)
@@ -236,10 +238,13 @@ class PassedContentPreservedTests(unittest.TestCase):
         self.assertEqual(dec, set(STAGE1))
 
     def test_approach_separate_rereview_not_authorized(self):
-        """approach 新版另案複審 pass：只保存紀錄，不授權、不改變第一階段範圍。"""
+        """approach 新版另案複審 pass：只保存紀錄，不授權、不改變第一階段範圍。
+        Phase 5.1 D2 Remediation 中翻英改版 1.3.0 後，approach 候選題雜湊改變 → 另案 pass 失效 (紀錄保留、不沿用，須隨 D2 重新審查)。"""
         v = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'approach-separate' / 'VERIFICATION.json')
         self.assertEqual(v['question']['questionId'], WC_APPROACH)
-        self.assertEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
+        self.assertEqual(v['question']['sha256'], '000a8ebb56c6' + v['question']['sha256'][12:])          # 紀錄本身不改
+        self.assertNotEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
+        self.assertEqual(QS[WC_APPROACH]['ruleVersion'], '1.3.0')
         self.assertEqual(v['status'], 'reviewed-pass-not-authorized')
         self.assertNotIn(WC_APPROACH, STAGE1)
         pinned = {q['questionId'] for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}

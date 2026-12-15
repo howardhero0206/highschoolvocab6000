@@ -49,6 +49,9 @@ def pre_stage1_authorization(content):
     pd = L.load_json(pp)
     pd['questions'] = [q for q in pd.get('questions') or [] if q['questionId'] in m4]
     pp.write_text(json.dumps(pd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # Phase 5.1 D2：中翻英、拼字改版 1.3.0 後，v0.16.1 授權題固定在 1.2.0 (pinnedVersions)；撤銷授權的暫存副本改用目前規則的組題結果
+    # (等同撤銷授權後重新執行 build_derived)，否則固定版本題目沒有授權會被驗證拒絕 (rule-pinned-unauthorized)
+    L.revert_unauthorized_pinned(content)
 
 
 QS = all_candidates()
@@ -115,8 +118,10 @@ class EligibilityTests(unittest.TestCase):
         c = Counter(q['questionType'] for q in QS)
         # Phase 5.1b 引擎 1.3.0 (D1 Pilot 共同規則修正) 後：54,667 → 54,572 (只移除 95 題、不新增；配對 853 不變)
         # Phase 5.1b Final (D1 完整複審後)：54,572 → 54,531 (Howard 同意現階段暫不開放 39 題＋calm／cool 拼字及填空 2 題；不新增)
-        self.assertEqual(len(QS), 54531)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8966, 'spelling': 8079, 'cloze-typing': 8401, 'listening': 3272,
+        # Phase 5.1 D2 Remediation (引擎 1.4.0；ChatGPT D2 FINAL＋延伸審查的共同規則)：54,531 → 54,402
+        # (中翻英 −35、拼字 −48、例句填空 −46，只移除、不新增；英翻中、聽力、詞性辨識、配對逐題不變；每一題移除原因記錄在略過紀錄)
+        self.assertEqual(len(QS), 54402)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8931, 'spelling': 8031, 'cloze-typing': 8355, 'listening': 3272,
                                      'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):

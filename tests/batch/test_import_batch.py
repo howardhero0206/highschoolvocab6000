@@ -94,7 +94,8 @@ def make_fixture_content(root, official):
     rules['authorized'] = []          # 正式授權引用的題目不在模擬教材中
     rules['exclusions'] = []
     (c / 'quiz-rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=1), encoding='utf-8')
-    for name in ('derived-pinned.json', 'derived-holds.json', 'derived-answer-variants.json', 'authored-holds.json'):
+    # derived-cue-register.json 逐筆對應正式已核准字義 (對不上就停止組題)，模擬教材不適用，與其他正式登錄一樣清空
+    for name in ('derived-pinned.json', 'derived-holds.json', 'derived-answer-variants.json', 'authored-holds.json', 'derived-cue-register.json'):
         if (c / name).exists():
             empty_lists(c / name)
     tpls, qtpls = M.load_templates()

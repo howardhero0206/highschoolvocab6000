@@ -1,0 +1,4339 @@
+{
+ "format": "vocab6000-lab/test-fixture",
+ "source": "ChatGPT D2 Extended Risk Review FINAL (Vocabulary6000_Phase5_1_D2_Extended_Risk_Review_FINAL.zip) regression_matrix_FINAL.csv (98 筆延伸非 pass) 、positive_controls_FINAL.csv (35 個正常用法保護案例) 及 extended_review_FINAL.csv 的 318 題 pass (反向測試)；sha256 為 v0.16.1 審查時的原始內容雜湊。延伸審查不計入正式 867 題門檻。",
+ "issues": [
+  {
+   "extendedNo": 3,
+   "questionId": "Q-CEEC108-L1-0053-S003-SPD01",
+   "sha256": "3b9050117a5455c3137ab10013e316523fdf6f8501c36ea50d3eab708d23efc1",
+   "level": 1,
+   "type": "spelling",
+   "word": "away",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "adv. 移除；收起",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 5,
+   "questionId": "Q-CEEC108-L1-0229-S001-SPD01",
+   "sha256": "dc3b7869daf1a93610a265618ac04b602681e7daa38ad17b878f2fe7262d2b81",
+   "level": 1,
+   "type": "spelling",
+   "word": "dirty",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "dingy; dusty (candidate)",
+   "source_stem": "adj. 髒的；不乾淨的",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 7,
+   "questionId": "Q-CEEC108-L1-0505-S001-SPD01",
+   "sha256": "c0fe0f11d29404d26ae8bc372176bd75b2a5ebe7cb86141bcbda4a0bb55297d5",
+   "level": 1,
+   "type": "spelling",
+   "word": "lot",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "n. 大量；許多",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 12,
+   "questionId": "Q-CEEC108-L2-0777-S002-SPD01",
+   "sha256": "af08b18fe591918fb80550957868a9d3499ddb1fc812042983dce5181e3f46c5",
+   "level": 2,
+   "type": "spelling",
+   "word": "serve",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vi. 擔任；服務",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 13,
+   "questionId": "Q-CEEC108-L2-0777-S003-SPD01",
+   "sha256": "137be4ca11891ea25233913f452981a3867db8d2a6fe0f356ddf89cc446993df",
+   "level": 2,
+   "type": "spelling",
+   "word": "serve",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vt. 起…作用；有助於",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 21,
+   "questionId": "Q-CEEC108-L1-0870-S002-SPD01",
+   "sha256": "51099ceabb3246a5aef33293fa00327c4adf5a025d61b09f00d54d1c98df11f5",
+   "level": 1,
+   "type": "spelling",
+   "word": "thank",
+   "decision": "hold",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SENSE-FORM-GATE",
+   "competitors": "",
+   "source_stem": "n. 感謝(通常用複數)",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 56,
+   "questionId": "Q-CEEC108-L3-0612-S002-SPD01",
+   "sha256": "7e51dd69b0730b73c05bd618e5dacee104fb421dbcdf456ac6b68f86abe90009",
+   "level": 3,
+   "type": "spelling",
+   "word": "parcel",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "packet",
+   "source_stem": "vt. 分配；包裝",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 61,
+   "questionId": "Q-CEEC108-L3-0749-S001-SPD01",
+   "sha256": "08e3ecc87b948f9f0360ee503ee2459991915461c8939a1a00be7a47533604a0",
+   "level": 3,
+   "type": "spelling",
+   "word": "rush",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "race",
+   "source_stem": "vi. 匆忙；衝向",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 62,
+   "questionId": "Q-CEEC108-L3-0799-S002-SPD01",
+   "sha256": "680fbd1d00c5b972c564eec504642d2fe10b3c2c06b2fa0a00c43041cd776335",
+   "level": 3,
+   "type": "spelling",
+   "word": "sip",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "sup",
+   "source_stem": "n. 一小口",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 66,
+   "questionId": "Q-CEEC108-L1-0113-S001-SPD01",
+   "sha256": "36f445396dfa0caf0eb9dc00d5d9a442bc8eae514378b0b89d2ecfaa59c7f901",
+   "level": 1,
+   "type": "spelling",
+   "word": "box",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "bin",
+   "source_stem": "n. 盒子；箱子",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 72,
+   "questionId": "Q-CEEC108-L1-0175-S005-SPD01",
+   "sha256": "4fd08a3f0660c0e3bb01936c196d006efc40cea1f7ec8cbe6f08a0566bc99ee2",
+   "level": 1,
+   "type": "spelling",
+   "word": "close",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "cease",
+   "source_stem": "v. 關閉；結束",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 74,
+   "questionId": "Q-CEEC108-L2-0870-S001-SPD01",
+   "sha256": "5d50a9fdd71c1dab3c65e81497c1b2edb9473fd36a141f276dcf80e07542cfe8",
+   "level": 2,
+   "type": "spelling",
+   "word": "support",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "sustain",
+   "source_stem": "vt. 支持",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 76,
+   "questionId": "Q-CEEC108-L2-0870-S003-SPD01",
+   "sha256": "6279f245da81d2803676474eb2afeec961ce3a239d0765547170d366b352e3bf",
+   "level": 2,
+   "type": "spelling",
+   "word": "support",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "sustain",
+   "source_stem": "vt. 支撐；供養",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 123,
+   "questionId": "Q-CEEC108-L6-0642-S001-SPD01",
+   "sha256": "032a3d2a0bf5567a724faf989bc4ed77c30857e5548a573306287e8d1c93f722",
+   "level": 6,
+   "type": "spelling",
+   "word": "packet",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "parcel",
+   "source_stem": "n. 小包；封包",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 136,
+   "questionId": "Q-CEEC108-L4-0096-S002-SPD01",
+   "sha256": "bfe87faeadf7979bcc3fd815ac35f20deab05acae5264c843b2bf8c64c88d6e0",
+   "level": 4,
+   "type": "spelling",
+   "word": "blend",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vi. 融合；與環境相襯",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 141,
+   "questionId": "Q-CEEC108-L4-0361-S002-SPD01",
+   "sha256": "25fa3e48491f1027f28f54a0909e6b8bd82ec113b333f156d11cc6eeb2b73c7e",
+   "level": 4,
+   "type": "spelling",
+   "word": "estimate",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SP-CUE-PRECISION",
+   "competitors": "evaluate",
+   "source_stem": "vt. 估計",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 142,
+   "questionId": "Q-CEEC108-L6-0462-S001-SPD01",
+   "sha256": "2a954e31c3ee9ce8ba53e95191e3f15902c80b081153303500c7cb0f59a8d3ee",
+   "level": 6,
+   "type": "spelling",
+   "word": "intervene",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "interfere",
+   "source_stem": "vi. 介入；干預",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 145,
+   "questionId": "Q-CEEC108-L5-0122-S002-SPD01",
+   "sha256": "5f52fd4f8c05008dd3c0e2453c7fdb5389727f5cacf6ca2ae528d69d5ae8fe78",
+   "level": 5,
+   "type": "spelling",
+   "word": "caution",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SP-CUE-PRECISION",
+   "competitors": "counsel",
+   "source_stem": "n. 警告；告誡",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 146,
+   "questionId": "Q-CEEC108-L5-0122-S003-SPD01",
+   "sha256": "af4bea49cc3aed91945ac7b315406e867a9584c0b4e33028f399e1a074fa97e2",
+   "level": 5,
+   "type": "spelling",
+   "word": "caution",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SP-CUE-PRECISION",
+   "competitors": "counsel",
+   "source_stem": "vt. 警告；告誡",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 148,
+   "questionId": "Q-CEEC108-L5-0192-S001-SPD01",
+   "sha256": "8755e29f9d0b593229bebae258ef0a64a2dcdb271d412786b38c6d4f33ad0660",
+   "level": 5,
+   "type": "spelling",
+   "word": "concede",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "confess",
+   "source_stem": "vt. 承認；讓步承認",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 150,
+   "questionId": "Q-CEEC108-L5-0237-S001-SPD01",
+   "sha256": "88dea3883101ab397cd3088a35ffff6a9e3a618bf16c0166522840cffcd76585",
+   "level": 5,
+   "type": "spelling",
+   "word": "counsel",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SP-CUE-PRECISION",
+   "competitors": "caution",
+   "source_stem": "n. 建議；忠告(正式)",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 162,
+   "questionId": "Q-CEEC108-L5-0795-S001-SPD01",
+   "sha256": "abe54e57894ac7f39f484c6128bb49eeee42a3ea064fbf17cbd8483d40eb33c7",
+   "level": 5,
+   "type": "spelling",
+   "word": "slot",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "span",
+   "source_stem": "n. 時段",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 163,
+   "questionId": "Q-CEEC108-L5-0795-S002-SPD01",
+   "sha256": "ae4e10195a7552f0d7bcef3c994e3c3274884c090b57878042011ee193d10041",
+   "level": 5,
+   "type": "spelling",
+   "word": "slot",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "slip",
+   "source_stem": "vt. 將…插入；安排進時段",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 164,
+   "questionId": "Q-CEEC108-L5-0795-S003-SPD01",
+   "sha256": "fb3b53d0aeffaeedac0b867a59ed2f684aace1ce7f07cdb6987201e5638cbe95",
+   "level": 5,
+   "type": "spelling",
+   "word": "slot",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "slit",
+   "source_stem": "n. 狹槽",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 166,
+   "questionId": "Q-CEEC108-L5-0858-S003-SPD01",
+   "sha256": "1bb6cb4fc504330d95b370127881a2d9a0b09736330f54bb5a08abcc3eb2d601",
+   "level": 5,
+   "type": "spelling",
+   "word": "stumble",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vi. 偶然發現；偶然碰到",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 171,
+   "questionId": "Q-CEEC108-L4-0809-S001-SPD01",
+   "sha256": "71ccd1fe5363a62e43702ce35cef1737822d8507b1e4c38d264636fc9e65334a",
+   "level": 4,
+   "type": "spelling",
+   "word": "recycle",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SP-AMB",
+   "competitors": "reclaim",
+   "source_stem": "vt. 回收再利用",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 176,
+   "questionId": "Q-CEEC108-L6-0395-S001-SPD01",
+   "sha256": "a038cb42633ec1ae004aa108f671853ff410b51a803efab35fe2429d0c2f1286",
+   "level": 6,
+   "type": "spelling",
+   "word": "growl",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SP-CUE-PRECISION",
+   "competitors": "grunt",
+   "source_stem": "n. 低吼聲",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 186,
+   "questionId": "Q-CEEC108-L6-0997-S001-SPD01",
+   "sha256": "5cf6e6c2067d73f4fa82efdbd45fce14e2f16c62d2c690566744fb0c7a16443c",
+   "level": 6,
+   "type": "spelling",
+   "word": "wrestle",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "v. 摔角；努力處理",
+   "source_options": ""
+  },
+  {
+   "extendedNo": 188,
+   "questionId": "Q-CEEC108-L1-0419-S001-WCD01",
+   "sha256": "8400330446c418383f3485c44a25b313a8262f2a715d0dbe0ebd4f7cbb30e465",
+   "level": 1,
+   "type": "word-choice",
+   "word": "hundred",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 一百；百",
+   "source_options": "A. hundred / B. forward / C. uniform / D. tonight"
+  },
+  {
+   "extendedNo": 189,
+   "questionId": "Q-CEEC108-L1-0600-S001-WCD01",
+   "sha256": "f5425b635bfdb73793144b6e6fecdd09297b5d67d92d6835aab3b3119b8cd0f7",
+   "level": 1,
+   "type": "word-choice",
+   "word": "off",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "adv. 離開；關掉",
+   "source_options": "A. any / B. due / C. far / D. off"
+  },
+  {
+   "extendedNo": 191,
+   "questionId": "Q-CEEC108-L1-0886-S001-WCD01",
+   "sha256": "af984cf7e4ba4bfae0098d25808b91507138f14dfa6a0fa302ad555eed08a773",
+   "level": 1,
+   "type": "word-choice",
+   "word": "thousand",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 一千",
+   "source_options": "A. conflict / B. thousand / C. industry / D. increase"
+  },
+  {
+   "extendedNo": 193,
+   "questionId": "Q-CEEC108-L1-0034-S001-WCD01",
+   "sha256": "59f40f5d5fa386151eddbea92d1cc5000fa5a04b8edaa13e95d50a3fd7c875a5",
+   "level": 1,
+   "type": "word-choice",
+   "word": "another",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 另一個；再一個",
+   "source_options": "A. popular / B. classic / C. similar / D. another"
+  },
+  {
+   "extendedNo": 194,
+   "questionId": "Q-CEEC108-L1-0037-S001-WCD01",
+   "sha256": "80e9f7bed64fbc1750de00e89c3ac6515cd8e2c4ef0399212e99e8716478eb49",
+   "level": 1,
+   "type": "word-choice",
+   "word": "any",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 任何的；一些(疑問或否定句)",
+   "source_options": "A. any / B. pop / C. hot / D. all"
+  },
+  {
+   "extendedNo": 196,
+   "questionId": "Q-CEEC108-L1-0056-S002-WCD01",
+   "sha256": "20bbcec6862be7517fbb3bf16d549e7c630f06343bfca7c1951b2ad487dc0e4b",
+   "level": 1,
+   "type": "word-choice",
+   "word": "bad",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 嚴重的；劇烈的",
+   "source_options": "A. own / B. any / C. fit / D. bad"
+  },
+  {
+   "extendedNo": 198,
+   "questionId": "Q-CEEC108-L1-0108-S001-WCD01",
+   "sha256": "a9a4acc37d4c1474d6f466606f8bb0f2e74b88cd8673be1906770009aa5fe5d3",
+   "level": 1,
+   "type": "word-choice",
+   "word": "both",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 兩者都；兩個的",
+   "source_options": "A. real / B. both / C. sour / D. slow"
+  },
+  {
+   "extendedNo": 201,
+   "questionId": "Q-CEEC108-L1-0176-S001-WCD01",
+   "sha256": "e40569bd242b7bd63f0d5721777350059d4ddd2cdcdd507ba5d1cc9406e2f9ba",
+   "level": 1,
+   "type": "word-choice",
+   "word": "clothes",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 衣服(複數)",
+   "source_options": "A. lantern / B. average / C. clothes / D. bicycle"
+  },
+  {
+   "extendedNo": 203,
+   "questionId": "Q-CEEC108-L1-0208-S001-WCD01",
+   "sha256": "ecf1b11dfbc887bf5c758a71587dd5e9f9c41ed80f53da6bf568ca23b9d91c36",
+   "level": 1,
+   "type": "word-choice",
+   "word": "cute",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 可愛的",
+   "source_options": "A. cute / B. then / C. both / D. fine"
+  },
+  {
+   "extendedNo": 207,
+   "questionId": "Q-CEEC108-L1-0238-S001-WCD01",
+   "sha256": "40237fc75d9bab244f959d5702a20b5e0091c5502916d6dada0d73c8fda2245a",
+   "level": 1,
+   "type": "word-choice",
+   "word": "dozen",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 一打；十二個",
+   "source_options": "A. owner / B. dozen / C. diary / D. nerve"
+  },
+  {
+   "extendedNo": 208,
+   "questionId": "Q-CEEC108-L1-0250-S002-WCD01",
+   "sha256": "22a587859970744cf665eaeb10d010ee02c0f622adbc3d1cded86ad439101a23",
+   "level": 1,
+   "type": "word-choice",
+   "word": "each",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 每一個的",
+   "source_options": "A. that / B. each / C. thin / D. safe"
+  },
+  {
+   "extendedNo": 209,
+   "questionId": "Q-CEEC108-L1-0258-S003-WCD01",
+   "sha256": "95a6fe6ad93548c53f17928ba4d11162543d34a73fbc52a12322c173bea37191",
+   "level": 1,
+   "type": "word-choice",
+   "word": "either",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 兩者中任一的",
+   "source_options": "A. either / B. asleep / C. sudden / D. bright"
+  },
+  {
+   "extendedNo": 210,
+   "questionId": "Q-CEEC108-L1-0270-S003-WCD01",
+   "sha256": "09c4db02688e72ebfb8e32aece203ef54e18b8053d91a54c69a7df9872ce7496",
+   "level": 1,
+   "type": "word-choice",
+   "word": "even",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 偶數的",
+   "source_options": "A. past / B. half / C. home / D. even"
+  },
+  {
+   "extendedNo": 211,
+   "questionId": "Q-CEEC108-L1-0270-S004-WCD01",
+   "sha256": "fc8394df83201ff4f84c3fade8da608ea257109ba08e9821a10755a4c4f9d0b8",
+   "level": 1,
+   "type": "word-choice",
+   "word": "even",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 均等的；相同的",
+   "source_options": "A. only / B. each / C. late / D. even"
+  },
+  {
+   "extendedNo": 212,
+   "questionId": "Q-CEEC108-L1-0273-S001-WCD01",
+   "sha256": "899a529e6ee389c84cb779a4431042177bdfb9e63ba4394480f58c560abc4398",
+   "level": 1,
+   "type": "word-choice",
+   "word": "every",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 每一個的；每隔……的",
+   "source_options": "A. brief / B. every / C. great / D. small"
+  },
+  {
+   "extendedNo": 214,
+   "questionId": "Q-CEEC108-L1-0336-S001-WCD01",
+   "sha256": "584015aad9849184688b085b8ed6872ed2f1b59d4bf83a6f7ec64a40a4c7d2b1",
+   "level": 1,
+   "type": "word-choice",
+   "word": "full",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 滿的",
+   "source_options": "A. lazy / B. most / C. each / D. full"
+  },
+  {
+   "extendedNo": 215,
+   "questionId": "Q-CEEC108-L1-0352-S002-WCD01",
+   "sha256": "cd8b0a2650c0235777a27d5a9c979f9e2ee1436d98c3c395ee23558cd5752d4f",
+   "level": 1,
+   "type": "word-choice",
+   "word": "gloves",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 手套(複數)",
+   "source_options": "A. family / B. charge / C. fellow / D. gloves"
+  },
+  {
+   "extendedNo": 216,
+   "questionId": "Q-CEEC108-L1-0372-S001-WCD01",
+   "sha256": "22cb0a6141afb5426e13722cee7a000e1c26c0dc06aa8298d233f06d53dbf659",
+   "level": 1,
+   "type": "word-choice",
+   "word": "half",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 一半",
+   "source_options": "A. half / B. role / C. flow / D. down"
+  },
+  {
+   "extendedNo": 217,
+   "questionId": "Q-CEEC108-L1-0372-S002-WCD01",
+   "sha256": "5e9933b47acea2563d7be4a53edefc645f9c51bfb4d0ff918e6252d2f60d6a76",
+   "level": 1,
+   "type": "word-choice",
+   "word": "half",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adv. 一半地；半途",
+   "source_options": "A. most / B. dear / C. half / D. fine"
+  },
+  {
+   "extendedNo": 218,
+   "questionId": "Q-CEEC108-L1-0372-S003-WCD01",
+   "sha256": "a9feb3bce76365cb9657a993d5b56dcd092d1c2f442c52b654a589027dcfe2fa",
+   "level": 1,
+   "type": "word-choice",
+   "word": "half",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 半個的",
+   "source_options": "A. glad / B. deaf / C. east / D. half"
+  },
+  {
+   "extendedNo": 223,
+   "questionId": "Q-CEEC108-L1-0519-S001-WCD01",
+   "sha256": "8a0ea7be373768add455fcb647605db82cfb4edb619b34df51cf34474762e252",
+   "level": 1,
+   "type": "word-choice",
+   "word": "many",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 許多的",
+   "source_options": "A. many / B. sour / C. some / D. wide"
+  },
+  {
+   "extendedNo": 224,
+   "questionId": "Q-CEEC108-L1-0540-S001-WCD01",
+   "sha256": "bb04da3e179255a305ca4275740ebcd8f5b2911e60ad348fc322b6e316e00969",
+   "level": 1,
+   "type": "word-choice",
+   "word": "million",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 百萬",
+   "source_options": "A. complex / B. million / C. weekend / D. science"
+  },
+  {
+   "extendedNo": 226,
+   "questionId": "Q-CEEC108-L1-0583-S001-WCD01",
+   "sha256": "a9dce89de43ee3af97c1127deba66096cb2ee9f3683a9bbcaa23d4d45b6f0681",
+   "level": 1,
+   "type": "word-choice",
+   "word": "no",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 沒有的",
+   "source_options": "A. in / B. red / C. far / D. no"
+  },
+  {
+   "extendedNo": 229,
+   "questionId": "Q-CEEC108-L1-0615-S003-WCD01",
+   "sha256": "87e92638bce29fc23173415b22dd4765f3f072184b317a091eeec489dccc8399",
+   "level": 1,
+   "type": "word-choice",
+   "word": "out",
+   "decision": "rule-fix",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "WC-ALT",
+   "competitors": "off",
+   "source_stem": "adj. 不在家的；熄滅的",
+   "source_options": "A. any / B. off / C. wet / D. out"
+  },
+  {
+   "extendedNo": 230,
+   "questionId": "Q-CEEC108-L1-0618-S001-WCD01",
+   "sha256": "c33691f2335c452beeb234f9c51dd509b4e7792c3de033459e752287881c819e",
+   "level": 1,
+   "type": "word-choice",
+   "word": "own",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 自己的",
+   "source_options": "A. low / B. own / C. old / D. due"
+  },
+  {
+   "extendedNo": 231,
+   "questionId": "Q-CEEC108-L1-0686-S001-WCD01",
+   "sha256": "25cb37b030bca4f932b24ee3626b2d10359158603981c65f46b8c9a2c52a253b",
+   "level": 1,
+   "type": "word-choice",
+   "word": "quarter",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 四分之一",
+   "source_options": "A. fireman / B. rooster / C. mistake / D. quarter"
+  },
+  {
+   "extendedNo": 232,
+   "questionId": "Q-CEEC108-L1-0686-S002-WCD01",
+   "sha256": "6df30aeecb537c622b71f6a691eecda491698deb2903c8d0ebc8ec3fd100a781",
+   "level": 1,
+   "type": "word-choice",
+   "word": "quarter",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 一刻鐘",
+   "source_options": "A. quarter / B. slipper / C. express / D. ketchup"
+  },
+  {
+   "extendedNo": 233,
+   "questionId": "Q-CEEC108-L1-0702-S001-WCD01",
+   "sha256": "2b5ac0c1a26dcbf8e48170ad2576d2e250500864f04f5082fa4e39472e5de51f",
+   "level": 1,
+   "type": "word-choice",
+   "word": "real",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 真實的；真正的",
+   "source_options": "A. both / B. real / C. warm / D. such"
+  },
+  {
+   "extendedNo": 235,
+   "questionId": "Q-CEEC108-L1-0766-S002-WCD01",
+   "sha256": "fe32879cb0232f757df2ea49189a2fb3a217381dbcee1cee289eee087f1bf480",
+   "level": 1,
+   "type": "word-choice",
+   "word": "shoes",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 鞋子(複數)",
+   "source_options": "A. shoes / B. jeans / C. first / D. coast"
+  },
+  {
+   "extendedNo": 236,
+   "questionId": "Q-CEEC108-L1-0801-S001-WCD01",
+   "sha256": "bade286316ac35e75d090756efc36da5ec2f8fee30ecb852e667e34ca461abde",
+   "level": 1,
+   "type": "word-choice",
+   "word": "some",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 一些",
+   "source_options": "A. rich / B. shut / C. some / D. more"
+  },
+  {
+   "extendedNo": 239,
+   "questionId": "Q-CEEC108-L1-0870-S002-WCD01",
+   "sha256": "c02938f274ae4ffc3bd4919166fbc23ed3de8d7b90c7bfd6fb0a58091479493b",
+   "level": 1,
+   "type": "word-choice",
+   "word": "thank",
+   "decision": "hold",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SENSE-FORM-GATE",
+   "competitors": "",
+   "source_stem": "n. 感謝(通常用複數)",
+   "source_options": "A. extra / B. shape / C. topic / D. thank"
+  },
+  {
+   "extendedNo": 240,
+   "questionId": "Q-CEEC108-L1-0874-S002-WCD01",
+   "sha256": "f19774887f05aeabed44d79a2164aabb6ee3f58ce8160db3b89de9e3154b99ea",
+   "level": 1,
+   "type": "word-choice",
+   "word": "then",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 當時的",
+   "source_options": "A. fast / B. this / C. many / D. then"
+  },
+  {
+   "extendedNo": 241,
+   "questionId": "Q-CEEC108-L1-0876-S002-WCD01",
+   "sha256": "db4733fada2b728d196c7a0e19c780aef01d759d2d16b91e28d9edec21538e72",
+   "level": 1,
+   "type": "word-choice",
+   "word": "these",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 這些的(指示限定詞)",
+   "source_options": "A. these / B. sharp / C. silly / D. round"
+  },
+  {
+   "extendedNo": 242,
+   "questionId": "Q-CEEC108-L1-0884-S002-WCD01",
+   "sha256": "c9aeac074463e0d45680b59e523acdf388b5f8aba95e34d6ff3e6c1a47a42dde",
+   "level": 1,
+   "type": "word-choice",
+   "word": "those",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 那些的(指示限定詞)",
+   "source_options": "A. clear / B. cheap / C. super / D. those"
+  },
+  {
+   "extendedNo": 243,
+   "questionId": "Q-CEEC108-L1-0925-S001-WCD01",
+   "sha256": "e951b8f3005d7a7bb4af7ae842049f4c53137fcda8808b1f76a5d5baaf7baf52",
+   "level": 1,
+   "type": "word-choice",
+   "word": "twice",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adv. 兩次；兩倍",
+   "source_options": "A. after / B. extra / C. clean / D. twice"
+  },
+  {
+   "extendedNo": 244,
+   "questionId": "Q-CEEC108-L1-1001-S001-WCD01",
+   "sha256": "43ee4b310a2963a2755b80662c4b8f40d5d857bd0b3b61ccc4fd9ec416b488d6",
+   "level": 1,
+   "type": "word-choice",
+   "word": "zero",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 零",
+   "source_options": "A. hour / B. king / C. pose / D. zero"
+  },
+  {
+   "extendedNo": 245,
+   "questionId": "Q-CEEC108-L2-0091-S001-WCD01",
+   "sha256": "e8c76629e1bdf49428a86ee52f9714e42a14b3432cb617720314cd9bf0723550",
+   "level": 2,
+   "type": "word-choice",
+   "word": "billion",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 十億",
+   "source_options": "A. curtain / B. produce / C. western / D. billion"
+  },
+  {
+   "extendedNo": 246,
+   "questionId": "Q-CEEC108-L2-0189-S002-WCD01",
+   "sha256": "8933a3374dfd1c75465f48a730cd60eb06399f7517d1fe63d856cf52b4799eac",
+   "level": 2,
+   "type": "word-choice",
+   "word": "congratulations",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 恭喜；祝賀(常用複數)",
+   "source_options": "A. congratulations / B. representative / C. refrigerator / D. headquarters"
+  },
+  {
+   "extendedNo": 250,
+   "questionId": "Q-CEEC108-L2-0271-S001-WCD01",
+   "sha256": "97b50ff860fbf1a2719a23121f7c383845eb2432f04c83e15f5314f9bac7c29b",
+   "level": 2,
+   "type": "word-choice",
+   "word": "double",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 雙倍的；雙人的",
+   "source_options": "A. simple / B. double / C. hungry / D. humble"
+  },
+  {
+   "extendedNo": 253,
+   "questionId": "Q-CEEC108-L2-0271-S005-WCD01",
+   "sha256": "f962cfb4f2f6832527f234f84cc9232c7cefe01593ecc797a866cb22817501cb",
+   "level": 2,
+   "type": "word-choice",
+   "word": "double",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adv. 成雙地；以兩倍方式",
+   "source_options": "A. plenty / B. aboard / C. double / D. better"
+  },
+  {
+   "extendedNo": 254,
+   "questionId": "Q-CEEC108-L2-0338-S001-WCD01",
+   "sha256": "cb2f64d18134b90a626525fc94eb10a2a172b663fb2a6511ac14ee2486efaf09",
+   "level": 2,
+   "type": "word-choice",
+   "word": "fair",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 公平的；合理的",
+   "source_options": "A. some / B. half / C. wide / D. fair"
+  },
+  {
+   "extendedNo": 259,
+   "questionId": "Q-CEEC108-L2-0582-S002-WCD01",
+   "sha256": "08af296ecb03047a024acfb670e5374015e936f7f35a302ff53bb762bb6afdd8",
+   "level": 2,
+   "type": "word-choice",
+   "word": "none",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "adv. 毫不(常見於比較級)",
+   "source_options": "A. dear / B. just / C. over / D. none"
+  },
+  {
+   "extendedNo": 262,
+   "questionId": "Q-CEEC108-L2-0777-S002-WCD01",
+   "sha256": "70815edce70a2dc7a5d820e74124210119603e0b5c531008bf78d81c8054002a",
+   "level": 2,
+   "type": "word-choice",
+   "word": "serve",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vi. 擔任；服務",
+   "source_options": "A. serve / B. brake / C. clown / D. start"
+  },
+  {
+   "extendedNo": 263,
+   "questionId": "Q-CEEC108-L2-0807-S002-WCD01",
+   "sha256": "04715d2f109a5ded3fdd7a04bccea6f4e6a854a99bac4d502b01f073a418d1ed",
+   "level": 2,
+   "type": "word-choice",
+   "word": "slippers",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 拖鞋(複數)",
+   "source_options": "A. original / B. slippers / C. kangaroo / D. pleasure"
+  },
+  {
+   "extendedNo": 265,
+   "questionId": "Q-CEEC108-L2-0816-S002-WCD01",
+   "sha256": "f237e1eaf9c952e0303d6e28387e253a5f81b389d86be442181a4482a62e8dbf",
+   "level": 2,
+   "type": "word-choice",
+   "word": "socks",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 襪子(複數)",
+   "source_options": "A. socks / B. award / C. apple / D. thief"
+  },
+  {
+   "extendedNo": 271,
+   "questionId": "Q-CEEC108-L3-0057-S001-WCD01",
+   "sha256": "bac1b18a03dcff66124737ea805b5fd95c7ea57fe7f229c54a980d0b3332de83",
+   "level": 3,
+   "type": "word-choice",
+   "word": "bacteria",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 細菌(複數)",
+   "source_options": "A. murderer / B. earrings / C. bacteria / D. progress"
+  },
+  {
+   "extendedNo": 272,
+   "questionId": "Q-CEEC108-L3-0372-S001-WCD01",
+   "sha256": "6ec9b8547fb7fb746302649b3c194d69c9f8edb84d3fae388de686e7573b49c8",
+   "level": 3,
+   "type": "word-choice",
+   "word": "grocery",
+   "decision": "hold",
+   "severity": "severe",
+   "priority": "P0",
+   "rule": "SENSE-FORM-GATE",
+   "competitors": "",
+   "source_stem": "n. 食品雜貨店；食品雜貨(複數)",
+   "source_options": "A. ladybug / B. honesty / C. silence / D. grocery"
+  },
+  {
+   "extendedNo": 273,
+   "questionId": "Q-CEEC108-L3-0528-S003-WCD01",
+   "sha256": "53b65bcf4478f3ba92656798b79445823d823be327ab403a5e7dc4672d4dfa63",
+   "level": 3,
+   "type": "word-choice",
+   "word": "media",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 媒體；媒介(複數)",
+   "source_options": "A. shade / B. liver / C. craft / D. media"
+  },
+  {
+   "extendedNo": 274,
+   "questionId": "Q-CEEC108-L3-0972-S002-WCD01",
+   "sha256": "7c31d45b2cb3bc6b20030f26362603044f322187deb7fa565b59006e48e375e6",
+   "level": 3,
+   "type": "word-choice",
+   "word": "wages",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 工資(複數)",
+   "source_options": "A. chart / B. wages / C. tutor / D. blame"
+  },
+  {
+   "extendedNo": 283,
+   "questionId": "Q-CEEC108-L3-0393-S002-WCD01",
+   "sha256": "f0e2ea917925cbfd90e2bcf6f130e6b7b19ef5cfcb4c2bbcee010568eb5e8851",
+   "level": 3,
+   "type": "word-choice",
+   "word": "heap",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vt. 堆積；大量給予",
+   "source_options": "A. tire / B. ease / C. heap / D. plot"
+  },
+  {
+   "extendedNo": 285,
+   "questionId": "Q-CEEC108-L3-0612-S002-WCD01",
+   "sha256": "d76be2365d9aab08f6e81252984185b9bcc2b6bbe1c7d26b1150082d2bd74af1",
+   "level": 3,
+   "type": "word-choice",
+   "word": "parcel",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vt. 分配；包裝",
+   "source_options": "A. parcel / B. narrow / C. ignore / D. hammer"
+  },
+  {
+   "extendedNo": 287,
+   "questionId": "Q-CEEC108-L3-0718-S002-WCD01",
+   "sha256": "6f257b853c4b9a742162ba724251d1cb5432aec6a87338aaac764c794c536c8d",
+   "level": 3,
+   "type": "word-choice",
+   "word": "remote",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "adj. 微小的；渺茫的",
+   "source_options": "A. better / B. rotten / C. chilly / D. remote"
+  },
+  {
+   "extendedNo": 289,
+   "questionId": "Q-CEEC108-L3-0749-S002-WCD01",
+   "sha256": "7b6ff68a074ff5ae36ab42b7f5fe344275e9e7c80f1b36ba09edad7e40d74424",
+   "level": 3,
+   "type": "word-choice",
+   "word": "rush",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "n. 匆忙；高峰",
+   "source_options": "A. rush / B. bend / C. dash / D. sail"
+  },
+  {
+   "extendedNo": 313,
+   "questionId": "Q-CEEC108-L4-0621-S003-WCD01",
+   "sha256": "2c9c5b34ec39cf35bcf16f8e3125cb3171946bbd64943e05fb527c09d5f929d7",
+   "level": 4,
+   "type": "word-choice",
+   "word": "measures",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 措施(複數)",
+   "source_options": "A. decrease / B. petition / C. measures / D. mosquito"
+  },
+  {
+   "extendedNo": 315,
+   "questionId": "Q-CEEC108-L4-0917-S002-WCD01",
+   "sha256": "51243a2ce952e71248f2fd548e32cdbd9f49285b672bb709de099c46a394cc9f",
+   "level": 4,
+   "type": "word-choice",
+   "word": "stockings",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 長襪(複數)",
+   "source_options": "A. hostility / B. housework / C. stockings / D. publicity"
+  },
+  {
+   "extendedNo": 318,
+   "questionId": "Q-CEEC108-L5-0639-S001-WCD01",
+   "sha256": "4c229265fc33bf3a5f876a3b352a8148021a01aaa5fb797d71b4b69425f9a7fd",
+   "level": 5,
+   "type": "word-choice",
+   "word": "plural",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 複數的",
+   "source_options": "A. blonde / B. lavish / C. chubby / D. plural"
+  },
+  {
+   "extendedNo": 319,
+   "questionId": "Q-CEEC108-L5-0639-S002-WCD01",
+   "sha256": "abbbf9a3b70fcb3a477c59b818196752cb119817c8bef2788190c796fb448fd3",
+   "level": 5,
+   "type": "word-choice",
+   "word": "plural",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 複數形式",
+   "source_options": "A. plural / B. outset / C. terror / D. hybrid"
+  },
+  {
+   "extendedNo": 320,
+   "questionId": "Q-CEEC108-L5-0929-S001-WCD01",
+   "sha256": "bce4ec2161c18e339c3a7f43bca418b7b4416b4dfb8795003488c3c69600772a",
+   "level": 5,
+   "type": "word-choice",
+   "word": "triple",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "adj. 三倍的；三重的",
+   "source_options": "A. mortal / B. triple / C. random / D. coarse"
+  },
+  {
+   "extendedNo": 321,
+   "questionId": "Q-CEEC108-L5-0929-S002-WCD01",
+   "sha256": "d04fafe52c81cd115ac0d2899a4209877e98a8ab006f775abb8f29b2cb6894c6",
+   "level": 5,
+   "type": "word-choice",
+   "word": "triple",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "v. 增至三倍；使成三倍",
+   "source_options": "A. hazard / B. staple / C. marvel / D. triple"
+  },
+  {
+   "extendedNo": 322,
+   "questionId": "Q-CEEC108-L5-0929-S003-WCD01",
+   "sha256": "fd1f39805d5a979d2e607f0be4bc950e1e21cbcbf1945d36bedd90a8d9d73185",
+   "level": 5,
+   "type": "word-choice",
+   "word": "triple",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUM-FUNCTION",
+   "competitors": "",
+   "source_stem": "n. 三壘安打；三倍量",
+   "source_options": "A. plunge / B. orphan / C. escort / D. triple"
+  },
+  {
+   "extendedNo": 325,
+   "questionId": "Q-CEEC108-L6-0407-S002-WCD01",
+   "sha256": "3ad712b2298e845fa3bce27314946509e832db06059559bb00b920ab2a053673",
+   "level": 6,
+   "type": "word-choice",
+   "word": "headphones",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 耳機(常用複數)",
+   "source_options": "A. specialist / B. apprentice / C. complement / D. headphones"
+  },
+  {
+   "extendedNo": 326,
+   "questionId": "Q-CEEC108-L6-0826-S002-WCD01",
+   "sha256": "05fe6c7895041712f361356f5ad56229500321995791d6ae7f07bce653bbc3b1",
+   "level": 6,
+   "type": "word-choice",
+   "word": "sneakers",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-NUMBER",
+   "competitors": "",
+   "source_stem": "n. 運動鞋(美式，複數)",
+   "source_options": "A. goodwill / B. sneakers / C. literacy / D. outsider"
+  },
+  {
+   "extendedNo": 358,
+   "questionId": "Q-CEEC108-L5-0145-S002-WCD01",
+   "sha256": "d5b8fc5c41472764e89dcfa9ba6455f39fd8e852a75e88b3ceaf1f1de8db7015",
+   "level": 5,
+   "type": "word-choice",
+   "word": "cling",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "vi. 堅持；執著於(觀念、希望)",
+   "source_options": "A. cling / B. refer / C. curse / D. plead"
+  },
+  {
+   "extendedNo": 368,
+   "questionId": "Q-CEEC108-L5-0529-S001-WCD01",
+   "sha256": "81ef2d79750c795399ed4d0053af0389acd74a7a7209c83640845ad5ea6c6bf1",
+   "level": 5,
+   "type": "word-choice",
+   "word": "meantime",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "n. 其間",
+   "source_options": "A. genetics / B. rhetoric / C. meantime / D. cucumber"
+  },
+  {
+   "extendedNo": 378,
+   "questionId": "Q-CEEC108-L5-0750-S001-WCD01",
+   "sha256": "a5bf2de1b08ceb9fdd177718241a76fef2f6bc4be40b6ebfc584384b5d90a66e",
+   "level": 5,
+   "type": "word-choice",
+   "word": "salmon",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "SENSE-FORM-GATE",
+   "competitors": "",
+   "source_stem": "n. 鮭魚",
+   "source_options": "A. salmon / B. tropic / C. entity / D. browse"
+  },
+  {
+   "extendedNo": 385,
+   "questionId": "Q-CEEC108-L5-0886-S001-WCD01",
+   "sha256": "66cf3cd79b61f83efb830236c3f830cbbe403713e3074fb2d95a746235091fe0",
+   "level": 5,
+   "type": "word-choice",
+   "word": "tactic",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-SEMANTIC-OVERLAP",
+   "competitors": "recipe",
+   "source_stem": "n. 策略；手段",
+   "source_options": "A. recipe / B. pebble / C. reform / D. tactic"
+  },
+  {
+   "extendedNo": 388,
+   "questionId": "Q-CEEC108-L5-0987-S002-WCD01",
+   "sha256": "cef7d86373ba526eeffaa8e7a95b702e8773702dd8b4cf5bf26d93c7a4cd3aa1",
+   "level": 5,
+   "type": "word-choice",
+   "word": "whereabouts",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-FUNCTION",
+   "competitors": "",
+   "source_stem": "adv. 在哪一帶",
+   "source_options": "A. furthermore / B. whereabouts / C. invariably / D. supposedly"
+  },
+  {
+   "extendedNo": 391,
+   "questionId": "Q-CEEC108-L6-0061-S001-WCD01",
+   "sha256": "96b68dca136bff80d665a66b8255acfec0c72d44a304a9243e624094da18188f",
+   "level": 6,
+   "type": "word-choice",
+   "word": "astray",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "adv. 迷路；誤入歧途",
+   "source_options": "A. upwards / B. astray / C. deadly / D. bodily"
+  },
+  {
+   "extendedNo": 398,
+   "questionId": "Q-CEEC108-L6-0213-S002-WCD01",
+   "sha256": "07187fcff2be988fd2e40ea8aea5f8a9174bbc02baa14fa99eeb1cfc00bb6b63",
+   "level": 6,
+   "type": "word-choice",
+   "word": "cultivate",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "WC-SEMANTIC-OVERLAP",
+   "competitors": "formulate",
+   "source_stem": "vt. 培養；發展；建立",
+   "source_options": "A. cultivate / B. implement / C. alternate / D. formulate"
+  },
+  {
+   "extendedNo": 415,
+   "questionId": "Q-CEEC108-L6-0997-S001-WCD01",
+   "sha256": "f8d0100fcb4ab2e19bca1439b4282b06b2f0e29b501a8e415c608c3ff6461c11",
+   "level": 6,
+   "type": "word-choice",
+   "word": "wrestle",
+   "decision": "rule-fix",
+   "severity": "moderate",
+   "priority": "P1",
+   "rule": "CUE-CONSTRUCTION",
+   "competitors": "",
+   "source_stem": "v. 摔角；努力處理",
+   "source_options": "A. wrestle / B. animate / C. corrupt / D. preside"
+  }
+ ],
+ "positiveControls": [
+  {
+   "extendedNo": 329,
+   "questionId": "Q-CEEC108-L6-0642-S001-WCD01",
+   "sha256": "f5c47fc82a8fe099ecb532c0bc11b22d3bc1c63e618b73cd1109a10025d3c7be",
+   "word": "packet",
+   "source_stem": "n. 小包；封包",
+   "source_options": "A. mentor / B. canvas / C. packet / D. outset",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 331,
+   "questionId": "Q-CEEC108-L4-0092-S001-WCD01",
+   "sha256": "69e489c871655750852c287323bf6b1d4db0064c80dbccfa7ed31f27e55f5c97",
+   "word": "bin",
+   "source_stem": "n. 垃圾桶；容器",
+   "source_options": "A. sin / B. dew / C. bin / D. rag",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 334,
+   "questionId": "Q-CEEC108-L4-0114-S001-WCD01",
+   "sha256": "e67a72c182be3b8f0a6764b638edee91c2dd0650768c5075568c8bc47fe40cfe",
+   "word": "calculation",
+   "source_stem": "n. 計算；算式",
+   "source_options": "A. anniversary / B. calculation / C. bureaucracy / D. combination",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 335,
+   "questionId": "Q-CEEC108-L4-0114-S002-WCD01",
+   "sha256": "279fddafd950b549de3aa9d5625168a94ec069ffcd8fbf5d6a8719cdae99a1b5",
+   "word": "calculation",
+   "source_stem": "n. 盤算；斟酌利害",
+   "source_options": "A. calculation / B. appointment / C. consequence / D. recognition",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 336,
+   "questionId": "Q-CEEC108-L4-0128-S001-WCD01",
+   "sha256": "33bfbfa38909cb832201c648492d96182c6b9cbb30dfb6a3fc2f927c64e3b9ac",
+   "word": "cease",
+   "source_stem": "v. 停止；終止",
+   "source_options": "A. cease / B. trace / C. scrub / D. steam",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 343,
+   "questionId": "Q-CEEC108-L4-0361-S002-WCD01",
+   "sha256": "1e30ca0cdea9e6efd30eb5c4c77d4462ed5b2a7056997c0e120b066f9a8f8793",
+   "word": "estimate",
+   "source_stem": "vt. 估計",
+   "source_options": "A. acquaint / B. estimate / C. regulate / D. restrict",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 344,
+   "questionId": "Q-CEEC108-L4-0363-S001-WCD01",
+   "sha256": "297c80c4aa10e57544037df4696a0a568ca6fb0a34ef988d69915f8b33b0b895",
+   "word": "evaluate",
+   "source_stem": "vt. 評估",
+   "source_options": "A. bankrupt / B. comprise / C. evaluate / D. tolerate",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 346,
+   "questionId": "Q-CEEC108-L4-0554-S001-WCD01",
+   "sha256": "116286d395c3309694b4dc96deb1d3baaaf490d7930d8f698f89a593e42a9210",
+   "word": "interfere",
+   "source_stem": "vi. 干涉；妨礙",
+   "source_options": "A. immigrate / B. negotiate / C. elaborate / D. interfere",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 348,
+   "questionId": "Q-CEEC108-L6-0462-S001-WCD01",
+   "sha256": "510b994afd92c16e016999cec2034df43578dabf37e790e91f0726a739d82ba3",
+   "word": "intervene",
+   "source_stem": "vi. 介入；干預",
+   "source_options": "A. alternate / B. elaborate / C. intervene / D. persevere",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 349,
+   "questionId": "Q-CEEC108-L4-0196-S001-WCD01",
+   "sha256": "840528cf7d6bdf97ada981e85678b6443b60bb329bd365720d91aa2009372902",
+   "word": "consult",
+   "source_stem": "vt. 諮詢；請教；查閱",
+   "source_options": "A. diagram / B. predict / C. consult / D. cushion",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 354,
+   "questionId": "Q-CEEC108-L5-0122-S002-WCD01",
+   "sha256": "00960f8b52c6d701fddce77cf3254609f6f7c3138acf5ce674ef9e80492ede84",
+   "word": "caution",
+   "source_stem": "n. 警告；告誡",
+   "source_options": "A. pianist / B. caution / C. hormone / D. cottage",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 359,
+   "questionId": "Q-CEEC108-L5-0192-S001-WCD01",
+   "sha256": "b2d0469bc31c15f36dbeca8a87eea30366c7578bb67a9d58819aa78cd3a7577b",
+   "word": "concede",
+   "source_stem": "vt. 承認；讓步承認",
+   "source_options": "A. exclaim / B. neglect / C. concede / D. narrate",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 363,
+   "questionId": "Q-CEEC108-L5-0237-S002-WCD01",
+   "sha256": "2762333d4322f12c7f2a342d2e48849ec61033d491c3054d2011ddae37666ca7",
+   "word": "counsel",
+   "source_stem": "n. 法律顧問；律師",
+   "source_options": "A. apology / B. pastime / C. website / D. counsel",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 364,
+   "questionId": "Q-CEEC108-L5-0237-S003-WCD01",
+   "sha256": "fdf441552181b6f23aa061caf9b911f14cf0b670e8c895d31e88509941ea19a2",
+   "word": "counsel",
+   "source_stem": "vt. 勸告；提供諮商",
+   "source_options": "A. counsel / B. recruit / C. upgrade / D. involve",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 366,
+   "questionId": "Q-CEEC108-L5-0323-S001-WCD01",
+   "sha256": "b7e485bfae04c47b1f97f1b6d28b5336519415a6c85e7f1d7f1be5a6329c3ac9",
+   "word": "elaborate",
+   "source_stem": "adj. 詳盡的；精巧的",
+   "source_options": "A. evergreen / B. elaborate / C. tentative / D. wholesale",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 367,
+   "questionId": "Q-CEEC108-L5-0323-S002-WCD01",
+   "sha256": "f6883907d886ee2b65ea65a8eee261b33a1c0dad3c2287b4722b1ca0ef904cdf",
+   "word": "elaborate",
+   "source_stem": "vi. 詳細說明 (搭配：___ on a point)",
+   "source_options": "A. elaborate / B. honeymoon / C. persevere / D. surrender",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 374,
+   "questionId": "Q-CEEC108-L5-0733-S001-WCD01",
+   "sha256": "1582cd6aad16cec86f8bc7760d596efe5cf35a60b0e2dc65341062bb168cf83a",
+   "word": "reverse",
+   "source_stem": "vt. 逆轉；撤銷",
+   "source_options": "A. analyze / B. caution / C. reverse / D. compose",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 377,
+   "questionId": "Q-CEEC108-L5-0733-S004-WCD01",
+   "sha256": "b0923135192460d9669c76f892a8a24bd3eeee81a84b7697ae1b932596369bd1",
+   "word": "reverse",
+   "source_stem": "vt. 倒車；使倒退",
+   "source_options": "A. fulfill / B. terrace / C. reverse / D. excerpt",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 380,
+   "questionId": "Q-CEEC108-L5-0795-S002-WCD01",
+   "sha256": "15f3aae00adf06b35268c4c3aa447ee627c079b657c7c8c78ae0b1444168a01b",
+   "word": "slot",
+   "source_stem": "vt. 將…插入；安排進時段",
+   "source_options": "A. grip / B. ward / C. slot / D. gear",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 381,
+   "questionId": "Q-CEEC108-L5-0795-S003-WCD01",
+   "sha256": "511faa07f1ba86de83f03d5e0104ee9a31bba128512e4b7d6632341093991a3a",
+   "word": "slot",
+   "source_stem": "n. 狹槽",
+   "source_options": "A. bond / B. loop / C. slot / D. pier",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 382,
+   "questionId": "Q-CEEC108-L5-0858-S001-WCD01",
+   "sha256": "4e76b957fa13dfb94939625094a84481e9b40bf6523cce3a139334cd629d7c33",
+   "word": "stumble",
+   "source_stem": "vi. 絆倒；蹣跚",
+   "source_options": "A. convene / B. stumble / C. broaden / D. retreat",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 384,
+   "questionId": "Q-CEEC108-L5-0879-S001-WCD01",
+   "sha256": "2785c06166853f8194b4b7f3f640dc3411995022597b6baed1b852d859f7c744",
+   "word": "sustain",
+   "source_stem": "vt. 維持；使持續",
+   "source_options": "A. caution / B. provoke / C. sustain / D. cherish",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 389,
+   "questionId": "Q-CEEC108-L4-0656-S001-WCD01",
+   "sha256": "1a048e1e79a9fe2d79969ac97be73acc9ae54b0c0cdfb7e8769271eb1fbcdc3e",
+   "word": "muddy",
+   "source_stem": "adj. 泥濘的",
+   "source_options": "A. dense / B. nasty / C. tight / D. muddy",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 390,
+   "questionId": "Q-CEEC108-L4-0809-S001-WCD01",
+   "sha256": "399a12b82e8f780c9aaa245d302322519839435bf5e3aca2bd7e0a6b0e2e6450",
+   "word": "recycle",
+   "source_stem": "vt. 回收再利用",
+   "source_options": "A. massage / B. release / C. worship / D. recycle",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 397,
+   "questionId": "Q-CEEC108-L6-0213-S001-WCD01",
+   "sha256": "d63f2ce02e239ca77807e3475eba38202858911e1ded0235956c492e18873d5d",
+   "word": "cultivate",
+   "source_stem": "vt. 耕種；栽培",
+   "source_options": "A. integrate / B. cultivate / C. prescribe / D. humiliate",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 399,
+   "questionId": "Q-CEEC108-L6-0350-S001-WCD01",
+   "sha256": "ac35e7908a116e55f109350d2d0227849a2fbf3b1e9e0808f6599f4cb331b177",
+   "word": "flake",
+   "source_stem": "n. 薄片；碎片",
+   "source_options": "A. scent / B. flake / C. attic / D. mount",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 400,
+   "questionId": "Q-CEEC108-L6-0350-S002-WCD01",
+   "sha256": "60449068c7f724b8b56e6c16d002c17e2ecc80ab908dc865be29c67d6855c6e3",
+   "word": "flake",
+   "source_stem": "vi. 剝落",
+   "source_options": "A. flake / B. blast / C. hover / D. growl",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 401,
+   "questionId": "Q-CEEC108-L6-0358-S001-WCD01",
+   "sha256": "331802a247d0269e6ee4f5de948d8d8eaf3fa072a04d9580138b0aff61b6a5a8",
+   "word": "forsake",
+   "source_stem": "vt. 捨棄；放棄",
+   "source_options": "A. shuffle / B. abolish / C. forsake / D. harness",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 403,
+   "questionId": "Q-CEEC108-L6-0395-S002-WCD01",
+   "sha256": "03d07d5382d48b9c7775ed80d7e721b9f3aa8e0de2317da010816ff3e8b19919",
+   "word": "growl",
+   "source_stem": "vi. 低吼",
+   "source_options": "A. whine / B. dwell / C. hover / D. growl",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 405,
+   "questionId": "Q-CEEC108-L6-0402-S001-WCD01",
+   "sha256": "fe7402f4258fca05b112ee063d3e88a83006ac9f5e8619955fc303ac2cc4cfa8",
+   "word": "harass",
+   "source_stem": "vt. 騷擾；侵擾",
+   "source_options": "A. deafen / B. harass / C. seduce / D. anchor",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 408,
+   "questionId": "Q-CEEC108-L6-0410-S002-WCD01",
+   "sha256": "025ef2901c07399a5bfd1cabaedc4aa7bd395fe820051c5c4c7a390eb09cb05a",
+   "word": "hedge",
+   "source_stem": "v. 避免明確承諾；規避風險",
+   "source_options": "A. mound / B. yield / C. hedge / D. squat",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 411,
+   "questionId": "Q-CEEC108-L6-0574-S001-WCD01",
+   "sha256": "90ba4e1e4d51976507ddf8e52f601d957b2b346e7743b4b6e39845cf2cc24a84",
+   "word": "motto",
+   "source_stem": "n. 座右銘；格言",
+   "source_options": "A. stray / B. batch / C. gloom / D. motto",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 412,
+   "questionId": "Q-CEEC108-L6-0692-S001-WCD01",
+   "sha256": "dddc5eedd8ef1095ae9da0fdfc7546a46537ad6312fe75dcebd0e5dbd7465d3a",
+   "word": "preside",
+   "source_stem": "vi. 主持；主管 (搭配：___ over a meeting)",
+   "source_options": "A. qualify / B. banquet / C. preside / D. consent",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 414,
+   "questionId": "Q-CEEC108-L6-0936-S001-WCD01",
+   "sha256": "6f6a9d3b580b7492836415b03659f81d02505b78e61031505f0cb6935d50ec56",
+   "word": "twilight",
+   "source_stem": "n. 暮光；黃昏",
+   "source_options": "A. duration / B. lawmaker / C. twilight / D. suitcase",
+   "decision": "pass"
+  },
+  {
+   "extendedNo": 416,
+   "questionId": "Q-CEEC108-L6-0997-S002-WCD01",
+   "sha256": "30e67e968a9526707bf047cd445efe69f9e7bba1f636ace712868b3fbd659074",
+   "word": "wrestle",
+   "source_stem": "n. 摔角；艱難努力",
+   "source_options": "A. despair / B. sparrow / C. wrestle / D. wrinkle",
+   "decision": "pass"
+  }
+ ],
+ "passItems": [
+  {
+   "extendedNo": 1,
+   "questionId": "Q-CEEC108-L1-0053-S001-SPD01",
+   "sha256": "cfb9bdda08344153f676bd51c8cb4531843a19944f10903c80ec48334d0ca5d0",
+   "word": "away",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 2,
+   "questionId": "Q-CEEC108-L1-0053-S002-SPD01",
+   "sha256": "bb6e7dbc8004951a137156afbd807df113c15d4ede19edd6dfaf58717ef812fa",
+   "word": "away",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 4,
+   "questionId": "Q-CEEC108-L1-0155-S002-SPD01",
+   "sha256": "2b2658fdabab4e6bf3b9b910771ca4173eb0c25764e70fcf4482d6068b809f9c",
+   "word": "chair",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 6,
+   "questionId": "Q-CEEC108-L1-0229-S003-SPD01",
+   "sha256": "728bffbf12fdc192b95c419ffa9f90fb6a7f10326d70a107c683869fab4fce8f",
+   "word": "dirty",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 8,
+   "questionId": "Q-CEEC108-L1-0600-S002-SPD01",
+   "sha256": "bba04bcfc5bac5591b14f6a25367445c4c771cf231acbc1c340f97d68932a4ce",
+   "word": "off",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 9,
+   "questionId": "Q-CEEC108-L1-0600-S003-SPD01",
+   "sha256": "c184ff176fca40c6aa01e96b9e44718420f8dc923ddd9f10cd03e5ea254bc851",
+   "word": "off",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 10,
+   "questionId": "Q-CEEC108-L2-0573-S001-SPD01",
+   "sha256": "0147f5e669e5204c519c4baeba6330ad46db8f47aabf087e67ee6dd992c17ca1",
+   "word": "negative",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 11,
+   "questionId": "Q-CEEC108-L2-0777-S001-SPD01",
+   "sha256": "58da396e431e53ae55c321a2f02d7013a9b3d14213a7dd6e3fb9ca929e79a34d",
+   "word": "serve",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 14,
+   "questionId": "Q-CEEC108-L1-0153-S001-SPD01",
+   "sha256": "85813324099608e670c12c53a7a6cee693a02051e1c53d77034c73af72d97de3",
+   "word": "center",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 15,
+   "questionId": "Q-CEEC108-L1-0153-S002-SPD01",
+   "sha256": "d967ed4f513d1ebca6330ab186b780bfbebd60cfa44d6ca3bb2f986f9aae5506",
+   "word": "center",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 16,
+   "questionId": "Q-CEEC108-L1-0183-S001-SPD01",
+   "sha256": "84d7ff56ae27206b06733d4b1f3ac0a95283a9eb26fbb67d3425450a81349e85",
+   "word": "color",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 17,
+   "questionId": "Q-CEEC108-L1-0183-S002-SPD01",
+   "sha256": "2893f03286c1af90f8ce3a7a608f87a1ce5e37ddd9c6268afd52d084adda4107",
+   "word": "color",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 18,
+   "questionId": "Q-CEEC108-L1-0361-S002-SPD01",
+   "sha256": "8b6afe195dfe4c33213379d972960cc6278f5557ddd2e5e4a7b0f904af7d8e32",
+   "word": "gray",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 19,
+   "questionId": "Q-CEEC108-L1-0361-S003-SPD01",
+   "sha256": "049c5cdcfd5c00ec17c7e77e05655efc452806a8e515bd10460dbfc6b1eabe6d",
+   "word": "gray",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 20,
+   "questionId": "Q-CEEC108-L1-0680-S002-SPD01",
+   "sha256": "2fcf80221b58252df541dddb183a62194e11b949433aecdc30a253b16e3cde26",
+   "word": "program",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 22,
+   "questionId": "Q-CEEC108-L2-0248-S001-SPD01",
+   "sha256": "2867cb9d1168ea065f0fb18a25957cb53984346e4655cd839478c7b617123b70",
+   "word": "dialogue",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 23,
+   "questionId": "Q-CEEC108-L2-0255-S002-SPD01",
+   "sha256": "305cc1763af252ec9b58f6de7393ff3b79a645432f86a0213ca7f6374c260a4b",
+   "word": "direction",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 24,
+   "questionId": "Q-CEEC108-L2-0301-S001-SPD01",
+   "sha256": "480c06dd1d10e29756c2b2303b2db906b8f551aacc0a39b0f3877cc611bb3cf9",
+   "word": "emphasize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 25,
+   "questionId": "Q-CEEC108-L2-0343-S001-SPD01",
+   "sha256": "0ba13ffd7b146978a27e9fcd6d7f72ccb4bb5941fe9e306b73cad2035afdbed9",
+   "word": "favor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 26,
+   "questionId": "Q-CEEC108-L2-0343-S002-SPD01",
+   "sha256": "a5d421d5e6624ed3fbb20f01d95ee61aad290d5103b58e9d0a39339f712567f1",
+   "word": "favor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 27,
+   "questionId": "Q-CEEC108-L2-0343-S003-SPD01",
+   "sha256": "dd1520c0371a73c21c7efeb6b97ace4327409155c8286743e8428fe1d58bf23d",
+   "word": "favor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 28,
+   "questionId": "Q-CEEC108-L2-0344-S001-SPD01",
+   "sha256": "eed318c038f7e5b44cefff195798721d1c7b279a51209ed0b70870a445f917e0",
+   "word": "favorite",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 29,
+   "questionId": "Q-CEEC108-L2-0344-S002-SPD01",
+   "sha256": "bcf054aa12b002c2a6a87470e3daa2a139eaaccf5102b402983b1d0495d0e2e6",
+   "word": "favorite",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 30,
+   "questionId": "Q-CEEC108-L2-0360-S001-SPD01",
+   "sha256": "10db93e533d2ebf2b5f8ffd724bb9bf8499aba9b074791dc998ef1a28346f348",
+   "word": "flag",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 31,
+   "questionId": "Q-CEEC108-L2-0480-S001-SPD01",
+   "sha256": "b15c4f74f1fbe99137b6b5cd3a3627d8551c21ffc61e391ac8e16d9fc0f56158",
+   "word": "judgment",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 32,
+   "questionId": "Q-CEEC108-L2-0480-S002-SPD01",
+   "sha256": "34dbb9d2d4cc0faa40e8bdb65579df3ce0ce117d376ad611e78548590c815784",
+   "word": "judgement",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 33,
+   "questionId": "Q-CEEC108-L2-0545-S001-SPD01",
+   "sha256": "4aef0e76528efe87379459b1f6cf9d19b5c5deb98e808ecbc0ee98faeb8f5c0c",
+   "word": "meter",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 34,
+   "questionId": "Q-CEEC108-L2-0574-S001-SPD01",
+   "sha256": "e2f9c0d4a4e3675833ebbc0e349f3008e3a4f6873840f1faaeb4a4c913ce2050",
+   "word": "neighbor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 35,
+   "questionId": "Q-CEEC108-L2-0601-S001-SPD01",
+   "sha256": "f93cc412f56192909ae48886cc710bb7d4cf0e8f5f49c81e0084b52dc5f35ed2",
+   "word": "organization",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 36,
+   "questionId": "Q-CEEC108-L2-0607-S001-SPD01",
+   "sha256": "dd71ce8a526698dbb08c69cd52475c57c20ec3c784fde2daaa32a5f2311d2bd0",
+   "word": "pajamas",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 37,
+   "questionId": "Q-CEEC108-L2-0706-S001-SPD01",
+   "sha256": "54c4befb6e84d752f910cff1e03b407a22d0302bc2993e484cec8f6050abb449",
+   "word": "realize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 38,
+   "questionId": "Q-CEEC108-L2-0894-S004-SPD01",
+   "sha256": "38973d89caaddebf406741e15a55472a731fc560624fb521941f52ad46b1d663",
+   "word": "term",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 39,
+   "questionId": "Q-CEEC108-L3-0030-S001-SPD01",
+   "sha256": "3ed8d45a3f9bca01b43ce2489237f22b70d5cedb01d5d07e5de763a619143df5",
+   "word": "apologize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 40,
+   "questionId": "Q-CEEC108-L3-0057-S001-SPD01",
+   "sha256": "5e1d8faf5d69520f4935d79f9e49e8f2a81d33ec587f8f366acea0274ef3377e",
+   "word": "bacteria",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 41,
+   "questionId": "Q-CEEC108-L3-0168-S001-SPD01",
+   "sha256": "7f449aad2ac7d05439edbae228d69fa520e181a10bed081038bb9a1245107ef5",
+   "word": "colorful",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 42,
+   "questionId": "Q-CEEC108-L3-0256-S001-SPD01",
+   "sha256": "0197bcf63dd7d4b4ba31d300f2a47b63d63eeb2b2807d7fd47f5c3e5d9255627",
+   "word": "doughnut",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 43,
+   "questionId": "Q-CEEC108-L3-0305-S001-SPD01",
+   "sha256": "05d94c1621632ebebea5c889aab5ccb627c1c2d3403cf9de905ba0b238d8eeae",
+   "word": "fade",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 44,
+   "questionId": "Q-CEEC108-L3-0326-S001-SPD01",
+   "sha256": "e2a21375ee7ddc512b59d812f67dc833a72a0211616999c08baf6d26c5efe4c4",
+   "word": "flavor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 45,
+   "questionId": "Q-CEEC108-L3-0326-S002-SPD01",
+   "sha256": "9bf973176009a9100b98775a375b75a89d5a2552e6a2b37bc131f0fec48ce57d",
+   "word": "flavor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 46,
+   "questionId": "Q-CEEC108-L3-0382-S001-SPD01",
+   "sha256": "3980d1a404b455e95ea442ec4fb1eaad01cac951cb1a51a012c67806c4df8254",
+   "word": "harbor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 47,
+   "questionId": "Q-CEEC108-L3-0393-S001-SPD01",
+   "sha256": "e8ce51914eb0d35b49b8954142efd3b3b7c0a459ae1ab229a38b7d6c20f612f4",
+   "word": "heap",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 48,
+   "questionId": "Q-CEEC108-L3-0409-S001-SPD01",
+   "sha256": "b368fb05952ee780fb481b0d446d9b5528d5ca6b1506fefe800212f65a925682",
+   "word": "honor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 49,
+   "questionId": "Q-CEEC108-L3-0409-S002-SPD01",
+   "sha256": "26d37021102ccb27a82d89be003e4b3706498d0c3fcfa9731cf8bd56d27ba784",
+   "word": "honor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 50,
+   "questionId": "Q-CEEC108-L3-0419-S001-SPD01",
+   "sha256": "2579dbd1945f6f8d640cdf8bc3803442b74225576a6839e85046613c6209f487",
+   "word": "humor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 51,
+   "questionId": "Q-CEEC108-L3-0456-S001-SPD01",
+   "sha256": "cb6c895a7c2773c73a5e7f0f1521175ac1f5b2e3fd20afff97511cd6c2ecc529",
+   "word": "jewelry",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 52,
+   "questionId": "Q-CEEC108-L3-0521-S001-SPD01",
+   "sha256": "fa19b0ee27fdf05527af915f11895e065bdf4137a97b85cfe93890cdd0095b5c",
+   "word": "marvelous",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 53,
+   "questionId": "Q-CEEC108-L3-0528-S003-SPD01",
+   "sha256": "785bf7875fb1a3618c901309c73b8204b6b5c40a255f60aed83c2bcc820daab7",
+   "word": "media",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 54,
+   "questionId": "Q-CEEC108-L3-0571-S001-SPD01",
+   "sha256": "e622fdf387e940cccf80a8b6d2597265f2b9ce68bfb4dcc3d3e4aa54682a3dcd",
+   "word": "neighborhood",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 55,
+   "questionId": "Q-CEEC108-L3-0591-S001-SPD01",
+   "sha256": "e1fb82c03e250349ab3bd7bf6a9aab21e69e2046e6c544a410a3b9f98e71ace7",
+   "word": "organize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 57,
+   "questionId": "Q-CEEC108-L3-0704-S001-SPD01",
+   "sha256": "6f9aec16a9a90160faba93ed240bcc7281e7805c90afa72e4147337d41a5078f",
+   "word": "recognize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 58,
+   "questionId": "Q-CEEC108-L3-0718-S001-SPD01",
+   "sha256": "90596b15e4a22a14af3c006e00c8a048d82c901d0bd2360db5983b528e43cd80",
+   "word": "remote",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 59,
+   "questionId": "Q-CEEC108-L3-0748-S001-SPD01",
+   "sha256": "29b70cb5df03bf9587f496912040b7b430a971ecae7dea0b35fea648bbc125eb",
+   "word": "rumor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 60,
+   "questionId": "Q-CEEC108-L3-0748-S002-SPD01",
+   "sha256": "0b803ec8e481bbf68f4d9a1780dd4af6e8bf7b80a0f302d8dc94586dfe0cf5ed",
+   "word": "rumor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 63,
+   "questionId": "Q-CEEC108-L3-0803-S001-SPD01",
+   "sha256": "1531af7959725903884c3a597f06e3ecf679b83e2f3dcc7567fdb2aaedcdde4d",
+   "word": "skillful",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 64,
+   "questionId": "Q-CEEC108-L3-0926-S001-SPD01",
+   "sha256": "f5ca5eaf8f75f4d5014d5a44badcf8b5a2839582bcd6d4e2be2f05543e5b5ab0",
+   "word": "traveler",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 65,
+   "questionId": "Q-CEEC108-L1-0057-S001-SPD01",
+   "sha256": "0cdec2a76c7e4f31c25a4c9019983ca359aa7d3bdccd96db9eac5c13f65de4c2",
+   "word": "bag",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 67,
+   "questionId": "Q-CEEC108-L1-0113-S002-SPD01",
+   "sha256": "6661c5eaf0cd452e3b72c5d2c126a3e294f71267badda6284320d3aedee6c551",
+   "word": "box",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 68,
+   "questionId": "Q-CEEC108-L1-0175-S001-SPD01",
+   "sha256": "5e88934d987f5d2ab516defaae81599c8e090934b10a4fa8b2a08012f343a96d",
+   "word": "close",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 69,
+   "questionId": "Q-CEEC108-L1-0175-S002-SPD01",
+   "sha256": "10aab6e8a8711bb8e392704209b4fd50dbe96d2850d604a100bac5ea98ba0192",
+   "word": "close",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 70,
+   "questionId": "Q-CEEC108-L1-0175-S003-SPD01",
+   "sha256": "059e91e685730117307b47e619ec9a7ecd256afedcd8ad014acc4f529e2dbd13",
+   "word": "close",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 71,
+   "questionId": "Q-CEEC108-L1-0175-S004-SPD01",
+   "sha256": "0ef4b515f4f8ed91fabaef6a0888d3b8b5f131b1aa2c670c09d7464c70b328ed",
+   "word": "close",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 73,
+   "questionId": "Q-CEEC108-L3-0911-S002-SPD01",
+   "sha256": "dfd5fc5c1830d6498b3426235d20509c3fe30cb68434adf71e37d36e00534329",
+   "word": "tight",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 75,
+   "questionId": "Q-CEEC108-L2-0870-S002-SPD01",
+   "sha256": "1163fa7f71c3a26c4afd4fc7c968bbc4f4d4e1bf23c2f65c258600e0150a4db8",
+   "word": "support",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 77,
+   "questionId": "Q-CEEC108-L3-0673-S001-SPD01",
+   "sha256": "6339eddc77e8753c89639ca78c6e44fa6b55dbd707b3369224305d723d7d7398",
+   "word": "process",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 78,
+   "questionId": "Q-CEEC108-L4-0091-S001-SPD01",
+   "sha256": "4dea966aca0a585d2e647a587d25dd914c581ee3dd68354bc987c85a28b082df",
+   "word": "behavior",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 79,
+   "questionId": "Q-CEEC108-L4-0144-S001-SPD01",
+   "sha256": "0427e7cf746a8838aef2529fa572afa2fb35c0b51f0c963991eb9dc942384eab",
+   "word": "civilization",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 80,
+   "questionId": "Q-CEEC108-L4-0257-S001-SPD01",
+   "sha256": "001cb4708689e34a01735cc5ca85bf24fbc3fd5911b8cdff2c8d350b89371284",
+   "word": "defense",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 81,
+   "questionId": "Q-CEEC108-L4-0257-S002-SPD01",
+   "sha256": "d4ba25cfe082ba3d0a1602b1fc311fd89b9ea511d481164f2a3fde201f3045b0",
+   "word": "defense",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 82,
+   "questionId": "Q-CEEC108-L4-0391-S001-SPD01",
+   "sha256": "d7194b8f4f5ebadcc6aea9b199a18a2ca8d4adfb726313fd142e8f22dc03e635",
+   "word": "favorable",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 83,
+   "questionId": "Q-CEEC108-L4-0427-S001-SPD01",
+   "sha256": "8d43a26c003855e90ca3da1b51de43925c039f7bed6e9032ee239f250b2966ab",
+   "word": "fulfill",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 84,
+   "questionId": "Q-CEEC108-L4-0574-S001-SPD01",
+   "sha256": "9aee4e93c1c4004b69185f7deaf9f2dab2f332108f10d1cb36a6567201648154",
+   "word": "labor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 85,
+   "questionId": "Q-CEEC108-L4-0574-S002-SPD01",
+   "sha256": "f93da76f95ae01dbfdc33c1b6989b0a2af08412d69132146c3130aa7fc8a725a",
+   "word": "labor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 86,
+   "questionId": "Q-CEEC108-L4-0626-S001-SPD01",
+   "sha256": "c6b46cdad5781a1c4ef34e186433991cfd7d1ff5d81a226334f32b92ac159629",
+   "word": "memorize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 87,
+   "questionId": "Q-CEEC108-L4-0688-S001-SPD01",
+   "sha256": "5a9e33f43ae65b70d1c9ad9aecfda25efa364439b60864919cd04ef0594bdc8e",
+   "word": "offense",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 88,
+   "questionId": "Q-CEEC108-L4-0688-S002-SPD01",
+   "sha256": "116a2251114d4b84c3e002eb07de7abd05db74789e99e5257602c9cc6636f746",
+   "word": "offense",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 89,
+   "questionId": "Q-CEEC108-L4-0866-S002-SPD01",
+   "sha256": "11fb48c291ffb72128225d0893f106d823d312c033430d72074fe90b74beb743",
+   "word": "ruin",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 90,
+   "questionId": "Q-CEEC108-L4-0925-S001-SPD01",
+   "sha256": "0708e1d72d5408cebe55dac7a9d9b19ce6a54e6f0589dd33cc632cb9fbcf2f74",
+   "word": "summarize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 91,
+   "questionId": "Q-CEEC108-L5-0071-S001-SPD01",
+   "sha256": "06fab64755fa8137f1a9bbb7bdcd4207f26a87973e505ee7e68c79ccf0dd772d",
+   "word": "authorize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 92,
+   "questionId": "Q-CEEC108-L5-0100-S002-SPD01",
+   "sha256": "8c8a98b266089ebb5411c183c752ef16c23fa57ed367d353047d0a05b92d886a",
+   "word": "bound",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 93,
+   "questionId": "Q-CEEC108-L5-0131-S002-SPD01",
+   "sha256": "7f0513026fac2b7780010f62c5f2f66964f9161788e278017d0da657eb2c46eb",
+   "word": "characterize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 94,
+   "questionId": "Q-CEEC108-L5-0227-S002-SPD01",
+   "sha256": "486b51f950dea54f6cca9dcdf0724646f5f6072c0b4d2cf9f480438c73c2fe43",
+   "word": "coordinate",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 95,
+   "questionId": "Q-CEEC108-L5-0238-S001-SPD01",
+   "sha256": "02a917431dd5761faf8248ed4747e6556e6597fddcec9313b41f7b957d1358d5",
+   "word": "counselor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 96,
+   "questionId": "Q-CEEC108-L5-0382-S001-SPD01",
+   "sha256": "156a18f72dbf4680644dc34bbc913f401102128ae958a79138af7579495d1a8e",
+   "word": "fiber",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 97,
+   "questionId": "Q-CEEC108-L5-0433-S001-SPD01",
+   "sha256": "14f4679c1371d8cd9030bd6bf5b4ed33dd40ff2083de799e1a397b05e59ca61c",
+   "word": "honorable",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 98,
+   "questionId": "Q-CEEC108-L5-0541-S001-SPD01",
+   "sha256": "a72bab003054397433142f97aed8b577c11ad02916c3ab70ac3992129498d2f2",
+   "word": "minimize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 99,
+   "questionId": "Q-CEEC108-L5-0639-S001-SPD01",
+   "sha256": "c9cc1613dbc294ef5fdcd7ab1be91326715b872d42da0ae760e705fd2cafdced",
+   "word": "plural",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 100,
+   "questionId": "Q-CEEC108-L5-0639-S002-SPD01",
+   "sha256": "c90037f5d8ecb1ddae533475aa19fcc0d039c1c4f31ca4073880a32dc8a9ce84",
+   "word": "plural",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 101,
+   "questionId": "Q-CEEC108-L5-0816-S001-SPD01",
+   "sha256": "feb264e05d0af06f019fdcb18237a97824c4695845f493b6f84da6645efddddb",
+   "word": "specialize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 102,
+   "questionId": "Q-CEEC108-L5-0951-S001-SPD01",
+   "sha256": "0bd276ddee03ad86895d8519f790993eaf88f787de70755ef33aaab0e861667d",
+   "word": "utilize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 103,
+   "questionId": "Q-CEEC108-L5-0975-S002-SPD01",
+   "sha256": "b6a96b3db45a363e7d82af5ff74d64537ebf89d29012ce4564ae174a464384e1",
+   "word": "vocal",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 104,
+   "questionId": "Q-CEEC108-L6-0037-S001-SPD01",
+   "sha256": "f7296a00ac32522412cb1e6377df04410ecf9df917a07fe644054a7b66e5af0f",
+   "word": "aluminum",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 105,
+   "questionId": "Q-CEEC108-L6-0173-S001-SPD01",
+   "sha256": "efc05d04c8e9bb51ef8497a22c2833c4b57b41af20d468421be14a8ad811d02f",
+   "word": "computerize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 106,
+   "questionId": "Q-CEEC108-L6-0301-S001-SPD01",
+   "sha256": "b2037923a9d689274eb16f40a42a523175dd055a275219bbd45972f272f36111",
+   "word": "encyclopedia",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 107,
+   "questionId": "Q-CEEC108-L6-0302-S001-SPD01",
+   "sha256": "33754acb2ad772c6f0eb66f3625a5d422156fec277741352fd9910eefdecafc9",
+   "word": "endeavor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 108,
+   "questionId": "Q-CEEC108-L6-0302-S002-SPD01",
+   "sha256": "edb0cecba4ef83e6ac5b4a20b59c133a98897356923085a63350d6b3be83263b",
+   "word": "endeavor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 109,
+   "questionId": "Q-CEEC108-L6-0308-S001-SPD01",
+   "sha256": "4720aeb270b64e1a142916fa6575989acb7278c1010e280d86966b65a213d200",
+   "word": "enroll",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 110,
+   "questionId": "Q-CEEC108-L6-0308-S002-SPD01",
+   "sha256": "a1551e8251be035428652f7952bfa5bb00f7dff7aaa92d4018e66701e44d6e27",
+   "word": "enrollment",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 111,
+   "questionId": "Q-CEEC108-L6-0343-S001-SPD01",
+   "sha256": "35e6548dfc75bda1b33e93c74d28c7a8b37e31299802df7816476aac811aa239",
+   "word": "fertilizer",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 112,
+   "questionId": "Q-CEEC108-L6-0369-S002-SPD01",
+   "sha256": "c7fe3a23d7f7482c17ab26b388722c9278d3bfdea446e0e2d02d4eaa92354e0c",
+   "word": "fume",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 113,
+   "questionId": "Q-CEEC108-L6-0382-S001-SPD01",
+   "sha256": "43d1c0d43d610f67a2857127a3896a8431a8d18f941e85b3cf70e4dc74aea821",
+   "word": "glamour",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 114,
+   "questionId": "Q-CEEC108-L6-0423-S001-SPD01",
+   "sha256": "390a9dd260b9e99f8ed8869e2a18363d72dfa1e69e2ea7dbd4a01635a9f75f47",
+   "word": "hospitalize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 115,
+   "questionId": "Q-CEEC108-L6-0446-S001-SPD01",
+   "sha256": "ccfaae2605e9eeb968a4c88c0b8bf6382a2d5cac0c501138f7bc285119b58e4b",
+   "word": "industrialize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 116,
+   "questionId": "Q-CEEC108-L6-0512-S001-SPD01",
+   "sha256": "ef27c2af398906979d4a06fb1a9be12507ff4f9d396b4358921fba41428c27ef",
+   "word": "liter",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 117,
+   "questionId": "Q-CEEC108-L6-0562-S001-SPD01",
+   "sha256": "da239c37c8c14b78edd546de5922b1aa48ad05740da2c08bb2b2d99cd0e4f8cf",
+   "word": "mobilize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 118,
+   "questionId": "Q-CEEC108-L6-0563-S001-SPD01",
+   "sha256": "ff15f2599996794bb282903408910a2930d946e4899d85072e2bce08f5a31acf",
+   "word": "modernization",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 119,
+   "questionId": "Q-CEEC108-L6-0564-S001-SPD01",
+   "sha256": "423c4e02d47237ae1f627680f5700963891e6b6961ed662026cfabf18e7cced9",
+   "word": "modernize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 120,
+   "questionId": "Q-CEEC108-L6-0580-S001-SPD01",
+   "sha256": "278e97950b6fa252991a56b301fb09310a1e9efaa8780a4bc144c0c0fdd4078f",
+   "word": "mustache",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 121,
+   "questionId": "Q-CEEC108-L6-0606-S001-SPD01",
+   "sha256": "27395ff5548b220b80f94fee1dfb5377efb40a93bb2db598abec19d861ee3bdb",
+   "word": "odor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 122,
+   "questionId": "Q-CEEC108-L6-0614-S001-SPD01",
+   "sha256": "53d64875aaccb415a71b571b25663e698b34f4e4710f8feed74c1a39584642a3",
+   "word": "organizer",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 124,
+   "questionId": "Q-CEEC108-L6-0646-S001-SPD01",
+   "sha256": "86ab6293222a8a8c97e94771c54effd86ecbff95d5de668f1be8971db6ab95c6",
+   "word": "paralyze",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 125,
+   "questionId": "Q-CEEC108-L6-0675-S001-SPD01",
+   "sha256": "c2a8e098798115dfc29ecdce96eeb87201172d34e48ba7d66003df6ef4191836",
+   "word": "plow",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 126,
+   "questionId": "Q-CEEC108-L6-0675-S002-SPD01",
+   "sha256": "857efbac7adbd86277a3fb494f4ec696711b2d46497b582bf212d5c7af119153",
+   "word": "plow",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 127,
+   "questionId": "Q-CEEC108-L6-0697-S001-SPD01",
+   "sha256": "6329f4fe65f188a9a2b09f10a75780fb60ae6865db06cb96e56be4d16058a1ed",
+   "word": "privatize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 128,
+   "questionId": "Q-CEEC108-L6-0728-S001-SPD01",
+   "sha256": "dc222b601111e910d5d60dfa88a4f799def8a48cbf3bb7b4a74c3b1fd78da14e",
+   "word": "realization",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 129,
+   "questionId": "Q-CEEC108-L6-0833-S001-SPD01",
+   "sha256": "357522249ae93683beef9c0f35e72d92e647081209232466b60be44cff16bfa6",
+   "word": "socialize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 130,
+   "questionId": "Q-CEEC108-L6-0879-S001-SPD01",
+   "sha256": "6c860c5eee0c3bb8d01ecfaec3f6f6d78589b64395755720758b3e187324e0fa",
+   "word": "subsidize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 131,
+   "questionId": "Q-CEEC108-L6-0899-S001-SPD01",
+   "sha256": "e86ff307b91e87577386b5434a313064061d35040689ea7a43a86c4825342994",
+   "word": "symbolize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 132,
+   "questionId": "Q-CEEC108-L6-0901-S001-SPD01",
+   "sha256": "cf4f8891b917abd458304407c2966910689b1c89b3a44b66eb53770f6abba2fd",
+   "word": "sympathize",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 133,
+   "questionId": "Q-CEEC108-L6-0958-S001-SPD01",
+   "sha256": "2d960d22c8c43f53c20afe37c6d99a774c9cee56055326d88bd9dbce746f255d",
+   "word": "vapor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 134,
+   "questionId": "Q-CEEC108-L6-0968-S001-SPD01",
+   "sha256": "25eb9b9a01d18b053cab4248372c15a47450f1c42b26b455edb0771e47851267",
+   "word": "vigor",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 135,
+   "questionId": "Q-CEEC108-L4-0096-S001-SPD01",
+   "sha256": "4ea7dad30b6d226587c8e5d19e52c3cb82ab3557756c64b840b8541491f58b54",
+   "word": "blend",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 137,
+   "questionId": "Q-CEEC108-L4-0096-S003-SPD01",
+   "sha256": "74a7d6f40c4951aada3897704e415fb5e85f525307ca5430b37e2a472b030730",
+   "word": "blend",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 138,
+   "questionId": "Q-CEEC108-L4-0114-S002-SPD01",
+   "sha256": "bee682b4109f2adf0f48f32fef330c7f8758a3461d7b14e412e8b91642a3505e",
+   "word": "calculation",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 139,
+   "questionId": "Q-CEEC108-L4-0267-S001-SPD01",
+   "sha256": "c9737d649582c39419f7b161100aac2588aaaa4a982dba170e2e188b3346cbb3",
+   "word": "dense",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 140,
+   "questionId": "Q-CEEC108-L4-0361-S001-SPD01",
+   "sha256": "32839173bfebbf4b6fb9a9f9ca7d9a75f8ce95d9b70f84d6f6b98c1dc2126c94",
+   "word": "estimate",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 143,
+   "questionId": "Q-CEEC108-L4-0196-S001-SPD01",
+   "sha256": "60dec5fc11d133887d13c3b383d7a022b57d52c3bdaf5db49e5d5536678d904d",
+   "word": "consult",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 144,
+   "questionId": "Q-CEEC108-L4-0196-S002-SPD01",
+   "sha256": "630ae646636925aa07e17292f4944fd21d584ad9b5202a160579dcf96b391340",
+   "word": "consult",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 147,
+   "questionId": "Q-CEEC108-L5-0145-S001-SPD01",
+   "sha256": "f243760ac0b0a2374e48e6ea7af8f05c8ccd042a15a50694c1947f8de8a258a6",
+   "word": "cling",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 149,
+   "questionId": "Q-CEEC108-L5-0205-S001-SPD01",
+   "sha256": "12f69e492ea4fbfabfa278f022923e1dbe722585e78886823f2dec3c2e9f53be",
+   "word": "consent",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 151,
+   "questionId": "Q-CEEC108-L5-0237-S002-SPD01",
+   "sha256": "7285d4bea4ae8f5536e283f12ce2a1de7ad5bae8dfdf89b2b14e923a92ad131d",
+   "word": "counsel",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 152,
+   "questionId": "Q-CEEC108-L5-0299-S001-SPD01",
+   "sha256": "8b5315408d65590f3aebf5e8a01976e5a5fcacccd7ec6f9bdef284ac41c6c2bf",
+   "word": "discriminate",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 153,
+   "questionId": "Q-CEEC108-L5-0299-S002-SPD01",
+   "sha256": "5e5fe67428c8d70f113a0d6acd9ecaf1572ec87fd0d7c83457b7ec4431f058e8",
+   "word": "discriminate",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 154,
+   "questionId": "Q-CEEC108-L5-0323-S002-SPD01",
+   "sha256": "c6018e4932042aefca8df70abdab9d04f9633d5d16a7dd9fad3ed4109c2c97f8",
+   "word": "elaborate",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 155,
+   "questionId": "Q-CEEC108-L5-0529-S001-SPD01",
+   "sha256": "2d6d9f1a769e4bb4827bbe53601dafb4212ed85b29845cce3a9761015dda6003",
+   "word": "meantime",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 156,
+   "questionId": "Q-CEEC108-L5-0539-S002-SPD01",
+   "sha256": "ed79cc765e9498d05d7f91a63ad76e4eaba83057f137e993fbf4a24d53f10dc8",
+   "word": "miniature",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 157,
+   "questionId": "Q-CEEC108-L5-0638-S001-SPD01",
+   "sha256": "f02874c674ac6229fcbd9eb50a4540e9f18c90e683d08627f4259814aed0a54f",
+   "word": "plunge",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 158,
+   "questionId": "Q-CEEC108-L5-0638-S002-SPD01",
+   "sha256": "8d8528514246da0982c9dc3970ae8554bc4da8de3d5375536037b246073e023c",
+   "word": "plunge",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 159,
+   "questionId": "Q-CEEC108-L5-0733-S002-SPD01",
+   "sha256": "8a9e1f955426aad409af536d92ce02c6fb0b00c11eef6c39ab8bbb1776658534",
+   "word": "reverse",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 160,
+   "questionId": "Q-CEEC108-L5-0733-S003-SPD01",
+   "sha256": "79fed1867aeb1795f9ef4700ee9f8b8e66efb4b950995bf92ac1c7ccaee85a95",
+   "word": "reverse",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 161,
+   "questionId": "Q-CEEC108-L5-0733-S004-SPD01",
+   "sha256": "2d979c557f083aefd83a0a5d69483b7eaa3477354dcc7c8fd81692d1637db0de",
+   "word": "reverse",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 165,
+   "questionId": "Q-CEEC108-L5-0858-S002-SPD01",
+   "sha256": "bd6083e0495b39eeedc5938a97817142372dedbfa64d25babac44bdfc05c4e84",
+   "word": "stumble",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 167,
+   "questionId": "Q-CEEC108-L5-0886-S001-SPD01",
+   "sha256": "a03ea68642574498ff28edc9aa7d4c55eb9c317cf779acc5028d4877a2a78f95",
+   "word": "tactic",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 168,
+   "questionId": "Q-CEEC108-L5-0987-S002-SPD01",
+   "sha256": "bfa279d31be64b20f13722e67da659991d200673495851c5e35fd4e162b8cf33",
+   "word": "whereabouts",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 169,
+   "questionId": "Q-CEEC108-L6-0288-S001-SPD01",
+   "sha256": "88490563e866dc83cebd38352ccb536647248ecd47ba92e8034af8ce86bde562",
+   "word": "dusk",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 170,
+   "questionId": "Q-CEEC108-L4-0193-S001-SPD01",
+   "sha256": "2b174ed21624d752567136878154eed0176528555e625d5b931a9fb4f1843820",
+   "word": "construct",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 172,
+   "questionId": "Q-CEEC108-L6-0061-S001-SPD01",
+   "sha256": "c46e78537ce66aa3f15ea42daead64970a5fc1caa3cbcd1e2edba14a5a2f3380",
+   "word": "astray",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 173,
+   "questionId": "Q-CEEC108-L6-0061-S002-SPD01",
+   "sha256": "4acd2fdc718f9b70a641139192907287d01ab1f56af8091d4ce03d47d8ca4ba7",
+   "word": "astray",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 174,
+   "questionId": "Q-CEEC108-L6-0213-S001-SPD01",
+   "sha256": "e6b60d1dd21dbd8f67ccbee5be8f57d9db27cac026af9b001b6a6219d0610e88",
+   "word": "cultivate",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 175,
+   "questionId": "Q-CEEC108-L6-0350-S002-SPD01",
+   "sha256": "0e0308eabc740258cbaa18ba76cc667c56a4501c1bae59a8fc0b07274c1b8862",
+   "word": "flake",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 177,
+   "questionId": "Q-CEEC108-L6-0396-S001-SPD01",
+   "sha256": "65dfa851fca3772e12e937db0eaa420c81c46a29b374fb5ad106500d900271d1",
+   "word": "grumble",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 178,
+   "questionId": "Q-CEEC108-L6-0396-S002-SPD01",
+   "sha256": "90f4c6ac36eee2a7f39406c293b10645d20639e3133747229650c30d35dbf526",
+   "word": "grumble",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 179,
+   "questionId": "Q-CEEC108-L6-0407-S002-SPD01",
+   "sha256": "cc7c1f0bdcdc168180e73073b54765fb9d1c475ecfa8b0f90bb86858e7f9d7a7",
+   "word": "headphones",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 180,
+   "questionId": "Q-CEEC108-L6-0410-S001-SPD01",
+   "sha256": "43d6dd991a39b805e15179600fd49e073f2d907ad8d7f83ca06580831004889f",
+   "word": "hedge",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 181,
+   "questionId": "Q-CEEC108-L6-0410-S002-SPD01",
+   "sha256": "67d6f4aca3338ac86326a2461e8566383d114ed83c88a16db34da5657cdd84a5",
+   "word": "hedge",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 182,
+   "questionId": "Q-CEEC108-L6-0410-S003-SPD01",
+   "sha256": "86795784f2395ebd80666df698536ec0806579864d6b8e2e6ca01815975a5fae",
+   "word": "hedge",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 183,
+   "questionId": "Q-CEEC108-L6-0440-S002-SPD01",
+   "sha256": "108278e8dae776990b2efbe8179ba9b36ee4def6207ff8eced64c2427c0a4d3e",
+   "word": "incline",
+   "type": "spelling",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 184,
+   "questionId": "Q-CEEC108-L6-0772-S001-SPD01",
+   "sha256": "2599b99cfff04ba84bd0b14c5e48ba4bf25f8e37154377fc6ba94458f9e7476e",
+   "word": "ripple",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 185,
+   "questionId": "Q-CEEC108-L6-0772-S002-SPD01",
+   "sha256": "be44df92f927a00772184a80f8791d34f1a3585d080b004e53dca293853ad354",
+   "word": "ripple",
+   "type": "spelling",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 187,
+   "questionId": "Q-CEEC108-L1-0053-S001-WCD01",
+   "sha256": "53d8dd7445c3fe17b311afd9c22299bc3ecac87666f008a6d992d4e5b12d9fc3",
+   "word": "away",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 190,
+   "questionId": "Q-CEEC108-L1-0600-S003-WCD01",
+   "sha256": "0374c547c0b2ce91cec245588658da4824118be81688634d2a853109d59441bd",
+   "word": "off",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 192,
+   "questionId": "Q-CEEC108-L1-0032-S001-WCD01",
+   "sha256": "7016d99c7c2cf2e1a4e954cd9c471f959c31b921fbfe18ac7916f317f76cfe6c",
+   "word": "angry",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 195,
+   "questionId": "Q-CEEC108-L1-0056-S001-WCD01",
+   "sha256": "5455f9871662c357f8c7f51be2362954f4665c1969e93ba8bde5a38941c74708",
+   "word": "bad",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 197,
+   "questionId": "Q-CEEC108-L1-0099-S001-WCD01",
+   "sha256": "58f448149ebd8f76cedbe7a1688de1f2dfe383a24bc777f9840a43649a29fe29",
+   "word": "blue",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 199,
+   "questionId": "Q-CEEC108-L1-0123-S001-WCD01",
+   "sha256": "9cd65159e57e85dec5828f53a40b907b90aee729e73a47b2291a084185828d99",
+   "word": "brown",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 200,
+   "questionId": "Q-CEEC108-L1-0170-S001-WCD01",
+   "sha256": "b3912695225f1263c60b03d665ae2389a9775d5de1a519794e6181da90c0bdb9",
+   "word": "clean",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 202,
+   "questionId": "Q-CEEC108-L1-0191-S002-WCD01",
+   "sha256": "e616dbe8f339aef27298f89b83fad16dbfe9c08a5e4b8c2c973402e6c05f17db",
+   "word": "cool",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 204,
+   "questionId": "Q-CEEC108-L1-0220-S002-WCD01",
+   "sha256": "895c300ea8770b0619fbd9735f86f6c7f04011171dec95e251dcf06d3ccb97e7",
+   "word": "deep",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 205,
+   "questionId": "Q-CEEC108-L1-0229-S002-WCD01",
+   "sha256": "f2178cf4dab03880952d3c1729945327d40ba4d746eec869bf6f9a6224b1a965",
+   "word": "dirty",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 206,
+   "questionId": "Q-CEEC108-L1-0237-S003-WCD01",
+   "sha256": "0b3a8f64e3db2f3d65e4e475d8b0fddffa7fa6ee6d8e4c91afc112085050d2bd",
+   "word": "down",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 213,
+   "questionId": "Q-CEEC108-L1-0329-S001-WCD01",
+   "sha256": "2eaecdc694dabc518046458402d1def2a614e3c6dd1c95c1300537b5161abef6",
+   "word": "fresh",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 219,
+   "questionId": "Q-CEEC108-L1-0386-S001-WCD01",
+   "sha256": "9ebbff86b6e116e9f1e2a92953e398ceab974b9754e6078cbdd4cc0a4e15b7b4",
+   "word": "healthy",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 220,
+   "questionId": "Q-CEEC108-L1-0405-S003-WCD01",
+   "sha256": "e4bb636679873494743714d7a276e17c7ba4a1aba4033febc1178ad8a1a639d5",
+   "word": "home",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 221,
+   "questionId": "Q-CEEC108-L1-0470-S005-WCD01",
+   "sha256": "2e761d9c514be495b962881e32fec5c5d5be8cb4bae63cb6e3bac17e31c1d888",
+   "word": "last",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 222,
+   "questionId": "Q-CEEC108-L1-0500-S002-WCD01",
+   "sha256": "fdb0d3b95e771c0e23576ff13a7f9cb6d80da76e54fe4dc53e9a5e469f6c49c8",
+   "word": "live",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 225,
+   "questionId": "Q-CEEC108-L1-0577-S001-WCD01",
+   "sha256": "204fa0476599df6330a5655d9749ef1f9a08711cb779f2f3ac3c81b47b650190",
+   "word": "new",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 227,
+   "questionId": "Q-CEEC108-L1-0597-S006-WCD01",
+   "sha256": "f7c18894b5c0e1f49713591b6567c919a35ae39ee801b5b8f3eb66d1d80da91d",
+   "word": "OK",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 228,
+   "questionId": "Q-CEEC108-L1-0612-S001-WCD01",
+   "sha256": "52877923ee1f78b24a96ab496bb34225995810381dc3b598ad4de81fca9a4a0e",
+   "word": "orange",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 234,
+   "questionId": "Q-CEEC108-L1-0753-S001-WCD01",
+   "sha256": "7a6c60e48b33a741e1ee0ebd2994226936be734477aedacd28e544347e98fb07",
+   "word": "serious",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 237,
+   "questionId": "Q-CEEC108-L1-0827-S002-WCD01",
+   "sha256": "32332c0f441b2c1938707ee13741f307a2120883b64dc4cbf816bb8aec427917",
+   "word": "still",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 238,
+   "questionId": "Q-CEEC108-L1-0832-S001-WCD01",
+   "sha256": "df5f37003aa1eeec455903ddfbdad9092892d0f424647b878a01757c87114cfe",
+   "word": "strange",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 247,
+   "questionId": "Q-CEEC108-L2-0215-S001-WCD01",
+   "sha256": "85a1e7368dcada6a5c11d44e722f2c1f24dddf0239edb5292b6f7841b75c5331",
+   "word": "curious",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 248,
+   "questionId": "Q-CEEC108-L2-0226-S001-WCD01",
+   "sha256": "1c259c562a5f0a35991c28087b27434716370bb26b281700d7c9b7e194ee5584",
+   "word": "deaf",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 249,
+   "questionId": "Q-CEEC108-L2-0255-S002-WCD01",
+   "sha256": "e3047a405180dcb521ea7fb478bdbd8e1d2d03bb592525d158b18aa8b5ace0d1",
+   "word": "direction",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 251,
+   "questionId": "Q-CEEC108-L2-0271-S002-WCD01",
+   "sha256": "4a5e3722c4f11c7ae02ebeb782bfb753134c94338ec44a4deacedfcc5ff07a83",
+   "word": "double",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 252,
+   "questionId": "Q-CEEC108-L2-0271-S003-WCD01",
+   "sha256": "c657fbb5041203b798fb53e3523cdc682ebcbd0411c3a1ccc560296f11e2594f",
+   "word": "double",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 255,
+   "questionId": "Q-CEEC108-L2-0443-S001-WCD01",
+   "sha256": "d92f6be7a2dd4cdc414bd1e75dc83b2452dd8947931233023e46ab2741ccead7",
+   "word": "ideal",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 256,
+   "questionId": "Q-CEEC108-L2-0474-S004-WCD01",
+   "sha256": "1e4bb10b302700533f2d0602f6992f3583ee04fd02579dfedf6e30de59b6b11b",
+   "word": "iron",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 257,
+   "questionId": "Q-CEEC108-L2-0513-S001-WCD01",
+   "sha256": "2ec94521facb9c024351018c73a06657ffbb2c55060d5e613b0ac931e165a5c6",
+   "word": "lone",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 258,
+   "questionId": "Q-CEEC108-L2-0550-S001-WCD01",
+   "sha256": "f5a84513682939a696a1b7db1e8888319f7ff41c80a4a8176140947d4382f9fe",
+   "word": "minor",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 260,
+   "questionId": "Q-CEEC108-L2-0702-S001-WCD01",
+   "sha256": "049567a9a13240c225419167015c23be5ea4847eb20f3d1a27e62eeaecf0d0f1",
+   "word": "rare",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 261,
+   "questionId": "Q-CEEC108-L2-0777-S001-WCD01",
+   "sha256": "8e37af8c432e6efb79cd273558751f75981ac72c4c8fdb7283412ccd72618e27",
+   "word": "serve",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 264,
+   "questionId": "Q-CEEC108-L2-0814-S001-WCD01",
+   "sha256": "d3d436d03dfa55cc187be76c2296f2dcf5bdc0bd5d7ceff58be64bac9279d81b",
+   "word": "social",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 266,
+   "questionId": "Q-CEEC108-L2-0818-S002-WCD01",
+   "sha256": "1c7466193d5094d63c3fe518d78481e801774a3ba831010735868e6b81e9c755",
+   "word": "soft",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 267,
+   "questionId": "Q-CEEC108-L2-0894-S004-WCD01",
+   "sha256": "57dcea93d5d96dc06ead62da5c6c94c0eea8a031b7ba7b029ed404bc8897ea0b",
+   "word": "term",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 268,
+   "questionId": "Q-CEEC108-L2-0945-S001-WCD01",
+   "sha256": "d16ece6345a18161192ef2307246baf74f7a65e099fb7d9c104fac2ed7bbcb9f",
+   "word": "upper",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 269,
+   "questionId": "Q-CEEC108-L2-0992-S001-WCD01",
+   "sha256": "c0b0330225df63d936f61cfff1d67726ed0e42d4618814898d23f3ace7630991",
+   "word": "wooden",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 270,
+   "questionId": "Q-CEEC108-L3-0027-S001-WCD01",
+   "sha256": "7c9292b823c6351e1edc440e62442147ef042e571ee2e8b5bd6b94b6c927b003",
+   "word": "anxious",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 275,
+   "questionId": "Q-CEEC108-L2-0360-S001-WCD01",
+   "sha256": "92b40f62cdfa83d91587b18022edb4cf62a1f2995f833cfaa159efb323995641",
+   "word": "flag",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 276,
+   "questionId": "Q-CEEC108-L3-0198-S001-WCD01",
+   "sha256": "bf31d5dd35f2bc1c0617798494c468c6cee0342596021c5309c6e2e3aa1d19aa",
+   "word": "crash",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 277,
+   "questionId": "Q-CEEC108-L3-0198-S002-WCD01",
+   "sha256": "6f3f2f1594f542d1251d8cf216969afd47991eb500afdaf93793258477f9cd8c",
+   "word": "crash",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 278,
+   "questionId": "Q-CEEC108-L3-0290-S001-WCD01",
+   "sha256": "b9174b1b89ff520bce00da7b61f7ec11fdb898d53decb86117f4b46e0796ce42",
+   "word": "engage",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 279,
+   "questionId": "Q-CEEC108-L3-0305-S001-WCD01",
+   "sha256": "673f9daef5e421f923291f5cf6df4e57a15d92837be288b3ca7d2c0cd0f4afcf",
+   "word": "fade",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 280,
+   "questionId": "Q-CEEC108-L3-0305-S002-WCD01",
+   "sha256": "ab0b577a93f9200fcbceaaafd07cf878ea150493548ce18a9f19327e402d364c",
+   "word": "fade",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 281,
+   "questionId": "Q-CEEC108-L3-0375-S001-WCD01",
+   "sha256": "8329cb75193fd778ec21e3f2db0ba76d07110b2715474f6cfcbd7b1d4ed9a76d",
+   "word": "hairdresser",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 282,
+   "questionId": "Q-CEEC108-L3-0393-S001-WCD01",
+   "sha256": "02d5105a040ca75d3cbada607674a5419264d42ae718998cbcb941749e88040b",
+   "word": "heap",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 284,
+   "questionId": "Q-CEEC108-L3-0612-S001-WCD01",
+   "sha256": "27f7948e3c3850b6ebad7b77d01366aecec0a1ffd9888c5d463ca2d97beb28f1",
+   "word": "parcel",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 286,
+   "questionId": "Q-CEEC108-L3-0688-S001-WCD01",
+   "sha256": "dcb5be1ce7da873b353eb18ad3d6b82bde3e68f56bceb4a1b2a6e03a1dfce8f0",
+   "word": "purse",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 288,
+   "questionId": "Q-CEEC108-L3-0749-S001-WCD01",
+   "sha256": "7913152693001fd839b2ef532ff854bd078bd1b81e69db343e3711409fbbef6f",
+   "word": "rush",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 290,
+   "questionId": "Q-CEEC108-L3-0787-S001-WCD01",
+   "sha256": "e1e631cf7e23e42720d702a34be399b1186572dd1ae83864f4b311de4d193c8b",
+   "word": "shortly",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 291,
+   "questionId": "Q-CEEC108-L3-0799-S001-WCD01",
+   "sha256": "8a151a62bdebbc5d087087e6cef390eea9e60ea836c4cfff7173ab83af97f135",
+   "word": "sip",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 292,
+   "questionId": "Q-CEEC108-L3-0799-S002-WCD01",
+   "sha256": "ccea1940e6b0c20dd489138a63eaaf1a5e1b7fb613d3a842db7a86d5038c35c6",
+   "word": "sip",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 293,
+   "questionId": "Q-CEEC108-L1-0057-S001-WCD01",
+   "sha256": "69a90ea4df59a4625175d4283a8e3109126cbee5843fd31586f187ade84e28d5",
+   "word": "bag",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 294,
+   "questionId": "Q-CEEC108-L1-0113-S001-WCD01",
+   "sha256": "a681187315483b9ce8a834cd0726c98b3775ee1ff1eefa35ba3103dbb7f62ad7",
+   "word": "box",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 295,
+   "questionId": "Q-CEEC108-L1-0113-S002-WCD01",
+   "sha256": "997b27c9fafd25df5553ff533ba7493f9ab425961d4878978661799150117ba3",
+   "word": "box",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 296,
+   "questionId": "Q-CEEC108-L1-0113-S003-WCD01",
+   "sha256": "1210524b4a37f3f025d82b703255a24f4b29577c728df475504a86d8fc8f434a",
+   "word": "box",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 297,
+   "questionId": "Q-CEEC108-L1-0175-S001-WCD01",
+   "sha256": "1ef1b3ba78ad8de1b58ac6f49a3866ebe86501607ad398276687d2bbcdbf1dfb",
+   "word": "close",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 298,
+   "questionId": "Q-CEEC108-L1-0175-S002-WCD01",
+   "sha256": "4d44fd9095a415f6b1ba84e35e7a8f10a89a0ef11967d4cf20f3bcbe2d54016e",
+   "word": "close",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 299,
+   "questionId": "Q-CEEC108-L1-0175-S003-WCD01",
+   "sha256": "92da4902eb7c42a9df3cc9f27876a1960ed9b185bccc8d70e9fd10308cb57731",
+   "word": "close",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 300,
+   "questionId": "Q-CEEC108-L1-0175-S004-WCD01",
+   "sha256": "1ef2aeb6c0ea8c8f2692850eaae0466d3ae316dd95c27e30b28b81087e6ac39b",
+   "word": "close",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 301,
+   "questionId": "Q-CEEC108-L3-0911-S001-WCD01",
+   "sha256": "dd7d9b3c643ac26622a648a004e182e85c3d294fac3292410fe76e1f23e3d518",
+   "word": "tight",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 302,
+   "questionId": "Q-CEEC108-L3-0911-S002-WCD01",
+   "sha256": "ee04c2e9f7adb64efc20faab62ce919b7d2ca065ba9f7928a804f9a5c759e50a",
+   "word": "tight",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 303,
+   "questionId": "Q-CEEC108-L2-0870-S001-WCD01",
+   "sha256": "237a6afc7e0171a564d72c4ab3a89ee0f6d16e19287ea1b20598d10d0a8012ed",
+   "word": "support",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 304,
+   "questionId": "Q-CEEC108-L2-0870-S002-WCD01",
+   "sha256": "3929df2e75d347420f41be55009922ac2a851552ce3d7b9df94a78dedb46f572",
+   "word": "support",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 305,
+   "questionId": "Q-CEEC108-L2-0870-S003-WCD01",
+   "sha256": "5e37bbca82dc2710d3c634cc7d876283b1a0f3b66df02225274c72772e0c5799",
+   "word": "support",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 306,
+   "questionId": "Q-CEEC108-L1-0229-S001-WCD01",
+   "sha256": "8776ee3a211091cd4c320bc66490514104648f7f06ccf1b19fd45a692fc6a527",
+   "word": "dirty",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 307,
+   "questionId": "Q-CEEC108-L1-0229-S003-WCD01",
+   "sha256": "34c66f341214382fc058c152a448c265a72759249e5c07e74e2194436b6a9962",
+   "word": "dirty",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 308,
+   "questionId": "Q-CEEC108-L2-0369-S001-WCD01",
+   "sha256": "252d6dd747c2274da1318b3d7cdabd981bf4bc9c5a20feaafa2de76c1f4e0d43",
+   "word": "foolish",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 309,
+   "questionId": "Q-CEEC108-L2-0573-S001-WCD01",
+   "sha256": "99003d7544cedc8ecc6e3b799233513b6748ae474a2b6aa8fbfa4fb25802d409",
+   "word": "negative",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 310,
+   "questionId": "Q-CEEC108-L2-0573-S002-WCD01",
+   "sha256": "754aed0de5bdb8b30c300e69366276f34eacd61ae83679543f2902c4e7464bfd",
+   "word": "negative",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 311,
+   "questionId": "Q-CEEC108-L2-0880-S001-WCD01",
+   "sha256": "fceedb5849f3314492497dbfbfcfb9f09679288b6371460d02338bb6d19b7328",
+   "word": "swimsuit",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 312,
+   "questionId": "Q-CEEC108-L3-0673-S001-WCD01",
+   "sha256": "35720fc4b4d599a6d3ffd82d465d4f19112c77b322cd9d5257ba0055ebed9707",
+   "word": "process",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 314,
+   "questionId": "Q-CEEC108-L4-0866-S002-WCD01",
+   "sha256": "826a7c9178df45e80bbba3535d13b47cee788bb5f2569e303f247a69c882645b",
+   "word": "ruin",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 316,
+   "questionId": "Q-CEEC108-L5-0100-S002-WCD01",
+   "sha256": "35e6bc5d2f93589038dc8db748fd0021bff62cea0a62104787d73d9d8daf9bc2",
+   "word": "bound",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 317,
+   "questionId": "Q-CEEC108-L5-0227-S002-WCD01",
+   "sha256": "8b253f0b01cf4bd9f5fcf09b98b88d891259cbce0de23360af35b18af6e69ec6",
+   "word": "coordinate",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 323,
+   "questionId": "Q-CEEC108-L5-0975-S002-WCD01",
+   "sha256": "41a6c48c5320ac4c190198f2f87cb55e7d0b1f574dd605edd1dba30bb1466e5a",
+   "word": "vocal",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 324,
+   "questionId": "Q-CEEC108-L6-0369-S002-WCD01",
+   "sha256": "c44e25accffb85acfe112ee7b97da366a958a76f6d10ac18912fc1e7fcb7621a",
+   "word": "fume",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 327,
+   "questionId": "Q-CEEC108-L4-0146-S001-WCD01",
+   "sha256": "1e43dd80810f5ebebba2f0b638c2b2ae935248239c0fee24e4eec715257a3f2d",
+   "word": "clash",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 328,
+   "questionId": "Q-CEEC108-L4-0146-S002-WCD01",
+   "sha256": "3d393b9e3c296379aec12d655ea1a5463186116a0984ba544e843a6d8a93b9e4",
+   "word": "clash",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 329,
+   "questionId": "Q-CEEC108-L6-0642-S001-WCD01",
+   "sha256": "f5c47fc82a8fe099ecb532c0bc11b22d3bc1c63e618b73cd1109a10025d3c7be",
+   "word": "packet",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 330,
+   "questionId": "Q-CEEC108-L4-0067-S002-WCD01",
+   "sha256": "aec39492edfb8910d6c886a46d187bd372cabc1f8f4c4187d6d7fd410f4e0af4",
+   "word": "association",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 331,
+   "questionId": "Q-CEEC108-L4-0092-S001-WCD01",
+   "sha256": "69e489c871655750852c287323bf6b1d4db0064c80dbccfa7ed31f27e55f5c97",
+   "word": "bin",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 332,
+   "questionId": "Q-CEEC108-L4-0096-S001-WCD01",
+   "sha256": "2818ac29911b66a351470a8ae140090f21b8b1f4360fb965f0b62820beea9a9a",
+   "word": "blend",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 333,
+   "questionId": "Q-CEEC108-L4-0096-S003-WCD01",
+   "sha256": "0970437902d839e3c19c5912962e23107b07ea0b13df5d81f21ce9030cf355fe",
+   "word": "blend",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 334,
+   "questionId": "Q-CEEC108-L4-0114-S001-WCD01",
+   "sha256": "e67a72c182be3b8f0a6764b638edee91c2dd0650768c5075568c8bc47fe40cfe",
+   "word": "calculation",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 335,
+   "questionId": "Q-CEEC108-L4-0114-S002-WCD01",
+   "sha256": "279fddafd950b549de3aa9d5625168a94ec069ffcd8fbf5d6a8719cdae99a1b5",
+   "word": "calculation",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 336,
+   "questionId": "Q-CEEC108-L4-0128-S001-WCD01",
+   "sha256": "33bfbfa38909cb832201c648492d96182c6b9cbb30dfb6a3fc2f927c64e3b9ac",
+   "word": "cease",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 337,
+   "questionId": "Q-CEEC108-L4-0147-S001-WCD01",
+   "sha256": "20f80e90bdcbdbfcd6b88744293ae4982eec52f2f5f062b96c17b897d47ec74e",
+   "word": "classification",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 338,
+   "questionId": "Q-CEEC108-L4-0177-S001-WCD01",
+   "sha256": "4dc18a87ab498f78c8d42a3c6568643eaad3857c07adef14ff67d053eea481c5",
+   "word": "conductor",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 339,
+   "questionId": "Q-CEEC108-L4-0177-S003-WCD01",
+   "sha256": "f8860313e6fb3d69fea2c259a8b9cd289aed045c72211f331f1f34f85e419012",
+   "word": "conductor",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 340,
+   "questionId": "Q-CEEC108-L4-0227-S001-WCD01",
+   "sha256": "fc162d6b82065fdbb182e31d5f17b34d2520016aea1d42687e76e30d9734f679",
+   "word": "counter",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 341,
+   "questionId": "Q-CEEC108-L4-0236-S002-WCD01",
+   "sha256": "ff27bad69e0cbb4b5793262a95eac2ee4a90755452ea676600160b4e195436bd",
+   "word": "critic",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 342,
+   "questionId": "Q-CEEC108-L4-0361-S001-WCD01",
+   "sha256": "f3b3259bebeb6c8437fb6f6f68d2ae888b34387193239ed14eed27157927d8f1",
+   "word": "estimate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 343,
+   "questionId": "Q-CEEC108-L4-0361-S002-WCD01",
+   "sha256": "1e30ca0cdea9e6efd30eb5c4c77d4462ed5b2a7056997c0e120b066f9a8f8793",
+   "word": "estimate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 344,
+   "questionId": "Q-CEEC108-L4-0363-S001-WCD01",
+   "sha256": "297c80c4aa10e57544037df4696a0a568ca6fb0a34ef988d69915f8b33b0b895",
+   "word": "evaluate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 345,
+   "questionId": "Q-CEEC108-L4-0427-S002-WCD01",
+   "sha256": "7dc67ef150efe4852509065d1a47a19152f8055d5f9424b6ec06668670fcb51e",
+   "word": "fulfillment",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 346,
+   "questionId": "Q-CEEC108-L4-0554-S001-WCD01",
+   "sha256": "116286d395c3309694b4dc96deb1d3baaaf490d7930d8f698f89a593e42a9210",
+   "word": "interfere",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 347,
+   "questionId": "Q-CEEC108-L4-0693-S002-WCD01",
+   "sha256": "c0cfd6f22f02066c5e93e8c8913642cdf3621b234e348c6bf85bed67202bee0c",
+   "word": "orbit",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 348,
+   "questionId": "Q-CEEC108-L6-0462-S001-WCD01",
+   "sha256": "510b994afd92c16e016999cec2034df43578dabf37e790e91f0726a739d82ba3",
+   "word": "intervene",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 349,
+   "questionId": "Q-CEEC108-L4-0196-S001-WCD01",
+   "sha256": "840528cf7d6bdf97ada981e85678b6443b60bb329bd365720d91aa2009372902",
+   "word": "consult",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 350,
+   "questionId": "Q-CEEC108-L4-0196-S002-WCD01",
+   "sha256": "0d37d545a93e1d1c42e1701dccf963bed7a886753fb9ae4872eea6d294efd0b4",
+   "word": "consult",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 351,
+   "questionId": "Q-CEEC108-L5-0041-S001-WCD01",
+   "sha256": "d752793a926e2393e26c1c31980e2406d2490eb7622d46a14d1da81c6569f368",
+   "word": "alternate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 352,
+   "questionId": "Q-CEEC108-L5-0041-S002-WCD01",
+   "sha256": "ae8e7cc93fce4d08f37117e9ed5de221b10ee3c4af8aac8cd65f07175d92744a",
+   "word": "alternate",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 353,
+   "questionId": "Q-CEEC108-L5-0122-S001-WCD01",
+   "sha256": "e0743acfa4434f77f03d8ea74973dfdffc4161a87060bb655f16166b67e85811",
+   "word": "caution",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 354,
+   "questionId": "Q-CEEC108-L5-0122-S002-WCD01",
+   "sha256": "00960f8b52c6d701fddce77cf3254609f6f7c3138acf5ce674ef9e80492ede84",
+   "word": "caution",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 355,
+   "questionId": "Q-CEEC108-L5-0131-S001-WCD01",
+   "sha256": "1238e93d0ae86a3e637134d821a60f16fde2561cb8f085f0587f41114483b85a",
+   "word": "characterize",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 356,
+   "questionId": "Q-CEEC108-L5-0131-S002-WCD01",
+   "sha256": "4075ec6d225bf4ee278c89f574f0768ac0473855016172a99e1148748caf0ab8",
+   "word": "characterize",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 357,
+   "questionId": "Q-CEEC108-L5-0145-S001-WCD01",
+   "sha256": "64f8ed19954e7af486e8c3db670ff25b3530563322bc0a5af5c9a18e2a3dee17",
+   "word": "cling",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 359,
+   "questionId": "Q-CEEC108-L5-0192-S001-WCD01",
+   "sha256": "b2d0469bc31c15f36dbeca8a87eea30366c7578bb67a9d58819aa78cd3a7577b",
+   "word": "concede",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 360,
+   "questionId": "Q-CEEC108-L5-0205-S001-WCD01",
+   "sha256": "5ee510a6b41449f87f36a69e0a1e05d7b39baf39092d9d93aa2e85a226f6742b",
+   "word": "consent",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 361,
+   "questionId": "Q-CEEC108-L5-0205-S002-WCD01",
+   "sha256": "337da5eb8bf8cfe21f23678511c82236b2ee2d33432a4ead45c866c9a5747892",
+   "word": "consent",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 362,
+   "questionId": "Q-CEEC108-L5-0233-S001-WCD01",
+   "sha256": "d93929751c326cdaf36295f63d9bd2d15925cdc7d4c4c439d0934134994d1db1",
+   "word": "correspondent",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 363,
+   "questionId": "Q-CEEC108-L5-0237-S002-WCD01",
+   "sha256": "2762333d4322f12c7f2a342d2e48849ec61033d491c3054d2011ddae37666ca7",
+   "word": "counsel",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 364,
+   "questionId": "Q-CEEC108-L5-0237-S003-WCD01",
+   "sha256": "fdf441552181b6f23aa061caf9b911f14cf0b670e8c895d31e88509941ea19a2",
+   "word": "counsel",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 365,
+   "questionId": "Q-CEEC108-L5-0299-S001-WCD01",
+   "sha256": "f08e57a3ad5ea96724caddd57893006040554b18a42bc31c6b080d7e5c39375c",
+   "word": "discriminate",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 366,
+   "questionId": "Q-CEEC108-L5-0323-S001-WCD01",
+   "sha256": "b7e485bfae04c47b1f97f1b6d28b5336519415a6c85e7f1d7f1be5a6329c3ac9",
+   "word": "elaborate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 367,
+   "questionId": "Q-CEEC108-L5-0323-S002-WCD01",
+   "sha256": "f6883907d886ee2b65ea65a8eee261b33a1c0dad3c2287b4722b1ca0ef904cdf",
+   "word": "elaborate",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 369,
+   "questionId": "Q-CEEC108-L5-0529-S002-WCD01",
+   "sha256": "e3edf04e202b64cf3cc33d68dddb0aa3d99b415f44537b3c65df47123efbb7d1",
+   "word": "meantime",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 370,
+   "questionId": "Q-CEEC108-L5-0539-S001-WCD01",
+   "sha256": "53438aca5f4ec9975d02a9b20a44a8b951ab07484928b122212fe18e0d79e5b8",
+   "word": "miniature",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 371,
+   "questionId": "Q-CEEC108-L5-0539-S002-WCD01",
+   "sha256": "6fabda2045a05e42775535cbcc00cea328f20d9905f2ecfa6bf9f7be9bf01a90",
+   "word": "miniature",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 372,
+   "questionId": "Q-CEEC108-L5-0638-S001-WCD01",
+   "sha256": "9680be1f5abe7f0624a6b6eb4c5fbd844f6ae1478f2379f8b84761554efa70c3",
+   "word": "plunge",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 373,
+   "questionId": "Q-CEEC108-L5-0638-S002-WCD01",
+   "sha256": "2cbb1cd56a7833337c95248062e021a758f8dcaa567d8f7e18a7e78e247ac862",
+   "word": "plunge",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 374,
+   "questionId": "Q-CEEC108-L5-0733-S001-WCD01",
+   "sha256": "1582cd6aad16cec86f8bc7760d596efe5cf35a60b0e2dc65341062bb168cf83a",
+   "word": "reverse",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 375,
+   "questionId": "Q-CEEC108-L5-0733-S002-WCD01",
+   "sha256": "84d1f162f13301c532b79ded507d089abe089d39efb0a76276259ee3b84b9a33",
+   "word": "reverse",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 376,
+   "questionId": "Q-CEEC108-L5-0733-S003-WCD01",
+   "sha256": "9be94334bcf153a20bf6b68c6e443944effa299c3e99cd994c2dd84ec6776c63",
+   "word": "reverse",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 377,
+   "questionId": "Q-CEEC108-L5-0733-S004-WCD01",
+   "sha256": "b0923135192460d9669c76f892a8a24bd3eeee81a84b7697ae1b932596369bd1",
+   "word": "reverse",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 379,
+   "questionId": "Q-CEEC108-L5-0768-S001-WCD01",
+   "sha256": "2c6b1eab11db9cfe98ec0f893959c97b31df0091e76e69fd4f65da4688c9f3f4",
+   "word": "sensitivity",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 380,
+   "questionId": "Q-CEEC108-L5-0795-S002-WCD01",
+   "sha256": "15f3aae00adf06b35268c4c3aa447ee627c079b657c7c8c78ae0b1444168a01b",
+   "word": "slot",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 381,
+   "questionId": "Q-CEEC108-L5-0795-S003-WCD01",
+   "sha256": "511faa07f1ba86de83f03d5e0104ee9a31bba128512e4b7d6632341093991a3a",
+   "word": "slot",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 382,
+   "questionId": "Q-CEEC108-L5-0858-S001-WCD01",
+   "sha256": "4e76b957fa13dfb94939625094a84481e9b40bf6523cce3a139334cd629d7c33",
+   "word": "stumble",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 383,
+   "questionId": "Q-CEEC108-L5-0858-S002-WCD01",
+   "sha256": "f061eed5bc31b55d35d8322a341416ca59d4351be267ea4437e90336046f87ec",
+   "word": "stumble",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 384,
+   "questionId": "Q-CEEC108-L5-0879-S001-WCD01",
+   "sha256": "2785c06166853f8194b4b7f3f640dc3411995022597b6baed1b852d859f7c744",
+   "word": "sustain",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 386,
+   "questionId": "Q-CEEC108-L5-0886-S002-WCD01",
+   "sha256": "c5502ff3f5d15cee4e0a0a0945404710759d658b17acdccdb47b87790c33322d",
+   "word": "tactics",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 387,
+   "questionId": "Q-CEEC108-L5-0987-S001-WCD01",
+   "sha256": "bd8025ff4b37479bcb9c66fb05b9b6f11fb37e5163aa966aa1f849ba01f746f0",
+   "word": "whereabouts",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 389,
+   "questionId": "Q-CEEC108-L4-0656-S001-WCD01",
+   "sha256": "1a048e1e79a9fe2d79969ac97be73acc9ae54b0c0cdfb7e8769271eb1fbcdc3e",
+   "word": "muddy",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 390,
+   "questionId": "Q-CEEC108-L4-0809-S001-WCD01",
+   "sha256": "399a12b82e8f780c9aaa245d302322519839435bf5e3aca2bd7e0a6b0e2e6450",
+   "word": "recycle",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 392,
+   "questionId": "Q-CEEC108-L6-0097-S001-WCD01",
+   "sha256": "a41ed7e3ceb007c81f39f9d530fbb1f89032de2175043e9ccfd74476a7662687",
+   "word": "brassiere",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 393,
+   "questionId": "Q-CEEC108-L6-0123-S001-WCD01",
+   "sha256": "c7207d113ca55ff110310394c9611a2d75e1cf21660d11e7d90c967c1afcd77c",
+   "word": "caretaker",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 394,
+   "questionId": "Q-CEEC108-L6-0142-S001-WCD01",
+   "sha256": "a81ebb5fe3490a9a4d469a22d9e6c3f7349242b2b176bb47bcfc9344d51c4311",
+   "word": "checkup",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 395,
+   "questionId": "Q-CEEC108-L6-0184-S001-WCD01",
+   "sha256": "d8136f6ff0c159fa249eac8e568ae573134260f1609331ee5ff79125540ea084",
+   "word": "console",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 396,
+   "questionId": "Q-CEEC108-L6-0201-S001-WCD01",
+   "sha256": "a405d26d0fc17d6c7fbd48da340b9702bae056d2110ce0f8e991d995400b9e08",
+   "word": "cozy",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 397,
+   "questionId": "Q-CEEC108-L6-0213-S001-WCD01",
+   "sha256": "d63f2ce02e239ca77807e3475eba38202858911e1ded0235956c492e18873d5d",
+   "word": "cultivate",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 399,
+   "questionId": "Q-CEEC108-L6-0350-S001-WCD01",
+   "sha256": "ac35e7908a116e55f109350d2d0227849a2fbf3b1e9e0808f6599f4cb331b177",
+   "word": "flake",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 400,
+   "questionId": "Q-CEEC108-L6-0350-S002-WCD01",
+   "sha256": "60449068c7f724b8b56e6c16d002c17e2ecc80ab908dc865be29c67d6855c6e3",
+   "word": "flake",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 401,
+   "questionId": "Q-CEEC108-L6-0358-S001-WCD01",
+   "sha256": "331802a247d0269e6ee4f5de948d8d8eaf3fa072a04d9580138b0aff61b6a5a8",
+   "word": "forsake",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 402,
+   "questionId": "Q-CEEC108-L6-0395-S001-WCD01",
+   "sha256": "83b003fb81027f90be58c0caf8a813770872a2c774cf899c034304df052b9e87",
+   "word": "growl",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 403,
+   "questionId": "Q-CEEC108-L6-0395-S002-WCD01",
+   "sha256": "03d07d5382d48b9c7775ed80d7e721b9f3aa8e0de2317da010816ff3e8b19919",
+   "word": "growl",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 404,
+   "questionId": "Q-CEEC108-L6-0396-S002-WCD01",
+   "sha256": "6e984aa12e6fe66e7f1e75f9ffd0de9702a14d9f6306a00ee06d7f1ad85a7751",
+   "word": "grumble",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 405,
+   "questionId": "Q-CEEC108-L6-0402-S001-WCD01",
+   "sha256": "fe7402f4258fca05b112ee063d3e88a83006ac9f5e8619955fc303ac2cc4cfa8",
+   "word": "harass",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 406,
+   "questionId": "Q-CEEC108-L6-0407-S001-WCD01",
+   "sha256": "df2fe73901a06bb8d315c44e6b2528fc7bb11c90c298dd4299e76e7ff75a4863",
+   "word": "headphone",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 407,
+   "questionId": "Q-CEEC108-L6-0410-S001-WCD01",
+   "sha256": "25c0302248fb3e88803893d40297646c85a5dc8b47dd198197d34ed5d6760b73",
+   "word": "hedge",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 408,
+   "questionId": "Q-CEEC108-L6-0410-S002-WCD01",
+   "sha256": "025ef2901c07399a5bfd1cabaedc4aa7bd395fe820051c5c4c7a390eb09cb05a",
+   "word": "hedge",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 409,
+   "questionId": "Q-CEEC108-L6-0440-S001-WCD01",
+   "sha256": "6e6e74601b2fade9446c931d192e3680f8a323eec0d14f10e41721ecc716215f",
+   "word": "incline",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 410,
+   "questionId": "Q-CEEC108-L6-0440-S002-WCD01",
+   "sha256": "0c7a4e3d5fd36c6934c291a26730a8d00332ef25f90a77c3447f17f9c74d15de",
+   "word": "incline",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 411,
+   "questionId": "Q-CEEC108-L6-0574-S001-WCD01",
+   "sha256": "90ba4e1e4d51976507ddf8e52f601d957b2b346e7743b4b6e39845cf2cc24a84",
+   "word": "motto",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 412,
+   "questionId": "Q-CEEC108-L6-0692-S001-WCD01",
+   "sha256": "dddc5eedd8ef1095ae9da0fdfc7546a46537ad6312fe75dcebd0e5dbd7465d3a",
+   "word": "preside",
+   "type": "word-choice",
+   "severity": "minor"
+  },
+  {
+   "extendedNo": 413,
+   "questionId": "Q-CEEC108-L6-0772-S002-WCD01",
+   "sha256": "1bf7e5f96a5a64a4d972bb832014040b29ac7a18c0b5bbf5df52ecfd8572c463",
+   "word": "ripple",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 414,
+   "questionId": "Q-CEEC108-L6-0936-S001-WCD01",
+   "sha256": "6f6a9d3b580b7492836415b03659f81d02505b78e61031505f0cb6935d50ec56",
+   "word": "twilight",
+   "type": "word-choice",
+   "severity": "none"
+  },
+  {
+   "extendedNo": 416,
+   "questionId": "Q-CEEC108-L6-0997-S002-WCD01",
+   "sha256": "30e67e968a9526707bf047cd445efe69f9e7bba1f636ace712868b3fbd659074",
+   "word": "wrestle",
+   "type": "word-choice",
+   "severity": "minor"
+  }
+ ]
+}

@@ -315,21 +315,31 @@ class DerivedPolicyTests(unittest.TestCase):
         # Phase 5.1b (D1 Pilot 共同規則修正)：英翻中／聽音辨義 1.3.0；中翻英、拼字類、詞性辨識 1.2.0
         for rid in ('R-meaning-choice', 'R-listening'):
             self.assertEqual(rules[rid], '1.3.0')
-        for rid in ('R-spelling', 'R-listen-spell', 'R-cloze-typing', 'R-word-choice', 'R-pos-choice'):
+        for rid in ('R-listen-spell', 'R-cloze-typing', 'R-pos-choice'):
             self.assertEqual(rules[rid], '1.2.0')
+        # Phase 5.1 D2 Remediation：中翻英、拼字 1.3.0 (v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留，授權雜湊不變)
+        pv = {r['ruleId']: r.get('pinnedVersions') for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
+        for rid in ('R-spelling', 'R-word-choice'):
+            self.assertEqual(rules[rid], '1.3.0')
+            self.assertEqual(pv[rid], ['1.2.0'])
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
         # 原 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6) 不變；v0.16.1 起加上 Howard 逐題授權的 990 題、v0.16.2 聽力 182 題；沒有整級授權
         self.assertTrue({(3, 'R-matching', '1.1.0'), (5, 'R-matching', '1.1.0'), (6, 'R-matching', '1.1.0')} <= {(a['level'], a['ruleId'], a['version']) for a in auth})
         self.assertTrue(all(a.get('questions') and not a.get('levelGrant') for a in auth))
-        self.assertTrue(all(a['version'] == rules[a['ruleId']] for a in auth))
+        # Phase 5.1 D2：中翻英、拼字改版後，已授權題可固定在 pinnedVersions 列出的舊版本 (1.2.0)，其他規則的授權版本仍等於目前版本
+        self.assertTrue(all(a['version'] == rules[a['ruleId']] or a['version'] in (pv[a['ruleId']] or []) for a in auth))
         self.assertEqual(sorted(x['questionId'] for a in auth for x in a['questions']),
                          sorted(['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'] + STAGE1 + STAGE2))
+        auth_ids = {x['questionId']: x['sha256'] for a in auth for x in a['questions']}
         for q in self.qs:
-            self.assertEqual(q['ruleVersion'], rules[q['ruleId']])
+            if q['ruleVersion'] != rules[q['ruleId']]:      # 只有已授權且雜湊相同的固定題可以用保留版本
+                self.assertIn(q['ruleVersion'], pv[q['ruleId']] or [], q['questionId'])
+                self.assertEqual(auth_ids.get(q['questionId']), L.question_hash(q), q['questionId'])
 
     def test_holds_not_generated(self):
         # 11 筆 (Phase 4／5.1a) ＋ Phase 5.1b casual S002 例句相關 3 筆＋5.1b Final 現階段暫不開放 39 筆 (審查暫緩只能新增)
-        self.assertEqual(len(self.holds), 53)
+        # ＋Phase 5.1 D2 審查暫緩 6 筆 (grocery、tropic、thank 教材詞形另案審查；正式 No.427／800／862、延伸 No.21／239／272)
+        self.assertEqual(len(self.holds), 59)
         self.assertTrue({'Q-CEEC108-L3-0131-S002-MCD01', 'Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01'} <= self.holds)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 

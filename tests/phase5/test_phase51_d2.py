@@ -1,5 +1,6 @@
 """
-Phase 5.1 D2 Remediation 測試：ChatGPT D2 FINAL 審查 (867 題；52 筆非 pass) 的共同規則修正 (引擎 1.4.0；中翻英、拼字 1.3.0)。
+Phase 5.1 D2 Remediation 測試：ChatGPT D2 FINAL 審查 (867 題；52 筆非 pass) 及 D2 Extended Risk Review FINAL (延伸 416 題；98 筆非 pass、
+35 個正常用法保護案例；延伸審查不計入正式門檻) 的共同規則修正 (引擎 1.4.0；中翻英、拼字 1.3.0)。
 先以修正前的 v0.16.1 (d5821f3) 執行確認失敗 (RED)，修正後轉綠 (GREEN)；反向測試確認沒有誤排。
 不以題目 ID 繞過問題：每一類都檢查「規則」對全部候選題的效果，52 筆只當作必須被攔阻的 fixture。
 python3 -m unittest tests.phase5.test_phase51_d2   (由 .github/workflows/e2e.yml phase5 工作以 discover 執行)
@@ -24,6 +25,8 @@ PINNED_VERS = {r['ruleId']: r.get('pinnedVersions') or [] for r in RULES['rules'
 AUTH = {x['questionId']: (a['ruleId'], a['version'], x['sha256']) for a in RULES['authorized'] for x in a['questions']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
 FIX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_final_regression.json')['issues']
+EXT_DOC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_extended_regression.json')
+EXT, POS, EXT_PASS = EXT_DOC['issues'], EXT_DOC['positiveControls'], EXT_DOC['passItems']
 COMP_PATH = ROOT / 'content' / 'derived-competitors.json'
 CUE_PATH = ROOT / 'content' / 'derived-cue-register.json'
 RECORD_PATH = ROOT / 'content' / 'review' / 'phase5-1-d2' / 'D2_FINAL_review_record.json'
@@ -118,6 +121,21 @@ class AuthorizedUnchangedTests(unittest.TestCase):
         self.assertEqual(len(a), len(PINS))
         for x in a:
             self.assertEqual(x['sha256'], AUTH[x['questionId']][2])
+        # 稽核紀錄 (content/review/phase5-1-d2/D2_PINNED_AUDIT.json) 與目前引擎一致 (撤銷授權的測試暫存副本依此改用目前規則組題)
+        rec = L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'D2_PINNED_AUDIT.json')
+        self.assertEqual(rec['pinned'], a)
+
+    def test_review_pack_accepts_pinned_only_when_authorized(self):
+        """審查包程式驗證：已授權固定題 (1.2.0、雜湊相同) 不列為規則版本問題；未授權題用舊版本仍列為問題。"""
+        import derived_review_pack as P
+        ctx = P.Ctx(ROOT / 'content')
+        pinned = [q for q, v in AUTH.items() if v[0] in ('R-word-choice', 'R-spelling') and v[1] == '1.2.0']
+        self.assertEqual(len(pinned), 398)
+        probs = P.schema_ok(ctx, pinned)
+        self.assertEqual({q: p for q, p in probs.items() if p}, {})
+        other = next(q for q in QS.values() if q['questionType'] == 'word-choice' and q['questionId'] not in AUTH)
+        ctx.questions[other['questionId']] = dict(other, ruleVersion='1.2.0')
+        self.assertTrue(any('規則版本' in x for x in P.schema_ok(ctx, [other['questionId']])[other['questionId']]))
 
     def test_pinned_version_only_for_authorized(self):
         """固定題保留版本 (pinnedVersions) 只有已授權且雜湊相同的題目可以使用；新候選題用 1.2.0 會被驗證拒絕。"""
@@ -191,12 +209,12 @@ class D2NonPassFixtureTests(unittest.TestCase):
             self.assertEqual(skip_of(x['questionId'], 'word-choice')['reason'], 'insufficient-function-compatible-distractors')
 
     def test_wc_number_plural(self):
-        """WC-NUMBER：複數詞形正解 (earrings) 的誘答全部是複數詞形。"""
+        """WC-NUMBER：複數詞形正解 (earrings) 的誘答全部是複數詞形 (規則或不規則複數：詞形標示 plural，或中文字義標示複數，如 bacteria「細菌(複數)」)。"""
         x = by_rule('WC-NUMBER')[0]
         q = QS[x['questionId']]
         self.assertEqual(q['correctAnswer'], 'earrings')
-        for w in opt_words(q):
-            self.assertTrue(w.endswith('s'), w)
+        for o in q['options']:
+            self.assertTrue(form_type(o) == 'plural' or '複數' in gloss_of(o['senseId']), o['text'])
 
     def test_wc_function_determiner(self):
         """WC-FUNCTION：一般形容詞 (ill) 不用限定詞 (any、own…) 當誘答。"""
@@ -216,15 +234,185 @@ class D2NonPassFixtureTests(unittest.TestCase):
         self.assertFalse({'dense', 'tight'} <= {o['text'] for o in muddy['options']})
 
     def test_sense_form_gate_holds(self):
-        """SENSE-FORM-GATE 3 題：單複數義項並列或常用複數 → 中翻英、拼字不出題；另列審查暫緩 (不改教材 revision)。"""
+        """SENSE-FORM-GATE 3 題：grocery (單數義項與「(複數)」義項並列) 由通用閘門排除；tropic (常用複數，審查判定個別教材疑慮) 由審查暫緩排除。
+        三題都列審查暫緩 (materialReview：教材另案審查，不改 revision；也不當其他題的誘答)。"""
         holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        reasons = {}
         for x in by_rule('SENSE-FORM-GATE'):
             self.assertNotIn(x['questionId'], QS, x['word'])
-            self.assertEqual(skip_of(x['questionId'], x['type'])['reason'], 'sense-form-number-mixed')
+            reasons[x['word']] = reasons.get(x['word'], set()) | {skip_of(x['questionId'], x['type'])['reason']}
             h = holds.get(x['questionId'])
             self.assertIsNotNone(h, x['questionId'])
             self.assertNotIn('decision', h)            # 審查暫緩，不是 Howard 的 phase-hold／永久排除
             self.assertEqual(h['reviewedSha256'], x['sha256'])
+            self.assertTrue(h.get('materialReview'))
+            self.assertEqual(h['senseId'], sense_of(x['questionId']))
+        self.assertEqual(reasons, {'grocery': {'sense-form-number-mixed'}, 'tropic': {'review-hold'}})
+
+
+def ext_by(rule):
+    return [x for x in EXT if x['rule'] == rule]
+
+
+def form_type(o):
+    f = CIX['forms'].get(o.get('formId'))
+    return f[1].get('formType') if f else None
+
+
+DETERMINERS = set('any some no every each all both either neither much many more most few fewer little less least several enough own other another such '
+                  'this that these those only'.split())
+TEMPORAL = set('then former current present previous prior past recent latter future'.split())
+TIME_UNITS = set('second minute hour day week month year decade century fortnight quarter millennium'.split())
+
+
+class D2ExtendedFixtureTests(unittest.TestCase):
+    """延伸審查 98 筆非 pass (P0 19、P1 79)：原題 (審查時雜湊) 不可再出現；依審查規則被攔阻或改出新版 (新版須重新審查)。"""
+
+    def test_fixture_complete(self):
+        self.assertEqual(len(EXT), 98)
+        n = {}
+        for x in EXT:
+            n[x['rule']] = n.get(x['rule'], 0) + 1
+        self.assertEqual(n, {'WC-NUM-FUNCTION': 20, 'WC-FUNCTION': 20, 'CUE-CONSTRUCTION': 18, 'SP-AMB': 15, 'WC-NUMBER': 13, 'SP-CUE-PRECISION': 5,
+                             'SENSE-FORM-GATE': 4, 'WC-SEMANTIC-OVERLAP': 2, 'WC-ALT': 1})
+        self.assertEqual(sum(1 for x in EXT if x['priority'] == 'P0'), 19)
+        self.assertEqual(len(POS), 35)
+        self.assertFalse({x['questionId'] for x in EXT} & {x['questionId'] for x in FIX}, '延伸與正式樣本不重疊')
+
+    def test_no_original_defect_remains(self):
+        same = [x['questionId'] for x in EXT if x['questionId'] in QS and L.question_hash(QS[x['questionId']]) == x['sha256']]
+        self.assertEqual(same, [])
+
+    def test_sp_amb(self):
+        """SP-AMB 15 題：審查指出的教材外競爭字 (dingy、packet、race、sup、bin、cease、sustain、parcel、interfere、confess、span、slip、slit、reclaim) 使提示不唯一 → 不出題。"""
+        for x in ext_by('SP-AMB'):
+            self.assertNotIn(x['questionId'], QS, x['word'])
+            s = skip_of(x['questionId'], 'spelling')
+            self.assertEqual(s['reason'], 'hint-not-unique', x['word'])
+            rivals = [w.strip() for w in re.split(r'[;/、]', re.sub(r'\([^)]*\)', '', x['competitors'])) if w.strip()]
+            self.assertTrue(any(w in s.get('note', '') for w in rivals), (x['word'], s.get('note')))
+
+    def test_cue_construction_and_precision(self):
+        """CUE-CONSTRUCTION 18 題、SP-CUE-PRECISION 5 題：題幹附已核准搭配 (只遮住目標字)，解析說明完整搭配；不洩答。"""
+        for x in ext_by('CUE-CONSTRUCTION') + ext_by('SP-CUE-PRECISION'):
+            q = QS.get(x['questionId'])
+            self.assertIsNotNone(q, x['word'])
+            m = re.search(r'\((?:搭配|固定片語|句型)：([^)]*)\)', q['questionText'])
+            self.assertIsNotNone(m, (x['word'], q['questionText']))
+            self.assertIn('___', m.group(1))
+            self.assertNotIn(x['word'], m.group(1).lower().split())
+            self.assertIn('題幹提示的', q['explanation'])
+            cols = [c['text'] for c in CIX['senses'][sense_of(x['questionId'])][1].get('collocations') or []]
+            self.assertTrue(any(re.sub(r'\b%s\b' % re.escape(x['word']), '___', c, flags=re.I) == m.group(1) for c in cols), (x['word'], m.group(1), cols))
+
+    def test_sense_form_gate(self):
+        """SENSE-FORM-GATE：thank (2 題，審查暫緩)、grocery 中翻英 (通用閘門) 不出題；salmon 題不再用教材另案審查中的 tropic 當誘答，
+        全部中翻英也不用 grocery、tropic、thank (materialReview) 的待審字義當誘答。"""
+        holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        expect = {'thank': 'review-hold', 'grocery': 'sense-form-number-mixed'}
+        for x in ext_by('SENSE-FORM-GATE'):
+            if x['word'] == 'salmon':
+                q = QS[x['questionId']]
+                self.assertNotIn('tropic', opt_words(q))
+                continue
+            self.assertNotIn(x['questionId'], QS, x['word'])
+            self.assertEqual(skip_of(x['questionId'], x['type'])['reason'], expect[x['word']], x['word'])
+            h = holds.get(x['questionId'])
+            self.assertIsNotNone(h, x['questionId'])
+            self.assertNotIn('decision', h)
+            self.assertTrue(h.get('materialReview'))
+            self.assertEqual(h['reviewedSha256'], x['sha256'])
+        review = {h['senseId'] for h in holds.values() if h.get('materialReview')}
+        self.assertEqual(len(review), 3)
+        for q in QS.values():
+            if q['questionType'] == 'word-choice' and q['ruleVersion'] == '1.3.0':
+                self.assertFalse({o['senseId'] for o in q['options'] if o['text'] != q['correctAnswer']} & review, q['questionId'])
+
+    def test_wc_function(self):
+        """WC-FUNCTION 20 題：限定詞正解只用限定詞誘答；then「當時的」只用時間定語；一般形容詞不用限定詞、時間定語；whereabouts 同類不足不出題。"""
+        for x in ext_by('WC-FUNCTION'):
+            q = QS.get(x['questionId'])
+            w = x['word']
+            if q is None:
+                self.assertEqual(skip_of(x['questionId'], 'word-choice')['reason'], 'insufficient-function-compatible-distractors', w)
+                continue
+            opts = set(opt_words(q))
+            if w in DETERMINERS:
+                self.assertTrue(opts <= DETERMINERS, (w, opts))
+            elif w == 'then':
+                self.assertTrue(opts <= TEMPORAL, (w, opts))
+            else:
+                self.assertFalse(opts & (DETERMINERS | {'then'}), (w, opts))
+
+    def test_wc_num_function(self):
+        """WC-NUM-FUNCTION 20 題：數詞正解只用數詞誘答；quarter「一刻鐘」只用時間單位；plural 只用文法術語；even「偶數的」不用數詞；
+        triple 動詞 (倍數動詞) 用動詞誘答、不用數詞／限定詞 (同級距沒有倍數動詞時用一般動詞，延伸 No.251 double v. 判定一般動詞誘答合法)；
+        分數、倍數形容詞／副詞／名詞同類不足不出題。"""
+        cardinal = GeneralRuleTests.CARDINAL
+        grammar = set('singular plural noun verb adjective adverb pronoun preposition conjunction article tense vowel consonant syllable prefix suffix grammar clause'.split())
+        for x in ext_by('WC-NUM-FUNCTION'):
+            q = QS.get(x['questionId'])
+            w = x['word']
+            if q is None:
+                self.assertEqual(skip_of(x['questionId'], 'word-choice')['reason'], 'insufficient-function-compatible-distractors', w)
+                continue
+            opts = set(opt_words(q))
+            if w in cardinal:
+                self.assertTrue(opts <= cardinal, (w, opts))
+            elif w == 'quarter':
+                self.assertTrue(opts <= TIME_UNITS, (w, opts))
+            elif w == 'plural':
+                self.assertTrue(opts <= grammar, (w, opts))
+            else:
+                self.assertFalse(opts & (GeneralRuleTests.SPECIAL - {'double', 'triple', 'quadruple'}), (w, opts))
+                self.assertFalse(opts & DETERMINERS, (w, opts))
+        removed = {(x['word'], x['source_stem'].split()[0]) for x in ext_by('WC-NUM-FUNCTION') if x['questionId'] not in QS}
+        self.assertTrue({('half', 'n.'), ('twice', 'adv.'), ('double', 'adj.'), ('triple', 'adj.'), ('triple', 'n.')} <= removed, removed)
+
+    def test_extended_pass_items_kept(self):
+        """反向：延伸審查 318 題 pass (含 184 minor) 全部仍出題 (只因規則版本或內容改變而須重新審查，不因規則修正被誤排)。"""
+        ext = {r['questionId']: r for r in EXT_PASS}
+        gone = sorted(r['extendedNo'] for q, r in ext.items() if q not in QS)
+        self.assertEqual(len(ext), 318)
+        self.assertEqual(gone, [])
+
+    def test_wc_number(self):
+        """WC-NUMBER 13 題：複數詞形正解 (含不規則複數 bacteria、media、criteria) 的誘答全部是複數詞形。"""
+        for x in ext_by('WC-NUMBER'):
+            q = QS[x['questionId']]
+            for o in q['options']:
+                self.assertTrue(form_type(o) == 'plural' or '複數' in gloss_of(o['senseId']), (x['word'], o['text']))
+
+    def test_wc_overlap_and_alt(self):
+        """WC-SEMANTIC-OVERLAP：tactic 不再與 recipe、cultivate 不再與 formulate 同題；WC-ALT：out「熄滅的」不再與 off 同題。"""
+        rival = {'tactic': 'recipe', 'cultivate': 'formulate', 'out': 'off'}
+        for x in ext_by('WC-SEMANTIC-OVERLAP') + ext_by('WC-ALT'):
+            q = QS[x['questionId']]
+            self.assertNotIn(rival[x['word']], [o['text'] for o in q['options']], x['word'])
+
+    def test_positive_controls(self):
+        """35 個正常用法保護案例：全部仍出題、題幹及正解不變 (不因無關義項、未出現的競爭字或已有構式而排除)；內容若改變須重新審查。"""
+        changed = []
+        for x in POS:
+            q = QS.get(x['questionId'])
+            self.assertIsNotNone(q, (x['extendedNo'], x['word']))
+            self.assertEqual(q['correctAnswer'], x['word'])
+            self.assertEqual(q['questionText'], x['source_stem'], x['word'])
+            if L.question_hash(q) != x['sha256']:
+                changed.append(x['questionId'])
+        self.assertEqual(len(changed), 35)          # 規則版本 1.3.0 使雜湊全部改變 → 全部須重新審查 (舊 pass 不沿用)
+
+    def test_extended_competitors(self):
+        """延伸審查新增 18 個共同競爭字：只用於排除 (選取時略過)，不改其他題型；永不列為可接受答案 (見 test_competitors_exclusion_only)。"""
+        comp = [c for c in L.load_json(COMP_PATH)['competitors'] if 'D2 Extended' in c.get('evidence', '')]
+        self.assertEqual(len(comp), 18)
+        for c in comp:
+            self.assertEqual((c.get('notFor'), c.get('matchMode'), c.get('exclusion')), (['listen-spell'], 'close', 'selection'), c['word'])
+        words = {c['word'].lower() for c in comp}
+        for q in QS.values():
+            if q['questionType'] in ('spelling', 'cloze-typing', 'listen-spell'):
+                acc = {a.lower() for a in q.get('acceptedAnswers') or []} | {v['text'].lower() for v in q.get('answerVariants') or [] if v.get('accepted')}
+                self.assertFalse((acc - {q['correctAnswer'].lower()}) & words, q['questionId'])
 
 
 class GeneralRuleTests(unittest.TestCase):
@@ -237,15 +425,24 @@ class GeneralRuleTests(unittest.TestCase):
     SPECIAL = CARDINAL | ORDINAL | MULT
 
     def test_wc_number_gate_everywhere(self):
-        """中翻英、拼字 1.3.0：中文標示常用複數或混合單複數義項、答案為單數詞形的字義都不出題。"""
-        mixed = re.compile(r'常用複數|通常複數|通常用複數|多用複數|用複數')
+        """中翻英、拼字 1.3.0：同一字義並列單數義項與「(複數)」義項、答案為單數詞形的字義都不出題；
+        反向：「常用複數／通常複數」只是用法說明 (direction、term、ruin、bound、coordinate、vocal、fume，延伸審查判定 pass)，單數答案照常出題。"""
+        usage = re.compile(r'常用複數|通常複數|通常用複數|多用複數|用複數')
+        kept_usage = set()
         for q in QS.values():
             if q['questionType'] not in ('word-choice', 'spelling') or q['ruleVersion'] != '1.3.0':
                 continue
             g = gloss_of(q['senseId'])
-            if q['correctAnswer'].endswith('s') or not re.search('複數', g):
+            f = CIX['forms'].get(q.get('formId'))
+            if f and f[1].get('formType') == 'plural':      # 答案本身是複數詞形 (media「媒體；媒介(複數)」)
                 continue
-            self.assertFalse(mixed.search(g), (q['questionId'], g))
+            items = [i for i in re.split('[；;]', g) if i.strip()]
+            strict = [i for i in items if re.search(r'[(（][^()（）]*複數[^()（）]*[)）]', i) and not usage.search(i)]
+            if strict and len(strict) < len(items):
+                self.fail((q['questionId'], g))
+            if usage.search(g) and not q['correctAnswer'].endswith('s'):
+                kept_usage.add(q['correctAnswer'])
+        self.assertTrue({'direction', 'term', 'ruin', 'bound', 'coordinate', 'vocal', 'fume'} <= kept_usage, kept_usage)
 
     def test_cue_never_leaks_answer(self):
         """構式提示只遮住目標字：題幹提示中不含答案字。"""
@@ -260,7 +457,8 @@ class GeneralRuleTests(unittest.TestCase):
         bad = []
         for q in QS.values():
             if q['questionType'] == 'word-choice' and q['ruleVersion'] == '1.3.0' and q['correctAnswer'] not in self.SPECIAL:
-                hit = [w for w in opt_words(q) if w in self.SPECIAL and re.search(r'%s\((?:n|adj|adv)\.[^)]*[一二三百千萬兆倍半第]' % w, q['explanation'])]
+                hit = [w for w in opt_words(q) if w in self.SPECIAL and re.search(r'%s\((?:n|adj|adv)\.[^)]*[一二三百千萬兆倍半第]' % w, q['explanation'])
+                       and not (w in TIME_UNITS and re.search('刻鐘|世紀|年|月|週|天|小時|分鐘|秒', gloss_of(q['senseId'])))]   # 時間單位正解 (century) 的時間單位誘答 (quarter「一刻鐘」)
                 if hit:
                     bad.append((q['questionId'], hit))
         self.assertEqual(bad, [])
