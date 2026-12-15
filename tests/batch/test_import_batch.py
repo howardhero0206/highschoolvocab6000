@@ -4,6 +4,10 @@ Phase 3.4 批次匯入操作測試 (全部在暫存的 repo 複本中執行，�
 
   python3 tests/batch/test_import_batch.py            # 約 2～3 分鐘
 測試批次以 Pilot 已核准教材為版型、替換到尚未開始的官方詞條 (createdBy=MOCK)，只用來驗證流程，不是教材。
+
+Phase 5.1a：正式教材在 Phase 4 已核准全部 6,012 詞條，沒有「尚未開始」的詞條可模擬。
+沙箱改用獨立 test fixture：沙箱內的 content/ 換成模擬教材 (Level 1 前 FIXTURE_ENTRIES 個詞條＋Authored 題，皆 MOCK 並核准)，
+重新建置沙箱的 content/derived、data/、sw.js；其餘 Level 1 詞條在沙箱中都是「尚未開始」。正式 content/ 及 data/ 不讀寫 (只讀取版型)。
 """
 import copy
 import hashlib
@@ -44,12 +48,92 @@ def tree_hash(root, rels):
     return h.hexdigest()
 
 
+FIXTURE_ENTRIES = 60          # 沙箱中已核准的模擬詞條 (Level 1 官方順序前 60 個)
+FIXTURE_BATCH = 'B-L1-100'
+FIXTURE_QBATCH = 'QB-L1-100'
+
+
+SANDBOX_SMOKE = '''"""批次匯入測試沙箱 (獨立 fixture) 的回歸冒煙測試：只檢查沙箱自己的教材與學生端資料。"""
+import sys, unittest
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import v6klib as L  # noqa: E402
+
+
+class SandboxSmoke(unittest.TestCase):
+    def test_sandbox_marker(self):
+        self.assertTrue((ROOT / '.v6k-test-sandbox').exists())
+        self.assertFalse((ROOT / '.git').exists())
+
+    def test_runtime_only_approved(self):
+        qs = list(L.runtime_questions(ROOT / 'data'))
+        self.assertTrue(qs)
+        self.assertEqual(len({q['questionId'] for q in qs}), len(qs))
+
+
+if __name__ == '__main__':
+    unittest.main()
+'''
+
+
+def empty_lists(path):
+    d = L.load_json(path)
+    for k, v in list(d.items()):
+        if isinstance(v, list):
+            d[k] = []
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def make_fixture_content(root, official):
+    """沙箱專用的獨立教材 (不依賴正式教材的完成進度)。"""
+    c = root / 'content'
+    for d in ('batches', 'questions', 'derived', 'staging', 'drafts'):
+        shutil.rmtree(c / d, ignore_errors=True)
+    rules = L.load_json(c / 'quiz-rules.json')
+    rules['authorized'] = []          # 正式授權引用的題目不在模擬教材中
+    rules['exclusions'] = []
+    (c / 'quiz-rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=1), encoding='utf-8')
+    for name in ('derived-pinned.json', 'derived-holds.json', 'derived-answer-variants.json', 'authored-holds.json'):
+        if (c / name).exists():
+            empty_lists(c / name)
+    tpls, qtpls = M.load_templates()
+    rnd = random.Random(20261215)
+    sc = M.SCEN['full']
+    built, qs = [], []
+    for i, e in enumerate(x for x in official['entries'] if x['level'] == 1):
+        if len(built) >= FIXTURE_ENTRIES:
+            break
+        x = M.make_entry(e, rnd, sc, tpls, i)
+        if x:
+            built.append(x)
+            qs.extend(M.make_authored(x, qtpls, 2, rnd, i))
+    head = {'datasetId': official['datasetId'], 'level': 1, 'createdBy': 'MOCK batch-import fixture', 'createdAt': NOW, 'schemaVersion': L.SPEC_VERSION, 'formatVersion': 1}
+    cdoc = {'format': 'vocab6000-lab/content', **head, 'batchId': FIXTURE_BATCH, 'officialSourceSha256': official['sourceSha256'],
+            'notes': ['批次匯入測試的獨立 fixture (模擬教材)'], 'entries': built}
+    qdoc = {'format': 'vocab6000-lab/question-bank', **head, 'batchId': FIXTURE_QBATCH, 'contentBatchIds': [FIXTURE_BATCH],
+            'notes': ['批次匯入測試的獨立 fixture (模擬題目)'], 'questions': qs}
+    for sub, doc in (('batches', cdoc), ('questions', qdoc)):
+        p = c / sub / 'L1' / f'{doc["batchId"]}.json'
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
+    # promote 的「回歸測試」步驟在沙箱執行 tests/unit：正式教材的單元測試 (依正式資料) 換成 fixture 專用的冒煙測試
+    shutil.rmtree(root / 'tests' / 'unit', ignore_errors=True)
+    (root / 'tests' / 'unit').mkdir(parents=True)
+    (root / 'tests' / 'unit' / 'test_sandbox_smoke.py').write_text(SANDBOX_SMOKE, encoding='utf-8')
+    for cmd in (['node', 'tools/build_derived.mjs'], [sys.executable, 'tools/build_data.py', '--quiet'], ['node', 'tools/build_offline.mjs']):
+        r = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
+        assert r.returncode == 0, f'fixture 建置失敗 {cmd}：{(r.stdout + r.stderr)[-3000:]}'
+    return built, qs
+
+
 class Sandbox:
-    def __init__(self):
+    def __init__(self, official):
         self.dir = Path(tempfile.mkdtemp(prefix='v6k-batch-test-'))
         self.root = self.dir / 'repo'
         shutil.copytree(REPO, self.root, ignore=IGNORE)
         (self.root / '.v6k-test-sandbox').write_text('batch import test sandbox\n')
+        self.fixture_entries, self.fixture_questions = make_fixture_content(self.root, official)
         self.inbox = self.dir / 'inbox'
         self.inbox.mkdir()
 
@@ -76,10 +160,10 @@ class Sandbox:
 class BatchImportTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.S = Sandbox()
         cls.official = L.load_official(L.OFFICIAL_PATH)
+        cls.S = Sandbox(cls.official)
         owned = set()
-        for p in (REPO / 'content' / 'batches').glob('L*/*.json'):
+        for p in (cls.S.root / 'content' / 'batches').glob('L*/*.json'):
             owned |= {e['entryId'] for e in L.load_json(p)['entries']}
         cls.owned = owned
         tpls, qtpls = M.load_templates()
@@ -92,7 +176,16 @@ class BatchImportTest(unittest.TestCase):
                 cls.fresh.append((x, M.make_authored(x, qtpls, 3, rnd, i)))
             if len(cls.fresh) >= 40:
                 break
+        assert len(cls.fresh) >= 40, f'fixture 尚未開始的詞條不足：{len(cls.fresh)}'
         cls.before_304 = cls.S.runtime_ids()
+        assert cls.before_304, 'fixture 應有學生端題目 (用來確認匯入不改動既有題目)'
+
+    def test_00_fixture_independent(self):
+        # 沙箱的教材只來自獨立 fixture，與正式教材進度無關
+        names = sorted(p.name for p in (self.S.root / 'content' / 'batches').rglob('*.json'))
+        self.assertEqual(names, [f'{FIXTURE_BATCH}.json'])
+        self.assertEqual(len(self.owned), FIXTURE_ENTRIES)
+        self.assertGreater(len(self.before_304), 0)
 
     @classmethod
     def tearDownClass(cls):
@@ -168,8 +261,8 @@ class BatchImportTest(unittest.TestCase):
         code, out = self.S.run('stage', p, '--import-id', 'T03a')
         self.assertNotEqual(code, 0)
         self.assertIn('batch-exists', out)
-        # 新批次 ID 但部分詞條已完成 (含 Pilot 100 詞條)
-        pilot = next(L.load_json(x) for x in sorted((REPO / 'content' / 'batches' / 'L1').glob('*-R*.json')))
+        # 新批次 ID 但部分詞條已完成 (含沙箱 fixture 已完成的詞條)
+        pilot = L.load_json(self.S.root / 'content' / 'batches' / 'L1' / f'{FIXTURE_BATCH}.json')   # 沙箱中已完成的詞條
         doc = self.content_doc('B-L1-802', self.fresh[0:1] + self.fresh[10:12])
         e = pending(copy.deepcopy(pilot['entries'][0]))
         doc['entries'].append(e)
@@ -208,8 +301,8 @@ class BatchImportTest(unittest.TestCase):
         self.assertIn('路徑穿越', out)
 
     def test_05_revision_conflicts(self):
-        base = REPO / 'content' / 'batches' / 'L1'
-        pilot_r = sorted(base.glob('*-R*.json'))[-1]
+        base = self.S.root / 'content' / 'batches' / 'L1'
+        pilot_r = sorted(base.glob('*.json'))[-1]
         d = L.load_json(pilot_r)
         m = L.BATCH_RE.match(d['batchId'])
         nxt = f'B-L1-{m.group(2)}-R{int(m.group(3) or 0) + 1:02d}'

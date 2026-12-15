@@ -37,6 +37,8 @@ jobs:
         run: node --test tests/unit/*.test.mjs
       - name: Phase 5.1a 測試 (資格閘門、答案變體、解析、題型策略、抽樣審查包與授權流程)
         run: python3 -m unittest discover -s tests/phase5 -p 'test_*.py' -v
+      - name: 批次匯入操作測試 (獨立 test fixture，只在暫存沙箱)
+        run: python3 tests/batch/test_import_batch.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
