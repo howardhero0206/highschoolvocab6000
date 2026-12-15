@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /* ==========================================================================
    Phase 5.2 UI/UX & Learning Experience 端對端測試 (正式 data/，新使用者＋實際操作產生的紀錄)
-   用法：node tests/e2e/phase5-2.mjs [--out e2e-phase5-2.json] [--axe <axe.min.js 路徑>] [--shots <截圖資料夾>]
+   用法：node tests/e2e/phase5-2.mjs [--out e2e-phase5-2.json] [--axe <axe.min.js 路徑>] [--shots <截圖資料夾>] [--old-ref d5821f3]
+   - --old-ref：回復測試用的上一個正式版本 (預設 v0.16.1／d5821f3，以 git archive 取到暫存資料夾；CI 需 fetch-depth 0)
    - axe-core 不是網站相依套件：CI 以 npm install --no-save 安裝；本機可用 --axe 指定。找不到時 axe 項目記為失敗 (不略過)。
    - 驗收矩陣對應：H01／H02／H05 (首頁、導覽)、L05 (字庫語音)、Q01／Q03 (測驗可用性、摘要)、O02 (設定分組)、
      V01 (5 種寬度×4 字級無水平溢位、唯一 h1)、V03 (觸控目標)、V04 (axe critical／serious 0，含作答、回饋、結果、錯題本)、V06 (深淺色)。
    - 只讀正式資料，不寫入 repo；學習紀錄只存在測試瀏覽器內，不讀寫 GSAT Vocabulary Lab。
    ========================================================================== */
 import { createRequire } from 'node:module';
-import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { spawn, execSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -17,7 +18,8 @@ const { chromium, devices } = require('playwright');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const PORT = 8752;
+const PORT = 8752, PORT2 = 8753;
+const OLD_REF = args['old-ref'] || 'd5821f3';
 const BASE = `http://localhost:${PORT}/highschoolvocab6000/`;
 const SHOTS = args.shots ? resolve(args.shots) : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -194,6 +196,21 @@ try {
     ok('[首頁] 交卷後：測驗紀錄 1 次、最近分數與錯題本待加強數來自實際紀錄', /1\s*次/.test(hk.quiz) && /最近一次 \d+ 分/.test(hk.quiz) && /待加強/.test(hk.err) && hk.key !== 'quiz-draft', JSON.stringify(hk));
     await go(p, 'my?tab=errors');
     axeOk('[無障礙] 錯題本 axe critical／serious 0', await axeRun(p));
+    /* H02：單字卡、智慧複習進行中 → 首頁主要行動改為接續 (不自動開始、不重開) */
+    const fcPeek = () => p.evaluate(async () => { const s = (await import('/highschoolvocab6000/js/flashcards/session.js')).peek(); return s && { id: s.id || s.sessionId || s.startedAt, st: s.status }; });
+    await go(p, 'flashcards'); await p.waitForTimeout(600);
+    await p.click('[data-fc="start"]'); await p.waitForTimeout(800);
+    const fc1 = await fcPeek();
+    await p.click('#tab-nav a[href="#/"]'); await p.waitForTimeout(600);
+    const hf = await p.evaluate(() => document.querySelector('[data-home-today]').dataset.homeToday + ' ' + document.querySelector('[data-home-primary]').getAttribute('href'));
+    await p.click('[data-home-primary]'); await p.waitForTimeout(800);
+    const fc2 = await fcPeek();
+    const fcPanel = await p.locator('[data-fc="resume"], [data-fc="exit"]').count();
+    ok('[首頁] 單字卡進行中：主要行動「繼續練習」，回到同一輪練習 (不重開、不新增)', hf === 'flashcards-resume #/flashcards?resume=1' && fc1 && fc2 && fc1.id === fc2.id && fc2.st === 'active' && fcPanel >= 1, JSON.stringify({ hf, fc1, fc2, fcPanel }));
+    await go(p, 'review?start=1'); await p.waitForTimeout(1200);
+    await p.click('#tab-nav a[href="#/"]'); await p.waitForTimeout(600);
+    const hr = await p.evaluate(() => document.querySelector('[data-home-today]').dataset.homeToday + ' ' + document.querySelector('[data-home-primary]').getAttribute('href'));
+    ok('[首頁] 智慧複習進行中：主要行動「繼續上次複習」(優先於單字卡)', hr === 'review-resume #/review?resume=1', hr);
     ok('[首頁／測驗] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
     await p.context().close();
   }
@@ -238,7 +255,18 @@ try {
     ok('[測驗設定] 13 種題型分 3 組 (字義與語境 7、拼寫與詞性 3、聽力與配對 3)，預設展開', q.groups.join() === 'meaning:7:true,form:3:true,listen:3:true', q.groups.join());
     ok('[測驗設定] 每種題型都有「圖示＋文字」狀態標籤', q.types.length === 13 && q.types.every(t => t.tag && t.icon), q.types.map(t => t.k + ':' + t.tag).join(' '));
     ok('[測驗設定] 停用題型與狀態一致 (非「可用」一律 aria-disabled)', q.types.every(t => (t.a === 'ok') === !t.dis), q.types.filter(t => (t.a === 'ok') === t.dis).map(t => t.k).join());
-    ok('[測驗設定] 聽力 2 種題型標示「尚未開放」', ['listening', 'listen-spell'].every(k => { const t = q.types.find(x => x.k === k); return t && t.a === 'not-open' && /尚未開放/.test(t.tag); }), JSON.stringify(q.types.filter(t => /listen/.test(t.k))));
+    /* 狀態依正式題庫索引判斷 (不寫死哪些題型開放；聽力題日後授權時本項仍成立) */
+    const per = await p.evaluate(async () => { const r = await fetch('/highschoolvocab6000/data/quiz/index.json'); const ix = await r.json(); const o = {}; Object.entries(ix.counts).forEach(([k, n]) => { const t = k.split('/')[1]; o[t] = (o[t] || 0) + n; }); return o; });
+    const LABELS = ['可用', '尚未開放', '本範圍無題', '情境不允許', '未下載', '語音不可用', '資料載入失敗'];
+    const wrongSt = q.types.filter(t => {
+      const tag = t.tag.replace(/[\s：]/g, '');
+      if (!LABELS.includes(tag)) return true;
+      const n = per[t.k] || 0;
+      if (!n) return t.a === 'ok';                                             // 正式索引 0 題 → 不可能「可用」
+      if (/^listen/.test(t.k)) return !['ok', 'no-speech'].includes(t.a);       // 有題的聽力題依裝置語音
+      return t.a !== 'ok';                                                      // 其他有題題型在預設範圍可用
+    });
+    ok('[測驗設定] 狀態標籤只用 7 種規格文字，且與正式題庫索引一致 (0 題不可用)', !wrongSt.length, wrongSt.map(t => `${t.k}:${t.a}:${t.tag}`).join(' ') || Object.entries(per).map(([k, n]) => k + '=' + n).join(' '));
     ok('[測驗設定] 手機摘要仍為 2×2 資訊格 (可見 4 格)', q.kv === 4, q.kv);
     await p.click('details.qz-adv > summary'); await p.waitForTimeout(300);
     axeOk('[無障礙] 測驗設定 (展開更多範圍條件) axe critical／serious 0', await axeRun(p));
@@ -318,6 +346,59 @@ try {
     ok('[響應式] 320／390／768／1024／1366 × 字級：11 路由無水平溢位', !bad.length, bad.slice(0, 8).join(' | '));
     ok('[響應式] 每頁唯一 h1', !h1.length, h1.slice(0, 8).join(' | '));
     ok('[觸控] 主內容區互動元素皆 ≥ 24px (句中連結例外)', !targets.length, targets.slice(0, 8).join(' | '));
+  }
+
+  /* ---------- 8. 資料相容與回復 (D02／D05)：5.2 → v0.16.1 → 5.2，同一 origin、同一瀏覽器儲存 ---------- */
+  {
+    const OLD = '/tmp/v6k-p52-old';
+    rmSync(OLD, { recursive: true, force: true }); mkdirSync(OLD, { recursive: true });
+    execSync(`git -C "${ROOT}" archive ${OLD_REF} | tar -C "${OLD}" -xf -`);
+    let srv2 = null;
+    const serve2 = async root => { if (srv2) { srv2.kill(); await new Promise(r => setTimeout(r, 300)); } srv2 = spawn('node', [join(ROOT, 'tests', 'serve.mjs'), '--port', String(PORT2), ...(root ? ['--root', root] : [])], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 600)); };
+    const B2 = `http://localhost:${PORT2}/highschoolvocab6000/`;
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, serviceWorkers: 'block' });
+    await ctx.addInitScript(() => { try { localStorage.setItem('vocab6000Lab.guide.v1', JSON.stringify({ done: true })); } catch (e) { /* noop */ } });
+    const p = await ctx.newPage();
+    p.errs = []; p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
+    const boot2 = async () => { await p.goto(B2); await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await p.waitForTimeout(600); };
+    const snap = () => p.evaluate(async () => {
+      const S = await import('/highschoolvocab6000/js/store.js'); const T = await import('/highschoolvocab6000/js/settings.js'); const V = (await import('/highschoolvocab6000/js/site.js')).SITE.version;
+      return { v: V, learned: S.allSenseRecs().filter(r => r.level > 0).map(r => r.id + ':' + r.level).sort().join(), fav: S.allEntryRecs().filter(r => r.fav).map(r => r.id).sort().join(), theme: T.getSettings().theme, font: T.getSettings().fontScale };
+    });
+    try {
+      await serve2(null);
+      await boot2();
+      const made = await p.evaluate(async () => {
+        const S = await import('/highschoolvocab6000/js/store.js'); const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const T = await import('/highschoolvocab6000/js/settings.js');
+        const es = D.entries.slice(0, 3);
+        S.change(es.map((e, i) => ({ kind: 'sense', id: e.senses[0].senseId, entryId: e.entryId, level: i + 1 })), 'E2E');
+        S.change([{ kind: 'entry', id: es[0].entryId, fav: true }], 'E2E');
+        T.setSetting('fontScale', 'lg'); T.setSetting('homeDetails', 'open');
+        await new Promise(r => setTimeout(r, 800));
+        const B = await import('/highschoolvocab6000/js/backup.js');
+        return { bk: await B.buildBackup(), st: JSON.parse(localStorage.getItem('vocab6000Lab.settings.v1')) };
+      });
+      const s52 = await snap();
+      ok('[相容] 5.2 備份格式版本不變 (formatVersion 6)、settings 只多選填欄位 homeDetails', made.bk.formatVersion === 6 && made.st.homeDetails === 'open' && made.bk.settings && made.bk.settings.homeDetails === 'open', `formatVersion ${made.bk.formatVersion}`);
+      await serve2(OLD);
+      await boot2();
+      const s161 = await snap();
+      const isOld = await p.evaluate(() => !document.querySelector('[data-home-today]')); // 舊版首頁沒有 Phase 5.2 今日任務區 (確認確實換成舊版程式)
+      ok(`[回復] 回到 ${OLD_REF} (v${s161.v})：熟悉度、收藏、顯示設定全部保留且無錯誤`, isOld && s161.learned === s52.learned && s161.fav === s52.fav && s161.font === 'lg' && s52.learned.split(',').length === 3 && !p.errs.length, `${s161.v}／${s161.learned}／${p.errs.slice(0, 1)}`);
+      const oldImp = await p.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); const x = await B.parseBackup(bk); return { ok: x.ok, err: x.error || null, rebk: (await B.buildBackup()).formatVersion }; }, made.bk);
+      ok('[回復] 舊版可讀取 5.2 匯出的備份 (不認得的設定欄位忽略)', oldImp.ok, JSON.stringify(oldImp));
+      const oldBk = await p.evaluate(async () => (await import('/highschoolvocab6000/js/backup.js')).buildBackup());
+      await serve2(null);
+      await boot2();
+      const sBack = await snap();
+      const newImp = await p.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); const x = await B.parseBackup(bk); return { ok: x.ok, err: x.error || null }; }, oldBk);
+      const home = await p.evaluate(() => ({ today: !!document.querySelector('[data-home-today]'), learned: document.querySelector('[data-kpi="learned"] .home-kpi-value').innerText.trim() }));
+      ok('[再升級] 回到 5.2：紀錄一致、首頁 2×2 已學字義＝3、可讀取 v0.16.1 備份、無錯誤', sBack.learned === s52.learned && sBack.fav === s52.fav && home.today && home.learned === '3' && newImp.ok && !p.errs.length, JSON.stringify({ home, newImp, errs: p.errs.slice(0, 1) }));
+    } finally {
+      await ctx.close();
+      if (srv2) srv2.kill();
+      rmSync(OLD, { recursive: true, force: true });
+    }
   }
 } catch (e) {
   ok('執行過程無例外', false, e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : String(e));
