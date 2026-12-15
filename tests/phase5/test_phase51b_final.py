@@ -7,6 +7,7 @@ Phase 5.1b Final 測試：ChatGPT 新版 1,218 題 D1 完整複審 (1,176 pass�
 python3 -m unittest discover -s tests/phase5 -p 'test_*.py'   (由 .github/workflows/e2e.yml phase5 工作執行)
 所有寫入都在暫存資料夾進行，不會修改 repo。
 """
+import collections
 import json
 import shutil
 import subprocess
@@ -28,6 +29,8 @@ HOLDS = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-hol
 COMPETITORS = L.load_json(ROOT / 'content' / 'derived-competitors.json')['competitors']
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
+STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+HOWARD_AUTH2 = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')
 HOWARD_AUTH = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')
 
 WC_APPROACH = 'Q-CEEC108-L2-0043-S001-WCD01'
@@ -212,18 +215,19 @@ class PassedContentPreservedTests(unittest.TestCase):
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
         auth = rules.get('authorized', [])
         got = {q['questionId']: q['sha256'] for a in auth for q in a.get('questions', [])}
-        self.assertEqual(sorted(got), sorted(MATCH4 + STAGE1))
+        self.assertEqual(sorted(got), sorted(MATCH4 + STAGE1 + STAGE2))      # v0.16.2：＋聽力 182 題 (Stage2AuthorizationTests)
         self.assertEqual({x['questionId']: x['sha256'] for x in HOWARD_AUTH['questions']}, {i: got[i] for i in STAGE1})
         self.assertEqual({x['questionId'] for x in APPROVAL}, set(STAGE1))
         self.assertFalse([a for a in auth if a.get('levelGrant')])
         self.assertFalse([i for i in got if L.question_hash(QS[i]) != got[i]])
         rec = L.load_json(ROOT / HOWARD_AUTH['reviewRecord'])
         new = [a for a in auth if a['ruleId'] != 'R-matching' or any(q['questionId'] not in MATCH4 for q in a['questions'])]
+        new = [a for a in new if not {q['questionId'] for q in a['questions']} <= set(STAGE2)]     # 第一階段的授權項目
         self.assertTrue(new)
         for a in new:
             self.assertEqual(a['authorizedBy'], 'Howard Chang')
             self.assertEqual(a['reviewRecord'], {'batch': 'D1', 'recordSha256': rec['recordSha256']})
-        self.assertFalse([i for i in got if QS[i]['questionType'] in ('listening', 'listen-spell')])
+        self.assertEqual(sorted(i for i in got if QS[i]['questionType'] in ('listening', 'listen-spell')), STAGE2)   # 聽力只有第二階段 182 題
         self.assertFalse(set(got) & (set(PHASE_HOLD) | set(CASUAL) | set(AFFECT_LS) | {WC_APPROACH, SP_CALM, CT_CALM}))
         self.assertEqual(HOWARD_AUTH['approvedBy'], 'Howard Chang')
         self.assertEqual(HOWARD_AUTH['approvalListSha256'], 'f4a8639c5afbba72acf22b7a435d2996f9e543dd4f77245a279505a991610867')
@@ -240,7 +244,82 @@ class PassedContentPreservedTests(unittest.TestCase):
         self.assertNotIn(WC_APPROACH, STAGE1)
         pinned = {q['questionId'] for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
         self.assertNotIn(WC_APPROACH, pinned)
-        self.assertEqual(pinned, set(MATCH4 + STAGE1))
+        self.assertEqual(pinned, set(MATCH4 + STAGE1 + STAGE2))
+
+
+class Stage2AuthorizationTests(unittest.TestCase):
+    """v0.16.2：Howard 2026-12-15 22:25:06 (台北)「豁免驗收，正式授權 182 題聽力並部署 v0.16.2」。
+    紀錄標為 Howard 豁免 TTS 實機驗收 (不是驗收通過)；逐題授權、只在自選題型；第一階段紀錄不變。"""
+
+    def test_howard_record(self):
+        a = HOWARD_AUTH2
+        self.assertEqual(a['approvedBy'], 'Howard Chang')
+        self.assertEqual(a['approvedAt'], '2026-12-15T22:25:06+08:00')
+        self.assertEqual(a['approvalListSha256'], 'decdd87871a487a520583753b763bb243b77b1a11ffe298385b4a22eeed48f79')
+        self.assertEqual(a['ttsAcceptance'], 'waived-by-howard')
+        self.assertTrue(a['ttsAcceptanceLabelZh'].startswith('Howard 豁免 TTS 實機驗收'))
+        self.assertEqual(a['count'], 182)
+        types = collections.Counter(QS[i]['questionType'] for i in STAGE2)
+        self.assertEqual(dict(types), {'listening': 28, 'listen-spell': 154})
+        self.assertEqual(a['expected'], {'studentSide': 12166, 'authored': 10990, 'derived': 1176, 'derivedByType': {'listening': 28, 'listen-spell': 154}})
+        self.assertFalse(set(STAGE2) & set(STAGE1))
+        self.assertFalse(set(STAGE2) & (set(PHASE_HOLD) | set(CASUAL) | set(AFFECT_LS) | set(HOLDS)))
+        self.assertEqual({x['questionId']: x['sha256'] for x in a['questions']}, {i: L.question_hash(QS[i]) for i in STAGE2})
+
+    def test_waiver_matches_authorization(self):
+        ev = L.load_json(ROOT / 'content' / 'derived-tts-evidence.json')
+        self.assertEqual(ev['evidence'], [])                               # 沒有任何實機驗收通過紀錄
+        self.assertEqual(len(ev['waivers']), 1)
+        w = ev['waivers'][0]
+        self.assertEqual(w['waiverId'], HOWARD_AUTH2['ttsWaiver']['waiverId'])
+        self.assertEqual((w['waivedBy'], w['waivedAt']), ('Howard Chang', '2026-12-15T22:25:06+08:00'))
+        self.assertEqual(w['statementZh'], '豁免驗收，正式授權 182 題聽力並部署 v0.16.2')
+        self.assertEqual(w['approvalListSha256'], HOWARD_AUTH2['approvalListSha256'])
+        self.assertEqual({x['questionId']: x['sha256'] for x in w['questions']}, {x['questionId']: x['sha256'] for x in HOWARD_AUTH2['questions']})
+        cix = L.content_index(L.active_content_docs(ROOT / 'content'))
+        self.assertTrue(all(x['spokenText'] == L.tts_spoken_text(cix, QS[x['questionId']]) for x in w['questions']))
+        self.assertEqual(len({x['spokenText'] for x in w['questions']}), 92)
+
+    def test_review_records(self):
+        r1 = L.load_review_record(ROOT / HOWARD_AUTH['reviewRecord'])
+        self.assertEqual(r1['recordSha256'], 'addc357b40dad36a650783f4595041920aef565416c7ff5050bbc1f3cca642c7')   # 第一階段紀錄不變
+        r2 = L.load_review_record(ROOT / HOWARD_AUTH2['reviewRecord'])
+        self.assertEqual(HOWARD_AUTH2['baseRecordSha256'], r1['recordSha256'])
+        i1 = {i['questionId']: i for i in r1['items']}
+        i2 = {i['questionId']: i for i in r2['items']}
+        self.assertEqual(set(i1), set(i2))
+        changed = sorted(q for q in i1 if i1[q] != i2[q])
+        self.assertEqual(changed, STAGE2)                                    # 只有 182 題加上 Howard 核准
+        for q in changed:
+            self.assertEqual({k: v for k, v in i1[q].items() if k != 'howardDecision'}, {k: v for k, v in i2[q].items() if k != 'howardDecision'})
+            self.assertIsNone(i1[q]['howardDecision'])
+            self.assertEqual(i2[q]['howardDecision']['decision'], 'approved')
+            self.assertEqual(i2[q]['howardDecision']['decidedBy'], 'Howard Chang')
+            self.assertIn('Howard 豁免 TTS 實機驗收', i2[q]['howardDecision']['noteZh'])
+        self.assertEqual(L.review_record_problems(r2, {q: QS[q] for q in STAGE2}), [])
+
+    def test_rules_entries_and_policy(self):
+        r2 = L.load_json(ROOT / HOWARD_AUTH2['reviewRecord'])['recordSha256']
+        auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
+        s2 = [a for a in auth if (a.get('reviewRecord') or {}).get('recordSha256') == r2]
+        self.assertEqual(sorted(x['questionId'] for a in s2 for x in a['questions']), STAGE2)
+        for a in s2:
+            self.assertFalse(a.get('levelGrant'))
+            self.assertEqual(a['authorizedBy'], 'Howard Chang')
+            self.assertIn(a['ruleId'], ('R-listening', 'R-listen-spell'))
+            self.assertIn('Howard 豁免 TTS 實機驗收', a['noteZh'])
+        pol = L.load_json(ROOT / 'content' / 'quiz-type-policy.json')
+        pol = pol.get('types', pol)
+        for t in ('listening', 'listen-spell'):
+            self.assertEqual({k: pol[t][k] for k in ('custom', 'mixed', 'plan')}, {'custom': True, 'mixed': False, 'plan': False}, t)
+
+    def test_student_side_counts(self):
+        ix = L.load_json(ROOT / 'data' / 'quiz' / 'index.json')
+        m = L.load_json(ROOT / 'data' / 'manifest.json')
+        self.assertEqual(m['counts']['approvedQuestions'] + m['counts']['derivedQuestions'], 12166)
+        self.assertEqual((m['counts']['approvedQuestions'], m['counts']['derivedQuestions']), (10990, 1176))
+        self.assertEqual(len(ix['fingerprints']), 1176)
+        self.assertTrue(all(i in ix['fingerprints'] for i in STAGE2))
 
 
 class BaselineHowardAuthorizationTests(unittest.TestCase):
@@ -250,7 +329,7 @@ class BaselineHowardAuthorizationTests(unittest.TestCase):
         import phase5_baseline_check as B
         allowed, info, problems = B.howard_authorizations()
         self.assertEqual(problems, [])
-        self.assertEqual(sorted(allowed), STAGE1)
+        self.assertEqual(sorted(allowed), sorted(STAGE1 + STAGE2))
 
     def test_tampered_records_detected(self):
         import phase5_baseline_check as B

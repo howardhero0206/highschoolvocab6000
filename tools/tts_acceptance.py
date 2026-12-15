@@ -352,9 +352,13 @@ def cmd_status(a):
            'spokenTexts': len(forms), 'questions': len(qs), 'byStatus': dict(by),
            'questionsByStatus': {k: sum(1 for v in qs.values() if v == k) for k in STATUS_ZH},
            'statusZh': STATUS_ZH, 'forms': forms}
+    # v0.16.2：Howard 豁免 TTS 實機驗收的題數另列 (豁免不是驗收通過，上方各狀態不因豁免改變)
+    waived = L.tts_waivers(a.content)
+    out['howardWaivedQuestions'] = sum(1 for q in qs if q in waived)
+    out['howardWaivedNoteZh'] = 'Howard 豁免 TTS 實機驗收 (不是驗收通過)；授權時仍逐題核對內容雜湊及播放文字'
     if a.json:
         Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(json.dumps({k: out[k] for k in ('spokenTexts', 'questions', 'byStatus', 'questionsByStatus')}, ensure_ascii=False))
+    print(json.dumps({k: out[k] for k in ('spokenTexts', 'questions', 'byStatus', 'questionsByStatus', 'howardWaivedQuestions')}, ensure_ascii=False))
 
 
 def main():

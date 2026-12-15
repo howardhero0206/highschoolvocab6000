@@ -2,7 +2,7 @@
  "format": "vocab6000-lab/data-manifest",
  "formatVersion": 1,
  "schemaVersion": "1.0.1",
- "dataVersion": "0.16.1",
+ "dataVersion": "0.16.2",
  "dataset": "ceec108-vocabulary6000",
  "sourceSha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126",
  "generator": "tools/build_data.py",
@@ -12,7 +12,7 @@
   "completeEntries": 6012,
   "approvedSenses": 10189,
   "approvedQuestions": 10990,
-  "derivedQuestions": 994,
+  "derivedQuestions": 1176,
   "derivedCandidates": 54531,
   "derivedExcluded": 0,
   "derivedBlockedByPolicy": 0
@@ -25,9 +25,9 @@
    "completeEntries": 1002,
    "approvedSenses": 2215,
    "approvedQuestions": 2364,
-   "derivedQuestions": 223,
+   "derivedQuestions": 271,
    "contentVersion": "98a8f68fb923",
-   "questionBankVersion": "e3e214713dd2",
+   "questionBankVersion": "58d407fe0a06",
    "summary": "levels/L1/summary.json",
    "detail": [
     "levels/L1/detail-01.json",
@@ -46,6 +46,8 @@
     "quiz/L1/cloze-choice.json",
     "quiz/L1/cloze-typing.json",
     "quiz/L1/gsat-mock.json",
+    "quiz/L1/listen-spell.json",
+    "quiz/L1/listening.json",
     "quiz/L1/matching.json",
     "quiz/L1/meaning-choice.json",
     "quiz/L1/polysemy.json",
@@ -78,9 +80,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1815,
    "approvedQuestions": 1952,
-   "derivedQuestions": 227,
+   "derivedQuestions": 260,
    "contentVersion": "975ca3d22f8d",
-   "questionBankVersion": "814c67a2624b",
+   "questionBankVersion": "472810d95664",
    "summary": "levels/L2/summary.json",
    "detail": [
     "levels/L2/detail-01.json",
@@ -99,6 +101,7 @@
     "quiz/L2/cloze-choice.json",
     "quiz/L2/cloze-typing.json",
     "quiz/L2/gsat-mock.json",
+    "quiz/L2/listen-spell.json",
     "quiz/L2/meaning-choice.json",
     "quiz/L2/polysemy.json",
     "quiz/L2/pos-choice.json",
@@ -130,9 +133,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1622,
    "approvedQuestions": 1768,
-   "derivedQuestions": 165,
+   "derivedQuestions": 200,
    "contentVersion": "80e2236d7d2c",
-   "questionBankVersion": "4b912c8947b0",
+   "questionBankVersion": "0baa45437970",
    "summary": "levels/L3/summary.json",
    "detail": [
     "levels/L3/detail-01.json",
@@ -151,6 +154,8 @@
     "quiz/L3/cloze-choice.json",
     "quiz/L3/cloze-typing.json",
     "quiz/L3/gsat-mock.json",
+    "quiz/L3/listen-spell.json",
+    "quiz/L3/listening.json",
     "quiz/L3/matching.json",
     "quiz/L3/meaning-choice.json",
     "quiz/L3/polysemy.json",
@@ -183,9 +188,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1558,
    "approvedQuestions": 1707,
-   "derivedQuestions": 129,
+   "derivedQuestions": 150,
    "contentVersion": "b412fdb25223",
-   "questionBankVersion": "5261c6011cf2",
+   "questionBankVersion": "f8e59142b389",
    "summary": "levels/L4/summary.json",
    "detail": [
     "levels/L4/detail-01.json",
@@ -204,6 +209,8 @@
     "quiz/L4/cloze-choice.json",
     "quiz/L4/cloze-typing.json",
     "quiz/L4/gsat-mock.json",
+    "quiz/L4/listen-spell.json",
+    "quiz/L4/listening.json",
     "quiz/L4/matching.json",
     "quiz/L4/meaning-choice.json",
     "quiz/L4/polysemy.json",
@@ -236,9 +243,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1531,
    "approvedQuestions": 1654,
-   "derivedQuestions": 143,
+   "derivedQuestions": 164,
    "contentVersion": "702854b18fcb",
-   "questionBankVersion": "35225ac26023",
+   "questionBankVersion": "32fab918e8f0",
    "summary": "levels/L5/summary.json",
    "detail": [
     "levels/L5/detail-01.json",
@@ -257,6 +264,8 @@
     "quiz/L5/cloze-choice.json",
     "quiz/L5/cloze-typing.json",
     "quiz/L5/gsat-mock.json",
+    "quiz/L5/listen-spell.json",
+    "quiz/L5/listening.json",
     "quiz/L5/matching.json",
     "quiz/L5/meaning-choice.json",
     "quiz/L5/polysemy.json",
@@ -289,9 +298,9 @@
    "completeEntries": 1002,
    "approvedSenses": 1448,
    "approvedQuestions": 1545,
-   "derivedQuestions": 107,
+   "derivedQuestions": 131,
    "contentVersion": "f9a640cf0a22",
-   "questionBankVersion": "50a0ab122f97",
+   "questionBankVersion": "5b9e639c2aba",
    "summary": "levels/L6/summary.json",
    "detail": [
     "levels/L6/detail-01.json",
@@ -310,6 +319,8 @@
     "quiz/L6/cloze-choice.json",
     "quiz/L6/cloze-typing.json",
     "quiz/L6/gsat-mock.json",
+    "quiz/L6/listen-spell.json",
+    "quiz/L6/listening.json",
     "quiz/L6/matching.json",
     "quiz/L6/meaning-choice.json",
     "quiz/L6/polysemy.json",
@@ -753,6 +764,16 @@
    "sha256": "11fcd2e09a6f095cfccfecd00d3b3255f08ce6dc3a600db6d0eff7daccca949f"
   },
   {
+   "path": "quiz/L1/listen-spell.json",
+   "bytes": 72122,
+   "sha256": "844affb2109185b4ebc5cda4bbdd9f020f371a90ab1520121ed32e5500cf0c16"
+  },
+  {
+   "path": "quiz/L1/listening.json",
+   "bytes": 8994,
+   "sha256": "f3959db62b5059891ec4bf9b3788d5f386ba82624b10c25bbd8aa0075faba914"
+  },
+  {
    "path": "quiz/L1/matching.json",
    "bytes": 248,
    "sha256": "5efab5891bc4bb7cf6240003428226a16e40ad66b96262bfcc72f654b93088de"
@@ -813,6 +834,11 @@
    "sha256": "6b892efae736e66f57bc97214f7657685dd61e4fa5eccbe2db03a4af61167049"
   },
   {
+   "path": "quiz/L2/listen-spell.json",
+   "bytes": 53288,
+   "sha256": "cef88c8ae7fec0625a6066dc9dc592c1e63795ef38d80051e1c66486a08bb008"
+  },
+  {
    "path": "quiz/L2/meaning-choice.json",
    "bytes": 174417,
    "sha256": "96c2802e9ca5270a67c05dc280cc4d59077380c4ecd9b1f688787131afed9ca2"
@@ -866,6 +892,16 @@
    "path": "quiz/L3/lex.json",
    "bytes": 920,
    "sha256": "8a7ecf496e109de4cfc0a8f108918a6c6ef5ec3a99922b8fec69d81c2f2cf831"
+  },
+  {
+   "path": "quiz/L3/listen-spell.json",
+   "bytes": 49258,
+   "sha256": "bd9df2efbb6db28c841d55f6cc3e20f133d7242b0d1f9c67d06fe43fb2dcd9ee"
+  },
+  {
+   "path": "quiz/L3/listening.json",
+   "bytes": 15969,
+   "sha256": "81724c4d2d02183fe57732a6837616cd4fb64dcd4f8c0480019eeaa5135ce0bf"
   },
   {
    "path": "quiz/L3/matching.json",
@@ -928,6 +964,16 @@
    "sha256": "7dd29314404b7dc64713f830a3de46542a2ecf1f5702f72ae8e3cc11cc7aca4f"
   },
   {
+   "path": "quiz/L4/listen-spell.json",
+   "bytes": 26378,
+   "sha256": "c8efb96832499c8ca6543c621a73ff7dca348959ceb8b0aa5cfdf5ccf85a38f6"
+  },
+  {
+   "path": "quiz/L4/listening.json",
+   "bytes": 15430,
+   "sha256": "4fd1d6e8dc712e557e3920b2ac30958e45a02d713d86ae1433114eeb70a5a03b"
+  },
+  {
    "path": "quiz/L4/matching.json",
    "bytes": 276,
    "sha256": "401fc4925e25401c63601f38c855d3a321e1dcf231a74371e819a425753908b8"
@@ -986,6 +1032,16 @@
    "path": "quiz/L5/lex.json",
    "bytes": 939,
    "sha256": "63812300cb1dea52bc33c6a54ec053330d929ed03ddc96606bb0e856b93d0608"
+  },
+  {
+   "path": "quiz/L5/listen-spell.json",
+   "bytes": 26644,
+   "sha256": "badd3d8257fc1fd303b0f9b2ebc3f2c7d7e2181531b19c402e6962a6ad40869d"
+  },
+  {
+   "path": "quiz/L5/listening.json",
+   "bytes": 15407,
+   "sha256": "4f8afcb763af9ebcb16b43ad7df9f1dc60341d8016b1a06a66c28c150931f319"
   },
   {
    "path": "quiz/L5/matching.json",
@@ -1048,6 +1104,16 @@
    "sha256": "a299fb42a8d6cfd1abf0c59bc237602b24346989d42cc241cbeab1938cd7d2c8"
   },
   {
+   "path": "quiz/L6/listen-spell.json",
+   "bytes": 23435,
+   "sha256": "b64269eaab8776f2fe8f89f1682716eee6f3c27950e4c4138be656751d881aff"
+  },
+  {
+   "path": "quiz/L6/listening.json",
+   "bytes": 31225,
+   "sha256": "9fcc9d7ec836d44d3beee2abd304c0f11cf6049a95245b4851a3733d1c9f423b"
+  },
+  {
    "path": "quiz/L6/matching.json",
    "bytes": 248,
    "sha256": "0e1abfa6833e8fe9584cff4442b23c455321b27c03a1221c4a5f47272d48cee7"
@@ -1089,8 +1155,8 @@
   },
   {
    "path": "quiz/index.json",
-   "bytes": 322987,
-   "sha256": "147b4f9d1c3d29dd7a17d1b937a7bba9cc69e437c48dc76b70ccd0e5d0e159d7"
+   "bytes": 332449,
+   "sha256": "d7fe7ce2287189d256766b42bb7641f9c0ac185bd86bc018df28d7ec90222ef0"
   }
  ]
 }

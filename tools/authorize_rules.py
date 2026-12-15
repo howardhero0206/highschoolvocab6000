@@ -43,6 +43,8 @@ Phase 5.1b：
   Howard 確認、iOS／Android／桌機三類實機 (real=true，mock 永遠不算) 都 pass 的語音驗收紀錄 (v6klib.tts_gate_problems)；
   驗收流程見 docs/TTS-ACCEPTANCE.md 及 tools/tts_acceptance.py。正式 content/ 一律適用；只有暫存測試 fixture 的舊式整級快照
   (requireReviewRecord=false，正式 content/ 不可使用) 不檢查，以便 E2E 測試全部題型的執行期行為。
+- v0.16.2：Howard 可逐題豁免實機驗收 (derived-tts-evidence.json waivers，綁定 questionId＋內容雜湊＋播放文字)；豁免題可授權，
+  但紀錄是「Howard 豁免 TTS 實機驗收」，不是驗收通過 (docs/TTS-ACCEPTANCE.md)。
 """
 import argparse
 import json

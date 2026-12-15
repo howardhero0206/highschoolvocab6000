@@ -518,6 +518,7 @@ def load_review_record(path):
 # ------------------------------------------------------------------
 # Phase 5.1b：聽力題 (聽音辨義、聽音拼字) 實機語音驗收閘門 (content/derived-tts-evidence.json；格式見 docs/TTS-ACCEPTANCE.md)
 # 與 tools/build_derived.mjs ttsEvidenceOk 同一定義：Howard 確認，且 iOS、Android、桌機三類實機 (real=true、mock 不算) 都 pass。
+# v0.16.2：另可由 Howard 逐題豁免 (waivers，綁定 questionId＋內容雜湊)；豁免只用於授權閘門，紀錄標為「Howard 豁免 TTS 實機驗收」，不算驗收通過。
 # ------------------------------------------------------------------
 TTS_EVIDENCE_FORMAT = 'vocab6000-lab/derived-tts-evidence'
 TTS_REQUIRED_PLATFORMS = ('ios', 'android', 'desktop')
@@ -547,16 +548,64 @@ def tts_spoken_text(cix, q):
     return ((f[1].get('text') if f else None) or q.get('questionText') or '').strip()
 
 
+TTS_WAIVER_KIND = 'howard-waived-tts-device-acceptance'
+
+
+def tts_waivers(content):
+    """Howard 豁免 TTS 實機驗收 (derived-tts-evidence.json waivers；Phase 5.1b 第二階段，v0.16.2)。
+    回傳 {questionId: (sha256, spokenText)}。豁免不是驗收通過：不加入 tts_verified_texts，也不影響
+    tools/build_derived.mjs 的候選題產生 (常見同形異音字 LS-HETERONYM 仍維持不出題)。
+    只採計 kind＝howard-waived-tts-device-acceptance、waivedBy＝Howard、有 waivedAt 及 statementZh 的豁免；
+    每題以 questionId＋題目內容雜湊綁定，內容一改即失效 (不得把豁免套用到新內容)。"""
+    p = Path(content) / 'derived-tts-evidence.json'
+    if not p.exists():
+        return {}
+    d = load_json(p)
+    out = {}
+    for w in d.get('waivers') or []:
+        if not (w and w.get('kind') == TTS_WAIVER_KIND and w.get('waivedBy') in APPROVERS and w.get('waivedAt') and w.get('statementZh')):
+            continue
+        for x in w.get('questions') or []:
+            if x and x.get('questionId') and x.get('sha256'):
+                out[x['questionId']] = (x['sha256'], str(x.get('spokenText') or '').strip())
+    return out
+
+
 def tts_gate_problems(content, cix, questions):
-    """授權聽力題前核對：播放文字必須有 Howard 確認的三平台實機驗收紀錄。questions：{questionId: 題目}。回傳 [(questionId, 原因)]。"""
+    """授權聽力題前核對：播放文字必須有 Howard 確認的三平台實機驗收紀錄，或該題 (questionId＋目前內容雜湊＋播放文字)
+    列在 Howard 豁免 TTS 實機驗收紀錄中。questions：{questionId: 題目}。回傳 [(questionId, 原因)]。"""
     ok = tts_verified_texts(content)
+    waived = tts_waivers(content)
     out = []
     for qid, q in questions.items():
         if q.get('questionType') not in TTS_TYPES:
             continue
         t = tts_spoken_text(cix, q)
-        if t.lower() not in ok:
-            out.append((qid, f'「{t}」沒有 Howard 確認的 iOS／Android／桌機實機語音驗收紀錄 (mock 不算)'))
+        if t.lower() in ok:
+            continue
+        w = waived.get(qid)
+        if w and w[0] == question_hash(q) and w[1] == t:
+            continue
+        if w:
+            out.append((qid, f'「{t}」的 Howard 豁免紀錄與目前題目不符 (內容雜湊或播放文字已變動，豁免失效)'))
+        else:
+            out.append((qid, f'「{t}」沒有 Howard 確認的 iOS／Android／桌機實機語音驗收紀錄 (mock 不算)，也不在 Howard 豁免紀錄中'))
+    return out
+
+
+def tts_gate_basis(content, cix, questions):
+    """已通過閘門的聽力題依據：{questionId: 'device-verified' | 'howard-waived'} (報告用)。"""
+    ok = tts_verified_texts(content)
+    waived = tts_waivers(content)
+    out = {}
+    for qid, q in questions.items():
+        if q.get('questionType') not in TTS_TYPES:
+            continue
+        t = tts_spoken_text(cix, q)
+        if t.lower() in ok:
+            out[qid] = 'device-verified'
+        elif (w := waived.get(qid)) and w[0] == question_hash(q) and w[1] == t:
+            out[qid] = 'howard-waived'
     return out
 
 
