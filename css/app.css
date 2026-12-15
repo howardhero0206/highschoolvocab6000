@@ -692,6 +692,13 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
   .home-scs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-sc { padding: 10px 12px; gap: 8px; }
   .home-sc-note { font-size: calc(11.5px * var(--fs)); }
+  /* 手機首屏：讓新使用者的主要行動也落在底部導覽上方 (間距略收) */
+  .btn.home-lib { margin-top: 12px; }
+  .home-progress { margin-top: 18px; }
+  .home-progress .section-title { margin-bottom: 10px; }
+  .home-stats { gap: 10px; }
+  .home-stat { gap: 2px; padding: 12px 14px; }
+  .home-next { gap: 10px; margin-top: 12px; padding: 14px; }
   .home-details .section-head { flex-wrap: wrap; row-gap: 2px; }
   .home-details .section-head .section-title { flex-shrink: 0; }
 }
