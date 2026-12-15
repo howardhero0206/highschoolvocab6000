@@ -605,6 +605,11 @@ def validate_questions(doc, cix, rules, issues: Issues):
     blevel = int(m.group(1)) if m else None
     seen = set()
     rule_versions = {(r.get('ruleId'), r.get('version')) for r in (rules or {}).get('rules', [])}
+    # Phase 5.1 D2 (引擎 1.4.0)：rules[].pinnedVersions 是「已授權固定題」保留的舊規則版本，
+    # 只有已逐題授權 (authorized 同版本、questionId 及內容雜湊相同) 的題目可以使用；新產生的候選題一律用目前版本。
+    pinned_versions = {(r.get('ruleId'), v) for r in (rules or {}).get('rules', []) for v in r.get('pinnedVersions') or []}
+    pinned_auth = {(a.get('ruleId'), a.get('version'), x.get('questionId'), x.get('sha256'))
+                   for a in (rules or {}).get('authorized') or [] for x in a.get('questions') or []}
     for q in doc['questions']:
         stats['questions'] += 1
         qid = q.get('questionId', '')
@@ -637,8 +642,13 @@ def validate_questions(doc, cix, rules, issues: Issues):
             issues.err('ref-mismatch', qid, f'formId 應為字義所屬詞形 {s.get("formId")}。')
         if e.get('level') != q.get('officialLevel'):
             issues.err('ref-mismatch', qid, 'officialLevel 與詞條級別不一致。')
-        if q.get('source') == 'derived' and (q.get('ruleId'), q.get('ruleVersion')) not in rule_versions:
-            issues.err('rule-unknown', qid, f'組題規則 {q.get("ruleId")} {q.get("ruleVersion")} 不在 content/quiz-rules.json。')
+        rv = (q.get('ruleId'), q.get('ruleVersion'))
+        if q.get('source') == 'derived' and rv not in rule_versions:
+            if rv not in pinned_versions:
+                issues.err('rule-unknown', qid, f'組題規則 {q.get("ruleId")} {q.get("ruleVersion")} 不在 content/quiz-rules.json。')
+            elif (rv[0], rv[1], qid, question_hash(q)) not in pinned_auth:
+                issues.err('rule-pinned-unauthorized', qid, f'組題規則 {rv[0]} {rv[1]} 是固定題保留版本 (pinnedVersions)，'
+                           '只有已逐題授權且內容雜湊相同的題目可以使用；新候選題必須用目前規則版本。')
         if q.get('source') == 'derived':
             hs = [x for x in question_senses(q) if x in _holds_cache()]
             if hs:

@@ -76,6 +76,8 @@ def main():
     path = content / 'quiz-rules.json'
     doc = L.load_json(path)
     versions = {r['ruleId']: r['version'] for r in doc.get('rules') or []}
+    # Phase 5.1 D2 (引擎 1.4.0)：pinnedVersions 是已授權固定題保留的舊規則版本；規則改版時這些版本的既有授權保留不動 (不視為失效)
+    pinned = {r['ruleId']: set(r.get('pinnedVersions') or []) for r in doc.get('rules') or []}
     rules = list(versions) if a.all_rules else a.rules
     unknown = [r for r in rules if r not in versions]
     if unknown:
@@ -129,9 +131,11 @@ def main():
             if (n, r) in plans:
                 # G0-R01：既有同版本授權 (逐題或先前整級) 完整保留；只移除規則改版後已失效的舊版本項目
                 for x in cur:
-                    if x.get('version') != versions[r]:
+                    if x.get('version') != versions[r] and x.get('version') not in pinned[r]:
                         auth.remove(x)
                         changes.append(f'移除 L{n} {r} 舊版本 {x.get("version")} 授權 (規則改版後已失效)')
+                    elif x.get('version') != versions[r]:
+                        changes.append(f'保留 L{n} {r} {x.get("version")} 固定題授權 {len(x.get("questions") or [])} 題 (pinnedVersions)')
                 snap, info = plans[(n, r)]
                 kept = sum(len(x.get('questions') or []) for x in cur if x.get('version') == versions[r])
                 if not snap:
@@ -146,7 +150,9 @@ def main():
                                f'授權 {len(snap)} 題 (未列入 {json.dumps(info["skipped"], ensure_ascii=False)})；既有同版本授權 {kept} 題保留不變')
                 continue
             # 以下為暫存測試 fixture (requireReviewRecord=false、未附紀錄) 的舊式整級快照
-            for x in cur:      # 舊版授權移除 (同版本重新授權＝以目前候選題重新建立授權快照)
+            for x in cur:      # 舊版授權移除 (同版本重新授權＝以目前候選題重新建立授權快照)；固定題保留版本 (pinnedVersions) 不動
+                if x.get('version') in pinned[r] and x.get('version') != versions[r]:
+                    continue
                 auth.remove(x)
             # Phase 3.4：整批授權也限制在「目前已審查的候選題」：記錄每題內容雜湊，
             # 之後新增教材、誘答池改變或重新組題產生的題目不會默默沿用這次授權 (需重新審查、重新授權)。
@@ -208,7 +214,7 @@ def main():
             if any(not x.get('questions') for x in cur):
                 sys.exit(f'L{n} {r} 已有整級授權，不能改為逐題授權 (請先 --revoke)。')
             for x in cur:
-                if x.get('version') != versions[r]:
+                if x.get('version') != versions[r] and x.get('version') not in pinned[r]:
                     auth.remove(x)
                     changes.append(f'移除 L{n} {r} 舊版本 {x.get("version")} 授權 (規則改版後已失效)')
             # G0-R01：既有同版本授權項目 (逐題或整級) 一律不改動；已授權且雜湊相同的題目不重複授權，只新增一筆逐題項目

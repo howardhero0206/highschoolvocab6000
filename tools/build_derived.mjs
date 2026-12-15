@@ -43,6 +43,15 @@
      PHRASE 片語依存字義 (固定用法、成對連接詞、介系詞依存不及物動詞)：中翻英、拼字、聽音拼字附「搭配／固定片語：___ …」提示
           (只遮住要填的字)；英翻中改以例句語境並標示完整片語；聽音辨義不出；詞性辨識、例句填空解析註明片語。
      LS-HETERONYM 常見同形異音字 (affect 等) 沒有實機語音驗收紀錄 (content/derived-tts-evidence.json) 前，聽音辨義、聽音拼字不出。
+   - 1.4.0 (Phase 5.1 D2 FINAL 52 筆非 pass 的共同規則修正；只改 R-word-choice、R-spelling → 1.3.0，其他規則不改版)：
+     CUE-CONSTRUCTION／SP-CUE-PRECISION 中翻英、拼字的構式依存字義附已核准搭配提示 (d2Cue：PHRASE 規則、content/derived-cue-register.json、
+          中文字義的用法標示)；沒有可用搭配不出題。
+     SENSE-FORM-GATE 中文字義混合單數及複數詞形 (grocery／groceries、tropic／the tropics) 時中翻英、拼字不出題 (待教材審定，不改教材)。
+     WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION 中翻英誘答須與正解同功能類別 (數詞、序數、倍數、限定詞、複數詞形)，不足不出題；一般正解不用這些功能字當誘答。
+     WC-DIST 三個誘答彼此也不可在已知字義表 (matchMode close) 中重疊。
+     SP-AMB／WC-SEMANTIC-OVERLAP 新增的共同競爭字在 content/derived-competitors.json (只用於排除)。
+     SP-VARIANT-EXPLANATION 拼字解析同步列出拼法變體的接受或不接受理由；中翻英、拼字解析的片語說明改稱「題幹提示的…」。
+     pinnedVersions：規則改版後，已逐題授權並固定 (derived-pinned.json) 的舊版本題目維持授權時的內容及雜湊，不重新組題 (--pinned-audit 輸出新規則對固定題的稽核)。
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
@@ -61,7 +70,7 @@ const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
 // 教材外競爭字可指定不套用的題型 (derived-competitors.json notFor)：只允許聽音拼字 (有實際發音可區分拼法不同的競爭字)
 const COMPETITOR_NOT_FOR = new Set(['listen-spell']);
-export const ENGINE_VERSION = '1.3.0';
+export const ENGINE_VERSION = '1.4.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
@@ -200,9 +209,11 @@ export function loadApproved(contentDir) {
     const nf = c.notFor || null;
     if (nf && (!Array.isArray(nf) || !nf.length || nf.some(t => !COMPETITOR_NOT_FOR.has(t)))) throw new Error(`derived-competitors.json ${c.word}：notFor 只能是 ${[...COMPETITOR_NOT_FOR].join('、')}`);
     if (c.matchMode !== undefined && c.matchMode !== 'close') throw new Error(`derived-competitors.json ${c.word}：matchMode 只能是 close`);
+    if (c.exclusion !== undefined && (c.exclusion !== 'selection' || c.matchMode !== 'close')) throw new Error(`derived-competitors.json ${c.word}：exclusion 只能是 selection，且須搭配 matchMode close`);
     const opt = {};
     if (nf) opt.notFor = nf;
     if (c.matchMode) opt.matchMode = c.matchMode;
+    if (c.exclusion) opt.exclusion = c.exclusion;
     addExt(c.word, c.meaningZh, groupOf(c.pos), 'review-competitor', opt);
   }
   // 官方詞表中詞性含動詞的字 (只用於詞性辨識的分詞邊界判斷)
@@ -214,6 +225,7 @@ export function loadApproved(contentDir) {
     }
   }
   const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs, ext, competitors };
+  ix.cueRegister = loadCueRegister(contentDir, infos);     // 1.4.0 CUE-CONSTRUCTION／SP-CUE-PRECISION
   buildScaleIndexes(ix);
   ix.extBySpell = new Map();
   for (const w of ext.keys()) pushTo(ix.extBySpell, letterKey(w), w);
@@ -227,7 +239,11 @@ export function loadApproved(contentDir) {
     // 1.3.0：另含已知字義表中這個字及其同義字、易混淆字的字義 (英翻中、中翻英、聽音辨義使用；配對 1.1.0 仍用 knownSig，不改版)
     const extList = list.slice();
     x.closeExt = [];   // matchMode close 的已知字義 (只以 extClose 比對)
-    [x.tnorm, ...x.syn.map(w => w.word), ...x.conf.map(w => w.word)].forEach(w => (ext.get(w) || []).forEach(m => (m.matchMode === 'close' ? x.closeExt : extList).push(m.zh)));
+    x.selExt = [];     // 1.4.0 exclusion selection：選取誘答時才比對 (候選池及亂數序列不變)，且只比對詞性群相同的競爭字義
+    [x.tnorm, ...x.syn.map(w => w.word), ...x.conf.map(w => w.word)].forEach(w => (ext.get(w) || []).forEach(m => {
+      if (m.exclusion === 'selection') { if (w === x.tnorm && (!m.group || m.group === x.group)) x.selExt.push(m.zh); }
+      else (m.matchMode === 'close' ? x.closeExt : extList).push(m.zh);
+    }));
     x.knownSigExt = unionSig(extList);
     x.nearWords = new Set(x.syn.map(w => w.word).concat(x.conf.map(w => w.word)));
     x.synWords = new Set(x.syn.map(w => w.word));
@@ -417,6 +433,112 @@ function phraseSpanIn(sentence, ph, target, surface) {
 }
 const phraseCueZh = ph => (ph && ph.pattern ? ` (${ph.label}：${ph.pattern})` : '');
 const phraseNoteZh = ph => (ph && ph.colText ? `本句用的是${ph.label}「${ph.colText}」${ph.colZh ? `(${ph.colZh})` : ''}。` : '');
+/* 1.4.0 (中翻英／拼字 1.3.0)：題幹沒有例句，解析改稱「題幹提示的…」(D2 FINAL minor：解析不應稱「本句」) */
+const cueNoteZh = ph => (ph && ph.colText ? `題幹提示的${ph.label}是「${ph.colText}」${ph.colZh ? `(${ph.colZh})` : ''}。` : '');
+
+/* ------------------------------ 1.4.0 (Phase 5.1 D2 FINAL)：中翻英、拼字的構式提示 ------------------------------ */
+/*
+  CUE-CONSTRUCTION／SP-CUE-PRECISION：中翻英、拼字只顯示「詞性＋中文字義」，片語或句法依存的字義 (put away 的「收起」、
+  a lot of 的「大量」) 或中文提示過寬的字義 (remote「微小的」應限定 a remote chance) 須附已核准搭配作提示 (只遮住要填的字)；
+  沒有可用的已核准搭配時不出題。來源 (依序)：
+  (1) 既有 PHRASE 規則 phraseBinding (固定用法、成對連接詞、介系詞依存不及物動詞)；
+  (2) content/derived-cue-register.json：ChatGPT 審查指出的構式依存字義 (以「詞形＋詞性＋已核准中文字義」對應唯一字義，
+      提示只能是該字義的已核准搭配；教材修訂後對應不到即停止建置，須重新審查)；
+  (3) 中文字義本身標示用法限制 (「(用於固定搭配)」「(常見於比較級)」「(用於否定句)」「(與…連用)」)。
+  只用於中翻英、拼字 (1.3.0)；英翻中、聽音辨義、聽音拼字、例句填空、詞性辨識仍用 phraseBinding (規則不改版，影響另列清單)。
+*/
+const USAGE_NOTE = /[(（][^()（）]*(固定搭配|常見於|常用於|用於|與[^()（）]*連用)[^()（）]*[)）]/;
+const COL_LABEL = { 'fixed-phrase': '固定片語', pattern: '句型' };
+const colLabel = c => COL_LABEL[c.type] || '搭配';
+function cueOf(c, target, label, kind) {
+  const pattern = blankPattern(c.text, target);
+  if (!pattern) return null;
+  return { kind, label: label || colLabel(c), colText: c.text, colZh: c.meaningZh || '', pattern, core: null, particle: null };
+}
+export function loadCueRegister(contentDir, infos) {
+  const p = join(contentDir, 'derived-cue-register.json');
+  const out = new Map();
+  if (!existsSync(p)) return out;
+  for (const r of loadJSON(p).entries || []) {
+    if (!['cue', 'skip'].includes(r.action)) throw new Error(`derived-cue-register.json ${r.word}：action 只能是 cue 或 skip`);
+    const hits = infos.filter(x => x.tnorm === normEn(r.word) && x.pos === r.pos && x.gloss === r.meaningZh);
+    if (hits.length !== 1) throw new Error(`derived-cue-register.json ${r.word} ${r.pos}「${r.meaningZh}」對應到 ${hits.length} 個已核准字義 (教材已修訂？須重新審查此登錄)`);
+    const x = hits[0];
+    let cue = null;
+    if (r.action === 'cue') {
+      const c = (x.s.collocations || []).find(c => c.text === r.collocation);
+      if (!c) throw new Error(`derived-cue-register.json ${r.word}：「${r.collocation}」不是 ${x.senseId} 的已核准搭配`);
+      cue = cueOf(c, x.target, r.label, 'register');
+      if (!cue) throw new Error(`derived-cue-register.json ${r.word}：搭配「${r.collocation}」中找不到目標字`);
+    }
+    out.set(x.senseId, { ...r, cue });
+  }
+  return out;
+}
+/* 中翻英、拼字使用的構式提示：回傳 null (不需提示)、提示物件，或 { skip: 原因 } */
+export function d2Cue(ix, info) {
+  if (info.phrase) return info.phrase.pattern ? info.phrase : { skip: 'phrase-bound-no-pattern' };
+  const r = ix.cueRegister && ix.cueRegister.get(info.senseId);
+  if (r) return r.action === 'skip' ? { skip: 'construction-bound-no-cue', note: r.evidence || '' } : r.cue;
+  if (USAGE_NOTE.test(info.gloss)) {
+    const cols = (info.s.collocations || []).filter(c => blankPattern(c.text, info.target));
+    const c = cols.find(c => c.text.split(/\s+/).some(w => PLACEHOLDER.test(w.replace(/[^A-Za-z']/g, '')))) || cols[0];
+    return c ? cueOf(c, info.target, '搭配', 'usage-note') : { skip: 'usage-bound-no-pattern', note: info.gloss };
+  }
+  return null;
+}
+
+/* ------------------------------ 1.4.0：SENSE-FORM-GATE (單複數詞形) ------------------------------ */
+/*
+  中文字義混合單數與複數詞形 (grocery「食品雜貨店；食品雜貨(複數)」、tropic「回歸線；熱帶地區(常用複數)」) 時，
+  中翻英、拼字只能提示教材詞形 (單數)，複數用法的義項無法正確作答 (groceries、the tropics 字母數不同)。
+  教材疑慮由教材審查決定 (拆分字義或限定詞形)，不改教材修訂號、不把不同字母數的詞形加入答案；在此之前中翻英、拼字不出題。
+  答案本身是複數詞形 (earrings、clothes、headphones) 或單一義項整體標示複數 (bacteria「細菌(複數)」) 不受影響。
+*/
+const PLURAL_USAGE = /常用複數|通常複數|通常用複數|多用複數|用複數/;
+export function isPluralForm(x) {
+  if ((x.f && x.f.formType) === 'plural') return true;
+  return /[^s]s$/.test(x.tnorm) && /複數/.test(x.gloss);
+}
+export function numberFormGate(x) {
+  if (isPluralForm(x)) return null;
+  if (PLURAL_USAGE.test(x.gloss)) return '中文字義標示常用複數，答案為單數詞形';
+  const items = String(x.gloss).split(/[；;]/).filter(s => s.trim());
+  const marked = items.filter(i => /複數/.test(i)).length;
+  if (marked && marked < items.length) return '中文字義混合單數及複數義項，答案為單數詞形';
+  return null;
+}
+
+/* ------------------------------ 1.4.0：中翻英誘答功能相容 (WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION) ------------------------------ */
+/*
+  數詞、序數、分數 (third「三分之一」)、倍數、限定詞 (any、own、every…) 及複數詞形的正解，誘答必須是同一功能類別 (否則可不懂字義、只靠數量類別或詞形排除)；
+  不足 3 個同類誘答時不出題 (不退回不相容的誘答池)。一般正解則不用這四類功能字當誘答 (ill 的誘答 any、own)。
+  複數詞形的誘答在一般名詞題仍可使用 (單複數同形名詞、一般名詞不受影響)。類別由封閉詞類清單＋中文字義共同判定 (double「替身」、second「秒」是一般名詞；動詞 double「加倍」依一般動詞處理)。
+*/
+const CARDINAL = new Set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion dozen'.split(' '));
+const ORDINAL = new Set('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth millionth billionth'.split(' '));
+const MULTIPLIER = new Set('double triple quadruple twice thrice half twofold threefold'.split(' '));
+const FRACTION = new Set([...ORDINAL, 'quarter']);   // third「三分之一」、quarter「四分之一」
+const DETERMINER = new Set('any some no every each all both either neither much many more most few fewer little less least several enough own other another such'.split(' '));
+const NUM_ZH = /[零一二三四五六七八九十百千萬億兩]|數詞|打/;
+const ORD_ZH = /第/;
+const MULT_ZH = /倍|一半|半/;
+const DET_ZH = /任何|每|所有|全部|一些|若干|許多|很多|大量|大多數|少|幾|數個|足夠|自己的|其他|另一|這樣|如此|兩者|任一|都不|皆非|更多|沒有/;
+export const SPECIAL_FUNCTION = new Set(['numeral', 'ordinal', 'fraction', 'multiplier', 'determiner']);
+export function functionClass(x) {
+  const w = x.tnorm, g = String(x.gloss || '');
+  // 動詞 (double「加倍」、halve) 依一般動詞處理，不列入數量功能類別
+  if (x.group !== 'v') {
+    if (CARDINAL.has(w) && NUM_ZH.test(g)) return 'numeral';
+    if (ORDINAL.has(w) && ORD_ZH.test(g)) return 'ordinal';
+    if (FRACTION.has(w) && /分之/.test(g)) return 'fraction';
+    if (MULTIPLIER.has(w) && MULT_ZH.test(g)) return 'multiplier';
+  }
+  if (x.group === 'adj' && DETERMINER.has(w) && DET_ZH.test(g)) return 'determiner';
+  if (x.group === 'n' && isPluralForm(x)) return 'plural';
+  return 'regular';
+}
+const FUNCTION_ZH = { numeral: '數詞', ordinal: '序數', fraction: '分數', multiplier: '倍數', determiner: '限定詞', plural: '複數詞形' };
 
 const BIGRAMS = new Map();
 function bigrams(g) {
@@ -432,11 +554,13 @@ const known = (ix, word) => unionSig(ix.glossesOf.get(normEn(word)) || []);
   prefer (1.3.0)：偏好的候選 (VALENCY 及物性相容、MC-DIST 同語意類別) 排在前面；minPrefer：選出的誘答中至少要有幾個偏好候選
   (偏好候選不足時以實際可用數為準；required=true 時不足即不出題)。未指定 prefer 時與 1.2.0 完全相同 (同一亂數序列)。
 */
-function pick(cands, k, rnd, { len, lenOf, mutual, prefer = null, minPrefer = 0, required = false }) {
+function pick(cands, k, rnd, { len, lenOf, mutual, prefer = null, minPrefer = 0, required = false, accept = null }) {
   if (cands.length < k) return null;
   const bonus = c => (prefer && prefer(c) ? 100 : 0);
   const sorted = cands.map(c => ({ c, r: -Math.abs(lenOf(c) - len) * 0.35 + rnd() * 1.2 + bonus(c) })).sort((a, b) => b.r - a.r).map(x => x.c);
-  const avail = prefer ? cands.filter(prefer).length : 0;
+  // 1.4.0 accept：選取時才略過的候選 (留在候選池中，亂數序列與排序不變，只影響原本會選到它的題目)
+  if (accept && cands.filter(accept).length < k) return null;
+  const avail = prefer ? cands.filter(c => prefer(c) && (!accept || accept(c))).length : 0;
   if (prefer && required && avail < minPrefer) return null;
   const need = prefer ? Math.min(minPrefer, avail) : 0;
   const npref = prefer ? sorted.filter(prefer).length : 0;
@@ -446,7 +570,7 @@ function pick(cands, k, rnd, { len, lenOf, mutual, prefer = null, minPrefer = 0,
     const start = t === 0 ? 0 : Math.floor(rnd() * Math.min(span, 12));
     const order = sorted.slice(start, span).concat(sorted.slice(0, start), sorted.slice(span));
     const chosen = [];
-    for (const c of order) { if (chosen.length >= k) break; if (chosen.every(x => mutual(x, c))) chosen.push(c); }
+    for (const c of order) { if (chosen.length >= k) break; if ((!accept || accept(c)) && chosen.every(x => mutual(x, c))) chosen.push(c); }
     if (chosen.length < k) return null;
     const ok = !prefer || chosen.filter(prefer).length >= need;
     if (ok && !lengthOutlier(len, chosen.map(lenOf))) return chosen;
@@ -593,7 +717,9 @@ function genMeaning(ix, info, rules, listening) {
   const rnd = rngFor(type + info.senseId);
   const { pool, excl } = meaningPool(ix, info, listening);
   const pref = distractorPreference(info, !!ctx);
-  const picked = pickPreferred(pool, rnd, { len: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutual: glossMutual }, pref);
+  // 1.4.0：已知字義表 exclusion selection 的競爭字義 (本字) 與誘答意思相近 → 選取時略過 (候選池及亂數序列不變)
+  const accept = info.selExt.length ? c => !info.selExt.some(zh => extClose(zh, c.gloss)) : null;
+  const picked = pickPreferred(pool, rnd, { len: coreLen(info.gloss), lenOf: c => coreLen(c.gloss), mutual: glossMutual, accept }, pref);
   if (!picked) return { skip: pref.required && pool.length >= 3 ? 'insufficient-valency-compatible-distractors' : 'insufficient-distractors', pool, excl };
   const { options, correctOptionKey } = arrange(optOf(info, info.gloss), picked.map(c => optOf(c, c.gloss)), rnd);
   // 1.2.0：逐一說明每個誘答選項是哪個字的字義 (測驗時選項會重新排列，不寫「依序」)
@@ -618,6 +744,14 @@ function genWordChoice(ix, info, rules) {
   if (!['n', 'v', 'adj', 'adv'].includes(info.group)) return { skip: 'pos-not-applicable' };
   if (!info.clean) return { skip: 'gloss-not-clean' };
   if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
+  // 1.4.0 (R-word-choice 1.3.0) SENSE-FORM-GATE：中文字義混合單數及複數詞形 → 待教材審定，不出題
+  const nf = numberFormGate(info);
+  if (nf) return { skip: 'sense-form-number-mixed', note: nf };
+  // 1.4.0 CUE-CONSTRUCTION／SP-CUE-PRECISION：構式依存字義附已核准搭配提示，沒有可用搭配不出題
+  const cue = d2Cue(ix, info);
+  if (cue && cue.skip) return { skip: cue.skip, note: cue.note || '' };
+  // 1.4.0 WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION：誘答功能類別須與正解相容
+  const fn = functionClass(info);
   const rnd = rngFor(type + info.senseId);
   const st = { counts: {}, firsts: [] }; const pool = []; const seen = new Set();
   const tsig = glossSig(info.gloss);
@@ -633,21 +767,32 @@ function genWordChoice(ix, info, rules) {
     if (info.nearWords.has(c.tnorm) || c.nearWords.has(info.tnorm)) { tallyAt(st, 'synonym-or-confusable', i); continue; }
     // 誘答這個英文字在教材中的任一已核准字義 (含其同義字中文；1.3.0 另含已知字義表) 與題幹中文重疊 → 可能也是正解
     if (sigOverlap(tsig, c.knownSigExt) || c.closeExt.some(zh => extClose(zh, info.gloss))) { tallyAt(st, 'word-has-overlapping-meaning', i); continue; }
+    // 功能類別不相容的候選留在候選池 (亂數序列不變)，只在選取時略過 (accept)；統計另記
+    const cf = c.fn || (c.fn = functionClass(c));
+    if (fn !== 'regular' ? cf !== fn : SPECIAL_FUNCTION.has(cf)) tallyAt(st, 'function-class-incompatible (選取時略過)', i);
     seen.add(c.tnorm);
     pool.push(c);
   }
+  // 誘答這個英文字的 exclusion selection 競爭字義與題幹中文相近 (recycle「加工」之於 process「處理；加工」) → 選取時略過
+  const fnOk = c => (fn !== 'regular' ? c.fn === fn : !SPECIAL_FUNCTION.has(c.fn)) && !c.selExt.some(zh => extClose(zh, info.gloss));
   const excl = orderedExcl(b, st.firsts, st.counts);
-  if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern', pool, excl };
-  // 1.3.0 WC-DIST：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (避免兩個誘答實質相同)
+  // 1.3.0 WC-DIST：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (避免兩個誘答實質相同)；
+  // 1.4.0 另含已知字義表 (matchMode close) 指出的重疊 (dense／tight 不同時當誘答)
   const wcMutual = (a, b) => a.tnorm !== b.tnorm && !sameFamily(a.target, b.target) && !zhOverlap(a.gloss, b.gloss)
-    && !a.nearWords.has(b.tnorm) && !b.nearWords.has(a.tnorm);
+    && !a.nearWords.has(b.tnorm) && !b.nearWords.has(a.tnorm)
+    && !a.selExt.some(zh => extClose(zh, b.gloss)) && !b.selExt.some(zh => extClose(zh, a.gloss));
   const pref = distractorPreference(info, false);
-  const picked = pickPreferred(pool, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: wcMutual }, pref);
-  if (!picked) return { skip: pref.required && pool.length >= 3 ? 'insufficient-valency-compatible-distractors' : 'insufficient-distractors', pool, excl };
+  const picked = pickPreferred(pool, rnd, { len: info.target.length, lenOf: c => c.target.length, mutual: wcMutual, accept: fnOk }, pref);
+  if (!picked) {
+    const nOk = pool.filter(fnOk).length;
+    const why = fn !== 'regular' ? 'insufficient-function-compatible-distractors'
+      : pref.required && nOk >= 3 ? 'insufficient-valency-compatible-distractors' : 'insufficient-distractors';
+    return { skip: why, note: fn !== 'regular' ? `正解為${FUNCTION_ZH[fn]}，同類誘答 ${nOk} 個` : '', pool: pool.filter(fnOk), excl };
+  }
   const { options, correctOptionKey } = arrange(optOf(info, info.target, true), picked.map(c => optOf(c, c.target, true)), rnd);
   const q = base(ix, info, type, rules, {
-    questionText: `${info.pos} ${info.gloss}${phraseCueZh(info.phrase)}`, options, correctAnswer: info.target, correctOptionKey,
-    explanation: `「${info.gloss}」(${info.pos})對應的英文是 ${info.target}。${phraseNoteZh(info.phrase)}其他選項：${picked.map(c => `${c.target}(${c.pos} ${c.gloss})`).join('、')}。`,
+    questionText: `${info.pos} ${info.gloss}${phraseCueZh(cue)}`, options, correctAnswer: info.target, correctOptionKey,
+    explanation: `「${info.gloss}」(${info.pos})對應的英文是 ${info.target}。${cueNoteZh(cue)}其他選項：${picked.map(c => `${c.target}(${c.pos} ${c.gloss})`).join('、')}。`,
     dedupeGroup: `DG-${info.senseId}-WORD`,
     dependsOn: deps(ix, info, picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']])),
   });
@@ -747,7 +892,14 @@ function genSpelling(ix, info, rules, listening) {
   if (!info.clean) return { skip: 'gloss-not-clean' };
   const clash = spellClash(ix, info, type);
   if (clash) return { skip: 'hint-not-unique', note: clash };
-  if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern' };
+  // 1.4.0 (R-spelling 1.3.0；聽音拼字 R-listen-spell 1.2.0 不改版，維持原判斷)：SENSE-FORM-GATE 及構式提示
+  let cue = info.phrase;
+  if (!listening) {
+    const nf = numberFormGate(info);
+    if (nf) return { skip: 'sense-form-number-mixed', note: nf };
+    cue = d2Cue(ix, info);
+    if (cue && cue.skip) return { skip: cue.skip, note: cue.note || '' };
+  } else if (info.phrase && !info.phrase.pattern) return { skip: 'phrase-bound-no-pattern' };
   const hint = { firstLetter: w[0], letterCount: w.replace(/[^A-Za-z]/g, '').length, partOfSpeech: info.pos };
   if (listening) {
     if (info.heteronym) return { skip: 'heteronym-multiple-pronunciations' };
@@ -755,14 +907,25 @@ function genSpelling(ix, info, rules, listening) {
     const h = homophoneWords(ix, info);
     if (h.length) hint.disambiguationZh = `本題要拼的是意思為「${info.gloss}」的字`;
   }
+  const variants = typedVariants(w, hint, info.variants);
   const q = base(ix, info, type, rules, withVariants({
-    questionText: `${info.pos} ${info.gloss}${phraseCueZh(info.phrase)}`, correctAnswer: w, hint,
-    explanation: (listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。`
-      : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。`) + phraseNoteZh(info.phrase),
+    questionText: `${info.pos} ${info.gloss}${phraseCueZh(cue)}`, correctAnswer: w, hint,
+    explanation: listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。` + phraseNoteZh(cue)
+      : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。` + cueNoteZh(cue) + variantNoteZh(variants),
     dedupeGroup: `DG-${info.senseId}-SPELL`,
     dependsOn: deps(ix, info),
-  }, typedVariants(w, hint, info.variants)));
+  }, variants));
+  // Howard 逐題核定的變體 (applyVariants) 套用後重新組成變體說明 (generate 中處理後刪除)
+  if (!listening) q._expBase = `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。` + cueNoteZh(cue);
   return { q };
+}
+/* 1.4.0 (R-spelling 1.3.0，SP-VARIANT-EXPLANATION／H-3)：解析同步列出拼法變體的接受或不接受理由 (與 answerVariants 一致) */
+export function variantNoteZh(variants) {
+  if (!variants || !variants.length) return '';
+  return variants.map(v => {
+    const kind = VARIETY_ZH[v.variety] || VARIETY_ZH.other, n = lettersOf(v.text);
+    return v.accepted ? `${kind} ${v.text}(${n} 個字母)也接受。` : `${kind} ${v.text}(${n} 個字母)不接受：${String(v.reasonZh || '').replace(/[。.]+$/, '')}。`;
+  }).join('');
 }
 
 /* ------------------------------ 4. 英文例句填空 ------------------------------ */
@@ -961,6 +1124,8 @@ export function loadTtsVerified(contentDir) {
 export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
   const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
+  // 1.4.0：規則改版後，已逐題授權並固定 (derived-pinned.json) 的舊版本題目維持授權時的內容 (rules[].pinnedVersions)
+  const pinnedVersions = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, new Set(r.pinnedVersions || [])]));
   const ix = loadApproved(contentDir);
   ix.ttsVerified = loadTtsVerified(contentDir);         // 1.3.0 LS-HETERONYM
   const elig = loadEligibility(contentDir, rulesDoc);
@@ -1033,6 +1198,7 @@ export function generate(contentDir) {
         }
         if (r.q) {
           applyVariants(r.q);
+          if (r.q._expBase !== undefined) { r.q.explanation = r.q._expBase + variantNoteZh(r.q.answerVariants); delete r.q._expBase; }
           const extra = { next: r.q._next }; delete r.q._next;
           byLevel[n][t].push(r.q);
           review.push(reviewRow(r.q, info, r, extra));
@@ -1056,13 +1222,29 @@ export function generate(contentDir) {
   for (const a of rulesDoc.authorized || []) for (const x of a.questions || []) authSha.set(x.questionId, x.sha256);
   const pins = existsSync(pinPath) ? (loadJSON(pinPath).questions || []) : [];
   const pinnedIds = new Set();
+  // 1.4.0：固定題稽核 (目前規則重新組題的結果與固定內容比較；只記錄，不改變固定題)
+  const generatedById = new Map();
+  for (const n of levels) for (const t of DERIVED) for (const q of byLevel[n][t] || []) generatedById.set(q.questionId, q);
+  const skipById = new Map();
+  for (const x of skipped) skipById.set(`${x.senseId}|${x.type}`, x);
+  const pinnedAudit = [];
   for (const q of pins) {
-    if (authSha.get(q.questionId) !== pyHash(q) || holds.has(q.questionId) || rules[q.ruleId] !== q.ruleVersion) continue;
+    const verOk = rules[q.ruleId] === q.ruleVersion || (pinnedVersions[q.ruleId] && pinnedVersions[q.ruleId].has(q.ruleVersion));
+    if (authSha.get(q.questionId) !== pyHash(q) || holds.has(q.questionId) || !verOk) continue;
     // G0-1：已授權題目若涉及正式暫不出題字義 (含配對 4 組)，不保留 (之後由 build_data 一併排除)
     if (elig.holdOn && [q.senseId, ...(q.pairs || []).map(p => p.senseId)].some(sid => elig.held.has(sid))) continue;
     if (!(q.dependsOn || []).every(d => ix.revs.has(d.id) && ix.revs.get(d.id) === d.revision)) continue;
     const list = (byLevel[q.officialLevel] || {})[q.questionType];
     if (!list) continue;
+    const gen = generatedById.get(q.questionId);
+    const strip = x => { const { ruleVersion, ...rest } = x; return pyJSON(rest); };
+    const sk = gen ? null : skipById.get(`${q.senseId}|${q.questionType}`);
+    pinnedAudit.push({ questionId: q.questionId, questionType: q.questionType, pinnedRuleVersion: q.ruleVersion, currentRuleVersion: rules[q.ruleId],
+      sha256: authSha.get(q.questionId), regenerated: !!gen, sameContentExceptRuleVersion: gen ? strip(gen) === strip(q) : false,
+      sameSha256: gen ? pyHash(gen) === authSha.get(q.questionId) : false,
+      changedFields: gen ? [...new Set([...Object.keys(q), ...Object.keys(gen)])].filter(k => k !== 'ruleVersion' && pyJSON(q[k] === undefined ? null : q[k]) !== pyJSON(gen[k] === undefined ? null : gen[k])).sort() : [],
+      currentRuleContent: gen && strip(gen) !== strip(q) ? gen : undefined,
+      currentRuleSkip: sk ? sk.reason : (gen ? null : 'not-generated'), currentRuleSkipNote: sk ? (sk.note || '') : '' });
     const at = list.findIndex(x => x.questionId === q.questionId);
     if (at >= 0) list[at] = q; else list.push(q);
     pinnedIds.add(q.questionId);
@@ -1094,7 +1276,7 @@ export function generate(contentDir) {
       }
     }
   }
-  return { files, review, skipped, poolStats, ix, levels, elig };
+  return { files, review, skipped, poolStats, ix, levels, elig, pinnedAudit };
 }
 
 /* 與 Python tools/v6klib.py question_hash 相同：json.dumps(q, ensure_ascii=False, sort_keys=True) 的 SHA-256 */
@@ -1163,6 +1345,11 @@ if (isMain) {
     const byType = {};
     g.review.forEach(r => { byType[r.type] = (byType[r.type] || 0) + 1; });
     console.log(`已產生 Derived 候選題 ${g.review.length} 題 → ${relative(ROOT, OUT) || OUT}`, JSON.stringify(byType));
+  }
+  if (args['pinned-audit'] && args['pinned-audit'] !== true) {
+    const ap = resolve(args['pinned-audit']); mkdirSync(dirname(ap), { recursive: true });
+    writeFileSync(ap, JSON.stringify({ format: 'vocab6000-lab/derived-pinned-audit', engineVersion: ENGINE_VERSION, pinned: g.pinnedAudit }, null, 1) + '\n');
+    console.log(`固定題稽核 ${g.pinnedAudit.length} 題 → ${ap}`);
   }
   if (args.skipped && args.skipped !== true) {
     const sp = resolve(args.skipped); mkdirSync(dirname(sp), { recursive: true });

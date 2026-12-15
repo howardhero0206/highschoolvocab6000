@@ -2,7 +2,7 @@
   "format": "vocab6000-lab/quiz-rules",
   "formatVersion": 1,
   "schemaVersion": "1.0.1",
-  "description": "Derived 題型的組題規則及出題授權。教材核准不代表組題規則及誘答自動核准：tools/build_derived.mjs 依下列規則由已核准教材產生候選題 (content/derived/，review.status=pending)；只有 authorized 列出的 (級別、ruleId、版本) 經 Howard 授權後，tools/build_data.py 才會把該級別、該題型的候選題輸出到學生題庫。exclusions 列出的題目 (Howard 審查後退回) 永遠不輸出。規則改版須重新產生、重新審查並重新授權；題目 ID 由 (題型、字義、詞形/例句) 決定，不因重新產生而改變 (配對題以該組第一個字義命名)。授權請用 tools/authorize_rules.py，不要手動編輯。",
+  "description": "Derived 題型的組題規則及出題授權。教材核准不代表組題規則及誘答自動核准：tools/build_derived.mjs 依下列規則由已核准教材產生候選題 (content/derived/，review.status=pending)；只有 authorized 列出的 (級別、ruleId、版本) 經 Howard 授權後，tools/build_data.py 才會把該級別、該題型的候選題輸出到學生題庫。exclusions 列出的題目 (Howard 審查後退回) 永遠不輸出。規則改版須重新產生、重新審查並重新授權 (改版前已逐題授權並固定在 content/derived-pinned.json 的題目，版本列在該規則 pinnedVersions 時維持授權時的內容及雜湊，不重新組題、授權不失效)；題目 ID 由 (題型、字義、詞形/例句) 決定，不因重新產生而改變 (配對題以該組第一個字義命名)。授權請用 tools/authorize_rules.py，不要手動編輯。",
   "rules": [
     {
       "ruleId": "R-meaning-choice",
@@ -29,7 +29,10 @@
     {
       "ruleId": "R-word-choice",
       "questionType": "word-choice",
-      "version": "1.2.0",
+      "version": "1.3.0",
+      "pinnedVersions": [
+        "1.2.0"
+      ],
       "summaryZh": "中翻英四選一：題幹為詞性＋中文字義，正解為已核准詞形；誘答取同級別或相鄰級別、同詞性群組的其他已核准單字。",
       "checksZh": [
         "誘答不同詞條、不同拼字、不同同義群、不同詞族，且不是正解的同義字或易混淆字",
@@ -39,13 +42,22 @@
         "1.2.0 (Phase 5.1b，WC-ALT)：誘答英文字在「已知字義表」(含教材同義字／易混淆字的中文及審查指出的教材外競爭字) 中有與題幹中文重疊的字義即排除 (例：apply 塗抹 vs brush)",
         "1.2.0 (WC-DIST)：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (例：annual／yearly 不同時出現)",
         "1.2.0 (VALENCY)：動詞題至少 2 個誘答與正解及物性相容，做不到不出題",
-        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示 (只遮住要填的字)，解析說明本句用的片語；沒有可用片語句型不出題"
+        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示 (只遮住要填的字)，解析說明本句用的片語；沒有可用片語句型不出題",
+        "1.3.0 (Phase 5.1 D2 FINAL，WC-NUM-FUNCTION／WC-NUMBER／WC-FUNCTION)：正解為數詞、序數、倍數、限定詞或複數詞形時，三個誘答須是同一功能類別 (hundred 的誘答不可都是性質形容詞；earrings 的誘答須為複數詞形)，不足 3 個不出題、不退回不相容的誘答池；一般正解不用數詞、序數、倍數、限定詞當誘答 (ill 不配 any、own)",
+        "1.3.0 (CUE-CONSTRUCTION)：構式依存字義 (put away 的「收起」、a lot of 的「大量」、stumble upon 的「偶然發現」等) 題幹附已核准搭配提示 (只遮住要填的字)；來源為既有 PHRASE 規則、content/derived-cue-register.json (審查指出的構式依存字義，提示只能是該字義的已核准搭配) 及中文字義的用法標示 (用於固定搭配、常見於比較級、用於否定句、與…連用)；沒有可用搭配不出題",
+        "1.3.0 (SENSE-FORM-GATE)：中文字義混合單數及複數詞形 (食品雜貨店；食品雜貨(複數)、回歸線；熱帶地區(常用複數)) 時不出題，待教材審定拆分字義或限定詞形；不改教材修訂號",
+        "1.3.0 (WC-DIST／WC-SEMANTIC-OVERLAP)：誘答排除已知字義表中與題幹重疊者 (含 D2 審查新增的 recycle、tight、dusk 等共同競爭字)；三個誘答彼此也不可在已知字義表 (matchMode close) 中重疊 (dense／tight 不同時出現)",
+        "1.3.0：解析的片語說明改稱「題幹提示的固定片語／句型／搭配是…」(題幹不是完整句子)",
+        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查"
       ]
     },
     {
       "ruleId": "R-spelling",
       "questionType": "spelling",
-      "version": "1.2.0",
+      "version": "1.3.0",
+      "pinnedVersions": [
+        "1.2.0"
+      ],
       "summaryZh": "英文拼字：題幹為詞性＋中文字義，一律提供首字母及字母數；acceptedAnswers 列目標詞形及首字母、字母數都與提示相同的拼法變體；其他英美拼法變體列在 answerVariants 並說明不接受的原因。",
       "checksZh": [
         "教材中有其他已核准字義與正解同首字母、同字母數且字義相近 (字義項目相同或包含、或共用兩個連續實義字) 時不出題",
@@ -54,7 +66,12 @@
         "1.1.0 (Phase 5.1a，G0-2／H-3)：answerVariants 逐一列出教材詞形的拼法變體及英美拼法對照表 (含 -ize／-ise) 的變體並說明是否接受：首字母及字母數都與提示相同 → 接受並列入 acceptedAnswers；不同 → 不接受，reasonZh 寫明不符的提示。不得只因字母數拒絕字母數相同的合理拼法變體",
         "1.1.0：執行期題目帶入 answerVariants 及詞形資訊 (lemma＝教材詞形、group＝詞性群)，題目規格優先於學生的全域英美拼法設定；Howard 逐題核定的變體 (content/derived-answer-variants.json) 優先於規則判定",
         "1.2.0 (Phase 5.1b，SP-AMB)：答案唯一性反查擴大到「已知字義表」：同首字母、同字母數、詞性相容且意思相近的教材同義字／易混淆字或審查指出的教材外競爭字 (content/derived-competitors.json) 存在時不出題；競爭字只用於排除，永遠不列入可接受答案或拼法變體",
-        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示，解析說明片語"
+        "1.2.0 (PHRASE)：片語依存字義題幹附「搭配／固定片語／句型：___ …」提示，解析說明片語",
+        "1.3.0 (Phase 5.1 D2 FINAL，SP-AMB)：共同競爭字 (content/derived-competitors.json) 新增 D2 審查指出的 dodgy、fatuous、negation、swimwear、enlist、flag、hairstylist、packet、swiftly、sup、box、bag、computation、close、categorization、estimate、intervene、concede、exquisite、retract、support、caregiver、construct、fleck、forfeit、hassle、maxim、pouch、caution、grunt；只用於排除，不列入可接受答案或拼法變體",
+        "1.3.0 (CUE-CONSTRUCTION／SP-CUE-PRECISION)：構式依存或中文提示過寬的字義題幹附已核准搭配提示 (a ___ chance、turn ___、a car ___ 等；只遮住要填的字)；來源為既有 PHRASE 規則、content/derived-cue-register.json 及中文字義的用法標示；沒有可用搭配不出題",
+        "1.3.0 (SENSE-FORM-GATE)：中文字義混合單數及複數詞形時不出題 (不把 7 字母 tropics、9 字母 groceries 加入答案)，待教材審定；答案本身是複數詞形或單複數同形 (offspring) 不受影響",
+        "1.3.0 (SP-VARIANT-EXPLANATION／H-3)：解析同步列出拼法變體的接受或不接受理由 (與 answerVariants 一致；字母數只計英文字母，連字號不計)；片語說明改稱「題幹提示的…」",
+        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查；聽音拼字 R-listen-spell 1.2.0 不改版 (聽到實際發音可區分新增競爭字，競爭字標 notFor listen-spell)"
       ]
     },
     {

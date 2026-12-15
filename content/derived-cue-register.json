@@ -1,0 +1,20 @@
+{
+ "format": "vocab6000-lab/derived-cue-register",
+ "formatVersion": 1,
+ "version": "5.1-D2-1",
+ "description": "Derived 中翻英 (R-word-choice 1.3.0)、拼字 (R-spelling 1.3.0) 的構式提示登錄 (引擎 1.4.0)：ChatGPT 審查指出「字義依存片語或句法構式」或「中文提示過寬」的已核准字義，出題時在題幹附該字義的已核准搭配 (只遮住要填的字)，解析說明完整搭配。以「詞形＋詞性＋已核准中文字義」對應唯一字義 (不以題目 ID 指定)；collocation 必須是該字義的已核准搭配 (不新增英文內容)；action skip 表示沒有合適搭配、不出題。教材修訂後對應不到即停止建置，須重新審查此登錄。只用於中翻英、拼字；英翻中、聽音辨義、聽音拼字、例句填空、詞性辨識不使用 (規則不改版)。新增或修改須經 ChatGPT 語言審查及 Howard 確認。",
+ "source": "ChatGPT D2 FINAL 審查 (867 題，D2_nonpass_FINAL.csv CUE-CONSTRUCTION 9 題、SP-CUE-PRECISION 6 題)；Howard 2026-12-15 23:10 (台北) 指示依 FINAL 進行 D2 規則修正。none (毫不(常見於比較級)) 由中文字義用法標示通用規則處理，不列入登錄；purse、counsel、growl 以共同競爭字 (pouch、caution、grunt) 處理。",
+ "entries": [
+  {"word": "away", "pos": "adv.", "meaningZh": "移除；收起", "action": "cue", "collocation": "put away", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.4 CUE-CONSTRUCTION：「收起」是 put/take away 的片語義"},
+  {"word": "lot", "pos": "n.", "meaningZh": "大量；許多", "action": "cue", "collocation": "a lot of people", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.50 CUE-CONSTRUCTION：「大量；許多」依賴 a lot (of)"},
+  {"word": "off", "pos": "adv.", "meaningZh": "離開；關掉", "action": "cue", "collocation": "turn off", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.144 CUE-CONSTRUCTION：「關掉」是 turn/switch off 的片語義"},
+  {"word": "serve", "pos": "vt.", "meaningZh": "起…作用；有助於", "action": "cue", "collocation": "serve a purpose", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.245 CUE-CONSTRUCTION：及物 serve a purpose 與 serve to V 混列，須提示句法"},
+  {"word": "heap", "pos": "vt.", "meaningZh": "堆積；大量給予", "action": "cue", "collocation": "heap praise on sb", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.429 CUE-CONSTRUCTION：「大量給予」依 heap praise/blame on 構式"},
+  {"word": "rush", "pos": "n.", "meaningZh": "匆忙；高峰", "action": "cue", "collocation": "the morning rush", "label": "搭配", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.449 CUE-CONSTRUCTION：「高峰」須標明具體構式，不當作任意高峰"},
+  {"word": "blend", "pos": "vi.", "meaningZh": "融合；與環境相襯", "action": "cue", "collocation": "blend in with sth", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.486 CUE-CONSTRUCTION：「與環境相襯」須 blend in (with)"},
+  {"word": "stumble", "pos": "vi.", "meaningZh": "偶然發現；偶然碰到", "action": "cue", "collocation": "stumble upon sth", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.666 CUE-CONSTRUCTION：「偶然發現」由 stumble across/on/upon 構式表達"},
+  {"word": "crash", "pos": "n.", "meaningZh": "撞擊；撞車事故", "action": "cue", "collocation": "a car crash", "label": "搭配", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.417 SP-CUE-PRECISION：「撞擊」過寬 (clash 亦 c+5)，限定交通碰撞"},
+  {"word": "remote", "pos": "adj.", "meaningZh": "微小的；渺茫的", "action": "cue", "collocation": "a remote chance", "label": "搭配", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.447 SP-CUE-PRECISION：「微小的」須限定機會、可能性，不是一般尺寸微小"},
+  {"word": "conductor", "pos": "n.", "meaningZh": "列車車掌；售票員", "action": "cue", "collocation": "a bus conductor", "label": "搭配", "evidence": "ChatGPT D2 FINAL (Vocabulary6000_Phase5_1_D2_Review_FINAL.zip) No.559 SP-CUE-PRECISION：「售票員」須標明交通工具語境"}
+ ]
+}
