@@ -173,6 +173,7 @@ function checkTrace(trace, label) {
   const picks = new Map();
   let cur = [];
   for (const t of trace) {
+    if (t.stage === 'make' && t.via === 'pool') continue;     // 學測模擬／本機教師題 (另有題池，不經候選判定)
     assert.ok(ORDER.includes(t.stage), label + ' 未知階段 ' + t.stage);
     cur.push(t);
     if (t.result === 'fail' || t.stage === 'make') { picks.set(t.questionId, (picks.get(t.questionId) || []).concat([cur])); cur = []; }

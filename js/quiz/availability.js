@@ -4,7 +4,7 @@
      授權撤銷 (或內容改變使逐題授權雜湊不符) 後，建置工具不再輸出這題，題庫索引也不再列出。
    - 測驗紀錄、作答結果、試卷檢視、錯題本、學習分析照常顯示題目快照 (不刪除、不改寫紀錄)。
    - 「重做同份測驗」「錯題重測 (單次測驗)」只用目前仍可出題的題目；全部停止使用時不開始測驗。
-   - Authored 題目維持原本行為 (題庫每個字義只取一題，不能用「目前抽得到」判斷是否仍核准；A-04 留待 5.4)。
+   - Authored 題目維持原本行為 (歷史快照不核對；Phase 5.4A D54-5 維持此契約，不擴大歷史快照失效條件)。
 
    補修 2 (G0-R03／G0-R04)：以「核准內容指紋」判斷 (js/quiz/fingerprint.js)
    - 核心離線索引 data/quiz/index.json 的 fingerprints 列出目前已授權、會輸出的每一題 Derived 題目的指紋；
@@ -59,8 +59,9 @@ export function blockReason(q) {
   if (!bank.hasAuto(q.senseId, t)) return 'revoked';
   const lv = levelOf(q.senseId);
   if (bank.typeLoaded(t, lv)) {
-    const cur = bank.autoQuestion(t, q.senseId);
-    if (!cur || cur.questionId !== q.questionId || !bank.usable(cur)) return 'revoked';
+    // Phase 5.4A：同字義可有多個候選，以題號反查是否仍在題庫 (以前比對首題，非首候選的快照會被誤判為撤銷)
+    const cur = bank.questionById(q.questionId);
+    if (!cur || cur.senseId !== q.senseId || (cur.questionType && cur.questionType !== t) || !bank.usable(cur)) return 'revoked';
     if (contentKey({ ...cur, type: t }) !== contentKey(q)) return 'changed';
   }
   return null;

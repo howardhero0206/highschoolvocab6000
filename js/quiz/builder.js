@@ -287,9 +287,19 @@ export function stemKey(q, data) {
 }
 
 /*
-  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type> }
+  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type>,
+               preferQuestion?:Map<senseId,[questionId]>(Phase 5.4A D54-3：重測／弱點來源的最近答錯題號，由新到舊),
+               trace?:[](Phase 5.4A：只在記憶體記錄逐候選判定，不保存) }
   回傳 { questions:[snap], skipped, types }
+
+  Phase 5.4A (A-04)：同字義同題型有多個候選時由 pickCandidate 選題 (普通題與偏好題型迴圈共用)：
+    1. 有合法的偏好題號 (preferQuestion，依序第一個屬於此題型、仍是候選且合法的題號) → 選它
+    2. 否則起點 k＝候選只有 1 個時為 0；多個時用獨立亂數流 rngFor('cand:'＋seed＋':'＋題型＋':'＋字義) 決定，
+       從 k 循環找第一個合法候選；都不合法 → 此字義此題型本輪不出 (與以前「跳過」相同)
+    合法＝usable (審查／驗證／題號衝突) → Derived 題在索引有指紋表時必須有核准指紋 (只收緊) → stemTaken (題幹／dedupeGroup 去重)；
+    入選一律經 make。候選亂數不使用主亂數流，所以只有單一候選的組合與以前逐項相同。
 */
+const derivedQ = q => !!(q && (q.ruleId || q.origin === 'derived' || q.source === 'lexicon-auto' || q.source === 'example-auto'));
 export function buildQuiz(plan) {
   const { data, cfg, scope, avail } = plan;
   const seed = plan.seed || String(Date.now());
@@ -317,12 +327,53 @@ export function buildQuiz(plan) {
 
   const stemOf = (type, q) => stemKeys({ ...q, type }, data);
   const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k));
-  const make = (type, q) => {
+  const trace = Array.isArray(plan.trace) ? plan.trace : null;
+  const tr = (type, q, stage, result, extra) => { trace.push({ type, senseId: q.senseId, questionId: q.questionId, stage, result, ...extra }); };
+  const make = (type, q, pick = null) => {
     const snap = snapshot(q);
     snap.type = type;
     out.push(snap);
     used.add(q.senseId); usedEntries.add(q.entryId || entryOf(q.senseId));
     stemOf(type, q).forEach(k => usedStems.add(k));
+    if (trace) tr(type, q, 'make', 'pass', pick ? { via: pick.via, pos: pick.pos, n: pick.n } : { via: 'pool' });
+  };
+  // Phase 5.4A：同字義同題型的候選選擇 (見上方說明)
+  const fpOn = bank.hasFingerprints();
+  const preferQ = plan.preferQuestion instanceof Map ? plan.preferQuestion : null;
+  const pickCandidate = (type, sid) => {
+    const cands = bank.autoCandidates(type, sid);
+    const n = cands.length;
+    if (!n) return null;
+    const memo = new Map();
+    const legal = i => {
+      if (memo.has(i)) return memo.get(i);
+      const q = cands[i];
+      let ok = bank.usable(q);
+      if (trace) tr(type, q, 'usable', ok ? 'pass' : 'fail');
+      if (ok && fpOn && derivedQ(q)) {
+        ok = !!bank.fingerprintOf(q.questionId);
+        if (trace) tr(type, q, 'fingerprint', ok ? 'pass' : 'fail');
+      }
+      if (ok) {
+        ok = !stemTaken(type, q);
+        if (trace) tr(type, q, 'stemTaken', ok ? 'pass' : 'fail', ok ? undefined : { reason: stemOf(type, q).some(k => usedStems.has(k)) ? 'stem' : 'guard' });
+      }
+      memo.set(i, ok);
+      return ok;
+    };
+    const pref = preferQ && preferQ.get(sid);
+    if (Array.isArray(pref)) {
+      for (const qid of pref) {
+        const i = cands.findIndex(c => c.questionId === qid);
+        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'prefer' };
+      }
+    }
+    const k = n > 1 ? Math.floor(rngFor('cand:' + seed + ':' + type + ':' + sid)() * n) : 0;
+    for (let j = 0; j < n; j++) {
+      const i = (k + j) % n;
+      if (legal(i)) return { q: cands[i], pos: i, n, via: j ? 'next' : 'start' };
+    }
+    return null;
   };
   // 題型配額：可用題數少的題型先分配，剩餘題數再平均分給其他題型
   const cap = Object.fromEntries(types.map(t => [t, contextQuestions(avail, t, ctx)]));
@@ -409,10 +460,9 @@ export function buildQuiz(plan) {
         if (pass === 0 && usedEntries.has(entryOf(sid))) continue;
         if (plan.preferType && plan.preferType.get(sid) && plan.preferType.get(sid) !== type && pass === 0 && types.includes(plan.preferType.get(sid)) && bank.hasAuto(sid, plan.preferType.get(sid))) continue;
         if (!bank.hasAuto(sid, type)) continue;
-        const q = bank.autoQuestion(type, sid);
-        if (!q || !bank.usable(q)) continue;
-        if (stemTaken(type, q)) continue;
-        make(type, q); got++;
+        const pick = pickCandidate(type, sid);
+        if (!pick) continue;
+        make(type, pick.q, pick); got++;
       }
       for (const q of teacher) {
         if (got >= n) return got;
@@ -431,10 +481,9 @@ export function buildQuiz(plan) {
       const t = plan.preferType.get(sid);
       if (!t || used.has(sid) || !types.includes(t) || t === 'matching' || t === 'gsat-mock' || quota[t] <= 0) continue;
       if (!bank.hasAuto(sid, t)) continue;
-      const q = bank.autoQuestion(t, sid);
-      if (!q || !bank.usable(q)) continue;
-      if (stemTaken(t, q)) continue;
-      make(t, q); quota[t]--;
+      const pick = pickCandidate(t, sid);
+      if (!pick) continue;
+      make(t, pick.q, pick); quota[t]--;
     }
   }
   sorted.forEach(t => { if (quota[t] > 0) quota[t] -= pickFor(t, quota[t]); });
