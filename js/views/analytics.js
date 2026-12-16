@@ -1,6 +1,8 @@
 /* ==========================================================================
    學習分析頁(Phase 7)#/analytics?tab=<分頁>
-   分頁：總覽、熟悉度、各級別、多義字、學習趨勢(含熱力圖)、測驗表現、智慧複習、弱點診斷、學習計畫、學習報告
+   分頁：總覽、學習診斷 (Phase 5.3C 新增)、熟悉度、各級別、多義字、學習趨勢(含熱力圖)、測驗表現、智慧複習、弱點診斷、學習計畫、學習報告
+   - Phase 5.3C：原有 10 個分頁與路由完整保留；「學習診斷」(#/analytics?tab=insight) 見 analytics-insight.js。
+     指定題型的測驗捷徑先顯示範圍、題型與可用題數並確認 (D-3)；弱點推薦改走自動弱點測驗 (mixed，D-4)；學習計畫維持 plan。
    - 所有數字都由本機紀錄即時計算(js/analytics/*)，沒有固定或示範用的假數據。
    - 篩選(級別、詞性、字義類型、學習計畫、測驗題型)與時間範圍會同步套用到同一頁的所有圖表。
    - 「目前狀態」不受時間範圍影響；「期間活動」只計算所選期間。
@@ -28,6 +30,8 @@ import { getData } from '../data.js';
 import { SITE } from '../site.js';
 import { openLibraryWith } from '../nav.js';
 import { queueQuiz } from './quiz.js';
+import { createInsight } from './analytics-insight.js';
+import { confirmCustom, confirmWeakness } from './practice-entry.js';
 import { QUIZ_TYPES, TYPE_BY_KEY, REASON_LABEL } from '../quiz/types.js';
 import { senseInfo } from '../quiz/qview.js';
 import { dayIndex, dayKeyOfIndex, indexOfDayKey, DAY } from '../srs/time.js';
@@ -35,6 +39,7 @@ import { esc, icon, fmtNum, toast, modal, createDrawer, downloadJSON } from '../
 
 export const TABS = Object.freeze([
   { key: 'overview', label: '總覽', icon: 'home' },
+  { key: 'insight', label: '學習診斷', icon: 'eye' },
   { key: 'levels', label: '熟悉度', icon: 'layers' },
   { key: 'years', label: '各級別', icon: 'calendar' },
   { key: 'poly', label: '多義字', icon: 'book' },
@@ -99,6 +104,7 @@ export function createAnalyticsView(root) {
   let rareInfo = null;      // 熟字僻義：題庫審查狀態(延遲載入)
   const idsReg = new Map(); // 按鈕對應的字義清單(render 時登錄)
   const cleanups = [];
+  let insight = null;       // Phase 5.3C 學習診斷 (只在該分頁建立)
 
   function saveUI() { store.lsSet(LS_UI, ui); }
   const level = E.level;
@@ -169,7 +175,7 @@ export function createAnalyticsView(root) {
       </header>
       <div class="an-sticky">
         <div class="rv-tabs an-tabs" role="tablist" aria-label="學習分析分頁">${TABS.map(t => `<button type="button" class="rv-tab" role="tab" id="an-tab-${t.key}" aria-controls="an-panel" aria-selected="${t.key === tab}" tabindex="${t.key === tab ? 0 : -1}" data-an-tab="${t.key}">${icon(t.icon)}${esc(t.label)}</button>`).join('')}</div>
-        ${tab === 'report' ? '' : `<div class="an-controls">${rangeBar(c)}${filterBar(c)}</div>`}
+        ${tab === 'report' || tab === 'insight' ? '' : `<div class="an-controls">${rangeBar(c)}${filterBar(c)}</div>`}
       </div>
       <div class="an-body" id="an-panel" role="tabpanel" aria-labelledby="an-tab-${tab}"></div>
     </div>`;
@@ -194,11 +200,11 @@ export function createAnalyticsView(root) {
     }).join('')}</ol>${items.length > max ? `<p class="an-muted">另有 ${fmtNum(items.length - max)} 個字義，可直接用下方按鈕練習全部。</p>` : ''}`;
   }
   /* 練習按鈕：單字卡、智慧複習(含未到期加練)、測驗(可指定題型)、建立學習計畫 */
-  function actions(key, ids, label, kinds = ['flashcards', 'review', 'quiz', 'plan'], { types = null } = {}) {
+  function actions(key, ids, label, kinds = ['flashcards', 'review', 'quiz', 'plan'], { types = null, ctx: actx = null } = {}) {
     if (!ids.length) return '';
     reg(key, ids);
     const L = { flashcards: ['cards', '用單字卡練習'], review: ['refresh', '智慧複習加練'], quiz: ['target', types && types.length ? `${types.map(t => TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].short : t).join('、')}測驗` : '弱點測驗'], plan: ['calendar', '建立學習計畫'] };
-    return `<div class="an-acts">${kinds.map(k => `<button type="button" class="btn sm${k === kinds[0] ? ' primary' : ''}" data-an-go="${k}" data-an-ids="${esc(key)}" data-an-label="${esc(label)}"${types ? ` data-an-types="${esc(types.join(','))}"` : ''}>${icon(L[k][0])}${esc(L[k][1])}</button>`).join('')}</div>`;
+    return `<div class="an-acts">${kinds.map(k => `<button type="button" class="btn sm${k === kinds[0] ? ' primary' : ''}" data-an-go="${k}" data-an-ids="${esc(key)}" data-an-label="${esc(label)}"${types ? ` data-an-types="${esc(types.join(','))}"` : ''}${actx ? ` data-an-ctx="${esc(actx)}"` : ''}>${icon(L[k][0])}${esc(L[k][1])}</button>`).join('')}</div>`;
   }
 
   /* ------------------------------ 共用計算(依資料版本快取) ------------------------------ */
@@ -660,7 +666,7 @@ export function createAnalyticsView(root) {
       <p class="an-note">「第一輪完成」是計畫範圍內已經學過(或已在本計畫練習過)一輪的字義；「真正已熟練」是熟悉度達到「已熟練」的字義，兩者的差距代表還需要複習鞏固的量。計畫只讀取學習紀錄，同一筆活動符合多個計畫時，全站統計仍只算一次。</p>
       ${progFig}`, { tag: '<span class="an-tag">' + icon('layers', 'icon-sm') + '計畫期間</span>' })}
       ${rep ? sec('計畫前後成果比較', planCompareHTML(rep)) : ''}
-      ${sec('計畫範圍內待加強的字義', senseList(weakIds, { max: 15, detail: sid => C.LEVEL_NAMES[level(sid)] }) + actions(`plan:weak:${sel.id}`, weakIds, `${sel.name}：待加強`, ['flashcards', 'review', 'quiz']), { note: '熟悉度為「不熟悉」「模糊印象」或仍在錯題本待加強的字義。' })}
+      ${sec('計畫範圍內待加強的字義', senseList(weakIds, { max: 15, detail: sid => C.LEVEL_NAMES[level(sid)] }) + actions(`plan:weak:${sel.id}`, weakIds, `${sel.name}：待加強`, ['flashcards', 'review', 'quiz'], { ctx: 'plan' }), { note: '熟悉度為「不熟悉」「模糊印象」或仍在錯題本待加強的字義。' })}
       ${sec('計畫調整紀錄', hist.length ? `<ol class="an-hist">${hist.map(h => `<li><span class="an-muted">${esc(fmtDay(dayIndex(h.at)))}</span><b>${esc(HIST_LABEL[h.type] || '調整')}</b>${h.note ? `<span>${esc(h.note)}</span>` : ''}</li>`).join('')}</ol>` : '<p class="an-muted">還沒有調整紀錄。</p>', { note: '計畫的每一次調整都會保留；過去的每日任務目標不會被改寫。' })}`;
   }
   function planReportSafe(plan, st) {
@@ -713,7 +719,15 @@ export function createAnalyticsView(root) {
   }
 
   /* ------------------------------ 繪製 ------------------------------ */
-  const RENDER = { overview: tabOverview, levels: tabLevels, years: tabYears, poly: tabPoly, trends: tabTrends, quiz: tabQuiz, review: tabReview, diag: tabDiag, plans: tabPlans, report: tabReport };
+  function insightOf() {
+    if (!insight) insight = createInsight({
+      setHash, go,
+      openWord: w => openLibraryWith({ q: w }),
+      customPractice: (ids, label) => practice('quiz', ids, `再多練習：${label}`.slice(0, 60), QUIZ_TYPES.map(t => t.key).filter(t => t !== 'gsat-mock'), null, { checked: [], title: '再多練習幾題 (由妳選擇題型)' }),
+    });
+    return insight;
+  }
+  const RENDER = { overview: tabOverview, insight: () => insightOf().html(), levels: tabLevels, years: tabYears, poly: tabPoly, trends: tabTrends, quiz: tabQuiz, review: tabReview, diag: tabDiag, plans: tabPlans, report: tabReport };
   function measure() {
     const b = root.querySelector('.an-body');
     const w = b ? b.clientWidth : 640;
@@ -726,16 +740,17 @@ export function createAnalyticsView(root) {
     measure();
     idsReg.clear();
     let html;
-    try { html = RENDER[tab](ctx()); }
+    try { html = tab === 'insight' ? RENDER.insight() : RENDER[tab](ctx()); }
     catch (e) { console.error('[analytics] render', e); html = C.empty('這個分頁暫時無法計算。妳的學習紀錄不受影響，請重新整理頁面再試一次。'); }
     body.innerHTML = html;
+    if (tab === 'insight' && insight) insight.mount(body);
     const hs = body.querySelector('[data-an-heat-scroll]');
     if (hs) hs.scrollLeft = hs.scrollWidth;
   }
   function render() {
     if (destroyed) return;
     if (!E.isReady()) { root.innerHTML = `<div class="view"><div class="card placeholder"><h2>學習分析暫時無法使用</h2><p>分析模組沒有順利啟動，其他功能與學習紀錄不受影響。請重新整理頁面。</p></div></div>`; return; }
-    root.innerHTML = shell(ctx());
+    root.innerHTML = shell(tab === 'insight' ? null : ctx());
     renderBody();
   }
   function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -815,10 +830,25 @@ export function createAnalyticsView(root) {
 
   /* ------------------------------ 動作 ------------------------------ */
   function go(hash) { if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; }
-  async function practice(kind, ids, label, types) {
+  /* Phase 5.3C：測驗捷徑
+     - 指定題型 (types)：D-3 先顯示範圍、題型、可用題數，學生確認後才交給既有入口 (仍為指定題型練習 custom)
+     - 學習計畫分頁 (pctx＝plan)、範圍查看 (catAction)：維持 plan 政策
+     - 其他弱點推薦：D-4 自動弱點測驗 (mixed 政策＋既有 weakness selector 的題型優先)，先預覽可用題數 */
+  async function practice(kind, ids, label, types, pctx = null, extra = {}) {
     const list = ids.filter(sid => data.senseById.has(sid));
     if (!list.length) { toast('這個清單目前沒有字義'); return; }
-    if (kind === 'quiz') { queueQuiz({ mode: 'plan', senseIds: list.slice(0, 200), size: Math.min(20, list.length), label: label.slice(0, 60), types: types && types.length ? types : undefined }); return; }
+    if (kind === 'quiz') {
+      const pick = list.slice(0, 200);
+      if (types && types.length) {
+        const ok = await confirmCustom({ senseIds: pick, types, checked: extra.checked || null, title: extra.title || '指定題型練習', scopeLabel: label });
+        if (ok && !destroyed) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60), types: ok.types });
+        return;
+      }
+      if (pctx === 'plan') { queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60) }); return; }
+      const ok = await confirmWeakness({ senseIds: pick, scopeLabel: label });
+      if (ok && !destroyed) queueQuiz({ mode: 'weakness', from: 'analytics', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60) });
+      return;
+    }
     if (kind === 'review') { H.put('review', { ids: list.slice(0, 100), label: label.slice(0, 60), practiceNotDue: true }); go('#/review?start=plan'); if (list.length > 100) toast('一次最多練習 100 個字義(依優先順序取前 100 個)'); return; }
     if (kind === 'flashcards') { H.put('flashcards', { ids: list.slice(0, 100), label: label.slice(0, 60), mode: 'en-zh', unit: 'sense' }); go('#/flashcards?from=plan'); if (list.length > 100) toast('一次最多練習 100 個字義(依優先順序取前 100 個)'); return; }
     if (kind === 'plan') {
@@ -852,7 +882,7 @@ export function createAnalyticsView(root) {
       openLibraryWith({ years: cat.years || c.filters.years, parts: cat.parts || c.filters.parts, kinds: cat.kinds || c.filters.kinds, levels: cat.levels || [], posGroups: pg, types: pos.length && pos.every(p => p === 'phrase') ? ['phrase', 'idiom', 'pattern'] : [] });
       return;
     }
-    practice(v, ids, `學習分析：${desc}`.slice(0, 60));
+    practice(v, ids, `學習分析：${desc}`.slice(0, 60), null, 'plan');
   }
   async function createPolyList() {
     const c = ctx();
@@ -908,7 +938,7 @@ export function createAnalyticsView(root) {
     if (!TAB_KEYS.includes(key)) return;
     tab = key;
     if (key !== 'trends') detailDay = null;
-    setHash(key === 'overview' ? '#/analytics' : `#/analytics?tab=${key}`);
+    setHash(key === 'overview' ? '#/analytics' : key === 'insight' && insight ? insight.hash() : `#/analytics?tab=${key}`);
     render();
     if (focus) { const b = root.querySelector(`[data-an-tab="${key}"]`); if (b) b.focus(); }
   }
@@ -917,6 +947,7 @@ export function createAnalyticsView(root) {
   function onClick(e) {
     const t = e.target;
     const tb = t.closest('[data-an-tab]'); if (tb) { switchTab(tb.dataset.anTab); return; }
+    if (tab === 'insight' && insight && insight.onClick(e)) return;
     const rg = t.closest('[data-an-range]');
     if (rg) {
       ui.range.key = rg.dataset.anRange;
@@ -930,7 +961,7 @@ export function createAnalyticsView(root) {
     const cat = t.closest('[data-an-cat]');
     if (cat) { try { catAction(JSON.parse(cat.dataset.anCat)); } catch (err) { console.error(err); } return; }
     const gb = t.closest('[data-an-go]');
-    if (gb) { practice(gb.dataset.anGo, idsReg.get(gb.dataset.anIds) || [], gb.dataset.anLabel || '學習分析', gb.dataset.anTypes ? gb.dataset.anTypes.split(',') : null); return; }
+    if (gb) { practice(gb.dataset.anGo, idsReg.get(gb.dataset.anIds) || [], gb.dataset.anLabel || '學習分析', gb.dataset.anTypes ? gb.dataset.anTypes.split(',') : null, gb.dataset.anCtx || null); return; }
     const wd = t.closest('[data-an-word]');
     if (wd) { openLibraryWith({ q: wd.dataset.anWord }); return; }
     const dd = t.closest('[data-an-day]');
@@ -952,6 +983,7 @@ export function createAnalyticsView(root) {
   let titleTimer = null;
   function onInput(e) {
     const t = e.target;
+    if (tab === 'insight' && insight && insight.onInput(e)) return;
     if (t.matches('[data-an-rtitle]')) {
       ui.report.title = t.value.slice(0, 60); saveUI();
       clearTimeout(titleTimer);
@@ -960,6 +992,7 @@ export function createAnalyticsView(root) {
   }
   function onChange(e) {
     const t = e.target;
+    if (tab === 'insight' && insight && insight.onChange(e)) return;
     if (t.matches('[data-an-from], [data-an-to]')) {
       const from = root.querySelector('[data-an-from]'), to = root.querySelector('[data-an-to]');
       if (from && validDayKey(from.value)) ui.range.from = from.value;
@@ -979,6 +1012,7 @@ export function createAnalyticsView(root) {
       switchTab(TAB_KEYS[n], true);
       return;
     }
+    if (tab === 'insight' && insight && insight.onKey(e)) return;
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-an-day][role="button"]')) { e.preventDefault(); showDay(Number(e.target.dataset.anDay)); }
   }
   let resizeTimer = null;
@@ -993,7 +1027,7 @@ export function createAnalyticsView(root) {
   root.addEventListener('focusin', onFocusIn);
   window.addEventListener('resize', onResize);
   window.addEventListener('scroll', hideTip, { passive: true });
-  cleanups.push(E.subscribe(evt => { if (evt.type === 'update' || evt.type === 'ready') rerenderSoon(); }));
+  cleanups.push(E.subscribe(evt => { if (evt.type === 'update' || evt.type === 'ready') { if (insight) insight.invalidate(); rerenderSoon(); } }));
   if (detailDay != null) tab = 'trends';
   render();
   if (detailDay != null) setTimeout(() => showDay(detailDay), 0);
@@ -1013,6 +1047,7 @@ export function createAnalyticsView(root) {
       window.removeEventListener('scroll', hideTip);
       cleanups.forEach(fn => { try { fn(); } catch (e) { /* noop */ } });
       if (drawer) drawer.destroy();
+      if (insight) insight.destroy();
       if (tip) tip.remove();
       document.body.classList.remove('an-printing');
     },

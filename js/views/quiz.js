@@ -24,6 +24,7 @@ import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
+import { retestEligibility, blockedText, confirmCustom } from './practice-entry.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -745,12 +746,36 @@ export function createQuizView(root) {
     else if (cfg.mode === 'weakness') startFrom(cfg, weaknessPlan(null));
     else startFrom(cfg, { label: a.label });
   }
+  /* Phase 5.3C (D-2／C-01、C-02、C-07)：錯題重測依混合測驗 (mixed) 政策逐題確認 (配對原 4 題逐 ID、指紋／撤銷、語音)；
+     按下時重新檢查，只用符合資格的題目，並先說明不符合的題數。不改走指定題型 (custom)。 */
   async function retestWrong(a) {
-    const idx = await playable(a, wrongQuestionIdx(a), '這次測驗的錯題');
-    if (!idx || !idx.length) return;
+    const all = wrongQuestionIdx(a);
+    if (!all.length) return;
+    let el;
+    try { el = await retestEligibility(all.map(i => a.questions[i]), { confirmed: true }); }
+    catch (e) { console.error(e); toast('題庫載入失敗，請確認網路連線後再試一次。'); return; }
+    if (destroyed) return;
+    const idx = all.filter((_, k) => el.ok[k]);
+    const why = blockedText(el.blocked);
+    if (!idx.length) {
+      await modal({ title: '沒有符合錯題重測資格的題目', html: `<p>這次答錯或未作答的 ${fmtNum(all.length)} 題都不符合錯題重測資格${why ? ` (${esc(why)})` : ''}。錯題重測只出混合測驗開放的題型；作答紀錄、成績與解析都會保留。</p>${el.blockedTypes.some(t => bank.typeAllowed(t, 'custom')) && (el.blocked || {}).policy ? '<p>可以改用結果頁的「用指定題型練習同一題型」，由妳確認範圍與題型後再開始。</p>' : ''}`, actions: [{ label: '知道了', kind: 'primary', value: true }] });
+      return;
+    }
+    if (idx.length < all.length) {
+      const go = await modal({ title: '部分錯題不符合重測資格', html: `<p>這次答錯或未作答 ${fmtNum(all.length)} 題：符合錯題重測資格 ${fmtNum(idx.length)} 題、不符合 ${fmtNum(all.length - idx.length)} 題${why ? ` (${esc(why)})` : ''}。不符合的題目紀錄與解析照常保留。</p><p>要用符合資格的 ${fmtNum(idx.length)} 題開始錯題重測嗎？</p>`,
+        actions: [{ label: '取消', value: null }, { label: `開始 ${fmtNum(idx.length)} 題`, kind: 'primary', value: 'ok' }] });
+      if (go !== 'ok' || destroyed) return;
+    }
     const qs = reshuffle(idx.map(i => a.questions[i]), Date.now());
     const c = sanitizeConfig({ ...a.config, mode: 'retest', size: 'custom', customSize: Math.min(CUSTOM_SIZE_MAX, qs.length) });
     begin(qs, c, { seed: String(Date.now()), label: `錯題重測：${fmtTime(a.submittedAt)} 的測驗`, retakeOf: a.attemptId });
+  }
+  /* C-03～C-05：不符合重測資格的新題型 → 學生主動選擇的指定題型練習 (範圍、題型、可用題數 → 確認 → 既有組題器) */
+  async function typePractice(a, { types, senseIds }) {
+    const ok = await confirmCustom({ senseIds, types, title: '用指定題型練習同一題型', scopeLabel: `${fmtTime(a.submittedAt)} 測驗中不符合重測資格的錯題字義`,
+      reason: '這些題型只在「指定題型練習」提供，不列入錯題重測。可以改用同一題型練習這些字義：' });
+    if (!ok || destroyed) return;
+    queueQuiz({ mode: 'plan', senseIds: senseIds.slice(0, 200), size: Math.min(20, senseIds.length), types: ok.types, label: `指定題型練習：${fmtTime(a.submittedAt)} 的錯題字義` });
   }
 
   /* ------------------------------ 設定抽屜 ------------------------------ */
@@ -968,7 +993,7 @@ export function createQuizView(root) {
       screen = 'result';
       sub = createResultView(root, a, {
         data, paper: q.view === 'paper',
-        again, retake, retestWrong,
+        again, retake, retestWrong, typePractice,
         openPaper: x => { location.hash = `#/quiz?result=${encodeURIComponent(x.attemptId)}&view=paper`; },
         openResult: x => { location.hash = `#/quiz?result=${encodeURIComponent(x.attemptId)}`; },
       });
@@ -987,6 +1012,18 @@ export function createQuizView(root) {
         const c = sanitizeConfig({ ...defaultConfig(), mode: ty.length ? 'custom' : 'mixed', ...(ty.length ? { types: ty } : {}), size: 'custom', customSize: size, style: 'practice' });
         /* Phase 5.1a (H-2)：未指定題型時依「學習計畫」題型策略組題 (新題型不自動納入)；學生明確指定題型時視同自選 */
         startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: ty.length ? 'custom' : 'plan' });
+        return;
+      }
+      /* Phase 5.3C (D-4)：學習分析的弱點推薦 → 自動弱點測驗 (mixed 政策；題型依既有 weakness selector 以上次答錯的題型優先)，
+         只出分析頁選取的字義 (畫面已先預覽可用題數並由學生確認) */
+      if (h && h.mode === 'weakness' && h.from === 'analytics' && Array.isArray(h.senseIds) && h.senseIds.length) {
+        const ids = h.senseIds.filter(sid => data.senseById.has(sid));
+        const size = Math.max(1, Math.min(CUSTOM_SIZE_MAX, Number(h.size) || ids.length, ids.length));
+        const c = sanitizeConfig({ ...defaultConfig(), mode: 'weakness', size: 'custom', customSize: size, style: h.style || 'practice' });
+        const ps = personalSets();
+        const prefer = new Map();
+        ids.forEach(sid => { const m = ps.stats.get(sid); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(sid, lw.type); });
+        startFrom(c, { senseOrder: ids, preferType: prefer, onlyOrdered: true, label: h.label || '弱點測驗' });
         return;
       }
       if (h && Array.isArray(h.senseIds) && h.senseIds.length) {

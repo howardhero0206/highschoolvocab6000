@@ -12,6 +12,7 @@ import { openLibraryWith, setPendingScroll } from '../nav.js';
 import * as mine from '../mine/mstore.js';
 import { MULTI_SENSE_MIN } from '../mine/smart.js';
 import { queueQuiz } from './quiz.js';
+import { confirmCustom } from './practice-entry.js';
 import * as H from '../planner/handoff.js';
 
 const TABS = [
@@ -135,7 +136,13 @@ export function createGsatView(root) {
     if (how === 'review') { H.put('review', { ids: ids.slice(0, 500), label, practiceNotDue: true }); go('#/review?start=plan'); return; }
     if (how === 'quiz') {
       const pool = ids.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-      queueQuiz({ mode: 'plan', senseIds: pool.slice(0, 200), size: Math.min(20, pool.length), label, ...(extra.types ? { types: extra.types } : {}) });
+      const pick = pool.slice(0, 200);
+      /* Phase 5.3C (D-3)：指定題型的捷徑先顯示範圍、題型、可用題數，學生確認後才開始 (仍為指定題型練習) */
+      if (extra.types && extra.types.length) {
+        confirmCustom({ senseIds: pick, types: extra.types, scopeLabel: label }).then(ok => { if (ok) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label, types: ok.types }); });
+        return;
+      }
+      queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label });
     }
   }
   function saveList(ids, name) {
