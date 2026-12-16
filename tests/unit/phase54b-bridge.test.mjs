@@ -334,6 +334,18 @@ test('候選旗標正式對應：全庫已載入候選中正式閘門可用的�
   }
 });
 
+test('Derived 內容指紋不符 (同題號不同內容) → 模型以 fingerprint 擋下，不入策略順序', async () => {
+  const sc = H.scopeFrom(data, sids(WEAK));
+  const ids = new Set(EV.catalog.map(x => x.senseId));
+  const c = await S54.candidatesFor({ scope: sc, types: NT, activeIds: ids, fpFn: async () => 'deadbeefdeadbeef' });
+  const derived = c.candidates.filter(d => d.origin === 'derived');
+  assert.ok(derived.length > 0);
+  const out = A.plan({ entry: 'custom', types: NT, policy: S54.livePolicy(), confirmed: true, style: 'practice', strategy: 'adaptive', asOf: NOW, seed: 'fp', size: 10, speech: true, offline: false,
+    scope: AD.scopeOf(sc, EV.diag, ids), candidates: c.candidates });
+  assert.equal(out.blocked.fingerprint, derived.length);
+  assert.ok(Object.values(out.candidateOrder).flat().every(id => !derived.some(d => d.id === id)));
+});
+
 test('政策等價：模型 policyAllowed 與正式 bank.questionAllowed 對全部題型、情境、已載入題號一致', () => {
   const pol = S54.livePolicy();
   const qids = ['new', ...bankRows.map(r => r.questionId)];

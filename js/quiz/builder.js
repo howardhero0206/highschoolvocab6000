@@ -289,11 +289,14 @@ export function stemKey(q, data) {
 /*
   出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type>,
                preferQuestion?:Map<senseId,[questionId]>(Phase 5.4A D54-3：重測／弱點來源的最近答錯題號，由新到舊),
+               candidateOrder?:Map<'題型|字義',[questionId]>(Phase 5.4B：智慧選題策略的已核對候選順序；只由 js/quiz/strategy54.js 產生),
                trace?:[](Phase 5.4A：只在記憶體記錄逐候選判定，不保存) }
   回傳 { questions:[snap], skipped, types }
 
   Phase 5.4A (A-04)：同字義同題型有多個候選時由 pickCandidate 選題 (普通題與偏好題型迴圈共用)：
     1. 有合法的偏好題號 (preferQuestion，依序第一個屬於此題型、仍是候選且合法的題號) → 選它
+    1b. Phase 5.4B：有此字義此題型的 candidateOrder → 只依序試列出的候選 (仍逐題 legal)，都不合法就不出，不回到未列出的候選
+        (沒有 candidateOrder 時本段不執行，行為與 5.4A 逐位元相同；配對題、學測模擬題不經 pickCandidate，維持原題池規則)
     2. 否則起點 k＝候選只有 1 個時為 0；多個時用獨立亂數流 rngFor('cand:'＋seed＋':'＋題型＋':'＋字義) 決定，
        從 k 循環找第一個合法候選；都不合法 → 此字義此題型本輪不出 (與以前「跳過」相同)
     合法＝usable (審查／驗證／題號衝突) → Derived 題在索引有指紋表時必須有核准指紋 (只收緊) → stemTaken (題幹／dedupeGroup 去重)；
@@ -340,6 +343,7 @@ export function buildQuiz(plan) {
   // Phase 5.4A：同字義同題型的候選選擇 (見上方說明)
   const fpOn = bank.hasFingerprints();
   const preferQ = plan.preferQuestion instanceof Map ? plan.preferQuestion : null;
+  const candQ = plan.candidateOrder instanceof Map ? plan.candidateOrder : null;    // Phase 5.4B (選填；沒有時與 5.4A 完全相同)
   const pickCandidate = (type, sid) => {
     const cands = bank.autoCandidates(type, sid);
     const n = cands.length;
@@ -367,6 +371,16 @@ export function buildQuiz(plan) {
         const i = cands.findIndex(c => c.questionId === qid);
         if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'prefer' };
       }
+    }
+    // Phase 5.4B：智慧選題的候選順序 (已由策略 adapter 以正式閘門核對)。有此字義此題型的順序時只依序試列出的候選，
+    // 每題仍經 legal (usable → 指紋 → stemTaken)；全部不合法就不出這個組合，不回到未列出的候選 (fail-closed)
+    const ord = candQ && candQ.get(type + '|' + sid);
+    if (Array.isArray(ord)) {
+      for (const qid of ord) {
+        const i = cands.findIndex(c => c.questionId === qid);
+        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'strategy' };
+      }
+      return null;
     }
     const k = n > 1 ? Math.floor(rngFor('cand:' + seed + ':' + type + ':' + sid)() * n) : 0;
     for (let j = 0; j < n; j++) {
