@@ -78,7 +78,9 @@ test('T-A18 唯讀：輸入凍結也能執行；錯題本清單、字義統計�
   const after = JSON.stringify([NB.notebookItems(NB.bySense(results), {}), [...NB.activeErrorSet(NB.bySense(results), {})]], (k, v) => (v instanceof Set ? [...v] : v instanceof Map ? [...v] : v));
   assert.equal(after, book);
   const src = readFileSync(join(ROOT, 'js/quiz/retest-prefer.js'), 'utf8');
-  assert.ok(!/^import /m.test(src), '純函式模組，不匯入儲存、FSRS 或紀錄模組');
+  // F54A-02：只允許匯入題型清單常數 (./types.js)；不匯入儲存、FSRS 或紀錄模組
+  const imports = src.match(/^import .*$/gm) || [];
+  assert.ok(imports.every(l => /from '\.\/types\.js';/.test(l)), '純函式模組，只匯入 ./types.js，不匯入儲存、FSRS 或紀錄模組：' + imports.join(' | '));
   assert.ok(!/indexedDB|localStorage|sessionStorage|caches\.|fetch\(/.test(src));
 });
 

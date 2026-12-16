@@ -153,3 +153,31 @@ test('F54A-01：已知衝突候選不得進入新組卷 (正式 buildQuiz，固�
   }
   assert.ok(hostSeen > 0, '同字義其他合法候選照常出題');
 });
+
+/* 題號不變量：延遲解碼項目在載入時帶的題號 (qid) 必須與解碼結果的題號相同 (解碼器規則；不同時題庫判為不可用) */
+test('F54A-01 不變量：延遲解碼項目的題號＝解碼結果題號 (7 種引用題型＋全部正式 Derived 分檔)', async () => {
+  const { lazyFile } = await import('../../js/quiz/derived-ref.js');
+  const LEX = {
+    level: 1,
+    forms: [['CEEC108-L1-0001-F01', 'apple', 1], ['CEEC108-L1-0002-F01', 'banana', 1], ['CEEC108-L1-0003-F01', 'cherry', 2], ['CEEC108-L1-0004-F01', 'grape', 1], ['CEEC108-L1-0005-F01', 'center', 1]],
+    senses: [['CEEC108-L1-0001-S001', 0, 'n.', '蘋果', 'A2', 1, 1], ['CEEC108-L1-0002-S001', 1, 'n.', '香蕉', 'A2', 1, 1], ['CEEC108-L1-0003-S001', 2, 'n.', '櫻桃', 'A2', 2, 3],
+      ['CEEC108-L1-0004-S001', 3, 'n.', '葡萄', 'A2', 1, 1], ['CEEC108-L1-0005-S001', 4, 'n.', '中心', 'A2', 1, 1]],
+    examples: [['CEEC108-L1-0001-S001-EX01', 'I ate an apple after lunch.', '我午餐後吃了一顆蘋果。', 'apple'], ['CEEC108-L1-0005-S001-EX02', 'The center of the town is busy.', '鎮中心很熱鬧。', 'center']],
+  };
+  const rowsBy = { 'meaning-choice': [[0, 1, 2, 3, '1023']], listening: [[0, 1, 2, 3, '0123']], 'word-choice': [[1, 0, 2, 3, '0123']], spelling: [[4]], 'listen-spell': [[4, 1]], 'cloze-typing': [[0, 0]], 'pos-choice': [[4, 1, '0123']] };
+  let n = 0;
+  for (const [type, rws] of Object.entries(rowsBy)) {
+    lazyFile({ type, ruleVersion: '1.1.0', level: 1, rows: rws }, LEX).forEach(x => { const q = x.get(); assert.ok(q && x.qid === q.questionId, type + ' ' + x.qid + ' ' + (q && q.questionId)); n++; });
+  }
+  assert.equal(n, 7);
+  let real = 0;
+  for (const lv of Object.keys(idx.levels)) {
+    const lx = read(`data/quiz/L${lv}/lex.json`);
+    for (const t of idx.levels[lv]) {
+      let f; try { f = read(`data/quiz/L${lv}/${t}.json`); } catch (e) { continue; }
+      if (f.encoding !== 'derived-ref' || f.type === 'matching') continue;
+      lazyFile(f, lx).forEach(x => { const q = x.get(); assert.ok(q && x.qid === q.questionId && x.senseId === q.senseId, `${lv} ${t} ${x.qid}`); real++; });
+    }
+  }
+  assert.ok(real > 0, '正式 Derived 候選 ' + real);
+});

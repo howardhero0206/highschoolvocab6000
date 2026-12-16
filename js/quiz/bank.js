@@ -7,6 +7,8 @@
    - Phase 5.4A (A-04)：同一字義同一題型可以有多個候選題。查詢表保留每個字義的全部候選 (依分檔內順序)，
      由組題器 (builder.js) 依本份測驗種子在合法候選中選題；autoQuestion／autoQuestionsOf 維持「首候選」舊契約。
      候選逐題延遲解碼 (取用哪個字義才解碼那個字義的候選)，不預先解碼整個級別。
+   - Final Hardening (F54A-01)：載入分檔時就登錄每個候選的題號 (延遲解碼項目帶有不需重建題目的題號)，
+     同一題號不同內容在載入時就判為不可用，不受解碼順序影響；只有題號重複的候選會在載入時解碼比較。
    ========================================================================== */
 import { TYPE_BY_KEY, AUTO_TYPES, DEFAULT_TYPE_POLICY } from './types.js';
 import { isUsable } from './validate.js';
@@ -22,8 +24,8 @@ let index = null, manifest = null, mock = { questions: [] }, overrides = {};
 let basePromise = null;
 const typeCache = new Map();    // 普通題：type → Map(senseId → 候選陣列 [slot])；配對題：Map(questionId → 固定 4 組的題目)
                                 // slot：{ v: 題目或延遲解碼項目, lv: 級別, ix: 分檔內位置 } (Phase 5.4A)
-const qidIndex = new Map();     // Phase 5.4A：題號 → { type, senseId, level, index, slot } (已解碼的候選；不預先解碼整級)
-const qidConflicts = new Map(); // Phase 5.4A：同一題號出現兩次且內容不同 → 兩者都不可用 (不猜、不覆蓋)
+const qidIndex = new Map();     // Phase 5.4A：題號 → { type, senseId, level, index, slot } (載入分檔時登錄全部候選的題號，不需解碼；F54A-01)
+const qidConflicts = new Map(); // Phase 5.4A：同一題號出現兩次且內容不同 → 兩者都不可用 (不猜、不覆蓋)；載入時就判定，不受解碼順序影響
 let orderFixed = 0;             // 同字義候選跨分檔 (違反「一個字義只在一個級別」) 時依 (級別，檔內位置) 重新排序的次數
 const typeLevels = new Map();   // type → Set(已載入的級別)
 const fileCache = new Map();    // url → Promise<題目陣列>：同一檔案只發送一次請求 (失敗時移除，可重試)
@@ -96,7 +98,7 @@ async function fetchType(t, levels = null) {
       const last = arr[arr.length - 1];
       arr.push(slot);
       if (last && (last.lv > n || (last.lv === n && last.ix > ix))) { arr.sort((a, b) => a.lv - b.lv || a.ix - b.ix); orderFixed++; }
-      if (!isLazy(q)) register(t, q.senseId, slot, q);
+      register(t, q.senseId, slot);
     });
   });
   if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: [...mockByLevel.keys()].sort((a, b) => a - b).flatMap(k => mockByLevel.get(k)) };
@@ -171,27 +173,50 @@ function real(m, key) {
   if (isLazy(v)) { const q = v.get(); m.set(key, q); return q; }
   return v;
 }
-/* Phase 5.4A：候選逐題解碼並登錄題號 */
+/* Phase 5.4A：候選逐題解碼。Final Hardening (F54A-01)：解碼後的題號必須與載入時登錄的題號相同，不同 → 兩個題號都不可用 (fail-closed) */
 function realSlot(t, sid, slot) {
   const v = slot.v;
   if (!isLazy(v)) return v;
   const q = v.get();
   slot.v = q;
-  if (q) register(t, sid, slot, q);
+  if (q && slot.id && q.questionId !== slot.id) {
+    const loc = locOf(t, sid, slot);
+    [slot.id, q.questionId].forEach(id => addConflict(id, loc, 'decoded-id-mismatch'));
+  }
   return q;
 }
-/* 題號登錄：同一題號第二次出現時內容相同 → 保留第一個；內容不同 → 兩者都不可用並記錄 (I13) */
-function register(t, sid, slot, q) {
-  const qid = q.questionId;
-  if (typeof qid !== 'string' || !qid) return;
-  const prev = qidIndex.get(qid);
-  const loc = { type: t, senseId: sid, level: slot.lv, index: slot.ix };
-  if (!prev) { qidIndex.set(qid, { ...loc, slot }); return; }
-  if (prev.slot === slot || JSON.stringify(prev.slot.v) === JSON.stringify(q)) return;
-  const c = qidConflicts.get(qid) || { questionId: qid, count: 1, locations: [{ type: prev.type, senseId: prev.senseId, level: prev.level, index: prev.index }] };
+const locOf = (t, sid, slot) => ({ type: t, senseId: sid, level: slot.lv, index: slot.ix });
+/* 不解碼取得候選題號：完整題目＝questionId；延遲解碼項目＝qid (引用列由字義組成、完整保存列直接取，js/quiz/derived-ref.js)；
+   沒有 qid 的延遲項目 (非正式格式) 直接解碼 (寧可多解碼，也不讓衝突因解碼順序被暫時放行) */
+function slotId(t, sid, slot) {
+  const v = slot.v;
+  if (!isLazy(v)) return v && typeof v.questionId === 'string' ? v.questionId : null;
+  if (typeof v.qid === 'string' && v.qid) return v.qid;
+  const q = realSlot(t, sid, slot);
+  return q && typeof q.questionId === 'string' ? q.questionId : null;
+}
+function addConflict(qid, loc, reason, prev = null) {
+  const c = qidConflicts.get(qid) || { questionId: qid, count: prev ? 1 : 0, locations: prev ? [prev] : [], reasons: [] };
   c.count++; c.locations.push(loc);
+  if (!c.reasons.includes(reason)) c.reasons.push(reason);
   qidConflicts.set(qid, c);
-  console.warn('[quiz] duplicate questionId with different content', qid);
+  console.warn('[quiz] questionId conflict (' + reason + ')', qid);
+}
+/* 題號登錄 (載入分檔時，每個候選一次)：同一題號第二次出現 → 只解碼這幾個候選比較內容；相同 → 保留第一個；
+   不同 (或無法解碼) → 全部不可用並記錄 (I13)。配對題 (以題號或字義為鍵的固定題組) 不在此登錄。 */
+function register(t, sid, slot) {
+  const qid = slotId(t, sid, slot);
+  slot.id = qid;
+  if (typeof qid !== 'string' || !qid) return;
+  const loc = locOf(t, sid, slot);
+  const prev = qidIndex.get(qid);
+  if (!prev) { qidIndex.set(qid, { ...loc, slot }); return; }
+  if (prev.slot === slot) return;
+  const first = { type: prev.type, senseId: prev.senseId, level: prev.level, index: prev.index };
+  if (qidConflicts.has(qid)) { addConflict(qid, loc, 'content'); return; }
+  const a = realSlot(prev.type, prev.senseId, prev.slot), b = realSlot(t, sid, slot);
+  if (a && b && JSON.stringify(a) === JSON.stringify(b)) return;
+  addConflict(qid, loc, 'content', first);
 }
 /* 取得一題自動題(需先 loadTypes)：首候選 (舊契約；Phase 5.4A 起組題改用 autoCandidates) */
 export function autoQuestion(type, senseId) {
@@ -227,18 +252,16 @@ export function autoCandidatesOf(type) {
   if (type === 'matching') return [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview);
   return [...m.keys()].flatMap(sid => autoCandidates(type, sid));
 }
-/* 題號反查 (需先 loadTypes)：不存在或題號衝突回傳 null。延遲解碼的候選只解碼同字義的候選，不解碼整級 */
+/* 題號反查 (需先 loadTypes)：不存在或題號衝突回傳 null。全部已載入候選的題號在載入時登錄，只解碼這一題 (不解碼整級) */
 export function questionById(qid) {
   if (typeof qid !== 'string' || !qid) return null;
   const mm = typeCache.get('matching');
   if (mm && mm.has(qid)) { const q = real(mm, qid); return q ? withReview(q) : null; }
-  if (!qidIndex.has(qid)) {
-    const sm = /^Q-(.+?-S\d{3})-/.exec(qid);
-    if (sm) typeCache.forEach((m, t) => { if (t !== 'matching' && m.has(sm[1])) m.get(sm[1]).forEach(slot => realSlot(t, sm[1], slot)); });
-  }
   if (qidConflicts.has(qid)) return null;
   const loc = qidIndex.get(qid);
-  return loc && loc.slot.v ? withReview(loc.slot.v) : null;
+  if (!loc) return null;
+  const q = realSlot(loc.type, loc.senseId, loc.slot);
+  return q && !qidConflicts.has(qid) ? withReview(q) : null;
 }
 /* 同題號不同內容的紀錄 (I13) */
 export function questionIdConflicts() { return [...qidConflicts.values()].map(c => ({ ...c, locations: c.locations.map(l => ({ ...l })) })); }

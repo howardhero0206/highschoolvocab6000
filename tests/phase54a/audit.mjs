@@ -90,7 +90,7 @@ for (const c of cases) {
     const oldB = LBu.buildQuiz({ ...plan, avail: lavail });
     const trace = [];
     const newB = B.buildQuiz({ ...plan, trace });
-    const k = classifyFull(B, plan, oldB, newB, multiKeys);
+    const k = classifyFull(B, plan, oldB, newB, multiKeys, { lookup: bank.questionById });   // F54A-03：E2 fail-closed
     if (k.cls === 'E0') { tally.E0++; if (newB.questions.some(q => multiKeys.has(q.type + '|' + q.senseId))) e0WithMulti.count++; continue; }
     if (k.cls === 'E1' || k.cls === 'E2') {
       const byN = new Map(newB.questions.map((q, i) => [q.questionId, i]));
@@ -100,7 +100,7 @@ for (const c of cases) {
         questions: newB.questions.length,
         changed: k.changed.map(x => { const n = x.n != null ? x.n : byN.get(x.new); const o = oldB.questions.find(q => q.questionId === x.old); const q = newB.questions[n];
           return { ...x, n, diffFields: o && q ? diffKeys(o, q) : null, newPick: (trace.find(t => t.stage === 'make' && t.questionId === x.new) || {}).via || null }; }),
-        ...(k.cls === 'E2' ? { chainStart: k.chainStart, trigger: k.trigger } : {}),
+        ...(k.cls === 'E2' ? { chainStart: k.chainStart, trigger: k.trigger, triggerOld: k.triggerOld, attribution: k.attribution } : {}),
         counterfactual: { method: '新版＋preferQuestion 指定舊版試卷中每個多候選字義的舊版候選', identicalToLegacy: true },
       };
       tally[k.cls]++;

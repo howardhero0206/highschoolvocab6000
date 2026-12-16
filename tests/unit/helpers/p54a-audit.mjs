@@ -103,36 +103,94 @@ export function counterfactual(B, plan, oldB, changed) {
 }
 
 /* 完整分類 (Addendum §3.2)：E0／E1／E2／FAIL。反事實＝新版＋preferQuestion 把舊版試卷中每個多候選字義指定為舊版選的候選。
-   E2 只在組題器有 D2 quizGuard 時成立：反事實與舊版 (含 D2) 逐項相同，且由 trace 找出連鎖起點 (quizGuard 判定代碼及被擋候選)
-   與觸發它的候選 (改選後的題目，其題面／答案與被擋候選重疊)。 */
+   Final Hardening F54A-03：E2 一律 fail-closed，必須同時成立 (任何一項不成立 → FAIL，不以文字重疊推定因果)：
+     1. 反事實重跑與舊版逐項相同；新版重跑 (含 trace) 與新版逐項相同
+     2. 組題器有 D2 quizGuard；新版 trace 有反事實 trace 沒有的 quizGuard 拒絕事件 (連鎖起點、被擋候選)
+     3. 起點之前的建立事件與反事實逐項同位置；差異只能是多候選字義的同位置候選替換
+     4. 機制：以起點前的建立事件重建 quizGuard 狀態，全部用新版題目 → 對被擋候選回傳同一拒絕代碼；
+        恰好一個替換候選「單獨改選就足以觸發」，且「只把它換回舊候選」就不再拒絕 (唯一觸發候選)
+        (配對題不寫 trace，加入與不加入新版配對題的結果必須一致，否則歸因不完整)
+     5. 只把觸發候選換回舊候選重跑：拒絕事件消失，且結果與舊版只剩同位置候選替換 (E0／E1)
+   題目內容來源依序：opts.lookup (題庫原題)、新版、舊版快照；任何一題找不到 → FAIL。 */
 const D2_CODES = new Set(['face', 'answer-shown', 'reveals-typed-answer']);
-export function classifyFull(B, plan, oldB, newB, multiKeys) {
+const fail = (why, extra = {}) => ({ cls: 'FAIL', why, ...extra });
+export function classifyFull(B, plan, oldB, newB, multiKeys, opts = {}) {
   if (canon(oldB) === canon(newB)) return { cls: 'E0' };
   const pq = new Map(plan.preferQuestion || []);
   oldB.questions.forEach(q => { if (multiKeys.has(q.type + '|' + q.senseId)) pq.set(q.senseId, [q.questionId]); });
   const cfTrace = [];
   const cf = B.buildQuiz({ ...plan, preferQuestion: pq, trace: cfTrace });
-  const cfOk = canon(cf) === canon(oldB);
   const shape = classifyPair(oldB, newB, multiKeys);
-  if (!cfOk) return { cls: 'FAIL', why: 'counterfactual', shape: shape.cls };
+  if (canon(cf) !== canon(oldB)) return fail('counterfactual', { shape: shape.cls });
   if (shape.cls === 'E1') return { cls: 'E1', changed: shape.changed, counterfactual: true };
-  if (typeof B.quizGuard !== 'function') return { cls: 'FAIL', why: 'chain-without-d2', shape };
+  if (typeof B.quizGuard !== 'function') return fail('chain-without-d2', { shape });
   const trace = [];
-  B.buildQuiz({ ...plan, trace });
+  const re = B.buildQuiz({ ...plan, trace });
+  if (canon(re) !== canon(newB)) return fail('nondeterministic');
   const cfFails = new Set(cfTrace.filter(t => t.stage === 'stemTaken' && t.result === 'fail').map(t => t.questionId + '|' + t.reason));
-  const start = trace.find(t => t.stage === 'stemTaken' && t.result === 'fail' && D2_CODES.has(t.reason) && !cfFails.has(t.questionId + '|' + t.reason));
+  const si = trace.findIndex(t => t.stage === 'stemTaken' && t.result === 'fail' && D2_CODES.has(t.reason) && !cfFails.has(t.questionId + '|' + t.reason));
+  if (si < 0) return fail('chain-without-guard-evidence');
+  const start = trace[si];
+  const chainStart = { questionId: start.questionId, type: start.type, senseId: start.senseId, reason: start.reason };
+  // 題目內容 (guard 用原題；找不到就 fail-closed)
+  const snaps = new Map(newB.questions.concat(oldB.questions).map(q => [q.questionId, q]));
+  const lookup = typeof opts.lookup === 'function' ? opts.lookup : () => null;
+  const content = qid => lookup(qid) || snaps.get(qid) || null;
+  const blockedQ = content(start.questionId);
+  if (!blockedQ) return fail('blocked-candidate-unknown', { chainStart });
+  // 3. 起點前建立事件逐項對照
+  const newMakes = trace.slice(0, si).filter(t => t.stage === 'make');
+  const cfMakes = cfTrace.filter(t => t.stage === 'make');
+  if (cfMakes.length < newMakes.length) return fail('pre-chain-diff', { chainStart, why2: 'length' });
+  const repl = [];
+  for (let i = 0; i < newMakes.length; i++) {
+    const a = newMakes[i], b = cfMakes[i];
+    if (a.type !== b.type || a.senseId !== b.senseId) return fail('pre-chain-diff', { chainStart, at: i, new: a.questionId, old: b.questionId });
+    if (a.questionId === b.questionId) continue;
+    if (!multiKeys.has(a.type + '|' + a.senseId)) return fail('pre-chain-diff', { chainStart, at: i, new: a.questionId, old: b.questionId });
+    repl.push(i);
+  }
+  if (!repl.length) return fail('no-replaced-candidate-before-chain', { chainStart });
+  const items = newMakes.map((a, i) => ({ type: a.type, nq: content(a.questionId), oq: content(cfMakes[i].questionId), nid: a.questionId, oid: cfMakes[i].questionId }));
+  if (items.some(x => !x.nq || !x.oq)) return fail('made-question-unknown', { chainStart });
+  const extrasList = [[], newB.questions.filter(q => q.type === 'matching')];
+  const rejects = (useNew, extras) => {
+    const g = B.quizGuard();
+    extras.forEach(q => g.add('matching', q));
+    items.forEach((x, i) => g.add(x.type, useNew(i) ? x.nq : x.oq));
+    return g.taken(start.type, blockedQ) === start.reason;
+  };
+  const stable = f => { const r = extrasList.map(f); return r.every(v => v === r[0]) ? r[0] : null; };
+  // 4. 機制
+  const full = stable(ex => rejects(() => true, ex));
+  if (full === null) return fail('attribution-incomplete', { chainStart, why2: 'matching-order' });
+  if (!full) return fail('guard-not-reproduced', { chainStart, trigger: null });
+  const evals = [];
+  for (const j of repl) {
+    const sufficient = stable(ex => rejects(i => i === j || !repl.includes(i), ex));
+    const necessary = stable(ex => !rejects(i => i !== j, ex));
+    if (sufficient === null || necessary === null) return fail('attribution-incomplete', { chainStart, why2: 'matching-order' });
+    evals.push({ j, sufficient, necessary });
+  }
+  const suff = evals.filter(e => e.sufficient);
+  if (suff.length !== 1) return fail(suff.length ? 'ambiguous-trigger' : 'no-sufficient-trigger', { chainStart, trigger: null, candidates: suff.map(e => items[e.j].nid) });
+  if (!suff[0].necessary) return fail('trigger-not-necessary', { chainStart, trigger: null });
+  const tg = items[suff[0].j], tgMake = newMakes[suff[0].j];
+  // 5. 只把觸發候選換回舊候選重跑
+  const pq1 = new Map(plan.preferQuestion || []);
+  pq1.set(tgMake.senseId, [tg.oid]);
+  const srTrace = [];
+  const sr = B.buildQuiz({ ...plan, preferQuestion: pq1, trace: srTrace });
+  if (srTrace.some(t => t.stage === 'stemTaken' && t.result === 'fail' && t.questionId === start.questionId && t.reason === start.reason))
+    return fail('single-revert-not-reproducible', { chainStart, trigger: tg.nid });
+  const residual = classifyPair(oldB, sr, multiKeys);
+  if (residual.cls !== 'E0' && residual.cls !== 'E1') return fail('residual-unexplained', { chainStart, trigger: tg.nid, residual });
   const oldIds = new Map(oldB.questions.map(q => [q.type + '|' + q.senseId, q.questionId]));
   const changed = newB.questions.filter(q => multiKeys.has(q.type + '|' + q.senseId) && oldIds.has(q.type + '|' + q.senseId) && oldIds.get(q.type + '|' + q.senseId) !== q.questionId)
     .map(q => ({ type: q.type, senseId: q.senseId, old: oldIds.get(q.type + '|' + q.senseId), new: q.questionId }));
-  let trigger = null;
-  if (start) {
-    const blockedQ = newB.questions.concat(oldB.questions).find(q => q.questionId === start.questionId) || { questionId: start.questionId, type: start.type };
-    const norm = w => String(w || '').normalize('NFC').toLowerCase().trim();
-    const tset = q => new Set([...(B.quizTargets ? B.quizTargets(q) : []), ...(B.typedAnswers ? B.typedAnswers(q) : [])].map(norm));
-    const bt = tset(blockedQ);
-    const c = changed.find(x => { const q = newB.questions.find(y => y.questionId === x.new); return q && [...tset(q)].some(w => bt.has(w)); });
-    trigger = c ? c.new : null;
-  }
-  return start ? { cls: 'E2', changed, chainStart: { questionId: start.questionId, type: start.type, senseId: start.senseId, reason: start.reason }, trigger, counterfactual: true }
-    : { cls: 'FAIL', why: 'chain-without-guard-evidence', changed };
+  return {
+    cls: 'E2', changed, chainStart, trigger: tg.nid, triggerOld: tg.oid, triggerSense: tgMake.senseId, triggerType: tgMake.type,
+    attribution: { mechanism: true, sufficient: true, necessary: true, singleRevert: true, residual: residual.cls, preChainReplacements: repl.length, matchingChecked: extrasList[1].length },
+    counterfactual: true,
+  };
 }

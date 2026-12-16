@@ -94,12 +94,14 @@ test('負向：拒絕事件無法由任何改選候選解釋 (trigger＝null) �
   const hooks = { block: (p, s, q) => (s.senseId === S2 && !(p.preferQuestion && p.preferQuestion.get(S1)) ? 'answer-shown' : null) };
   const { k } = run(slots, hooks, { [S1]: C1.questionId }, ['word-choice|' + S1]);
   assert.equal(k.cls, 'FAIL', JSON.stringify(k));
+  assert.equal(k.why, 'guard-not-reproduced');
 });
 
 test('負向：兩個改選候選都足以觸發 (單一觸發候選不成立) → FAIL', () => {
   const slots = [{ senseId: S0, type: 'word-choice', cands: [D1, D2], start: 1 }, { senseId: S1, type: 'word-choice', cands: [C1, C2], start: 1 }, { senseId: S2, type: 'spelling', cands: [SP] }, { senseId: S3, type: 'word-choice', cands: [W] }];
   const { k } = run(slots, {}, { [S0]: D1.questionId, [S1]: C1.questionId }, ['word-choice|' + S0, 'word-choice|' + S1]);
   assert.equal(k.cls, 'FAIL', JSON.stringify(k));
+  assert.equal(k.why, 'ambiguous-trigger');
 });
 
 test('負向：只換回觸發候選重跑，拒絕事件仍在 (不可重現的因果) → FAIL', () => {
@@ -108,6 +110,7 @@ test('負向：只換回觸發候選重跑，拒絕事件仍在 (不可重現的
   const hooks = { block: (p, s) => (s.senseId === S2 && !(p.preferQuestion && p.preferQuestion.get(S0)) ? 'answer-shown' : null) };
   const { k } = run(slots, hooks, { [S0]: D1.questionId, [S1]: C1.questionId }, ['word-choice|' + S0, 'word-choice|' + S1]);
   assert.equal(k.cls, 'FAIL', JSON.stringify(k));
+  assert.equal(k.why, 'single-revert-not-reproducible');
 });
 
 test('負向：起點之前有非候選替換的差異 (其他非預期差異) → FAIL', () => {
@@ -116,6 +119,7 @@ test('負向：起點之前有非候選替換的差異 (其他非預期差異) �
   const hooks = { swapBefore: (p, s) => (s.senseId === S3 && !(p.preferQuestion && p.preferQuestion.get(S1)) ? [W2] : null) };
   const { k } = run(slots, hooks, { [S1]: C1.questionId }, ['word-choice|' + S1]);
   assert.equal(k.cls, 'FAIL', JSON.stringify(k));
+  assert.equal(k.why, 'pre-chain-diff');
 });
 
 test('負向 (維持)：反事實不同 → FAIL；沒有 quizGuard → FAIL', () => {

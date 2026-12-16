@@ -3,25 +3,48 @@
    - 「答錯」沿用錯題本定義：答錯及正式交卷但未作答 (notebook.bySense 的 wrongResults)。
    - 只採用同時符合下列條件的結果 (由新到舊、同題號只列一次)：
        所屬測驗 status＝submitted (未交卷草稿、放棄的測驗不採用)；題號不在該測驗的 voided；不是配對題；
-       題號與該測驗的題目快照一致 (有 qIndex 時比對同一位置)。
+       題號、字義、正規化題型都與該測驗的題目快照一致 (Final Hardening F54A-02)：
+         有 qIndex 時只看同一位置 (位置不是有效整數、超出範圍或不一致 → 不採用，不改用題號搜尋)；
+         沒有 qIndex 的舊紀錄只在快照中恰好一題同題號時採用 (重複＝歧義 → 不採用)；
+         缺少題號／字義／題型、題型未知、快照 type 與 questionType 矛盾 → 不採用。
    - 只產生「偏好題號」清單交給組題器 (buildQuiz plan.preferQuestion)：是否仍是候選、是否合法由組題器判定，
      不合法時依一般候選規則 (D54-1)。
    - 唯讀純函式：不改錯題本清單、重測資格、Phase 5.3 診斷證據、FSRS 或任何紀錄；不讀寫任何儲存空間。
    - 既有 preferType／activeErrorSet 不在此修改 (其資料不比對測驗狀態屬既有行為)。
    ========================================================================== */
+import { TYPE_BY_KEY } from './types.js';     // 題型清單常數 (不讀寫儲存、FSRS 或紀錄)
+
+/* 正規化題型：去除前後空白；必須是已知題型且不是配對；否則 null */
+const normType = x => { const t = typeof x === 'string' ? x.trim() : ''; return t && t !== 'matching' && TYPE_BY_KEY[t] ? t : null; };
+const snapType = q => {
+  const a = q.type == null ? null : normType(q.type), b = q.questionType == null ? null : normType(q.questionType);
+  if ((q.type != null && !a) || (q.questionType != null && !b)) return null;
+  if (a && b && a !== b) return null;
+  return a || b;
+};
+const nonEmpty = x => typeof x === 'string' && x.length > 0;
 
 /* 單筆結果是否可作為偏好題號。getAttempt：attemptId → 測驗紀錄 (qstore.getAttempt) */
 export function preferEligible(r, getAttempt) {
   if (!r || (r.outcome !== 'wrong' && r.outcome !== 'unanswered')) return false;
   const qid = r.questionId;
-  if (typeof qid !== 'string' || !qid || r.type === 'matching' || qid.startsWith('matching:')) return false;
+  if (!nonEmpty(qid) || qid.startsWith('matching:') || !nonEmpty(r.senseId)) return false;
+  const rt = normType(r.type);
+  if (!rt) return false;
   const a = typeof getAttempt === 'function' ? getAttempt(r.attemptId) : null;
   if (!a || a.status !== 'submitted' || !Array.isArray(a.questions)) return false;
   if (Array.isArray(a.voided) && a.voided.some(v => v && v.questionId === qid)) return false;
-  const q = Number.isInteger(r.qIndex) ? a.questions[r.qIndex] : a.questions.find(x => x && x.questionId === qid);
-  if (!q || q.questionId !== qid || (q.type || q.questionType) === 'matching') return false;
-  if (q.senseId && r.senseId && q.senseId !== r.senseId) return false;
-  return true;
+  let q = null;
+  if (r.qIndex !== null && r.qIndex !== undefined) {
+    if (!Number.isInteger(r.qIndex) || r.qIndex < 0 || r.qIndex >= a.questions.length) return false;
+    q = a.questions[r.qIndex];
+  } else {
+    const hits = a.questions.filter(x => x && x.questionId === qid);
+    if (hits.length !== 1) return false;
+    q = hits[0];
+  }
+  if (!q || q.questionId !== qid || !nonEmpty(q.senseId) || q.senseId !== r.senseId) return false;
+  return snapType(q) === rt;
 }
 
 /* 字義 → 偏好題號 (由新到舊)。stats：notebook.bySense 的結果；只回傳至少有一個符合條件題號的字義 */

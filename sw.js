@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.18.0';
-const BUILD = '3d5273bcca5c';
+const BUILD = '18254bba1b84';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -91,9 +91,9 @@ const CORE = [
   ["js/pwa.js","4b95c68ed341692abdd680b9bdd1d8fb224fa0c45c1aa9c53c7d9f2986d82960",17962],
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
   ["js/quiz/availability.js","6da976c5dda2803e8bf8c9e8f416fa88d996ae7b3dae248ca91b59db654094e0",5979],
-  ["js/quiz/bank.js","851f3be7e3b466d73455aca635457d04bed594a0a351c50410b3334a8c87d1b9",19393],
+  ["js/quiz/bank.js","0f65e76af4fd509a663cbbdd59b1c44cda312e4bdf98b272bc1fd7a380769fa8",21102],
   ["js/quiz/builder.js","aa9c3f3ca67a2612a80e6bf756dffcfdd21dd6f5c70661314c5ef9eee8c45c4b",29879],
-  ["js/quiz/derived-ref.js","328b820adf650f291b01dc9d8b8f1d015ea51975612cf48683289b03cf2bbbfa",16864],
+  ["js/quiz/derived-ref.js","43bb2c6750e5373010be0d03fa100dd41b6ac2202ca580ec21fb0a108c961b70",17972],
   ["js/quiz/draft-void.js","062deaac589c9a012a6b7bba81aa5d278a81205eee6d924d80abf9fa853260f6",5918],
   ["js/quiz/fingerprint.js","ee93e82fb62019b93bf0f0f524b0d44543dd24d7899f1c31852fbb354de14c46",4166],
   ["js/quiz/generate.js","b22c73b8f70af732c4d005ec6b9d604c5b276c73250e711f02a1de273e2be156",41210],
@@ -106,7 +106,7 @@ const CORE = [
   ["js/quiz/qview.js","efcbccb8bdca352aab6989c5961cd46342577b300e8705bd9f4092d5a3f2da5d",6264],
   ["js/quiz/render.js","69bd17c7a480c558466af98d04b491ed47bd6a0f526fb978d0ef4b5b74a31121",12893],
   ["js/quiz/results.js","5f461d1e569002bef3609ae9888ed4ed3fb616782929c706fc489deb67a35361",21730],
-  ["js/quiz/retest-prefer.js","245c0a5052c614e411871ec9a038f15ecdeae0d718c3aef27ea879bc55a630c5",3656],
+  ["js/quiz/retest-prefer.js","d61ba72c11fc034dce5d75eef9d8715909dd519988d36dc7744dd06a682ca094",4926],
   ["js/quiz/runner.js","cd8fe4c7c6cfa0d14cef653183071d5ea28538270cd9cfda6e396c17191ff03f",32382],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
   ["js/quiz/scoring.js","00d15e19d43c0f39ddf60da775ba789abd64f7972428a5317582f165547068d3",7821],
