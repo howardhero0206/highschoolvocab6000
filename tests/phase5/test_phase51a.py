@@ -122,8 +122,10 @@ class EligibilityTests(unittest.TestCase):
         # (中翻英 −35、拼字 −48、例句填空 −46，只移除、不新增；英翻中、聽力、詞性辨識、配對逐題不變；每一題移除原因記錄在略過紀錄)
         # Phase 5.1 D2 Remediation A (引擎 1.5.0；中翻英、拼字 1.4.0)：54,402 → 54,397 (D-20：Howard 核准五題拼字暫緩，只移除、不新增；
         # 其他題型逐題不變 (D-20 競爭字對例句填空以 deferredFor 暫緩、D4 母體不變)；移除原因記錄在 content/review/phase5-1-d2/D2_D20_SUSPENSION.json)
-        self.assertEqual(len(QS), 54397)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8931, 'spelling': 8026, 'cloze-typing': 8355, 'listening': 3272,
+        # Phase 5.1 D2 Remediation B (引擎 1.6.0；中翻英、拼字 1.5.0；Howard 2026-12-16 18:46 台北核准)：54,397 → 54,372
+        # (中翻英 −12、拼字 −13：Howard 核准逐題暫緩 24 題＋perfect 中翻英同類誘答不足自動停出；只移除、不新增；其他題型逐題不變)
+        self.assertEqual(len(QS), 54372)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8013, 'cloze-typing': 8355, 'listening': 3272,
                                      'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):

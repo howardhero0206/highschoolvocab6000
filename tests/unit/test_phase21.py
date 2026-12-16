@@ -317,11 +317,12 @@ class DerivedPolicyTests(unittest.TestCase):
             self.assertEqual(rules[rid], '1.3.0')
         for rid in ('R-listen-spell', 'R-cloze-typing', 'R-pos-choice'):
             self.assertEqual(rules[rid], '1.2.0')
-        # Phase 5.1 D2 Remediation：中翻英、拼字 1.3.0；Remediation A (Howard 2026-12-16 核准) 再改為 1.4.0
-        # (v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留，授權雜湊不變；1.3.0 從未授權任何題目，不保留)
+        # Phase 5.1 D2 Remediation：中翻英、拼字 1.3.0；Remediation A (Howard 2026-12-16 核准) 再改為 1.4.0；
+        # Remediation B (Howard 2026-12-16 18:46 台北核准 D-01～D-19) 再改為 1.5.0 (引擎 1.6.0)
+        # (v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留，授權雜湊不變；1.3.0／1.4.0 從未授權任何題目，不保留)
         pv = {r['ruleId']: r.get('pinnedVersions') for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
         for rid in ('R-spelling', 'R-word-choice'):
-            self.assertEqual(rules[rid], '1.4.0')
+            self.assertEqual(rules[rid], '1.5.0')
             self.assertEqual(pv[rid], ['1.2.0'])
         auth = L.load_json(ROOT / 'content' / 'quiz-rules.json')['authorized']
         # 原 4 組配對逐題授權 (R-matching 1.1.0，L3／L5／L6) 不變；v0.16.1 起加上 Howard 逐題授權的 990 題、v0.16.2 聽力 182 題；沒有整級授權
@@ -341,7 +342,9 @@ class DerivedPolicyTests(unittest.TestCase):
         # 11 筆 (Phase 4／5.1a) ＋ Phase 5.1b casual S002 例句相關 3 筆＋5.1b Final 現階段暫不開放 39 筆 (審查暫緩只能新增)
         # ＋Phase 5.1 D2 審查暫緩 6 筆 (grocery、tropic、thank 教材詞形另案審查；正式 No.427／800／862、延伸 No.21／239／272)
         # ＋Remediation A D-20 拼字暫緩 5 筆 (race、drip、horrible、weird、surge；只附加，附原始 SHA-256 及恢復條件)
-        self.assertEqual(len(self.holds), 64)
+        # ＋Remediation B D-08 逐題暫緩 24 筆 (Howard 2026-12-16 18:46 台北核准；原 64 筆保留，只附加；
+        #   perfect 由候選不足自動停出，不列入 holds)
+        self.assertEqual(len(self.holds), 88)
         self.assertTrue({'Q-CEEC108-L3-0131-S002-MCD01', 'Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01'} <= self.holds)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 

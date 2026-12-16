@@ -22,8 +22,20 @@ QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*
 RULES = L.load_json(ROOT / 'content' / 'quiz-rules.json')
 VERS = {r['ruleId']: r['version'] for r in RULES['rules']}
 PINNED_VERS = {r['ruleId']: r.get('pinnedVersions') or [] for r in RULES['rules']}
-# 目前 (未固定) 中翻英／拼字規則版本：5.1 D2 Remediation 1.3.0 → Remediation A 1.4.0 (1.4.0 含 1.3.0 全部規則；下列以「目前規則產生的題目」核對)
-D2_CUR = '1.4.0'
+# 目前 (未固定) 中翻英／拼字規則版本：5.1 D2 Remediation 1.3.0 → Remediation A 1.4.0 → Remediation B 1.5.0
+# (Howard 2026-12-16 18:46 台北核准；1.5.0 含 1.4.0、1.3.0 全部規則；下列以「目前規則產生的題目」核對)
+D2_CUR = '1.5.0'
+# Remediation B D-08：Howard 核准逐題暫緩的 24 題 (derived-holds.json 第 65～88 筆，phase-hold)；
+# 審查 fixture 中這些題目改以「不產生＋暫緩紀錄」斷言 (不是放寬原檢查：其他題目仍照原斷言)
+RB_HOLDS = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:]}
+
+
+def assert_rb_hold(tc, qid):
+    """Remediation B 逐題暫緩：題目不產生、暫緩紀錄由 Howard 核准 (phase-hold) 並附 ad35f00 原始雜湊"""
+    h = RB_HOLDS[qid]
+    tc.assertNotIn(qid, QS, qid)
+    tc.assertEqual((h['decision'], h['decidedBy'], h['decidedAt']), ('phase-hold', 'Howard Chang', '2026-12-16T18:46:24+08:00'), qid)
+    tc.assertRegex(h['originalSha256'], r'^[0-9a-f]{64}$')
 AUTH = {x['questionId']: (a['ruleId'], a['version'], x['sha256']) for a in RULES['authorized'] for x in a['questions']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
 FIX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_final_regression.json')['issues']
@@ -80,7 +92,8 @@ class EngineConsistencyTests(unittest.TestCase):
     def test_rule_versions(self):
         """中翻英、拼字改版 1.3.0 (保留已授權固定題 1.2.0)；其他題型規則不改版。
         Remediation A (Howard 2026-12-16)：中翻英、拼字再改版 1.3.0→1.4.0 (PR13、PR01、PR14、PR17、D-22、D-23、SP-02、D-20)，
-        pinnedVersions 仍只有 1.2.0 (1.3.0 從未授權任何題目，不保留)；其他題型規則仍不改版。"""
+        pinnedVersions 仍只有 1.2.0 (1.3.0 從未授權任何題目，不保留)；其他題型規則仍不改版。
+        Remediation B (Howard 2026-12-16 18:46 台北)：再改版 1.4.0→1.5.0 (D2_CUR)，pinnedVersions 仍只有 1.2.0 (1.3.0、1.4.0 沒有授權題)。"""
         self.assertEqual(VERS['R-word-choice'], D2_CUR)
         self.assertEqual(VERS['R-spelling'], D2_CUR)
         self.assertEqual(PINNED_VERS['R-word-choice'], ['1.2.0'])
@@ -195,8 +208,14 @@ class D2NonPassFixtureTests(unittest.TestCase):
                 self.assertEqual(skip_of(x['questionId'], 'spelling')['reason'], 'hint-not-unique')
 
     def test_cue_construction(self):
-        """CUE-CONSTRUCTION 9 題：題幹附已核准搭配 (只遮住目標字)，解析說明完整搭配；不洩答。"""
+        """CUE-CONSTRUCTION 9 題：題幹附已核准搭配 (只遮住目標字)，解析說明完整搭配；不洩答。
+        Remediation B：off 拼字 (原 6 題競爭字)、serve 中翻英 (構式直接洩題) 改為 Howard 核准逐題暫緩 (D-08／D-10)，以暫緩紀錄斷言。"""
+        held = [x['word'] for x in by_rule('CUE-CONSTRUCTION') if x['questionId'] in RB_HOLDS]
+        self.assertEqual(sorted(held), ['off', 'serve'])
         for x in by_rule('CUE-CONSTRUCTION'):
+            if x['questionId'] in RB_HOLDS:
+                assert_rb_hold(self, x['questionId'])
+                continue
             q = QS.get(x['questionId'])
             self.assertIsNotNone(q, x['word'])
             m = re.search(r'\((?:搭配|固定片語|句型)：([^)]*)\)', q['questionText'])
@@ -266,6 +285,8 @@ def form_type(o):
 
 DETERMINERS = set('any some no every each all both either neither much many more most few fewer little less least several enough own other another such '
                   'this that these those only'.split())
+# Remediation B PR10 (引擎 1.6.0)：疑問限定詞 what「什麼」、which「哪一個」等歸限定詞 (another、each、every 的誘答 which、what 合規)
+DETERMINERS_15 = DETERMINERS | {'what', 'which', 'whatever', 'whichever'}
 TEMPORAL = set('then former current present previous prior past recent latter future'.split())
 TIME_UNITS = set('second minute hour day week month year decade century fortnight quarter millennium'.split())
 
@@ -298,8 +319,14 @@ class D2ExtendedFixtureTests(unittest.TestCase):
             self.assertTrue(any(w in s.get('note', '') for w in rivals), (x['word'], s.get('note')))
 
     def test_cue_construction_and_precision(self):
-        """CUE-CONSTRUCTION 18 題、SP-CUE-PRECISION 5 題：題幹附已核准搭配 (只遮住目標字)，解析說明完整搭配；不洩答。"""
+        """CUE-CONSTRUCTION 18 題、SP-CUE-PRECISION 5 題：題幹附已核准搭配 (只遮住目標字)，解析說明完整搭配；不洩答。
+        Remediation B：estimate、caution vt.、growl 拼字 (原 6 題競爭字) 改為 Howard 核准逐題暫緩 (D-08)，以暫緩紀錄斷言。"""
+        held = [x['word'] for x in ext_by('CUE-CONSTRUCTION') + ext_by('SP-CUE-PRECISION') if x['questionId'] in RB_HOLDS]
+        self.assertEqual(sorted(held), ['caution', 'estimate', 'growl'])
         for x in ext_by('CUE-CONSTRUCTION') + ext_by('SP-CUE-PRECISION'):
+            if x['questionId'] in RB_HOLDS:
+                assert_rb_hold(self, x['questionId'])
+                continue
             q = QS.get(x['questionId'])
             self.assertIsNotNone(q, x['word'])
             m = re.search(r'\((?:搭配|固定片語|句型)：([^)]*)\)', q['questionText'])
@@ -343,7 +370,7 @@ class D2ExtendedFixtureTests(unittest.TestCase):
                 continue
             opts = set(opt_words(q))
             if w in DETERMINERS:
-                self.assertTrue(opts <= DETERMINERS, (w, opts))
+                self.assertTrue(opts <= DETERMINERS_15, (w, opts))
             elif w == 'then':
                 self.assertTrue(opts <= TEMPORAL, (w, opts))
             else:

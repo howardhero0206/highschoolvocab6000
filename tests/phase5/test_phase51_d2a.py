@@ -109,29 +109,33 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(e['rc'], 0, e['out'][-2000:])
 
     def test_rule_versions(self):
-        """中翻英、拼字 1.4.0 (pinnedVersions 只保留已授權固定題的 1.2.0)；其他題型不改版。"""
+        """中翻英、拼字 1.4.0 (pinnedVersions 只保留已授權固定題的 1.2.0)；其他題型不改版。
+        Remediation B (Howard 2026-12-16 18:46 台北核准)：中翻英、拼字 1.4.0→1.5.0、引擎 1.5.0→1.6.0 為預期改版 (見 test_phase51_d2b.py)；其他斷言不變。"""
         self.assertEqual({k: v['version'] for k, v in RULE.items()},
-                         {'R-meaning-choice': '1.3.0', 'R-word-choice': '1.4.0', 'R-spelling': '1.4.0', 'R-cloze-typing': '1.2.0',
+                         {'R-meaning-choice': '1.3.0', 'R-word-choice': '1.5.0', 'R-spelling': '1.5.0', 'R-cloze-typing': '1.2.0',
                           'R-listening': '1.3.0', 'R-listen-spell': '1.2.0', 'R-pos-choice': '1.2.0', 'R-matching': '1.1.0'})
         self.assertEqual(RULE['R-word-choice']['pinnedVersions'], ['1.2.0'])
         self.assertEqual(RULE['R-spelling']['pinnedVersions'], ['1.2.0'])
-        self.assertIn("ENGINE_VERSION = '1.5.0'", (ROOT / 'tools' / 'build_derived.mjs').read_text(encoding='utf-8'))
+        self.assertIn("ENGINE_VERSION = '1.6.0'", (ROOT / 'tools' / 'build_derived.mjs').read_text(encoding='utf-8'))
 
     def test_migration_notes(self):
-        """1.4.0 版本遷移說明：每個核准項目都有一條 checksZh；凍結的提案 (PR02～PR12、PR15、PR16) 不出現在規格中。"""
+        """1.4.0 版本遷移說明：每個核准項目都有一條 checksZh；凍結的提案 (PR02～PR12、PR15、PR16) 不出現在規格中。
+        Remediation B (Howard 2026-12-16 18:46 台北核准)：PR10 (疑問限定詞) 隨 B3P 在 1.5.0 正式實作，只出現在 1.5.0 的說明；其他凍結提案仍不出現。"""
         wc = '\n'.join(RULE['R-word-choice']['checksZh'])
         sp = '\n'.join(RULE['R-spelling']['checksZh'])
         for code in ('PR13', 'PR01', 'PR14', 'PR17', 'D-23', 'MULT-03'):
             self.assertIn(f'1.4.0 ({code}', wc, code)
         for code in ('PR17', 'D-22', 'SP-02', 'D-20'):
             self.assertIn(f'1.4.0 ({code}', sp, code)
-        for frozen in ('PR02', 'PR03', 'PR04', 'PR05', 'PR06', 'PR07', 'PR08', 'PR09', 'PR10', 'PR11', 'PR12', 'PR15', 'PR16'):
+        for frozen in ('PR02', 'PR03', 'PR04', 'PR05', 'PR06', 'PR07', 'PR08', 'PR09', 'PR11', 'PR12', 'PR15', 'PR16'):
             self.assertNotIn(frozen, wc + sp, frozen)
+        self.assertEqual([c[:6] for c in RULE['R-word-choice']['checksZh'] + RULE['R-spelling']['checksZh'] if 'PR10' in c], ['1.5.0 '])
 
     def test_d2_questions_use_new_version(self):
+        # Remediation B：非固定的中翻英、拼字題一律以 1.5.0 重新產生 (預期改版；內容等價證明見 test_phase51_d2b.py)
         for q in QS.values():
             if q['questionType'] in ('word-choice', 'spelling') and q['questionId'] not in PINS:
-                self.assertEqual(q['ruleVersion'], '1.4.0', q['questionId'])
+                self.assertEqual(q['ruleVersion'], '1.5.0', q['questionId'])
 
 
 class PluralTests(unittest.TestCase):
@@ -164,11 +168,14 @@ class PluralTests(unittest.TestCase):
             self.assertNotIn(word, opt_words(QS[qid]), name)
 
     def test_pr01_material_gap_unchanged(self):
-        """riches、teens、outskirts 教材維持原版 (沒有 (複數) 標記)：題目不因規則改變 (語言內容與基準相同，只改規則版本)，改列教材提案。"""
+        """riches、teens、outskirts 教材維持原版 (沒有 (複數) 標記)：Remediation A 時題目不因規則改變，改列教材提案。
+        Remediation B (B1V2，Howard 2026-12-16 18:46 台北核准)：改依教材既有 countability=plural-only 判為 P，一般名詞正解不再用它們當誘答
+        (預期改變：museum、crime、headphone 三題內容改變，列在 test_phase51_d2b.py 的 383 題中)；教材仍不改。"""
         for name, (qid, word) in PR01_MATERIAL_GAP.items():
-            self.assertIn(word, opt_words(QS[qid]), name)
+            self.assertNotIn(word, opt_words(QS[qid]), name)
         for sid, word in (('CEEC108-L2-0733-S001', 'riches'), ('CEEC108-L2-0892-S001', 'teens'), ('CEEC108-L6-0632-S001', 'outskirts')):
             self.assertNotIn('複數', CIX['senses'][sid][1].get('meaningZh', ''), word)
+            self.assertEqual((CIX['senses'][sid][1].get('grammar') or {}).get('countability'), 'plural-only', word)   # B1V2 依據 (教材既有欄位)
 
     def test_pr01_mixed_number_not_blocked(self):
         """ethics、tactics 等混合語法數義項：缺少分類政策前不整詞封鎖 (仍可當一般名詞誘答；本身的題目照常出題)。"""
@@ -179,7 +186,10 @@ class PluralTests(unittest.TestCase):
                     if sid in MIXED_NUMBER:
                         used[MIXED_NUMBER[sid]] += 1
         # 519debc：ethics 5 題、tactics 4 題當誘答 (statistics 0 題，純函式另測)；PR01 後仍可使用
-        self.assertTrue(used['ethics'] and used['tactics'], used)
+        # Remediation B (B1V2)：ethics S002、statistics S002 判為混合語法數 M，一般正解不用 M 誘答 (預期改變 0 題)；
+        # tactics S002 教材 countability 不是混合語法數 (不屬 M)，仍可當一般名詞誘答
+        self.assertEqual((used['ethics'], used['statistics']), (0, 0), used)
+        self.assertTrue(used['tactics'], used)
         self.assertTrue('Q-CEEC108-L5-0348-S002-WCD01' in QS)
         self.assertTrue('Q-CEEC108-L5-0886-S002-WCD01' in QS)
 
@@ -356,7 +366,8 @@ class NonDestructiveTests(unittest.TestCase):
         """D1 pending 中翻英 1 題 (Pilot 相關，未授權)：規則改版只改 ruleVersion，語言內容相同 (另列跨批次影響)。"""
         qid = 'Q-CEEC108-L2-0043-S001-WCD01'
         q = QS[qid]
-        self.assertEqual(q['ruleVersion'], '1.4.0')
+        # Remediation B：中翻英 1.5.0 (approach 這題仍只有規則版本改變、語言內容相同，仍未授權；跨批次 D1 待審題另列報告)
+        self.assertEqual(q['ruleVersion'], '1.5.0')
         old = dict(q, ruleVersion='1.3.0')
         self.assertEqual(L.question_hash(old), BASE['d1PendingWordChoice'][qid])
 

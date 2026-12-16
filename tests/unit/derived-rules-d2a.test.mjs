@@ -17,11 +17,12 @@ for (const lv of readdirSync(join(ROOT, 'content/derived'))) for (const f of rea
 }
 
 /* ------------------------------ 版本 ------------------------------ */
-test('引擎 1.5.0 (Remediation A：中翻英、拼字規則 1.4.0；其他題型規則不改版)', () => {
-  assert.equal(D.ENGINE_VERSION, '1.5.0');
+test('引擎 1.5.0 (Remediation A：中翻英、拼字規則 1.4.0；其他題型規則不改版)；Remediation B 再改版為引擎 1.6.0、中翻英／拼字 1.5.0 (見 derived-rules-d2b.test.mjs)', () => {
+  // Remediation B (Howard 2026-12-16 18:46 台北核准)：只有中翻英、拼字 1.4.0→1.5.0 及引擎 1.5.0→1.6.0 為預期改版；其他題型版本斷言不變
+  assert.equal(D.ENGINE_VERSION, '1.6.0');
   const rules = JSON.parse(readFileSync(join(ROOT, 'content/quiz-rules.json'), 'utf8')).rules;
   const v = Object.fromEntries(rules.map(r => [r.ruleId, r.version]));
-  assert.deepEqual(v, { 'R-meaning-choice': '1.3.0', 'R-word-choice': '1.4.0', 'R-spelling': '1.4.0', 'R-cloze-typing': '1.2.0', 'R-listening': '1.3.0',
+  assert.deepEqual(v, { 'R-meaning-choice': '1.3.0', 'R-word-choice': '1.5.0', 'R-spelling': '1.5.0', 'R-cloze-typing': '1.2.0', 'R-listening': '1.3.0',
     'R-listen-spell': '1.2.0', 'R-pos-choice': '1.2.0', 'R-matching': '1.1.0' });
 });
 

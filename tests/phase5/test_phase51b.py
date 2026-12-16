@@ -55,14 +55,15 @@ class RuleVersionTests(unittest.TestCase):
         # Phase 5.1 D2：中翻英、拼字改版 1.3.0；v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留 (雜湊不變，見下方逐題核對)
         pinned = {r['ruleId']: r.get('pinnedVersions') for r in RULES['rules']}
         # Remediation A (Howard 2026-12-16)：中翻英、拼字 1.3.0 → 1.4.0；1.2.0 固定題的 pinnedVersions 不變
+        # Remediation B (Howard 2026-12-16 18:46 台北)：中翻英、拼字 1.4.0 → 1.5.0；pinnedVersions 仍不變
         for r in ('R-word-choice', 'R-spelling'):
-            self.assertEqual(VERS[r], '1.4.0', r)
+            self.assertEqual(VERS[r], '1.5.0', r)
             self.assertEqual(pinned[r], ['1.2.0'], r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
         for qid in MATCH4 + STAGE1 + STAGE2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54397)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397 (tests/phase5/test_phase51a.py)
+        self.assertEqual(len(QS), 54372)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372 (tests/phase5/test_phase51a.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -358,7 +359,12 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         # 5.1 D2 Remediation A (D-20)：Howard 2026-12-16 07:50 核准五題拼字暫緩 (phase-hold，附原始雜湊及恢復條件)，只附加在最後
         d20 = ['Q-CEEC108-L3-0262-S002-SPD01', 'Q-CEEC108-L3-0412-S001-SPD01', 'Q-CEEC108-L5-0984-S001-SPD01',
                'Q-CEEC108-L6-0891-S002-SPD01', 'Q-CEEC108-L1-0693-S003-SPD01']
-        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20))
+        # 5.1 D2 Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題 (phase-hold，附原始雜湊及恢復條件)，只附加在最後
+        rb = [h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:]]
+        self.assertEqual(len(rb), 24)
+        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb))
+        self.assertEqual(added[-len(rb):], rb)
+        added = added[:-len(rb)]
         self.assertEqual(added[-len(d20) - len(d2):-len(d20)], d2)
         self.assertEqual(added[-len(d20):], d20)
         holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}

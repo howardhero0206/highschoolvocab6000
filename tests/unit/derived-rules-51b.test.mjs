@@ -12,8 +12,9 @@ const L = await import('../../js/quiz/lang.js');
 const { stemHTML } = await import('../../js/quiz/render.js');
 
 /* ------------------------------ 規則版本 ------------------------------ */
-test('引擎版本 (5.1b 為 1.3.0；5.1 D2 Remediation 改版為 1.4.0、Remediation A 改版為 1.5.0，見 derived-rules-d2a.test.mjs)；配對規則不改版 (4 題已授權配對維持 R-matching 1.1.0)', () => {
-  assert.equal(D.ENGINE_VERSION, '1.5.0');
+test('引擎版本 (5.1b 為 1.3.0；5.1 D2 Remediation 改版為 1.4.0、Remediation A 改版為 1.5.0、Remediation B 改版為 1.6.0，見 derived-rules-d2b.test.mjs)；配對規則不改版 (4 題已授權配對維持 R-matching 1.1.0)', () => {
+  // Remediation B (Howard 2026-12-16 18:46 台北核准)：引擎 1.5.0→1.6.0 為預期改版 (只改中翻英、拼字規則)，其他斷言不變
+  assert.equal(D.ENGINE_VERSION, '1.6.0');
 });
 
 /* ------------------------------ VALENCY ------------------------------ */

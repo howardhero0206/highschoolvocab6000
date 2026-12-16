@@ -105,8 +105,9 @@ class SevereAmbiguityTests(unittest.TestCase):
         self.assertEqual(strategy.get('matchMode'), 'close')
         # 既有 14 筆維持原判斷 (Phase 5.1 D2 新增的共同競爭字另由 tests/phase5/test_phase51_d2.py 檢查)
         # Remediation A 新增的 6 筆 (D-23 within、D-20 五組) 另由 tests/phase5/test_phase51_d2a.py 檢查
+        # Remediation B 新增的 15 筆 selectionOnly (D-05) 另由 tests/phase5/test_phase51_d2b.py、tests/unit/derived-rules-d2b.test.mjs 檢查
         orig = [c for c in COMPETITORS if 'D2 FINAL' not in c.get('evidence', '') and 'D2 Extended' not in c.get('evidence', '')
-                and 'Remediation A' not in c.get('evidence', '')]
+                and 'Remediation A' not in c.get('evidence', '') and not c.get('selectionOnly')]
         self.assertEqual(len(orig), 16)
         self.assertFalse([c for c in orig if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
 
@@ -185,7 +186,10 @@ class PhaseHoldTests(unittest.TestCase):
         sus = L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'D2_D20_SUSPENSION.json')
         d20 = [x['questionId'] for x in sus['questions'] if x['effectiveSkipReason'] == 'howard-phase-hold']
         self.assertEqual(len(d20), 2)
-        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20))
+        # Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題，24 題都以 howard-phase-hold 略過 (引擎沒有更早的略過原因)
+        rb = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T18:46:24+08:00']
+        self.assertEqual(len(rb), 24)
+        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb))
         self.assertEqual(len([x for x in sk.get('howard-excluded', [])]), 3)
 
     def test_phase_hold_requires_howard(self):
@@ -252,7 +256,8 @@ class PassedContentPreservedTests(unittest.TestCase):
         self.assertEqual(v['question']['sha256'], '000a8ebb56c6' + v['question']['sha256'][12:])          # 紀錄本身不改
         self.assertNotEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
         # Remediation A：中翻英 1.4.0 (approach 這題只有規則版本改變、語言內容相同，仍未授權；跨批次 D1 待審題另列報告)
-        self.assertEqual(QS[WC_APPROACH]['ruleVersion'], '1.4.0')
+        # Remediation B：中翻英 1.5.0 (同上，仍只有規則版本改變，仍未授權)
+        self.assertEqual(QS[WC_APPROACH]['ruleVersion'], '1.5.0')
         self.assertEqual(v['status'], 'reviewed-pass-not-authorized')
         self.assertNotIn(WC_APPROACH, STAGE1)
         pinned = {q['questionId'] for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}

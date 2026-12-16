@@ -16,8 +16,9 @@ await bank.loadBase();
 const cand = (tnorm, group, gloss, f = null) => ({ tnorm, group, gloss, f });
 
 /* ------------------------------ 版本 ------------------------------ */
-test('引擎 1.4.0 → 1.5.0 (D2 Remediation 中翻英、拼字 1.3.0；Remediation A 再改版為 1.4.0，見 derived-rules-d2a.test.mjs)', () => {
-  assert.equal(D.ENGINE_VERSION, '1.5.0');
+test('引擎 1.4.0 → 1.5.0 → 1.6.0 (D2 Remediation 中翻英、拼字 1.3.0；Remediation A 再改版為 1.4.0，見 derived-rules-d2a.test.mjs；Remediation B 再改版為 1.5.0，見 derived-rules-d2b.test.mjs)', () => {
+  // Remediation B (Howard 2026-12-16 18:46 台北核准)：引擎 1.6.0 為預期改版
+  assert.equal(D.ENGINE_VERSION, '1.6.0');
 });
 
 /* ------------------------------ SENSE-FORM-GATE ------------------------------ */
