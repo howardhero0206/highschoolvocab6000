@@ -678,7 +678,9 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .home-sc { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; text-decoration: none; min-width: 0; }
 .home-sc:hover { border-color: var(--border-strong); text-decoration: none; }
 .home-sc .icon { color: var(--accent); flex: none; }
-.home-sc-label { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.home-sc { container-type: inline-size; }
+/* 捷徑名稱 (最長 5 字「我的單字本」) 依卡片寬度縮放，320px＋特大字級也完整顯示；待加強說明在剩餘空間省略 */
+.home-sc-label { flex: none; white-space: nowrap; font-size: min(1em, calc((100cqi - 30px) / 5)); }
 .home-sc-note { margin-left: auto; font-size: calc(12px * var(--fs)); font-weight: 500; color: var(--text-2); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .home-folds { margin: 14px 0 10px; }
 .home-fold.home-details-fold { display: flex; width: 100%; justify-content: space-between; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; }
@@ -703,9 +705,16 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
   .home-details .section-head .section-title { flex-shrink: 0; }
 }
 .home-stat-foot .frac { white-space: nowrap; }
+.year-table .th-w { display: inline-block; white-space: nowrap; } /* 窄欄只在詞與詞之間換行 (可學／字義)，不逐字斷行 */
 @media (max-width: 640px) {
   .home-details .year-table th, .home-details .year-table td { padding: 10px 6px; }
   .home-details .year-table th[scope="row"] strong { white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  .home-details .year-table th, .home-details .year-table td { padding: 9px 4px; }
+  .home-details .year-table th:first-child, .home-details .year-table td:first-child { padding-left: 10px; }
+  .home-details .year-table td.act { padding-right: 8px; }
+  .home-details .year-table .btn.sm { padding: 5px 8px; }
 }
 .stat-value .unit { font-size: calc(13px * var(--fs)); font-weight: 500; color: var(--text-3); margin-left: 4px; letter-spacing: 0; }
 .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }

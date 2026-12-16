@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.16.2';
-const BUILD = '5fd7c9976409';
+const BUILD = '8419556fc9be';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -23,7 +23,7 @@ const CORE = [
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
   ["css/analytics.css","467d070a6cf8eb34dd8faf56dc7c250f0c865b5d57b9ddbe451b995ee97f6895",21061],
-  ["css/app.css","1a65cbb85fe0b102067f76e7d34c4979a447c97d83e7f73a3499bdf43320d258",67578],
+  ["css/app.css","41c32f7ec577e0baf4f82025bbf36a9da459f7e8f312d4a3ff099490650668e7",68258],
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
   ["css/mine.css","850fb7c4eb25bbe4e5f8aafd813c37bd6afc6394428db901cb229b84c3d12ac8",19136],
   ["css/planner.css","1f3950b278fce9097e48e52e55fff4f67ab54cecebc002f546084f7530869539",27418],
@@ -125,7 +125,7 @@ const CORE = [
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
   ["js/views/gsat.js","1a569191ce413dda9161c6ab9674c32f22d49c74e8e7fa8717ca954d16b14d8f",14573],
-  ["js/views/home.js","60718bbc30b12aebc055999dd535dfff6e5783fd627ed1ca4a626fe27c5f2e2a",19721],
+  ["js/views/home.js","6513396b4810ec0b92e9516486b6642b364176fafdb648ee537d1671d2b9313d",19959],
   ["js/views/library.js","34ba6dfc254b5d656f81ddae7bf32dc99261730e222097c74beea6bb64bae7c1",78920],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","df0ef25c55aa57493fba0fe89ae4437768697dbfe9c8df5a48bd6615f7bece59",10747],

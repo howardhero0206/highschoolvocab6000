@@ -186,15 +186,15 @@ export function createHomeView(root) {
         ${contentStatusHTML(data)}
         <div class="table-wrap"><div class="card">
           <table class="year-table">
-            <thead><tr><th scope="col">級別</th><th scope="col" class="num">官方詞條</th><th scope="col" class="num">可學習詞條</th><th scope="col" class="num">核准字義</th><th scope="col" class="num hide-sm">已學習</th><th scope="col" class="num">已熟練</th><th scope="col" class="hide-sm">熟悉度分布</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+            <thead><tr><th scope="col">級別</th><th scope="col" class="num hide-sm">官方詞條</th><th scope="col" class="num hide-sm">可學習詞條</th><th scope="col" class="num"><span class="th-w">可學</span><span class="th-w">字義</span></th><th scope="col" class="num"><span class="th-w">已學</span><span class="th-w">字義</span></th><th scope="col" class="num"><span class="th-w">已熟練</span><span class="th-w">字義</span></th><th scope="col" class="hide-sm">熟悉度分布</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
             <tbody>
               ${st.byYear.map(r => { const ls = data.levelStats[r.year] || {}; return `<tr data-row-year="${r.year}">
                 <th scope="row"><strong>${esc(ceecLabel(r.year))}</strong></th>
-                <td class="num">${fmtNum(ls.official || 0)}</td>
-                <td class="num">${fmtNum(ls.contentEntries || 0)}</td>
-                <td class="num">${fmtNum(r.senses)}</td>
-                <td class="num hide-sm">${fmtNum(r.learned)}</td>
-                <td class="num">${fmtNum(r.mastered)}<span class="pct-sm">${fmtPct(r.mastered, r.senses)}</span></td>
+                <td class="num hide-sm">${fmtNum(ls.official || 0)}</td>
+                <td class="num hide-sm">${fmtNum(ls.contentEntries || 0)}</td>
+                <td class="num" data-col="senses">${fmtNum(r.senses)}</td>
+                <td class="num" data-col="learned">${fmtNum(r.learned)}</td>
+                <td class="num" data-col="mastered">${fmtNum(r.mastered)}<span class="pct-sm">${fmtPct(r.mastered, r.senses)}</span></td>
                 <td class="hide-sm">${r.senses ? `<div class="mini-bar" role="img" aria-label="${LEVELS.map(l => `${l.label} ${r.dist[l.value]}`).join('，')}">${LEVELS.map(l => r.dist[l.value] ? `<span class="lv-${l.value}" style="width:${(r.dist[l.value] / r.senses) * 100}%"></span>` : '').join('')}</div>` : '<span class="muted">教材建置中</span>'}</td>
                 <td class="act"><button type="button" class="btn sm" data-year="${r.year}" aria-label="查看 ${esc(ceecLabel(r.year))} 的詞條">查看</button></td>
               </tr>`; }).join('')}

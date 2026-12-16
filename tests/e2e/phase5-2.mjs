@@ -227,6 +227,21 @@ try {
     const hrec = await p.evaluate(async () => { const P = await import('/highschoolvocab6000/js/progress.js'); const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const st = P.computeStats(D);
       return { text: document.querySelector('.home-next-text').innerText, times: [...document.querySelectorAll('.home-head time')].map(t => t.innerText), learned: document.querySelector('[data-hstat="learned"] b').innerText, foot: document.querySelector('[data-hstat="learned"] .home-stat-foot').innerText, due: document.querySelector('[data-hstat="due"] b').innerText, st: { learned: st.learnedSenses, senses: st.senses } }; });
     ok('[首頁] 有學習紀錄：首次／最近學習時間、已學字義進度及待複習數依實際紀錄顯示，接續文字顯示已完成張數', hrec.times.length === 2 && hrec.times.every(t => /^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/.test(t)) && hrec.learned === String(hrec.st.learned) && hrec.st.learned >= 1 && hrec.foot.replace(/[^\d／]/g, '') === `${hrec.st.learned}／${hrec.st.senses}` && /^\d+$/.test(hrec.due) && /上次複習已完成 1／\d+ 張/.test(hrec.text), JSON.stringify(hrec));
+    /* Howard 2026-12-16 補修：320px＋特大字級完整顯示「我的單字本」；手機版各級學習進度看得到可學／已學／已熟練字義 */
+    await p.setViewportSize({ width: 320, height: 664 });
+    await p.evaluate(async () => { const S = await import('/highschoolvocab6000/js/settings.js'); S.setSetting('fontScale', 'xl'); S.setSetting('homeDetails', 'open'); });
+    await go(p, 'library'); await go(p, ''); await p.waitForTimeout(500);
+    const narrow = await p.evaluate(async () => {
+      const P = await import('/highschoolvocab6000/js/progress.js'); const D = (await import('/highschoolvocab6000/js/data.js')).getData(); const st = P.computeStats(D);
+      const sc = [...document.querySelectorAll('.home-sc')].map(a => { const l = a.querySelector('.home-sc-label'); const ar = a.getBoundingClientRect(), lr = l.getBoundingClientRect(); return { t: l.textContent, full: lr.right <= ar.right - parseFloat(getComputedStyle(a).paddingRight) + 0.5 && l.scrollWidth <= Math.ceil(lr.width) + 1 }; });
+      const tw = document.querySelector('.home-details .table-wrap');
+      const cols = [...document.querySelectorAll('.home-details .year-table thead th')].filter(th => th.getBoundingClientRect().width > 0).map(th => th.innerText.replace(/\s+/g, ''));
+      const rows = [...document.querySelectorAll('.home-details .year-table tbody tr')].map(tr => { const v = c => { const td = tr.querySelector(`[data-col="${c}"]`); const r = td.getBoundingClientRect(); return r.width > 0 && r.right <= innerWidth ? td.firstChild.textContent.replace(/\D/g, '') : null; }; return [v('senses'), v('learned'), v('mastered')].join('/'); });
+      const want = st.byYear.map(r => [r.senses, r.learned, r.mastered].join('/'));
+      return { sc, cols: cols.join('|'), rows, want, overflow: tw.scrollWidth - tw.clientWidth, sw: document.documentElement.scrollWidth - innerWidth, learnedAny: st.byYear.some(r => r.learned > 0) };
+    });
+    ok('[首頁] 320px＋特大字級：四個捷徑名稱 (含「我的單字本」) 完整顯示不截斷', narrow.sc.every(x => x.full) && narrow.sw <= 0, JSON.stringify(narrow.sc));
+    ok('[首頁] 手機 320px＋特大字級：各級學習進度顯示可學字義／已學字義／已熟練字義，數字與學習紀錄一致且表格不需橫向捲動', /可學字義\|已學字義\|已熟練字義/.test(narrow.cols) && narrow.rows.join() === narrow.want.join() && narrow.learnedAny && narrow.overflow <= 0, JSON.stringify({ cols: narrow.cols, rows: narrow.rows, overflow: narrow.overflow }));
     ok('[首頁／測驗] 無頁面錯誤', !p.errs.length, p.errs.slice(0, 2).join(' | '));
     await p.context().close();
   }
