@@ -235,6 +235,31 @@ try {
   const b2 = await pB.evaluate(async asOf => { const L = await import('/highschoolvocab6000/js/analytics/live53.js'); return L.diagnoseNow({ asOf }).diag.eligibility.considered; }, asOf3);
   ok('[多分頁] 另一分頁匯入備份後，本分頁重新分析取得新資料', imp === 0 && b2 === b1 + 1, `${b1} → ${b2}`);
 
+  /* B-AUD-01 (稽核修正)：與測驗快照 Question ID 不符的結果列 (以舊版備份合併匯入) 不作診斷證據，歷史保留、對帳通過 */
+  const aud = await p.evaluate(async () => {
+    const Bk = await import('/highschoolvocab6000/js/backup.js');
+    const L = await import('/highschoolvocab6000/js/analytics/live53.js');
+    const D = (await import('/highschoolvocab6000/js/data.js')).getData();
+    const sid = D.entries[1500].senses[0].senseId, now = Date.now();
+    const t0 = now - 1;
+    const before = { diag: L.diagnoseNow({ asOf: t0 }), hist: L.analyze({ asOf: t0, days: 'all' }).stats.history.n };
+    const n0 = before.diag.diag.senses.find(d => d.senseId === sid).obs.n, q0 = before.diag.quality;
+    const full = await Bk.buildBackup();
+    const o = JSON.parse(JSON.stringify(full)); o.formatVersion = 5; ['mine', 'prefs', 'flashcardSession', 'integrity', 'app'].forEach(f => delete o[f]);
+    const snap = { type: 'cloze-choice', senseId: sid, questionId: `Q-${sid}-CC01`, options: [], correctIndex: 0 };
+    [1, 2, 3].forEach(i => {
+      o.quiz.attempts.push({ attemptId: 'AUDX' + i, v: 1, status: 'submitted', createdAt: now - 70000, submittedAt: now - 60000 + i, config: { mode: 'custom', types: [] }, questions: [snap], answers: [{ value: 1 }] });
+      o.quiz.results.push({ resultId: `AUDX${i}-0`, attemptId: 'AUDX' + i, qIndex: 0, senseId: sid, type: 'cloze-choice', questionId: `Q-${sid}-CC0${i + 1}`, outcome: 'wrong', correct: false, at: now - 60000 + i });
+    });
+    const ap = await Bk.applyBackup(await Bk.parseBackup(o), 'merge', { noSafety: true, allowNoSafety: true });
+    const asOf = Date.now();
+    const after = L.diagnoseNow({ asOf });
+    const d = after.diag.senses.find(x => x.senseId === sid);
+    return { errors: ap.errors.length, n0, n1: d.obs.n, questions: d.obs.questions, state: d.obs.state, mq: after.quality.mismatchQuestion - (q0.mismatchQuestion || 0),
+      reason: after.diag.eligibility.reasons['snapshot-mismatch'], hist: [before.hist, L.analyze({ asOf, days: 'all' }).stats.history.n], reconcile: L.reconcileNow(asOf).pass };
+  });
+  ok('[B-AUD-01] 3 筆與快照 Question ID 不符的結果列：不算 3 題有效證據 (證據不足)、歷史保留、對帳通過', aud.errors === 0 && aud.n1 === aud.n0 && aud.questions === 0 && aud.state === 'insufficient' && aud.mq === 3 && aud.reason >= 3 && aud.hist[1] === aud.hist[0] + 3 && aud.reconcile, JSON.stringify(aud));
+
   /* 入口預覽 (瀏覽器) */
   const ent = await p.evaluate(async () => {
     const EN = await import('/highschoolvocab6000/js/analytics/entry53.js');

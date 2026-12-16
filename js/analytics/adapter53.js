@@ -14,11 +14,15 @@
         聽力兩題型是否可作為字義診斷證據由 options.listeningDiagnostic 決定 (預設 false，Howard D-1 正式決策)。
      5. 沒有等價題面資料：equivalenceKey 一律 null，以固定 questionId 判斷同一題 (G-05)。
      6. 歷史級別由穩定官方 ID 解析 (G-07)；不在目前字庫的字義在統計中合併為一類，品質計數另分停用字義／未知映射 (D-6)。
+        停用／未知是依「詞條是否仍在官方字庫」的保守推定 (執行期沒有正式停用字義清單，G-08)。
+     7. 結果列與測驗快照的身分核對 (5.3B 稽核修正 B-AUD-01)：Question ID、題型、字義、配對組別 (組別字義及組別 Question ID)
+        都要與該題快照一致，且不是作廢題、同一題目位置 (配對為同一組) 只有一筆結果，才算 attemptKnown／可作診斷證據。
+        無法核驗的紀錄 (含缺欄的舊紀錄) 依既有歷史保存政策留在歷史統計，只是不作診斷證據；原因記在 snapshotStatus 並計數。
    ========================================================================== */
 import { SENSE_RE, levelOf, entryOf } from '../ids.js';
 import { QUIZ_TYPES } from '../quiz/types.js';
 
-export const ADAPTER_VERSION = '5.3A-2';
+export const ADAPTER_VERSION = '5.3B-3';
 export const TYPES = Object.freeze(QUIZ_TYPES.map(t => t.key));
 const TYPE_SET = new Set(TYPES);
 export const LISTENING_TYPES = Object.freeze(['listening', 'listen-spell']);
@@ -110,13 +114,34 @@ function snapshotFor(a, r) {
   if (!a || !Array.isArray(a.questions) || !Number.isInteger(r.qIndex)) return null;
   return a.questions[r.qIndex] || null;
 }
-function snapshotMatches(q, r) {
-  if (!q) return false;
-  if (q.type === 'matching' || q.questionType === 'matching') {
-    const p = Array.isArray(q.pairs) && Number.isInteger(r.pair) ? q.pairs[r.pair] : null;
-    return !!p && p.senseId === r.senseId;
+const isMatchingSnap = q => !!q && (q.type === 'matching' || q.questionType === 'matching');
+/* 結果列對快照的核對結果 (每列一個狀態；依表列順序判斷)。只有 ok 可作 attemptKnown／診斷證據 */
+export const SNAPSHOT_STATUS = Object.freeze({
+  ok: '與測驗快照一致',
+  'no-attempt': '沒有已交卷的測驗紀錄',
+  'no-snapshot': '沒有對應的題目快照 (缺題號或題號超出範圍)',
+  voided: '作廢題 (Question ID 在 attempt.voided)',
+  'slot-conflict': '同一測驗、同一題目位置 (配對為同一組) 有多筆結果',
+  'no-question-id': '結果沒有 Question ID (無法核驗)',
+  'mismatch-type': '題型與快照不符 (或快照沒有題型)',
+  'mismatch-pair': '配對組別不符 (沒有組別、組別不存在或組別字義不符)',
+  'mismatch-sense': '字義與快照不符',
+  'mismatch-question': 'Question ID 與快照不符 (或快照沒有 Question ID)',
+});
+/* 快照中這一列的身分：一般題＝題目本身；配對題＝該組 (結果列 Question ID 與 scoring.resultsOf 相同：組 questionId，沒有時為 matching:<senseId>) */
+function snapshotCheck(q, r, rawType) {
+  if (!str(r.questionId)) return 'no-question-id';
+  const snapType = q.type || q.questionType || null;
+  if (!str(snapType) || snapType !== rawType) return 'mismatch-type';     // 原始題型字串比對 (未知題型仍可核對身分，但不作證據)
+  if (isMatchingSnap(q)) {
+    const p = Array.isArray(q.pairs) && Number.isInteger(r.pair) && r.pair >= 0 ? q.pairs[r.pair] : null;
+    if (!p || p.senseId !== r.senseId) return 'mismatch-pair';
+    /* 正式配對題每組的 questionId＝該配對題的 Question ID；組沒有 questionId 的舊快照，結果列為配對題 ID 或 matching:<senseId> */
+    const ok = str(p.questionId) ? p.questionId === r.questionId : (str(q.questionId) && q.questionId === r.questionId) || r.questionId === `matching:${p.senseId}`;
+    return ok ? 'ok' : 'mismatch-question';
   }
-  return q.senseId === r.senseId;
+  if (q.senseId !== r.senseId) return 'mismatch-sense';
+  return str(q.questionId) && q.questionId === r.questionId ? 'ok' : 'mismatch-question';
 }
 /* 正式計分的每列得分 (只用於與 attempt.score 對帳，不改寫成績)：一般題 1／0；配對題每組 1÷組數 (固定 4 組＝0.25) */
 function unitPoints(r, snap) {
@@ -143,7 +168,7 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
   const listenDiag = options.listeningDiagnostic === true;
   const q = {
     raw: 0, invalid: 0, future: 0, duplicate: 0, conflict: 0, conflictIds: 0, abandoned: 0, legacyOutcome: 0,
-    noAttempt: 0, noSnapshot: 0, snapshotMismatch: 0, unknownType: 0, noQuestionId: 0, notInCatalog: 0, retiredSense: 0, unknownMapping: 0, sourceConflict: 0,
+    noAttempt: 0, noSnapshot: 0, snapshotMismatch: 0, mismatchQuestion: 0, mismatchType: 0, mismatchSense: 0, mismatchPair: 0, slotConflict: 0, voidedResult: 0, unknownType: 0, noQuestionId: 0, notInCatalog: 0, retiredSense: 0, unknownMapping: 0, sourceConflict: 0,
     listeningRows: 0, kept: 0,
   };
   const A = new Map();
@@ -175,6 +200,17 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
     byId.set(r.resultId, r);
   });
   q.conflictIds = bad.size;
+  /* 同一測驗、同一題目位置 (配對為同一組) 的結果列數：超過 1 筆＝衝突 (不猜哪一筆正確，全部不作診斷證據) */
+  const slotNo = r => r.qIndex * 1024 + (Number.isInteger(r.pair) && r.pair >= 0 && r.pair < 1023 ? r.pair + 1 : 0);
+  const slots = new Map();       // attemptId → Map(題目位置 → 結果列數)
+  byId.forEach((r, rid) => {
+    if (bad.has(rid) || !Number.isInteger(r.qIndex) || r.qIndex < 0) return;
+    let m = slots.get(r.attemptId); if (!m) { m = new Map(); slots.set(r.attemptId, m); }
+    const k = slotNo(r); m.set(k, (m.get(k) || 0) + 1);
+  });
+  const slotCount = r => (Number.isInteger(r.qIndex) && r.qIndex >= 0 && slots.has(r.attemptId) ? slots.get(r.attemptId).get(slotNo(r)) || 0 : 0);
+  const voidedIds = new Map();
+  A.forEach(a => { if (Array.isArray(a.voided)) voidedIds.set(a.attemptId, new Set(a.voided.map(v => v && v.questionId).filter(str))); });
 
   /* 2. 正規化 */
   const rows = [];
@@ -197,8 +233,20 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
     const snap = a ? snapshotFor(a, base) : null;
     if (!a) q.noAttempt++;
     else if (!snap) q.noSnapshot++;
-    const snapOk = !!snap && snapshotMatches(snap, base);
-    if (snap && !snapOk) q.snapshotMismatch++;
+    /* B-AUD-01：身分核對 (作廢 → 位置衝突 → Question ID／題型／字義／配對組別) */
+    let snapStatus;
+    if (!a || a.status !== 'submitted') snapStatus = 'no-attempt';
+    else if (!snap) snapStatus = 'no-snapshot';
+    else if (qid && voidedIds.has(r.attemptId) && voidedIds.get(r.attemptId).has(qid)) snapStatus = 'voided';
+    else if (slotCount(r) > 1) snapStatus = 'slot-conflict';
+    else snapStatus = snapshotCheck(snap, base, typeof r.type === 'string' ? r.type : null);
+    const snapOk = snapStatus === 'ok';
+    if (snapStatus === 'voided') q.voidedResult++;
+    else if (snapStatus === 'slot-conflict') q.slotConflict++;
+    else if (snapStatus.startsWith('mismatch-')) {
+      q.snapshotMismatch++;
+      q[{ 'mismatch-question': 'mismatchQuestion', 'mismatch-type': 'mismatchType', 'mismatch-sense': 'mismatchSense', 'mismatch-pair': 'mismatchPair' }[snapStatus]]++;
+    }
     const official = inCatalog(r.senseId);
     /* D-6：不在目前字庫再分兩種原因 (介面可合併呈現)：官方詞條仍在、但這個字義已不在目前字庫＝停用字義；詞條也不在＝未知映射 */
     const mapping = official ? 'active' : entryIds.has(entryOf(r.senseId)) ? 'retired' : 'unknown';
@@ -207,7 +255,7 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
     if (src.conflict) q.sourceConflict++;
     const listening = LISTEN_SET.has(type);
     if (listening) q.listeningRows++;
-    const attemptKnown = !!a && a.status === 'submitted' && snapOk;
+    const attemptKnown = snapOk;
     const row = {
       resultId: rid,
       senseId: r.senseId,
@@ -225,7 +273,7 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
       officialMapping: official,
       mappingStatus: mapping,
       diagnosticEligible: attemptKnown && official && !!qid && type !== 'unknown' && (!listening || listenDiag),
-      voided: false,
+      voided: snapStatus === 'voided',      // 作廢題：只排除診斷證據；歷史統計依既有規則保留 (既有分析也計入這些結果列)
       abandoned: false,
       audioFailed: false,
       equivalenceKey: null,
@@ -234,10 +282,11 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
       sourceDetail: src.detail,
       sourceBy: src.by,
       attemptKnown,
+      snapshotStatus: snapStatus,
       audioEvidence: listening ? 'none' : null,
       quizMode: typeof r.quizMode === 'string' ? r.quizMode : null,
       style: r.mode === 'exam' ? 'exam' : 'practice',
-      points: unitPoints({ outcome, type }, snapOk ? snap : null),
+      points: unitPoints({ outcome, type }, isMatchingSnap(snap) ? snap : null),   // 只用於與正式成績對帳，不受身分核對影響
     };
     rows.push(row);
     perAttempt.set(r.attemptId, (perAttempt.get(r.attemptId) || 0) + 1);

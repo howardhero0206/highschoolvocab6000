@@ -16,7 +16,7 @@
 import { DAY } from '../srs/time.js';
 import { TYPES, LISTENING_TYPES, OUTCOMES } from './adapter53.js';
 
-export const DIAG_VERSION = '5.3B-1';
+export const DIAG_VERSION = '5.3B-2';
 /* D-7：Design v2.0 既定時間窗、最低證據量、信心分級及 Q/R/S 權重 */
 export const DIAG = Object.freeze({
   days: 30,
@@ -74,7 +74,8 @@ export function normalizeContract(rows, asOf) {
    kind='type'：題型能力分析，聽力題可作「聽力能力」證據 (仍需測驗快照與題目 ID) */
 export const EVIDENCE_REASON_LABEL = Object.freeze({
   window: '超出最近 30 天', unanswered: '未作答 (只計入統計單位)', 'not-in-catalog': '字義不在目前字庫', 'no-attempt': '沒有可核對的測驗快照 (舊紀錄或快照不符)',
-  'no-question-id': '沒有題目 ID', 'unknown-type': '題型未知', listening: '聽力題不作字義診斷證據 (另列聽力能力)', 'not-eligible': '其他不可作證據的紀錄',
+  'no-question-id': '沒有題目 ID', 'unknown-type': '題型未知', 'snapshot-mismatch': '與測驗快照不符 (Question ID、題型、字義或配對組別)',
+  'slot-conflict': '同一題目位置有多筆結果', voided: '作廢題', listening: '聽力題不作字義診斷證據 (另列聽力能力)', 'not-eligible': '其他不可作證據的紀錄',
 });
 export function evidenceReason(r, from, to, kind = 'sense') {
   if (!(r.at >= from && r.at <= to)) return 'window';
@@ -82,6 +83,14 @@ export function evidenceReason(r, from, to, kind = 'sense') {
   if (!r.officialMapping || !str(r.senseId)) return 'not-in-catalog';
   if (r.type === 'unknown' || !TYPE_SET.has(r.type)) return 'unknown-type';
   if (!str(r.questionId)) return 'no-question-id';
+  /* B-AUD-01：adapter 的快照身分核對結果 (契約層資料沒有 snapshotStatus 時照原規則) */
+  const ss = r.snapshotStatus;
+  if (r.voided === true) return 'voided';
+  if (ss !== undefined && ss !== 'ok') {
+    if (ss === 'voided') return 'voided';
+    if (ss === 'slot-conflict') return 'slot-conflict';
+    if (typeof ss === 'string' && ss.startsWith('mismatch-')) return 'snapshot-mismatch';
+  }
   if (!str(r.attemptId) || r.attemptKnown === false) return 'no-attempt';
   if (r.diagnosticEligible === true) return null;
   if (LISTEN.has(r.type)) return kind === 'type' && r.attemptKnown === true ? null : 'listening';
