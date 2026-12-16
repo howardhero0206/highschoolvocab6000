@@ -71,9 +71,10 @@ const seenAt = (m, k) => (m.has(k) ? m.get(k) : -Infinity);
 
 /* A-04 合法候選池輪替 (輸入必須是已核對的合法候選)：未曝露 → 最久以前曝露 → 同時才優先 Authored → 種子雜湊 → 題號 */
 export function rotatePool(pool, latest, seed) {
-  return pool.slice().sort((a, b) => (seenAt(latest, a.id) - seenAt(latest, b.id) || 0)
-    || Number(b.origin === 'authored') - Number(a.origin === 'authored')
-    || hash(seed + '|' + a.id) - hash(seed + '|' + b.id) || cmp(a.id, b.id)).map(q => q.id);
+  if (pool.length < 2) return pool.map(q => q.id);
+  // 排序鍵先算好 (每個候選只算一次雜湊；比較規則與參考模型相同)
+  const k = pool.map(q => ({ id: q.id, seen: seenAt(latest, q.id), au: Number(q.origin === 'authored'), h: hash(seed + '|' + q.id) }));
+  return k.sort((a, b) => (a.seen - b.seen || 0) || b.au - a.au || a.h - b.h || cmp(a.id, b.id)).map(x => x.id);
 }
 /* 字義分群：證據足夠且弱 → 加強；證據不足 (含只有一次答錯) → 探索；證據足夠且不弱 → 維持 (到期不等於弱點) */
 export function bucket(d) {
@@ -88,12 +89,12 @@ function orderBucket(list, seed, latestSense) {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(d);
   }
-  for (const a of groups.values()) {
-    a.sort((x, y) => Number((y.obs && y.obs.latest) === 'wrong') - Number((x.obs && x.obs.latest) === 'wrong')
-      || Number(y.due === true) - Number(x.due === true)
-      || (seenAt(latestSense, x.senseId) - seenAt(latestSense, y.senseId) || 0)
-      || ((finite(y.index) ? y.index : -1) - (finite(x.index) ? x.index : -1))
-      || hash(seed + '|' + x.senseId) - hash(seed + '|' + y.senseId) || cmp(x.senseId, y.senseId));
+  // 排序鍵先算好 (每個字義只算一次；比較規則與參考模型相同)：最近答錯 → 到期 → 最久未見 → 指數高 (未知＝-1) → 種子雜湊 → 字義
+  for (const [g, a] of groups) {
+    const k = a.map(d => ({ d, w: Number((d.obs && d.obs.latest) === 'wrong'), due: Number(d.due === true), seen: seenAt(latestSense, d.senseId),
+      ix: finite(d.index) ? d.index : -1, h: hash(seed + '|' + d.senseId), id: d.senseId }));
+    k.sort((x, y) => y.w - x.w || y.due - x.due || (x.seen - y.seen || 0) || (y.ix - x.ix) || x.h - y.h || cmp(x.id, y.id));
+    groups.set(g, k.map(x => x.d));
   }
   const keys = [...groups.keys()].sort();
   const out = [];
@@ -173,9 +174,10 @@ export function plan(input) {
     chosen[k]++;
     out.senseOrder.push(d.senseId);
     out.reasons[d.senseId] = { bucket: k, latest: d.obs && d.obs.latest !== undefined ? d.obs.latest : null, due: d.due === true, signals: d.signals || [], index: finite(d.index) ? d.index : null };
-    const t = [...bySense.get(d.senseId)].filter(x => x !== 'matching' && x !== 'gsat-mock')
-      .sort((x, y) => typeScore(d.senseId, y, o) - typeScore(d.senseId, x, o) || hash(o.seed + '|' + d.senseId + '|' + x) - hash(o.seed + '|' + d.senseId + '|' + y) || cmp(x, y))[0];
-    if (t) out.preferType[d.senseId] = t;
+    // 題型偏好：分數高 → 種子雜湊 → 題型名稱 (排序鍵先算好；規則與參考模型相同)
+    const tk = [];
+    for (const x of bySense.get(d.senseId)) if (x !== 'matching' && x !== 'gsat-mock') tk.push({ x, sc: typeScore(d.senseId, x, o), h: hash(o.seed + '|' + d.senseId + '|' + x) });
+    if (tk.length) out.preferType[d.senseId] = tk.sort((p, q) => q.sc - p.sc || p.h - q.h || cmp(p.x, q.x))[0].x;
   }
   for (const [key, pool] of pools) out.candidateOrder[key] = rotatePool(pool, latest, o.seed);
   out.status = 'strategy-ready';
