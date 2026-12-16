@@ -16,8 +16,8 @@ await bank.loadBase();
 const cand = (tnorm, group, gloss, f = null) => ({ tnorm, group, gloss, f });
 
 /* ------------------------------ 版本 ------------------------------ */
-test('引擎 1.4.0 (中翻英、拼字規則 1.3.0；其他題型規則不改版)', () => {
-  assert.equal(D.ENGINE_VERSION, '1.4.0');
+test('引擎 1.4.0 → 1.5.0 (D2 Remediation 中翻英、拼字 1.3.0；Remediation A 再改版為 1.4.0，見 derived-rules-d2a.test.mjs)', () => {
+  assert.equal(D.ENGINE_VERSION, '1.5.0');
 });
 
 /* ------------------------------ SENSE-FORM-GATE ------------------------------ */
@@ -72,8 +72,9 @@ test('功能相容：對稱類別雙向限制；複數、時間單位、文法�
   assert.equal(D.functionCompatible('regular', c('then', 'adj', '當時的')), false);
   assert.equal(D.functionCompatible('regular', c('hundred', 'n', '一百')), false);
   assert.equal(D.functionCompatible('regular', c('calm', 'adj', '冷靜的')), true);
-  // 單向：複數詞形、倍數動詞可以當一般題誘答
-  assert.equal(D.functionCompatible('regular', c('earrings', 'n', '耳環(複數)', { formType: 'plural' })), true);
+  // 倍數動詞可以當一般題誘答；複數詞形原為單向 (可當一般題誘答)，Remediation A PR01 (Howard 2026-12-16 核准) 改為已確認的複數限定詞形不當一般名詞誘答
+  assert.equal(D.functionCompatible('regular', c('earrings', 'n', '耳環(複數)', { formType: 'plural' })), false);
+  assert.equal(D.functionCompatible('regular', c('ethics', 'n', '倫理學；倫理規範', { formType: 'plural' })), true);   // 混合語法數不封鎖
   assert.equal(D.functionCompatible('regular', c('double', 'v', '加倍')), true);
   // 正解是特殊類別：誘答必須同類
   assert.equal(D.functionCompatible('numeral', c('thousand', 'n', '一千')), true);

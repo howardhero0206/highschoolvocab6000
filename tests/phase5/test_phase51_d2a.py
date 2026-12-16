@@ -37,6 +37,12 @@ CONFIRMED_PLURAL = {        # 詞形為複數＋義項中文明確標示複數 (
     'CEEC108-L1-0176-S001', 'CEEC108-L1-0352-S002', 'CEEC108-L1-0766-S002', 'CEEC108-L2-0189-S002', 'CEEC108-L2-0287-S002', 'CEEC108-L2-0807-S002',
     'CEEC108-L2-0816-S002', 'CEEC108-L3-0057-S001', 'CEEC108-L3-0528-S003', 'CEEC108-L3-0972-S002', 'CEEC108-L4-0621-S003', 'CEEC108-L4-0917-S002',
     'CEEC108-L5-0244-S002', 'CEEC108-L6-0407-S002', 'CEEC108-L6-0826-S002'}
+PLURAL_CLASS = {       # 功能類別為複數詞形的名詞字義 (正解屬此類時沿用原有複數誘答閘門，PR01 不適用)；brace 經 PR13 改回單數詞形
+    'CEEC108-L1-0176-S001', 'CEEC108-L1-0352-S002', 'CEEC108-L1-0626-S002', 'CEEC108-L1-0766-S002', 'CEEC108-L2-0156-S002', 'CEEC108-L2-0177-S003',
+    'CEEC108-L2-0189-S002', 'CEEC108-L2-0287-S002', 'CEEC108-L2-0807-S002', 'CEEC108-L2-0816-S002', 'CEEC108-L2-0991-S002', 'CEEC108-L3-0057-S001',
+    'CEEC108-L3-0528-S003', 'CEEC108-L3-0758-S002', 'CEEC108-L3-0759-S005', 'CEEC108-L3-0972-S002', 'CEEC108-L4-0464-S002', 'CEEC108-L4-0621-S003',
+    'CEEC108-L4-0912-S002', 'CEEC108-L4-0917-S002', 'CEEC108-L5-0244-S002', 'CEEC108-L5-0348-S002', 'CEEC108-L5-0886-S002', 'CEEC108-L6-0407-S002',
+    'CEEC108-L6-0741-S002', 'CEEC108-L6-0826-S002'}
 MIXED_NUMBER = {'CEEC108-L5-0348-S002': 'ethics', 'CEEC108-L5-0886-S002': 'tactics', 'CEEC108-L4-0912-S002': 'statistics'}
 PR01_TARGETS = {    # 審查編號：(題目, 應移除的複數詞形誘答)
     'formal 355 governor': ('Q-CEEC108-L3-0363-S001-WCD01', 'bacteria'), 'formal 371 receiver': ('Q-CEEC108-L3-0703-S001-WCD01', 'bacteria'),
@@ -143,7 +149,7 @@ class PluralTests(unittest.TestCase):
         """PR01：一般名詞正解不用已確認的複數限定詞形 (詞形＋義項雙重確認) 當誘答；固定授權題不重新組題。"""
         bad = []
         for q in QS.values():
-            if q['questionType'] != 'word-choice' or q['questionId'] in PINS or q['senseId'] in CONFIRMED_PLURAL or q['senseId'] in MIXED_NUMBER:
+            if q['questionType'] != 'word-choice' or q['questionId'] in PINS or q['senseId'] in PLURAL_CLASS:
                 continue
             if not str(q.get('partOfSpeech') or '').startswith('n'):
                 continue

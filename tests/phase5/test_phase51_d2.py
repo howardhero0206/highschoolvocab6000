@@ -22,6 +22,8 @@ QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*
 RULES = L.load_json(ROOT / 'content' / 'quiz-rules.json')
 VERS = {r['ruleId']: r['version'] for r in RULES['rules']}
 PINNED_VERS = {r['ruleId']: r.get('pinnedVersions') or [] for r in RULES['rules']}
+# 目前 (未固定) 中翻英／拼字規則版本：5.1 D2 Remediation 1.3.0 → Remediation A 1.4.0 (1.4.0 含 1.3.0 全部規則；下列以「目前規則產生的題目」核對)
+D2_CUR = '1.4.0'
 AUTH = {x['questionId']: (a['ruleId'], a['version'], x['sha256']) for a in RULES['authorized'] for x in a['questions']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
 FIX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_final_regression.json')['issues']
@@ -76,9 +78,11 @@ class EngineConsistencyTests(unittest.TestCase):
         self.assertEqual(e['rc'], 0, e['out'][-2000:])
 
     def test_rule_versions(self):
-        """中翻英、拼字改版 1.3.0 (保留已授權固定題 1.2.0)；其他題型規則不改版。"""
-        self.assertEqual(VERS['R-word-choice'], '1.3.0')
-        self.assertEqual(VERS['R-spelling'], '1.3.0')
+        """中翻英、拼字改版 1.3.0 (保留已授權固定題 1.2.0)；其他題型規則不改版。
+        Remediation A (Howard 2026-12-16)：中翻英、拼字再改版 1.3.0→1.4.0 (PR13、PR01、PR14、PR17、D-22、D-23、SP-02、D-20)，
+        pinnedVersions 仍只有 1.2.0 (1.3.0 從未授權任何題目，不保留)；其他題型規則仍不改版。"""
+        self.assertEqual(VERS['R-word-choice'], D2_CUR)
+        self.assertEqual(VERS['R-spelling'], D2_CUR)
         self.assertEqual(PINNED_VERS['R-word-choice'], ['1.2.0'])
         self.assertEqual(PINNED_VERS['R-spelling'], ['1.2.0'])
         self.assertEqual(VERS['R-matching'], '1.1.0')
@@ -111,8 +115,9 @@ class AuthorizedUnchangedTests(unittest.TestCase):
             n[(rid, ver)] = n.get((rid, ver), 0) + 1
         self.assertEqual(n.get(('R-word-choice', '1.2.0')), 224)
         self.assertEqual(n.get(('R-spelling', '1.2.0')), 174)
-        self.assertNotIn(('R-word-choice', '1.3.0'), n)       # 本階段不授權任何 D2 題目
-        self.assertNotIn(('R-spelling', '1.3.0'), n)
+        for v in ('1.3.0', D2_CUR):                            # 本階段不授權任何 D2 題目 (Remediation A 1.4.0 亦同)
+            self.assertNotIn(('R-word-choice', v), n)
+            self.assertNotIn(('R-spelling', v), n)
 
     def test_pinned_audit_recorded(self):
         """固定題稽核：目前規則重新組題的結果逐題記錄 (只記錄，不改變固定題)。"""
@@ -325,7 +330,7 @@ class D2ExtendedFixtureTests(unittest.TestCase):
         review = {h['senseId'] for h in holds.values() if h.get('materialReview')}
         self.assertEqual(len(review), 3)
         for q in QS.values():
-            if q['questionType'] == 'word-choice' and q['ruleVersion'] == '1.3.0':
+            if q['questionType'] == 'word-choice' and q['ruleVersion'] == D2_CUR:
                 self.assertFalse({o['senseId'] for o in q['options'] if o['text'] != q['correctAnswer']} & review, q['questionId'])
 
     def test_wc_function(self):
@@ -430,7 +435,7 @@ class GeneralRuleTests(unittest.TestCase):
         usage = re.compile(r'常用複數|通常複數|通常用複數|多用複數|用複數')
         kept_usage = set()
         for q in QS.values():
-            if q['questionType'] not in ('word-choice', 'spelling') or q['ruleVersion'] != '1.3.0':
+            if q['questionType'] not in ('word-choice', 'spelling') or q['ruleVersion'] != D2_CUR:
                 continue
             g = gloss_of(q['senseId'])
             f = CIX['forms'].get(q.get('formId'))
@@ -447,7 +452,7 @@ class GeneralRuleTests(unittest.TestCase):
     def test_cue_never_leaks_answer(self):
         """構式提示只遮住目標字：題幹提示中不含答案字。"""
         for q in QS.values():
-            if q['questionType'] in ('word-choice', 'spelling') and q['ruleVersion'] == '1.3.0':
+            if q['questionType'] in ('word-choice', 'spelling') and q['ruleVersion'] == D2_CUR:
                 m = re.search(r'\((?:搭配|固定片語|句型)：([^)]*)\)', q['questionText'])
                 if m:
                     self.assertNotIn(q['correctAnswer'].lower(), m.group(1).lower().split(), q['questionId'])
@@ -456,7 +461,7 @@ class GeneralRuleTests(unittest.TestCase):
         """一般正解的中翻英 1.3.0 不用數詞、序數、倍數當誘答 (以不需理解字義就能排除)。"""
         bad = []
         for q in QS.values():
-            if q['questionType'] == 'word-choice' and q['ruleVersion'] == '1.3.0' and q['correctAnswer'] not in self.SPECIAL:
+            if q['questionType'] == 'word-choice' and q['ruleVersion'] == D2_CUR and q['correctAnswer'] not in self.SPECIAL:
                 hit = [w for w in opt_words(q) if w in self.SPECIAL and re.search(r'%s\((?:n|adj|adv)\.[^)]*[一二三百千萬兆倍半第]' % w, q['explanation'])
                        and not (w in TIME_UNITS and re.search('刻鐘|世紀|年|月|週|天|小時|分鐘|秒', gloss_of(q['senseId'])))]   # 時間單位正解 (century) 的時間單位誘答 (quarter「一刻鐘」)
                 if hit:

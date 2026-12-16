@@ -74,25 +74,31 @@ def ls_ref(ref, path):
 
 
 # 只能新增的檔案：審查暫緩只會減少候選題 (Phase 5.1b 依 D1 審查新增 casual 例句相關暫緩)
-APPEND_ONLY_FILES = {'content/derived-holds.json'}
+# Phase 5.1 D2 Remediation A：Howard 逐題核定的答案變體 (SP-02 co-ordinate) 也只能附加 (既有變體逐筆相同；新增須 Howard 核定)
+APPEND_ONLY_FILES = {'content/derived-holds.json': 'holds', 'content/derived-answer-variants.json': 'variants'}
 # 只能依 Howard 逐題授權紀錄新增題目的檔案 (既有 pinned 題目逐筆不變)
 AUTH_ADDITIVE_FILES = {'content/derived-pinned.json'}
 
 
 def append_only(ref, f):
-    """既有 holds／released 逐筆相同且順序不變、其他欄位相同；回傳 (是否符合, 新增的 questionId)。"""
+    """既有 holds／released (或 variants) 逐筆相同且順序不變、其他欄位相同；回傳 (是否符合, 新增的 questionId)。"""
+    key = APPEND_ONLY_FILES.get(f, 'holds')
     if f not in ls_ref(ref, f):
         return False, []
     old = json.loads(git('show', f'{ref}:{f}'))
     new = json.loads((ROOT / f).read_text(encoding='utf-8'))
-    if {k: v for k, v in old.items() if k != 'holds'} != {k: v for k, v in new.items() if k != 'holds'}:
+    if {k: v for k, v in old.items() if k != key} != {k: v for k, v in new.items() if k != key}:
         return False, []
-    oh, nh = old.get('holds') or [], new.get('holds') or []
+    oh, nh = old.get(key) or [], new.get(key) or []
     if nh[:len(oh)] != oh:
         return False, []
     added = nh[len(oh):]
-    ok = all(h.get('questionId') and h.get('reasonZh') and h.get('source') and h.get('heldAt') for h in added)
-    ok = ok and len({h['questionId'] for h in nh}) == len(nh)
+    if key == 'variants':
+        ok = all(h.get('questionId') and h.get('text') and h.get('reasonZh') and h.get('decidedBy') == HOWARD_NAME and h.get('decidedAt') for h in added)
+        ok = ok and len({(h['questionId'], h['text']) for h in nh}) == len(nh)
+    else:
+        ok = all(h.get('questionId') and h.get('reasonZh') and h.get('source') and h.get('heldAt') for h in added)
+        ok = ok and len({h['questionId'] for h in nh}) == len(nh)
     return ok, [h.get('questionId') for h in added]
 
 
@@ -262,7 +268,7 @@ def main():
             appended[f] = sorted(add)
     chk('holds-exceptions-decisions-identical', not any(diffs.values()), files=files, appended={k: (v if len(v) <= 60 else {'count': len(v), 'first': v[:20]}) for k, v in appended.items()},
         noteZh='Phase 4 暫不出題、例外、決定紀錄與 v0.15.6 相同；content/derived-holds.json 只能「少出題」：既有暫緩及解除紀錄逐筆相同，'
-               'Phase 5 只能在最後新增暫緩 (須附 reasonZh、source、heldAt)，不得刪除或改寫；content/derived-pinned.json 既有題目逐筆不變，'
+               'Phase 5 只能在最後新增暫緩 (須附 reasonZh、source、heldAt)，不得刪除或改寫；content/derived-answer-variants.json 同樣只能在最後新增 Howard 逐題核定的變體 (Remediation A SP-02)；content/derived-pinned.json 既有題目逐筆不變，'
                '只能新增 Howard 逐題授權紀錄所列題目 (內容雜湊須一致)。')
     learn = {}
     for p in LEARNING_CODE:

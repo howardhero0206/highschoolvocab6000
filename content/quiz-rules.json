@@ -29,7 +29,7 @@
     {
       "ruleId": "R-word-choice",
       "questionType": "word-choice",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "pinnedVersions": [
         "1.2.0"
       ],
@@ -48,13 +48,20 @@
         "1.3.0 (SENSE-FORM-GATE)：中文字義混合單數及複數詞形 (食品雜貨店；食品雜貨(複數)、回歸線；熱帶地區(常用複數)) 時不出題，待教材審定拆分字義或限定詞形；不改教材修訂號",
         "1.3.0 (WC-DIST／WC-SEMANTIC-OVERLAP)：誘答排除已知字義表中與題幹重疊者 (含 D2 審查新增的 recycle、tight、dusk 等共同競爭字)；三個誘答彼此也不可在已知字義表 (matchMode close) 中重疊 (dense／tight 不同時出現)",
         "1.3.0：解析的片語說明改稱「題幹提示的固定片語／句型／搭配是…」(題幹不是完整句子)",
-        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查"
+        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查",
+        "1.4.0 (PR13) (Phase 5.1 D2 Remediation A，Howard 2026-12-16 07:50 台北核准；引擎 1.5.0)：單複數判斷只把括號內不含英文字母的「(複數)」視為複數標示；「(複數braces)」是複數詞形說明，brace 維持單數 (不再當複數正解的同類誘答)；bacteria、criteria、sneakers 等真正複數詞形不變",
+        "1.4.0 (PR01)：一般名詞正解不用「已確認的複數限定詞形」當誘答 (功能類別為複數詞形且義項中文明確標示複數；依詞形＋義項判斷，不看字尾 s)；複數正解原有的同類誘答閘門不變；ethics、tactics、statistics 等混合語法數及未標示複數的複數詞形在缺少分類政策前不封鎖；選取時略過，候選池及亂數序列不變",
+        "1.4.0 (PR14)：中文標示「(介系詞後)」「(用於介系詞後)」的構式限定義項 (there n.「那個地方(介系詞後)」) 不當一般誘答；同詞條其他義項不受影響",
+        "1.4.0 (PR17)：構式提示只遮住目標字，保留目標字前後的原始標點 (in the ___, sb does sth)；教材搭配不改",
+        "1.4.0 (D-23)：已知字義表補充 within adv.「在裡面」(exclusion selection)：within 與 inside 不同時當誘答 (不改正式教材)",
+        "1.4.0 (MULT-03)：倍數動詞正解維持現行混合策略：合格同類誘答 3 個以上選 3 個；2 個＋1 個合格一般動詞；1 個＋2 個；0 個選 3 個合格一般動詞；全部合法誘答不足 3 個暫緩命題。一般動詞後備仍須通過官方級距、詞性、及物性、答案唯一性、字義互斥及詞形閘門 (不放寬)",
+        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查 (語言內容不變、只改規則版本的題目另附內容等價證明，舊判定只當歷史證據)；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；沒有 1.3.0 的授權題"
       ]
     },
     {
       "ruleId": "R-spelling",
       "questionType": "spelling",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "pinnedVersions": [
         "1.2.0"
       ],
@@ -71,7 +78,12 @@
         "1.3.0 (CUE-CONSTRUCTION／SP-CUE-PRECISION)：構式依存或中文提示過寬的字義題幹附已核准搭配提示 (a ___ chance、turn ___、a car ___ 等；只遮住要填的字)；來源為既有 PHRASE 規則、content/derived-cue-register.json 及中文字義的用法標示；沒有可用搭配不出題",
         "1.3.0 (SENSE-FORM-GATE)：中文字義混合單數及複數詞形時不出題 (不把 7 字母 tropics、9 字母 groceries 加入答案)，待教材審定；答案本身是複數詞形或單複數同形 (offspring) 不受影響",
         "1.3.0 (SP-VARIANT-EXPLANATION／H-3)：解析同步列出拼法變體的接受或不接受理由 (與 answerVariants 一致；字母數只計英文字母，連字號不計)；片語說明改稱「題幹提示的…」",
-        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查；聽音拼字 R-listen-spell 1.2.0 不改版 (聽到實際發音可區分新增競爭字，競爭字標 notFor listen-spell)"
+        "1.3.0：規則改版前已由 Howard 逐題授權並固定 (content/derived-pinned.json) 的 1.2.0 題目維持授權時的內容及雜湊 (pinnedVersions)，不重新組題；新候選題一律以 1.3.0 產生並重新審查；聽音拼字 R-listen-spell 1.2.0 不改版 (聽到實際發音可區分新增競爭字，競爭字標 notFor listen-spell)",
+        "1.4.0 (PR17) (Phase 5.1 D2 Remediation A，Howard 2026-12-16 07:50 台北核准；引擎 1.5.0)：構式提示只遮住目標字，保留目標字前後的原始標點 (in the ___, sb does sth)；聽音拼字 R-listen-spell 1.2.0 不改版，沿用原提示 (差異另列 D5 後續清單)",
+        "1.4.0 (D-22)：構式提示登錄 taste vi.「嚐起來」(taste good → ___ good)、work vt.「操作」(work a machine → ___ a machine)，只用教材既有核准搭配，revision 不變",
+        "1.4.0 (SP-02)：coordinate 拼字題 (S001 vt.) 依 Howard 逐題核定變體接受英式拼法 co-ordinate (10 個英文字母、11 個字元)；不全域忽略連字號，未核准的連字號位置及空格形式仍判錯；其他字的連字號變體須另案提案",
+        "1.4.0 (D-20)：五組拼字競爭字依核准義項登錄 (drop「滴下」、horrific「可怕的」、wacky「古怪的；異想天開的」、swell「增加；膨脹(數量或規模)」、rush「迅速移動」)，只用於排除，不加入 acceptedAnswers；聽音拼字不套用 (notFor)；對 D4 例句填空的作用暫緩到 D4 獨立審查 (deferredFor，相關 D4 題目在審查完成前不可授權)。五道 D2 拼字題暫緩命題 (Howard 核准 phase-hold，附原始 SHA-256 及恢復條件)",
+        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；PR13／PR01／PR14 只作用於中翻英誘答，拼字題不受影響"
       ]
     },
     {

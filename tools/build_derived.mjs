@@ -74,7 +74,7 @@ const COMPETITOR_NOT_FOR = new Set(['listen-spell']);
    必須引用 D4 後續稽核紀錄 (deferralRef；狀態 pending-D4-review 且列出該競爭字)，期間相關 D4 題目由 tools/authorize_rules.py 阻擋授權 (不是永久豁免) */
 const COMPETITOR_DEFERRABLE = new Set(['cloze-typing']);
 export const D4_FOLLOWUP_REF = 'content/review/phase5-1-d2/D4_COMPETITOR_FOLLOWUP.json';
-export const ENGINE_VERSION = '1.4.0';
+export const ENGINE_VERSION = '1.5.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
 const CODE = { 'meaning-choice': 'MC', 'word-choice': 'WC', spelling: 'SP', 'cloze-typing': 'CT', listening: 'LI', 'listen-spell': 'LS', 'pos-choice': 'PO', matching: 'MA' };
