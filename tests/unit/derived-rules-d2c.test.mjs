@@ -78,7 +78,9 @@ test('[FC-SEL] 選取專用登錄：few→「一些」、plenty／highly→「�
 test('[FC-MINI] miniature 拼字逐題暫緩：不產生、Howard phase-hold (附 93e5c71 原始 SHA 及恢復條件)；minuscule 不在任何 acceptedAnswers；其他題型照常', () => {
   assert.equal(QS[MINI], undefined);
   const H = J('content/derived-holds.json').holds;
-  assert.equal(H.length, 89);
+  // D2 Main Sync (Howard 2026-12-17 04:58 台北核准) 再附加 overturn 拼字 1 筆 (第 90 筆；見 derived-rules-d2d.test.mjs)
+  assert.equal(H.length, 90);
+  assert.equal(H[89].questionId, 'Q-CEEC108-L5-0599-S001-SPD01');
   const h = H[88];
   assert.equal(h.questionId, MINI);
   assert.equal(h.decision, 'phase-hold');

@@ -24,6 +24,8 @@ FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2b_expected.js
 # 其後只有 some、rather 中翻英改誘答及 miniature 拼字逐題暫緩 (見 test_phase51_d2c.py＋fixtures/d2c_expected.json)。
 # 下列測試對這 3 題改以 d2c fixture 明確斷言，其他題目維持原斷言 (不放寬)。
 FC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2c_expected.json')
+# D2 Main Sync (Howard 2026-12-17 04:58 台北核准)：再移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)
+FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 RULES = {r['ruleId']: r for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
 BASE = FX['baseCommit']
@@ -51,8 +53,9 @@ class RemediationBPopulation(unittest.TestCase):
         self.assertEqual(len(FX['removed']), 25)
         # Remediation B 54,372；Final Targeted Closure 再移除 miniature 拼字 1 題 (Howard 22:59 逐題暫緩) → 54,371
         self.assertEqual(FX['expectedCount'], 54372)
-        self.assertEqual(len(QS), FX['expectedCount'] - len(FC['removed']))
-        self.assertEqual(len(QS), 54371)
+        # D2 Main Sync 再移除 overturn 拼字 1 題 (Howard 04:58 逐題暫緩) → 54,370
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FC['removed']) - len(FD['removed']))
+        self.assertEqual(len(QS), 54370)
         for q in list(FX['changed']) + list(FX['removed']):
             self.assertRegex(q, r'-(WC|SP)D\d+$')
         self.assertEqual(sum(1 for v in FX['changed'].values() if v['type'] == 'WC'), 377)
@@ -90,8 +93,10 @@ class RemediationBPopulation(unittest.TestCase):
         """其他 53,989 題內容與 ad35f00 相同 (中翻英、拼字只改規則版本；其他題型逐題相同)；沒有新增題目"""
         # Final Targeted Closure：miniature 拼字 (Remediation B 為版本等價題) 本輪逐題暫緩移除；以 d2c fixture 記錄的 93e5c71 內容雜湊
         # 補回對照集合，其他 53,988 題仍逐題計入 ad35f00 彙總雜湊 (不放寬)
-        gone = FC['removedContentSha256']
-        self.assertEqual(set(gone), set(FC['removed']))
+        # D2 Main Sync：overturn 拼字 (同為 Remediation B 版本等價題) 逐題暫緩移除；同樣以 d2d fixture 記錄的內容雜湊補回，其他 53,987 題仍實際計算
+        gone = dict(FC['removedContentSha256'])
+        gone.update(FD['removedContentSha256'])
+        self.assertEqual(set(gone), set(FC['removed']) | set(FD['removed']))
         for q in gone:
             self.assertNotIn(q, QS)
             self.assertNotIn(q, FX['changed'])
@@ -99,7 +104,7 @@ class RemediationBPopulation(unittest.TestCase):
         rows.update(gone)
         same = sorted(rows)
         self.assertEqual(len(same), FX['unchanged']['count'])
-        self.assertEqual(len(same) - len(gone), 53988)
+        self.assertEqual(len(same) - len(gone), 53987)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in same).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
@@ -152,8 +157,10 @@ class RemediationBRegisters(unittest.TestCase):
         self.assertEqual(new['holds'][:64], old['holds'])
         self.assertEqual(len(old['holds']), 64)
         # Remediation B 88 筆；Final Targeted Closure 附加 miniature 第 89 筆 (Howard 22:59，另由 test_phase51_d2c 斷言)
-        self.assertEqual(len(new['holds']), 89)
+        # D2 Main Sync 再附加 overturn 第 90 筆 (Howard 2026-12-17 04:58，另由 test_phase51_d2d 斷言)
+        self.assertEqual(len(new['holds']), 90)
         self.assertEqual(new['holds'][88]['questionId'], 'Q-CEEC108-L5-0539-S001-SPD01')
+        self.assertEqual(new['holds'][89]['questionId'], 'Q-CEEC108-L5-0599-S001-SPD01')
         for h in new['holds'][64:88]:
             self.assertEqual((h['decision'], h['decidedBy'], h['decidedAt']), ('phase-hold', 'Howard Chang', APPROVED_AT))
             self.assertEqual(h['originalSha256'], FX['removedFullSha256'][h['questionId']], h['questionId'])   # ad35f00 題目完整雜湊

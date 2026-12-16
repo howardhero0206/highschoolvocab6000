@@ -311,9 +311,11 @@ test('[R3-HOLD-01／R3-PROT-03] holds 64→88：原 64 筆不變，附加 24 筆
   const H = J('content/derived-holds.json').holds;
   // Final Targeted Closure (Howard 2026-12-16 22:59 台北核准) 另附加 miniature 拼字 1 筆 (第 89 筆；見 derived-rules-d2c.test.mjs)：
   // Remediation B 的 24 筆仍是第 65～88 筆，內容不變
-  assert.equal(H.length, 89);
-  assert.equal(new Set(H.map(h => h.questionId)).size, 89);
+  // D2 Main Sync (Howard 2026-12-17 04:58 台北核准) 再附加 overturn 拼字 1 筆 (第 90 筆；見 derived-rules-d2d.test.mjs)
+  assert.equal(H.length, 90);
+  assert.equal(new Set(H.map(h => h.questionId)).size, 90);
   assert.equal(H[88].questionId, 'Q-CEEC108-L5-0539-S001-SPD01');
+  assert.equal(H[89].questionId, 'Q-CEEC108-L5-0599-S001-SPD01');
   const add = H.slice(64, 88);
   assert.deepEqual(add.map(h => h.questionId), HOLDS24);
   for (const h of add) {

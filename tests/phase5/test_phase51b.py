@@ -63,7 +63,7 @@ class RuleVersionTests(unittest.TestCase):
         self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
         for qid in MATCH4 + STAGE1 + STAGE2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54371)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372；Final Targeted Closure (Howard 22:59 miniature 拼字逐題暫緩)：54,372 → 54,371 (tests/phase5/test_phase51a.py)
+        self.assertEqual(len(QS), 54370)   # D2 Main Sync (Howard 2026-12-17 04:58 overturn 拼字逐題暫緩)：54,371 → 54,370；5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372；Final Targeted Closure (Howard 22:59 miniature 拼字逐題暫緩)：54,372 → 54,371 (tests/phase5/test_phase51a.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -364,7 +364,11 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         self.assertEqual(len(rb), 24)
         # 5.1 D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩 1 題，只附加在最後
         fc = ['Q-CEEC108-L5-0539-S001-SPD01']
-        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb) + len(fc))
+        # 5.1 D2 Main Sync：Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩 1 題，只附加在最後
+        ms = ['Q-CEEC108-L5-0599-S001-SPD01']
+        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb) + len(fc) + len(ms))
+        self.assertEqual(added[-len(ms):], ms)
+        added = added[:-len(ms)]
         self.assertEqual(added[-len(fc):], fc)
         added = added[:-len(fc)]
         self.assertEqual(added[-len(rb):], rb)

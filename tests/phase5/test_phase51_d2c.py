@@ -27,6 +27,9 @@ BASE = FX['baseCommit']
 APPROVED_AT = '2026-12-16T22:59:02+08:00'
 SOME, RATHER = 'Q-CEEC108-L1-0801-S001-WCD01', 'Q-CEEC108-L2-0704-S001-WCD01'
 MINI = 'Q-CEEC108-L5-0539-S001-SPD01'
+# D2 Main Sync (Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩)：本 fixture 是 Final Targeted Closure (28a2cff) 的狀態；
+# 其後只移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)，下列測試以 d2d fixture 明確補回，其他斷言不變
+FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 
 
 def base_json(path):
@@ -43,17 +46,26 @@ class FinalClosureScope(unittest.TestCase):
     def test_only_three_questions_differ(self):
         """對 93e5c71：只有 some、rather 兩題內容改變，miniature 拼字 1 題移除，沒有新增；其餘 54,369 題完整 SHA 相同"""
         self.assertEqual(FX['baseCount'], 54372)
-        self.assertEqual(len(QS), FX['expectedCount'])
-        self.assertEqual(len(QS), 54371)
+        # Final Targeted Closure 54,371；D2 Main Sync 再移除 overturn 拼字 1 題 (Howard 04:58 逐題暫緩) → 54,370
+        self.assertEqual(FX['expectedCount'], 54371)
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FD['removed']))
+        self.assertEqual(len(QS), 54370)
         for q, v in FX['changed'].items():
             self.assertIn(q, QS)
             self.assertNotEqual(L.question_hash(QS[q]), v['baseSha256'], q)
             self.assertEqual(L.question_hash(QS[q]), v['expectedSha256'], q)
         for q in FX['removed']:
             self.assertNotIn(q, QS)
-        keep = sorted(q for q in QS if q not in FX['changed'])
+        # overturn 拼字在 28a2cff 與 93e5c71 完整 SHA 相同 (屬 54,369 題)；以 d2d fixture 記錄的完整雜湊補回，其他 54,368 題仍實際計算
+        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FX['changed']}
+        for q, sha in FD['removed'].items():
+            self.assertNotIn(q, QS)
+            self.assertNotIn(q, rows)
+            rows[q] = sha
+        keep = sorted(rows)
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        agg = hashlib.sha256(''.join(f'{q}\t{L.question_hash(QS[q])}\n' for q in keep).encode()).hexdigest()
+        self.assertEqual(len(keep) - len(FD['removed']), 54368)
+        agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
     def test_rule_and_engine_versions_unchanged(self):
@@ -121,7 +133,9 @@ class Registers(unittest.TestCase):
         new = L.load_json(ROOT / 'content' / 'derived-holds.json')
         self.assertEqual(len(self.old_h['holds']), FX['baseRegisterCounts']['holds'])
         self.assertEqual(new['holds'][:88], self.old_h['holds'])
-        self.assertEqual(len(new['holds']), 89)
+        # Final Targeted Closure 89 筆；D2 Main Sync 附加 overturn 第 90 筆 (Howard 04:58，另由 test_phase51_d2d 斷言)
+        self.assertEqual(len(new['holds']), 90)
+        self.assertEqual(new['holds'][89]['questionId'], 'Q-CEEC108-L5-0599-S001-SPD01')
         h = new['holds'][88]
         self.assertEqual(h['questionId'], MINI)
         self.assertEqual((h['decision'], h['decidedBy'], h['decidedAt'], h['heldAt']), ('phase-hold', 'Howard Chang', APPROVED_AT, APPROVED_AT))

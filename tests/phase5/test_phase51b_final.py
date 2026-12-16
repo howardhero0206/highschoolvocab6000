@@ -192,7 +192,10 @@ class PhaseHoldTests(unittest.TestCase):
         # D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩，以 howard-phase-hold 略過
         fc = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T22:59:02+08:00']
         self.assertEqual(fc, ['Q-CEEC108-L5-0539-S001-SPD01'])
-        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb + fc))
+        # D2 Main Sync：Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩，以 howard-phase-hold 略過
+        ms = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-17T04:58:17+08:00']
+        self.assertEqual(ms, ['Q-CEEC108-L5-0599-S001-SPD01'])
+        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb + fc + ms))
         self.assertEqual(len([x for x in sk.get('howard-excluded', [])]), 3)
 
     def test_phase_hold_requires_howard(self):

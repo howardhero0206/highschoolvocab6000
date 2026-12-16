@@ -126,8 +126,9 @@ class EligibilityTests(unittest.TestCase):
         # (中翻英 −12、拼字 −13：Howard 核准逐題暫緩 24 題＋perfect 中翻英同類誘答不足自動停出；只移除、不新增；其他題型逐題不變)
         # Phase 5.1 D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准；規則不改版)：54,372 → 54,371
         # (拼字 −1：miniature 逐題暫緩；some、rather 中翻英只改誘答不增減；其他題型逐題不變)
-        self.assertEqual(len(QS), 54371)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8012, 'cloze-typing': 8355, 'listening': 3272,
+        # Phase 5.1 D2 Main Sync (Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩；規則不改版)：54,371 → 54,370 (拼字 −1；其他題型逐題不變)
+        self.assertEqual(len(QS), 54370)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8011, 'cloze-typing': 8355, 'listening': 3272,
                                      'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):
