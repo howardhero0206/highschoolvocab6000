@@ -154,7 +154,7 @@ class PluralTests(unittest.TestCase):
 
     def test_pr01_targets(self):
         for name, (qid, word) in PR01_TARGETS.items():
-            self.assertIn(qid, QS, name)
+            self.assertTrue(qid in QS, name)
             self.assertNotIn(word, opt_words(QS[qid]), name)
 
     def test_pr01_material_gap_unchanged(self):
@@ -174,8 +174,8 @@ class PluralTests(unittest.TestCase):
                         used[MIXED_NUMBER[sid]] += 1
         # 519debc：ethics 5 題、tactics 4 題當誘答 (statistics 0 題，純函式另測)；PR01 後仍可使用
         self.assertTrue(used['ethics'] and used['tactics'], used)
-        self.assertIn('Q-CEEC108-L5-0348-S002-WCD01', QS)
-        self.assertIn('Q-CEEC108-L5-0886-S002-WCD01', QS)
+        self.assertTrue('Q-CEEC108-L5-0348-S002-WCD01' in QS)
+        self.assertTrue('Q-CEEC108-L5-0886-S002-WCD01' in QS)
 
     def test_pr01_protected_normal_usage(self):
         """athletics、genetics、direction、term、ruin、fume、bound、coordinate、vocal：照常出題 (中翻英、拼字)，不被當成複數限定詞形。"""
@@ -192,8 +192,8 @@ class ConstructionTests(unittest.TestCase):
             if q['questionType'] == 'word-choice' and q['questionId'] not in PINS:
                 self.assertNotIn(THERE_N, opt_senses(q), q['questionId'])
         # there 的副詞義項及本身的題目不受影響 (不整詞封鎖)
-        self.assertIn('Q-CEEC108-L1-0875-S002-WCD01', QS)
-        self.assertIn('Q-CEEC108-L1-0875-S001-WCD01', QS)
+        self.assertTrue('Q-CEEC108-L1-0875-S002-WCD01' in QS)
+        self.assertTrue('Q-CEEC108-L1-0875-S001-WCD01' in QS)
         self.assertTrue(any(THERE_ADV in opt_senses(q) for q in QS.values() if q['questionType'] == 'word-choice'))
 
     def test_pr17_meanwhile_comma(self):
@@ -267,7 +267,7 @@ class CompetitorTests(unittest.TestCase):
         rec = {x['questionId']: x for x in L.load_json(SUSPENSION)['questions']}
         self.assertEqual(set(rec), set(D20))
         for qid, (word, comp, zh) in D20.items():
-            self.assertNotIn(qid, QS, word)
+            self.assertFalse(qid in QS, word)
             h = holds[qid]
             self.assertEqual((h['decision'], h['decidedBy'], h['decidedAt']), ('phase-hold', 'Howard Chang', APPROVED_AT), word)
             self.assertEqual(h['originalSha256'], BASE['d2Suspended'][qid], word)
@@ -285,7 +285,7 @@ class CompetitorTests(unittest.TestCase):
         items = {x['questionId']: x for x in doc['questions']}
         self.assertEqual(set(items), set(BASE['d4CompetitorFollowup']))
         for qid, sha in BASE['d4CompetitorFollowup'].items():
-            self.assertIn(qid, QS)
+            self.assertTrue(qid in QS)
             self.assertEqual(L.question_hash(QS[qid]), sha, qid)
             self.assertEqual(items[qid]['sha256'], sha, qid)
             self.assertEqual(items[qid]['status'], 'pending-D4-review', qid)

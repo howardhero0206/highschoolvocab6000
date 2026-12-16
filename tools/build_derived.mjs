@@ -70,6 +70,10 @@ const OUT = resolve(args.out || join(CONTENT, 'derived'));
 const APPROVERS = new Set(['Howard Chang']);
 // 教材外競爭字可指定不套用的題型 (derived-competitors.json notFor)：只允許聽音拼字 (有實際發音可區分拼法不同的競爭字)
 const COMPETITOR_NOT_FOR = new Set(['listen-spell']);
+/* Remediation A D-20 (Howard 2026-12-16 核准；D4 另案隔離)：競爭字對例句填空 (D4) 的作用可暫緩到 D4 獨立審查 (deferredFor)，
+   必須引用 D4 後續稽核紀錄 (deferralRef；狀態 pending-D4-review 且列出該競爭字)，期間相關 D4 題目由 tools/authorize_rules.py 阻擋授權 (不是永久豁免) */
+const COMPETITOR_DEFERRABLE = new Set(['cloze-typing']);
+export const D4_FOLLOWUP_REF = 'content/review/phase5-1-d2/D4_COMPETITOR_FOLLOWUP.json';
 export const ENGINE_VERSION = '1.4.0';
 
 export const DERIVED = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'listening', 'listen-spell', 'pos-choice', 'matching'];
@@ -205,8 +209,17 @@ export function loadApproved(contentDir) {
     matchMode: "close"：中翻英／英翻中／聽音辨義的誘答第二正解判斷只用「意思相近」(extClose：某個義項相同或只差 1 個非否定字)，
       不用實義字重疊 (實義字重疊會連帶排除大量無關題目的誘答候選、改變已審查題目的亂數序列)。拼字、例句填空本來就用 extClose。
   */
+  const followPath = join(contentDir, 'review', 'phase5-1-d2', 'D4_COMPETITOR_FOLLOWUP.json');
+  const follow = existsSync(followPath) ? loadJSON(followPath) : null;
   for (const c of competitors) {
     const nf = c.notFor || null;
+    const df = c.deferredFor || null;
+    if (df) {
+      if (!Array.isArray(df) || !df.length || df.some(t => !COMPETITOR_DEFERRABLE.has(t))) throw new Error(`derived-competitors.json ${c.word}：deferredFor 只能是 ${[...COMPETITOR_DEFERRABLE].join('、')}`);
+      if (c.deferralRef !== D4_FOLLOWUP_REF || !follow) throw new Error(`derived-competitors.json ${c.word}：deferredFor 必須引用 ${D4_FOLLOWUP_REF} (D4 獨立審查紀錄)`);
+      if (follow.status !== 'pending-D4-review') throw new Error(`derived-competitors.json ${c.word}：D4 獨立審查紀錄已不是 pending-D4-review，請移除 deferredFor 並重新產生 (競爭字恢復作用於 D4)`);
+      if (!(follow.competitors || []).some(x => x.word === c.word && x.meaningZh === c.meaningZh)) throw new Error(`derived-competitors.json ${c.word}：D4 獨立審查紀錄沒有列出此競爭字`);
+    } else if (c.deferralRef !== undefined) throw new Error(`derived-competitors.json ${c.word}：deferralRef 只能搭配 deferredFor`);
     if (nf && (!Array.isArray(nf) || !nf.length || nf.some(t => !COMPETITOR_NOT_FOR.has(t)))) throw new Error(`derived-competitors.json ${c.word}：notFor 只能是 ${[...COMPETITOR_NOT_FOR].join('、')}`);
     if (c.matchMode !== undefined && c.matchMode !== 'close') throw new Error(`derived-competitors.json ${c.word}：matchMode 只能是 close`);
     if (c.exclusion !== undefined && (c.exclusion !== 'selection' || c.matchMode !== 'close')) throw new Error(`derived-competitors.json ${c.word}：exclusion 只能是 selection，且須搭配 matchMode close`);
@@ -214,6 +227,7 @@ export function loadApproved(contentDir) {
     if (nf) opt.notFor = nf;
     if (c.matchMode) opt.matchMode = c.matchMode;
     if (c.exclusion) opt.exclusion = c.exclusion;
+    if (df) opt.deferredFor = df;
     addExt(c.word, c.meaningZh, groupOf(c.pos), 'review-competitor', opt);
   }
   // 官方詞表中詞性含動詞的字 (只用於詞性辨識的分詞邊界判斷)
@@ -967,7 +981,9 @@ function extCompetitor(ix, info, w, fit, keys = null, type = null) {
   const words = keys || ix.extBySpell.get(letterKey(w)) || [];
   for (const x of words) {
     if (variants.has(x) || !fit(x)) continue;
-    const m = (ix.ext.get(x) || []).find(m => !(m.notFor && m.notFor.includes(type)) && groupFits(ix, x, m, info.group) && extClose(m.zh, info.gloss));
+    // Remediation A D-20：deferredFor 的題型 (D4 例句填空) 暫緩套用，等 D4 獨立審查 (ix.ignoreDeferrals 供測試模擬不暫緩時的影響)
+    const m = (ix.ext.get(x) || []).find(m => !(m.notFor && m.notFor.includes(type)) && !(m.deferredFor && m.deferredFor.includes(type) && !ix.ignoreDeferrals)
+      && groupFits(ix, x, m, info.group) && extClose(m.zh, info.gloss));
     if (m) return `${x} (${m.src === 'review-competitor' ? '審查指出的教材外競爭字' : '教材同義字／反義字／易混淆字'}「${m.zh}」)`;
   }
   return null;

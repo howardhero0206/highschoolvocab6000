@@ -92,6 +92,8 @@ def main():
     # Phase 5.1a：資格閘門 (暫不出題字義、H-1 熟字僻義) 與審查紀錄
     cix = L.content_index(L.active_content_docs(content))
     blocker = L.derived_policy_blocker(content, doc, cix)
+    # Remediation A D-20：D4 獨立審查完成前不可授權的題目 (D4 正式授權前阻擋事項)
+    pending_review = L.authorization_blockers(content)
     policy = doc.get('authorizationPolicy') or {}
     granting = (a.levels and rules and not a.revoke) or bool(a.questions)
     record = None
@@ -114,6 +116,7 @@ def main():
             for r in rules:
                 snap, info, probs = P.verify_level_unit(ctx, record, n, r, versions[r])
                 problems += [f'L{n} {r}：{x}' for x in probs]
+                problems += [f'L{n} {r}：{x["questionId"]} 在 D4 獨立審查完成前不可授權 ({pending_review[x["questionId"]]})' for x in snap or [] if x['questionId'] in pending_review]
                 plans[(n, r)] = (snap, info)
         # Phase 5.1b：聽力題整級授權也逐題核對實機語音驗收紀錄
         for (n, r), (snap, info) in plans.items():
@@ -166,6 +169,9 @@ def main():
                         if blocker(q):       # G0-1／G0-7：暫不出題字義、H-1 熟字僻義不列入授權快照
                             blocked += 1
                             continue
+                        if q['questionId'] in pending_review:
+                            changes.append(f'L{n} {r}：略過 {q["questionId"]} (D4 獨立審查完成前不可授權)')
+                            continue
                         snap.append({'questionId': q['questionId'], 'sha256': L.question_hash(q)})
             if blocked:
                 changes.append(f'L{n} {r}：略過 {blocked} 題 (暫不出題字義或 H-1 熟字僻義，不可授權)')
@@ -193,6 +199,9 @@ def main():
         refused = [(qid, blocker(found[qid])) for qid in a.questions if blocker(found[qid])]
         if refused:
             sys.exit('拒絕：以下題目涉及正式暫不出題字義或 H-1 排除的熟字僻義，不可授權：' + '；'.join(f'{q} ({r})' for q, r in refused[:10]))
+        held4 = [qid for qid in a.questions if qid in pending_review]
+        if held4:
+            sys.exit('拒絕：以下題目在 D4 獨立審查完成前不可授權：' + '；'.join(f'{q} ({pending_review[q]})' for q in held4[:10]))
         # Phase 5.1b：聽力題必須有實機語音驗收紀錄 (mock 不算)
         tts = L.tts_gate_problems(content, cix, {qid: found[qid] for qid in a.questions})
         if tts:

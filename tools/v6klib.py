@@ -385,6 +385,20 @@ def option_senses(q):
     return [o.get('senseId') for o in q.get('options') or [] if o.get('senseId') and o.get('senseId') != q.get('senseId')]
 
 
+D4_FOLLOWUP = Path('review') / 'phase5-1-d2' / 'D4_COMPETITOR_FOLLOWUP.json'
+
+
+def authorization_blockers(content_dir):
+    """Remediation A D-20 (Howard 2026-12-16)：D4 獨立審查完成前不可授權的題目 {questionId: 原因}。
+    只用於 tools/authorize_rules.py 的授權閘門；不影響候選題產生、審查包母體或鎖定雜湊 (D4 母體不變)。"""
+    p = Path(content_dir) / D4_FOLLOWUP
+    if not p.exists():
+        return {}
+    d = load_json(p)
+    return {x['questionId']: f'D-20 競爭字 {x.get("competitor")} 對例句填空的作用暫緩，待 D4 獨立審查 ({D4_FOLLOWUP.as_posix()})'
+            for x in d.get('questions') or [] if x.get('blocksAuthorization') and x.get('status') == 'pending-D4-review'}
+
+
 def derived_policy_blocker(content_dir, rules, cix):
     """回傳函式 q → 阻擋原因 (None＝可出題)。依 quiz-rules.json eligibilityPolicy (缺少時從嚴＝排除)。"""
     pol = (rules or {}).get('eligibilityPolicy') or {}

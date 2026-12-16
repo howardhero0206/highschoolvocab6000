@@ -192,3 +192,25 @@ test('D-20 意思相近判斷：精確義項只在義項相同或幾乎相同時
   assert.equal(D.extClose('古怪的；異想天開的', '怪異的'), false);
   assert.equal(D.extClose('增加；膨脹(數量或規模)', '激增；湧動'), false);
 });
+test('D-20 D4 隔離：競爭字對例句填空暫緩作用 (D4 母體不變)；不暫緩時 drip／horrible／race 三題會被 CT-ALT 排除 (D4 獨立審查的影響範圍)', () => {
+  const follow = JSON.parse(readFileSync(join(ROOT, D.D4_FOLLOWUP_REF), 'utf8'));
+  assert.equal(follow.status, 'pending-D4-review');
+  const want = { 'CEEC108-L1-0693-S003': 'rush', 'CEEC108-L3-0262-S002': 'drop', 'CEEC108-L3-0412-S001': 'horrific', 'CEEC108-L5-0984-S001': null, 'CEEC108-L6-0891-S002': null };
+  try {
+    for (const [sid, comp] of Object.entries(want)) {
+      const info = by.get(sid);
+      ctx.ix.ignoreDeferrals = false;
+      const a = T.genClozeTyping(ctx.ix, info, ctx.rules);
+      assert.ok(a.q, sid);
+      assert.equal(JSON.stringify(a.q), JSON.stringify(QS[a.q.questionId]), sid);   // 與 content/derived (D4 原題) 相同
+      ctx.ix.ignoreDeferrals = true;
+      const b = T.genClozeTyping(ctx.ix, info, ctx.rules);
+      if (comp) { assert.equal(b.skip, 'other-plausible-answer', sid); assert.match(b.note, new RegExp(comp)); } else assert.ok(b.q, sid);
+    }
+  } finally { ctx.ix.ignoreDeferrals = false; }
+  // 聽音拼字 (notFor listen-spell) 不受影響
+  for (const sid of Object.keys(want)) {
+    const g = T.genSpelling(ctx.ix, by.get(sid), ctx.rules, true);
+    if (g.q) assert.equal(JSON.stringify(g.q), JSON.stringify(QS[g.q.questionId]), sid);
+  }
+});
