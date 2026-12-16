@@ -76,7 +76,11 @@ class FinalClosureScope(unittest.TestCase):
         old = base_json('content/quiz-rules.json')
         if old is None:
             self.skipTest('取不到 93e5c71 (淺層 clone)')
-        self.assertEqual(L.load_json(ROOT / 'content' / 'quiz-rules.json'), old)
+        cur = L.load_json(ROOT / 'content' / 'quiz-rules.json')
+        # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：authorized 只附加 12 筆 D2 整級授權項目；拿掉這 12 筆後與 93e5c71 完全相同
+        d2 = [a for a in cur['authorized'] if (a.get('levelGrant') or {}).get('batch') == 'D2']
+        self.assertEqual(len(d2), 12)
+        self.assertEqual(dict(cur, authorized=[a for a in cur['authorized'] if a not in d2]), old)
 
 
 class SomeRather(unittest.TestCase):

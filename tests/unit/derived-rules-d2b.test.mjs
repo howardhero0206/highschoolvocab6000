@@ -19,7 +19,10 @@ const QS = {};
 for (const lv of readdirSync(join(ROOT, 'content/derived'))) for (const f of readdirSync(join(ROOT, 'content/derived', lv))) {
   for (const q of JSON.parse(readFileSync(join(ROOT, 'content/derived', lv, f), 'utf8')).questions) QS[q.questionId] = q;
 }
-const PINNED = new Set(J('content/derived-pinned.json').questions.map(q => q.questionId));
+// v0.16.1／v0.16.2 已授權固定題 (1,176 題)。Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 後 derived-pinned 另含 D2 整級授權 16,531 題
+// (1.5.0＝目前規則組題結果)；這些題目仍要通過下方各項目前規則檢查，不列為「固定題殘留」
+const D2_AUTH = new Set(J('content/review/phase5-1-d2/HOWARD_D2_AUTHORIZATION.json').questions.map(x => x.questionId));
+const PINNED = new Set(J('content/derived-pinned.json').questions.map(q => q.questionId).filter(id => !D2_AUTH.has(id)));
 const T = D.__forTests;
 const ctx = T.prepare(join(ROOT, 'content'));
 const by = new Map(ctx.ix.infos.map(x => [x.senseId, x]));

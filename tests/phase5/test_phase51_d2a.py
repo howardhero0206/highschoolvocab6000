@@ -23,7 +23,11 @@ QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*
 RULES = L.load_json(ROOT / 'content' / 'quiz-rules.json')
 RULE = {r['ruleId']: r for r in RULES['rules']}
 AUTH = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
-PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+D2_AUTH = {x['questionId']: x['sha256'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 12 單位整級授權 16,531 題
+PINS_ALL = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+# PINS＝v0.16.1／v0.16.2 已授權固定題 (1,176 題，含 1.2.0 中翻英、拼字)。Phase 5.1 D2 正式授權後 derived-pinned 另含 D2 整級授權 16,531 題 (1.5.0，
+# 內容＝目前規則組題結果)；本檔以 PINS 區分「舊版固定題」與「目前規則題目」，D2 授權題仍屬目前規則題目，照常受各項規則檢查 (不因授權而略過)
+PINS = {q: p for q, p in PINS_ALL.items() if q not in D2_AUTH}
 BASE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2a_baseline.json')
 CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 REVIEW = ROOT / 'content' / 'review' / 'phase5-1-d2'
@@ -346,6 +350,8 @@ class NonDestructiveTests(unittest.TestCase):
 
     def test_pinned_1176(self):
         self.assertEqual(len(PINS), 1176)
+        self.assertEqual(len(PINS_ALL), 1176 + 16531)                       # Phase 5.1 D2 正式授權：＋16,531 題
+        self.assertEqual({q: L.question_hash(p) for q, p in PINS_ALL.items() if q in D2_AUTH}, D2_AUTH)
         for qid, p in PINS.items():
             self.assertEqual(L.question_hash(p), AUTH[qid], qid)
             self.assertEqual(QS[qid], p, qid)
@@ -372,7 +378,11 @@ class NonDestructiveTests(unittest.TestCase):
         self.assertEqual(L.question_hash(old), BASE['d1PendingWordChoice'][qid])
 
     def test_student_bank_12166(self):
-        stu = {q['questionId']: L.question_hash(q) for q in L.runtime_questions(ROOT / 'data')}
+        stu_all = {q['questionId']: L.question_hash(q) for q in L.runtime_questions(ROOT / 'data')}
+        # Phase 5.1 D2 正式授權後學生端＝原 12,166 題 (逐題內容不變)＋D2 整級授權 16,531 題＝28,697
+        self.assertEqual(len(stu_all), BASE['studentBank']['count'] + len(D2_AUTH))
+        self.assertTrue(set(D2_AUTH) <= set(stu_all))
+        stu = {q: h for q, h in stu_all.items() if q not in D2_AUTH}
         self.assertEqual(len(stu), BASE['studentBank']['count'])
         self.assertEqual(hashlib.sha256('\n'.join(sorted(stu)).encode()).hexdigest(), BASE['studentBank']['idListSha256'])
         self.assertEqual(agg(stu), BASE['studentBank']['contentAggSha256'])

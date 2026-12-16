@@ -38,6 +38,7 @@ def assert_rb_hold(tc, qid):
     tc.assertRegex(h['originalSha256'], r'^[0-9a-f]{64}$')
 AUTH = {x['questionId']: (a['ruleId'], a['version'], x['sha256']) for a in RULES['authorized'] for x in a['questions']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+D2_AUTH = {x['questionId']: x['sha256'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 12 單位整級授權 16,531 題
 FIX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_final_regression.json')['issues']
 EXT_DOC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2_extended_regression.json')
 EXT, POS, EXT_PASS = EXT_DOC['issues'], EXT_DOC['positiveControls'], EXT_DOC['passItems']
@@ -128,9 +129,12 @@ class AuthorizedUnchangedTests(unittest.TestCase):
             n[(rid, ver)] = n.get((rid, ver), 0) + 1
         self.assertEqual(n.get(('R-word-choice', '1.2.0')), 224)
         self.assertEqual(n.get(('R-spelling', '1.2.0')), 174)
-        for v in ('1.3.0', D2_CUR):                            # 本階段不授權任何 D2 題目 (Remediation A 1.4.0 亦同)
+        for v in ('1.3.0', '1.4.0'):                           # 1.3.0／1.4.0 從未授權任何題目
             self.assertNotIn(('R-word-choice', v), n)
             self.assertNotIn(('R-spelling', v), n)
+        # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：目前版本 1.5.0 只有 Howard D2 紀錄所列 16,531 題 (中翻英 8,694、拼字 7,837；整級授權)
+        self.assertEqual((n.get(('R-word-choice', D2_CUR)), n.get(('R-spelling', D2_CUR))), (8694, 7837))
+        self.assertEqual({q for q, (rid, ver, _) in AUTH.items() if rid in ('R-word-choice', 'R-spelling') and ver == D2_CUR}, set(D2_AUTH))
 
     def test_pinned_audit_recorded(self):
         """固定題稽核：目前規則重新組題的結果逐題記錄 (只記錄，不改變固定題)。"""
@@ -572,8 +576,12 @@ class BackfillRecordTests(unittest.TestCase):
         self.assertEqual(still, [])
 
     def test_no_d2_authorization(self):
-        d2 = [qid for qid, (rid, ver, _) in AUTH.items() if rid in ('R-word-choice', 'R-spelling') and ver != '1.2.0']
-        self.assertEqual(d2, [])
+        # 舊 D2_FINAL 紀錄 (4163b703…，規則改版後全部失效) 沒有用於任何授權；Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)
+        # 後，1.2.0 以外的中翻英、拼字授權＝HOWARD_D2_AUTHORIZATION.json 所列 16,531 題 (questionId＋sha256 完全相同)
+        d2 = {qid: sha for qid, (rid, ver, sha) in AUTH.items() if rid in ('R-word-choice', 'R-spelling') and ver != '1.2.0'}
+        self.assertEqual(d2, D2_AUTH)
+        old = L.load_json(RECORD_PATH)['recordSha256']
+        self.assertFalse([a for a in RULES['authorized'] if old in ((a.get('levelGrant') or {}).get('recordSha256'), (a.get('reviewRecord') or {}).get('recordSha256'))])
 
 
 if __name__ == '__main__':

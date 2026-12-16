@@ -7,7 +7,8 @@
 
    網站副本 (只建在 /tmp/v6k-p51bs-<port>，repo 不會被修改)：
      prev：上一個正式版本 v0.16.1 (main d5821f3，git archive；Derived 994 題，聽力 0 題)
-     cur ：目前 repo 網站 (正式資料：HOWARD_STAGE1_AUTHORIZATION.json 990 題＋HOWARD_STAGE2_AUTHORIZATION.json 聽力 182 題)
+     cur ：目前 repo 網站 (正式資料：HOWARD_STAGE1_AUTHORIZATION.json 990 題＋HOWARD_STAGE2_AUTHORIZATION.json 聽力 182 題
+           ＋Phase 5.1 D2 HOWARD_D2_AUTHORIZATION.json 中翻英、拼字 12 單位整級授權 16,531 題 (Howard 2026-12-17 06:22:30 台北))
    測試：
      題數對帳：學生端 11,984 → 12,166 (Authored 10,990＋Derived 1,176)；授權題目＝Howard 兩份清單＋原 4 題配對；
        聽力題＝第二階段清單 182 題；v0.16.1 已授權 994 題的指紋逐題不變
@@ -39,6 +40,9 @@ const AUTH = readJSON(join(ROOT, 'content', 'review', 'phase5-1b', 'HOWARD_STAGE
 const AUTH2 = readJSON(join(ROOT, 'content', 'review', 'phase5-1b', 'HOWARD_STAGE2_AUTHORIZATION.json'));
 const APPROVAL = AUTH.questions;
 const APPROVAL2 = AUTH2.questions;
+// Phase 5.1 D2 正式授權：12 單位整級授權 16,531 題 (只有中翻英、拼字；只在自選題型)
+const AUTH_D2 = readJSON(join(ROOT, 'content', 'review', 'phase5-1-d2', 'HOWARD_D2_AUTHORIZATION.json'));
+const APPROVAL_D2 = AUTH_D2.questions;
 const PREV = String(args.prev || 'd5821f3');      // v0.16.1 (Phase 5.1b 第一階段正式版本)
 const PREV_VER = '0.16.1', CUR_VER = '0.18.0';
 const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
@@ -171,12 +175,15 @@ const typesInPage = (p, level) => ev(p, async ({ M, level }) => {
   const manCur = readJSON(join(TMP, 'cur', 'data', 'manifest.json'));
   const fpPrev = Object.keys(ixPrev.fingerprints || {});
   ok('[對帳] v0.16.1 學生端題數 11,984 (Derived 994，聽力 0)', sum(ixPrev) === 11984 && fpPrev.length === 994 && !fpPrev.some(q => /-(LI|LS)D\d\d$/.test(q)), `${sum(ixPrev)}／指紋 ${fpPrev.length}`);
-  ok('[對帳] v0.16.2 學生端題數 12,166 (Authored 10,990＋Derived 1,176)', sum(ixCur) === 12166 && Object.keys(ixCur.fingerprints || {}).length === 1176
-    && manCur.counts.approvedQuestions === 10990 && manCur.counts.derivedQuestions === 1176, `${sum(ixCur)}／指紋 ${Object.keys(ixCur.fingerprints || {}).length}／${manCur.counts.approvedQuestions}＋${manCur.counts.derivedQuestions}`);
+  // Phase 5.1 D2 正式授權後：v0.16.2 的 12,166 題＋D2 整級授權 16,531 題 (中翻英、拼字)
+  ok('[對帳] 目前學生端題數 28,697 (Authored 10,990＋Derived 17,707＝v0.16.2 1,176＋D2 16,531)', sum(ixCur) === 28697 && Object.keys(ixCur.fingerprints || {}).length === 17707
+    && manCur.counts.approvedQuestions === 10990 && manCur.counts.derivedQuestions === 17707 && APPROVAL_D2.length === 16531,
+    `${sum(ixCur)}／指紋 ${Object.keys(ixCur.fingerprints || {}).length}／${manCur.counts.approvedQuestions}＋${manCur.counts.derivedQuestions}`);
   const fp = Object.keys(ixCur.fingerprints || {});
   const li = fp.filter(q => /-(LI|LS)D\d\d$/.test(q)).sort();
-  ok('[對帳] 授權題目＝Howard 第一階段 990 題＋第二階段聽力 182 題＋原 4 題配對', APPROVAL.length === 990 && APPROVAL2.length === 182 && fp.length === 1176
-    && [...APPROVAL, ...APPROVAL2].every(x => ixCur.fingerprints[x.questionId]) && MATCH4.every(q => ixCur.fingerprints[q]));
+  ok('[對帳] 授權題目＝Howard 第一階段 990 題＋第二階段聽力 182 題＋原 4 題配對＋D2 整級授權 16,531 題', APPROVAL.length === 990 && APPROVAL2.length === 182 && fp.length === 1176 + APPROVAL_D2.length
+    && [...APPROVAL, ...APPROVAL2, ...APPROVAL_D2].every(x => ixCur.fingerprints[x.questionId]) && MATCH4.every(q => ixCur.fingerprints[q]));
+  ok('[對帳] D2 整級授權只有中翻英、拼字 (非聽力)', APPROVAL_D2.every(x => /-(WC|SP)D\d\d$/.test(x.questionId)));
   ok('[對帳] 聽力題＝第二階段清單 182 題 (聽音辨義 28、聽音拼字 154)', JSON.stringify(li) === JSON.stringify(APPROVAL2.map(x => x.questionId).sort())
     && li.filter(q => /-LID\d\d$/.test(q)).length === 28 && li.filter(q => /-LSD\d\d$/.test(q)).length === 154, `${li.length}`);
   ok('[對帳] v0.16.1 已授權 994 題 (含原 4 題配對) 的指紋逐題不變', fpPrev.every(q => ixCur.fingerprints[q] === ixPrev.fingerprints[q]));
@@ -230,7 +237,8 @@ const typesInPage = (p, level) => ev(p, async ({ M, level }) => {
     ok('[聽力] 自選可出題數：聽音辨義 28、聽音拼字 154 (v0.16.1 為 0)', perType.listening === 28 && perType['listen-spell'] === 154 && perPrev.listening === 0 && perPrev['listen-spell'] === 0,
       JSON.stringify({ cur: [perType.listening, perType['listen-spell']], prev: [perPrev.listening, perPrev['listen-spell']] }));
 
-    const allowed = new Set([...APPROVAL.map(x => x.questionId), ...APPROVAL2.map(x => x.questionId), ...MATCH4]);
+    // Phase 5.1 D2 正式授權後，自選中翻英、拼字也會出 D2 整級授權題 (仍只能是 Howard 授權清單內的題目)
+    const allowed = new Set([...APPROVAL.map(x => x.questionId), ...APPROVAL2.map(x => x.questionId), ...MATCH4, ...APPROVAL_D2.map(x => x.questionId)]);
     for (const t of LISTEN) {
       await ev(p, () => { window.__spoken = []; });
       const r = await runCfg(p, { mode: 'custom', types: [t], size: 12, years: [1, 2, 3, 4, 5, 6] });

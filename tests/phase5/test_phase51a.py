@@ -24,6 +24,7 @@ import derived_review_pack as P  # noqa: E402
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+D2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions'])   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：12 單位整級授權 16,531 題
 TYPED = ('spelling', 'listen-spell', 'cloze-typing')
 
 
@@ -93,10 +94,10 @@ class EligibilityTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] == 'matching':
                 self.assertEqual(len(L.question_senses(q)), 4)
-        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題) 都沒有暫不出題字義，雜湊未變
+        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題＋Phase 5.1 D2 整級授權 16,531 題) 都沒有暫不出題字義，雜湊未變
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         byid = {q['questionId']: q for q in QS}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2 + D2))
         for qid, h in auth.items():
             self.assertEqual(L.question_hash(byid[qid]), h)
 
@@ -278,7 +279,10 @@ class SamplingTests(unittest.TestCase):
         cls.ctx = P.Ctx(ROOT / 'content')
 
     def test_reproducible(self):
-        for b in ('D2', 'D4'):
+        # Phase 5.1 D2 正式授權後 D2 待審母體為 0 (16,531 題已整級授權，抽樣結果由 D2 審查紀錄的母體鎖定保存，test_phase51_d2_auth 另測)；
+        # 改以仍待審的 D3、D4 驗證固定種子可重現
+        self.assertEqual(P.plan_batch(self.ctx, 'D2', 'seed-A')[0], [])
+        for b in ('D3', 'D4'):
             s1, st1 = P.plan_batch(self.ctx, b, 'seed-A')
             s2, st2 = P.plan_batch(self.ctx, b, 'seed-A')
             self.assertEqual(s1, s2)
@@ -307,7 +311,10 @@ class SamplingTests(unittest.TestCase):
             self.assertFalse(s & d1, f'{b} 與 D1 重複')
             self.assertFalse(s & allp)
             allp |= s
-        self.assertEqual(len(allp) + len(d1), len(QS))
+        # Phase 5.1 D2 正式授權後，D2 的 16,531 題已整級授權 (不再屬於待審母體)，另列為一組，與各批次不重疊
+        d2auth = set(D2)
+        self.assertFalse(d2auth & (allp | d1))
+        self.assertEqual(len(allp) + len(d1) + len(d2auth), len(QS))
         for qid in d1:
             self.assertTrue(self.ctx.pilot_related(self.ctx.questions[qid]))
 

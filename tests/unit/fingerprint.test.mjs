@@ -30,7 +30,11 @@ const idx = JSON.parse(readFileSync(join(ROOT, 'data/quiz/index.json'), 'utf8'))
 const howardList = f => JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1b', f), 'utf8')).questions.map(x => x.questionId);
 const STAGE1 = howardList('HOWARD_STAGE1_AUTHORIZATION.json');
 const STAGE2 = howardList('HOWARD_STAGE2_AUTHORIZATION.json');
-assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length + STAGE2.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一、二階段逐題授權');
+// Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：＋D2 12 單位整級授權 16,531 題 (content/review/phase5-1-d2/HOWARD_D2_AUTHORIZATION.json)
+const D2 = JSON.parse(readFileSync(join(ROOT, 'content/review/phase5-1-d2/HOWARD_D2_AUTHORIZATION.json'), 'utf8')).questions.map(x => x.questionId);
+assert.equal(D2.length, 16531);
+assert.equal(Object.keys(idx.fingerprints).length, 4 + STAGE1.length + STAGE2.length + D2.length, '正式資料的已授權 Derived 題＝原 4 題配對＋第一、二階段逐題授權＋D2 整級授權');
+assert.ok(D2.every(q => idx.fingerprints[q]), 'D2 整級授權 16,531 題都有核准內容指紋');
 assert.ok(STAGE2.every(q => idx.fingerprints[q]), '第二階段聽力 182 題都有核准內容指紋');
 assert.ok(!idx.fingerprints[SYN.questionId] && !idx.fingerprints[SYN_MC.questionId], '測試用合成題不在正式授權中');
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-fp-'));

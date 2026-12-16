@@ -27,7 +27,11 @@ FC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2c_expected.js
 # D2 Main Sync (Howard 2026-12-17 04:58 台北核准)：再移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)
 FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 RULES = {r['ruleId']: r for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
-PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+D2_AUTH = {x['questionId']: x['sha256'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 12 單位整級授權 16,531 題
+PINS_ALL = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
+# PINS＝v0.16.1／v0.16.2 已授權固定題 (1,176 題，含 1.2.0 中翻英、拼字)。Phase 5.1 D2 正式授權後 derived-pinned 另含 D2 整級授權 16,531 題 (1.5.0，
+# 內容＝目前規則組題結果)；本檔以 PINS 區分「舊版固定題」與「目前規則題目」，D2 授權題仍屬目前規則題目，照常受各項規則檢查 (不因授權而略過)
+PINS = {q: p for q, p in PINS_ALL.items() if q not in D2_AUTH}
 BASE = FX['baseCommit']
 APPROVED_AT = '2026-12-16T18:46:24+08:00'
 PREMISE = FX['premise']['questionId']

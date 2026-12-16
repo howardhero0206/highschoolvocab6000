@@ -27,6 +27,7 @@ CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+D2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions'])   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：12 單位整級授權 16,531 題
 
 
 def run(*cmd):
@@ -60,8 +61,9 @@ class RuleVersionTests(unittest.TestCase):
             self.assertEqual(VERS[r], '1.5.0', r)
             self.assertEqual(pinned[r], ['1.2.0'], r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
-        for qid in MATCH4 + STAGE1 + STAGE2:
+        # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題；Phase 5.1 D2 (Howard 2026-12-17 06:22:30 台北)：整級授權 16,531 題
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2 + D2))
+        for qid in MATCH4 + STAGE1 + STAGE2 + D2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
         self.assertEqual(len(QS), 54370)   # D2 Main Sync (Howard 2026-12-17 04:58 overturn 拼字逐題暫緩)：54,371 → 54,370；5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372；Final Targeted Closure (Howard 22:59 miniature 拼字逐題暫緩)：54,372 → 54,371 (tests/phase5/test_phase51a.py)
 

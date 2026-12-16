@@ -50,11 +50,22 @@ class SyncScope(unittest.TestCase):
     def test_rules_and_registers_unchanged(self):
         """不擴大規則：quiz-rules、競爭字、構式提示 (沒有為 overturn 加 meaningFocus)、答案變體登錄與 28a2cff 相同；引擎 1.6.0"""
         self.assertIn("ENGINE_VERSION = '1.6.0'", (ROOT / 'tools' / 'build_derived.mjs').read_text(encoding='utf-8'))
+        d2auth = {x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}
         for f in ('quiz-rules.json', 'derived-competitors.json', 'derived-cue-register.json', 'derived-answer-variants.json', 'derived-pinned.json'):
             old = base_json(f'content/{f}')
             if old is None:
                 self.skipTest('取不到 28a2cff (淺層 clone)')
-            self.assertEqual(L.load_json(ROOT / 'content' / f), old, f)
+            cur = L.load_json(ROOT / 'content' / f)
+            # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：quiz-rules 只附加 12 筆 D2 整級授權項目、derived-pinned 只附加 16,531 題；
+            # 拿掉這些新增後與 28a2cff 完全相同 (規則、競爭字、構式提示、答案變體沒有改變)
+            if f == 'quiz-rules.json':
+                d2 = [a for a in cur['authorized'] if (a.get('levelGrant') or {}).get('batch') == 'D2']
+                self.assertEqual(len(d2), 12)
+                cur = dict(cur, authorized=[a for a in cur['authorized'] if a not in d2])
+            if f == 'derived-pinned.json':
+                self.assertEqual(len([q for q in cur['questions'] if q['questionId'] in d2auth]), 16531)
+                cur = dict(cur, questions=[q for q in cur['questions'] if q['questionId'] not in d2auth])
+            self.assertEqual(cur, old, f)
         cue = L.load_json(ROOT / 'content' / 'derived-cue-register.json')['entries']
         self.assertEqual(len(cue), FX['baseRegisterCounts']['cueEntries'])
         self.assertFalse([e for e in cue if e['word'] == 'overturn'])
