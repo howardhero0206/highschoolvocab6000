@@ -376,6 +376,41 @@ class BaselineLevelGrantGuard(unittest.TestCase):
         self.assertTrue(B.level_grant_entry_problems(bad, grants))
         bad = json.loads(json.dumps(a)); bad['levelGrant']['populationSha256'] = '0' * 64
         self.assertTrue(B.level_grant_entry_problems(bad, grants))
+        bad = json.loads(json.dumps(a)); del bad['levelGrant']
+        self.assertTrue(B.level_grant_entry_problems(bad, grants))
+
+    def test_tampered_howard_level_grant_record_detected(self):
+        """Howard 授權紀錄或其審查紀錄被竄改 (單位未核准、母體雜湊、紀錄雜湊、清單超出母體、D1 批次) → 偵測得到"""
+        import phase5_baseline_check as B
+        ha, rec = load(HA_PATH), load(REC_PATH)
+        self.assertIsNotNone(ha)
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-d2bl-'))
+        try:
+            d = tmp / 'content' / 'review' / 'phase5-1-d2'
+            d.mkdir(parents=True)
+
+            def write(h, r):
+                (d / 'HOWARD_D2_AUTHORIZATION.json').write_text(json.dumps(h, ensure_ascii=False), encoding='utf-8')
+                (d / 'D2_RB6_review_record.json').write_text(json.dumps(r, ensure_ascii=False), encoding='utf-8')
+                g = B.declared_level_grants(tmp)
+                return B.howard_authorizations(tmp)[2], sorted({p for v in g.values() for p in v['problems']})
+            self.assertEqual(write(ha, rec), ([], []))
+            r = json.loads(json.dumps(rec)); r['units'][0]['howardDecision'] = None; r['recordSha256'] = P.record_sha(r)
+            h = dict(ha, reviewRecordSha256=r['recordSha256'])
+            self.assertIn('unit-not-approved-by-howard', write(h, r)[1])
+            r = json.loads(json.dumps(rec)); r['units'][1]['populationLock']['populationSha256'] = '0' * 64; r['recordSha256'] = P.record_sha(r)
+            self.assertIn('population-lock', write(dict(ha, reviewRecordSha256=r['recordSha256']), r)[1])
+            r = json.loads(json.dumps(rec)); r['units'][2]['ruleVersion'] = '1.4.0'
+            self.assertIn('review-record-sha', write(ha, r)[1])                      # 紀錄被手動修改 (雜湊不符)
+            r = json.loads(json.dumps(rec)); r['batch'] = 'D1'; r['recordSha256'] = P.record_sha(r)
+            self.assertIn('batch', write(dict(ha, reviewRecordSha256=r['recordSha256']), r)[1])
+            h = json.loads(json.dumps(ha)); h['questions'].append({'questionId': OVERTURN, 'sha256': '0' * 64})
+            h['count'] += 1; h['approvalListSha256'] = list_sha(h['questions'])
+            self.assertTrue(any('outside-locked-population' in p for p in write(h, rec)[0]))
+            h = json.loads(json.dumps(ha)); h['levelGrants'][0]['populationSha256'] = '0' * 64
+            self.assertIn('population-lock', write(h, rec)[1])
+        finally:
+            shutil.rmtree(tmp)
 
 
 if __name__ == '__main__':

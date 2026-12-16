@@ -15,6 +15,9 @@ Vocabulary 6000 Lab Phase 5 基準保存檢查 (Baseline Preservation Check)
 - Phase 5.1b 起：Howard 逐題授權的 Derived 題目必須記錄在 content/review/phase5*/HOWARD_*_AUTHORIZATION.json
   (清單雜湊重算一致、approvedBy Howard Chang、逐題授權並附審查紀錄)；只有這些題目可以新增到授權、pinned 及學生端，
   其他既有授權、pinned 題目及排除規則必須逐筆不變，數字以「基準＋Howard 授權題數」核對。
+- Phase 5.1 D2 起：D2～D5 的整級授權 (authorize_rules.py --levels／--rules＋審查紀錄，quiz-rules.json 項目帶 levelGrant) 只有在
+  Howard 授權紀錄以 levelGrants 逐一宣告該 (級別、規則、版本) 單位時才接受：紀錄所附審查紀錄的該單位須有 Howard 核准、母體鎖定雜湊重算一致，
+  授權項目的批次、紀錄雜湊、母體雜湊須相同，題目 (questionId＋sha256) 須全部在鎖定母體及 Howard 授權清單內。D1 (Pilot) 永遠只能逐題授權。
 - 學習紀錄相關程式 (ID、命名空間、資料庫、備份、FSRS、熟悉度、測驗紀錄儲存) 與基準相同。
 本工具唯讀，不修改任何檔案 (除了 --out)。
 """
@@ -112,6 +115,81 @@ def approval_list_sha(items):
     return hashlib.sha256('\n'.join(f'{i}\t{h}' for i, h in rows).encode('utf-8')).hexdigest()
 
 
+LEVEL_GRANT_BATCHES = ('D2', 'D3', 'D4', 'D5')     # D1 (Pilot 相關) 只能逐題授權
+
+
+def canon_sha(obj):
+    """與 tools/derived_review_pack.py canon_sha 相同 (母體鎖定雜湊)。"""
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
+
+
+def declared_level_grants(root=ROOT):
+    """Phase 5.1 D2：Howard 授權紀錄 (levelGrants) 宣告的整級授權單位 → {(級別, ruleId, 版本): 宣告內容＋核對問題}。
+    每個單位都從紀錄所附的正式審查紀錄重新核對：單位有 Howard 核准、母體鎖定雜湊重算一致、批次可整級授權、紀錄雜湊相同。"""
+    out = {}
+    for f in sorted(Path(root).glob('content/review/phase5*/HOWARD_*_AUTHORIZATION.json')):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if not d.get('levelGrants'):
+            continue
+        rel = f.relative_to(root).as_posix()
+        rp = Path(root) / (d.get('reviewRecord') or '')
+        rec = json.loads(rp.read_text(encoding='utf-8')) if d.get('reviewRecord') and rp.is_file() else {}
+        listed = {x.get('questionId'): x.get('sha256') for x in d.get('questions') or [] if isinstance(x, dict)}
+        for g in d['levelGrants']:
+            key = (g.get('level'), g.get('ruleId'), g.get('ruleVersion'))
+            u = next((x for x in rec.get('units') or [] if x.get('level') == g.get('level') and x.get('ruleId') == g.get('ruleId')), None) or {}
+            lk = u.get('populationLock') or {}
+            pop = lk.get('population') or {}
+            hd = u.get('howardDecision') or {}
+            bad = []
+            if not u:
+                bad.append('unit-not-in-review-record')
+            if not (hd.get('decision') == 'approved' and hd.get('decidedBy') == HOWARD_NAME):
+                bad.append('unit-not-approved-by-howard')
+            if u.get('ruleVersion') != g.get('ruleVersion'):
+                bad.append('rule-version')
+            if not pop or canon_sha(pop) != lk.get('populationSha256') or lk.get('populationSha256') != g.get('populationSha256') \
+                    or len(pop) != lk.get('populationCount') or lk.get('populationCount') != g.get('populationCount'):
+                bad.append('population-lock')
+            if g.get('batch') not in LEVEL_GRANT_BATCHES or rec.get('batch') != g.get('batch') or lk.get('batch') != g.get('batch') or rec.get('perQuestionOnly'):
+                bad.append('batch')
+            if not rec.get('recordSha256') or rec.get('recordSha256') != d.get('reviewRecordSha256') \
+                    or canon_sha({k: v for k, v in rec.items() if k != 'recordSha256'}) != rec.get('recordSha256'):
+                bad.append('review-record-sha')
+            if key in out:
+                bad.append('duplicate-unit')
+            out[key] = {'file': rel, 'batch': g.get('batch'), 'recordSha256': rec.get('recordSha256'), 'populationSha256': lk.get('populationSha256'),
+                        'population': pop, 'listed': listed, 'problems': bad}
+    return out
+
+
+def level_grant_entry_problems(e, grants):
+    """quiz-rules.json 的整級授權項目 (levelGrant) 是否恰好對應 Howard 授權紀錄宣告的單位；回傳問題 (空＝符合)。"""
+    g = e.get('levelGrant') or {}
+    d = grants.get((e.get('level'), e.get('ruleId'), e.get('version')))
+    if not g:
+        return ['not-a-level-grant']
+    if not d:
+        return ['level-grant-not-declared-by-howard']
+    bad = list(d['problems'])
+    if e.get('authorizedBy') != HOWARD_NAME or not e.get('authorizedAt'):
+        bad.append('authorizedBy/authorizedAt')
+    if g.get('batch') != d['batch'] or g.get('batch') not in LEVEL_GRANT_BATCHES:
+        bad.append('batch')
+    if g.get('recordSha256') != d['recordSha256']:
+        bad.append('recordSha256')
+    if g.get('populationSha256') != d['populationSha256']:
+        bad.append('populationSha256')
+    qs = e.get('questions') or []
+    if not qs or len({x.get('questionId') for x in qs}) != len(qs) or g.get('authorized') != len(qs):
+        bad.append('questions/count')
+    if any(d['population'].get(x.get('questionId')) != x.get('sha256') for x in qs):
+        bad.append('questions-outside-locked-population')
+    if any(d['listed'].get(x.get('questionId')) != x.get('sha256') for x in qs):
+        bad.append('questions-outside-howard-list')
+    return bad
+
+
 def howard_authorizations(root=ROOT):
     """讀取 content/review/phase5*/HOWARD_*_AUTHORIZATION.json；回傳 (questionId→sha256, 各檔摘要, 問題)。"""
     allowed, info, problems = {}, [], []
@@ -134,6 +212,17 @@ def howard_authorizations(root=ROOT):
             bad.append('count/duplicates')
         if not rec_ok or not rec_sha:
             bad.append('reviewRecord')
+        if d.get('levelGrants'):
+            # Phase 5.1 D2：整級授權紀錄須記錄所附審查紀錄的雜湊；授權清單只能是宣告單位的鎖定母體題目
+            if d.get('authorizationMode') != 'level-grant' or d.get('reviewRecordSha256') != rec_sha:
+                bad.append('levelGrants/reviewRecordSha256')
+            rec_units = json.loads(rec_path.read_text(encoding='utf-8')).get('units') or [] if rec_ok else []
+            pops = {}
+            for g in d['levelGrants']:
+                u = next((x for x in rec_units if x.get('level') == g.get('level') and x.get('ruleId') == g.get('ruleId')), None) or {}
+                pops.update((u.get('populationLock') or {}).get('population') or {})
+            if any(pops.get(x.get('questionId')) != x.get('sha256') for x in qs):
+                bad.append('levelGrants/questions-outside-locked-population')
         for x in qs:
             if x['questionId'] in allowed and allowed[x['questionId']] != x['sha256']:
                 bad.append('conflict:' + x['questionId'])
@@ -309,16 +398,21 @@ def main():
     oc_new = list((collections.Counter(map(canon, oc)) - collections.Counter(map(canon, ob))).elements())
     rec_shas = {x['reviewRecordSha256'] for x in auth_info}
     new_entries = [json.loads(x) for x in oc_new]
-    entries_ok = all(not e.get('levelGrant') and e.get('questions') and e.get('authorizedBy') == HOWARD_NAME and e.get('authorizedAt')
-                     and (e.get('reviewRecord') or {}).get('recordSha256') in rec_shas for e in new_entries)
+    grants = declared_level_grants()
+    lg_problems = {f"L{e.get('level')} {e.get('ruleId')} {e.get('version')}": level_grant_entry_problems(e, grants) for e in new_entries if e.get('levelGrant')}
+    entries_ok = all((not e.get('levelGrant') and e.get('questions') and e.get('authorizedBy') == HOWARD_NAME and e.get('authorizedAt')
+                      and (e.get('reviewRecord') or {}).get('recordSha256') in rec_shas) or (e.get('levelGrant') and not lg_problems[f"L{e.get('level')} {e.get('ruleId')} {e.get('version')}"])
+                     for e in new_entries)
     entries_cover = sorted(x['questionId'] for e in new_entries for x in e.get('questions') or []) == sorted(auth_added)
     excl_same = rb_rules.get('exclusions') == rc_rules.get('exclusions')
     chk('derived-authorization-preserved', base_kept and added_ok and entries_kept and entries_ok and entries_cover and excl_same and not auth_problems,
         baselineAuthorized=sorted(B['_auth']), baselineSha256Unchanged=base_kept, baselineEntriesPreserved=entries_kept,
         howardAuthorizedAdded=len(auth_added), addedEqualsHowardList=added_ok, newEntries=len(new_entries),
         newEntriesPerQuestionByHowardWithReviewRecord=entries_ok, newEntriesCoverAdded=entries_cover, exclusionsUnchanged=excl_same,
+        newLevelGrantEntries=len(lg_problems), declaredLevelGrantUnits=len(grants), levelGrantProblems={k: v for k, v in lg_problems.items() if v},
         noteZh='原 4 題配對授權及雜湊逐筆不變；新增授權只能是 Howard 逐題授權紀錄所列題目 (questionId 與 sha256 完全一致)，'
-               '每筆為逐題授權 (不得 levelGrant)、authorizedBy Howard Chang 並附審查紀錄雜湊；排除規則不變。')
+               '每筆為逐題授權、authorizedBy Howard Chang 並附審查紀錄雜湊；Phase 5.1 D2 起 D2～D5 整級授權 (levelGrant) 只接受 Howard 授權紀錄 levelGrants 宣告的單位 '
+               '(單位 Howard 核准、母體鎖定、紀錄雜湊、題目 SHA 全部一致；D1 不可整級)；排除規則不變。')
     vb = {r['ruleId']: r['version'] for r in rb_rules['rules']}
     vc = {r['ruleId']: r['version'] for r in rc_rules['rules']}
     R['rule-version-changes'] = {'pass': True, 'changes': {k: [vb.get(k), vc.get(k)] for k in sorted(set(vb) | set(vc)) if vb.get(k) != vc.get(k)},
