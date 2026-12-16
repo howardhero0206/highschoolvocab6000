@@ -32,7 +32,7 @@ export const ROUTES = [
 export const ROUTE_ALIASES = { '/favorites': '/my' };
 
 /* Phase 5.2：電腦版側邊欄分組 (只影響呈現順序與標題；路由、key 不變)。
-   學習＝每天的主要練習；我的學習＝個人紀錄與規劃；資源＝參考資料、工具與設定。 */
+   學習＝每天的主要練習；我的學習＝個人紀錄與規劃 (另在我的單字本之後列錯題本入口，見 app.js)；資源＝參考資料、工具與設定。 */
 export const NAV_GROUPS = [
   { key: 'learn', label: '學習', keys: ['home', 'library', 'flashcards', 'review', 'quiz'] },
   { key: 'mine', label: '我的學習', keys: ['planner', 'my', 'analytics'] },

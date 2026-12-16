@@ -135,8 +135,39 @@ try {
     const d = await newPage(browser);
     await boot(d);
     const groups = await d.evaluate(() => [...document.querySelectorAll('#side-nav .nav-group, .sidebar .nav-group')].map(g => g.querySelector('.nav-group-label').innerText.trim() + ':' + g.querySelectorAll('a[href]').length));
-    ok('[導覽] 桌面側欄分組：學習 5／我的學習 3／資源 3', groups.join() === '學習:5,我的學習:3,資源:3', groups.join());
+    ok('[導覽] 桌面側欄分組：學習 5／我的學習 4 (含獨立錯題本)／資源 3', groups.join() === '學習:5,我的學習:4,資源:3', groups.join());
+    /* Howard 2026-12-16：首頁四個捷徑對應的功能，在首頁以外的頁面用電腦版側欄及手機版「更多」都能直接進入；錯題本時只標示錯題本 */
+    const FOUR = [['#/my?tab=errors', '錯題本', 'my', true], ['#/my', '我的單字本', 'my', false], ['#/analytics', '學習分析', 'analytics', false], ['#/planner', '學習計畫', 'planner', false]];
+    const mineItems = await d.evaluate(() => [...document.querySelectorAll('#nav-g-mine ~ a')].map(a => a.getAttribute('href') + '=' + a.querySelector('.nav-label').innerText.trim()));
+    ok('[導覽] 電腦版「我的學習」：學習計畫、我的單字本、錯題本 (#/my?tab=errors)、學習分析', mineItems.join() === '#/planner=學習計畫,#/my=我的單字本,#/my?tab=errors=錯題本,#/analytics=學習分析', mineItems.join());
+    const sideRes = [];
+    for (const [href, label, route, eb] of FOUR) {
+      await go(d, 'quiz'); await d.waitForTimeout(300);
+      await d.click(`#side-nav a[href="${href}"]`); await d.waitForTimeout(700);
+      const r = await d.evaluate(() => ({ hash: location.hash, route: document.querySelector('.app').dataset.route, title: document.title.split('｜')[0], eb: !!document.querySelector('.eb-view'), cur: [...document.querySelectorAll('#side-nav [aria-current="page"]')].map(a => a.innerText.trim().split('\n')[0]) }));
+      sideRes.push({ label, ok: r.hash === href && r.route === route && r.eb === eb && r.title === label && r.cur.join() === label, r });
+    }
+    ok('[導覽] 電腦版從測驗頁點側欄：錯題本、我的單字本、學習分析、學習計畫皆直接進入，且只標示該項為目前頁面', sideRes.every(x => x.ok), JSON.stringify(sideRes.filter(x => !x.ok).map(x => x.r).concat(sideRes.length)));
+    ok('[導覽] 電腦版側欄導覽無頁面錯誤', !d.errs.length, d.errs.slice(0, 2).join(' | '));
     await d.context().close();
+
+    const m = await newPage(browser, { kind: 'mobile' });
+    await boot(m);
+    const moreRes = [];
+    for (const [href, label, route, eb] of FOUR) {
+      await go(m, 'library'); await m.waitForTimeout(300);
+      await m.click('#tab-nav [data-act="more"]'); await m.waitForTimeout(400);
+      const has = await m.evaluate(() => ['#/my?tab=errors', '#/my', '#/analytics', '#/planner'].every(h => document.querySelector(`#more-sheet a[href="${h}"]`)));
+      await m.click(`#more-sheet a[href="${href}"]`); await m.waitForTimeout(700);
+      const r = await m.evaluate(() => ({ hash: location.hash, route: document.querySelector('.app').dataset.route, eb: !!document.querySelector('.eb-view'), more: document.querySelector('#tab-nav [data-act="more"]').getAttribute('aria-label'), moreCur: document.querySelector('#tab-nav [data-act="more"]').getAttribute('aria-current') }));
+      await m.click('#tab-nav [data-act="more"]'); await m.waitForTimeout(400);
+      r.sheetCur = await m.evaluate(() => [...document.querySelectorAll('#more-sheet [aria-current="page"]')].map(a => a.innerText.trim().split('\n')[0]));
+      await m.keyboard.press('Escape'); await m.waitForTimeout(300);
+      moreRes.push({ label, ok: has && r.hash === href && r.route === route && r.eb === eb && r.more === `更多(目前：${label})` && r.moreCur === 'page' && r.sheetCur.join() === label, r: { ...r, has } });
+    }
+    ok('[導覽] 手機版從字庫頁打開「更多」：保留錯題本、我的單字本、學習分析、學習計畫，皆直接進入且只標示該項', moreRes.every(x => x.ok), JSON.stringify(moreRes.filter(x => !x.ok).map(x => x.r).concat(moreRes.length)));
+    ok('[導覽] 手機版「更多」導覽無頁面錯誤', !m.errs.length, m.errs.slice(0, 2).join(' | '));
+    await m.context().close();
   }
 
   /* ---------- 2. 首頁 (H01／H02／H05) ---------- */

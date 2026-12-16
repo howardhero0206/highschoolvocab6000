@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.16.2';
-const BUILD = '8419556fc9be';
+const BUILD = '8648d95ba9bf';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -51,7 +51,7 @@ const CORE = [
   ["js/analytics/range.js","a3d2d625f185a06a5e4ab236c169704969dbff4b696d4caf37a3d30417520ca8",5123],
   ["js/analytics/report.js","e46742a80bd17eaef915f819cc038a20eb2b9838e7cbff2cd5680d80f4a5ea6f",11686],
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
-  ["js/app.js","ece9289f2d9e842944339b1d08b5561345a7863d76ea2c65fda700131ed966f4",19769],
+  ["js/app.js","dbda66818c4b65169d3537946cf6c1a626ff96ab33cbd9a7e607e181c1416c4d",20388],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
   ["js/data.js","8ff7520e0c188ea21c47d5f987f76e0140c0b2c3a9fe31cb6d776b5079adbaf6",17513],
   ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
@@ -71,7 +71,7 @@ const CORE = [
   ["js/mine/organize.js","dd8e70dc0d30cc6b5acd971ff004caac8bd8f651606816e219634bba5f61a5ec",15864],
   ["js/mine/smart.js","6c5933ea307243fd3ff3f260acf677a729dbea535e52407dd205c3d0b18fa768",7159],
   ["js/namespace.js","052854ce911cd04443a5a18b56e39790911b07b8eb44b6524284760196e76d12",2785],
-  ["js/nav.js","efa78a2a365d763342d4899f0125f30bf7227ebc0c0bf38f26a3897e6f66bb42",5099],
+  ["js/nav.js","4a6e4fefc9942b7b475caa44257261db9c3ef1aa7927341d41fc7710a2ceadff",5160],
   ["js/planner/activity.js","6908544e26989ed055d94c8f1f4d3a653d0124f39e6a8a059ecec4dc9c0f67f1",6371],
   ["js/planner/calc.js","c79b79f925dd11e5f3d1abfc21f058e1a029c90d6edc78bace5a36469e140f35",32308],
   ["js/planner/engine.js","1e917bdd59074869e9f2b78a40871adcfd21bb3c35c2bd9b34bf8ea1e9a88af9",17601],
