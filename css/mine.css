@@ -5,7 +5,6 @@
 /* ------------------------------ 首頁：學習功能卡片群組收合 ------------------------------ */
 .home-fold { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--text-2); font-size: calc(13px * var(--fs)); padding: 8px 6px; min-height: 40px; border-radius: 8px; cursor: pointer; position: relative; }
 .home-fold:hover { color: var(--text); background: var(--surface-2); }
-.home-fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .home-fold-icon { width: 16px; height: 16px; transition: transform .15s ease; }
 .home-fold[aria-expanded="true"] .home-fold-icon { transform: rotate(180deg); }
 .home-fold-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 2px; }
@@ -187,6 +186,20 @@ a.wl-card:hover { text-decoration: none; border-color: var(--border-strong); }
 .set-toc ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .set-toc a { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); font-size: calc(12.5px * var(--fs)); }
 .set-toc a:hover { text-decoration: none; color: var(--text); background: var(--surface-3); }
+.set-toc { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; }
+.set-toc ul { flex: 1 1 auto; }
+.set-toc a { min-height: 28px; display: inline-flex; align-items: center; }
+.set-folds-all { min-height: 44px; }   /* Phase 5.2 補修 (V03)：主要操作 44px */
+/* Phase 5.2 (U-06)：設定分組摺疊 (details／summary；鍵盤 Enter／Space 可展開) */
+.settings-view .section { margin-top: 8px; }
+.set-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 48px; margin: 0; padding: 8px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.set-fold > summary::-webkit-details-marker { display: none; }
+.set-fold > summary:hover { border-color: var(--border-strong); }
+.set-fold > summary .section-note { flex: 1 1 auto; }
+.set-fold[open] > summary { margin-bottom: 12px; background: transparent; border-color: transparent; padding-left: 2px; }
+.set-sum-icon { margin-left: auto; flex: none; color: var(--text-2); transition: transform .15s ease; }
+.set-fold[open] .set-sum-icon { transform: rotate(180deg); }
+@media (max-width: 640px) { .set-toc ul { display: none; } .set-fold > summary { flex-wrap: wrap; } .set-fold > summary .section-note { order: 3; flex-basis: 100%; } }
 .privacy-list { margin: 0; padding: 14px 20px 14px 38px; display: grid; gap: 6px; font-size: calc(14px * var(--fs)); line-height: 1.6; }
 .offline-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; padding: 4px 20px 8px; }
 @media (max-width: 640px) { .offline-cols { grid-template-columns: 1fr; } }

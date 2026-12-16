@@ -8,19 +8,20 @@
   --surface: #FFFFFF;
   --surface-2: #EAF0F7;
   --surface-3: #DFE7F1;
-  --border: #D9E1EC;
-  --border-strong: #BFCBDB;
+  --border: #B9C8D9;           /* Phase 5.2 token：卡片／分隔 (原 #D9E1EC) */
+  --border-strong: #97A8BD;    /* Phase 5.2：須比 --border 深 (原 #BFCBDB) */
   --text: #1A2433;
   --text-2: #4A5668;
-  --text-3: #66748A;
+  --text-3: #596579;          /* Phase 5.2 (U-02)：原 #66748A 在底色上對比 4.33:1，改為 5.38:1 (surface-2 5.14:1) */
   --accent: #203D63;
   --accent-hover: #345C8C;
   --accent-soft: #E1EAF5;
   --accent-ink: #203D63;
-  --danger: #A6574B;
+  --danger: #A33135;           /* Phase 5.2 token：錯誤／停止使用 (原 #A6574B) */
   --danger-soft: #F4E6E2;
   --mark: #F3E3A6;
-  --focus: rgba(52, 92, 140, .55);
+  --focus: #345C8C;            /* Phase 5.2：焦點框改為實色 (3px＋2px 間距，對比 ≥ 3:1) */
+  --control-border: #65778E;   /* Phase 5.2：輸入欄等可互動元件邊框 (非文字對比 ≥ 3:1) */
   --shadow-sm: 0 1px 2px rgba(16, 24, 39, .05);
   --shadow: 0 1px 2px rgba(16, 24, 39, .04), 0 6px 20px rgba(16, 24, 39, .06);
   --shadow-lg: 0 10px 40px rgba(16, 24, 39, .16);
@@ -58,19 +59,20 @@
   --surface: #1B293D;
   --surface-2: #223249;
   --surface-3: #2A3C56;
-  --border: #2C3D55;
-  --border-strong: #3D5270;
+  --border: #506681;           /* Phase 5.2 token (原 #2C3D55) */
+  --border-strong: #6A82A1;    /* Phase 5.2 (原 #3D5270) */
   --text: #E6EDF6;
-  --text-2: #B2C0D3;
-  --text-3: #8797AD;
+  --text-2: #C5D2E3;          /* Phase 5.2：次要文字改為 #B4C4DB 後，text-2 同步調亮以維持層次 (原 #B2C0D3) */
+  --text-3: #B4C4DB;          /* Phase 5.2 token (U-02)：原 #8797AD 在 #223249 上 4.36:1，改為 secondary #B4C4DB */
   --accent: #86A9D6;
   --accent-hover: #9DBBE0;
   --accent-soft: #1F3350;
   --accent-ink: #A9C4E6;
-  --danger: #D08D80;
+  --danger: #FFB6B8;           /* Phase 5.2 token (原 #D08D80) */
   --danger-soft: #3A2925;
   --mark: #5D5330;
-  --focus: rgba(134, 169, 214, .55);
+  --focus: #B5D4FF;
+  --control-border: #8DA4C1;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
   --shadow-lg: 0 12px 44px rgba(0, 0, 0, .5);
@@ -105,6 +107,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Phase 5.2 (V04 link-in-text-block)：句中連結不能只靠顏色區分 */
+:is(.notice, .section-note, .page-desc) a:not(.btn):not(.link-btn) { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 [hidden] { display: none !important; }
@@ -150,6 +154,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nav-item .count { margin-left: auto; font-size: calc(12px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .nav-item[aria-current="page"] .count { color: var(--accent-ink); }
 
+.nav-group + .nav-group { margin-top: 10px; }
+.nav-group-label { font-size: calc(11.5px * var(--fs)); font-weight: 600; letter-spacing: .04em; color: var(--text-3); padding: 6px 12px 4px; }
 .side-section { margin-top: 26px; }
 .side-label { font-size: calc(11.5px * var(--fs)); font-weight: 600; letter-spacing: .04em; color: var(--text-3); padding: 0 12px 6px; }
 .year-links { display: flex; flex-direction: column; gap: 1px; }
@@ -194,6 +200,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .main { margin-left: var(--rail-w); }
   .brand { padding: 0 0 18px; }
   .brand-text, .side-section, .save-status span:not(.save-dot), .theme-switch .lbl { display: none; }
+  .nav-group-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+  .nav-group + .nav-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
   .nav-item { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: calc(11px * var(--fs)); width: 68px; text-align: center; }
   .nav-item .count { display: none; }
   .side-foot { border-top: 0; align-items: center; }
@@ -237,6 +245,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
 .btn.danger:hover { background: var(--danger-soft); }
 .btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+:root[data-theme="dark"] .btn.danger-solid { color: #101827; } /* Phase 5.2：深色模式 danger 為淺色，文字改深色 */
 .btn.sm { padding: 5px 10px; font-size: calc(13px * var(--fs)); border-radius: 8px; }
 .btn .icon { width: 17px; height: 17px; }
 
@@ -253,7 +262,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: background .12s, border-color .12s, color .12s;
 }
 .chip:hover { border-color: var(--border-strong); color: var(--text); }
-.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-ink); font-weight: 550; }
+/* Phase 5.2 (V06)：選取狀態邊框用完整強調色 (對背景 ≥ 3:1)，與題型／測驗方式卡片一致 */
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 550; }
 .chip .n { font-size: calc(11.5px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -264,13 +274,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .badge.outline { background: transparent; border: 1px solid var(--border); }
 
 .input {
-  width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
+  width: 100%; border: 1px solid var(--control-border); background: var(--surface); border-radius: 10px;
   padding: 9px 12px; font-size: calc(15px * var(--fs)); outline: none; transition: border-color .15s, box-shadow .15s;
 }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .select {
   appearance: none; -webkit-appearance: none;
-  border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9092' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid var(--control-border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9092' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
   border-radius: 9px; padding: 6px 30px 6px 11px; font-size: calc(13.5px * var(--fs)); color: var(--text);
 }
 .select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
@@ -295,7 +305,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lvseg { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 2px; gap: 2px; flex: none; }
 .lvseg button {
   border: 0; background: transparent; color: var(--text-3);
-  font-size: calc(12px * var(--fs)); line-height: 1; padding: 6px 8px; border-radius: 7px; min-width: 38px;
+  font-size: calc(12px * var(--fs)); line-height: 1; padding: 6px 8px; border-radius: 7px; min-width: 38px; min-height: 26px;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: background .12s, color .12s;
 }
@@ -305,7 +315,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lvseg button.lv-0[aria-pressed="true"] { background: var(--surface); color: var(--text-2); box-shadow: var(--shadow-sm); font-weight: 550; }
 :root[data-theme="dark"] .lvseg button.lv-0[aria-pressed="true"] { background: var(--surface-3); color: var(--text); }
 .lvseg button:disabled { opacity: .45; cursor: not-allowed; }
-.lvseg.sm button { font-size: calc(11px * var(--fs)); padding: 4px 6px; min-width: 32px; border-radius: 6px; }
+.lvseg.sm button { font-size: calc(11px * var(--fs)); padding: 4px 6px; min-width: 32px; min-height: 24px; border-radius: 6px; } /* Phase 5.2 (U-07)：觸控目標至少 24px */
 
 /* ------------------------------- 首頁 ------------------------------- */
 .hero { padding: 26px 0 6px; }
@@ -403,7 +413,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .result-count strong { color: var(--text); font-size: calc(15px * var(--fs)); }
 .toggle-group { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 2px; gap: 2px; }
 .toggle-group button { border: 0; background: transparent; color: var(--text-3); padding: 5px 10px; border-radius: 7px; font-size: calc(13px * var(--fs)); display: inline-flex; align-items: center; gap: 5px; }
-.toggle-group button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+/* Phase 5.2 (V06)：選取的分段按鈕加強調色內框，選取狀態不只靠底色深淺 (≥ 3:1) */
+.toggle-group button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--accent); }
 .toggle-group button:hover { color: var(--text); }
 .toggle-group .icon { width: 15px; height: 15px; }
 .filter-btn .badge-count { background: var(--accent); color: #fff; border-radius: 999px; font-size: calc(11px * var(--fs)); min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; font-weight: 650; }
@@ -624,7 +635,7 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .placeholder-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 
 /* 學習總覽 */
-.home-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.home-head { display: flex; flex-direction: column; align-items: flex-start; }
 .home-head .hero-actions { margin-top: 0; }
 .home-head .hero-eyebrow { margin-bottom: 4px; }
 .resume { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
@@ -634,6 +645,77 @@ mark, .hl { background: var(--mark); color: inherit; border-radius: 3px; padding
 .resume-desc { margin: 2px 0 0; font-size: calc(13.5px * var(--fs)); color: var(--text-2); }
 .resume-word { font-family: var(--font-serif); font-size: calc(16px * var(--fs)); color: var(--text); }
 @media (max-width: 560px) { .resume { flex-wrap: wrap; } .resume .btn { width: 100%; } }
+
+/* Phase 5.2 定稿：學習總覽 (標語與學習時間 → 瀏覽分級字庫 → 四格進度 → 接續學習 → 捷徑 → 詳細學習統計) */
+/* 首次／最近學習時間：換行時每一行開頭的分隔線被裁掉，只在同一行兩段之間顯示 */
+.home-times { overflow: hidden; margin-top: 8px; max-width: 100%; }
+.home-times-row { display: flex; flex-wrap: wrap; row-gap: 2px; margin: 0 0 0 -9px; color: var(--text-2); font-size: calc(13px * var(--fs)); line-height: 1.5; }
+.home-times-row.home-times-empty { display: block; margin-left: 0; }
+.home-time { padding: 0 8px; border-left: 1px solid var(--border-strong); }
+.home-time time { white-space: nowrap; font-weight: 600; color: var(--accent-ink); }
+.btn.home-lib { margin-top: 14px; min-height: 44px; background: transparent; border-color: var(--border); color: var(--accent-ink); font-weight: 600; }
+.btn.home-lib:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.btn.home-lib .icon { color: var(--accent); }
+.home-progress { margin-top: 24px; }
+.home-progress > .section-title { margin: 0 0 12px; }
+.home-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; container-type: inline-size; }
+.home-stat-label { font-size: calc(14px * var(--fs)); font-weight: 550; color: var(--text-2); }
+.home-stat-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; min-width: 0; }
+/* 數字依卡片寬度縮放 (窄螢幕＋特大字時不超出卡片) */
+.home-stat-value b { font-size: calc(28px * var(--fs)); font-size: clamp(calc(20px * var(--fs)), 18cqi, calc(28px * var(--fs))); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text); }
+.home-stat-value .unit { font-size: calc(13.5px * var(--fs)); font-weight: 500; color: var(--text-2); }
+.home-stat-foot { font-size: calc(13px * var(--fs)); color: var(--text-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.home-next { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; padding: 16px; }
+.home-next-text { margin: 0; font-size: calc(16px * var(--fs)); font-weight: 600; line-height: 1.45; color: var(--text); }
+.home-today-go { width: 100%; justify-content: center; min-height: 48px; padding: 10px 18px; font-size: calc(16px * var(--fs)); font-weight: 700; }
+@media (min-width: 768px) {
+  .home-next { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 18px 22px; }
+  .home-today-go { width: auto; min-width: 240px; flex: none; }
+}
+.home-scs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.home-sc { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; text-decoration: none; min-width: 0; }
+.home-sc:hover { border-color: var(--border-strong); text-decoration: none; }
+.home-sc .icon { color: var(--accent); flex: none; }
+.home-sc { container-type: inline-size; }
+/* 捷徑名稱 (最長 5 字「我的單字本」) 依卡片寬度縮放，320px＋特大字級也完整顯示；待加強說明在剩餘空間省略 */
+.home-sc-label { flex: none; white-space: nowrap; font-size: min(1em, calc((100cqi - 30px) / 5)); }
+.home-sc-note { margin-left: auto; font-size: calc(12px * var(--fs)); font-weight: 500; color: var(--text-2); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.home-folds { margin: 14px 0 10px; }
+.home-fold.home-details-fold { display: flex; width: 100%; justify-content: space-between; min-height: 48px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 600; }
+.home-fold.home-details-fold:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.home-fold.home-details-fold .home-fold-icon { width: 20px; height: 20px; color: var(--text-2); }
+.home-details > .section:first-child { margin-top: 8px; }
+.home-details .content-stats { margin-bottom: 12px; }
+.home-dist-more { margin-top: 12px; }
+.home-lastview { margin-top: 12px; }
+@media (max-width: 767px) {
+  .home-scs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-sc { padding: 10px 12px; gap: 8px; }
+  .home-sc-note { font-size: calc(11.5px * var(--fs)); }
+  /* 手機首屏：讓新使用者的主要行動也落在底部導覽上方 (間距略收) */
+  .btn.home-lib { margin-top: 12px; }
+  .home-progress { margin-top: 18px; }
+  .home-progress .section-title { margin-bottom: 10px; }
+  .home-stats { gap: 10px; }
+  .home-stat { gap: 2px; padding: 12px 14px; }
+  .home-next { gap: 10px; margin-top: 12px; padding: 14px; }
+  .home-details .section-head { flex-wrap: wrap; row-gap: 2px; }
+  .home-details .section-head .section-title { flex-shrink: 0; }
+}
+.home-stat-foot .frac { white-space: nowrap; }
+.year-table .th-w { display: inline-block; white-space: nowrap; } /* 窄欄只在詞與詞之間換行 (可學／字義)，不逐字斷行 */
+@media (max-width: 640px) {
+  .home-details .year-table th, .home-details .year-table td { padding: 10px 6px; }
+  .home-details .year-table th[scope="row"] strong { white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  .home-details .year-table th, .home-details .year-table td { padding: 9px 4px; }
+  .home-details .year-table th:first-child, .home-details .year-table td:first-child { padding-left: 10px; }
+  .home-details .year-table td.act { padding-right: 8px; }
+  .home-details .year-table .btn.sm { padding: 5px 8px; }
+}
 .stat-value .unit { font-size: calc(13px * var(--fs)); font-weight: 500; color: var(--text-3); margin-left: 4px; letter-spacing: 0; }
 .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1099px) { .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -826,7 +908,7 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
   margin: 6px 0 0; font-family: var(--font-serif); font-style: italic;
   font-size: calc(15px * var(--fs)); color: var(--accent-ink); letter-spacing: .005em; line-height: 1.45;
 }
-.home-head .hero-motto + .page-desc { margin-top: 4px; }
+.home-head .hero-motto + .page-desc, .home-head .hero-motto + .home-times { margin-top: 6px; }
 
 /* 全站頁尾 */
 .site-footer { margin-left: var(--sidebar-w); padding: 0 32px 30px; color: var(--credit); }
@@ -887,6 +969,10 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
 .entry-meta .ceec-badge + .content-pending, .entry-meta .content-pending + .phon, .entry-meta .ceec-badge + .phon { margin-left: 6px; }
 .phon { font-family: var(--font-sans); font-size: calc(13px * var(--fs)); color: var(--text-2); margin-right: 8px; }
 .phon-ipa { color: var(--text-3); }
+/* Phase 5.2 (U-05)：詞條詳細的英文發音按鈕 (每個詞形一個)；播放中以底色＋外框標示，不支援語音時淡化並以文字說明 */
+.say-btn { width: 32px; height: 32px; margin: -6px 8px -6px -4px; vertical-align: middle; color: var(--accent); }
+.say-btn.speaking { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.say-btn[aria-disabled="true"] { color: var(--text-3); opacity: .7; }
 .entry-detail { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
 .entry-detail.open h4 { margin: 10px 0 4px; font-size: calc(14px * var(--fs)); }
 .detail-label { margin: 8px 0 2px; font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--text-3); }

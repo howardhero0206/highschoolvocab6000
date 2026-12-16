@@ -771,7 +771,7 @@ Phase 3 的以下兩項設計經 Howard 確認維持，作為後續所有會寫�
 | `backupMeta.v1` | `{ lastExportAt, lastImportAt, snoozeUntil, remindDays, welcomeDismissed }`：備份提醒用。`remindDays`（Phase 8.1）為提醒間隔天數 7／14／30，0＝不提醒，沒有時預設 7；`welcomeDismissed`（Phase 8.1）為按「我是第一次使用」的時間，之後不再顯示首次匯入卡片。這兩個欄位只存在本機，不寫入備份檔。 |
 | `tools.v1` | 列印與朗讀頁的選項（範圍、版型、顯示欄位、字體、欄數等）。 |
 | `pwa.v1` | `{ installedAt, lastInstallError, lastCheck }`。 |
-| `settings.v1` 新欄位 | `showNotes`（預設 true）、`motion`（`system`／`reduce`／`full`，預設 `system`）、`homeTools`（`open`／`closed`／`null`＝依裝置：手機收合、電腦展開）。 |
+| `settings.v1` 新欄位 | `showNotes`（預設 true）、`motion`（`system`／`reduce`／`full`，預設 `system`）、`homeTools`（`open`／`closed`／`null`＝依裝置：手機收合、電腦展開）。**Phase 5.2**：`homeDetails`（`open`／`closed`／`null`＝預設收合）＝首頁「詳細學習統計」是否展開；選填欄位，舊設定或舊備份沒有時沿用預設，舊版網站讀到時會忽略。Phase 5.2 首頁改版 (學習總覽) 後 `homeTools` 不再使用、設定頁也移除該選項，但欄位保留，以相容舊設定與舊備份。不新增任何 localStorage 鍵或 IndexedDB 資料表。 |
 
 sessionStorage：`vocab6000Lab.pwa.updating`、`vocab6000Lab.pwa.reloadedAt`、`vocab6000Lab.pwa.snooze`（更新流程防重複重新載入、稍後更新），只在同一個分頁有效。
 

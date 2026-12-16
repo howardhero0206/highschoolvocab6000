@@ -314,8 +314,8 @@ export function createRunner(root, draft, hooks) {
           ${showClock ? `<span class="qz-stat qz-clock" title="${draft.timing.kind === 'whole' ? '整份測驗剩餘時間' : perMs ? '本題剩餘時間' : '已作答時間'}">${icon('clock', 'icon-sm')}<span data-clock>${clockText()}</span></span>` : ''}
         </div>
         <div class="qz-top-actions">
-          <button type="button" class="btn ghost sm" data-qz="nav" aria-expanded="${!!draft.navOpen}" aria-controls="qz-nav">${icon('grid')}<span class="hide-sm">題號</span></button>
-          <button type="button" class="btn ghost sm" data-qz="pause" aria-pressed="${paused}">${icon(paused ? 'play' : 'pause')}<span class="hide-sm">${paused ? '繼續' : '暫停'}</span></button>
+          <button type="button" class="btn ghost sm" data-qz="nav" aria-label="題號" aria-expanded="${!!draft.navOpen}" aria-controls="qz-nav">${icon('grid')}<span class="hide-sm">題號</span></button>
+          <button type="button" class="btn ghost sm" data-qz="pause" aria-label="${paused ? '繼續' : '暫停'}" aria-pressed="${paused}">${icon(paused ? 'play' : 'pause')}<span class="hide-sm">${paused ? '繼續' : '暫停'}</span></button>
           <button type="button" class="btn ghost sm hide-touch" data-qz="focus" aria-pressed="${focus}">${icon('focus')}<span class="hide-sm">專注</span></button>
           <button type="button" class="btn ghost sm hide-touch" data-qz="keys" aria-label="快捷鍵說明">${icon('keyboard')}</button>
         </div>
@@ -368,8 +368,8 @@ export function createRunner(root, draft, hooks) {
       ${mode === 'feedback' ? feedbackHTML(q, a, fav) : ''}
     </article>
     <div class="qz-actions">
-      <button type="button" class="btn" data-qz="prev" ${draft.cur === 0 ? 'disabled' : ''}>${icon('arrow-left')}<span>上一題</span></button>
-      ${exam ? `<button type="button" class="btn ${a.flagged ? 'on' : ''}" data-qz="flag" aria-pressed="${!!a.flagged}">${icon('flag')}<span>${a.flagged ? '取消標記' : '標記待檢查'}</span></button>` : ''}
+      <button type="button" class="btn" data-qz="prev" aria-label="上一題" ${draft.cur === 0 ? 'disabled' : ''}>${icon('arrow-left')}<span>上一題</span></button>
+      ${exam ? `<button type="button" class="btn ${a.flagged ? 'on' : ''}" data-qz="flag" aria-label="${a.flagged ? '取消標記' : '標記待檢查'}" aria-pressed="${!!a.flagged}">${icon('flag')}<span>${a.flagged ? '取消標記' : '標記待檢查'}</span></button>` : ''}
       ${q.type === 'meaning-choice' && speechOK ? `<button type="button" class="btn" data-qz="play" aria-label="播放英文發音">${icon('sound')}<span class="hide-sm">發音</span></button>` : ''}
       <span class="qz-actions-spacer"></span>
       ${!exam && !a.checked ? `<button type="button" class="btn primary" data-qz="check" ${canCheck ? '' : 'disabled'}>${icon('check')}確認答案</button>` : ''}
@@ -404,7 +404,9 @@ export function createRunner(root, draft, hooks) {
   function render() {
     document.body.classList.toggle('qz-focus', focus);
     document.body.classList.toggle('qz-running', true);
+    /* Phase 5.2 (V01)：作答頁補讀屏用的頁面標題 (每頁唯一 h1；畫面不變) */
     root.innerHTML = `<div class="view qz-run${reducedMotion() ? ' reduce' : ''}">
+      <h1 class="sr-only">自我測驗作答(${draft.style === 'exam' ? '考試' : '練習'}模式)</h1>
       <header class="qz-top">${topHTML()}</header>
       <div class="qz-body">${bodyHTML()}</div>
     </div>`;

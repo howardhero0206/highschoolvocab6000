@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 
 DETAIL_CHUNK = 100
-DATA_VERSION = '0.16.2'
+DATA_VERSION = '0.17.0'
 
 
 def dumps(o):
