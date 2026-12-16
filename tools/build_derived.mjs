@@ -498,13 +498,16 @@ export function d2Cue(ix, info, type) {
   答案本身是複數詞形 (earrings、clothes、headphones) 或單一義項整體標示複數 (bacteria「細菌(複數)」) 不受影響。
 */
 const PLURAL_USAGE = /常用複數|通常複數|通常用複數|多用複數|用複數/;
+/* Remediation A PR13 (Howard 2026-12-16 核准)：義項的複數標示是括號內「複數」且不含英文字母 ((複數)、(美式，複數)、(複數，常指一對))；
+   括號內含英文詞形 (brace「牙齒矯正器(複數braces)」) 是「複數詞形為 braces」的詞形說明，不代表目前詞形 brace 本身是複數 */
+const PLURAL_MARK = /[(（][^()（）A-Za-z]*複數[^()（）A-Za-z]*[)）]/;
 export function isPluralForm(x) {
   if ((x.f && x.f.formType) === 'plural') return true;
   const g = String(x.gloss || '');
   if (/[^s]s$/.test(x.tnorm) && /複數/.test(g)) return true;
   // 不規則複數 (bacteria「細菌(複數)」)：每個義項都標示複數 (括號內)，且不是「常用複數」這類用法說明
   const items = g.split(/[；;]/).filter(i => i.trim());
-  return !PLURAL_USAGE.test(g) && items.length > 0 && items.every(i => /[(（][^()（）]*複數[^()（）]*[)）]/.test(i));
+  return !PLURAL_USAGE.test(g) && items.length > 0 && items.every(i => PLURAL_MARK.test(i));
 }
 export function numberFormGate(x) {
   if (isPluralForm(x)) return null;
