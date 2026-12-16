@@ -316,7 +316,7 @@ try {
       return { n: N, cold30: med(times.cold30), warm30: med(times.warm30), day90: med(times.day90), reconcile: med(times.reconcile), raw: times };
     }, PERF_N);
     info.perf = perf;
-    ok(`[效能] ${PERF_N} 筆作答結果：分析可完成且對帳通過 (Headless Chromium 參考值，非實機；門檻待 D-8 決定)`, perf && !perf.fail, perf.fail ? JSON.stringify(perf.fail) : `冷 30 天 ${perf.cold30.toFixed(0)} ms、熱 ${perf.warm30.toFixed(1)} ms、90 天＋L3＋Derived ${perf.day90.toFixed(0)} ms、對帳 ${perf.reconcile.toFixed(0)} ms`);
+    ok(`[效能] ${PERF_N} 筆作答結果：分析可完成且對帳通過 (Headless Chromium 參考值，非實機；D-8 門檻由 phase5-3b 以 10 萬筆驗證)`, perf && !perf.fail, perf.fail ? JSON.stringify(perf.fail) : `冷 30 天 ${perf.cold30.toFixed(0)} ms、熱 ${perf.warm30.toFixed(1)} ms、90 天＋L3＋Derived ${perf.day90.toFixed(0)} ms、對帳 ${perf.reconcile.toFixed(0)} ms`);
     await p.context().close();
   }
 } catch (e) {

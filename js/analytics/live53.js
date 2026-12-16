@@ -12,16 +12,17 @@ import * as qstore from '../quiz/qstore.js';
 import * as store from '../store.js';
 import * as srs from '../srs/engine.js';
 import { retrievability } from '../srs/fsrs.js';
-import { isAvailable } from '../srs/model.js';
+import { isAvailable, isLeech } from '../srs/model.js';
 import { quizAnalysis } from './metrics.js';
-import { bySense, dailyStats } from '../quiz/notebook.js';
+import { bySense, dailyStats, notebookItems, weakLists, WEAK_LISTS } from '../quiz/notebook.js';
 import { resolveRange } from './range.js';
 import { dayIndex } from '../srs/time.js';
 import { buildCatalog, adapt, ADAPTER_VERSION } from './adapter53.js';
 import { aggregate, attemptScores, STATS_VERSION } from './stats53.js';
 import { reconcile, RECONCILE_VERSION } from './reconcile53.js';
+import { diagnose, actionGroups, notebookStatus, intentBreakdown, DIAG_VERSION } from './diagnose53.js';
 
-export const ALGORITHM_VERSION = `${ADAPTER_VERSION}|${STATS_VERSION}|${RECONCILE_VERSION}`;
+export const ALGORITHM_VERSION = `${ADAPTER_VERSION}|${STATS_VERSION}|${RECONCILE_VERSION}|${DIAG_VERSION}`;
 const memo = new Map();
 const MEMO_MAX = 40;
 
@@ -30,7 +31,7 @@ function inputsFor(asOf, options) {
   if (memo.has(key)) return memo.get(key);
   const catalog = buildCatalog(E.getData(), { level: sid => store.getSenseLevel(sid), state: sid => srs.getState(sid), retrievability, isAvailable, now: asOf });
   const attempts = qstore.allAttempts();
-  const adapted = adapt({ results: qstore.allResults(), attempts, catalog, asOf, options });
+  const adapted = adapt({ results: qstore.allResults(), attempts, catalog, entries: E.getData().entries.map(e => e.entryId), asOf, options });
   const v = { catalog, attempts, adapted };
   if (memo.size > MEMO_MAX) memo.clear();
   memo.set(key, v);
@@ -71,5 +72,43 @@ export function catalogInfo(asOf = Date.now()) {
   let level = 0, reviewed = 0, recall = 0, due = 0;
   for (const x of catalog) { if (x.level) level++; if (x.reviewed) reviewed++; if (x.recall != null) recall++; if (x.due) due++; }
   return { total: catalog.length, level, reviewed, recall, due };
+}
+/* Phase 5.3B：30 天字義診斷、題型能力、Level／多義字、下一步行動排序 (只讀；錯題本狀態只附註) */
+export function diagnoseNow({ asOf = Date.now(), level = 'all', source = 'all', options = {} } = {}) {
+  if (!E.isReady() || !qstore.isReady()) return null;
+  const key = `diag|${E.getVersion()}|${asOf}|${level}|${source}|${ALGORITHM_VERSION}|${options.listeningDiagnostic === true}`;
+  if (memo.has(key)) return memo.get(key);
+  const { catalog, attempts, adapted } = inputsFor(asOf, options);
+  const diag = diagnose({ catalog, rows: adapted.rows, asOf, level, source });
+  const stats = bySense(qstore.allResults());
+  const nb = notebookStatus(notebookItems(stats, qstore.getNotes()));
+  const res = { algorithmVersion: ALGORITHM_VERSION, quality: adapted.quality, diag, actions: actionGroups(diag.senses), notebook: nb, intents: intentBreakdown(adapted.rows, attempts) };
+  memo.set(key, res);
+  return res;
+}
+/* 既有 8 類弱點 (錯題本規則原樣計算，與測驗頁「弱點分析」相同的輸入)；highfreq 沒有歷屆對照資料時標示不可用 */
+export function legacyWeakness(asOf = Date.now()) {
+  if (!E.isReady() || !qstore.isReady()) return null;
+  const key = `weak|${E.getVersion()}|${asOf}`;
+  if (memo.has(key)) return memo.get(key);
+  const data = E.getData();
+  const allSenses = [];
+  data.entries.forEach(e => (e.senses || []).forEach(s => allSenses.push({ s, e })));
+  const leech = new Set();
+  try {
+    if (srs.isReady()) { const c = srs.ctx(asOf, () => true); allSenses.forEach(({ s }) => { if (isLeech(c.forget(s.senseId))) leech.add(s.senseId); }); }
+  } catch (e) { /* 排程尚未就緒：反覆遺忘清單為空 (與測驗頁相同) */ }
+  const stats = bySense(qstore.allResults());
+  const notes = qstore.getNotes();
+  const lists = weakLists(stats, notes, { now: asOf, level: sid => store.getSenseLevel(sid), leech: sid => leech.has(sid), allSenses });
+  const highfreqAvailable = data.entries.some(e => e._ && Array.isArray(e._.years) && e._.years.length >= 2);
+  const items = notebookItems(stats, notes);
+  const res = {
+    lists: lists.map(l => ({ key: l.key, title: l.title, count: l.senseIds.length, senseIds: l.senseIds, available: l.key !== 'highfreq' || highfreqAvailable })),
+    keys: WEAK_LISTS.map(l => l.key),
+    notebook: { items: items.length, active: items.filter(x => x.status === 'active').length, retested: items.filter(x => x.status === 'retested').length, improved: items.filter(x => x.status === 'improved').length, hidden: items.filter(x => x.hidden).length },
+  };
+  memo.set(key, res);
+  return res;
 }
 export function clearMemo() { memo.clear(); }

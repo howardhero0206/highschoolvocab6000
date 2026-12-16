@@ -11,14 +11,14 @@
         作答中作廢的題目不會產生結果列 (記在 attempt.voided)，放棄的測驗也不會寫入結果，
         所以 voided／abandoned 只會出現在舊版或匯入的 attempt.status＝abandoned。
      4. 語音播放失敗沒有任何紀錄 (G-01)：audioFailed 一律 false (沒有失敗證據)，另以 audioEvidence 標示「無紀錄」；
-        聽力兩題型是否可作為字義診斷證據由 options.listeningDiagnostic 決定 (預設 false，待 Howard D-1 決定)。
+        聽力兩題型是否可作為字義診斷證據由 options.listeningDiagnostic 決定 (預設 false，Howard D-1 正式決策)。
      5. 沒有等價題面資料：equivalenceKey 一律 null，以固定 questionId 判斷同一題 (G-05)。
-     6. 歷史級別由穩定官方 ID 解析 (G-07)；不在目前字庫的字義 (停用或未知) 合併為一類 (G-08，D-6 建議)。
+     6. 歷史級別由穩定官方 ID 解析 (G-07)；不在目前字庫的字義在統計中合併為一類，品質計數另分停用字義／未知映射 (D-6)。
    ========================================================================== */
 import { SENSE_RE, levelOf, entryOf } from '../ids.js';
 import { QUIZ_TYPES } from '../quiz/types.js';
 
-export const ADAPTER_VERSION = '5.3A-1';
+export const ADAPTER_VERSION = '5.3A-2';
 export const TYPES = Object.freeze(QUIZ_TYPES.map(t => t.key));
 const TYPE_SET = new Set(TYPES);
 export const LISTENING_TYPES = Object.freeze(['listening', 'listen-spell']);
@@ -126,19 +126,24 @@ function unitPoints(r, snap) {
 }
 
 /*
-  results：作答結果陣列 (可為已清理或原始紀錄)；attempts：測驗紀錄陣列；catalog：buildCatalog() 結果 (或 Set／Map of senseId)
+  results：作答結果陣列 (可為已清理或原始紀錄)；attempts：測驗紀錄陣列；catalog：buildCatalog() 結果 (或 Set／Map of senseId)；entries：官方詞條 ID 清單 (選填，用於區分停用字義／未知映射)
   asOf：分析時間 (UTC 毫秒)；晚於 asOf 的結果視為不合法 (裝置時鐘錯誤)，不納入但計數。
   options.listeningDiagnostic：聽力兩題型可否作為字義診斷證據 (預設 false，D-1)
   回傳 { version, asOf, rows, excluded, quality, attempts: { total, submitted, abandoned, other, voidedQuestions, withoutResults, partial } }
   品質計數恆等式：raw＝invalid＋duplicate＋conflict＋conflictIds＋future＋abandoned＋kept
 */
-export function adapt({ results = [], attempts = [], catalog = [], asOf, options = {} } = {}) {
+export function adapt({ results = [], attempts = [], catalog = [], entries = null, asOf, options = {} } = {}) {
   if (!Number.isFinite(asOf)) throw new Error('adapt: asOf is required');
-  const inCatalog = catalog instanceof Map || catalog instanceof Set ? (sid => catalog.has(sid)) : (() => { const s = new Set(catalog.map(x => x.senseId)); return sid => s.has(sid); })();
+  /* 目前字庫：只算 active 字義 (buildCatalog 全部為 active)；詞條集合用於區分「停用字義」與「未知映射」(D-6) */
+  const activeIds = catalog instanceof Map || catalog instanceof Set ? new Set(catalog.keys()) : new Set(catalog.filter(x => x && x.active !== false).map(x => x.senseId));
+  const inCatalog = sid => activeIds.has(sid);
+  /* 官方詞條：entries (data.entries 的 entryId，含沒有有效字義的詞條) 優先，否則由字庫推得 */
+  const entryIds = new Set(entries ? [...entries] : [...activeIds].map(entryOf).filter(Boolean));
+  if (!entries && Array.isArray(catalog)) catalog.forEach(x => { if (x && x.entryId) entryIds.add(x.entryId); });
   const listenDiag = options.listeningDiagnostic === true;
   const q = {
     raw: 0, invalid: 0, future: 0, duplicate: 0, conflict: 0, conflictIds: 0, abandoned: 0, legacyOutcome: 0,
-    noAttempt: 0, noSnapshot: 0, snapshotMismatch: 0, unknownType: 0, noQuestionId: 0, notInCatalog: 0, sourceConflict: 0,
+    noAttempt: 0, noSnapshot: 0, snapshotMismatch: 0, unknownType: 0, noQuestionId: 0, notInCatalog: 0, retiredSense: 0, unknownMapping: 0, sourceConflict: 0,
     listeningRows: 0, kept: 0,
   };
   const A = new Map();
@@ -195,7 +200,9 @@ export function adapt({ results = [], attempts = [], catalog = [], asOf, options
     const snapOk = !!snap && snapshotMatches(snap, base);
     if (snap && !snapOk) q.snapshotMismatch++;
     const official = inCatalog(r.senseId);
-    if (!official) q.notInCatalog++;
+    /* D-6：不在目前字庫再分兩種原因 (介面可合併呈現)：官方詞條仍在、但這個字義已不在目前字庫＝停用字義；詞條也不在＝未知映射 */
+    const mapping = official ? 'active' : entryIds.has(entryOf(r.senseId)) ? 'retired' : 'unknown';
+    if (!official) { q.notInCatalog++; if (mapping === 'retired') q.retiredSense++; else q.unknownMapping++; }
     const src = classifySource({ questionId: qid, source: r.source }, snapOk ? snap : null);
     if (src.conflict) q.sourceConflict++;
     const listening = LISTEN_SET.has(type);
@@ -216,6 +223,7 @@ export function adapt({ results = [], attempts = [], catalog = [], asOf, options
       trusted: true,
       submitted: true,
       officialMapping: official,
+      mappingStatus: mapping,
       diagnosticEligible: attemptKnown && official && !!qid && type !== 'unknown' && (!listening || listenDiag),
       voided: false,
       abandoned: false,

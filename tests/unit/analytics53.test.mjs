@@ -273,7 +273,7 @@ test('buildCatalog：只用唯讀存取函式；recall 只取 review 狀態，�
 /* ---------------- 靜態檢查：只讀 ---------------- */
 const src = f => readFileSync(join(ROOT, f), 'utf8');
 const code = f => src(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const PURE = ['js/analytics/adapter53.js', 'js/analytics/stats53.js', 'js/analytics/reconcile53.js'];
+const PURE = ['js/analytics/adapter53.js', 'js/analytics/stats53.js', 'js/analytics/reconcile53.js', 'js/analytics/diagnose53.js'];
 test('靜態檢查：純計算模組只引用純計算模組，沒有任何儲存 API', () => {
   const allowed = new Set(['../ids.js', '../quiz/types.js', '../srs/time.js', './adapter53.js', './stats53.js']);
   for (const f of PURE) {
@@ -288,7 +288,7 @@ test('靜態檢查：即時接線只呼叫讀取函式', () => {
   const READ = {
     qstore: new Set(['allResults', 'allAttempts', 'getNotes', 'isReady']),
     store: new Set(['getSenseLevel']),
-    srs: new Set(['getState']),
+    srs: new Set(['getState', 'isReady', 'ctx']),
     E: new Set(['getVersion', 'getData', 'isReady', 'facts', 'getDims', 'scope']),
   };
   for (const [mod, ok] of Object.entries(READ)) {
@@ -297,6 +297,14 @@ test('靜態檢查：即時接線只呼叫讀取函式', () => {
     used.forEach(fn => assert.ok(ok.has(fn), `live53 呼叫 ${mod}.${fn}`));
   }
   assert.ok(!/indexedDB|localStorage|sessionStorage|caches\.|snapNow|putToday|submitAttempt|updateNotes|applyQuizImport|rate\(|setSenseLevel|metaPut/.test(s));
+});
+test('靜態檢查：入口預覽只使用既有授權閘門的讀取函式，不組卷、不開始測驗、不寫入', () => {
+  const s = code('js/analytics/entry53.js').replace(/^import .*$/gm, '');
+  const imps = [...src('js/analytics/entry53.js').matchAll(/^import .* from '([^']+)';$/gm)].map(m => m[1]);
+  assert.deepEqual(imps.sort(), ['../quiz/availability.js', '../quiz/bank.js', '../quiz/builder.js', '../quiz/types.js']);
+  const used = [...s.matchAll(/\bbank\.(\w+)/g)].map(m => m[1]);
+  used.forEach(fn => assert.ok(['typeAllowed', 'questionAllowed', 'typeLoaded'].includes(fn), `entry53 呼叫 bank.${fn}`));
+  assert.ok(!/buildQuiz|newDraft|startFrom|begin\(|submitAttempt|saveDraft|indexedDB|localStorage|sessionStorage|caches\.|qstore|store\./.test(s));
 });
 test('靜態檢查：受基準保護的學習紀錄程式沒有被 5.3A 修改 (由 phase5_baseline_check 另行比對雜湊)', () => {
   /* 只確認 5.3A 新檔案沒有被受保護檔案引用 (受保護檔案不需要知道新層存在) */

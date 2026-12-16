@@ -17,7 +17,7 @@
 import { DAY, dayIndex, dayKeyOfIndex } from '../srs/time.js';
 import { TYPES, SOURCE_KEYS } from './adapter53.js';
 
-export const STATS_VERSION = '5.3A-1';
+export const STATS_VERSION = '5.3A-2';
 export const DAYS_OPTIONS = Object.freeze([7, 30, 90, 'all']);
 export const LEVEL_OPTIONS = Object.freeze([1, 2, 3, 4, 5, 6, 'all']);
 
@@ -63,6 +63,7 @@ export function aggregate({ catalog = [], rows = [], asOf, days = 30, level = 'a
   cat.forEach((s, sid) => { if (s.active === true && (level === 'all' || s.ceecLevel === level)) scope.set(sid, s); });
 
   const history = tally(), current = tally(), notIn = tally();
+  const notInBy = { retired: tally(), unknown: tally() };       // D-6：介面合併為「不在目前字庫」，計數保留兩種原因
   const bySource = Object.fromEntries(SOURCE_KEYS.map(k => [k, tally()]));
   const byType = new Map([...TYPES, 'unknown'].map(t => [t, tally()]));
   const byLevel = new Map([1, 2, 3, 4, 5, 6].map(l => [l, tally()]));
@@ -72,14 +73,15 @@ export function aggregate({ catalog = [], rows = [], asOf, days = 30, level = 'a
   for (const r of rows) {
     if (!inWin(w, r.at)) continue;
     if (source !== 'all' && r.source !== source) continue;
-    const s = cat.get(r.senseId);
+    /* 契約：officialMapping＝false 的列 (adapter 只在不在目前字庫時給 false) 一律視為不在目前字庫，以歷史級別歸級 */
+    const s = r.officialMapping === false ? null : cat.get(r.senseId);
     const lv = s ? s.ceecLevel : r.level;
     if (level !== 'all' && lv !== level) continue;
     put(history, r);
     if (bySource[r.source]) put(bySource[r.source], r);
     const d = dayIndex(r.at);
     let hd = histDay.get(d); if (!hd) { hd = tally(); histDay.set(d, hd); } put(hd, r);
-    if (!s || !scope.has(r.senseId)) { put(notIn, r); continue; }
+    if (!s || !scope.has(r.senseId)) { put(notIn, r); put(notInBy[r.mappingStatus === 'retired' ? 'retired' : 'unknown'], r); continue; }
     put(current, r);
     points += r.points || 0;
     put(byType.get(byType.has(r.type) ? r.type : 'unknown'), r);
@@ -113,6 +115,7 @@ export function aggregate({ catalog = [], rows = [], asOf, days = 30, level = 'a
     history: out(history),
     current: out(current),
     notInCatalog: out(notIn),
+    notInCatalogBy: { retired: out(notInBy.retired), unknown: out(notInBy.unknown) },
     coverage: { covered, total: scope.size, rate: scope.size ? covered / scope.size : null },
     bySource: Object.fromEntries(SOURCE_KEYS.map(k => [k, out(bySource[k])])),
     byType: [...byType.entries()].map(([type, x]) => ({ type, ...out(x) })),

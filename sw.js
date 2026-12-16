@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.17.0';
-const BUILD = '89a11d3e7ad5';
+const BUILD = 'b029e3aaa892';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -41,19 +41,21 @@ const CORE = [
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","d7fe7ce2287189d256766b42bb7641f9c0ac185bd86bc018df28d7ec90222ef0",332449],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
-  ["js/analytics/adapter53.js","b7246944fe6f7c5037163b4344002ec544ac2191a2881b412caf8a1e26466e49",14599],
+  ["js/analytics/adapter53.js","8f204984b8a7d587c4014a1d05cf4d84d3038951ee61edb4c94a20062aa82325",15667],
   ["js/analytics/advice.js","0ed6c7d2055aa6aba5ce64860dcb18656f15a44f4d0a4aec670e5cc4a9590007",7254],
   ["js/analytics/astore.js","2248037dc7c911b12bb3bc5412525e0ea2c07ee53048e542cd6a5ab9c3d4a6ef",13160],
   ["js/analytics/charts.js","1c05c52f6235c9994eddbfa5bc2213de5bd8f20943281e369bb0039514baa847",15788],
   ["js/analytics/diagnose.js","0ff825d0a99c0349664b8e3a034cbfd67594cfecd663d18af79f76699169b878",11589],
+  ["js/analytics/diagnose53.js","e64a728a03108c26d60b4975a91eebeb1957532736b7b98771be5d5966fcd98a",18358],
   ["js/analytics/engine.js","b484e50fb2b4bf707a5018e222b24f9006df90e0c6a18d29236cac39164210f6",6631],
+  ["js/analytics/entry53.js","4aef8367ed75880bf6b94b90ce3fa0d90162110e80cd5c996be508049ab97c8a",6552],
   ["js/analytics/facts.js","607abc5763238698070b70fb83f01ef124d0e2eb2486f062ef84f97fb74a97e1",11526],
-  ["js/analytics/live53.js","be1a5304db03d19b199d78d5f6c671847ad9c4d47607c00c2ee38d69ce0c8b8d",4982],
+  ["js/analytics/live53.js","3ebc183fcaff12c3588f688ca2954aafc1e935dc4a46f719157010f05f29e57a",7816],
   ["js/analytics/metrics.js","ae645cf5cb36a08aa37a2460f3f7da7444f5ad4390bbdb010e166030c7ed938a",26996],
   ["js/analytics/range.js","a3d2d625f185a06a5e4ab236c169704969dbff4b696d4caf37a3d30417520ca8",5123],
-  ["js/analytics/reconcile53.js","f51d18d6fbfe0d81012c4e1228b10e565af6e4c9e3bae8506bf217421a1f534c",10008],
+  ["js/analytics/reconcile53.js","9e8f1fa529c510aa930f6d6819518f3c035ea07277504d2d7520ef2533f18d67",10210],
   ["js/analytics/report.js","e46742a80bd17eaef915f819cc038a20eb2b9838e7cbff2cd5680d80f4a5ea6f",11686],
-  ["js/analytics/stats53.js","d82164186cef92bed7779700bc9dfc3a2155242d176051ea8fd74980052619e0",9145],
+  ["js/analytics/stats53.js","69fb474a0883d119e00c267ad0970d362458b6207066c09f2df8502cb4505c9b",9632],
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
   ["js/app.js","dbda66818c4b65169d3537946cf6c1a626ff96ab33cbd9a7e607e181c1416c4d",20388],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],

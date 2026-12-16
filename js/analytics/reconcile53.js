@@ -11,7 +11,7 @@
 import { dayIndex, dayKeyOfIndex } from '../srs/time.js';
 import { unitsOfQuestion } from './adapter53.js';
 
-export const RECONCILE_VERSION = '5.3A-1';
+export const RECONCILE_VERSION = '5.3A-2';
 const eq = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-9 : JSON.stringify(a) === JSON.stringify(b));
 
 /*
@@ -32,6 +32,7 @@ export function reconcile({ adapted, agg, existing = {}, attempts = [], inCatalo
   /* 2. 加總一致 */
   const sum = (list, k = 'n') => list.reduce((s, x) => s + x[k], 0);
   add('history=current+notInCatalog', agg.history.n, agg.current.n + agg.notInCatalog.n, '全部有效歷史＝目前有效教材＋不在目前字庫');
+  if (agg.notInCatalogBy) add('notInCatalog=retired+unknown', agg.notInCatalog.n, agg.notInCatalogBy.retired.n + agg.notInCatalogBy.unknown.n, '不在目前字庫＝停用字義＋未知映射 (D-6)');
   add('sum-byType', agg.current.n, sum(agg.byType), '13 題型＋未知題型加總＝目前有效教材');
   add('sum-byLevel', agg.current.n, sum(agg.byLevel), 'Level 1～6 加總＝目前有效教材');
   add('sum-byEntry', agg.current.n, sum(agg.byEntry), '詞條加總＝目前有效教材');
