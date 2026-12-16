@@ -29,7 +29,7 @@
     {
       "ruleId": "R-word-choice",
       "questionType": "word-choice",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "pinnedVersions": [
         "1.2.0"
       ],
@@ -55,13 +55,21 @@
         "1.4.0 (PR17)：構式提示只遮住目標字，保留目標字前後的原始標點 (in the ___, sb does sth)；教材搭配不改",
         "1.4.0 (D-23)：已知字義表補充 within adv.「在裡面」(exclusion selection)：within 與 inside 不同時當誘答 (不改正式教材)",
         "1.4.0 (MULT-03)：倍數動詞正解維持現行混合策略：合格同類誘答 3 個以上選 3 個；2 個＋1 個合格一般動詞；1 個＋2 個；0 個選 3 個合格一般動詞；全部合法誘答不足 3 個暫緩命題。一般動詞後備仍須通過官方級距、詞性、及物性、答案唯一性、字義互斥及詞形閘門 (不放寬)",
-        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查 (語言內容不變、只改規則版本的題目另附內容等價證明，舊判定只當歷史證據)；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；沒有 1.3.0 的授權題"
+        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查 (語言內容不變、只改規則版本的題目另附內容等價證明，舊判定只當歷史證據)；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；沒有 1.3.0 的授權題",
+        "1.5.0 (B1V2) (Phase 5.1 D2 Remediation B，Howard 2026-12-16 18:46 台北核准 D-01～D-19；引擎 1.6.0)：中翻英誘答依逐義項語法數判斷：P＝教材 countability plural-only 的名詞字義 (含無 s 字尾的 cattle、police、people)，M＝以 s 結尾的混合語法數字義 (headquarters、statistics「統計數字」、ethics「倫理規範」)；一般正解 (非 P) 不用 P 或 M 誘答；義項另指複數詞形 (brace「(複數braces)」) 或「(常用複數)」用法說明且詞頭不是複數形者不當 P；教材欄位待審的 gum「牙齦」、allowance「體諒；考量(固定片語)」列 content/derived-number-review.json，不當 P 依據 (不改教材)",
+        "1.5.0 (MFIX／PMIXN)：M 正解只配非 P 名詞，教材詞形為複數者 (headquarters) 優先以 s 結尾的非 P 誘答 (不足時才用其他非 P 名詞，不依 s 外觀硬湊)；詞形不以 s 結尾的 P 正解 (cattle) 誘答混用 P 與非 P 時改為三個 P (沒有 3 個 P 時改為三個非 P)，避免只剩正解的語法數外露",
+        "1.5.0 (B2U2)：計量單位 (foot、inch、mile、pound、gallon、ounce、cent、dollar、yard、pint…，中文為計量單位) 為對稱類別：計量單位正解只配計量單位，一般正解不用計量單位誘答；同級只有一個溫標 (Fahrenheit、Celsius) 時中文「溫標」重疊不放寬，逐題暫緩",
+        "1.5.0 (B2V2)：文法術語逐義項判斷：純文法 (所有義項標示 (文法)，或文法術語清單字＋文法中文) 及語音術語 (vowel、consonant、syllable) 正解只配同類，純文法優先純文法、語音優先語音 (不足時以另一類語言學術語後備)，一般正解不用純文法術語；混合義項 (feminine「女性特質；陰性(文法)」) 當一般名詞；同類不足 3 個時不出題 (perfect「完成式(文法)」自動停出，不列 holds)",
+        "1.5.0 (B3P／PR10／B3D)：一般正解不用答語 (yes、no)、時間標記 (am、pm)、分配副詞、數值性質 (even、odd)、順序指涉定語 (latter、former) 當誘答；軟類別正解 (程度副詞、順序副詞、時間副詞、指示限定詞、縮寫) 優先同類誘答 (不足時遞減，不放寬其他閘門)；what、which 等疑問限定詞歸限定詞；little 這類另有描述性尺寸義項 (小的) 的限定詞當一般形容詞",
+        "1.5.0 (SELONLY，D-05)：content/derived-competitors.json selectionOnly 15 筆 (then／next、very／pretty／quite／rather、off／out，past「當時的」，very／quite／pretty／rather／too／any「多麼」) 只在中翻英選取誘答時比對：誘答本字的選取專用字義與題幹中文相近即不選 (單向，不加入已知字義表；拼字、例句填空、英翻中、聽音辨義、聽音拼字不受影響)；how「多麼」改用 off／ago／ill，then「當時的」改用 recent／current／future",
+        "1.5.0 (逐題暫緩，D-04／D-08～D-10)：OK n.、TV、am、pm、no n.、yes n.、latter、Fahrenheit、Celsius、lead「導致；通向」、serve「起…作用；有助於」中翻英由 Howard 核准逐題暫緩 (derived-holds.json phase-hold，附原始 SHA-256 及恢復條件)；同字義其他題型不變",
+        "1.5.0：版本遷移：1.4.0 的 D2 候選題 (未授權) 一律以 1.5.0 重新產生並重新審查 (內容不變、只改規則版本的題目另附內容等價證明，舊判定只當歷史證據)；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊，不重新組題；沒有 1.3.0、1.4.0 的授權題"
       ]
     },
     {
       "ruleId": "R-spelling",
       "questionType": "spelling",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "pinnedVersions": [
         "1.2.0"
       ],
@@ -83,7 +91,12 @@
         "1.4.0 (D-22)：構式提示登錄 taste vi.「嚐起來」(taste good → ___ good)、work vt.「操作」(work a machine → ___ a machine)，只用教材既有核准搭配，revision 不變",
         "1.4.0 (SP-02)：coordinate 拼字題 (S001 vt.) 依 Howard 逐題核定變體接受英式拼法 co-ordinate (10 個英文字母、11 個字元)；不全域忽略連字號，未核准的連字號位置及空格形式仍判錯；其他字的連字號變體須另案提案",
         "1.4.0 (D-20)：五組拼字競爭字依核准義項登錄 (drop「滴下」、horrific「可怕的」、wacky「古怪的；異想天開的」、swell「增加；膨脹(數量或規模)」、rush「迅速移動」)，只用於排除，不加入 acceptedAnswers；聽音拼字不套用 (notFor)；對 D4 例句填空的作用暫緩到 D4 獨立審查 (deferredFor，相關 D4 題目在審查完成前不可授權)。五道 D2 拼字題暫緩命題 (Howard 核准 phase-hold，附原始 SHA-256 及恢復條件)",
-        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；PR13／PR01／PR14 只作用於中翻英誘答，拼字題不受影響"
+        "1.4.0：版本遷移：1.3.0 的 D2 候選題 (未授權) 一律以 1.4.0 重新產生並重新審查；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；PR13／PR01／PR14 只作用於中翻英誘答，拼字題不受影響",
+        "1.5.0 (D-06／D-07) (Phase 5.1 D2 Remediation B，Howard 2026-12-16 18:46 台北核准 D-01～D-19；引擎 1.6.0)：構式提示登錄新增 gentle adj.「溫柔的；輕柔的」(a gentle touch)、term n.「學期；期間」(a term of office，附搭配中文「任期」，showColZh)、terminal n.「航廈；終端站」(an airport terminal，題幹及解析只顯示既有義項「航廈」，meaningFocus；答案唯一性仍以完整字義檢查)；caution n.「警告；告誡」改用 issue a caution；只用教材既有核准搭配，revision 不變",
+        "1.5.0 (D-07／D-09)：登錄 priority register 的字義以登錄搭配優先於既有 PHRASE 規則：lead vi.「導致；通向」拼字題改用 lead to trouble (___ to trouble)；只作用於登錄的字義及題型，同詞條其他字義不受影響",
+        "1.5.0 (D-11～D-13)：premise S001「前提；假設」拼字題依 Howard 逐題核定變體接受 premiss (7 個字母，與提示相同)；只限 Q-CEEC108-L5-0652-S001-SPD01，S002 及其他題型不適用；brassière 不列變體 (Unicode 正規化另案，brassiere 拼字暫緩)；independency 是不同字，不列為 independence 的拼法變體",
+        "1.5.0 (逐題暫緩，D-08)：caution vt.、growl、joke、off、independence、estimate (原 6 題競爭字)、slip、halt、further、panel、sensitivity (構式提示不採用)、brassiere、consumer 拼字由 Howard 核准逐題暫緩 (derived-holds.json phase-hold，附原始 SHA-256 及恢復條件)；同字義其他題型不變",
+        "1.5.0：版本遷移：1.4.0 的 D2 候選題 (未授權) 一律以 1.5.0 重新產生並重新審查 (內容不變、只改規則版本的題目另附內容等價證明)；已授權固定題 1.2.0 (pinnedVersions) 維持授權時的內容及雜湊；聽音拼字 R-listen-spell 1.2.0 不改版 (selectionOnly、meaningFocus 不作用於聽音拼字)"
       ]
     },
     {
