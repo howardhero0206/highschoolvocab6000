@@ -40,7 +40,7 @@ const AXE = axeSource();
 const ORIGINAL_TABS = ['overview', 'levels', 'years', 'poly', 'trends', 'quiz', 'review', 'diag', 'plans', 'report'];
 const VIEWS = ['overview', 'weak', 'senses', 'types', 'trend'];
 
-async function newContext(browser, { width = 1280, height = 860, theme = 'light', noSpeech = false, scale = 1 } = {}) {
+async function newContext(browser, { width = 1280, height = 860, theme = 'light', noSpeech = false, scale = SHOTS ? 2 : 1 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, colorScheme: theme, serviceWorkers: 'block' });
   await ctx.addInitScript(([th, ns]) => {
     try {
@@ -541,6 +541,20 @@ try {
     ok('[B14] 離線＋沒有語音：聽力題不開放 (0 題、確認停用)，並說明原因', ['no-eligible-questions', 'offline-not-downloaded'].includes(b14.st) && b14.dis && /離線/.test(b14.env) && /語音/.test(b14.env), JSON.stringify(b14));
     await c5.setOffline(false);
     await c5.close();
+  }
+
+  /* ============ 實機效能量測頁 (tests/perf/insight-device.html；只在預覽網址使用) 可執行、可還原 ============ */
+  {
+    const c7 = await newContext(browser, { width: 390, height: 844 });
+    const ph = await newPage(c7);
+    await ph.goto(BASE + 'tests/perf/insight-device.html');
+    await ph.selectOption('#n', '2000'); await ph.check('#agree'); await ph.click('#run');
+    await ph.waitForFunction(() => window.__v6kPerfHarness.result || /量測失敗/.test(document.querySelector('#log').textContent), null, { timeout: 300000 });
+    const hr = await ph.evaluate(() => window.__v6kPerfHarness.result);
+    await ph.click('#restore'); await ph.waitForFunction(() => /已還原|還原失敗/.test(document.querySelector('#log').textContent), null, { timeout: 120000 });
+    const restored = await ph.evaluate(() => /已還原量測前資料/.test(document.querySelector('#log').textContent));
+    ok('[I25] 實機效能量測頁：注入正式 App 模組、3 次量測 (冷／暖／記憶體)、可還原量測前資料 (2,000 筆檢查)', !!hr && hr.n === 2000 && hr.results.coldUI.runs.length === 3 && hr.app.build && restored && !ph.errs.length, JSON.stringify(hr ? { n: hr.n, coldUI: hr.results.coldUI, firstOpen: hr.firstOpen, build: hr.app.build, restored } : ph.errs.slice(0, 2)));
+    await c7.close();
   }
 
   /* ============ 效能 (C-08／D-8) ============ */

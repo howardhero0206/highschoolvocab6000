@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vocab 6000｜學習診斷實機效能量測 (Phase 5.3C／D-8)</title>
+<!--
+  Phase 5.3C 實機效能量測頁 (D-8)：只供預覽網址 (例如 rawcdn.githack.com/<repo>/<commit>/tests/perf/insight-device.html) 使用。
+  - 不在正式網站：tools/build_site.mjs 禁止 tests/ 進入 GitHub Pages 產物；本頁在 *.github.io 會拒絕執行。
+  - 以 iframe 開啟同一個 commit 的正式 App，注入與 tests/e2e/phase5-3c.mjs 相同的 10 萬筆產生器與量測程式，
+    使用 App 本身的模組 (同一個網址＝同一份模組)，量測正式畫面的計算＋繪製時間及記憶體。
+  - 量測前先在記憶體保留原本的預覽資料，量測後可按「還原量測前資料」。
+-->
+<style>
+  :root { color-scheme: light dark; --brand: #203D63; --line: #c9d3e0; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif; background: #F1F5FA; color: #101827; }
+  @media (prefers-color-scheme: dark) { body { background: #101827; color: #e8eef6; } .card { background: #1B293D !important; } }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.25rem; color: inherit; margin: 0 0 8px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+  .warn { border-color: #b45309; }
+  button, select { font: inherit; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button:disabled { opacity: .5; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 50vh; overflow: auto; }
+  iframe { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .pass { color: #15803d; font-weight: 700; } .fail { color: #b91c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>學習診斷實機效能量測 (D-8)</h1>
+  <div class="card warn" role="note">
+    <p><b>只在預覽網址使用。</b>量測會用模擬作答紀錄<b>取代這個預覽網址</b>的學習紀錄 (正式網站 howardhero0206.github.io 的資料不受影響)。量測前的資料會先保留在這個分頁，結束後可按「還原量測前資料」。</p>
+    <p>請關閉其他 App、接上電源、螢幕保持開啟；量測約 1～5 分鐘。結果是這台裝置的實測值。</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <label>裝置類型 <select id="profile"><option value="mobile">手機 (冷 ≤4 秒)</option><option value="desktop">桌機 (冷 ≤2 秒)</option></select></label>
+      <label>作答紀錄 <select id="n"><option value="100000">100,000 筆 (D-8)</option><option value="20000">20,000 筆 (試跑)</option><option value="2000">2,000 筆 (檢查用)</option></select></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="agree"> 我了解會暫時取代這個預覽網址的學習紀錄</label>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="run" disabled>開始量測</button>
+      <button type="button" id="restore" disabled>還原量測前資料</button>
+      <button type="button" id="copy" disabled>複製結果</button>
+      <button type="button" id="save" disabled>下載結果 JSON</button>
+    </div>
+  </div>
+  <div class="card"><h2 style="font-size:1rem;margin:0">結果</h2><div id="verdict" aria-live="polite"></div><pre id="log"></pre></div>
+  <iframe id="app" title="Vocab 6000 (量測中)" src="about:blank"></iframe>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s);
+const logEl = $('#log');
+const log = m => { logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+const BASE = new URL('../../', location.href).href;
+const frame = $('#app');
+let RESULT = null, ORIGINAL = null;
+
+if (/\.github\.io$/i.test(location.hostname)) {
+  $('#run').disabled = true; $('#agree').disabled = true;
+  log('這裡是正式網站，不執行量測。請改用預覽網址 (例如 rawcdn.githack.com)。');
+} else {
+  $('#agree').addEventListener('change', e => { $('#run').disabled = !e.target.checked; });
+}
+
+const wait = (fn, ms = 60000, step = 100) => new Promise((res, rej) => {
+  const t0 = Date.now();
+  const tick = () => { let v; try { v = fn(); } catch (e) { v = null; } if (v) return res(v); if (Date.now() - t0 > ms) return rej(new Error('逾時')); setTimeout(tick, step); };
+  tick();
+});
+
+/* 注入到 App (iframe) 的量測程式：與 tests/e2e/phase5-3c.mjs 的產生器及 measure() 相同 */
+const HELPER = base => `
+import * as B from '${base}js/backup.js';
+import * as L from '${base}js/analytics/live53.js';
+import { getData } from '${base}js/data.js';
+import * as T from '${base}js/quiz/types.js';
+const frame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+async function snapshot() { return JSON.stringify(await B.buildBackup()); }
+async function restore(json) { await B.applyBackup(await B.parseBackup(JSON.parse(json)), 'replace', { noSafety: true, allowNoSafety: true }); }
+async function seed(N) {
+  const D = getData();
+  const sids = D.entries.flatMap(e => e.senses.map(s => s.senseId));
+  const TYPES = T.QUIZ_TYPES.map(t => t.key);
+  const now = Date.now(), DAY = 86400000;
+  let x = 4242; const rnd = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  const results = [], attempts = [];
+  for (let a = 0; a * 25 < N; a++) {
+    const at = now - Math.floor(rnd() * 120 * DAY) - 1000, questions = [], answers = [];
+    for (let k = 0; k < 25 && a * 25 + k < N; k++) {
+      const o = rnd(), outcome = o < 0.62 ? 'correct' : o < 0.9 ? 'wrong' : 'unanswered';
+      const sid = sids[Math.floor(rnd() * sids.length)], type = TYPES[Math.floor(rnd() * TYPES.length)], qid = 'Q-' + sid + '-PF' + type.length;
+      const mt = type === 'matching';
+      questions.push(mt ? { type, pairs: [{ senseId: sid, questionId: qid, meaning: 'x' }] } : { type, senseId: sid, questionId: qid, options: [], correctIndex: 0 });
+      answers.push({ value: mt ? [0] : 0 });
+      results.push({ resultId: 'PF' + a + '-' + k + (mt ? '-0' : ''), attemptId: 'PF' + a, qIndex: k, ...(mt ? { pair: 0 } : {}), senseId: sid, type, questionId: qid, outcome, correct: outcome === 'correct', quizMode: 'custom', at });
+    }
+    attempts.push({ attemptId: 'PF' + a, v: 1, status: 'submitted', createdAt: at - 60000, submittedAt: at, config: { mode: 'custom', types: [] }, questions, answers });
+  }
+  const bk = await B.buildBackup();
+  const o = { ...bk, formatVersion: 5, quiz: { ...bk.quiz, results, attempts } };
+  ['mine', 'prefs', 'flashcardSession', 'integrity', 'app'].forEach(f => delete o[f]);
+  await B.applyBackup(await B.parseBackup(o), 'replace', { noSafety: true, allowNoSafety: true });
+  return results.length;
+}
+async function measure() {
+  const sel = k => document.querySelector('[data-in-filter="' + k + '"]');
+  const change = async (k, v) => { const s = sel(k); s.value = String(v); const t0 = performance.now(); s.dispatchEvent(new Event('change', { bubbles: true })); await frame(); return performance.now() - t0; };
+  const view = async v => { const t0 = performance.now(); document.querySelector('[data-in-view="' + v + '"][role="tab"]').click(); await frame(); return performance.now() - t0; };
+  const R = { coldEngine: [], coldUI: [], warmLevel: [], warmSource: [], warmDays: [], warmView: [], weakView: [] };
+  for (let k = 0; k < 3; k++) {
+    await change('level', 'all'); await change('source', 'all'); await change('days', 30); await view('overview');
+    L.clearMemo();
+    let t0 = performance.now(); L.diagnoseNow({ asOf: Date.now() + k }); L.analyze({ asOf: Date.now() + k, days: 30 }); R.coldEngine.push(performance.now() - t0);
+    const b = document.createElement('button'); b.setAttribute('data-in-retry', ''); document.querySelector('.in-wrap').appendChild(b);
+    t0 = performance.now(); b.click(); await frame(); R.coldUI.push(performance.now() - t0);
+    R.warmLevel.push(await change('level', 3));
+    R.warmSource.push(await change('source', 'derived'));
+    R.warmDays.push(await change('days', 90));
+    R.warmView.push(await view('types'));
+    await new Promise(r => setTimeout(r, 900));
+    R.weakView.push(await view('weak'));
+  }
+  const st = v => { const s = v.slice().sort((x, y) => x - y); return { median: Math.round(s[1]), slowest: Math.round(s[2]), runs: v.map(Math.round) }; };
+  return Object.fromEntries(Object.entries(R).map(([k, v]) => [k, st(v)]));
+}
+async function switches(n = 40) {
+  const lv = ['all', 1, 2, 3, 4, 5, 6], src = ['all', 'authored', 'derived', 'other'];
+  for (let i = 0; i < n; i++) { const a = document.querySelector('[data-in-filter="level"]'); a.value = String(lv[i % 7]); a.dispatchEvent(new Event('change', { bubbles: true })); const b = document.querySelector('[data-in-filter="source"]'); b.value = src[i % 4]; b.dispatchEvent(new Event('change', { bubbles: true })); await frame(); }
+}
+async function mem() { await new Promise(r => setTimeout(r, 300)); return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, memo: L.memoInfo() }; }
+function dom() { return { nodes: document.querySelectorAll('*').length, senses: document.querySelectorAll('[data-in-sense]').length }; }
+window.__v6kPerf = { snapshot, restore, seed, measure, switches, mem, dom };
+window.dispatchEvent(new Event('v6kperf-ready'));
+`;
+
+async function openApp() {
+  frame.src = new URL('index.html#/', BASE).href;
+  await wait(() => frame.contentWindow && frame.contentWindow.__v6kBooted === true, 90000);
+  if (frame.contentWindow.__v6kBooted !== true) throw new Error('App 沒有正常啟動');
+  const w = frame.contentWindow, d = frame.contentDocument;
+  const s = d.createElement('script'); s.type = 'module'; s.textContent = HELPER(BASE);
+  d.head.appendChild(s);
+  await wait(() => w.__v6kPerf, 30000);
+  return w;
+}
+async function gotoInsight(w) {
+  const t0 = performance.now();
+  w.location.hash = '#/';
+  await new Promise(r => setTimeout(r, 300));
+  const t1 = performance.now();
+  w.location.hash = '#/analytics?tab=insight';
+  await wait(() => frame.contentDocument.querySelector('.in-wrap [data-in-meta]'), 120000, 16);
+  return { firstOpenMs: Math.round(performance.now() - t1), totalMs: Math.round(performance.now() - t0) };
+}
+async function appInfo() {
+  try { const s = await (await fetch(new URL('sw.js', BASE), { cache: 'no-store' })).text(); return { version: (s.match(/const VERSION = '([^']+)'/) || [])[1] || null, build: (s.match(/const BUILD = '([^']+)'/) || [])[1] || null }; } catch (e) { return {}; }
+}
+
+$('#run').addEventListener('click', async () => {
+  const N = Number($('#n').value), profile = $('#profile').value;
+  $('#run').disabled = true; logEl.textContent = ''; $('#verdict').textContent = '';
+  try {
+    const dev = { ua: navigator.userAgent, cores: navigator.hardwareConcurrency || null, deviceMemoryGB: navigator.deviceMemory || null, dpr: window.devicePixelRatio, viewport: [innerWidth, innerHeight], screen: [screen.width, screen.height] };
+    const commit = (location.pathname.match(/\/([0-9a-f]{7,40})\//) || [])[1] || null;
+    log('裝置：' + dev.ua);
+    log('開啟 App…');
+    const w = await openApp();
+    const H = w.__v6kPerf;
+    ORIGINAL = await H.snapshot(); $('#restore').disabled = false;
+    log('已保留量測前資料 (' + Math.round(ORIGINAL.length / 1024) + ' KB)。產生 ' + N.toLocaleString() + ' 筆作答紀錄…');
+    let t0 = performance.now(); const n = await H.seed(N); const seedMs = Math.round(performance.now() - t0);
+    log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。開啟學習診斷…');
+    await new Promise(r => setTimeout(r, 1500));
+    const first = await gotoInsight(w);
+    log('首次開啟學習診斷 (含模組載入、計算、繪製)：' + first.firstOpenMs + ' ms');
+    await new Promise(r => setTimeout(r, 800));
+    const m0 = await H.mem();
+    log('量測 3 次 (冷、暖切換)…');
+    const res = await H.measure();
+    const m1 = await H.mem();
+    log('連續 40 次切換 (記憶體)…');
+    await H.switches(40);
+    const m2 = await H.mem();
+    const dom = H.dom();
+    const coldLimit = profile === 'mobile' ? 4000 : 2000;
+    const warmKeys = ['warmLevel', 'warmSource', 'warmDays', 'warmView', 'weakView'];
+    const warm = Math.max(...warmKeys.map(k => res[k].median));
+    const warmSlow = Math.max(...warmKeys.map(k => res[k].slowest));
+    const pass = { cold: res.coldUI.median <= coldLimit && res.coldEngine.median <= coldLimit, warm: warm <= 300, memory: m2.memo.size <= m2.memo.max && (m2.heapMB == null || m1.heapMB == null || m2.heapMB <= m1.heapMB * 1.5) && dom.senses <= 20 };
+    RESULT = { tool: 'tests/perf/insight-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit }, profile, n, device: dev, seedMs, firstOpen: first, results: res, memory: { start: m0, afterMeasure: m1, after40Switches: m2 }, dom, thresholds: { coldMs: coldLimit, warmMs: 300 }, pass, note: '實機量測 (本裝置)；冷＝清除快取後重新計算＋繪製；暖＝同一資料時間切換篩選／視圖；3 次取中位數與最慢' };
+    for (const [k, v] of Object.entries(res)) log(k + '：中位數 ' + v.median + ' ms，最慢 ' + v.slowest + ' ms (' + v.runs.join(' / ') + ')');
+    log('記憶體 (MB，瀏覽器不支援時為 null)：開始 ' + m0.heapMB + '、量測後 ' + m1.heapMB + '、40 次切換後 ' + m2.heapMB + '；快取 ' + m2.memo.size + '／' + m2.memo.max + '；畫面節點 ' + dom.nodes + '、字義卡 ' + dom.senses);
+    const tag = ok => '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? '通過' : '未達') + '</span>';
+    $('#verdict').innerHTML = '冷分析 (含繪製) 中位數 ' + res.coldUI.median + ' ms／計算 ' + res.coldEngine.median + ' ms (≤' + coldLimit + ')：' + tag(pass.cold) +
+      '<br>暖切換中位數最大 ' + warm + ' ms，最慢 ' + warmSlow + ' ms (≤300)：' + tag(pass.warm) + '<br>記憶體與分批：' + tag(pass.memory);
+    $('#copy').disabled = false; $('#save').disabled = false;
+  } catch (e) {
+    log('量測失敗：' + (e && e.message || e));
+  } finally { $('#run').disabled = !$('#agree').checked; }
+});
+$('#restore').addEventListener('click', async () => {
+  if (!ORIGINAL) return;
+  try { await frame.contentWindow.__v6kPerf.restore(ORIGINAL); log('已還原量測前資料。'); } catch (e) { log('還原失敗：' + (e && e.message || e)); }
+});
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(RESULT, null, 2)); log('已複製結果。'); } catch (e) { log('無法複製，請改用下載。'); } });
+$('#save').addEventListener('click', () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(RESULT, null, 2)], { type: 'application/json' }));
+  a.download = 'vocab6000-insight-perf-' + (RESULT.profile || '') + '-' + Date.now() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+});
+window.__v6kPerfHarness = { get result() { return RESULT; } };
+</script>
+</body>
+</html>
