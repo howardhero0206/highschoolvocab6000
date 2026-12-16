@@ -572,10 +572,20 @@ export function functionClass(x) {
   if (x.group === 'n' && isPluralForm(x)) return 'plural';
   return 'regular';
 }
+/*
+  Remediation A PR01 (Howard 2026-12-16 核准)：複數詞形反向閘門。一般名詞正解不用「已確認的複數限定詞形」當誘答：
+  依指定詞形及指定義項雙重確認 (功能類別為複數詞形，且該義項中文明確標示複數 PLURAL_MARK)，不看字尾 s。
+  教材詞形雖為複數、但義項沒有複數標示者 (ethics「倫理學；倫理規範」、tactics、statistics 等混合語法數，parents、savings 等)
+  在缺少明確分類政策前不封鎖 (列 Remediation B)；「常用複數」用法說明 (direction、term、ruin…)、athletics、genetics 本來就是一般名詞。
+  複數正解原有的同類誘答閘門 (單向) 不變。選取時略過 (fnOk)，候選池及亂數序列不變。
+*/
+export function isConfirmedPluralLimited(c) {
+  return c.group === 'n' && (c.fn || (c.fn = functionClass(c))) === 'plural' && PLURAL_MARK.test(String(c.gloss || ''));
+}
 /* 正解功能類別 fn 時，候選誘答 c 是否功能相容 */
 export function functionCompatible(fn, c) {
   const cf = c.fn || (c.fn = functionClass(c));
-  if (fn === 'regular') return !SPECIAL_FUNCTION.has(cf);
+  if (fn === 'regular') return !SPECIAL_FUNCTION.has(cf) && !isConfirmedPluralLimited(c);
   if (fn === 'temporal') return c.group === 'adj' && (cf === 'temporal' || (TEMPORAL_ADJ.has(c.tnorm) && TEMPORAL_ZH.test(c.gloss)));
   if (fn === 'time-unit') return c.group === 'n' && TIME_UNIT.has(c.tnorm) && TIME_ZH.test(c.gloss);
   if (fn === 'grammar-term') return cf === 'grammar-term';
