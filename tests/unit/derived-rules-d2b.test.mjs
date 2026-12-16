@@ -224,9 +224,13 @@ test('[V2-B3-01] 選取專用語義重疊：next↔then、pretty／quite／rathe
 });
 test('[R3-REG-02／R3-REG-03] selectionOnly 15 筆：exclusion selection＋matchMode close；不進已知字義表；meaningZh 是已核准教材字義原文', () => {
   const C = J('content/derived-competitors.json').competitors;
-  const S = C.filter(c => c.selectionOnly);
+  // Final Targeted Closure (Howard 2026-12-16 22:59 台北核准) 另在後面附加 3 筆 selectionOnly (few、plenty、highly；見 derived-rules-d2c.test.mjs)：
+  // Remediation B 的 15 筆仍是第 75～89 筆，內容不變
+  assert.equal(C.filter(c => c.selectionOnly).length, 18);
+  const S = C.slice(74, 89);
   assert.equal(S.length, 15);
-  assert.deepEqual(C.slice(74).map(c => !!c.selectionOnly), Array(15).fill(true));     // 只附加在 Remediation A 的 74 筆之後
+  assert.deepEqual(S.map(c => !!c.selectionOnly), Array(15).fill(true));     // 只附加在 Remediation A 的 74 筆之後
+  assert.deepEqual(C.slice(89).map(c => c.word), ['few', 'plenty', 'highly']);
   assert.equal(S.filter(c => c.meaningZh === '多麼').length, 6);
   assert.equal(S.filter(c => c.word === 'past' && c.meaningZh === '當時的').length, 1);
   for (const c of S) {
@@ -305,9 +309,12 @@ test('[V2-B4-02] meaningFocus 必須逐字等於既有中文義項 (不是新語
 /* ------------------------------ 逐題暫緩 (D-04／D-08) ------------------------------ */
 test('[R3-HOLD-01／R3-PROT-03] holds 64→88：原 64 筆不變，附加 24 筆 Howard 核准 phase-hold (附原始 SHA-256 及恢復條件)；這 24 題不產生、同字義其他題型照常', () => {
   const H = J('content/derived-holds.json').holds;
-  assert.equal(H.length, 88);
-  assert.equal(new Set(H.map(h => h.questionId)).size, 88);
-  const add = H.slice(64);
+  // Final Targeted Closure (Howard 2026-12-16 22:59 台北核准) 另附加 miniature 拼字 1 筆 (第 89 筆；見 derived-rules-d2c.test.mjs)：
+  // Remediation B 的 24 筆仍是第 65～88 筆，內容不變
+  assert.equal(H.length, 89);
+  assert.equal(new Set(H.map(h => h.questionId)).size, 89);
+  assert.equal(H[88].questionId, 'Q-CEEC108-L5-0539-S001-SPD01');
+  const add = H.slice(64, 88);
   assert.deepEqual(add.map(h => h.questionId), HOLDS24);
   for (const h of add) {
     assert.equal(h.decision, 'phase-hold'); assert.equal(h.decidedBy, 'Howard Chang'); assert.equal(h.decidedAt, APPROVED_AT); assert.equal(h.heldAt, APPROVED_AT);

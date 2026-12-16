@@ -189,7 +189,10 @@ class PhaseHoldTests(unittest.TestCase):
         # Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題，24 題都以 howard-phase-hold 略過 (引擎沒有更早的略過原因)
         rb = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T18:46:24+08:00']
         self.assertEqual(len(rb), 24)
-        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb))
+        # D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩，以 howard-phase-hold 略過
+        fc = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T22:59:02+08:00']
+        self.assertEqual(fc, ['Q-CEEC108-L5-0539-S001-SPD01'])
+        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb + fc))
         self.assertEqual(len([x for x in sk.get('howard-excluded', [])]), 3)
 
     def test_phase_hold_requires_howard(self):

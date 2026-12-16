@@ -20,6 +20,10 @@ import v6klib as L  # noqa: E402
 
 QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']}
 FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2b_expected.json')
+# D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准)：本 fixture 是 Remediation B (93e5c71) 的狀態；
+# 其後只有 some、rather 中翻英改誘答及 miniature 拼字逐題暫緩 (見 test_phase51_d2c.py＋fixtures/d2c_expected.json)。
+# 下列測試對這 3 題改以 d2c fixture 明確斷言，其他題目維持原斷言 (不放寬)。
+FC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2c_expected.json')
 RULES = {r['ruleId']: r for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
 PINS = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
 BASE = FX['baseCommit']
@@ -45,8 +49,10 @@ class RemediationBPopulation(unittest.TestCase):
         self.assertEqual(FX['baseCount'], 54397)
         self.assertEqual(len(FX['changed']), 383)
         self.assertEqual(len(FX['removed']), 25)
-        self.assertEqual(len(QS), FX['expectedCount'])
-        self.assertEqual(len(QS), 54372)
+        # Remediation B 54,372；Final Targeted Closure 再移除 miniature 拼字 1 題 (Howard 22:59 逐題暫緩) → 54,371
+        self.assertEqual(FX['expectedCount'], 54372)
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FC['removed']))
+        self.assertEqual(len(QS), 54371)
         for q in list(FX['changed']) + list(FX['removed']):
             self.assertRegex(q, r'-(WC|SP)D\d+$')
         self.assertEqual(sum(1 for v in FX['changed'].values() if v['type'] == 'WC'), 377)
@@ -54,7 +60,8 @@ class RemediationBPopulation(unittest.TestCase):
 
     def test_removed_absent(self):
         """移除 25 題 = Howard 核准逐題暫緩 24 題＋perfect 中翻英自動停出 (同類誘答不足)"""
-        holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:]}
+        # 第 65～88 筆是 Remediation B 24 題；第 89 筆 miniature 是 Final Targeted Closure 新增 (另由 test_phase51_d2c 斷言)
+        holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:88]}
         for q in FX['removed']:
             self.assertNotIn(q, QS)
         self.assertEqual(set(FX['removed']) - holds, {'Q-CEEC108-L2-0627-S003-WCD01'})
@@ -64,11 +71,16 @@ class RemediationBPopulation(unittest.TestCase):
     def test_changed_equal_rec3_simulation(self):
         """實質變更 383 題逐題等於 REC-v3 模擬內容 (去掉 ruleVersion)；premise S001 另以欄位斷言 (正式核定理由與模擬不同)"""
         bad = []
+        # Final Targeted Closure：some、rather 再改誘答 (few／plenty 排除)，改以 d2c fixture 完整雜湊斷言；其他 381 題仍逐題等於 REC-v3
+        self.assertLessEqual(set(FC['changed']), set(FX['changed']))
         for q, v in FX['changed'].items():
             self.assertIn(q, QS)
             h = strip(QS[q])
             self.assertNotEqual(h, v['base'], q)
-            if v['expected'] is None:
+            if q in FC['changed']:
+                self.assertNotEqual(h, v['expected'], q)
+                self.assertEqual(L.question_hash(QS[q]), FC['changed'][q]['expectedSha256'], q)
+            elif v['expected'] is None:
                 self.assertEqual(q, PREMISE)
             elif h != v['expected']:
                 bad.append(q)
@@ -76,9 +88,19 @@ class RemediationBPopulation(unittest.TestCase):
 
     def test_version_only_equivalence(self):
         """其他 53,989 題內容與 ad35f00 相同 (中翻英、拼字只改規則版本；其他題型逐題相同)；沒有新增題目"""
-        same = sorted(q for q in QS if q not in FX['changed'])
+        # Final Targeted Closure：miniature 拼字 (Remediation B 為版本等價題) 本輪逐題暫緩移除；以 d2c fixture 記錄的 93e5c71 內容雜湊
+        # 補回對照集合，其他 53,988 題仍逐題計入 ad35f00 彙總雜湊 (不放寬)
+        gone = FC['removedContentSha256']
+        self.assertEqual(set(gone), set(FC['removed']))
+        for q in gone:
+            self.assertNotIn(q, QS)
+            self.assertNotIn(q, FX['changed'])
+        rows = {q: strip(QS[q]) for q in QS if q not in FX['changed']}
+        rows.update(gone)
+        same = sorted(rows)
         self.assertEqual(len(same), FX['unchanged']['count'])
-        agg = hashlib.sha256(''.join(f'{q}\t{strip(QS[q])}\n' for q in same).encode()).hexdigest()
+        self.assertEqual(len(same) - len(gone), 53988)
+        agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in same).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
     def test_rule_versions(self):
@@ -129,18 +151,22 @@ class RemediationBRegisters(unittest.TestCase):
         self.assertEqual({k: v for k, v in old.items() if k != 'holds'}, {k: v for k, v in new.items() if k != 'holds'})
         self.assertEqual(new['holds'][:64], old['holds'])
         self.assertEqual(len(old['holds']), 64)
-        self.assertEqual(len(new['holds']), 88)
-        for h in new['holds'][64:]:
+        # Remediation B 88 筆；Final Targeted Closure 附加 miniature 第 89 筆 (Howard 22:59，另由 test_phase51_d2c 斷言)
+        self.assertEqual(len(new['holds']), 89)
+        self.assertEqual(new['holds'][88]['questionId'], 'Q-CEEC108-L5-0539-S001-SPD01')
+        for h in new['holds'][64:88]:
             self.assertEqual((h['decision'], h['decidedBy'], h['decidedAt']), ('phase-hold', 'Howard Chang', APPROVED_AT))
             self.assertEqual(h['originalSha256'], FX['removedFullSha256'][h['questionId']], h['questionId'])   # ad35f00 題目完整雜湊
 
     def test_competitors_append_only(self):
         old, new = self.base['derived-competitors.json'], L.load_json(ROOT / 'content' / 'derived-competitors.json')
         self.assertEqual(new['competitors'][:74], old['competitors'])
-        add = new['competitors'][74:]
+        # Remediation B 第 75～89 筆 15 筆；Final Targeted Closure 再附加 few、plenty、highly 3 筆 (版本 5.1-D2-C，另由 test_phase51_d2c 斷言)
+        add = new['competitors'][74:89]
         self.assertEqual(len(add), 15)
         self.assertTrue(all(c.get('selectionOnly') is True and c['exclusion'] == 'selection' and c['matchMode'] == 'close' for c in add))
-        self.assertEqual(new['version'], '5.1-D2-B')
+        self.assertEqual([c['word'] for c in new['competitors'][89:]], ['few', 'plenty', 'highly'])
+        self.assertEqual(new['version'], '5.1-D2-C')
 
     def test_cue_register_changes(self):
         """caution n. 改用 issue a caution (同一字義，只改搭配及紀錄)；新增 gentle、term、terminal、lead；OK n. 不加"""

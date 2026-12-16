@@ -63,7 +63,7 @@ class RuleVersionTests(unittest.TestCase):
         self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
         for qid in MATCH4 + STAGE1 + STAGE2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54372)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372 (tests/phase5/test_phase51a.py)
+        self.assertEqual(len(QS), 54371)   # 5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372；Final Targeted Closure (Howard 22:59 miniature 拼字逐題暫緩)：54,372 → 54,371 (tests/phase5/test_phase51a.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -360,9 +360,13 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         d20 = ['Q-CEEC108-L3-0262-S002-SPD01', 'Q-CEEC108-L3-0412-S001-SPD01', 'Q-CEEC108-L5-0984-S001-SPD01',
                'Q-CEEC108-L6-0891-S002-SPD01', 'Q-CEEC108-L1-0693-S003-SPD01']
         # 5.1 D2 Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題 (phase-hold，附原始雜湊及恢復條件)，只附加在最後
-        rb = [h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:]]
+        rb = [h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:88]]
         self.assertEqual(len(rb), 24)
-        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb))
+        # 5.1 D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩 1 題，只附加在最後
+        fc = ['Q-CEEC108-L5-0539-S001-SPD01']
+        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb) + len(fc))
+        self.assertEqual(added[-len(fc):], fc)
+        added = added[:-len(fc)]
         self.assertEqual(added[-len(rb):], rb)
         added = added[:-len(rb)]
         self.assertEqual(added[-len(d20) - len(d2):-len(d20)], d2)

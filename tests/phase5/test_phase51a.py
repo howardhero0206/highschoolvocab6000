@@ -124,8 +124,10 @@ class EligibilityTests(unittest.TestCase):
         # 其他題型逐題不變 (D-20 競爭字對例句填空以 deferredFor 暫緩、D4 母體不變)；移除原因記錄在 content/review/phase5-1-d2/D2_D20_SUSPENSION.json)
         # Phase 5.1 D2 Remediation B (引擎 1.6.0；中翻英、拼字 1.5.0；Howard 2026-12-16 18:46 台北核准)：54,397 → 54,372
         # (中翻英 −12、拼字 −13：Howard 核准逐題暫緩 24 題＋perfect 中翻英同類誘答不足自動停出；只移除、不新增；其他題型逐題不變)
-        self.assertEqual(len(QS), 54372)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8013, 'cloze-typing': 8355, 'listening': 3272,
+        # Phase 5.1 D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准；規則不改版)：54,372 → 54,371
+        # (拼字 −1：miniature 逐題暫緩；some、rather 中翻英只改誘答不增減；其他題型逐題不變)
+        self.assertEqual(len(QS), 54371)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8012, 'cloze-typing': 8355, 'listening': 3272,
                                      'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):

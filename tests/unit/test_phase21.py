@@ -344,7 +344,8 @@ class DerivedPolicyTests(unittest.TestCase):
         # ＋Remediation A D-20 拼字暫緩 5 筆 (race、drip、horrible、weird、surge；只附加，附原始 SHA-256 及恢復條件)
         # ＋Remediation B D-08 逐題暫緩 24 筆 (Howard 2026-12-16 18:46 台北核准；原 64 筆保留，只附加；
         #   perfect 由候選不足自動停出，不列入 holds)
-        self.assertEqual(len(self.holds), 88)
+        # ＋D2 Final Targeted Closure 逐題暫緩 1 筆 (miniature 拼字；Howard 2026-12-16 22:59 台北核准，只附加)
+        self.assertEqual(len(self.holds), 89)
         self.assertTrue({'Q-CEEC108-L3-0131-S002-MCD01', 'Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01'} <= self.holds)
         self.assertFalse(self.holds & {q['questionId'] for q in self.qs})
 
