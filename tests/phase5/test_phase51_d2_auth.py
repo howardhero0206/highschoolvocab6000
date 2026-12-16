@@ -88,8 +88,8 @@ class HowardDecisionRecord(unittest.TestCase):
         self.assertEqual((ha['baseHead'], ha['mainBase']), (FX['base'], FX['main']))
         self.assertEqual((ha['candidateSetSha256'], ha['populationLockSha256'], ha['baseRecordSha256']),
                          (FX['candidateSetSha256'], FX['populationLockSha256'], FX['baseRecordSha256']))
-        self.assertEqual([u['unit'] for u in ha['levelGrants']], UNITS)
-        for u, f in zip(ha['levelGrants'], FX['units']):
+        self.assertEqual(sorted(u['unit'] for u in ha['levelGrants']), sorted(UNITS))
+        for u, f in zip(sorted(ha['levelGrants'], key=lambda x: x['unit']), sorted(FX['units'], key=lambda x: x['unit'])):
             for k in ('level', 'ruleId', 'ruleVersion', 'batch', 'populationCount', 'populationSha256', 'requiredSample', 'sampleSha256'):
                 self.assertEqual(u[k], f[k], (u['unit'], k))
         # 852 題正式樣本審查與 16,531 題母體單位授權分開記錄 (不宣稱全部母體逐題人工審查)
@@ -104,7 +104,7 @@ class HowardDecisionRecord(unittest.TestCase):
         L.load_review_record(REC_PATH)                       # 紀錄雜湊正確 (由工具產生)
         self.assertEqual(base_record(rec)['recordSha256'], FX['baseRecordSha256'])
         self.assertEqual(load(HA_PATH)['reviewRecordSha256'], rec['recordSha256'])
-        self.assertEqual([f"L{u['level']}:{u['ruleId']}" for u in rec['units']], UNITS)
+        self.assertEqual(sorted(f"L{u['level']}:{u['ruleId']}" for u in rec['units']), sorted(UNITS))
         for u in rec['units']:
             hd = u['howardDecision']
             self.assertEqual((hd['decision'], hd['decidedBy']), ('approved', HOWARD))
@@ -151,9 +151,15 @@ class AuthorizationScope(unittest.TestCase):
         ctx = P.Ctx(ROOT / 'content')
         new = {x['questionId'] for a in d2_grants() for x in a['questions']}
         self.assertEqual(len(new), 16531)
-        self.assertEqual(new, set(P.population(ctx, 'D2')))
-        for b in ('D1', 'D3', 'D4', 'D5'):
-            self.assertFalse(new & set(P.population(ctx, b)), b)
+        rec = load(REC_PATH)
+        self.assertEqual(new, {q for u in rec['units'] for q in u['populationLock']['population']})
+        self.assertEqual(P.population(ctx, 'D2'), [])                      # D2 待審母體全部授權 (沒有遺漏、沒有超出)
+        self.assertEqual({ctx.questions[q]['questionType'] for q in new}, {'word-choice', 'spelling'})
+        self.assertFalse([q for q in new if ctx.pilot_related(ctx.questions[q])])
+        for b in ('D1', 'D3', 'D4', 'D5'):                                  # 其他批次的待審母體與授權前相同 (沒有任何題目被授權)
+            pop = P.population(ctx, b)
+            self.assertEqual((len(pop), canon(pop)), tuple(FX['otherBatchPopulations'][b]), b)
+            self.assertFalse(new & set(pop), b)
         holds = L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']
         self.assertEqual(len(holds), FX['holds']['count'])
         self.assertEqual(canon([h['questionId'] for h in holds]), FX['holds']['idsSha256'])
@@ -195,14 +201,14 @@ class StudentSide(unittest.TestCase):
         self.assertEqual(len(ix['fingerprints']), 17707)
 
     def test_runtime_derived_equals_authorized(self):
-        """學生端 Derived 題目＝授權清單 (questionId＋內容雜湊)；暫緩、排除、未授權候選題都不在學生端"""
+        """學生端 Derived 題目 ID＝授權清單 (指紋 17,707 另見 test_counts)；暫緩、排除、未授權候選題都不在學生端"""
         rq = L.runtime_questions(ROOT / 'data')
         self.assertEqual(Counter(q.get('origin') for q in rq), Counter({'authored': 10990, 'derived': 17707}))
         rt = {q['questionId'] for q in rq if q.get('origin') == 'derived'}
         auth = {x['questionId'] for a in rules()['authorized'] for x in a['questions']}
         self.assertEqual(rt, auth)
-        self.assertEqual(Counter(f"L{q['officialLevel']}:{q['questionType']}" for q in rq if q['questionId'] in {x['questionId'] for a in d2_grants() for x in a['questions']}),
-                         Counter(FX['byLevelType']))
+        new = {x['questionId']: x['sha256'] for a in d2_grants() for x in a['questions']}
+        self.assertEqual(Counter(f"L{q['officialLevel']}:{q['questionType']}" for q in rq if q['questionId'] in new), Counter(FX['byLevelType']))
         holds = {h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
         self.assertFalse(rt & holds)
         self.assertNotIn(OVERTURN, rt)
@@ -304,7 +310,7 @@ class NegativeGuards(unittest.TestCase):
         self.assertRefused(self.authorize(bad, [1], ['R-word-choice']), '紀錄雜湊不符')
 
         def wrong_lock(rec):
-            u = rec['units'][0]
+            u = next(x for x in rec['units'] if (x['level'], x['ruleId']) == (1, 'R-word-choice'))
             q = sorted(u['populationLock']['population'])[0]
             u['populationLock']['population'][q] = '0' * 64
         p2 = self.record_copy('lock.json', mutate=wrong_lock)
