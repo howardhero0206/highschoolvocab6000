@@ -22,7 +22,7 @@
 import { SENSE_RE, levelOf, entryOf } from '../ids.js';
 import { QUIZ_TYPES } from '../quiz/types.js';
 
-export const ADAPTER_VERSION = '5.3B-3';
+export const ADAPTER_VERSION = '5.3B-4';
 export const TYPES = Object.freeze(QUIZ_TYPES.map(t => t.key));
 const TYPE_SET = new Set(TYPES);
 export const LISTENING_TYPES = Object.freeze(['listening', 'listen-spell']);
@@ -120,11 +120,11 @@ export const SNAPSHOT_STATUS = Object.freeze({
   ok: '與測驗快照一致',
   'no-attempt': '沒有已交卷的測驗紀錄',
   'no-snapshot': '沒有對應的題目快照 (缺題號或題號超出範圍)',
-  voided: '作廢題 (Question ID 在 attempt.voided)',
-  'slot-conflict': '同一測驗、同一題目位置 (配對為同一組) 有多筆結果',
+  voided: '作廢題 (結果、題目快照或配對組別的 Question ID 在 attempt.voided)',
+  'slot-conflict': '同一測驗、同一題目位置 (依快照題型：一般題只看題號；配對題看題號及組別) 有多筆結果',
   'no-question-id': '結果沒有 Question ID (無法核驗)',
   'mismatch-type': '題型與快照不符 (或快照沒有題型)',
-  'mismatch-pair': '配對組別不符 (沒有組別、組別不存在或組別字義不符)',
+  'mismatch-pair': '配對組別不符 (配對題沒有組別、組別不存在或組別字義不符；一般題帶有組別)',
   'mismatch-sense': '字義與快照不符',
   'mismatch-question': 'Question ID 與快照不符 (或快照沒有 Question ID)',
 });
@@ -140,8 +140,26 @@ function snapshotCheck(q, r, rawType) {
     const ok = str(p.questionId) ? p.questionId === r.questionId : (str(q.questionId) && q.questionId === r.questionId) || r.questionId === `matching:${p.senseId}`;
     return ok ? 'ok' : 'mismatch-question';
   }
+  if (r.pair !== null && r.pair !== undefined) return 'mismatch-pair';    // B-AUD-01a：一般題不應有組別 (匯入的異常列)
   if (q.senseId !== r.senseId) return 'mismatch-sense';
   return str(q.questionId) && q.questionId === r.questionId ? 'ok' : 'mismatch-question';
+}
+/* B-AUD-01a：依快照題型建立 canonical 題目位置。一般題只用題號 (忽略異常 pair)；配對題用題號＋有效組別 */
+function slotNo(r, snap) {
+  const p = Number.isInteger(r.pair) ? r.pair : null;
+  const pairPart = isMatchingSnap(snap) && p !== null && p >= 0 && p < 1023 ? p + 1 : 0;
+  return r.qIndex * 1024 + pairPart;
+}
+/* B-AUD-01b：作廢題。結果列 Question ID、該位置題目快照的 Question ID (配對題＝母題)、已驗證配對組別的 Question ID 任一在 attempt.voided 即排除 */
+function isVoided(set, snap, r) {
+  if (!set || !set.size) return false;
+  if (str(r.questionId) && set.has(r.questionId)) return true;
+  if (snap && str(snap.questionId) && set.has(snap.questionId)) return true;
+  if (isMatchingSnap(snap) && Array.isArray(snap.pairs) && Number.isInteger(r.pair) && r.pair >= 0) {
+    const p = snap.pairs[r.pair];
+    if (p && p.senseId === r.senseId && str(p.questionId) && set.has(p.questionId)) return true;
+  }
+  return false;
 }
 /* 正式計分的每列得分 (只用於與 attempt.score 對帳，不改寫成績)：一般題 1／0；配對題每組 1÷組數 (固定 4 組＝0.25) */
 function unitPoints(r, snap) {
@@ -200,15 +218,15 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
     byId.set(r.resultId, r);
   });
   q.conflictIds = bad.size;
-  /* 同一測驗、同一題目位置 (配對為同一組) 的結果列數：超過 1 筆＝衝突 (不猜哪一筆正確，全部不作診斷證據) */
-  const slotNo = r => r.qIndex * 1024 + (Number.isInteger(r.pair) && r.pair >= 0 && r.pair < 1023 ? r.pair + 1 : 0);
+  /* 同一測驗、同一題目位置的結果列數：超過 1 筆＝衝突 (不猜哪一筆正確，全部不作診斷證據)。位置依快照題型決定 (B-AUD-01a) */
+  const snapAt = r => { const a = A.get(r.attemptId); return a && Array.isArray(a.questions) ? a.questions[r.qIndex] || null : null; };
   const slots = new Map();       // attemptId → Map(題目位置 → 結果列數)
   byId.forEach((r, rid) => {
     if (bad.has(rid) || !Number.isInteger(r.qIndex) || r.qIndex < 0) return;
     let m = slots.get(r.attemptId); if (!m) { m = new Map(); slots.set(r.attemptId, m); }
-    const k = slotNo(r); m.set(k, (m.get(k) || 0) + 1);
+    const k = slotNo(r, snapAt(r)); m.set(k, (m.get(k) || 0) + 1);
   });
-  const slotCount = r => (Number.isInteger(r.qIndex) && r.qIndex >= 0 && slots.has(r.attemptId) ? slots.get(r.attemptId).get(slotNo(r)) || 0 : 0);
+  const slotCount = (r, snap) => (Number.isInteger(r.qIndex) && r.qIndex >= 0 && slots.has(r.attemptId) ? slots.get(r.attemptId).get(slotNo(r, snap)) || 0 : 0);
   const voidedIds = new Map();
   A.forEach(a => { if (Array.isArray(a.voided)) voidedIds.set(a.attemptId, new Set(a.voided.map(v => v && v.questionId).filter(str))); });
 
@@ -237,8 +255,8 @@ export function adapt({ results = [], attempts = [], catalog = [], entries = nul
     let snapStatus;
     if (!a || a.status !== 'submitted') snapStatus = 'no-attempt';
     else if (!snap) snapStatus = 'no-snapshot';
-    else if (qid && voidedIds.has(r.attemptId) && voidedIds.get(r.attemptId).has(qid)) snapStatus = 'voided';
-    else if (slotCount(r) > 1) snapStatus = 'slot-conflict';
+    else if (isVoided(voidedIds.get(r.attemptId), snap, base)) snapStatus = 'voided';
+    else if (slotCount(r, snap) > 1) snapStatus = 'slot-conflict';
     else snapStatus = snapshotCheck(snap, base, typeof r.type === 'string' ? r.type : null);
     const snapOk = snapStatus === 'ok';
     if (snapStatus === 'voided') q.voidedResult++;

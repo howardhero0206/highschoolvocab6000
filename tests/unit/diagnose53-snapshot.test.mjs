@@ -165,6 +165,59 @@ test('不改輸入：修正後的核對不修改結果列及測驗紀錄', () =>
   assert.equal(JSON.stringify([results, attempts]), before);
 });
 
+/* ---------- R1 複審 (7fba2e1) 邊界：B-AUD-01a 一般題異常 pair、B-AUD-01b 配對母題作廢 ---------- */
+const R1Q = { type: 'word-choice', senseId: SID, questionId: QID(SID, 'WCD01') };
+const r1row = (extra = {}) => ({ resultId: 'res1', attemptId: 'att1', qIndex: 0, type: R1Q.type, senseId: SID, questionId: R1Q.questionId, at: NOW - 1, outcome: 'wrong', ...extra });
+
+test('B-AUD-01a：同一一般題位置兩筆 (一筆 pair＝null、一筆異常 pair＝0)：同位置衝突，兩筆都不作證據；歷史與得分不變', () => {
+  const { a, sense } = run([r1row(), r1row({ resultId: 'res2', pair: 0, outcome: 'correct' })], [{ attemptId: 'att1', status: 'submitted', questions: [R1Q] }]);
+  assert.deepEqual(a.rows.map(r => [r.resultId, r.snapshotStatus, r.diagnosticEligible]), [['res1', 'slot-conflict', false], ['res2', 'slot-conflict', false]]);
+  assert.deepEqual(a.rows.map(r => r.points), [0, 1], '正式計分用的每列得分不受影響');
+  assert.equal(a.rows.length, 2);
+  assert.equal(sense(SID).obs.n, 0);
+});
+
+test('B-AUD-01a：一般題單筆帶異常 pair：組別不符 (明確原因)，不作證據；正常一般題仍有效', () => {
+  const bad = run([r1row({ pair: 1 })], [{ attemptId: 'att1', status: 'submitted', questions: [R1Q] }]);
+  assert.equal(bad.a.rows[0].snapshotStatus, 'mismatch-pair');
+  assert.equal(bad.a.rows[0].diagnosticEligible, false);
+  assert.equal(bad.a.quality.mismatchPair, 1);
+  assert.equal(bad.d.eligibility.reasons['snapshot-mismatch'], 1);
+  const good = run([r1row()], [{ attemptId: 'att1', status: 'submitted', questions: [R1Q] }]);
+  assert.deepEqual([good.a.rows[0].snapshotStatus, good.a.rows[0].diagnosticEligible], ['ok', true]);
+});
+
+test('B-AUD-01b：舊版配對題 (組沒有 questionId，結果為 matching:<senseId>)，母題 Question ID 在 attempt.voided → 作廢，不能繞過', () => {
+  const mq = { type: 'matching', senseId: SID, questionId: R1Q.questionId, pairs: [{ senseId: SID }] };
+  const { a } = run([r1row({ type: 'matching', pair: 0, questionId: `matching:${SID}` })], [{ attemptId: 'att1', status: 'submitted', questions: [mq], voided: [{ questionId: R1Q.questionId }] }]);
+  assert.deepEqual([a.rows[0].snapshotStatus, a.rows[0].voided, a.rows[0].diagnosticEligible], ['voided', true, false]);
+  assert.equal(a.rows.length, 1, '歷史保留');
+});
+
+test('B-AUD-01b：母題作廢只排除該位置；同一測驗其他題目、其他配對題不受影響', () => {
+  const legacyM = { type: 'matching', questionId: QID(SENSES[0], 'MAD07'), pairs: SENSES.slice(0, 4).map(s => ({ senseId: s })) };
+  const okM = { type: 'matching', questionId: QID(SENSES[1], 'MAD08'), pairs: SENSES.slice(0, 4).map(s => ({ senseId: s, questionId: QID(SENSES[1], 'MAD08') })) };
+  const ordQ = ord(SENSES[4], 'spelling', 'SPD01');
+  const attempts = [att('VMX', [legacyM, okM, ordQ], { voided: [{ questionId: legacyM.questionId, reason: 'revoked' }] })];
+  const results = [
+    ...legacyM.pairs.map((p, k) => res(`VMX-0-${k}`, 'VMX', 0, { pair: k, senseId: p.senseId, type: 'matching', questionId: `matching:${p.senseId}` })),
+    ...okM.pairs.map((p, k) => res(`VMX-1-${k}`, 'VMX', 1, { pair: k, senseId: p.senseId, type: 'matching', questionId: p.questionId })),
+    res('VMX-2', 'VMX', 2, { senseId: SENSES[4], type: 'spelling', questionId: ordQ.questionId }),
+  ];
+  const { a } = run(results, attempts);
+  assert.deepEqual([0, 1, 2, 3].map(k => statusOf(a, `VMX-0-${k}`)), Array(4).fill('voided'));
+  assert.deepEqual([0, 1, 2, 3].map(k => statusOf(a, `VMX-1-${k}`)), Array(4).fill('ok'), '合法四組配對題');
+  assert.equal(statusOf(a, 'VMX-2'), 'ok');
+  assert.equal(a.quality.voidedResult, 4);
+});
+
+test('配對題的位置仍以組別區分：合法四組各自有效；舊快照四組 (matching:<senseId>) 也有效', () => {
+  const legacyM = { type: 'matching', questionId: QID(SENSES[0], 'MAD09'), pairs: SENSES.slice(0, 4).map(s => ({ senseId: s })) };
+  const { a, d } = run(legacyM.pairs.map((p, k) => res(`LM9-0-${k}`, 'LM9', 0, { pair: k, senseId: p.senseId, type: 'matching', questionId: `matching:${p.senseId}` })), [att('LM9', [legacyM])]);
+  assert.ok(a.rows.every(r => r.snapshotStatus === 'ok' && r.diagnosticEligible));
+  assert.equal(d.eligibility.evidence, 4, '4 組 (各自字義) 都是有效證據');
+});
+
 /* ---------- 正式題庫：實際組卷、計分、結果清理 ---------- */
 installDiskFetch();
 const Dm = await import('../../js/data.js');
@@ -199,6 +252,25 @@ test('正式題庫：實際組卷的 13 題型 (含配對、聽力) 結果列全
   assert.equal(a.quality.snapshotMismatch + a.quality.slotConflict + a.quality.voidedResult, 0);
   const pts = Math.round(a.rows.reduce((s, r) => s + r.points, 0) * 100) / 100;
   assert.equal(pts, x.attempt.score.points, '正式成績對帳 (配對每組 0.25)');
+});
+
+test('正式題庫 (R1)：一般題結果列加上異常 pair、配對母題作廢 (舊快照 matching:<senseId>)：不作證據；正式成績對帳不變', () => {
+  const x = real('snapr1', NOW - 5000);
+  const ordIdx = x.results.findIndex(r => r.type !== 'matching');
+  const rows = x.results.map((r, i) => (i === ordIdx ? { ...r, pair: 0 } : { ...r }));
+  const mIdx = x.attempt.questions.findIndex(q => q.type === 'matching');
+  const mq = x.attempt.questions[mIdx];
+  /* 舊版快照：組沒有 questionId、結果為 matching:<senseId>；母題列入作廢 */
+  const legacyQ = { ...mq, pairs: mq.pairs.map(p => { const { questionId, ...rest } = p; return rest; }) };
+  const attempt = { ...x.attempt, questions: x.attempt.questions.map((q, i) => (i === mIdx ? legacyQ : q)), voided: [{ questionId: mq.questionId, reason: 'revoked' }] };
+  rows.forEach(r => { if (r.qIndex === mIdx) r.questionId = `matching:${r.senseId}`; });
+  const a = adapt({ results: rows, attempts: [attempt], catalog: realCatalog, entries: data.entries.map(e => e.entryId), asOf: NOW });
+  const st = id => a.rows.find(r => r.resultId === id).snapshotStatus;
+  assert.equal(st(rows[ordIdx].resultId), 'mismatch-pair');
+  rows.filter(r => r.qIndex === mIdx).forEach(r => assert.equal(st(r.resultId), 'voided'));
+  assert.equal(a.rows.filter(r => r.snapshotStatus === 'ok').length, rows.length - 1 - mq.pairs.length, '其他題目不受影響');
+  const pts = Math.round(a.rows.reduce((s, r) => s + r.points, 0) * 100) / 100;
+  assert.equal(pts, x.attempt.score.points);
 });
 
 test('正式題庫：竄改的結果列 (Question ID、題型、字義、配對組別) 不作證據；正式成績對帳不變', () => {
