@@ -8,6 +8,8 @@
      (e2) Final Hardening F54A-03：真實 E2 正向 fixture — 舊版 (含 D2) 選首候選、新版選到會顯示後題拼字答案的候選，
           後題被 answer-shown 擋下 → classifyFull 必須判 E2 且完整歸因 (觸發候選、被擋候選、機制、單獨換回重跑)。
           舊版凍結副本必須同樣含 D2 (D2_INTEGRATION_CONTRACT §3.6)，否則失敗。
+          同一種子再跑三個真實負向 fixture：quizGuard 無法重現拒絕 (缺少觸發候選)、觸發候選內容對不上 (歸因失敗)、
+          新版試卷另有無法重現的變動 (其他非預期差異) → 一律 FAIL。
    暫存題庫 (只在測試行程內)：L1 拼字、中翻英 (Derived) 在真實字義上加入額外候選，並在暫存索引加入其核准指紋。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -115,6 +117,7 @@ if (!CASE) {
     const lavail = LBu.availability(scope, { speech: true, levels: [1] });
     const keys = new Set(['word-choice|' + P]);
     const tally = { E0: 0, E1: 0, E2: 0, FAIL: 0 };
+    const neg = []; let negDone = false;
     for (const seed of SEEDS) {
       const plan = { data, cfg, scope, avail, seed, senseOrder: sids, onlyOrdered: true, preferType: new Map([[P, 'word-choice'], [Q, 'spelling']]) };
       const oldB = LBu.buildQuiz({ ...plan, avail: lavail });
@@ -127,9 +130,30 @@ if (!CASE) {
         assert.equal(k.trigger, FX.e2.questionId);
         assert.equal(k.chainStart.questionId, SP.get(Q).questionId);
         assert.equal(k.chainStart.reason, 'answer-shown');
-        assert.ok(k.attribution.mechanism && k.attribution.singleRevert);
+        assert.ok(k.attribution.mechanism && k.attribution.sufficient && k.attribution.necessary && k.attribution.singleRevert);
+        assert.equal(k.attribution.residual, 'E0', '只換回觸發候選 → 與舊版相同');
+        assert.ok(oldB.questions.some(q => q.questionId === k.triggerOld) && oldB.questions.some(q => q.questionId === k.chainStart.questionId), '舊版含被換回的候選及被擋候選');
+        if (!negDone) {
+          negDone = true;
+          // 真實負向 fixture (同一種子、真實 D2 組題器)：任何歸因缺口 → FAIL
+          // (1) 缺少觸發候選：quizGuard 無法重現拒絕 (trigger 為 null)
+          const noTrig = classifyFull({ ...B, quizGuard: () => ({ taken: () => null, add() {} }) }, plan, oldB, newB, keys, { lookup: bank.questionById });
+          assert.equal(noTrig.cls, 'FAIL'); assert.equal(noTrig.why, 'guard-not-reproduced'); neg.push('missing-trigger:' + noTrig.why);
+          // (2) 歸因失敗：觸發候選的內容無法對上 (題庫查到的內容不會顯示被擋答案)
+          const alt = bank.questionById(FX.e2.questionId), orig = bank.questionById(k.triggerOld);
+          const badLookup = id => (id === FX.e2.questionId ? { ...alt, options: orig.options, correctAnswer: orig.correctAnswer } : bank.questionById(id));
+          const badAttr = classifyFull(B, plan, oldB, newB, keys, { lookup: badLookup });
+          assert.equal(badAttr.cls, 'FAIL'); assert.equal(badAttr.why, 'guard-not-reproduced'); neg.push('attribution:' + badAttr.why);
+          // (3) 其他非預期差異：新版試卷另有無法由組題重現的變動
+          const tampered = { ...newB, questions: newB.questions.map((q, i) => (i === 0 ? { ...q, questionText: q.questionText + ' ' } : q)) };
+          const other = classifyFull(B, plan, oldB, tampered, keys, { lookup: bank.questionById });
+          assert.equal(other.cls, 'FAIL'); neg.push('unexpected-diff:' + other.why);
+        }
       } else assert.equal(k.cls, 'E0', seed);
     }
+    assert.equal(neg.length, 3, '三個真實負向 fixture 都已執行');
+    console.log('# e2-negatives ' + neg.join(' | '));
+    console.log('# e2-tally ' + JSON.stringify(tally));
     assert.ok(tally.E2 > 0 && tally.FAIL === 0, JSON.stringify(tally));
   });
   if (CASE !== 'e2') test(`D2 子項 ${CASE}`, () => {
