@@ -74,7 +74,8 @@ const analyzeAll = (p, asOf) => p.evaluate(async asOf => {
     runs.push([days, level, source, a.stats.current.n, a.stats.history.n]);
   }
   const rec = L.reconcileNow(asOf);
-  return { runs, rec, versionSame: v0 === E.getVersion(), countsSame: c0 === JSON.stringify(Q.counts()), algorithm: L.ALGORITHM_VERSION };
+  const cat = L.catalogInfo(asOf);
+  return { runs, rec, cat, versionSame: v0 === E.getVersion(), countsSame: c0 === JSON.stringify(Q.counts()), algorithm: L.ALGORITHM_VERSION };
 }, asOf);
 
 /* 頁面內：以正式組卷、計分、交卷寫入 (與 runner.submit 相同的 attempt 結構) 產生紀錄 */
@@ -128,7 +129,14 @@ const makeHistory = p => p.evaluate(async () => {
     const r = await Q.submitAttempt(attempt, rs);
     made.push({ id: attempt.attemptId, ok: r.ok, n: rs.length, types: [...new Set(questions.map(q => q.type))].length, points: score.points });
   }
-  return { made, counts: Q.counts() };
+  /* 熟悉度及 FSRS 排程 (讓唯讀檢查涵蓋非空的 senseStates／reviewStates／reviewLogs) */
+  const St = await import('/highschoolvocab6000/js/store.js');
+  const srs = await import('/highschoolvocab6000/js/srs/engine.js');
+  const es = D.entries.slice(300, 312);
+  St.change(es.slice(0, 8).map((e, i) => ({ kind: 'sense', id: e.senses[0].senseId, entryId: e.entryId, level: (i % 4) + 1 })), 'E2E 5.3A');
+  for (const [i, e] of es.entries()) await srs.rate({ sid: e.senses[0].senseId, eid: e.entryId, rating: i % 3 === 0 ? 'again' : 'good', now: now - (20 - i) * DAY, logId: 'E2E-P53A-' + i, label: 'e2e' });
+  for (const [i, e] of es.slice(0, 6).entries()) await srs.rate({ sid: e.senses[0].senseId, eid: e.entryId, rating: 'good', now: now - (5 - i) * DAY, logId: 'E2E-P53A-B' + i, label: 'e2e' });
+  return { made, counts: Q.counts(), srs: srs.allStates().length };
 });
 
 /* 舊版備份 (formatVersion 5) 合併匯入：沒有 outcome／題號／題目 ID 的結果、放棄測驗及其結果、未知題型、不在目前字庫的字義、未來時間 */
@@ -185,7 +193,7 @@ try {
     await boot(p);
     const h = await makeHistory(p);
     info.history = h;
-    ok('[紀錄] 以正式組卷／計分／交卷寫入 6 份測驗 (含 13 題型、混合、正式考試、配對、聽力、重測)', h.made.length === 6 && h.made.every(x => x.ok) && h.made[0].types === 13, JSON.stringify(h.made.map(x => [x.n, x.types, x.points])));
+    ok('[紀錄] 以正式組卷／計分／交卷寫入 6 份測驗 (含 13 題型、混合、正式考試、配對、聽力、重測)，另有熟悉度及 FSRS 評價', h.made.length === 6 && h.made.every(x => x.ok) && h.made[0].types === 13 && h.srs >= 12, JSON.stringify(h.made.map(x => [x.n, x.types, x.points])));
     const lg = await importLegacy(p);
     ok('[相容] 舊版備份 (formatVersion 5) 合併匯入：舊格式結果、放棄測驗、未知題型、不在字庫的字義、未來時間', lg.ok && lg.errors === 0, JSON.stringify(lg));
     await p.waitForTimeout(6000);        // 等候匯入後的背景快取寫入完成 (qstore 作答結果快取、分析快照)
@@ -211,7 +219,8 @@ try {
     ok('[統計] 各期間 Authored＋Derived＋其他＝全部 (不混算)', srcSum);
     await p.waitForTimeout(3000);
     const d1 = await dump(p);
-    ok('[唯讀] 分析及對帳前後 IndexedDB 全部資料、localStorage、Cache Storage 雜湊相同', d0.sha === d1.sha, `${d0.sha} → ${d1.sha} (${JSON.stringify(d1.counts)})`);
+    ok('[唯讀] 分析及對帳前後 IndexedDB 全部資料 (含熟悉度、FSRS 排程及複習紀錄)、localStorage、Cache Storage 雜湊相同', d0.sha === d1.sha && d1.counts.senseStates > 0 && d1.counts.reviewStates > 0 && d1.counts.reviewLogs > 0, `${d0.sha} → ${d1.sha} (${JSON.stringify(d1.counts)})`);
+    ok('[唯讀] 字庫摘要只讀取熟悉度及 FSRS：已評熟悉度、已排程、預估記憶保持率筆數與紀錄相符', r.cat && r.cat.level >= 8 && r.cat.reviewed === h.srs && r.cat.recall <= r.cat.reviewed && r.cat.total > 0, JSON.stringify(r.cat));
     info.storage = d1;
 
     /* 重新載入後結果相同 */

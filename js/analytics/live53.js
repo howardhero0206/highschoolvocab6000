@@ -64,4 +64,12 @@ export function reconcileNow(asOf = Date.now()) {
     existing: { quizAll, nbStats: bySense(results), daily: dailyStats(results, attempts) } });
   return { algorithmVersion: ALGORITHM_VERSION, asOf, quality: adapted.quality, attempts: adapted.attempts, summary: { history: agg.history, current: agg.current, notInCatalog: agg.notInCatalog, coverage: agg.coverage, bySource: agg.bySource }, ...r };
 }
+/* 目前字庫的唯讀摘要 (熟悉度、FSRS 狀態只讀取)：字義數、已評熟悉度、已進入排程、有預估記憶保持率、目前可複習 */
+export function catalogInfo(asOf = Date.now()) {
+  if (!E.isReady() || !qstore.isReady()) return null;
+  const { catalog } = inputsFor(asOf, {});
+  let level = 0, reviewed = 0, recall = 0, due = 0;
+  for (const x of catalog) { if (x.level) level++; if (x.reviewed) reviewed++; if (x.recall != null) recall++; if (x.due) due++; }
+  return { total: catalog.length, level, reviewed, recall, due };
+}
 export function clearMemo() { memo.clear(); }

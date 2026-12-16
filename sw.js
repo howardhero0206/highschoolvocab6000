@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.17.0';
-const BUILD = '89c28e862663';
+const BUILD = '89a11d3e7ad5';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -48,7 +48,7 @@ const CORE = [
   ["js/analytics/diagnose.js","0ff825d0a99c0349664b8e3a034cbfd67594cfecd663d18af79f76699169b878",11589],
   ["js/analytics/engine.js","b484e50fb2b4bf707a5018e222b24f9006df90e0c6a18d29236cac39164210f6",6631],
   ["js/analytics/facts.js","607abc5763238698070b70fb83f01ef124d0e2eb2486f062ef84f97fb74a97e1",11526],
-  ["js/analytics/live53.js","e6184f1551c4a8a94afc6c7d6695a7f23e0949c7f20f9cbc7ff1e5e94deb53df",4423],
+  ["js/analytics/live53.js","be1a5304db03d19b199d78d5f6c671847ad9c4d47607c00c2ee38d69ce0c8b8d",4982],
   ["js/analytics/metrics.js","ae645cf5cb36a08aa37a2460f3f7da7444f5ad4390bbdb010e166030c7ed938a",26996],
   ["js/analytics/range.js","a3d2d625f185a06a5e4ab236c169704969dbff4b696d4caf37a3d30417520ca8",5123],
   ["js/analytics/reconcile53.js","f51d18d6fbfe0d81012c4e1228b10e565af6e4c9e3bae8506bf217421a1f534c",10008],
