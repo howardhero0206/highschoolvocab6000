@@ -582,6 +582,10 @@ export function functionClass(x) {
 export function isConfirmedPluralLimited(c) {
   return c.group === 'n' && (c.fn || (c.fn = functionClass(c))) === 'plural' && PLURAL_MARK.test(String(c.gloss || ''));
 }
+/* Remediation A PR14 (Howard 2026-12-16 核准)：教材中文明確標示「(介系詞後)」「(用於介系詞後)」的義項只用於特殊構式
+   (there n.「那個地方(介系詞後)」：from there、near there)，不當一般中翻英誘答 (選取時略過)；同詞條其他義項 (there adv.) 不受影響 */
+const CONSTRUCTION_ONLY_ZH = /[(（](用於)?介系詞後[)）]/;
+export function constructionRestricted(c) { return CONSTRUCTION_ONLY_ZH.test(String(c.gloss || '')); }
 /* 正解功能類別 fn 時，候選誘答 c 是否功能相容 */
 export function functionCompatible(fn, c) {
   const cf = c.fn || (c.fn = functionClass(c));
@@ -835,7 +839,9 @@ function genWordChoice(ix, info, rules) {
   // 誘答本身觸發單複數詞形閘門 (grocery「…(複數)」) 也不當誘答 (D2 延伸 No. 378)
   const formGated = c => (c.formGate === undefined ? (c.formGate = !!numberFormGate(c)) : c.formGate);
   // 誘答的字義正在教材另案審查 (審查暫緩 materialReview，如 tropic) 時不當誘答 (解析會重現待審詞形，D2 延伸 No. 378 salmon)
-  const fnOk = c => functionCompatible(fn, c) && !formGated(c) && !(ix.materialReview && ix.materialReview.has(c.senseId)) && !c.selExt.some(zh => extClose(zh, info.gloss));
+  // Remediation A PR14：介系詞後限定義項不當誘答
+  const fnOk = c => functionCompatible(fn, c) && !formGated(c) && !(ix.materialReview && ix.materialReview.has(c.senseId)) && !c.selExt.some(zh => extClose(zh, info.gloss))
+    && !constructionRestricted(c);
   const excl = orderedExcl(b, st.firsts, st.counts);
   // 1.3.0 WC-DIST：三個誘答彼此中文不重疊、不是彼此的同義字或易混淆字 (避免兩個誘答實質相同)；
   // 1.4.0 另含已知字義表 (matchMode close) 指出的重疊 (dense／tight 不同時當誘答)
