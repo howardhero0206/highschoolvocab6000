@@ -36,7 +36,7 @@
 | `exportedAt` | 1 | 匯出時間（ISO 8601）。 |
 | `app` | 6 | `{ name: "Vocabulary 6000 Lab", version: "8.0.0", phase: 8 }`。 |
 | `dataset` | 1 | 字庫版本（`dataVersion`、`schemaVersion`、`builtAt`）。匯入時若與目前字庫不同會提示，但仍可匯入（ID 永久穩定）。 |
-| `settings` | 1 | 顯示設定（主題、字級、顯示欄位、`showNotes`、`motion`、`homeTools` 等）。匯入時可勾選是否套用。 |
+| `settings` | 1 | 顯示設定（主題、字級、顯示欄位、`showNotes`、`motion`、`homeTools`、Phase 5.2 的 `homeDetails` 等）。匯入時可勾選是否套用；不認得的欄位一律忽略，備份格式版本不變。 |
 | `counts` | 1 | 各類筆數，用來檢查檔案是否完整。 |
 | `entries` | 1 | 詞條紀錄 `{ id, fav, favAt, updatedAt }`。 |
 | `senses` | 1 | 字義紀錄 `{ id, entryId, level, fav, favAt, firstStudiedAt, lastStudiedAt, updatedAt }`。 |

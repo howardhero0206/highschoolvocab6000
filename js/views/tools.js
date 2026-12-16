@@ -243,7 +243,7 @@ export function createToolsView(root) {
         </div>
         <p class="section-note">在列印視窗的「目的地」選擇「另存為 PDF」即可存成 PDF。紙張選 A4；若要去除頁首頁尾的網址與日期，取消勾選「頁首及頁尾」。</p>
       </div>
-      <div class="pr-preview" aria-label="講義預覽(A4)">${sh.html}</div>
+      <div class="pr-preview" role="region" tabindex="0" aria-label="講義預覽(A4)">${sh.html}</div>
     </div>`;
   }
 

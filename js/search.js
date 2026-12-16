@@ -123,6 +123,9 @@ function senseMatchesQuery(s, nq, sc, pq) {
   matched 為 null 表示全部字義都符合(沒有字義層條件時)。
   opts.forceFav：「我的單字本」頁固定只列出收藏。
   opts.base：Phase 8 單字本(Map<entryId, Set<senseId>>)；只列出單字本中的詞條與字義。
+  opts.exactFirst：Phase 5.2 (分級字庫預設搜尋流程)：排序為「字母 A → Z」且搜尋範圍含「英文單字」時，
+    在篩選完成後把與完整查詢相符的詞頭置頂，其次是完整相符的詞形或搜尋形式，其餘維持 A → Z。
+    只改順序，不改變符合的詞條、字義與計數；未指定時 (其他頁面、其他排序) 行為不變。
 */
 export function filterAndSort(data, state, opts = {}) {
   const nq = normalizeForMatch(state.q.trim());
@@ -191,7 +194,22 @@ export function filterAndSort(data, state, opts = {}) {
     senseCount += matched ? matched.size : (e.senses || []).length;
     items.push({ e, matched });
   }
-  return { items: sortItems(items, state.sort, state.seed), entryCount: items.length, senseCount };
+  let sorted = sortItems(items, state.sort, state.seed);
+  if (opts.exactFirst && nq && sc.en && state.sort === 'alpha') sorted = exactFirst(sorted, nq);
+  return { items: sorted, entryCount: items.length, senseCount };
+}
+
+/* 完整相符置頂 (穩定排序：同一層內維持原本的 A → Z)。比對沿用 normalizeForMatch (大小寫、全形空白等) 與查詢字串前後空白去除 */
+export function exactMatchTier(e, nq) {
+  if (normalizeForMatch(e.headword) === nq) return 0;
+  const forms = [...(e.variants || []), ...((e.forms || []).map(f => f && f.text))];
+  if (forms.some(f => f != null && normalizeForMatch(String(f).trim()) === nq)) return 1;
+  return 2;
+}
+function exactFirst(list, nq) {
+  const tiers = [[], [], []];
+  list.forEach(it => tiers[exactMatchTier(it.e, nq)].push(it));
+  return tiers[0].concat(tiers[1], tiers[2]);
 }
 
 export function sortItems(list, sort, seed) {

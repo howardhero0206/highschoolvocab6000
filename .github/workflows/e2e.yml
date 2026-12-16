@@ -57,9 +57,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: 安裝 Playwright Chromium
+      - name: 安裝 Playwright Chromium (及 Phase 5.2 無障礙檢查用 axe-core，僅測試用、不進入網站)
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
           npx playwright install --with-deps chromium
       - name: 取得 GSAT Vocabulary Lab (唯讀，隔離測試用)
         id: gsat
@@ -79,6 +79,8 @@ jobs:
         run: node tests/e2e/phase5-1a.mjs --out e2e-phase5-1a.json
       - name: Phase 5.1b 正式開放 E2E (v0.16.2 聽力 182 題＋第一階段 990 題：題數對帳、只在自選題型、八題型作答、v0.16.1 升級與回復)
         run: node tests/e2e/phase5-1b-staged.mjs --out e2e-phase5-1b-staged.json
+      - name: Phase 5.2 E2E (導覽 6 鍵、首頁、設定分組、測驗設定狀態與模擬題恢復、焦點、字庫語音與搜尋、axe、680 組響應式、觸控、對比、備份相容)
+        run: node tests/e2e/phase5-2.mjs --out e2e-phase5-2.json
       - name: 既有回歸：題型作答 (phase2-quiz)
         run: node tests/e2e/phase2-quiz.mjs
       - name: 既有回歸：Phase 3 規模與匯入 (phase3)

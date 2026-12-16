@@ -256,9 +256,23 @@ export function createSettingsView(root) {
       ${tg('音高', 'pitch', PITCHES.map(r => [r.value, r.label]), v.pitch, 'data-vv')}
       ${tg('音量', 'volume', VOLUMES.map(r => [r.value, r.label]), v.volume, 'data-vv')}
       ${tg('單字重複次數', 'repeat', REPEATS.map(r => [r, `${r} 次`]), fc.repeat, 'data-fcv')}
-      <div class="setting"><div class="setting-text"><div class="setting-desc">單字卡、智慧複習與自動朗讀共用這些設定(自我測驗另有自己的語音設定)。實際可用的語音、離線時能否朗讀、關閉螢幕後是否繼續播放，都由裝置與瀏覽器決定。</div></div>
+      <div class="setting"><div class="setting-text"><div class="setting-desc">單字卡、智慧複習、自動朗讀與字庫發音共用這些設定(字庫發音每次只念一次；自我測驗另有自己的語音設定)。實際可用的語音、離線時能否朗讀、關閉螢幕後是否繼續播放，都由裝置與瀏覽器決定。</div></div>
         <div class="setting-actions"><button type="button" class="btn sm" data-act="voice-test" ${speech.supported() ? '' : 'disabled'}>${icon('sound')}試聽</button></div></div>`;
   }
+
+  /* Phase 5.2 (U-06)：設定分組摺疊。預設只展開目前區塊 (網址 ?section= 指定，否則「外觀」)；
+     使用者展開的群組在本次瀏覽中保持展開 (設定變更重繪時不會收起)；所有設定仍在原本的區塊，深連結 ?section= 不變。 */
+  const sec0 = (/(?:^|[?&])section=([\w-]+)/.exec((location.hash || '').split('?')[1] ? '?' + (location.hash || '').split('?')[1] : '') || [])[1];
+  const openFolds = new Set([SECTIONS.some(([k]) => k === sec0) ? sec0 : 'appearance']);
+  const foldOpen = k => (openFolds.has(k) ? 'open' : '');
+  const foldIcon = icon('chevron', 'set-sum-icon');
+  root.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d || !d.matches || !d.matches('details.set-fold')) return;
+    if (d.open) openFolds.add(d.dataset.setFold); else openFolds.delete(d.dataset.setFold);
+    const b = root.querySelector('[data-act="folds-all"]');
+    if (b) b.textContent = openFolds.size >= SECTIONS.length ? '全部收合' : '全部展開';
+  }, true);
 
   function render() {
     const st = getSettings();
@@ -282,10 +296,11 @@ export function createSettingsView(root) {
         <h1 class="page-title">個人設定</h1>
         <p class="page-desc">調整外觀、顯示與語音，管理儲存在這個瀏覽器中的學習紀錄與離線功能。</p>
       </header>
-      <nav class="set-toc" aria-label="設定項目"><ul>${SECTIONS.map(([k, l]) => `<li><a href="#/settings?section=${k}">${esc(l)}</a></li>`).join('')}</ul></nav>
+      <nav class="set-toc" aria-label="設定項目"><ul>${SECTIONS.map(([k, l]) => `<li><a href="#/settings?section=${k}">${esc(l)}</a></li>`).join('')}</ul>
+        <button type="button" class="btn sm ghost set-folds-all" data-act="folds-all">${openFolds.size >= SECTIONS.length ? '全部收合' : '全部展開'}</button></nav>
 
       <section class="section" data-section="appearance" aria-labelledby="h-appearance">
-        <div class="section-head"><h2 class="section-title" id="h-appearance" tabindex="-1">外觀</h2></div>
+        <details class="set-fold" data-set-fold="appearance" ${foldOpen('appearance')}><summary class="section-head set-sum"><h2 class="section-title" id="h-appearance" tabindex="-1">外觀</h2>${foldIcon}</summary>
         <div class="card settings-group">
           <div class="setting">
             <div class="setting-text"><div class="setting-title">主題</div><div class="setting-desc">「跟隨系統」會依裝置的淺色／深色設定自動切換。</div></div>
@@ -307,17 +322,11 @@ export function createSettingsView(root) {
               ${[['system', '跟隨系統'], ['reduce', '減少'], ['full', '一般']].map(([v, l]) => `<button type="button" data-motion-set="${v}" aria-pressed="${st.motion === v}">${l}</button>`).join('')}
             </div></div>
           </div>
-          <div class="setting">
-            <div class="setting-text"><div class="setting-title">首頁學習功能卡片</div><div class="setting-desc">學習總覽上「接續上次瀏覽、學習計畫、智慧複習、測驗、單字卡」等卡片要展開或收合(也可以在首頁直接切換)。</div></div>
-            <div class="setting-actions"><div class="toggle-group" role="group" aria-label="首頁學習功能卡片">
-              ${[[null, '依裝置'], ['open', '展開'], ['closed', '收合']].map(([v, l]) => `<button type="button" data-home-tools="${v || ''}" aria-pressed="${st.homeTools === v}">${l}</button>`).join('')}
-            </div></div>
-          </div>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="display" aria-labelledby="h-display">
-        <div class="section-head"><h2 class="section-title" id="h-display" tabindex="-1">字庫顯示</h2><span class="section-note">也可在字庫頁工具列的「顯示」快速切換</span></div>
+        <details class="set-fold" data-set-fold="display" ${foldOpen('display')}><summary class="section-head set-sum"><h2 class="section-title" id="h-display" tabindex="-1">字庫顯示</h2><span class="section-note">也可在字庫頁工具列的「顯示」快速切換。</span>${foldIcon}</summary>
         <div class="card settings-group">
           <div class="setting">
             <div class="setting-text"><div class="setting-title">檢視模式</div><div class="setting-desc">卡片：完整內容；清單：一行一詞、點擊展開；精簡：方格瀏覽、點擊開啟詳細內容。</div></div>
@@ -327,15 +336,15 @@ export function createSettingsView(root) {
           </div>
           ${DISPLAY_OPTIONS.map(o => sw(o.key, o.key === 'expandAll' ? '展開全部(關閉＝收合全部)' : '顯示' + o.label, o.desc)).join('')}
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="voice" aria-labelledby="h-voice">
-        <div class="section-head"><h2 class="section-title" id="h-voice" tabindex="-1">語音</h2><span class="section-note">使用瀏覽器內建語音，不需要網路服務</span></div>
+        <details class="set-fold" data-set-fold="voice" ${foldOpen('voice')}><summary class="section-head set-sum"><h2 class="section-title" id="h-voice" tabindex="-1">語音</h2><span class="section-note">使用瀏覽器內建語音。離線時能否播放，依妳的裝置與所選語音而定。</span>${foldIcon}</summary>
         <div class="card settings-group" data-voice>${voiceHTML()}</div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="privacy" aria-labelledby="h-privacy">
-        <div class="section-head"><h2 class="section-title" id="h-privacy" tabindex="-1">資料與隱私</h2><span class="section-note">每次標記都會自動儲存在這個瀏覽器</span></div>
+        <details class="set-fold" data-set-fold="privacy" ${foldOpen('privacy')}><summary class="section-head set-sum"><h2 class="section-title" id="h-privacy" tabindex="-1">資料與隱私</h2><span class="section-note">每次標記都會自動儲存在這個瀏覽器</span>${foldIcon}</summary>
         <div class="card settings-group">
           <ul class="privacy-list">${PRIVACY_POINTS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         </div>
@@ -369,7 +378,7 @@ export function createSettingsView(root) {
           <div class="setting">
             <div class="setting-text"><div class="setting-title">匯入還原</div><div class="setting-desc">選擇先前匯出的備份檔(也可匯入 Phase 2～7 的舊版備份)。會先檢查格式、版本與完整性並顯示預覽，再選擇「合併」或「完整覆蓋」；也可以直接取消。</div></div>
             <div class="setting-actions">
-              <input type="file" accept="application/json,.json" id="import-file" class="sr-only" tabindex="-1">
+              <input type="file" accept="application/json,.json" id="import-file" class="sr-only" tabindex="-1" aria-label="選擇要匯入的備份檔">
               <button type="button" class="btn" data-act="import">${icon('upload')}匯入備份</button>
             </div>
           </div>
@@ -394,24 +403,24 @@ export function createSettingsView(root) {
             <div class="setting-actions"><button type="button" class="btn danger" data-act="clear">${icon('trash')}清除紀錄</button></div>
           </div>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="offline" aria-labelledby="h-offline">
-        <div class="section-head"><h2 class="section-title" id="h-offline" tabindex="-1">離線與 App</h2><span class="section-note">第一次完整載入後，大部分功能不需要網路</span></div>
+        <details class="set-fold" data-set-fold="offline" ${foldOpen('offline')}><summary class="section-head set-sum"><h2 class="section-title" id="h-offline" tabindex="-1">離線與 App</h2><span class="section-note">第一次完整載入後，大部分功能不需要網路</span>${foldIcon}</summary>
         <div class="card settings-group" data-async="offline">${offlineHTML()}</div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="guide" aria-labelledby="h-guide-set">
-        <div class="section-head"><h2 class="section-title" id="h-guide-set" tabindex="-1">使用指南</h2></div>
+        <details class="set-fold" data-set-fold="guide" ${foldOpen('guide')}><summary class="section-head set-sum"><h2 class="section-title" id="h-guide-set" tabindex="-1">使用指南</h2>${foldIcon}</summary>
         <div class="card settings-group">
           <ol class="guide-list">${GUIDE_STEPS.map(s => `<li><a href="${esc(s.href)}"><strong>${esc(s.title)}</strong></a><br><span class="section-note">${esc(s.text)}</span></li>`).join('')}</ol>
           <div class="setting"><div class="setting-text"><div class="setting-desc">${g.done ? '新手指南已關閉。' : `新手指南顯示在學習總覽(目前第 ${g.step + 1} 步)。`}</div></div>
             <div class="setting-actions"><button type="button" class="btn sm" data-act="guide-reset">${icon('refresh')}在首頁重新顯示新手指南</button></div></div>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="feedback" aria-labelledby="h-feedback">
-        <div class="section-head"><h2 class="section-title" id="h-feedback" tabindex="-1">意見回饋</h2></div>
+        <details class="set-fold" data-set-fold="feedback" ${foldOpen('feedback')}><summary class="section-head set-sum"><h2 class="section-title" id="h-feedback" tabindex="-1">意見回饋</h2>${foldIcon}</summary>
         <div class="card settings-group">
           ${fb ? `<div class="setting"><div class="setting-text"><div class="setting-title">填寫意見回饋</div><div class="setting-desc">表單由 Google 表單提供，會在新視窗開啟。網站不會自動附上妳的任何學習紀錄。</div></div>
             <div class="setting-actions"><a class="btn sm primary" href="${esc(fb)}" target="_blank" rel="noopener noreferrer">${icon('external')}開啟表單</a></div></div>`
@@ -421,10 +430,10 @@ export function createSettingsView(root) {
               <label class="opt"><input type="checkbox" data-diag="counts">加入學習紀錄的數量摘要(不含內容)</label></div>
             <div class="setting-actions"><button type="button" class="btn sm" data-act="diag">${icon('copy')}產生並複製</button></div></div>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="keys" aria-labelledby="h-keys">
-        <div class="section-head"><h2 class="section-title" id="h-keys" tabindex="-1">鍵盤操作</h2><span class="section-note">字庫頁：以 Tab 移到詞條或字義後使用</span></div>
+        <details class="set-fold" data-set-fold="keys" ${foldOpen('keys')}><summary class="section-head set-sum"><h2 class="section-title" id="h-keys" tabindex="-1">鍵盤操作</h2><span class="section-note">字庫頁：以 Tab 移到詞條或字義後使用</span>${foldIcon}</summary>
         <div class="card settings-group">
           <dl class="kv keys">${SHORTCUTS.map(([k, d]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(d)}</dd>`).join('')}</dl>
           <h3 class="about-subhead" id="h-fc-keys">單字卡</h3>
@@ -434,15 +443,15 @@ export function createSettingsView(root) {
           <h3 class="about-subhead" id="h-qz-keys">自我測驗</h3>
           <dl class="kv keys" aria-labelledby="h-qz-keys" data-k="qz-keys">${QUIZ_SHORTCUTS.map(([k, d]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(d)}</dd>`).join('')}</dl>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="rules" aria-labelledby="h-rules">
-        <div class="section-head"><h2 class="section-title" id="h-rules" tabindex="-1">熟悉度計算規則</h2></div>
+        <details class="set-fold" data-set-fold="rules" ${foldOpen('rules')}><summary class="section-head set-sum"><h2 class="section-title" id="h-rules" tabindex="-1">熟悉度計算規則</h2>${foldIcon}</summary>
         <div class="card rules"><ol>${RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div>
-      </section>
+      </details></section>
 
       <section class="section about" data-section="about" aria-labelledby="h-about">
-        <div class="section-head"><h2 class="section-title" id="h-about" tabindex="-1">關於本站</h2></div>
+        <details class="set-fold" data-set-fold="about" ${foldOpen('about')}><summary class="section-head set-sum"><h2 class="section-title" id="h-about" tabindex="-1">關於本站</h2>${foldIcon}</summary>
         <div class="card settings-group about-card">
           <div class="about-head">
             <span class="brand-mark" aria-hidden="true">${BRAND_MARK_SVG}</span>
@@ -474,12 +483,12 @@ export function createSettingsView(root) {
           <p class="section-note">相關說明：<a href="#/settings?section=guide">使用指南</a>・<a href="#/settings?section=privacy">資料與隱私</a>・<a href="#/settings?section=changelog">版本更新紀錄</a>${fb ? `・<a href="${esc(fb)}" target="_blank" rel="noopener noreferrer">意見回饋</a>` : ''}</p>
           <p class="section-note">目前以 Chromium 瀏覽器完成自動化測試；Safari、Firefox 與各款手機仍在實際使用中確認，若發現問題歡迎回饋。</p>
         </div>
-      </section>
+      </details></section>
 
       <section class="section" data-section="changelog" aria-labelledby="h-changelog">
-        <div class="section-head"><h2 class="section-title" id="h-changelog" tabindex="-1">版本更新紀錄</h2></div>
+        <details class="set-fold" data-set-fold="changelog" ${foldOpen('changelog')}><summary class="section-head set-sum"><h2 class="section-title" id="h-changelog" tabindex="-1">版本更新紀錄</h2>${foldIcon}</summary>
         <div class="card settings-group" data-async="changelog">${changelogHTML()}</div>
-      </section>
+      </details></section>
     </div>`;
   }
 
@@ -556,8 +565,6 @@ export function createSettingsView(root) {
     if (v) { setSetting('viewMode', v.dataset.view); return; }
     const mo = e.target.closest('button[data-motion-set]');
     if (mo) { setSetting('motion', mo.dataset.motionSet); return; }
-    const ht = e.target.closest('button[data-home-tools]');
-    if (ht) { setSetting('homeTools', ht.dataset.homeTools || null); return; }
     const fv = e.target.closest('button[data-fcv]');
     if (fv) { const k = fv.dataset.fcv; const val = k === 'accent' ? fv.dataset.v : Number(fv.dataset.v); setFc(k, val); if (k === 'accent') setFc('voiceURI', ''); return; }
     const vv = e.target.closest('button[data-vv]');
@@ -565,6 +572,13 @@ export function createSettingsView(root) {
     const a = e.target.closest('[data-act]');
     if (!a || a.disabled) return;
     const act = a.dataset.act;
+    if (act === 'folds-all') {
+      const all = openFolds.size < SECTIONS.length;
+      SECTIONS.forEach(([k]) => { if (all) openFolds.add(k); else openFolds.delete(k); });
+      root.querySelectorAll('details.set-fold').forEach(d => { d.open = all; });
+      a.textContent = all ? '全部收合' : '全部展開';
+      return;
+    }
     if (act === 'export') { await backup.doExport(); refreshAsync(); }
     if (act === 'import') root.querySelector('#import-file').click();
     if (act === 'clear') doClear();

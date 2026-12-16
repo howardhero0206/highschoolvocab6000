@@ -3,19 +3,19 @@
    沿用 app.css 的色彩變數；選項與狀態色同時以圖示／文字區分，不只靠顏色。
    ========================================================================== */
 :root {
-  --qz-ok: #3E7F5E;
+  --qz-ok: #17664A;     /* Phase 5.2 token success (原 #3E7F5E) */
   --qz-ok-soft: #E3F0E8;
-  --qz-bad: #B0584A;
+  --qz-bad: #A33135;    /* Phase 5.2 token danger (原 #B0584A) */
   --qz-bad-soft: #F6E5E1;
-  --qz-flag: #B7862F;
+  --qz-flag: #815013;   /* Phase 5.2 token warning (原 #B7862F，白底 3.0:1) */
   --qz-flag-soft: #F6EDD9;
 }
 :root[data-theme="dark"] {
-  --qz-ok: #7FC29C;
+  --qz-ok: #A0E4C0;
   --qz-ok-soft: #1F3328;
-  --qz-bad: #DD9486;
+  --qz-bad: #FFB6B8;
   --qz-bad-soft: #3B2622;
-  --qz-flag: #D9AE5E;
+  --qz-flag: #F3CA8F;
   --qz-flag-soft: #3A3020;
 }
 .qz-view .muted, .qz-run .muted, .eb-view .muted { color: var(--text-3); }
@@ -44,6 +44,21 @@
 .qz-type[aria-checked="true"] .qz-type-no { background: var(--accent); color: #fff; }
 .qz-avail { margin-top: 2px; color: var(--accent-ink) !important; font-weight: 550; }
 .qz-avail.off { color: var(--text-3) !important; font-weight: 400; }
+/* Phase 5.2 (P05)：題型狀態標籤 (圖示＋文字)、題型三分組、更多範圍條件 */
+.qz-avail-tag { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; padding: 0 6px; border-radius: 6px; font-size: calc(11.5px * var(--fs)); font-weight: 650; line-height: 1.6; background: var(--accent-soft); color: var(--accent-ink); vertical-align: 1px; }
+.qz-avail-tag .icon { width: 13px; height: 13px; }
+.qz-avail.off .qz-avail-tag { background: var(--surface-2); color: var(--text-2); }
+.qz-tgroups { display: flex; flex-direction: column; gap: 10px; }
+.qz-tgroup > summary, .qz-adv > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); }
+.qz-tgroup > summary::-webkit-details-marker, .qz-adv > summary::-webkit-details-marker { display: none; }
+.qz-tgroup[open] > summary, .qz-adv[open] > summary { margin-bottom: 10px; }
+.qz-tgroup-title { font-weight: 650; font-size: calc(14px * var(--fs)); }
+.qz-tgroup-note, .qz-adv-note { font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
+.qz-tgroup-icon { margin-left: auto; flex: none; color: var(--text-2); transition: transform .15s ease; }
+details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
+.qz-adv { margin-top: 6px; }
+.qz-adv-sum > span:first-child { font-weight: 600; font-size: calc(14px * var(--fs)); white-space: nowrap; }
+.qz-adv-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qz-sub-seg { margin-top: 8px; }
 .qz-inline-field { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: calc(13.5px * var(--fs)); color: var(--text-2); }
 .qz-inline-field.grow { flex: 1; min-width: 200px; }
@@ -75,7 +90,7 @@
   .qz-summary .fc-start .fc-start-n { display: inline; margin-left: 2px; }   /* 半形括號，與「開始練習」保留一點距離 */
   .qz-summary .qz-side-links { margin: 4px 0 0; padding: 0; border-top: 1px solid var(--border); }
   .qz-summary .qz-side-links .quick-item {
-    display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 2px;
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px;
     background: none; border: 0; border-radius: 0; box-shadow: none;
   }
   .qz-summary .qz-side-links .qi-icon { width: 26px; height: 26px; border-radius: 7px; }
@@ -179,6 +194,8 @@
 .qz-opt.sel .qz-letter-badge { background: var(--accent); color: #fff; }
 .qz-opt.correct .qz-letter-badge { background: var(--qz-ok); color: #fff; }
 .qz-opt.wrong .qz-letter-badge { background: var(--qz-bad); color: #fff; }
+/* Phase 5.2：深色模式的強調色與狀態色都是淺色，徽章文字改深色 (原白字對比不足 3:1) */
+:root[data-theme="dark"] :is(.qz-type[aria-checked="true"] .qz-type-no, .qz-opt.sel .qz-letter-badge, .qz-opt.correct .qz-letter-badge, .qz-opt.wrong .qz-letter-badge) { color: #101827; }
 .qz-opt-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .qz-opt-text .t { word-break: break-word; }
 .qz-opt-text .d { font-size: calc(12.5px * var(--fs)); color: var(--text-2); margin-top: 2px; }
@@ -232,7 +249,7 @@
 .qz-ex { font-family: var(--font-serif); font-size: calc(15px * var(--fs)); margin: 6px 0 0 !important; }
 .qz-ex-zh { color: var(--text-2); margin: 2px 0 0 !important; }
 .qz-src-line { font-size: calc(12.5px * var(--fs)); color: var(--text-3); margin: 4px 0 0; }
-.qz-related summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); }
+.qz-related summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); min-height: 24px; }
 .qz-related ul { margin: 6px 0 0; padding-left: 18px; }
 .qz-related li { margin: 4px 0; }
 
@@ -389,7 +406,7 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 .eb-tools { margin-bottom: 12px; }
 .eb-tools .fc-field { margin-top: 12px; }
 .eb-more-filters { margin-top: 10px; }
-.eb-more-filters summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); }
+.eb-more-filters summary { cursor: pointer; color: var(--accent); font-size: calc(13.5px * var(--fs)); min-height: 24px; }
 .eb-batch { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin-bottom: 10px; position: sticky; top: 8px; z-index: 6; border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .eb-list-head { display: flex; justify-content: space-between; align-items: center; color: var(--text-3); font-size: calc(13px * var(--fs)); margin: 4px 2px 8px; }
 .eb-items { display: flex; flex-direction: column; gap: 8px; }
@@ -441,3 +458,11 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 /* 文字中含 <strong>／<code>／連結的說明：改回一般段落排版(.fc-hint 預設為 flex，會把行內元素拆成獨立區塊) */
 .fc-hint.qz-flow { display: block; }
 .qz-voided-note { margin: 8px 0 0; }
+
+/* Phase 5.2 補修 (Q01／DF05)：學測模擬題載入失敗或離線未下載時的重新載入 */
+.qz-mock-retry { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.qz-mock-retry .btn { min-height: 44px; }
+.qz-mock-retry-note { color: var(--text-3); font-size: calc(13px * var(--fs)); }
+/* Phase 5.2 (V01)：結果頁分類表在 320px＋特大字時不超出畫面 */
+.qz-bd { max-width: 100%; overflow-x: auto; }
+@media (max-width: 400px) { .qz-bd .qz-table th, .qz-bd .qz-table td { padding-inline: 6px; } }

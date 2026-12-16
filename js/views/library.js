@@ -21,6 +21,8 @@ import { baseFromSenseIds } from '../mine/model.js';
 import { organize, editNote, noteBlockHTML, tagChipsHTML, batchAddToList, batchTag } from '../mine/organize.js';
 import { launchList, ACTIONS as LIST_ACTIONS } from '../mine/launch.js';
 import { exportListCSV, exportListJSON } from '../tools/export.js';
+import * as speech from '../flashcards/speech.js';
+import { getFc } from '../flashcards/fcsettings.js';
 
 const BATCH = 30;
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
@@ -102,20 +104,20 @@ export function createLibraryView(root, { mode, listKey }) {
             <select class="select" id="sort-${mode}">${SORTS.map(s => `<option value="${s.key}">${s.label}</option>`).join('')}</select>
             <button type="button" class="btn sm ghost" data-act="reshuffle" hidden>${icon('shuffle')}重新洗牌</button>
             <div class="toggle-group" role="group" aria-label="檢視模式">
-              ${VIEW_MODES.map(v => `<button type="button" data-view="${v.key}" title="${v.label}模式">${icon(v.icon)}<span>${v.label}</span></button>`).join('')}
+              ${VIEW_MODES.map(v => `<button type="button" data-view="${v.key}" title="${v.label}模式" aria-label="${v.label}">${icon(v.icon)}<span>${v.label}</span></button>`).join('')}
             </div>
             <span class="toolrow-spacer"></span>
-            <button type="button" class="btn sm" data-act="expand-all" aria-pressed="false">${icon('layers')}<span>展開全部</span></button>
-            <button type="button" class="btn sm" data-act="open-display" aria-haspopup="dialog">${icon('eye')}<span>顯示</span></button>
-            <button type="button" class="btn sm" data-act="select-mode" aria-pressed="false">${icon('check-square')}<span>批次</span></button>
+            <button type="button" class="btn sm" data-act="expand-all" aria-pressed="false" aria-label="展開全部">${icon('layers')}<span>展開全部</span></button>
+            <button type="button" class="btn sm" data-act="open-display" aria-haspopup="dialog" aria-label="顯示">${icon('eye')}<span>顯示</span></button>
+            <button type="button" class="btn sm" data-act="select-mode" aria-pressed="false" aria-label="批次操作">${icon('check-square')}<span>批次</span></button>
             ${isList ? '' : `<button type="button" class="btn sm fc-launch" data-act="flashcards" title="以目前的搜尋與篩選結果練習單字卡">${icon('cards')}<span>單字卡</span></button>`}
             <button type="button" class="btn sm" data-act="save-list" title="把目前的搜尋與篩選結果存成新的單字本">${icon('star')}<span>存成單字本</span></button>
-            <button type="button" class="btn sm filter-btn" data-act="open-filters" aria-haspopup="dialog">${icon('filter')}<span>篩選</span><span class="badge-count" hidden></span></button>
+            <button type="button" class="btn sm filter-btn" data-act="open-filters" aria-haspopup="dialog" aria-label="篩選">${icon('filter')}<span>篩選</span><span class="badge-count" hidden></span></button>
           </div>
           <div class="letter-bar" role="group" aria-label="字母索引" id="letters-${mode}"></div>
           <div class="toolrow count-row">
             <div class="result-count" aria-live="polite" id="count-${mode}"></div>
-            <button type="button" class="btn sm ghost" data-act="undo" disabled>${icon('undo')}<span>復原</span></button>
+            <button type="button" class="btn sm ghost" data-act="undo" disabled aria-label="復原">${icon('undo')}<span>復原</span></button>
           </div>
           <div class="active-filters" id="active-${mode}" hidden></div>
           <div class="select-bar" id="selbar-${mode}" hidden></div>
@@ -145,7 +147,7 @@ export function createLibraryView(root, { mode, listKey }) {
   const displayDrawer = createDrawer({ title: '顯示選項', id: `ddrawer-${mode}` });
   const sheet = createDrawer({ title: '詞條內容', id: `sheet-${mode}`, wide: true });
   cleanups.push(() => { filterDrawer.destroy(); displayDrawer.destroy(); sheet.destroy(); });
-  sheet.onClose = () => { sheetEntryId = null; };
+  sheet.onClose = () => { sheetEntryId = null; stopSaying(); };
 
   qInput.value = state.q;
   sortSel.value = state.sort;
@@ -386,6 +388,7 @@ export function createLibraryView(root, { mode, listKey }) {
     const ex = root.querySelector('[data-act="expand-all"]');
     ex.setAttribute('aria-pressed', S.expandAll);
     ex.querySelector('span').textContent = S.expandAll ? '收合全部' : '展開全部';
+    ex.setAttribute('aria-label', S.expandAll ? '收合全部' : '展開全部'); // Phase 5.2 (U-02)：手機只顯示圖示時仍有可讀名稱
     renderUndo();
   }
   function renderUndo() {
@@ -734,8 +737,32 @@ export function createLibraryView(root, { mode, listKey }) {
   function phoneticsHTML(e) {
     const fs = (e.forms || []).filter(f => (f.kk || []).length || (f.ipa || []).length);
     if (!fs.length) return '';
-    return fs.map(f => `<span class="phon" lang="en" title="KK 音標／IPA">${e.forms.length > 1 ? `<b>${esc(f.text)}</b> ` : ''}${esc((f.kk || []).join(' '))}${(f.ipa || []).length ? ` <span class="phon-ipa">${esc(f.ipa.join(' '))}</span>` : ''}</span>`).join('');
+    return fs.map(f => `<span class="phon" lang="en" title="KK 音標／IPA">${e.forms.length > 1 ? `<b>${esc(f.text)}</b> ` : ''}${esc((f.kk || []).join(' '))}${(f.ipa || []).length ? ` <span class="phon-ipa">${esc(f.ipa.join(' '))}</span>` : ''}</span>${sayBtnHTML(e, f)}`).join('');
   }
+  /* Phase 5.2 (U-05／A-13)：詞條詳細的英文發音。重用單字卡／智慧複習的語音服務 (flashcards/speech.js) 與口音、語音、速度設定；
+     每個已核准詞形各一個按鈕，播放該詞形；裝置不支援語音時按鈕標示不可用並說明原因，不顯示虛假的播放成功 */
+  function sayBtnHTML(e, f) {
+    const ok = speech.supported();
+    const named = S.showWord || (e.forms || []).length > 1;
+    const label = ok ? (named ? `播放 ${f.text} 的發音` : '播放英文發音') : '這個瀏覽器不支援語音播放';
+    return `<button type="button" class="icon-btn say-btn" data-act="say" data-say="${esc(f.text)}" aria-label="${esc(label)}" title="${esc(label)}"${ok ? '' : ' aria-disabled="true"'}>${icon('sound', 'icon-sm')}</button>`;
+  }
+  let sayingBtn = null;
+  function stopSaying() {
+    speech.stop();
+    if (sayingBtn) { sayingBtn.classList.remove('speaking'); sayingBtn = null; }
+  }
+  function sayForm(btn) {
+    if (!speech.supported()) { toast('這個瀏覽器不支援語音播放。'); return; }
+    stopSaying();
+    const fc = getFc();
+    const done = () => { if (sayingBtn === btn) { btn.classList.remove('speaking'); sayingBtn = null; } };
+    const started = speech.speak(btn.dataset.say, { accent: fc.accent, voiceURI: fc.voiceURI, rate: fc.rate, repeat: 1, onend: done });
+    if (!started) { toast('無法播放這個詞形的發音。'); return; }
+    sayingBtn = btn; btn.classList.add('speaking');
+    if (!speech.englishVoices().length) toast('目前找不到英文語音。請到「個人設定 → 語音」試聽或選擇其他語音。');
+  }
+  cleanups.push(stopSaying);
   function pendingHTML(e) {
     return `<div class="pending-note"><p>${icon('info', 'icon-sm')}此詞條的中文字義、例句及音標正在編寫及審查中，核准後才會開放單字卡、複習及測驗。</p>
       ${e.variants && e.variants.length > 1 ? `<p class="section-note">搜尋形式：<span lang="en">${esc(e.variants.join('、'))}</span></p>` : ''}</div>`;
@@ -919,6 +946,7 @@ export function createLibraryView(root, { mode, listKey }) {
   function openSheet(id) {
     const it = itemFor(id);
     if (!it.e) return;
+    stopSaying(); // 切換詞條時停止前一個發音
     sheetEntryId = id;
     sheet.setTitle('詞條內容');
     sheet.body.innerHTML = cardHTML(it, { inSheet: true });
@@ -980,6 +1008,7 @@ export function createLibraryView(root, { mode, listKey }) {
       case 'fav': toggleEntryFav(ent); break;
       case 'sfav': toggleSenseFav(ent, a.dataset.sid); break;
       case 'org': organize('e', id); break;
+      case 'say': sayForm(a); break;
       case 'sorg': organize('s', a.dataset.sid); break;
       case 'slv': {
         const sid = a.dataset.sid;
@@ -1196,7 +1225,8 @@ export function createLibraryView(root, { mode, listKey }) {
   let lastQ = state.q;
   function update(opts = {}) {
     if (state.q !== lastQ) { exOverride.clear(); revealed.clear(); showAll.clear(); lastQ = state.q; }
-    result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList });
+    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂 */
+    result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList, exactFirst: !isMy && !isList });
     if (isList) renderListHead();
     stale = false;
     if (selectMode) {
