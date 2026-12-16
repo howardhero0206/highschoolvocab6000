@@ -1,0 +1,29 @@
+{
+ "format": "vocab6000-lab/test-fixture",
+ "purpose": "Phase 5.1 D2 Main Synchronization & Final Acceptance Readiness (Howard 2026-12-17 04:42 台北核准同步 main；04:58 核准 overturn 拼字逐題暫緩) 回歸 fixture：對 28a2cff 的完整題目差異 (main 同步不改 content；規則版本不變，雜湊含 ruleVersion)",
+ "baseCommit": "28a2cffb370380ed3d693e1fd43e971b14c9542d",
+ "syncCommit": "fff3794c2f4cf98900927d26ce2a8b83d69e78c9",
+ "baseCount": 54371,
+ "expectedCount": 54370,
+ "hashMethodZh": "canonical SHA-256 (v6klib.question_hash：json.dumps sort_keys=True、ensure_ascii=False)，含 ruleVersion (本輪不改版)",
+ "changed": {},
+ "removed": {
+  "Q-CEEC108-L5-0599-S001-SPD01": "7093aad942ab5c243fc21e51e0fb92062631d81f5b3656dab6dd9b4af7e2af32"
+ },
+ "removedContentSha256": {
+  "Q-CEEC108-L5-0599-S001-SPD01": "de8d0f27d95631c715180ba15dbfcf3f51acb489ed9a26b11728790a84c99d55"
+ },
+ "removedContentShaMethodZh": "去掉 ruleVersion 的內容雜湊 (同 d2b fixture 方法)；供 test_phase51_d2b 版本等價檢查還原 ad35f00 對照集合 (overturn 拼字在 Remediation B 為版本等價題，本輪才移除)",
+ "unchanged": {
+  "count": 54370,
+  "aggregateSha256": "02095209c7ef1db997dac5579fdae52700718a528f0c2b5b6e4a26386e95785f",
+  "aggregateMethodZh": "sha256 of sorted \"questionId\\tsha256\\n\" lines"
+ },
+ "baseRegisterCounts": {
+  "holds": 89,
+  "competitors": 92,
+  "cueEntries": 28,
+  "answerVariants": 4
+ },
+ "expectedSourceZh": "預期題目來自 fff3794 暫存工作樹只附加 overturn 拼字 1 筆暫緩的試算 (SIM-C)；正式實作必須逐題相同"
+}
