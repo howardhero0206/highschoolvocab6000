@@ -221,6 +221,23 @@ test('已改善後再次答錯：錯題本依既有規則回到待加強，診�
   assert.equal(nb.get(qs[0].senseId).status, 'active');
 });
 
+test('錯題本隱藏：既有規則 (hiddenAt 晚於最近答錯才隱藏) 原樣附註；隱藏不刪除診斷證據，新錯後重新出現', () => {
+  const qs = build(['cloze-choice'], 1, 'hide');
+  const sid = qs[0].senseId;
+  const first = submit(qs, NOW - 6 * DAY, 'w');
+  const notes = { [sid]: { reasons: [], note: '', improvedAt: null, hidden: true, hiddenAt: NOW - 5 * DAY, updatedAt: NOW - 5 * DAY } };
+  const nb1 = DG.notebookStatus(NB.notebookItems(NB.bySense(first.results), notes));
+  assert.equal(nb1.get(sid).hidden, true);
+  const d1 = senseOf(run([first]).diag, sid);
+  assert.equal(d1.obs.n, 1, '隱藏只影響錯題本顯示，診斷證據仍在');
+  assert.equal(d1.obs.latest, 'wrong');
+  const again = submit(qs, NOW - DAY, 'w', { retakeOf: first.attempt.attemptId });
+  const all = [...first.results, ...again.results].sort((a, b) => a.at - b.at);
+  const nb2 = DG.notebookStatus(NB.notebookItems(NB.bySense(all), notes));
+  assert.equal(nb2.get(sid).hidden, false, '隱藏後再答錯：依既有規則重新出現');
+  assert.deepEqual(notes[sid], { reasons: [], note: '', improvedAt: null, hidden: true, hiddenAt: NOW - 5 * DAY, updatedAt: NOW - 5 * DAY }, '不改寫錯題本附註');
+});
+
 test('原 8 類弱點：診斷前後既有 weakLists 結果相同、8 類順序不變；highfreq 沒有歷屆對照時不可用', () => {
   const list = [submit(build(TYPES, 60, 'weak8'), NOW - 2 * DAY, (q, i) => ['c', 'w', 'u'][i % 3]), submit(build(['pos-choice', 'polysemy'], 20, 'weak8b'), NOW - DAY, 'w')];
   const results = list.flatMap(x => x.results).sort((a, b) => a.at - b.at);
