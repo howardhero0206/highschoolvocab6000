@@ -5,6 +5,9 @@
      (2) 輸入題答案已在前題正解／選項出現 → answer-shown 擋下
      (3) 前題是輸入題、候選會顯示其答案 → reveals-typed-answer 擋下
      (4) 經替代入選的候選確實執行 add：其後會顯示它答案的候選被擋下
+     (e2) Final Hardening F54A-03：真實 E2 正向 fixture — 舊版 (含 D2) 選首候選、新版選到會顯示後題拼字答案的候選，
+          後題被 answer-shown 擋下 → classifyFull 必須判 E2 且完整歸因 (觸發候選、被擋候選、機制、單獨換回重跑)。
+          舊版凍結副本必須同樣含 D2 (D2_INTEGRATION_CONTRACT §3.6)，否則失敗。
    暫存題庫 (只在測試行程內)：L1 拼字、中翻英 (Derived) 在真實字義上加入額外候選，並在暫存索引加入其核准指紋。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,7 +43,9 @@ const FX = {
   stem: alt(SP.get(Q), 'D93', { dedupeGroup: SP.get(P).dedupeGroup, questionText: SP.get(Q).questionText + ' (fixture 2)' }),
   reveal: alt(WC.get(Q), 'D94', { options: [...WC.get(Q).options.slice(0, 3), { text: SP.get(P).correctAnswer, senseId: P }] }),
   leak: alt(WC.get(R), 'D95', { options: [...WC.get(R).options.slice(0, 3), { text: SP.get(Q).correctAnswer, senseId: Q }] }),
+  e2: alt(WC.get(P), 'D96', { options: [...WC.get(P).options.slice(0, 3), { text: SP.get(Q).correctAnswer, senseId: Q }] }),
 };
+const insertAfter = (rows, sid, q) => { const i = rows.findIndex(r => r.full && r.full.senseId === sid); return [...rows.slice(0, i + 1), { full: q }, ...rows.slice(i + 1)]; };
 const insertBefore = (rows, sid, q) => { const i = rows.findIndex(r => r.full && r.full.senseId === sid); return [...rows.slice(0, i), { full: q }, ...rows.slice(i)]; };
 const write = (name, obj) => { writeFileSync(join(tmp, name), JSON.stringify(obj)); return join(tmp, name); };
 const tmp = mkdtempSync(join(tmpdir(), 'v6k-p54a-d2-'));
@@ -49,6 +54,7 @@ const variants = {
   shown: { sp: insertBefore(sp.rows, Q, FX.shown), wc: wc.rows },
   reveal: { sp: sp.rows, wc: insertBefore(wc.rows, Q, FX.reveal) },
   add: { sp: insertBefore(sp.rows, Q, FX.stem), wc: insertBefore(wc.rows, R, FX.leak) },
+  e2: { sp: sp.rows, wc: insertAfter(wc.rows, P, FX.e2) },
 };
 // 每個情境各用一份暫存題庫 (同一行程只能載入一次，以 V6K_D2_CASE 選擇；主行程逐一另起子行程)
 const CASE = process.env.V6K_D2_CASE || null;
@@ -65,7 +71,7 @@ const B = await import('../../js/quiz/builder.js');
 const HAS_D2 = typeof B.quizGuard === 'function';
 
 if (!CASE) {
-  test('T-A17 (D2 子項)：四類 quizGuard 負向測試 (D2 尚未合併時略過)', { skip: HAS_D2 ? false : 'PR #33 (D2 quizGuard) 尚未合併：由後合併的一方執行' }, async () => {
+  test('T-A17 (D2 子項)：四類 quizGuard 負向測試＋F54A-03 真實 E2 正向 fixture (D2 尚未合併時略過)', { skip: HAS_D2 ? false : 'PR #33 (D2 quizGuard) 尚未合併：由後合併的一方執行' }, async () => {
     const { spawnSync } = await import('node:child_process');
     const { fileURLToPath } = await import('node:url');
     const f = fileURLToPath(import.meta.url);
@@ -96,7 +102,37 @@ if (!CASE) {
     return { ids: out.questions.map(q => q.questionId), byType: Object.fromEntries(out.questions.map(q => [q.senseId, q.questionId])), trace };
   };
   const rejectedBy = (trace, qid) => trace.filter(t => t.questionId === qid && t.stage === 'stemTaken' && t.result === 'fail').map(t => t.reason);
-  test(`D2 子項 ${CASE}`, () => {
+  if (CASE === 'e2') test('F54A-03 真實 E2 正向 fixture：候選改變經 quizGuard 連鎖 → E2 完整歸因', async () => {
+    const LB = await import('../fixtures/phase5-4a-legacy/bank.js');
+    const LBu = await import('../fixtures/phase5-4a-legacy/builder.js');
+    assert.equal(typeof LBu.quizGuard, 'function', '舊版凍結副本必須同樣含 D2 quizGuard (D2_INTEGRATION_CONTRACT §3.6)');
+    const { classifyFull } = await import('./helpers/p54a-audit.mjs');
+    await LB.loadBase(); await LB.loadTypes(['spelling', 'word-choice'], [1]);
+    const sids = [P, Q];
+    const scope = H.scopeFrom(data, sids);
+    const cfg = { ...H.cfgFor(B, 'spelling', 'custom', 10), types: ['spelling', 'word-choice'] };
+    const avail = B.availability(scope, { speech: true, levels: [1] });
+    const lavail = LBu.availability(scope, { speech: true, levels: [1] });
+    const keys = new Set(['word-choice|' + P]);
+    const tally = { E0: 0, E1: 0, E2: 0, FAIL: 0 };
+    for (const seed of SEEDS) {
+      const plan = { data, cfg, scope, avail, seed, senseOrder: sids, onlyOrdered: true, preferType: new Map([[P, 'word-choice'], [Q, 'spelling']]) };
+      const oldB = LBu.buildQuiz({ ...plan, avail: lavail });
+      const newB = B.buildQuiz(plan);
+      const k = classifyFull(B, plan, oldB, newB, keys, { lookup: bank.questionById });
+      tally[k.cls]++;
+      const pickedAlt = newB.questions.some(q => q.questionId === FX.e2.questionId);
+      if (pickedAlt) {
+        assert.equal(k.cls, 'E2', seed + ' ' + JSON.stringify(k).slice(0, 600));
+        assert.equal(k.trigger, FX.e2.questionId);
+        assert.equal(k.chainStart.questionId, SP.get(Q).questionId);
+        assert.equal(k.chainStart.reason, 'answer-shown');
+        assert.ok(k.attribution.mechanism && k.attribution.singleRevert);
+      } else assert.equal(k.cls, 'E0', seed);
+    }
+    assert.ok(tally.E2 > 0 && tally.FAIL === 0, JSON.stringify(tally));
+  });
+  if (CASE !== 'e2') test(`D2 子項 ${CASE}`, () => {
     assert.ok(P && Q && R && d, '前置：字義挑選');
     let blocked = 0, viaNext = 0;
     const r0 = run(CASE === 'add' ? [P, Q, R] : [P, Q], CASE === 'add' ? { [P]: 'spelling', [Q]: 'spelling', [R]: 'word-choice' } : { [P]: CASE === 'shown' ? 'word-choice' : 'spelling', [Q]: CASE === 'face' || CASE === 'shown' ? 'spelling' : 'word-choice' }, SEEDS[0]);
