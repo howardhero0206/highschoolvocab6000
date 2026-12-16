@@ -1210,6 +1210,28 @@ export function loadTtsVerified(contentDir) {
 }
 
 /* ------------------------------ 主程式 ------------------------------ */
+/*
+  Remediation A MULT-03 (Howard 2026-12-16 核准維持現行混合策略) 的回歸測試介面：以正式教材建立與 generate() 相同的索引 (不寫檔、不影響建置)，
+  讓 tests/unit/derived-rules-d2a.test.mjs 以 fixture 實際執行同類誘答 0、1、2、3、3 個以上及合法誘答不足的情況。
+*/
+export const __forTests = {
+  prepare(contentDir) {
+    const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
+    const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
+    const ix = loadApproved(contentDir);
+    ix.ttsVerified = loadTtsVerified(contentDir);
+    const elig = loadEligibility(contentDir, rulesDoc);
+    ix.heldSenses = elig.holdOn ? elig.held : null;
+    ix.poolCache = new Map();
+    const holdsPath = join(contentDir, 'derived-holds.json');
+    const holds = existsSync(holdsPath) ? (loadJSON(holdsPath).holds || []) : [];
+    ix.materialReview = new Set(holds.filter(h => h.materialReview).map(h => h.senseId));
+    return { ix, rules };
+  },
+  genWordChoice: (ix, info, rules) => genWordChoice(ix, info, rules),
+  genSpelling: (ix, info, rules, listening = false) => genSpelling(ix, info, rules, listening),
+  genClozeTyping: (ix, info, rules) => genClozeTyping(ix, info, rules),
+};
 export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
   const rules = Object.fromEntries((rulesDoc.rules || []).map(r => [r.ruleId, r.version]));
