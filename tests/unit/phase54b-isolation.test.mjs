@@ -1,0 +1,95 @@
+/* 單元測試 (靜態檢查)：Phase 5.4B 智慧選題的隔離與限制
+   - 純策略模型只依賴題型清單；adapter 不依賴任何模組；橋接模組不匯入儲存、FSRS、備份模組，5.3 分析模組只在主動啟用後動態載入。
+   - 不使用 IndexedDB／localStorage／sessionStorage／Cache／fetch／Math.random／目前時間。
+   - 5.4B 不接學生端介面：網站其他模組都不匯入 5.4B 模組；buildQuiz 只多一個選填提示。
+   - 不新增策略持久化欄位 (D54-4)、不改版本號、不寫死基準數字。 */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { ROOT } from './helpers/disk-fetch.mjs';
+
+const src = f => readFileSync(join(ROOT, f), 'utf8');
+const code = f => src(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const imports = f => [...src(f).matchAll(/^import\s[^'"]*['"]([^'"]+)['"]/gm)].map(m => m[1]);
+const NEW = ['js/quiz/adaptive54.js', 'js/quiz/adapter54.js', 'js/quiz/strategy54.js'];
+function walk(dir, out = []) {
+  for (const n of readdirSync(join(ROOT, dir))) {
+    const p = join(dir, n);
+    if (statSync(join(ROOT, p)).isDirectory()) walk(p, out); else if (p.endsWith('.js')) out.push(p);
+  }
+  return out;
+}
+
+test('S01 匯入範圍：模型只匯入 types.js；adapter 沒有匯入；橋接模組只匯入題庫、組卷、指紋與 5.4B 模組', () => {
+  assert.deepEqual(imports('js/quiz/adaptive54.js'), ['./types.js']);
+  assert.deepEqual(imports('js/quiz/adapter54.js'), []);
+  assert.deepEqual(imports('js/quiz/strategy54.js').sort(), ['./adapter54.js', './adaptive54.js', './bank.js', './builder.js', './fingerprint.js', './types.js'].sort());
+  const s = src('js/quiz/strategy54.js');
+  assert.ok(!/qstore|store\.js|srs\/|backup|ids\.js|namespace/.test(imports('js/quiz/strategy54.js').join(' ')));
+  /* 5.3 分析模組只在「讀取學習歷史前就能決定的狀態」之後才動態載入 */
+  const dyn = s.indexOf("import('../analytics/live53.js')"), gate = s.indexOf('FINAL_BEFORE_HISTORY.has(pre.status)');
+  assert.ok(gate > 0 && dyn > gate, '先判定交回原流程，再讀學習歷史');
+  assert.equal((s.match(/import\(/g) || []).length, 1);
+});
+
+test('S02 不使用儲存、網路、亂數及目前時間', () => {
+  for (const f of NEW) {
+    const c = code(f);
+    for (const re of [/indexedDB/, /localStorage/, /sessionStorage/, /\bcaches\b/, /navigator\.storage/, /\bfetch\(/, /Math\.random/, /Date\.now/, /new Date\(/, /performance\.now/, /XMLHttpRequest/, /postMessage/])
+      assert.ok(!re.test(c), f + ' ' + re);
+  }
+  /* bank／fingerprint 呼叫只用讀取函式 */
+  const used = new Set([...code('js/quiz/strategy54.js').replace(/^import .*$/gm, '').matchAll(/bank\.([A-Za-z]+)/g)].map(m => m[1]));
+  const ok = new Set(['typePolicy', 'hasFingerprints', 'fingerprintOf', 'usable', 'mockReady', 'mockAll', 'teacherAll', 'matchingIndex', 'typeLoaded', 'autoCandidatesOf', 'hasAuto', 'autoCandidates']);
+  used.forEach(fn => assert.ok(ok.has(fn), 'strategy54 呼叫 bank.' + fn));
+  assert.ok(!/loadTypes|loadBase|setReview|saveReview/.test(code('js/quiz/strategy54.js')), '不載入題庫、不寫審查');
+});
+
+test('S03 5.4B 不接學生端介面：網站其他模組都不匯入 5.4B 模組；buildQuiz 不匯入策略', () => {
+  const files = walk('js').concat(['sw.js']);
+  for (const f of files) {
+    if (NEW.includes(f.replace(/\\/g, '/'))) continue;
+    const s = f === 'sw.js' ? src(f).replace(/\["js\/quiz\/(adaptive54|adapter54|strategy54)\.js",/g, '') : code(f);
+    assert.ok(!/adaptive54|adapter54|strategy54/.test(s), f + ' 不應匯入 5.4B 模組');
+  }
+  assert.ok(!/candidateOrder/.test(src('js/views/quiz.js')), '測驗頁不傳候選順序');
+  assert.ok(!/evidenceNow/.test(walk('js').filter(f => !f.endsWith('live53.js') && !f.endsWith('strategy54.js')).map(src).join('\n')), 'evidenceNow 只給 strategy54 用');
+});
+
+test('S04 sw.js 離線清單收錄 5.4B 模組 (之後接上介面時離線可用)；版本仍為 0.18.0', () => {
+  const sw = src('sw.js');
+  NEW.forEach(f => assert.ok(sw.includes(f.replace(/^js\//, 'js/')), 'sw.js 應收錄 ' + f));
+  assert.match(src('js/site.js'), /version: '0\.18\.0'/);
+  assert.match(sw, /const VERSION = '0\.18\.0'/);
+});
+
+test('S05 不新增策略持久化欄位 (D54-4)、不保存為下次預設 (D54-6)', () => {
+  for (const f of ['js/quiz/qstore.js', 'js/backup.js', 'js/quiz/runner.js', 'js/views/quiz.js', 'js/quiz/qsettings.js', 'js/store.js']) {
+    assert.ok(!/strategy|adaptive/i.test(code(f)), f);
+  }
+  for (const f of NEW) assert.ok(!/attempt\.(strategy|config\.selection)|lastConfig|saveConfig|setSettings/.test(code(f)), f);
+});
+
+test('S06 live53.evidenceNow 只重用既有記憶體快取輸入 (diagnoseNow／inputsFor)，不另算、不改判定', () => {
+  const s = code('js/analytics/live53.js');
+  const i = s.indexOf('export function evidenceNow');
+  const body = s.slice(i, s.indexOf('\n}', i));
+  assert.ok(i > 0);
+  const calls = [...body.matchAll(/([A-Za-z_.]+)\(/g)].map(m => m[1]).filter(x => !['evidenceNow', 'if', 'Date.now'].includes(x));     // Date.now 只是預設參數 (與其他 live53 函式相同；策略一律傳入 asOf)
+  assert.deepEqual([...new Set(calls)].sort(), ['E.isReady', 'diagnoseNow', 'inputsFor', 'qstore.isReady'].sort());
+});
+
+test('S07 不寫死基準統計 (74、12,166、10,189、1,176 等)；題數全部動態', () => {
+  for (const f of NEW) {
+    const c = code(f);
+    assert.ok(!/\b(74|12166|12,166|10189|10,189|1176|1,176|6012|54370|54,370)\b/.test(c), f);
+  }
+});
+
+test('S08 buildQuiz 的 5.4B 變更只在 pickCandidate 加一段選填提示 (沒有提示時不執行)', () => {
+  const s = code('js/quiz/builder.js');
+  assert.equal((s.match(/candQ/g) || []).length, 3, 'candQ 只宣告一次、使用兩次');
+  assert.match(s, /const candQ = plan\.candidateOrder instanceof Map \? plan\.candidateOrder : null;/);
+  assert.match(s, /const ord = candQ && candQ\.get\(type \+ '\|' \+ sid\);/);
+});
