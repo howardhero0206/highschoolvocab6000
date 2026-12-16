@@ -370,6 +370,17 @@ export function blankPattern(text, target) {
   if (hit < 0) return null;
   return words.map((w, i) => (i === hit ? '___' : w)).join(' ');
 }
+/* Remediation A PR17 (Howard 2026-12-16 核准)：只遮住目標字，保留目標字前後的原始標點 (in the meanwhile, sb does sth → in the ___, sb does sth)。
+   只用於中翻英、拼字 (1.4.0) 的題幹提示；聽音拼字等其他題型沿用 blankPattern (規則不改版，差異另列 D5 後續清單) */
+export function blankPatternKeep(text, target) {
+  const t = normEn(target);
+  const words = String(text || '').split(/\s+/);
+  let hit = -1;
+  words.forEach((w, i) => { const n = normEn(w).replace(/[^a-z'-]/g, ''); if (hit < 0 && (n === t || (n.startsWith(t) && n.length - t.length <= 3 && /^(s|es|ed|d|ing)$/.test(n.slice(t.length))))) hit = i; });
+  if (hit < 0) return null;
+  const keep = w => { const m = w.match(/^([^A-Za-z]*)[A-Za-z].*?([^A-Za-z]*)$/); return m ? `${m[1]}___${m[2]}` : '___'; };
+  return words.map((w, i) => (i === hit ? keep(w) : w)).join(' ');
+}
 const FIXED_MARK = /固定用法|固定片語|特定片語/;
 const FIXED_NOTE = /(限定|只用)於?.{0,6}固定片語|此義限定/;
 /*
@@ -402,11 +413,12 @@ export function phraseBinding(s, target) {
   const usable = cols.filter(c => blankPattern(c.text, target) && (kind !== 'fixed' || c.type === 'fixed-phrase' || /\s/.test(c.text)));
   const col = usable.find(c => c.text.split(/\s+/).some(w => PLACEHOLDER.test(w.replace(/[^A-Za-z']/g, '')))) || usable[0] || null;
   const particle = kind === 'particle' ? normEn(cols[0].particle) : null;
-  if (!col) return { kind, label: LABEL_OF[kind], colText: null, colZh: null, pattern: null, core: null, particle };
+  if (!col) return { kind, label: LABEL_OF[kind], colText: null, colZh: null, pattern: null, patternKeep: null, core: null, particle };
   const pattern = blankPattern(col.text, target);
+  const patternKeep = blankPatternKeep(col.text, target);      // Remediation A PR17 (中翻英、拼字題幹用)
   // 片語核心 (去掉 sb、sth、A、B 等代稱)，用來在例句中標示完整片語
   const core = col.text.split(/\s+/).filter(w => !PLACEHOLDER.test(w.replace(/[^A-Za-z']/g, ''))).join(' ');
-  return { kind, label: LABEL_OF[kind], colText: col.text, colZh: col.meaningZh || '', pattern, core, particle };
+  return { kind, label: LABEL_OF[kind], colText: col.text, colZh: col.meaningZh || '', pattern, patternKeep, core, particle };
 }
 const LABEL_OF = { fixed: '固定片語', correlative: '句型', particle: '搭配' };
 /* 例句中標示片語 (回傳例句中的原文片段；找不到回傳 null)：
@@ -432,6 +444,8 @@ function phraseSpanIn(sentence, ph, target, surface) {
   return null;
 }
 const phraseCueZh = ph => (ph && ph.pattern ? ` (${ph.label}：${ph.pattern})` : '');
+/* Remediation A PR17：中翻英、拼字 (1.4.0) 的題幹提示保留目標字前後的原始標點 */
+const d2CueZh = ph => (ph && ph.pattern ? ` (${ph.label}：${ph.patternKeep || ph.pattern})` : '');
 const phraseNoteZh = ph => (ph && ph.colText ? `本句用的是${ph.label}「${ph.colText}」${ph.colZh ? `(${ph.colZh})` : ''}。` : '');
 /* 1.4.0 (中翻英／拼字 1.3.0)：題幹沒有例句，解析改稱「題幹提示的…」(D2 FINAL minor：解析不應稱「本句」) */
 const cueNoteZh = ph => (ph && ph.colText ? `題幹提示的${ph.label}是「${ph.colText}」${ph.colZh ? `(${ph.colZh})` : ''}。` : '');
@@ -453,7 +467,7 @@ const colLabel = c => COL_LABEL[c.type] || '搭配';
 function cueOf(c, target, label, kind) {
   const pattern = blankPattern(c.text, target);
   if (!pattern) return null;
-  return { kind, label: label || colLabel(c), colText: c.text, colZh: c.meaningZh || '', pattern, core: null, particle: null };
+  return { kind, label: label || colLabel(c), colText: c.text, colZh: c.meaningZh || '', pattern, patternKeep: blankPatternKeep(c.text, target), core: null, particle: null };
 }
 export function loadCueRegister(contentDir, infos) {
   const p = join(contentDir, 'derived-cue-register.json');
@@ -866,7 +880,7 @@ function genWordChoice(ix, info, rules) {
   }
   const { options, correctOptionKey } = arrange(optOf(info, info.target, true), picked.map(c => optOf(c, c.target, true)), rnd);
   const q = base(ix, info, type, rules, {
-    questionText: `${info.pos} ${info.gloss}${phraseCueZh(cue)}`, options, correctAnswer: info.target, correctOptionKey,
+    questionText: `${info.pos} ${info.gloss}${d2CueZh(cue)}`, options, correctAnswer: info.target, correctOptionKey,
     explanation: `「${info.gloss}」(${info.pos})對應的英文是 ${info.target}。${cueNoteZh(cue)}其他選項：${picked.map(c => `${c.target}(${c.pos} ${c.gloss})`).join('、')}。`,
     dedupeGroup: `DG-${info.senseId}-WORD`,
     dependsOn: deps(ix, info, picked.flatMap(c => [[c.senseId, 'distractor'], [c.formId, 'distractor']])),
@@ -984,7 +998,7 @@ function genSpelling(ix, info, rules, listening) {
   }
   const variants = typedVariants(w, hint, info.variants);
   const q = base(ix, info, type, rules, withVariants({
-    questionText: `${info.pos} ${info.gloss}${phraseCueZh(cue)}`, correctAnswer: w, hint,
+    questionText: `${info.pos} ${info.gloss}${listening ? phraseCueZh(cue) : d2CueZh(cue)}`, correctAnswer: w, hint,
     explanation: listening ? `聽到的字是 ${w}(${info.pos}，${hint.letterCount} 個字母)，意思是「${info.gloss}」。` + phraseNoteZh(cue)
       : `「${info.gloss}」(${info.pos})的英文拼法是 ${w}(${hint.letterCount} 個字母)。` + cueNoteZh(cue) + variantNoteZh(variants),
     dedupeGroup: `DG-${info.senseId}-SPELL`,
