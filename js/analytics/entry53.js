@@ -9,13 +9,16 @@
      學習計畫 plan：plan 政策 (D-4)
    沒有合法題目時回報原因，不切換入口、不放寬題型 (無 fallback)。
    實際開始時仍由既有 builder／runner 重新核驗 (授權、指紋、撤銷、離線、語音)；本模組結果只供預覽。
+   Phase 5.3 FINAL (F-AUD-02／03，只新增回傳欄位，既有欄位與判斷不變)：
+     positions：結果頁重測逐題位置的判定與理由 (與輸入 questions 同順序)，呼叫端不得再用 Question ID 集合反推；
+     startable：目前真的能開始的題型 (離線時扣除題庫尚未下載的題型)；usable 仍是既有 builder 題型閘門的結果。
    ========================================================================== */
 import * as bank from '../quiz/bank.js';
 import { availability, contextQuestions, typesFor } from '../quiz/builder.js';
 import { availabilityOf } from '../quiz/availability.js';
 import { QUIZ_TYPES, TYPE_BY_KEY } from '../quiz/types.js';
 
-export const ENTRY_VERSION = '5.3B-1';
+export const ENTRY_VERSION = '5.3B-2';
 export const ENTRY_CONTEXT = Object.freeze({ custom: 'custom', weakness: 'mixed', mixed: 'mixed', retest: 'mixed', plan: 'plan' });
 export const ENTRY_LABEL = Object.freeze({ custom: '指定題型練習', weakness: '自動弱點測驗', mixed: '混合測驗', retest: '錯題重測', plan: '學習計畫' });
 const TYPE_KEYS = QUIZ_TYPES.map(t => t.key);
@@ -35,7 +38,8 @@ export function typeCounts(avail, ctx, types = TYPE_KEYS) {
   scope：[{ s, e }] 目前範圍 (與 builder 相同格式)；opts：{ speech, levels, offline }
   types：custom 時學生選的題型；senseIds：weakness／plan／retest (錯題本) 的字義；questions：結果頁重測的題目快照
   confirmed：學生已在預覽中確認 (只改變狀態文字，不開始測驗)
-  回傳 { entry, context, status, count, types:[{type, allowed, questions, reason}], blocked, needsDownload }
+  回傳 { entry, context, status, count, types:[{type, allowed, questions, reason, usable, startable}], usable, startable, needsDownload }
+       結果頁重測另回傳 blocked、questionIds、positions:[{ok, reason}] (逐題位置，與 questions 同順序)
   status：invalid-entry｜select-type｜invalid-type｜insufficient-evidence｜no-errors｜no-eligible-questions｜offline-not-downloaded｜confirm-required｜ready-for-existing-builder
 */
 export async function previewEntry({ entry, scope = [], opts = {}, types = [], senseIds = null, questions = null, confirmed = false } = {}) {
@@ -61,7 +65,8 @@ export async function previewEntry({ entry, scope = [], opts = {}, types = [], s
     const blocked = per.filter(x => !x.ok).reduce((m, x) => { m[x.reason] = (m[x.reason] || 0) + 1; return m; }, {});
     const byT = new Map();
     per.forEach(x => { const c = byT.get(x.type) || { type: x.type, allowed: x.reason !== 'policy', questions: 0, reason: null }; if (x.ok) c.questions++; else c.reason = c.reason || x.reason; byT.set(x.type, c); });
-    return { ...base, status: ok.length ? (confirmed ? 'ready-for-existing-builder' : 'confirm-required') : 'no-eligible-questions', count: ok.length, types: [...byT.values()], blocked, questionIds: ok.map(x => x.questionId) };
+    return { ...base, status: ok.length ? (confirmed ? 'ready-for-existing-builder' : 'confirm-required') : 'no-eligible-questions', count: ok.length, types: [...byT.values()], blocked, questionIds: ok.map(x => x.questionId),
+      positions: per.map(x => ({ ok: x.ok, reason: x.reason })) };
   }
   let sc = scope;
   if (entry === 'weakness' || entry === 'plan' || entry === 'retest') {
@@ -80,5 +85,5 @@ export async function previewEntry({ entry, scope = [], opts = {}, types = [], s
   const startable = opts.offline ? usable.filter(t => !needsDownload.includes(t)) : usable;
   const count = rows.filter(x => startable.includes(x.type)).reduce((s, x) => s + x.questions, 0);
   const status = !usable.length || !count ? (usable.length && opts.offline ? 'offline-not-downloaded' : 'no-eligible-questions') : confirmed ? 'ready-for-existing-builder' : 'confirm-required';
-  return { ...base, status, count, types: rows, usable, needsDownload };
+  return { ...base, status, count, types: rows.map(x => ({ ...x, startable: startable.includes(x.type) })), usable, startable, needsDownload };
 }

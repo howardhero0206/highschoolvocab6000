@@ -6,11 +6,18 @@
 <meta name="robots" content="noindex">
 <title>Vocab 6000｜學習診斷實機效能量測 (Phase 5.3C／D-8)</title>
 <!--
-  Phase 5.3C 實機效能量測頁 (D-8)：只供預覽網址 (例如 rawcdn.githack.com/<repo>/<commit>/tests/perf/insight-device.html) 使用。
-  - 不在正式網站：tools/build_site.mjs 禁止 tests/ 進入 GitHub Pages 產物；本頁在 *.github.io 會拒絕執行。
+  Phase 5.3C 實機效能量測頁 (D-8)；Phase 5.3 FINAL (H-01) 資料保護。
+  - 只在指定測試環境執行：本機，或固定 commit (40 碼) 的 githack 預覽網址
+    (rawcdn.githack.com/howardhero0206/highschoolvocab6000/<commit>/tests/perf/insight-device.html)。
+    正式網站 (*.github.io)、分支網址、其他網站一律拒絕，且不讀寫任何資料。
+  - 不在正式網站：tools/build_site.mjs 禁止 tests/ 進入 GitHub Pages 產物。
   - 以 iframe 開啟同一個 commit 的正式 App，注入與 tests/e2e/phase5-3c.mjs 相同的 10 萬筆產生器與量測程式，
     使用 App 本身的模組 (同一個網址＝同一份模組)，量測正式畫面的計算＋繪製時間及記憶體。
-  - 量測前先在記憶體保留原本的預覽資料，量測後可按「還原量測前資料」。
+  - 取代資料前：用 App 本身的備份格式建立備份，通過 App 匯入驗證及檢查碼後才提供下載；
+    備份存在本頁自己的 IndexedDB (vocab6000-lab-perf-guard，App 不會讀寫)，重新整理或頁面被終止也不會遺失。
+  - 尚未還原前不能重新備份或重新量測；還原後比對學習資料內容一致才算完成。
+  - 瀏覽器不提供 heap 數值 (例如 Safari) 時，記憶體標記「不可量測」，不算通過。
+  規則與比對方式在 tests/perf/device-safety.js (單元測試 tests/unit/device-safety.test.mjs)。
 -->
 <style>
   :root { color-scheme: light dark; --brand: #203D63; --line: #c9d3e0; }
@@ -27,27 +34,41 @@
   label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
   pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 50vh; overflow: auto; }
   iframe { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  .pass { color: #15803d; font-weight: 700; } .fail { color: #b91c1c; font-weight: 700; }
+  .pass { color: #15803d; font-weight: 700; } .fail { color: #b91c1c; font-weight: 700; } .pending { color: #b45309; font-weight: 700; }
+  .steps { margin: 0; padding-left: 1.4em; } .guard { font-weight: 600; } .rec { font-size: 14px; word-break: break-all; }
+  @media (prefers-color-scheme: dark) { .pass { color: #4ade80; } .fail { color: #f87171; } .pending { color: #fbbf24; } }
 </style>
 </head>
 <body>
 <main>
   <h1>學習診斷實機效能量測 (D-8)</h1>
   <div class="card warn" role="note">
-    <p><b>只在預覽網址使用。</b>量測會用模擬作答紀錄<b>取代這個預覽網址</b>的學習紀錄 (正式網站 howardhero0206.github.io 的資料不受影響)。量測前的資料會先保留在這個分頁，結束後可按「還原量測前資料」。</p>
-    <p>請關閉其他 App、接上電源、螢幕保持開啟；量測約 1～5 分鐘。結果是這台裝置的實測值。</p>
+    <p><b>只在指定測試環境使用</b> (固定 commit 的預覽網址或本機)。量測會用模擬作答紀錄<b>暫時取代這個預覽網址</b>的學習紀錄；正式網站 howardhero0206.github.io 的資料不受影響，本頁在正式網站不會執行。</p>
+    <ol class="steps">
+      <li>建立量測前備份：使用 App 本身的備份格式，通過 App 的匯入驗證及檢查碼後，存在這個瀏覽器 (重新整理或手機關掉頁面也不會遺失)。</li>
+      <li>下載備份檔保存 (必要)。萬一無法在本頁還原，可在 App「設定 → 匯入備份」用這個檔案還原。</li>
+      <li>開始量測 (約 1～5 分鐘)。請關閉其他 App、接上電源、螢幕保持開啟。</li>
+      <li>還原量測前資料：還原後自動比對學習資料內容一致才算完成。還原前不能重新備份或重新量測。</li>
+    </ol>
   </div>
   <div class="card">
+    <p id="guard" class="guard" role="status" aria-live="polite">正在檢查執行環境…</p>
+    <p id="rec" class="rec"></p>
     <div class="row">
       <label>裝置類型 <select id="profile"><option value="mobile">手機 (冷 ≤4 秒)</option><option value="desktop">桌機 (冷 ≤2 秒)</option></select></label>
       <label>作答紀錄 <select id="n"><option value="100000">100,000 筆 (D-8)</option><option value="20000">20,000 筆 (試跑)</option><option value="2000">2,000 筆 (檢查用)</option></select></label>
     </div>
     <div class="row">
-      <label><input type="checkbox" id="agree"> 我了解會暫時取代這個預覽網址的學習紀錄</label>
+      <button type="button" id="backup" disabled>1. 建立量測前備份</button>
+      <button type="button" id="download" disabled>2. 下載備份檔</button>
+      <label>核對已下載的備份檔 (選用) <input type="file" id="verifyFile" accept="application/json,.json" disabled></label>
     </div>
     <div class="row">
-      <button type="button" class="primary" id="run" disabled>開始量測</button>
-      <button type="button" id="restore" disabled>還原量測前資料</button>
+      <label><input type="checkbox" id="agree" disabled> 我了解會暫時取代這個預覽網址的學習紀錄</label>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="run" disabled>3. 開始量測</button>
+      <button type="button" id="restore" disabled>4. 還原量測前資料</button>
       <button type="button" id="copy" disabled>複製結果</button>
       <button type="button" id="save" disabled>下載結果 JSON</button>
     </div>
@@ -56,18 +77,35 @@
   <iframe id="app" title="Vocab 6000 (量測中)" src="about:blank"></iframe>
 </main>
 <script type="module">
+import { envCheck, guardState, canonicalBackup, sectionDiff, backupSummary, sha256Hex, memoryVerdict, readRecovery, writeRecovery, localDay, GUARD_DB, EXCLUDED_FIELDS } from './device-safety.js';
 const $ = s => document.querySelector(s);
 const logEl = $('#log');
 const log = m => { logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
 const BASE = new URL('../../', location.href).href;
 const frame = $('#app');
-let RESULT = null, ORIGINAL = null;
+const ENV = envCheck(location.href);
+const APP_DB = 'vocab6000-lab', APP_FORMAT = 'vocab6000-lab/progress';
+let RESULT = null, REC = null, W = null, BUSY = false, GUARD_OK = false;
 
-if (/\.github\.io$/i.test(location.hostname)) {
-  $('#run').disabled = true; $('#agree').disabled = true;
-  log('這裡是正式網站，不執行量測。請改用預覽網址 (例如 rawcdn.githack.com)。');
-} else {
-  $('#agree').addEventListener('change', e => { $('#run').disabled = !e.target.checked; });
+/* 依保存的還原紀錄決定可以按哪些按鈕 (每次都從 IndexedDB 重新讀取，不只依賴這個分頁的記憶體) */
+async function refresh() {
+  if (ENV.ok && GUARD_OK) { try { REC = await readRecovery(); } catch (e) { REC = null; GUARD_OK = false; log('無法讀取還原紀錄：' + (e && e.message || e)); } }
+  const env = !ENV.ok ? ENV : GUARD_OK ? ENV : { ok: false, reason: '這個瀏覽器無法保存還原紀錄 (IndexedDB 不可用，例如私密瀏覽)，為了保護資料不執行量測。' };
+  const g = guardState(REC, { env, agreed: $('#agree').checked });
+  $('#guard').textContent = g.message;
+  $('#backup').disabled = BUSY || !g.canBackup;
+  $('#download').disabled = BUSY || !g.canDownload;
+  $('#verifyFile').disabled = BUSY || !(REC && REC.sha256);
+  $('#agree').disabled = BUSY || !env.ok;
+  $('#run').disabled = BUSY || !g.canRun;
+  $('#restore').disabled = BUSY || !g.canRestore;
+  $('#rec').textContent = REC ? `還原紀錄：${{ armed: '已備份，尚未取代', replaced: '已取代為模擬資料，尚未還原', restored: '已還原並核對一致' }[REC.state] || REC.state}；建立 ${REC.createdAt}；${REC.bytes.toLocaleString()} 字元；作答紀錄 ${REC.summary.quizResults.toLocaleString()} 筆、測驗 ${REC.summary.quizAttempts.toLocaleString()} 份、字義紀錄 ${REC.summary.senses.toLocaleString()} 筆；SHA-256 ${REC.sha256}${REC.downloaded ? '；已提供下載' : ''}` : '';
+  return g;
+}
+async function busy(fn) {
+  if (BUSY) return;
+  BUSY = true; await refresh();
+  try { await fn(); } catch (e) { log('失敗：' + (e && e.message || e)); } finally { BUSY = false; await refresh(); }
 }
 
 const wait = (fn, ms = 60000, step = 100) => new Promise((res, rej) => {
@@ -82,9 +120,12 @@ import * as B from '${base}js/backup.js';
 import * as L from '${base}js/analytics/live53.js';
 import { getData } from '${base}js/data.js';
 import * as T from '${base}js/quiz/types.js';
+import { NS } from '${base}js/namespace.js';
 const frame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 async function snapshot() { return JSON.stringify(await B.buildBackup()); }
-async function restore(json) { await B.applyBackup(await B.parseBackup(JSON.parse(json)), 'replace', { noSafety: true, allowNoSafety: true }); }
+async function verify(json) { const p = await B.parseBackup(JSON.parse(json)); return { ok: !!p.ok, integrity: p.integrity || null, error: p.error || null }; }
+async function restore(json) { const p = await B.parseBackup(JSON.parse(json)); if (!p.ok) throw new Error('備份驗證失敗：' + p.error); await B.applyBackup(p, 'replace', { noSafety: true, allowNoSafety: true }); }
+function nsInfo() { return { db: NS.db, backupFormat: NS.backupFormat }; }
 async function seed(N) {
   const D = getData();
   const sids = D.entries.flatMap(e => e.senses.map(s => s.senseId));
@@ -137,11 +178,12 @@ async function switches(n = 40) {
 }
 async function mem() { await new Promise(r => setTimeout(r, 300)); return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, memo: L.memoInfo() }; }
 function dom() { return { nodes: document.querySelectorAll('*').length, senses: document.querySelectorAll('[data-in-sense]').length }; }
-window.__v6kPerf = { snapshot, restore, seed, measure, switches, mem, dom };
+window.__v6kPerf = { snapshot, verify, restore, nsInfo, seed, measure, switches, mem, dom };
 window.dispatchEvent(new Event('v6kperf-ready'));
 `;
 
 async function openApp() {
+  if (W && W.__v6kPerf && frame.contentWindow === W) return W;
   frame.src = new URL('index.html#/', BASE).href;
   await wait(() => frame.contentWindow && frame.contentWindow.__v6kBooted === true, 90000);
   if (frame.contentWindow.__v6kBooted !== true) throw new Error('App 沒有正常啟動');
@@ -149,6 +191,9 @@ async function openApp() {
   const s = d.createElement('script'); s.type = 'module'; s.textContent = HELPER(BASE);
   d.head.appendChild(s);
   await wait(() => w.__v6kPerf, 30000);
+  const ns = w.__v6kPerf.nsInfo();
+  if (ns.db !== APP_DB || ns.backupFormat !== APP_FORMAT) throw new Error('iframe 裡不是 Vocab 6000 的 App (' + ns.db + ')，不執行。');
+  W = w;
   return w;
 }
 async function gotoInsight(w) {
@@ -164,58 +209,140 @@ async function appInfo() {
   try { const s = await (await fetch(new URL('sw.js', BASE), { cache: 'no-store' })).text(); return { version: (s.match(/const VERSION = '([^']+)'/) || [])[1] || null, build: (s.match(/const BUILD = '([^']+)'/) || [])[1] || null }; } catch (e) { return {}; }
 }
 
-$('#run').addEventListener('click', async () => {
+/* 1. 建立量測前備份：App 備份格式 → App 匯入驗證＋檢查碼 → 筆數一致 → 存入本頁 IndexedDB 並讀回核對 */
+$('#backup').addEventListener('click', () => busy(async () => {
+  const cur = await readRecovery();
+  if (cur && cur.state === 'replaced') throw new Error('尚未還原，不能重新建立備份 (會用模擬資料覆蓋原備份)。');
+  log('開啟 App 並建立量測前備份…');
+  const w = await openApp();
+  const json = await w.__v6kPerf.snapshot();
+  const obj = JSON.parse(json);
+  if (obj.format !== APP_FORMAT) throw new Error('備份格式不符：' + obj.format);
+  const v = await w.__v6kPerf.verify(json);
+  if (!v.ok || v.integrity !== 'ok') throw new Error('備份沒有通過 App 匯入驗證 (' + (v.error || '檢查碼 ' + v.integrity) + ')，不繼續。');
+  const summary = backupSummary(obj);
+  if (!summary.consistent) throw new Error('備份筆數與內容不一致：' + summary.mismatch.join('、'));
+  const day = localDay(Date.now());
+  const sha = await sha256Hex(json), canon = await sha256Hex(canonicalBackup(obj, { dayLimit: day }));
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  REC = await writeRecovery({ v: 1, state: 'armed', createdAt: new Date().toISOString(), day, env: ENV.kind, commit: ENV.commit || null, href: location.href, sha256: sha, canon, bytes: json.length, summary, json, downloaded: false, fileName: `vocab6000-lab-backup-before-perf-${(ENV.commit || 'local').slice(0, 12)}-${stamp}.json` });
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* 只是盡量保存 */ }
+  log('已建立並驗證量測前備份 (App 匯入驗證通過、檢查碼相符、筆數一致；已存在這個瀏覽器並讀回核對)。SHA-256 ' + sha);
+  log('請按「2. 下載備份檔」保存檔案後再開始量測。');
+}));
+/* 2. 下載備份檔 (與保存的還原紀錄是同一份內容；取代資料後也可以再下載) */
+$('#download').addEventListener('click', () => busy(async () => {
+  const rec = await readRecovery();
+  if (!rec || !rec.json) throw new Error('沒有量測前備份。');
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，請不要使用。');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rec.json], { type: 'application/json' }));
+  a.download = rec.fileName; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  if (!rec.downloaded) REC = await writeRecovery({ ...rec, downloaded: true, downloadedAt: new Date().toISOString() });
+  log('已提供下載：' + rec.fileName + ' (SHA-256 ' + rec.sha256 + ')。可用下方「核對已下載的備份檔」確認檔案完整。');
+}));
+/* 核對已下載的備份檔 (選用)：檔案的 SHA-256 與保存的備份相同 */
+$('#verifyFile').addEventListener('change', e => busy(async () => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const rec = await readRecovery();
+  const h = await sha256Hex(await f.text());
+  const same = !!rec && h === rec.sha256;
+  log(same ? '備份檔核對一致：' + f.name + ' (SHA-256 ' + h + ')。' : '備份檔核對不一致：' + f.name + ' (SHA-256 ' + h + ')。請重新下載。');
+  window.__v6kPerfHarness.fileCheck = { name: f.name, sha256: h, same };
+  e.target.value = '';
+}));
+$('#agree').addEventListener('change', () => refresh());
+
+/* 3. 開始量測：先確認仍是「已備份、尚未取代」、已下載，而且資料在備份後沒有變更；
+   取代前先把狀態寫成 replaced (之後頁面被終止也只能還原，不能重新量測) */
+$('#run').addEventListener('click', () => busy(async () => {
   const N = Number($('#n').value), profile = $('#profile').value;
-  $('#run').disabled = true; logEl.textContent = ''; $('#verdict').textContent = '';
-  try {
-    const dev = { ua: navigator.userAgent, cores: navigator.hardwareConcurrency || null, deviceMemoryGB: navigator.deviceMemory || null, dpr: window.devicePixelRatio, viewport: [innerWidth, innerHeight], screen: [screen.width, screen.height] };
-    const commit = (location.pathname.match(/\/([0-9a-f]{7,40})\//) || [])[1] || null;
-    log('裝置：' + dev.ua);
-    log('開啟 App…');
-    const w = await openApp();
-    const H = w.__v6kPerf;
-    ORIGINAL = await H.snapshot(); $('#restore').disabled = false;
-    log('已保留量測前資料 (' + Math.round(ORIGINAL.length / 1024) + ' KB)。產生 ' + N.toLocaleString() + ' 筆作答紀錄…');
-    let t0 = performance.now(); const n = await H.seed(N); const seedMs = Math.round(performance.now() - t0);
-    log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。開啟學習診斷…');
-    await new Promise(r => setTimeout(r, 1500));
-    const first = await gotoInsight(w);
-    log('首次開啟學習診斷 (含模組載入、計算、繪製)：' + first.firstOpenMs + ' ms');
-    await new Promise(r => setTimeout(r, 800));
-    const m0 = await H.mem();
-    log('量測 3 次 (冷、暖切換)…');
-    const res = await H.measure();
-    const m1 = await H.mem();
-    log('連續 40 次切換 (記憶體)…');
-    await H.switches(40);
-    const m2 = await H.mem();
-    const dom = H.dom();
-    const coldLimit = profile === 'mobile' ? 4000 : 2000;
-    const warmKeys = ['warmLevel', 'warmSource', 'warmDays', 'warmView', 'weakView'];
-    const warm = Math.max(...warmKeys.map(k => res[k].median));
-    const warmSlow = Math.max(...warmKeys.map(k => res[k].slowest));
-    const pass = { cold: res.coldUI.median <= coldLimit && res.coldEngine.median <= coldLimit, warm: warm <= 300, memory: m2.memo.size <= m2.memo.max && (m2.heapMB == null || m1.heapMB == null || m2.heapMB <= m1.heapMB * 1.5) && dom.senses <= 20 };
-    RESULT = { tool: 'tests/perf/insight-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit }, profile, n, device: dev, seedMs, firstOpen: first, results: res, memory: { start: m0, afterMeasure: m1, after40Switches: m2 }, dom, thresholds: { coldMs: coldLimit, warmMs: 300 }, pass, note: '實機量測 (本裝置)；冷＝清除快取後重新計算＋繪製；暖＝同一資料時間切換篩選／視圖；3 次取中位數與最慢' };
-    for (const [k, v] of Object.entries(res)) log(k + '：中位數 ' + v.median + ' ms，最慢 ' + v.slowest + ' ms (' + v.runs.join(' / ') + ')');
-    log('記憶體 (MB，瀏覽器不支援時為 null)：開始 ' + m0.heapMB + '、量測後 ' + m1.heapMB + '、40 次切換後 ' + m2.heapMB + '；快取 ' + m2.memo.size + '／' + m2.memo.max + '；畫面節點 ' + dom.nodes + '、字義卡 ' + dom.senses);
-    const tag = ok => '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? '通過' : '未達') + '</span>';
-    $('#verdict').innerHTML = '冷分析 (含繪製) 中位數 ' + res.coldUI.median + ' ms／計算 ' + res.coldEngine.median + ' ms (≤' + coldLimit + ')：' + tag(pass.cold) +
-      '<br>暖切換中位數最大 ' + warm + ' ms，最慢 ' + warmSlow + ' ms (≤300)：' + tag(pass.warm) + '<br>記憶體與分批：' + tag(pass.memory);
-    $('#copy').disabled = false; $('#save').disabled = false;
-  } catch (e) {
-    log('量測失敗：' + (e && e.message || e));
-  } finally { $('#run').disabled = !$('#agree').checked; }
-});
-$('#restore').addEventListener('click', async () => {
-  if (!ORIGINAL) return;
-  try { await frame.contentWindow.__v6kPerf.restore(ORIGINAL); log('已還原量測前資料。'); } catch (e) { log('還原失敗：' + (e && e.message || e)); }
-});
+  logEl.textContent = ''; $('#verdict').textContent = ''; RESULT = null; $('#copy').disabled = true; $('#save').disabled = true;
+  const rec = await readRecovery();
+  if (!rec || rec.state !== 'armed') throw new Error('沒有可用的量測前備份 (或尚未還原)，不開始量測。');
+  if (!rec.downloaded) throw new Error('請先下載備份檔，不開始量測。');
+  if (!$('#agree').checked) throw new Error('請先勾選同意，不開始量測。');
+  const dev = { ua: navigator.userAgent, cores: navigator.hardwareConcurrency || null, deviceMemoryGB: navigator.deviceMemory || null, dpr: window.devicePixelRatio, viewport: [innerWidth, innerHeight], screen: [screen.width, screen.height] };
+  log('裝置：' + dev.ua);
+  log('開啟 App…');
+  const w = await openApp();
+  const H = w.__v6kPerf;
+  const nowCanon = await sha256Hex(canonicalBackup(JSON.parse(await H.snapshot()), { dayLimit: rec.day }));
+  if (nowCanon !== rec.canon) throw new Error('備份後學習資料有變更，為了不遺失這些變更，不開始量測。請重新建立並下載備份。');
+  REC = await writeRecovery({ ...rec, state: 'replaced', replacedAt: new Date().toISOString(), n: N, profile });
+  await refresh();
+  log('已確認量測前備份 (SHA-256 ' + rec.sha256.slice(0, 16) + '…)。產生 ' + N.toLocaleString() + ' 筆作答紀錄…');
+  let t0 = performance.now(); const n = await H.seed(N); const seedMs = Math.round(performance.now() - t0);
+  log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。開啟學習診斷…');
+  await new Promise(r => setTimeout(r, 1500));
+  const first = await gotoInsight(w);
+  log('首次開啟學習診斷 (含模組載入、計算、繪製)：' + first.firstOpenMs + ' ms');
+  await new Promise(r => setTimeout(r, 800));
+  const m0 = await H.mem();
+  log('量測 3 次 (冷、暖切換)…');
+  const res = await H.measure();
+  const m1 = await H.mem();
+  log('連續 40 次切換 (記憶體)…');
+  await H.switches(40);
+  const m2 = await H.mem();
+  const dom = H.dom();
+  const coldLimit = profile === 'mobile' ? 4000 : 2000;
+  const warmKeys = ['warmLevel', 'warmSource', 'warmDays', 'warmView', 'weakView'];
+  const warm = Math.max(...warmKeys.map(k => res[k].median));
+  const warmSlow = Math.max(...warmKeys.map(k => res[k].slowest));
+  const mv = memoryVerdict({ heapStart: m0.heapMB, heapAfterMeasure: m1.heapMB, heapAfterSwitches: m2.heapMB, memoSize: m2.memo.size, memoMax: m2.memo.max, senseCards: dom.senses });
+  const pass = { cold: res.coldUI.median <= coldLimit && res.coldEngine.median <= coldLimit, warm: warm <= 300, memory: mv.pass, memoryStatus: mv.status, cacheBounded: mv.bounded };
+  RESULT = { tool: 'tests/perf/insight-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit: ENV.commit || null }, env: ENV.kind, profile, n, device: dev, seedMs, firstOpen: first, results: res, memory: { start: m0, afterMeasure: m1, after40Switches: m2, verdict: mv }, dom, thresholds: { coldMs: coldLimit, warmMs: 300 }, pass,
+    safety: { guardDb: GUARD_DB, backupSha256: rec.sha256, backupBytes: rec.bytes, backupDownloaded: true, restore: null },
+    note: '實機量測 (本裝置)；冷＝清除快取後重新計算＋繪製；暖＝同一資料時間切換篩選／視圖；3 次取中位數與最慢；記憶體不可量測時維持 PENDING' };
+  for (const [k, v] of Object.entries(res)) log(k + '：中位數 ' + v.median + ' ms，最慢 ' + v.slowest + ' ms (' + v.runs.join(' / ') + ')');
+  log('記憶體 (MB，瀏覽器不支援時為 null)：開始 ' + m0.heapMB + '、量測後 ' + m1.heapMB + '、40 次切換後 ' + m2.heapMB + '；快取 ' + m2.memo.size + '／' + m2.memo.max + '；畫面節點 ' + dom.nodes + '、字義卡 ' + dom.senses);
+  const tag = ok => '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? '通過' : '未達') + '</span>';
+  $('#verdict').innerHTML = '冷分析 (含繪製) 中位數 ' + res.coldUI.median + ' ms，最慢 ' + res.coldUI.slowest + ' ms／計算 ' + res.coldEngine.median + ' ms (≤' + coldLimit + ')：' + tag(pass.cold) +
+    '<br>暖切換中位數最大 ' + warm + ' ms，最慢 ' + warmSlow + ' ms (≤300)：' + tag(pass.warm) +
+    '<br>記憶體：' + (mv.status === 'NOT_MEASURABLE' ? '<span class="pending" data-mem="not-measurable">不可量測 (PENDING)</span>' : tag(mv.pass)) + '；快取與分批上限：' + tag(mv.bounded) +
+    '<br><b>請按「4. 還原量測前資料」。</b>';
+  log('量測完成。請按「4. 還原量測前資料」(還原前不能重新量測)。');
+  $('#copy').disabled = false; $('#save').disabled = false;
+}));
+
+/* 4. 還原量測前資料：用保存的備份 (檢查碼核對) 還原，再比對學習資料內容一致才標記完成 */
+$('#restore').addEventListener('click', () => busy(async () => {
+  const rec = await readRecovery();
+  if (!rec || !rec.json) throw new Error('沒有量測前備份。');
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，沒有還原。請改用下載的備份檔在 App「設定 → 匯入備份」還原。');
+  log('還原量測前資料…');
+  const w = await openApp();
+  await w.__v6kPerf.restore(rec.json);
+  await new Promise(r => setTimeout(r, 500));
+  const after = JSON.parse(await w.__v6kPerf.snapshot());
+  const diff = sectionDiff(JSON.parse(rec.json), after, { dayLimit: rec.day });
+  const canon = await sha256Hex(canonicalBackup(after, { dayLimit: rec.day }));
+  const verified = !diff.length && canon === rec.canon;
+  const info = { at: new Date().toISOString(), verified, diff, canon, excluded: EXCLUDED_FIELDS.slice() };
+  if (RESULT) RESULT.safety.restore = info;
+  window.__v6kPerfHarness.lastRestore = info;
+  if (!verified) { log('還原後核對不一致 (' + (diff.join('、') || '內容雜湊不同') + ')。還原紀錄保留，可以再按一次還原，或用下載的備份檔在 App「設定 → 匯入備份」還原。'); return; }
+  REC = await writeRecovery({ ...rec, state: 'restored', restoredAt: info.at, restoreCanon: canon });
+  log('已還原量測前資料並核對一致 (學習資料內容 SHA-256 ' + canon.slice(0, 16) + '…；只排除 ' + EXCLUDED_FIELDS.join('、') + ')。');
+  if (W) { W.location.hash = '#/'; }
+}));
 $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(RESULT, null, 2)); log('已複製結果。'); } catch (e) { log('無法複製，請改用下載。'); } });
 $('#save').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(RESULT, null, 2)], { type: 'application/json' }));
   a.download = 'vocab6000-insight-perf-' + (RESULT.profile || '') + '-' + Date.now() + '.json'; document.body.appendChild(a); a.click(); a.remove();
 });
-window.__v6kPerfHarness = { get result() { return RESULT; } };
+window.__v6kPerfHarness = { get result() { return RESULT; }, get record() { return REC ? { ...REC, json: undefined } : null; }, env: ENV, fileCheck: null, lastRestore: null, ready: false };
+
+/* 啟動：環境不符就什麼都不讀寫 (不開 App、不開資料庫) */
+(async () => {
+  if (!ENV.ok) { log(ENV.reason); await refresh(); window.__v6kPerfHarness.ready = true; return; }
+  try { await readRecovery(); GUARD_OK = true; } catch (e) { GUARD_OK = false; }
+  const g = await refresh();
+  if (REC && REC.state === 'replaced') log('上次量測後尚未還原。請按「4. 還原量測前資料」。');
+  window.__v6kPerfHarness.ready = true;
+  return g;
+})();
 </script>
 </body>
 </html>

@@ -15,7 +15,7 @@ import { TYPE_BY_KEY } from '../quiz/types.js';
 import { levelLabel } from '../levels.js';
 import { parts } from '../srs/time.js';
 import { esc, icon, fmtNum } from '../ui.js';
-import { previewFor, STATUS_TEXT, envNow } from './practice-entry.js';
+import { previewFor, STATUS_TEXT, envNow, typeStatus } from './practice-entry.js';
 
 export const VIEWS = Object.freeze([
   { key: 'overview', label: '總覽' },
@@ -245,6 +245,7 @@ export function createInsight(opts) {
       ${st.entry === 'custom' ? `<fieldset class="in-etypes"><legend>指定題型</legend>${types}</fieldset>` : ''}
       ${env.offline || !env.speech ? `<p class="in-warn" data-in-env>${env.offline ? '目前離線：只有已下載的題庫可以出題。' : ''}${!env.speech ? '這個瀏覽器不支援語音：聽力題不開放。' : ''}</p>` : ''}
       <p class="in-status" role="status" aria-live="polite" data-in-preview="${p ? esc(p.status) : 'none'}">${statusText}</p>
+      ${p && p.entry === 'custom' && Array.isArray(p.types) && p.types.length ? `<ul class="pe-types in-etype-status" data-in-etype-status>${typeStatus(p).map(x => `<li data-pe-row="${esc(x.type)}" data-pe-startable="${!x.why}"><span class="pe-type-name">${esc(x.label)}</span><span class="pe-type-n">${x.why ? esc(x.why) : `${fmtNum(x.questions)} 題`}</span></li>`).join('')}</ul>` : ''}
       <div class="an-acts"><button type="button" class="btn sm" data-in-preview-go>預覽可用題數</button><button type="button" class="btn sm primary" data-in-preview-confirm ${p && p.count > 0 ? '' : 'disabled'}>確認入口預覽</button>
         ${p && p.status === 'ready-for-existing-builder' ? `<a class="btn sm ghost" href="${ENTRY_LINK[p.entry][0]}">${esc(ENTRY_LINK[p.entry][1])}</a>` : ''}</div>
       <p class="an-muted">預覽與確認都不會開始測驗；實際出題時由測驗組題器依最新題庫再次核對授權、指紋、離線及語音。</p>

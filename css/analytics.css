@@ -383,3 +383,9 @@ a.an-home-num:hover { text-decoration: none; background: var(--surface-3); }
   .in-etypes { grid-template-columns: 1fr; }
   .in-tabs .rv-tab { flex: 0 0 auto; }
 }
+/* Phase 5.3 FINAL (F-AUD-03)：不能開始的題型停用並顯示原因 (文字說明，不只靠顏色) */
+.pe-types .check-line.is-disabled { cursor: not-allowed; }
+.pe-types .check-line.is-disabled .pe-type-name { color: var(--text-2); }
+.pe-types .check-line.is-disabled .pe-type-n { font-style: italic; }
+.pe-changed { margin: 0 0 8px; }
+.in-etype-status { margin-top: 6px; max-height: none; }

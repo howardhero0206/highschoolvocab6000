@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.17.0';
-const BUILD = '6d3d27c1e730';
+const BUILD = 'a575fc1a71a8';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -22,7 +22,7 @@ const CORE = [
   ["assets/icons/icon-512.png","fa1b74b37db183e6eb4151bd56ce0cefd46ad3509ffd045e9befac39bda0d807",19985],
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
-  ["css/analytics.css","934418106850b6165eebb03f4ccd65808652d23758c34d306fad46c6b577ed64",28178],
+  ["css/analytics.css","da8093463dd58e60a460d28c2fa459244a1b856e885aa2fe8eb88c9049651605",28580],
   ["css/app.css","41c32f7ec577e0baf4f82025bbf36a9da459f7e8f312d4a3ff099490650668e7",68258],
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
   ["css/mine.css","850fb7c4eb25bbe4e5f8aafd813c37bd6afc6394428db901cb229b84c3d12ac8",19136],
@@ -48,7 +48,7 @@ const CORE = [
   ["js/analytics/diagnose.js","0ff825d0a99c0349664b8e3a034cbfd67594cfecd663d18af79f76699169b878",11589],
   ["js/analytics/diagnose53.js","565028c16c08de0ae6dea7ba51d84aedcbdcef5fc6bcf7728d6a38e854e29efa",18944],
   ["js/analytics/engine.js","b484e50fb2b4bf707a5018e222b24f9006df90e0c6a18d29236cac39164210f6",6631],
-  ["js/analytics/entry53.js","4aef8367ed75880bf6b94b90ce3fa0d90162110e80cd5c996be508049ab97c8a",6552],
+  ["js/analytics/entry53.js","74bec45e5b01f2439e5b23a747d97119ea0a0b381825ce7c4aa9c937ccaa55ba",7226],
   ["js/analytics/facts.js","607abc5763238698070b70fb83f01ef124d0e2eb2486f062ef84f97fb74a97e1",11526],
   ["js/analytics/live53.js","43d7279474924b7ec36034a9a61373c6b32939cf82e437354ed5c61cb1d6af89",10622],
   ["js/analytics/metrics.js","ae645cf5cb36a08aa37a2460f3f7da7444f5ad4390bbdb010e166030c7ed938a",26996],
@@ -127,19 +127,19 @@ const CORE = [
   ["js/tools/csv.js","10684a419576ecb8b475879186032cbf1dd0f16589684e9a0c40eedf1d732235",2079],
   ["js/tools/export.js","07434f94fb283120906a3f2ede686b25b176b145fa2ab7bacf95b824ccd204b8",8812],
   ["js/ui.js","df9965c7279cb0aeeee82ca2a3a637f9424c6b5c294f718f2d8ae59a387b7162",7847],
-  ["js/views/analytics-insight.js","8003715a39e52c870346e08e5a564dc83c89174c0d19cfe970425f0b10d2a902",34459],
-  ["js/views/analytics.js","4e35f057055bbacb154e70c093d517ccf14bdb548a3ece6d934b59f152c057bd",99226],
+  ["js/views/analytics-insight.js","447c6e4866c7d11ffe9bf93af4ebf06fc325d96c8b87176b8f0fbba87bd3dd2a",34861],
+  ["js/views/analytics.js","ac0221a29164e8e38f48287786c0db3264d1499bb2ef69e66d462f7b66949fc2",99259],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
-  ["js/views/gsat.js","bb968bbfc1882436bbaeefc6223cd0fc8988e7f6c47abfbfc3b0f1f672f7a1db",15028],
+  ["js/views/gsat.js","ef5d6e7acce67664bd5256c1134c76e4aad5b3893df44228913303ef9024528b",15061],
   ["js/views/home.js","6513396b4810ec0b92e9516486b6642b364176fafdb648ee537d1671d2b9313d",19959],
   ["js/views/library.js","34ba6dfc254b5d656f81ddae7bf32dc99261730e222097c74beea6bb64bae7c1",78920],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","df0ef25c55aa57493fba0fe89ae4437768697dbfe9c8df5a48bd6615f7bece59",10747],
   ["js/views/planner-wizard.js","b201db13435b051e37bd42f9f5af9970774518e988a27c0e7475c060c6fadfab",47806],
   ["js/views/planner.js","570f1ae701eb8bf69cda0dacf0f57c4107977c27c746caac91b11f1ec2eab879",64594],
-  ["js/views/practice-entry.js","8cbc36505292a7d3ad1c53dfa65c27404607ae24451b80d9b68f4322ffb18815",11321],
-  ["js/views/quiz.js","d6ed6c18d8c184a23a279a710e0c9e5530b7f2eed987a546283527028a07650c",78136],
+  ["js/views/practice-entry.js","6cb010ca35cb225eddac116f0bd866f1c320b40cf92146f05b6fc17b0bfc0d8f",14582],
+  ["js/views/quiz.js","236c211d97299aaa79835492c59342edb6934119cf8ad9c26e7f83117302b53b",81439],
   ["js/views/review.js","b21f4f0bcf6b828f612b7617eb0d28dc31cabd3b81f807130894e5f826c5e351",108101],
   ["js/views/settings.js","2c8cb10f897bf3db77fe5a20fc44fff8024cf948bff8c6acee70efaa24e0e706",61538],
   ["js/views/tools.js","317d857c8d8a35d69456f341c79bd26295176f1bd7709f68fb961f87152d7bd5",41897],

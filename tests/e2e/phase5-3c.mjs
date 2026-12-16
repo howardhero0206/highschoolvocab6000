@@ -14,6 +14,7 @@
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -55,7 +56,7 @@ async function newPage(ctx) {
   const p = await ctx.newPage();
   p.errs = []; p.ext = [];
   p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push('console ' + m.text().slice(0, 160)); });
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) { const l = m.location() || {}; p.errs.push('console ' + m.text().slice(0, 160) + ` @${String(l.url || '').split('/').pop()}:${l.lineNumber}`); } });
   p.on('response', r => { if (r.status() >= 400) p.errs.push('http ' + r.status() + ' ' + r.url()); });
   p.on('request', r => { const u = r.url(); if (/^https?:/.test(u) && !u.startsWith(ORIGIN)) p.ext.push(u); });
   return p;
@@ -343,6 +344,36 @@ try {
   const tpd = await peekDraft(p);
   ok('[C-04] 確認後才交給既有組題器：指定題型練習 (custom)，只出學生選的題型', tpd && tpd.mode === 'custom' && tpd.types.every(t => sd.customOnly.includes(t)) && tpd.n > 0, JSON.stringify(tpd));
   await p.goto(BASE + '#/'); await p.waitForTimeout(600); await clearDraft(p);
+  /* F-AUD-01：部分重測的確認視窗開著時資格改變 (模擬：記憶體中的題型政策收回一種題型的混合情境) → 按開始後重新核對，
+     顯示最新資格並再次取得確認，不用確認前的題目位置；再次確認後只用最新符合資格的題目 */
+  await p.goto(BASE + `#/quiz?result=${encodeURIComponent(sd.resAttempt)}`); await p.waitForSelector('.qz-retest-sum[data-retest="ready"]', { timeout: 20000 });
+  await p.click('[data-res="retest-wrong"]'); await p.waitForSelector('.modal', { timeout: 15000 });
+  const f1a = await p.evaluate(() => document.querySelector('.modal').innerText);
+  const f1 = await p.evaluate(async id => {
+    const Q = await import('/highschoolvocab6000/js/quiz/qstore.js');
+    const b = await import('/highschoolvocab6000/js/quiz/bank.js');
+    const a = Q.getAttempt(id);
+    const wrong = a.graded.map((g, i) => (g.correct ? -1 : i)).filter(i => i >= 0).map(i => a.questions[i]);
+    const t = (wrong.find(q => q.type !== 'matching' && b.questionAllowed(q.type, q.questionId, 'mixed')) || {}).type;
+    const pol = b.typePolicy();
+    const before = pol[t].mixed;
+    pol[t].mixed = false;                                   // 只改這個分頁的記憶體 (測試模擬授權改變)
+    const left = wrong.filter(q => b.questionAllowed(q.type, q.questionId, 'mixed')).map(q => q.questionId);
+    return { t, before, left };
+  }, sd.resAttempt);
+  await p.click('.modal-actions .btn.primary');
+  await p.waitForFunction(() => /重測資格已改變/.test((document.querySelector('.modal') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {});
+  const f1b = await p.evaluate(() => (document.querySelector('.modal') || {}).innerText || '');
+  const f1d = await peekDraft(p);
+  ok('[F-AUD-01] 部分重測確認後、建立測驗前資格改變：重新核對並顯示最新資格 (重測資格已改變)，沒有用確認前的題目開始', /部分錯題不符合重測資格/.test(f1a) && f1.before === true && /重測資格已改變/.test(f1b) && (f1.left.length ? new RegExp(`符合錯題重測資格 ${f1.left.length} 題`).test(f1b) : /都不符合錯題重測資格/.test(f1b)) && !f1d, JSON.stringify({ t: f1.t, left: f1.left.length, f1b: f1b.slice(0, 120), f1d }));
+  if (f1.left.length) {
+    await p.click('.modal-actions .btn.primary');
+    await p.waitForSelector('.qz-card', { timeout: 30000 }).catch(() => {});
+    const f1e = await peekDraft(p);
+    ok('[F-AUD-01] 再次確認後只用最新符合資格的題目開始 (不含剛收回的題型)，模式仍為錯題重測', f1e && f1e.mode === 'retest' && f1e.n === f1.left.length && f1e.ids.every(x => f1.left.includes(x)) && !f1e.types.includes(f1.t), JSON.stringify(f1e));
+    await p.goto(BASE + '#/'); await p.waitForTimeout(600); await clearDraft(p);
+  } else { await p.click('.modal-actions .btn.primary'); ok('[F-AUD-01] 再次確認 (收回後沒有符合資格的題目，不開始)', !(await peekDraft(p))); }
+  await p.evaluate(async t => { (await import('/highschoolvocab6000/js/quiz/bank.js')).typePolicy()[t].mixed = true; }, f1.t);
   /* 錯題重測：只用符合資格的題目，先說明不符合題數 */
   await p.goto(BASE + `#/quiz?result=${encodeURIComponent(sd.resAttempt)}`); await p.waitForSelector('.qz-retest-sum[data-retest="ready"]', { timeout: 20000 });
   await p.click('[data-res="retest-wrong"]'); await p.waitForSelector('.modal', { timeout: 15000 });
@@ -525,6 +556,60 @@ try {
     await c7.close();
   }
 
+  /* ============ F-AUD-03：離線且只下載部分題型 → 確認視窗、題數、交給組題器的題型一致；交接指定題型失效時不開始 ============ */
+  {
+    const c8 = await newContext(browser);
+    const p8 = await newPage(c8);
+    await boot(p8);
+    await p8.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); await B.applyBackup(await B.parseBackup(JSON.parse(bk)), 'replace', { noSafety: true, allowNoSafety: true }); }, backup);
+    await p8.waitForTimeout(1500);
+    await p8.goto(BASE + `#/quiz?result=${encodeURIComponent(sd.resAttempt)}`); await p8.waitForSelector('.qz-retest-sum[data-retest="ready"]', { timeout: 20000 });
+    /* 只下載第一種只限指定題型的題庫 (錯題字義所在級別)，第二種不下載 */
+    const prep = await p8.evaluate(async ({ id, types }) => {
+      const Q = await import('/highschoolvocab6000/js/quiz/qstore.js');
+      const b = await import('/highschoolvocab6000/js/quiz/bank.js');
+      const D = (await import('/highschoolvocab6000/js/data.js')).getData();
+      const a = Q.getAttempt(id);
+      const qs = a.questions.filter(q => types.includes(q.type));
+      const lv = [...new Set(qs.map(q => D.senseById.get(q.senseId).ceecLevel))];
+      await b.loadTypes([types[0]], lv);
+      return { lv, loaded: types.map(t => lv.every(l => b.typeLoaded(t, l))) };
+    }, { id: sd.resAttempt, types: sd.customOnly });
+    await c8.setOffline(true);
+    await p8.evaluate(() => window.dispatchEvent(new Event('offline')));
+    await p8.click('[data-res="type-practice"]'); await p8.waitForSelector('.modal [data-pe]', { timeout: 15000 });
+    const m8 = await p8.evaluate(() => ({ rows: [...document.querySelectorAll('.modal [data-pe-type]')].map(x => ({ t: x.dataset.peType, on: x.checked, dis: x.disabled, why: x.closest('label').querySelector('.pe-type-n').textContent })), total: document.querySelector('[data-pe-total]').textContent, btn: document.querySelector('.modal-actions .btn.primary').disabled }));
+    const r0 = m8.rows.find(x => x.t === sd.customOnly[0]) || {}, r1 = m8.rows.find(x => x.t === sd.customOnly[1]) || {};
+    const n0 = Number((/^(\d+) 題$/.exec(r0.why || '') || [])[1] || 0);
+    ok('[F-AUD-03] 離線且只下載部分題型：確認視窗只勾選並計算可開始的題型，未下載的題型停用並說明原因', prep.loaded[0] && !prep.loaded[1] && r0.on && !r0.dis && n0 > 0 && r1.dis && !r1.on && /離線且題庫尚未下載/.test(r1.why) && new RegExp(`可用 ${n0} 題`).test(m8.total) && !m8.btn, JSON.stringify({ prep, m8 }));
+    await p8.click('.modal-actions .btn.primary');
+    await p8.waitForSelector('.qz-card', { timeout: 30000 }).catch(() => {});
+    const d8 = await peekDraft(p8);
+    ok('[F-AUD-03] 確認後交給組題器的題型＝確認的題型 (離線照常開始，只出已下載的題型，不換題型)', d8 && d8.mode === 'custom' && d8.types.length === 1 && d8.types[0] === sd.customOnly[0] && d8.n > 0, JSON.stringify(d8));
+    await c8.setOffline(false);
+    await p8.evaluate(() => window.dispatchEvent(new Event('online')));
+    await p8.goto(BASE + '#/'); await p8.waitForTimeout(600); await clearDraft(p8);
+    /* 交接 (queued handoff) 指定題型含學測模擬題：以前會靜默排除，全部排除時變成學習計畫 (plan) 情境 → 現在不開始 */
+    const ho = [];
+    for (const types of [['gsat-mock'], ['cloze-choice', 'gsat-mock'], ['no-such-type']]) {
+      await p8.goto(BASE + '#/'); await p8.waitForTimeout(300);
+      await p8.evaluate(async ({ sid, types }) => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: [sid], size: 1, types, label: 'e2e handoff' }), { sid: sd.lone, types });
+      await p8.waitForFunction(() => /沒有開始測驗/.test((document.querySelector('.modal') || {}).innerText || '') || !!document.querySelector('.qz-card'), null, { timeout: 15000 }).catch(() => {});
+      ho.push({ types, modal: /沒有開始測驗/.test(await p8.evaluate(() => (document.querySelector('.modal') || {}).innerText || '')), draft: await peekDraft(p8) });
+      if (await p8.locator('.modal').count()) await p8.click('.modal .btn.primary');
+    }
+    await p8.goto(BASE + '#/'); await p8.waitForTimeout(300);
+    await p8.evaluate(async sid => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: [sid], size: 1, label: 'e2e handoff plan' }), sd.lone);
+    await p8.waitForSelector('.qz-card', { timeout: 30000 }).catch(() => {});
+    const plainPlan = await peekDraft(p8);
+    ok('[F-AUD-03] 交接明確指定的題型含學測模擬題或未知題型：不開始，也不靜默改走學習計畫或混合測驗；未指定題型的學習計畫照常', ho.every(x => x.modal && !x.draft) && plainPlan && plainPlan.n > 0, JSON.stringify({ ho, plainPlan }));
+    await p8.goto(BASE + '#/'); await p8.waitForTimeout(600); await clearDraft(p8);
+    /* 離線時測驗設定畫面載入學測模擬題失敗會記錄錯誤並改顯示離線狀態 (Phase 5.2 Q01／DF05 既有行為，quiz.js ensureMock)，不算頁面錯誤 */
+    const e8 = p8.errs.filter(e => !/http 5|ERR_INTERNET_DISCONNECTED|net::/.test(e) && !/fetch-failed[\s\S]*fetchDataJSON[\s\S]*@quiz\.js:/.test(e));
+    ok('[F-AUD-03] 沒有頁面錯誤 (離線載入學測模擬題失敗的既有紀錄除外)', !e8.length, e8.slice(0, 2).join(' | '));
+    await c8.close();
+  }
+
   /* ============ B14：離線且語音不可用 → 聽力不開放 ============ */
   {
     const c5 = await newContext(browser, { noSpeech: true });
@@ -543,18 +628,120 @@ try {
     await c5.close();
   }
 
-  /* ============ 實機效能量測頁 (tests/perf/insight-device.html；只在預覽網址使用) 可執行、可還原 ============ */
+  /* ============ 實機效能量測頁 (tests/perf/insight-device.html) ＋ Phase 5.3 FINAL H-01 資料保護 ============ */
   {
     const c7 = await newContext(browser, { width: 390, height: 844 });
     const ph = await newPage(c7);
-    await ph.goto(BASE + 'tests/perf/insight-device.html');
-    await ph.selectOption('#n', '2000'); await ph.check('#agree'); await ph.click('#run');
-    await ph.waitForFunction(() => window.__v6kPerfHarness.result || /量測失敗/.test(document.querySelector('#log').textContent), null, { timeout: 300000 });
+    /* 量測前先放入原本的學習資料 (與其他檢查相同的備份)，還原後必須一致 */
+    await boot(ph);
+    await ph.evaluate(async bk => { const B = await import('/highschoolvocab6000/js/backup.js'); await B.applyBackup(await B.parseBackup(JSON.parse(bk)), 'replace', { noSafety: true, allowNoSafety: true }); }, backup);
+    await ph.waitForTimeout(1500);
+    const appCanon = pg => pg.evaluate(async () => {
+      const B = await import('/highschoolvocab6000/js/backup.js');
+      const S = await import('/highschoolvocab6000/tests/perf/device-safety.js');
+      const o = await B.buildBackup();
+      return { canon: await S.sha256Hex(S.canonicalBackup(o, { dayLimit: S.localDay(Date.now()) })), results: o.quiz.results.length, attempts: o.quiz.attempts.length, senses: o.senses.length };
+    });
+    const orig = await appCanon(ph);
+    const H = '#backup,#download,#run,#restore,#agree,#verifyFile';
+    const ui = pg => pg.evaluate(sel => ({ dis: Object.fromEntries(sel.split(',').map(s => [s.slice(1), document.querySelector(s).disabled])), guard: document.querySelector('#guard').textContent, log: document.querySelector('#log').textContent, rec: window.__v6kPerfHarness.record, frame: document.querySelector('#app').getAttribute('src') }), H);
+    const ready = pg => pg.waitForFunction(() => window.__v6kPerfHarness && window.__v6kPerfHarness.ready, null, { timeout: 30000 });
+    const recIs = (pg, st) => pg.waitForFunction(st => { const r = window.__v6kPerfHarness.record; return (r && r.state === st && !document.querySelector('#backup').disabled === (st !== 'replaced')) || /失敗/.test(document.querySelector('#log').textContent); }, st, { timeout: 120000 });
+    await ph.goto(BASE + 'tests/perf/insight-device.html'); await ready(ph);
+    const u0 = await ui(ph);
+    ok('[H-01] 量測頁開始前：只能「建立量測前備份」；沒有備份不能下載、量測或還原', !u0.dis.backup && u0.dis.download && u0.dis.run && u0.dis.restore && !u0.rec && /建立量測前備份/.test(u0.guard), JSON.stringify(u0.dis));
+    await ph.selectOption('#n', '2000'); await ph.check('#agree');
+    await ph.click('#backup'); await recIs(ph, 'armed');
+    const u1 = await ui(ph);
+    ok('[H-01] 建立量測前備份：App 備份格式、通過 App 匯入驗證及檢查碼、筆數與原資料一致，存入本頁 IndexedDB 並讀回核對；下載前不能量測', u1.rec && u1.rec.state === 'armed' && !u1.rec.downloaded && u1.rec.summary.consistent && u1.rec.summary.quizResults === orig.results && u1.rec.summary.quizAttempts === orig.attempts && /App 匯入驗證通過/.test(u1.log) && u1.dis.run && !u1.dis.download, JSON.stringify({ rec: u1.rec && { state: u1.rec.state, summary: u1.rec.summary, sha: u1.rec.sha256 }, orig, dis: u1.dis }));
+    const dlOnce = async () => { const [d] = await Promise.all([ph.waitForEvent('download', { timeout: 30000 }), ph.click('#download')]); const fp = await d.path(); await ph.waitForFunction(() => { const r = window.__v6kPerfHarness.record; return r && r.downloaded && !document.querySelector('#download').disabled; }, null, { timeout: 30000 }); return { fp, name: d.suggestedFilename() }; };
+    let dl = await dlOnce();
+    const text = readFileSync(dl.fp, 'utf8'), fileSha = createHash('sha256').update(text, 'utf8').digest('hex');
+    const appFrame = () => ph.frames().find(f => /\/highschoolvocab6000\/index\.html/.test(f.url()));
+    const fileParse = await appFrame().evaluate(async t => { const B = await import('/highschoolvocab6000/js/backup.js'); const p = await B.parseBackup(JSON.parse(t)); return { ok: p.ok, integrity: p.integrity }; }, text);
+    await ph.setInputFiles('#verifyFile', dl.fp);
+    await ph.waitForFunction(() => window.__v6kPerfHarness.fileCheck, null, { timeout: 15000 });
+    const fc = await ph.evaluate(() => window.__v6kPerfHarness.fileCheck);
+    const u2 = await ui(ph);
+    ok('[H-01] 可下載的備份檔＝保存的備份 (SHA-256 相同)，App 匯入驗證通過、檢查碼相符；下載後才可量測', fileSha === u2.rec.sha256 && fc.same && fileParse.ok && fileParse.integrity === 'ok' && /before-perf/.test(dl.name) && u2.rec.downloaded && !u2.dis.run, JSON.stringify({ name: dl.name, fileSha: fileSha.slice(0, 16), fc, fileParse, run: !u2.dis.run }));
+    /* 備份後資料有變更 → 不開始量測 (避免遺失變更)；重新備份並下載後才可量測 */
+    const theme0 = await appFrame().evaluate(async () => (await import('/highschoolvocab6000/js/settings.js')).getSettings().theme);
+    await appFrame().evaluate(async t => (await import('/highschoolvocab6000/js/settings.js')).setSetting('theme', t === 'dark' ? 'light' : 'dark'), theme0);
+    await ph.click('#run'); await ph.waitForFunction(() => /備份後學習資料有變更|量測完成/.test(document.querySelector('#log').textContent), null, { timeout: 60000 });
+    const u3 = await ui(ph);
+    ok('[H-01] 備份後學習資料有變更：不開始量測，狀態仍為「已備份、尚未取代」', /備份後學習資料有變更/.test(u3.log) && u3.rec.state === 'armed' && !(await ph.evaluate(() => window.__v6kPerfHarness.result)), u3.log.split('\n').slice(-2).join(' '));
+    await appFrame().evaluate(async t => (await import('/highschoolvocab6000/js/settings.js')).setSetting('theme', t), theme0);
+    const orig2 = await appCanon(appFrame());
+    await ph.click('#backup'); await ph.waitForFunction(() => { const r = window.__v6kPerfHarness.record; return r && r.state === 'armed' && !r.downloaded && !document.querySelector('#backup').disabled; }, null, { timeout: 60000 });
+    dl = await dlOnce();
+    const sha1 = (await ui(ph)).rec.sha256;
+    await ph.click('#run');
+    await ph.waitForFunction(() => window.__v6kPerfHarness.result || /失敗/.test(document.querySelector('#log').textContent), null, { timeout: 300000 });
+    await ph.waitForFunction(() => !document.querySelector('#restore').disabled, null, { timeout: 30000 });
     const hr = await ph.evaluate(() => window.__v6kPerfHarness.result);
-    await ph.click('#restore'); await ph.waitForFunction(() => /已還原|還原失敗/.test(document.querySelector('#log').textContent), null, { timeout: 120000 });
-    const restored = await ph.evaluate(() => /已還原量測前資料/.test(document.querySelector('#log').textContent));
-    ok('[I25] 實機效能量測頁：注入正式 App 模組、3 次量測 (冷／暖／記憶體)、可還原量測前資料 (2,000 筆檢查)', !!hr && hr.n === 2000 && hr.results.coldUI.runs.length === 3 && hr.app.build && restored && !ph.errs.length, JSON.stringify(hr ? { n: hr.n, coldUI: hr.results.coldUI, firstOpen: hr.firstOpen, build: hr.app.build, restored } : ph.errs.slice(0, 2)));
+    const u4 = await ui(ph);
+    ok('[H-01] 量測後尚未還原：狀態「已取代」，不能重新備份或重新量測 (不會覆蓋原備份)，只能還原', u4.rec.state === 'replaced' && u4.rec.sha256 === sha1 && u4.dis.backup && u4.dis.run && !u4.dis.restore && /還原/.test(u4.guard), JSON.stringify({ state: u4.rec.state, dis: u4.dis }));
+    /* 重新整理 (模擬手機終止頁面)：還原來源仍在本頁 IndexedDB */
+    await ph.reload(); await ready(ph);
+    const u5 = await ui(ph);
+    ok('[H-01] 重新整理後 (模擬頁面被終止)：還原來源仍在 (同一份 SHA-256)，仍只能還原，不能重新備份或量測', u5.rec && u5.rec.state === 'replaced' && u5.rec.sha256 === sha1 && u5.dis.backup && u5.dis.run && !u5.dis.restore && /尚未還原/.test(u5.log), JSON.stringify({ rec: u5.rec && u5.rec.state, dis: u5.dis }));
+    await ph.click('#restore');
+    await ph.waitForFunction(() => window.__v6kPerfHarness.lastRestore || /失敗/.test(document.querySelector('#log').textContent), null, { timeout: 180000 });
+    await ph.waitForFunction(() => !document.querySelector('#backup').disabled || /失敗|不一致/.test(document.querySelector('#log').textContent), null, { timeout: 30000 });
+    const lr = await ph.evaluate(() => window.__v6kPerfHarness.lastRestore);
+    const u6 = await ui(ph);
+    const pa = await c7.newPage(); await boot(pa);
+    const back = await appCanon(pa); await pa.close();
+    ok('[H-01] 還原後核對學習資料一致 (量測頁比對＋另開 App 獨立比對作答紀錄、測驗、字義紀錄及內容雜湊)；還原後才可重新建立備份', lr && lr.verified && !lr.diff.length && u6.rec.state === 'restored' && back.canon === orig2.canon && back.results === orig.results && back.attempts === orig.attempts && back.senses === orig.senses && !u6.dis.backup && u6.dis.run, JSON.stringify({ lr: lr && { verified: lr.verified, diff: lr.diff }, back, orig: { results: orig.results, attempts: orig.attempts, senses: orig.senses } }));
+    ok('[I25] 實機效能量測頁：注入正式 App 模組、3 次量測 (冷／暖／記憶體)、可還原量測前資料 (2,000 筆檢查)', !!hr && hr.n === 2000 && hr.results.coldUI.runs.length === 3 && hr.app.build && lr && lr.verified && hr.safety.backupSha256 === sha1 && !ph.errs.length, JSON.stringify(hr ? { n: hr.n, coldUI: hr.results.coldUI, firstOpen: hr.firstOpen, build: hr.app.build, memory: hr.pass.memoryStatus } : ph.errs.slice(0, 2)));
+    ok('[H-01] Chromium 可取得 heap 數值：記憶體依實測判定 (不是不可量測)', hr && hr.memory.verdict.status !== 'NOT_MEASURABLE' && typeof hr.memory.after40Switches.heapMB === 'number', JSON.stringify(hr && hr.memory.verdict));
     await c7.close();
+  }
+  /* H-01：瀏覽器不提供 heap 數值 (模擬 Safari) → 記憶體「不可量測 (PENDING)」，不算通過 */
+  {
+    const c8 = await newContext(browser, { width: 390, height: 844 });
+    await c8.addInitScript(() => { try { Object.defineProperty(Performance.prototype, 'memory', { get: () => undefined, configurable: true }); } catch (e) { /* noop */ } });
+    const ps = await newPage(c8);
+    await ps.goto(BASE + 'tests/perf/insight-device.html'); await ps.waitForFunction(() => window.__v6kPerfHarness && window.__v6kPerfHarness.ready, null, { timeout: 30000 });
+    await ps.selectOption('#n', '2000'); await ps.check('#agree');
+    await ps.click('#backup'); await ps.waitForFunction(() => { const r = window.__v6kPerfHarness.record; return r && r.state === 'armed' && !document.querySelector('#download').disabled; }, null, { timeout: 60000 });
+    await Promise.all([ps.waitForEvent('download', { timeout: 30000 }), ps.click('#download')]);
+    await ps.waitForFunction(() => { const r = window.__v6kPerfHarness.record; return r && r.downloaded && !document.querySelector('#run').disabled; }, null, { timeout: 30000 });
+    await ps.click('#run');
+    await ps.waitForFunction(() => window.__v6kPerfHarness.result || /失敗/.test(document.querySelector('#log').textContent), null, { timeout: 300000 });
+    const sr = await ps.evaluate(() => ({ r: window.__v6kPerfHarness.result, v: document.querySelector('#verdict').innerText, tag: !!document.querySelector('[data-mem="not-measurable"]') }));
+    await ps.waitForFunction(() => !document.querySelector('#restore').disabled, null, { timeout: 30000 });
+    await ps.click('#restore'); await ps.waitForFunction(() => window.__v6kPerfHarness.lastRestore || /失敗/.test(document.querySelector('#log').textContent), null, { timeout: 180000 });
+    const lr2 = await ps.evaluate(() => window.__v6kPerfHarness.lastRestore);
+    ok('[H-01] heap 數值不可得 (模擬 Safari)：記憶體標記「不可量測 (PENDING)」，不視為通過；快取與分批上限另列；還原核對一致', sr.r && sr.r.memory.verdict.status === 'NOT_MEASURABLE' && sr.r.pass.memory === false && sr.r.memory.after40Switches.heapMB === null && sr.tag && /不可量測 \(PENDING\)/.test(sr.v) && lr2 && lr2.verified, JSON.stringify({ verdict: sr.r && sr.r.memory.verdict.status, pass: sr.r && sr.r.pass, v: sr.v.slice(0, 160), restored: lr2 && lr2.verified }));
+    await c8.close();
+  }
+  /* H-01：只在指定測試環境執行 — 正式網站 (github.io) 與分支預覽網址拒絕，且不開 App、不建立任何資料庫 */
+  {
+    const c9 = await browser.newContext({ serviceWorkers: 'block' });
+    const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css' };
+    await c9.route(/^https:\/\/(howardhero0206\.github\.io|rawcdn\.githack\.com)\//, route => {
+      const u = new URL(route.request().url());
+      const rel = u.hostname.endsWith('github.io') ? u.pathname.replace(/^\/highschoolvocab6000\//, '') : u.pathname.replace(/^\/howardhero0206\/highschoolvocab6000\/[^/]+\/(?:[^/]+\/)?(?=tests\/|index\.html|js\/|css\/|data\/|sw\.js|assets\/|manifest)/, '');
+      const fp = join(ROOT, rel);
+      if (!rel || rel.includes('..') || !existsSync(fp)) return route.fulfill({ status: 404, body: 'not found' });
+      return route.fulfill({ status: 200, body: readFileSync(fp), headers: { 'content-type': TYPES[(rel.match(/\.[a-z]+$/) || [''])[0]] || 'application/octet-stream' } });
+    });
+    const env = [];
+    for (const [url, want] of [
+      ['https://howardhero0206.github.io/highschoolvocab6000/tests/perf/insight-device.html', 'production'],
+      ['https://rawcdn.githack.com/howardhero0206/highschoolvocab6000/claude/project-thread-yhnxyf/tests/perf/insight-device.html', 'preview-ref'],
+      ['https://rawcdn.githack.com/howardhero0206/highschoolvocab6000/' + 'f'.repeat(40) + '/tests/perf/insight-device.html', 'preview'],
+    ]) {
+      const pe = await c9.newPage();
+      await pe.goto(url); await pe.waitForFunction(() => window.__v6kPerfHarness && window.__v6kPerfHarness.ready, null, { timeout: 30000 });
+      const r = await pe.evaluate(async () => ({ kind: window.__v6kPerfHarness.env.kind, dis: ['#backup', '#download', '#run', '#restore', '#agree'].map(s => document.querySelector(s).disabled), guard: document.querySelector('#guard').textContent, frame: document.querySelector('#app').getAttribute('src'), dbs: (await indexedDB.databases()).map(d => d.name) }));
+      env.push({ want, ...r, guard: r.guard.slice(0, 40) });
+      await pe.close();
+    }
+    const [prod, br, gh] = env;
+    ok('[H-01] 只在指定測試環境執行：正式網站 (github.io) 及分支預覽網址拒絕，所有按鈕停用、不開 App、不建立任何資料庫；固定 commit 預覽網址可用', prod.kind === 'production' && prod.dis.every(Boolean) && /正式網站/.test(prod.guard) && prod.frame === 'about:blank' && !prod.dbs.length && br.kind === 'preview-ref' && br.dis.every(Boolean) && !br.dbs.length && gh.kind === 'preview' && !gh.dis[0], JSON.stringify(env));
+    await c9.close();
   }
 
   /* ============ 效能 (C-08／D-8) ============ */
