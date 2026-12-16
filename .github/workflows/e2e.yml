@@ -81,6 +81,12 @@ jobs:
         run: node tests/e2e/phase5-1b-staged.mjs --out e2e-phase5-1b-staged.json
       - name: Phase 5.2 E2E (導覽 6 鍵、首頁、設定分組、測驗設定狀態與模擬題恢復、焦點、字庫語音與搜尋、axe、680 組響應式、觸控、對比、備份相容)
         run: node tests/e2e/phase5-2.mjs --out e2e-phase5-2.json
+      - name: Phase 5.3A E2E (唯讀聚合：實際交卷對帳、舊版備份、分析前後不寫入、備份 1～6、隔離、效能參考)
+        run: node tests/e2e/phase5-3a.mjs --out e2e-phase5-3a.json
+      - name: Phase 5.3B E2E (診斷引擎：唯讀雜湊、FSRS 唯讀、8 類弱點、已改善後答錯、快取失效、多分頁、入口授權、10 萬筆效能)
+        run: node tests/e2e/phase5-3b.mjs --out e2e-phase5-3b.json
+      - name: Phase 5.3C E2E (學習診斷五視圖 B01～B20、結果頁重測資格與指定題型確認、D-3／D-4、320px／200%／深色／axe、離線競態、10 萬筆效能與記憶體)
+        run: node tests/e2e/phase5-3c.mjs --out e2e-phase5-3c.json
       - name: 既有回歸：題型作答 (phase2-quiz)
         run: node tests/e2e/phase2-quiz.mjs
       - name: 既有回歸：Phase 3 規模與匯入 (phase3)

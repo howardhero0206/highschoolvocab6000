@@ -291,3 +291,101 @@ a.an-home-num:hover { text-decoration: none; background: var(--surface-3); }
 /* 首頁摘要卡片與前後卡片的間距(其他首頁卡片以 .resume + … 設定，這張卡片沒有 .resume) */
 .view > .an-home { margin-top: 12px; }
 .view > .an-home + .card { margin-top: 12px; }
+
+/* ------------------------------ Phase 5.3C 學習診斷 (in-) ------------------------------
+   狀態標籤一律有文字 (顏色不是唯一辨識方式)；長清單分批呈現；表格在自己的區域內橫向捲動，頁面本身不溢出。 */
+.in-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.in-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.in-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+.in-filter { display: flex; flex-direction: column; gap: 4px; font-size: calc(12.5px * var(--fs)); color: var(--text-2); min-width: 0; }
+.in-filter .select, .in-filter .input { width: 100%; min-height: 44px; }
+.in-tabs { margin: 0; }
+.in-tabs .rv-tab { flex: 1 0 auto; justify-content: center; min-height: 44px; }
+.in-meta { margin: 0; font-size: calc(13px * var(--fs)); color: var(--text-2); overflow-wrap: anywhere; }
+.in-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.in-panel:focus { outline: none; }
+.in-panel .an-grid2 { margin-top: 0; align-items: start; }
+.in-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.in-state { padding: 20px; }
+.in-h { font-size: calc(15.5px * var(--fs)); font-weight: 650; margin: 0 0 10px; }
+.in-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-width: 0; }
+.in-row > * { min-width: 0; overflow-wrap: anywhere; }
+.in-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.in-item:first-of-type { border-top: 0; padding-top: 0; }
+.in-item .an-muted { margin: 4px 0 0; }
+.in-item .an-acts { margin-top: 8px; }
+.in-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 8px 0; }
+.in-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.in-kpis .stat-value .unit { font-size: .62em; color: var(--text-3); margin-left: 2px; font-weight: 500; }
+.in-sense { border-top: 1px solid var(--border); padding: 4px 0; }
+.in-sense > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 44px; padding: 10px 2px; list-style-position: inside; }
+.in-sense > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.in-sum-word { font-weight: 650; }
+.in-sum-mean { color: var(--text-2); overflow-wrap: anywhere; }
+.in-sum-meta { font-size: calc(12.5px * var(--fs)); color: var(--text-3); }
+.in-sense-body { padding: 4px 2px 10px; }
+.in-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 8px 0; font-size: calc(13px * var(--fs)); }
+.in-kv > div { display: flex; flex-direction: column; min-width: 0; }
+.in-kv dt { color: var(--text-3); font-size: calc(12px * var(--fs)); }
+.in-kv dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.in-state-tag { display: inline-block; font-size: calc(12px * var(--fs)); font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.in-state-tag.is-weak { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: var(--danger-soft); }
+.in-state-tag.is-stable { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+.in-state-tag.is-building { color: var(--text); }
+.in-warn { margin: 6px 0; font-size: calc(13px * var(--fs)); color: var(--text); background: var(--mark); border-radius: 8px; padding: 6px 10px; }
+.in-action { margin: 6px 0 0; font-size: calc(13.5px * var(--fs)); }
+.in-ids { margin-top: 8px; font-size: calc(12px * var(--fs)); color: var(--text-3); }
+.in-ids > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.in-ids p { overflow-wrap: anywhere; margin: 4px 0 0; font-family: var(--font-mono); }
+.in-more { margin-top: 10px; display: flex; justify-content: center; }
+.in-more .btn { min-height: 44px; }
+.in-chips { margin-bottom: 8px; }
+.in-chips .chip { min-height: 36px; }
+.in-legacy-list, .in-reasons, .in-poly, .in-days { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(13.5px * var(--fs)); }
+.in-legacy-list li, .in-poly li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 6px 0; border-top: 1px solid var(--border); }
+.in-legacy-list li:first-child, .in-poly li:first-child { border-top: 0; }
+.in-days li { padding: 8px 0; border-top: 1px solid var(--border); }
+.in-days li:first-child { border-top: 0; }
+.in-etypes { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 8px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+.in-etypes legend { font-size: calc(12.5px * var(--fs)); color: var(--text-2); padding: 0 4px; }
+.in-etypes .check-line { min-height: 36px; }
+.in-status { margin: 8px 0 0; font-size: calc(13.5px * var(--fs)); padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+.in-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; margin-bottom: 8px; }
+.in-tools .in-filter { flex: 1 1 14em; }
+.in-tools .check-line { min-height: 44px; }
+.in-entry-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.in-entry-item:first-of-type { border-top: 0; }
+.in-table td, .in-table th { white-space: normal; }
+.in-table td, .in-table thead th { text-align: left; }
+.in-acts-note { margin-top: 6px; }
+.in-foot { margin: 0; }
+/* 練習入口確認視窗 (pe-) */
+.pe-kv { display: grid; gap: 6px; margin: 0 0 10px; font-size: calc(14px * var(--fs)); }
+.pe-kv > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; }
+.pe-kv dt { color: var(--text-3); }
+.pe-kv dd { margin: 0; overflow-wrap: anywhere; }
+.pe-field { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.pe-field legend { font-size: calc(13px * var(--fs)); color: var(--text-2); padding: 0 4px; }
+.pe-types { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 46vh; overflow-y: auto; }
+.pe-types li { min-height: 36px; display: flex; align-items: center; }
+.pe-types .check-line { width: 100%; min-height: 36px; }
+.pe-type-name { flex: 1; color: var(--text); }
+.pe-type-n { color: var(--text-3); font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 10px; text-align: right; }
+.pe-total { font-weight: 600; margin: 0 0 10px; }
+.pe-note { margin: 0; }
+.qz-retest-sum { flex-basis: 100%; }
+.qz-retest-sum .fc-hint { margin: 0 0 6px; flex-wrap: nowrap; }
+.qz-retest-sum .fc-hint > span { flex: 1; min-width: 0; }
+@media (max-width: 767px) {
+  .in-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .in-filters .in-filter:last-child { grid-column: 1 / -1; }
+  .in-kv { grid-template-columns: 1fr; }
+  .in-etypes { grid-template-columns: 1fr; }
+  .in-tabs .rv-tab { flex: 0 0 auto; }
+}
+/* Phase 5.3 FINAL (F-AUD-03)：不能開始的題型停用並顯示原因 (文字說明，不只靠顏色) */
+.pe-types .check-line.is-disabled { cursor: not-allowed; }
+.pe-types .check-line.is-disabled .pe-type-name { color: var(--text-2); }
+.pe-types .check-line.is-disabled .pe-type-n { font-style: italic; }
+.pe-changed { margin: 0 0 8px; }
+.in-etype-status { margin-top: 6px; max-height: none; }

@@ -2,6 +2,9 @@
    Phase 5 自我測驗：結果頁與完整試卷
    - 測驗正確率與主觀熟悉度分開：結果頁不會自動修改熟悉度或智慧複習排程。
      熟悉度為「已熟練」但答錯的字義，只提供「由妳決定是否調整」的按鈕(手動調整，與字庫頁相同)。
+   - Phase 5.3C (D-2／C-01～C-06)：「錯題重測」依混合測驗 (mixed) 政策逐題檢查 (配對原 4 題逐 ID、指紋／撤銷、語音)，
+     結果頁分開顯示符合與不符合資格的題數；不符合的新題型只提供學生自己選擇的「指定題型練習」捷徑 (要確認才開始)。
+     原成績、解析與錯題紀錄不刪、不隱藏。
    ========================================================================== */
 import * as store from '../store.js';
 import * as qstore from './qstore.js';
@@ -14,6 +17,8 @@ import { LETTERS, senseInfo, typeLabel, sourceBadge, fmtDuration, POS_GROUP_ZH }
 import { lexiconLookups } from './validate.js';
 import { availabilityOf, BLOCKED_NOTE } from './availability.js';
 import { reasonText } from './draft-void.js';
+import { retestEligibility, blockedText } from '../views/practice-entry.js';
+import * as bank from './bank.js';
 
 let LOOKUPS = null;
 const VIEW_FILTERS = [['all', '全部'], ['wrong', '答錯'], ['unanswered', '未作答'], ['correct', '答對'], ['flagged', '曾標記']];
@@ -46,6 +51,22 @@ export function createResultView(root, attempt, hooks) {
   let blocked = new Set();
   let destroyed = false;
   const retestIdx = () => wrongQuestionIdx(attempt).filter(i => !blocked.has(i));
+  /* 5.3C：錯題重測資格 (mixed 政策)；null＝確認中，error＝無法確認 */
+  let retest = null;
+  const retestN = () => (retest && !retest.error ? retest.eligible : 0);
+  function retestHTML() {
+    const wrong = wrongQuestionIdx(attempt).length;
+    if (!wrong) return '';
+    if (!retest) return `<p class="fc-hint qz-retest-sum" data-retest="pending">${icon('info', 'icon-sm')}正在確認錯題重測資格…</p>`;
+    if (retest.error) return `<p class="fc-hint qz-retest-sum" data-retest="error">${icon('info', 'icon-sm')}暫時無法確認錯題重測資格 (題庫索引沒有載入)。連上網路後重新開啟這個頁面再試。</p>`;
+    const why = blockedText(retest.blocked);
+    const custom = retest.blockedTypes.filter(t => bank.typeAllowed(t, 'custom'));
+    return `<div class="qz-retest-sum" data-retest="ready" data-eligible="${retest.eligible}" data-ineligible="${retest.ineligible}">
+      <p class="fc-hint">${icon('info', 'icon-sm')}<span>這次答錯或未作答 <b>${fmtNum(wrong)}</b> 題：符合錯題重測資格 <b>${fmtNum(retest.eligible)}</b> 題、不符合 <b>${fmtNum(retest.ineligible)}</b> 題${why ? ` (${esc(why)})` : ''}。錯題重測依混合測驗開放的題型出題；不符合的題目紀錄與解析照常保留。</span></p>
+      ${retest.ineligible && custom.length && (retest.blocked || {}).policy ? `<p class="fc-hint">只在「指定題型練習」提供的題型 (${esc(custom.map(typeLabel).join('、'))}) 可以改用指定題型練習同一題型；會先顯示範圍、題型與可用題數，由妳確認後才開始，不一定會出現原本的題目。</p>
+      <button type="button" class="btn sm" data-res="type-practice">${icon('check-square')}用指定題型練習同一題型</button>` : ''}
+    </div>`;
+  }
 
   function tableHTML(title, map, labelFn) {
     if (!map.size) return '';
@@ -151,9 +172,10 @@ export function createResultView(root, attempt, hooks) {
       <div class="qz-res-actions">
         ${paper ? `<button type="button" class="btn" data-res="back-result">${icon('arrow-left')}返回結果</button><button type="button" class="btn" data-res="print">${icon('download')}列印／存成 PDF</button>` : `
         <button type="button" class="btn primary" data-res="again">${icon('refresh')}重新測驗(同範圍新題目)</button>
-        <button type="button" class="btn" data-res="retest-wrong" ${retestIdx().length ? '' : 'disabled'}>${icon('undo')}錯題重測(${retestIdx().length})</button>
+        <button type="button" class="btn" data-res="retest-wrong" ${retestN() ? '' : 'disabled'}>${icon('undo')}錯題重測(${retest ? fmtNum(retestN()) : '…'})</button>
         <button type="button" class="btn" data-res="retake" ${blocked.size && blocked.size >= attempt.questions.length ? 'disabled' : ''}>${icon('layers')}重做同份測驗</button>
         ${blocked.size ? `<p class="fc-hint qz-blocked-sum">${icon('info', 'icon-sm')}這次測驗有 ${fmtNum(blocked.size)} 題已停止使用 (撤銷授權或題目內容已更新)：紀錄保留，但重做及錯題重測不會再出這些題目。</p>` : ''}
+        ${retestHTML()}
         <button type="button" class="btn" data-res="paper">${icon('list')}完整試卷</button>
         <button type="button" class="btn" data-res="list" ${wrongSensesOf(attempt).length ? '' : 'disabled'}>${icon('star')}建立複習清單</button>
         <a class="btn ghost" href="#/my?tab=errors">${icon('book')}錯題本</a>
@@ -194,6 +216,11 @@ export function createResultView(root, attempt, hooks) {
     const act = b.dataset.res;
     if (act === 'again') hooks.again(attempt);
     else if (act === 'retest-wrong') hooks.retestWrong(attempt);
+    else if (act === 'type-practice' && hooks.typePractice && retest && !retest.error) {
+      const idx = wrongQuestionIdx(attempt).filter((_, k) => !retest.ok[k]);
+      const qs = idx.map(i => attempt.questions[i]);
+      hooks.typePractice(attempt, { types: [...new Set(qs.map(q => q.type || q.questionType))].filter(t => bank.typeAllowed(t, 'custom')), senseIds: [...new Set(qs.flatMap(senseIdsOf))] });
+    }
     else if (act === 'retake') hooks.retake(attempt);
     else if (act === 'paper') hooks.openPaper(attempt);
     else if (act === 'back-result') hooks.openResult(attempt);
@@ -222,6 +249,11 @@ export function createResultView(root, attempt, hooks) {
     blocked = new Set(r.ok.map((v, i) => (v ? -1 : i)).filter(i => i >= 0));
     const y = window.scrollY; render(); window.scrollTo(0, y);
   }).catch(e => console.warn('[quiz] availability', e));
+  if (!paper && wrongQuestionIdx(attempt).length) {
+    retestEligibility(wrongQuestionIdx(attempt).map(i => attempt.questions[i])).then(r => { retest = r; })
+      .catch(e => { console.warn('[quiz] retest eligibility', e); retest = { error: true }; })
+      .then(() => { if (destroyed) return; const y = window.scrollY; render(); window.scrollTo(0, y); });
+  }
   return { destroy() { destroyed = true; root.removeEventListener('click', onClick); } };
 }
 export { LEVELS };
