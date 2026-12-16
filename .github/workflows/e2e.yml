@@ -87,6 +87,8 @@ jobs:
         run: node tests/e2e/phase5-3b.mjs --out e2e-phase5-3b.json
       - name: Phase 5.3C E2E (學習診斷五視圖 B01～B20、結果頁重測資格與指定題型確認、D-3／D-4、320px／200%／深色／axe、離線競態、10 萬筆效能與記憶體)
         run: node tests/e2e/phase5-3c.mjs --out e2e-phase5-3c.json
+      - name: Phase 5.4B E2E (智慧選題策略引擎：預設交回原流程、網站實際紀錄、正式組卷提示、唯讀雜湊、可重現、未接學生端、10 萬筆效能)
+        run: node tests/e2e/phase5-4b.mjs --out e2e-phase5-4b.json
       - name: 既有回歸：題型作答 (phase2-quiz)
         run: node tests/e2e/phase2-quiz.mjs
       - name: 既有回歸：Phase 3 規模與匯入 (phase3)
