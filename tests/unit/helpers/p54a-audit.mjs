@@ -101,3 +101,38 @@ export function counterfactual(B, plan, oldB, changed) {
   const cf = B.buildQuiz({ ...plan, preferQuestion: pq });
   return canon(cf) === canon(oldB);
 }
+
+/* 完整分類 (Addendum §3.2)：E0／E1／E2／FAIL。反事實＝新版＋preferQuestion 把舊版試卷中每個多候選字義指定為舊版選的候選。
+   E2 只在組題器有 D2 quizGuard 時成立：反事實與舊版 (含 D2) 逐項相同，且由 trace 找出連鎖起點 (quizGuard 判定代碼及被擋候選)
+   與觸發它的候選 (改選後的題目，其題面／答案與被擋候選重疊)。 */
+const D2_CODES = new Set(['face', 'answer-shown', 'reveals-typed-answer']);
+export function classifyFull(B, plan, oldB, newB, multiKeys) {
+  if (canon(oldB) === canon(newB)) return { cls: 'E0' };
+  const pq = new Map(plan.preferQuestion || []);
+  oldB.questions.forEach(q => { if (multiKeys.has(q.type + '|' + q.senseId)) pq.set(q.senseId, [q.questionId]); });
+  const cfTrace = [];
+  const cf = B.buildQuiz({ ...plan, preferQuestion: pq, trace: cfTrace });
+  const cfOk = canon(cf) === canon(oldB);
+  const shape = classifyPair(oldB, newB, multiKeys);
+  if (!cfOk) return { cls: 'FAIL', why: 'counterfactual', shape: shape.cls };
+  if (shape.cls === 'E1') return { cls: 'E1', changed: shape.changed, counterfactual: true };
+  if (typeof B.quizGuard !== 'function') return { cls: 'FAIL', why: 'chain-without-d2', shape };
+  const trace = [];
+  B.buildQuiz({ ...plan, trace });
+  const cfFails = new Set(cfTrace.filter(t => t.stage === 'stemTaken' && t.result === 'fail').map(t => t.questionId + '|' + t.reason));
+  const start = trace.find(t => t.stage === 'stemTaken' && t.result === 'fail' && D2_CODES.has(t.reason) && !cfFails.has(t.questionId + '|' + t.reason));
+  const oldIds = new Map(oldB.questions.map(q => [q.type + '|' + q.senseId, q.questionId]));
+  const changed = newB.questions.filter(q => multiKeys.has(q.type + '|' + q.senseId) && oldIds.has(q.type + '|' + q.senseId) && oldIds.get(q.type + '|' + q.senseId) !== q.questionId)
+    .map(q => ({ type: q.type, senseId: q.senseId, old: oldIds.get(q.type + '|' + q.senseId), new: q.questionId }));
+  let trigger = null;
+  if (start) {
+    const blockedQ = newB.questions.concat(oldB.questions).find(q => q.questionId === start.questionId) || { questionId: start.questionId, type: start.type };
+    const norm = w => String(w || '').normalize('NFC').toLowerCase().trim();
+    const tset = q => new Set([...(B.quizTargets ? B.quizTargets(q) : []), ...(B.typedAnswers ? B.typedAnswers(q) : [])].map(norm));
+    const bt = tset(blockedQ);
+    const c = changed.find(x => { const q = newB.questions.find(y => y.questionId === x.new); return q && [...tset(q)].some(w => bt.has(w)); });
+    trigger = c ? c.new : null;
+  }
+  return start ? { cls: 'E2', changed, chainStart: { questionId: start.questionId, type: start.type, senseId: start.senseId, reason: start.reason }, trigger, counterfactual: true }
+    : { cls: 'FAIL', why: 'chain-without-guard-evidence', changed };
+}

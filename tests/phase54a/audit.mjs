@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { installDiskFetch } from '../unit/helpers/disk-fetch.mjs';
 import * as H from '../unit/helpers/p54a.mjs';
-import { candidateDistribution, classifyPair } from '../unit/helpers/p54a-audit.mjs';
+import { candidateDistribution, classifyFull } from '../unit/helpers/p54a-audit.mjs';
 
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const OUT = arg('--out') || 'phase54a-audit';
@@ -61,6 +61,7 @@ for (const lv of LEVELS) {
   cases.push({ name: `L${lv} custom cloze-choice 200`, scope: sc, scopeDesc: `level ${lv}`, cfg: H.cfgFor(B, 'cloze-choice', 'custom', 200) });
   cases.push({ name: `L${lv} custom preposition 200`, scope: sc, scopeDesc: `level ${lv}`, cfg: H.cfgFor(B, 'preposition', 'custom', 200) });
   cases.push({ name: `L${lv} custom derived word/meaning/spelling 30`, scope: sc, scopeDesc: `level ${lv}`, cfg: { ...H.cfgFor(B, 'word-choice', 'custom', 30), types: ['word-choice', 'meaning-choice', 'spelling'] } });
+  cases.push({ name: `L${lv} custom cloze-choice+preposition+spelling+cloze-typing+listen-spell 100 (D2 連鎖觀察)`, scope: sc, scopeDesc: `level ${lv}`, cfg: { ...H.cfgFor(B, 'cloze-choice', 'custom', 100), types: ['cloze-choice', 'preposition', 'spelling', 'cloze-typing', 'listen-spell'] } });
   cases.push({ name: `L${lv} mixed 50`, scope: sc, scopeDesc: `level ${lv}`, cfg: { ...B.defaultConfig(), mode: 'mixed', size: 50, typesAuto: false } });
   cases.push({ name: `L${lv} plan 20`, scope: sc, scopeDesc: `level ${lv}`, cfg: { ...B.defaultConfig(), mode: 'mixed', size: 20, typesAuto: false }, typeContext: 'plan' });
   cases.push({ name: `L${lv} exam mixed 30`, scope: sc, scopeDesc: `level ${lv}`, cfg: { ...B.defaultConfig(), mode: 'mixed', size: 30, style: 'exam', typesAuto: false } });
@@ -89,21 +90,20 @@ for (const c of cases) {
     const oldB = LBu.buildQuiz({ ...plan, avail: lavail });
     const trace = [];
     const newB = B.buildQuiz({ ...plan, trace });
-    const k = classifyPair(oldB, newB, multiKeys);
+    const k = classifyFull(B, plan, oldB, newB, multiKeys);
     if (k.cls === 'E0') { tally.E0++; if (newB.questions.some(q => multiKeys.has(q.type + '|' + q.senseId))) e0WithMulti.count++; continue; }
-    if (k.cls === 'E1') {
-      const pq = new Map(); k.changed.forEach(x => pq.set(x.senseId, [x.old]));
-      const cf = B.buildQuiz({ ...plan, preferQuestion: pq });
-      const cfOk = H.canon(cf) === H.canon(oldB);
+    if (k.cls === 'E1' || k.cls === 'E2') {
+      const byN = new Map(newB.questions.map((q, i) => [q.questionId, i]));
       const rec = {
-        cls: cfOk ? 'E1' : 'FAIL', reason: 'E1-candidate-rotation', seed, case: c.name,
+        cls: k.cls, reason: k.cls === 'E1' ? 'E1-candidate-rotation' : 'E2-d2-guard-chain:' + k.chainStart.reason, seed, case: c.name,
         input: { scope: c.scopeDesc, scopeSenses: c.scope.length, mode: c.cfg.mode, types: c.cfg.types, size: c.cfg.size === 'custom' ? c.cfg.customSize : c.cfg.size, style: c.cfg.style, typeContext: c.typeContext || null, senseOrder: !!c.senseOrder, preferType: !!c.preferType, onlyOrdered: !!c.onlyOrdered },
         questions: newB.questions.length,
-        changed: k.changed.map(x => ({ ...x, diffFields: diffKeys(oldB.questions[x.n], newB.questions[x.n]),
-          newPick: (trace.find(t => t.stage === 'make' && t.questionId === x.new) || {}).via || null })),
-        counterfactual: { preferQuestion: Object.fromEntries(pq), identicalToLegacy: cfOk },
+        changed: k.changed.map(x => { const n = x.n != null ? x.n : byN.get(x.new); const o = oldB.questions.find(q => q.questionId === x.old); const q = newB.questions[n];
+          return { ...x, n, diffFields: o && q ? diffKeys(o, q) : null, newPick: (trace.find(t => t.stage === 'make' && t.questionId === x.new) || {}).via || null }; }),
+        ...(k.cls === 'E2' ? { chainStart: k.chainStart, trigger: k.trigger } : {}),
+        counterfactual: { method: '新版＋preferQuestion 指定舊版試卷中每個多候選字義的舊版候選', identicalToLegacy: true },
       };
-      if (cfOk) tally.E1++; else { tally.FAIL++; fails.push(rec); }
+      tally[k.cls]++;
       records.push(rec);
       continue;
     }
@@ -114,7 +114,8 @@ for (const c of cases) {
 const eqReport = {
   generatedAt: new Date().toISOString(), spec: 'Addendum 1.2 FINAL §3.2 (E0 無候選變更／E1 候選變更的預期差異／E2 D2 防護引起的合法連鎖差異)',
   legacy: 'tests/fixtures/phase5-4a-legacy (main 6879577 js/quiz/bank.js sha256 81537c99…、builder.js fa194655…，只改 import 路徑)',
-  d2: 'PR #33 (D2 quizGuard) 未合併：E2 不適用 (0 筆)；D2 合併後由後合併一方依 D2_INTEGRATION_CONTRACT 重跑',
+  d2: typeof B.quizGuard === 'function' ? 'builder.js 含 D2 quizGuard：E2 依 trace 判定' : 'PR #33 (D2 quizGuard) 未合併：E2 不適用 (連鎖差異一律 FAIL)；D2 合併後由後合併一方依 D2_INTEGRATION_CONTRACT 重跑',
+  legacyHasD2: typeof LBu.quizGuard === 'function',
   seeds: { prefix: 'p54a-a03-', count: EQ_SEEDS.length }, cases: cases.length, pairs: cases.length * EQ_SEEDS.length,
   tally, e0IncludingMultiCandidateSenses: e0WithMulti.count, result: tally.FAIL === 0 ? 'PASS' : 'FAIL',
   e1ChangedFields: [...new Set(records.flatMap(r => r.changed.flatMap(x => x.diffFields)))].sort(),
@@ -123,7 +124,8 @@ const eqReport = {
 writeFileSync(join(OUT, 'LEGACY_SEED_EQUIVALENCE_REPORT.json'), JSON.stringify(eqReport, null, 1));
 log('equivalence', JSON.stringify(tally), 'E0 with multi', e0WithMulti.count);
 
-/* ---------------- 3. 全庫新舊可達性 ---------------- */
+/* ---------------- 3. 全庫新舊可達性 (--skip-reach：只做 1、2，例如 D2 試合併) ---------------- */
+if (process.argv.includes('--skip-reach')) { const ok0 = distNew.pathA.pass && distNew.pathB.pass && tally.FAIL === 0; log(ok0 ? 'PASS (reach skipped)' : 'FAIL'); process.exit(ok0 ? 0 : 1); }
 const CTX = ['custom', 'mixed', 'plan', 'exam'];
 const SEEDS5 = ['s1', 's2', 's3', 's4', 's5'];
 function reach(Bm, bk, r, ctx, seeds) {
