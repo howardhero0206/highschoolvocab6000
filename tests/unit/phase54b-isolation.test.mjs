@@ -57,11 +57,14 @@ test('S03 5.4B 不接學生端介面：網站其他模組都不匯入 5.4B 模�
   assert.ok(!/evidenceNow/.test(walk('js').filter(f => !f.endsWith('live53.js') && !f.endsWith('strategy54.js')).map(src).join('\n')), 'evidenceNow 只給 strategy54 用');
 });
 
-test('S04 sw.js 離線清單收錄 5.4B 模組 (之後接上介面時離線可用)；版本仍為 0.18.0', () => {
+test('S04 sw.js 離線清單收錄 5.4B 模組 (之後接上介面時離線可用)；5.4B 不改版本號 (與 main 最新已發布版本相同)', () => {
   const sw = src('sw.js');
   NEW.forEach(f => assert.ok(sw.includes(f.replace(/^js\//, 'js/')), 'sw.js 應收錄 ' + f));
-  assert.match(src('js/site.js'), /version: '0\.18\.0'/);
-  assert.match(sw, /const VERSION = '0\.18\.0'/);
+  /* main 已發布版本＝更新紀錄最新一筆 (PR #33 合併後 v0.19.0；5.4B 不新增更新紀錄、不改版本號) */
+  const cur = JSON.parse(src('data/changelog.json')).versions[0].version;
+  assert.match(cur, /^0\.19\.0$/, '5.4B 基準：main 9f93822 (v0.19.0)');
+  assert.ok(src('js/site.js').includes(`version: '${cur}'`));
+  assert.ok(sw.includes(`const VERSION = '${cur}'`));
 });
 
 test('S05 不新增策略持久化欄位 (D54-4)、不保存為下次預設 (D54-6)', () => {
