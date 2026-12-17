@@ -127,6 +127,12 @@ def canon_sha(obj):
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
 
 
+def canon_same(a, b):
+    """RB8 嚴格 canonical 相等 (與 canon_sha 同一序列化)：型別 (整數／浮點／布林／null)、巢狀欄位、多出的鍵都要一致，只忽略欄位順序。
+    Python 的 == 會把 1733 與 1733.0、1 與 True 視為相同，不能用來核對正式授權契約。"""
+    return json.dumps(a, ensure_ascii=False, sort_keys=True) == json.dumps(b, ensure_ascii=False, sort_keys=True)
+
+
 LEVEL_GRANT_DECLARED_FIELDS = ('unit', 'level', 'ruleId', 'ruleVersion', 'batch', 'seed', 'populationCount', 'populationSha256', 'requiredSample', 'sampleSha256')
 
 
@@ -217,7 +223,7 @@ def declared_level_grants(root=ROOT, content=None):
                     want = {'seed': info.get('seed'), 'populationCount': info.get('population'), 'populationSha256': info.get('populationSha256'),
                             'requiredSample': info.get('requiredSample'), 'sampleSha256': lk.get('sampleSha256'), 'samplePass': info.get('passedInSample'),
                             'none': sev.get('none', 0), 'minor': sev.get('minor', 0), 'moderate': sev.get('moderate', 0), 'severe': sev.get('severe', 0)}
-                    bad += [f'declared-{k}' for k, v in want.items() if (k in g or k in LEVEL_GRANT_DECLARED_FIELDS) and g.get(k) != v]
+                    bad += [f'declared-{k}' for k, v in want.items() if (k in g or k in LEVEL_GRANT_DECLARED_FIELDS) and not canon_same(g.get(k), v)]
                     union.update(expected)
                 else:
                     bad.append('verify-level-unit: 無法重算 (紀錄或單位不存在)')
@@ -244,7 +250,8 @@ def level_grant_entry_problems(e, grants):
     """quiz-rules.json 的整級授權項目 (levelGrant) 是否恰好對應 Howard 授權紀錄宣告的單位；回傳問題 (空＝符合)。
     RB7 Final Guard：授權題目 (questionId＋sha256) 須「完全等於」正式契約重算的授權快照 (鎖定母體扣除有證據的略過項目，不是只檢查子集)，
     levelGrant 的 batch、seed、recordSha256、populationSha256、population、requiredSample、reviewed、passedInSample、severities、skipped、
-    authorized 須與 verify_level_unit 重算結果逐欄相同 (不可多欄或少欄)。"""
+    authorized 須與 verify_level_unit 重算結果逐欄相同 (不可多欄或少欄)。
+    RB8：逐欄及授權題目項目都用嚴格 canonical 比對 (canon_same)，值為 null 的多餘欄位、等值浮點／布林表示 (含巢狀欄位) 都不符。"""
     g = e.get('levelGrant') or {}
     d = grants.get((e.get('level'), e.get('ruleId'), e.get('version')))
     if not g:
@@ -272,8 +279,11 @@ def level_grant_entry_problems(e, grants):
     if got != want or len(qs) != len(want):
         bad.append(f'questions≠verified-snapshot (授權 {len(qs)} 題、重算 {len(want)} 題、'
                    f'少 {sum(1 for q in want if got.get(q) != want[q])} 題、多 {sum(1 for q in got if want.get(q) != got[q])} 題)')
+    elif not canon_same(sorted(qs, key=lambda x: str(x.get('questionId'))), [{'questionId': q, 'sha256': want[q]} for q in sorted(want)]):
+        bad.append('questions-fields≠verified-snapshot')     # 題目相同但項目表示不同 (例：多出 null 欄位)
     exp = d.get('expectedLevelGrant') or {}
-    diff = sorted(k for k in set(g) | set(exp) if g.get(k) != exp.get(k))
+    # RB8：逐欄嚴格 canonical 比對——缺欄與值為 null 的多餘欄位不混同，等值浮點／布林表示視為不同 (含巢狀欄位)
+    diff = sorted(k for k in set(g) | set(exp) if (k in g) != (k in exp) or not canon_same(g.get(k), exp.get(k)))
     if diff:
         bad.append('levelGrant-fields≠verified: ' + ','.join(diff))
     return bad
