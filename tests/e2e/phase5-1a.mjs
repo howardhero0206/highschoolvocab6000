@@ -186,12 +186,13 @@ async function runCfg(p, cfg) {
 }
 /* Phase 5.4C 預期差異 (H-2，Decision Register D54-8)：指定題型的交接要先由學生在確認視窗按下確認 (一次性確認編號)；
    不能只把 types 放進交接 (H2-N6)。沒有指定題型的交接照舊。 */
+/* Phase 5.4C Final Hardening (F54C-04)：確認綁定來源，交接要帶 confirmCustom 回傳的 source (與正式呼叫端 analytics／gsat／quiz 相同) */
 async function queueConfirmed(p, req) {
   if (!req.types || !req.types.length) { await p.evaluate(async r => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz(r), req); return true; }
   await p.evaluate(async r => { const PE = await import('/highschoolvocab6000/js/views/practice-entry.js'); window.__h2 = PE.confirmCustom({ senseIds: r.senseIds, types: r.types, size: r.size, scopeLabel: r.label }); }, req);
   await p.waitForSelector('.modal [data-pe]', { timeout: 20000 });
   try { await p.click('.modal-actions .btn.primary', { timeout: 10000 }); } catch (e) { await p.keyboard.press('Escape'); }
-  return p.evaluate(async r => { const ok = await window.__h2; if (!ok) return false; (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ ...r, types: ok.types, intent: ok.intent }); return true; }, req);
+  return p.evaluate(async r => { const ok = await window.__h2; if (!ok) return false; (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ ...r, types: ok.types, intent: ok.intent, source: ok.source }); return true; }, req);
 }
 async function queue(p, req) {
   await p.goto(BASE + '#/'); await p.waitForTimeout(200);

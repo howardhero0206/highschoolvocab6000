@@ -12,9 +12,9 @@
      6. 結果頁「本次選題安排」只在本頁記憶體 (重新整理、舊測驗不顯示) (UI54-03)
      7. H-2 一次性確認：沒有確認、偽造、重播、改題型、改題數、重新整理、超過 60 秒 → 不開始 (H2-N6／N11)；確認後才以自選題型開始 (H2-P1)
      8. 320px、200% 縮放、深色、鍵盤焦點、axe-core (critical／serious 0)；沒有頁面錯誤、沒有外部請求；IndexedDB／localStorage 不新增欄位
-     9. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～05，--only hard)：精確題型在等待後於確認範圍重新核對；舊草稿在開始成功前不清除、
+     9. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～06，--only hard)：精確題型在等待後於確認範圍重新核對；舊草稿在開始成功前不清除、
         多分頁與 IndexedDB 延遲／失敗不遺失；智慧選題最後邊界重新核對學習紀錄版本；明確空題型等無效交接不改走學習計畫，
-        確認綁定來源、generation 並在離開後作廢；自選題型練習的標示
+        確認綁定來源、generation 並在離開後作廢；自選題型練習的標示；智慧選題結果摘要配對題逐 pair 計數
    - 只讀正式資料，不寫入 repo；學習紀錄只存在測試瀏覽器內。效能數字是 Headless Chromium 模擬，不代替 R-1／I40 實機驗收。
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -597,7 +597,7 @@ try {
   }
 
   if (!ONLY || ONLY === 'hard') {
-    /* ============ 11. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～05)：真實畫面 (正式 quiz.js／practice-entry／runner) ============
+    /* ============ 11. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～06)：真實畫面 (正式 quiz.js／practice-entry／runner) ============
        掛勾只用瀏覽器原生 API (不改產品程式)：IndexedDB 刪除草稿延遲、草稿寫入失敗、Web Crypto 內容指紋等待時插入變化、網路分檔延遲。 */
     const HOOKS = () => {
       const del = IDBObjectStore.prototype.delete;
@@ -941,6 +941,28 @@ try {
     const r05b = await afterQueue(pf);
     ok('[F54C-05／H2-N12] 交接沒有名稱時：標示「自選題型練習」(不是「學習計畫測驗」)', r05b.draft && r05b.draft.label === '自選題型練習', JSON.stringify(r05b.draft && r05b.draft.label));
     await clearDraft(pf);
+    /* ---------- F54C-06：智慧選題結果頁摘要，配對題部分作答只計有效作答的 pair (UI54-03、CUI-38) ---------- */
+    await openSetup(pf, { mode: 'custom', types: ['matching'], years: [1], size: 10 });
+    await chooseSmart(pf);
+    const pm06 = await previewSmart(pf);
+    const r06 = { kind: pm06.kind, k: pm06.k };
+    if (['ready', 'short'].includes(pm06.kind)) {
+      await confirmSmart(pf);
+      r06.q0 = await ev(pf, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); const q = d && d.questions[d.cur]; return q ? { id: d.attemptId, type: q.type, n: d.questions.length, pairs: (q.pairs || []).length } : null; }, M);
+      if (r06.q0 && r06.q0.type === 'matching') {
+        await pf.click('[data-mw="0"]'); await pf.click('[data-mm="0"]'); await settle(pf, 400);
+        r06.value = await ev(pf, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); return d.answers[d.cur].value; }, M);
+        await pf.click('[data-qz="submit-early"]'); await pf.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+        if (await pf.locator('.modal').count()) await pf.click('.modal-actions .btn.primary');
+        await pf.waitForSelector('.qz-result', { timeout: 20000 }); await settle(pf);
+        await pf.click('[data-sm-result] summary').catch(() => {}); await settle(pf, 200);
+        r06.summary = await ev(pf, () => { const d = document.querySelector('[data-sm-result]'); return d ? d.innerText.replace(/\s+/g, ' ') : null; });
+        r06.formal = await ev(pf, async ({ M, id }) => { const a = (await import(M + 'quiz/qstore.js')).getAttempt(id); return a ? { value: a.answers[0].value, graded: a.graded[0] } : null; }, { M, id: r06.q0.id });
+        await shot(pf, 'f54c06-matching-partial-summary-desktop.png');
+      }
+    }
+    ok('[F54C-06／UI54-03／CUI-38] 智慧選題配對題只作答 1 組 ([x,null,null,null]) 後交卷：結果頁「實際有效作答 1 個字義」(與正式計分逐 pair 相同，不是 4)',
+      !!r06.q0 && r06.q0.type === 'matching' && Array.isArray(r06.value) && r06.value.filter(v => v !== null && v !== undefined).length === 1 && /實際有效作答 1 個字義/.test(r06.summary || ''), JSON.stringify(r06).slice(0, 400));
     ok('[B15／B16] Final Hardening 分頁：沒有頁面錯誤、沒有外部請求', !pf.errs.filter(e => !/blocked by e2e|fetch|ERR_|NetworkError/i.test(e)).length && !pf.ext.length, pf.errs.slice(0, 3).join(' | '));
     await ctxF.close();
   }
