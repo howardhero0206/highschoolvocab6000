@@ -89,7 +89,7 @@ test('H-01 還原核對：只排除匯出時間、檢查碼、App 資訊、寫�
   assert.deepEqual(S.sectionDiff(a, f, { dayLimit: '2026-12-16' }), ['srs'], 'FSRS 排程欄位不同要發現 (只排除寫入時間 updatedAt)');
   const g = sample(); g.srs.states[0].stability = 2.6;
   assert.deepEqual(S.sectionDiff(a, g, { dayLimit: '2026-12-16' }), ['srs']);
-  assert.ok(S.EXCLUDED_FIELDS.includes('srs.states[].updatedAt') && S.EXCLUDED_FIELDS.length === 6);
+  assert.ok(S.EXCLUDED_FIELDS.includes('srs.states[].updatedAt') && S.EXCLUDED_FIELDS.length === 8);
   const e = sample(); e.analytics.days[0].order = 'z';
   assert.deepEqual(S.sectionDiff(a, e, { dayLimit: '2026-12-16' }), ['analytics'], '備份當天以前的快照不同要發現');
   assert.equal(S.stable({ b: 1, a: [2, { d: 1, c: 2 }] }), '{"a":[2,{"c":2,"d":1}],"b":1}');
@@ -144,4 +144,42 @@ test('5.4C 智慧選題量測頁 (smart-device.html)：同一套環境規則 (�
     ['http://localhost:8765/highschoolvocab6000/tests/perf/smart-device.html.bak', 'path'],
   ];
   for (const [u, kind] of bad) { const r = S.envCheck(u); assert.equal(r.ok, false, u); assert.equal(r.kind, kind, u); }
+});
+
+/* R-1／I40 實機量測流程補齊 (Howard 2026-12-17 21:06 台北，基準 93037a7)：
+   v0.18.0 iPhone 實機還原核對不一致的原因 (phase5-3 restore_sessions.mjs 重現)：有進行中的單字卡練習／智慧複習時，
+   App 匯入 (還原) 會把 flashcardSession.updatedAt、srs.session.updatedAt 改成匯入時間 (與 srs.states[].updatedAt 相同性質的寫入時間)。
+   只排除這兩個寫入時間；進度 (pos)、題目、評分等其他內容照樣逐欄比對。 */
+function withSessions() {
+  const o = sample();
+  o.flashcardSession = { status: 'active', mode: 'test', pos: 2, items: [{ k: 'E1' }, { k: 'E2' }], label: '單字卡', updatedAt: 1797431197126 };
+  o.srs.session = { kind: 'today', pos: 1, items: [{ sid: 'S1' }], label: '複習', updatedAt: 1797431197126 };
+  return o;
+}
+test('R-1 還原核對：進行中的單字卡練習／智慧複習只排除 App 匯入時改寫的 updatedAt；進度等其他內容不同仍會發現', () => {
+  const a = withSessions();
+  const b = withSessions(); b.flashcardSession.updatedAt = 1797431208067; b.srs.session.updatedAt = 1797431208070;
+  assert.deepEqual(S.sectionDiff(a, b, { dayLimit: '2026-12-16' }), [], 'App 匯入改寫的兩個寫入時間不算差異');
+  assert.ok(S.EXCLUDED_FIELDS.includes('flashcardSession.updatedAt') && S.EXCLUDED_FIELDS.includes('srs.session.updatedAt'));
+  const c = withSessions(); c.flashcardSession.pos = 1;
+  assert.deepEqual(S.sectionDiff(a, c, { dayLimit: '2026-12-16' }), ['flashcardSession'], '單字卡進度不同要發現');
+  const d = withSessions(); d.srs.session.pos = 0;
+  assert.deepEqual(S.sectionDiff(a, d, { dayLimit: '2026-12-16' }), ['srs'], '複習進度不同要發現');
+  const e = withSessions(); delete e.flashcardSession;
+  assert.deepEqual(S.sectionDiff(a, e, { dayLimit: '2026-12-16' }), ['flashcardSession'], '進行中的練習不見要發現');
+});
+test('R-1 還原核對 restoreVerdict：以保存的備份 (已核對 SHA-256) 依目前規則重新計算比對基準；內容相同才 verified', async () => {
+  const a = withSessions();
+  const json = JSON.stringify(a);
+  const b = withSessions(); b.flashcardSession.updatedAt = 5; b.srs.session.updatedAt = 6; b.exportedAt = 'x';
+  const v = await S.restoreVerdict(json, b, { dayLimit: '2026-12-16' });
+  assert.equal(v.verified, true); assert.deepEqual(v.diff, []); assert.equal(v.canon, v.expected);
+  assert.equal(v.expected, await S.sha256Hex(S.canonicalBackup(a, { dayLimit: '2026-12-16' })), '基準由備份內容依目前規則計算 (舊版量測頁存的 canon 不再是唯一依據)');
+  const c = withSessions(); c.quiz.results.pop();
+  const w = await S.restoreVerdict(json, c, { dayLimit: '2026-12-16' });
+  assert.equal(w.verified, false); assert.deepEqual(w.diff, ['quiz']);
+});
+test('R-1 量測結果保存：最後一次結果存在量測頁自己的 IndexedDB (與還原紀錄同一個資料庫、不同鍵)，重新整理後仍可下載', () => {
+  assert.equal(typeof S.readResult, 'function'); assert.equal(typeof S.writeResult, 'function');
+  assert.ok(S.RESULT_KEY && S.RESULT_KEY !== S.GUARD_KEY);
 });

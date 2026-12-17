@@ -1197,7 +1197,20 @@ try {
     await boot(ph);
     /* 量測前先放入原本的學習紀錄 (正式組卷、計分、交卷：12 個字義 3 種題型)，還原後必須一致 */
     await seedRecords(ph, true);
-    await ph.waitForTimeout(800);
+    /* 另有進行中的單字卡練習與智慧複習 (v0.18.0 iPhone 實機還原核對不一致的情況；phase5-3 restore_sessions.mjs 重現) */
+    const sess0 = await ph.evaluate(async M => {
+      const D = (await import(M + 'data.js')).getData(); const F = await import(M + 'flashcards/session.js'); const R = await import(M + 'srs/session.js'); const srs = await import(M + 'srs/engine.js');
+      const es = D.entries.slice(40, 46);
+      for (const [i, e] of es.entries()) await srs.rate({ sid: e.senses[0].senseId, eid: e.entryId, rating: 'good', now: Date.now() - (9 - i) * 86400000, logId: 'R1S-' + i, label: 'x' });
+      const fs = F.create({ mode: 'test' }, es.map(e => ({ k: e.entryId, u: 'e', e: e.entryId, s: [e.senses[0].senseId], m: 'x' })), { label: '量測前的單字卡' });
+      fs.pos = 2; F.save(fs); F.flush();
+      const rs = R.create('today', es.map(e => ({ sid: e.senses[0].senseId, eid: e.entryId, q: 'review' })), { label: '量測前的複習' });
+      rs.pos = 1; R.save(rs, { force: true });
+      await new Promise(r => setTimeout(r, 300));
+      const o = await (await import(M + 'backup.js')).buildBackup();
+      return { fc: !!o.flashcardSession, srsSession: !!(o.srs && o.srs.session) };
+    }, M);
+    await ph.waitForTimeout(1200);
     const appCanon = pg => pg.evaluate(async () => {
       const B = await import('/highschoolvocab6000/js/backup.js');
       const S = await import('/highschoolvocab6000/tests/perf/device-safety.js');
@@ -1206,7 +1219,14 @@ try {
     });
     const orig = await appCanon(ph);
     const ready = pg => pg.waitForFunction(() => window.__v6kPerfHarness && window.__v6kPerfHarness.ready, null, { timeout: 30000 });
+    /* 手機寬度 (390px)：量測頁不需要橫向捲動，按鈕至少 44px 高 */
+    await ph.setViewportSize({ width: 390, height: 844 });
     await ph.goto(BASE + 'tests/perf/smart-device.html'); await ready(ph);
+    const mob = await ph.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, small: [...document.querySelectorAll('main button, main select')].filter(b => b.getBoundingClientRect().height < 44).map(b => b.id) }));
+    await shot(ph, 'r1-smart-device-mobile.png', true);
+    ok('[R-1 量測頁] 手機寬度 390px：不需要橫向捲動、按鈕與選單至少 44px 高', mob.sw <= mob.iw + 1 && !mob.small.length, JSON.stringify(mob));
+    await ph.setViewportSize({ width: 1280, height: 900 });
+    await ph.reload(); await ready(ph);
     const g0 = await ph.evaluate(() => ({ backup: document.querySelector('#backup').disabled, run: document.querySelector('#run').disabled, env: window.__v6kPerfHarness.env }));
     ok('[R-1 量測頁] 本機環境可執行；開始前只能建立量測前備份 (不能直接量測)', g0.env.ok && g0.env.kind === 'local' && !g0.backup && g0.run, JSON.stringify(g0));
     await ph.selectOption('#n', String(DEVICE_N === 100000 || DEVICE_N === 20000 ? DEVICE_N : 2000)).catch(() => {});
@@ -1231,8 +1251,24 @@ try {
     const logText = await ph.evaluate(() => document.querySelector('#log').textContent);
     info.deviceTool = { n: DEVICE_N, cpu: CPU, wallSec: Math.round((Date.now() - t0) / 1000), result: hr };
     const scen = hr ? Object.values(hr.ui) : [];
-    ok('[R-1 量測頁] 從真正畫面量測 3 個情境 (自選 50、混合 200、弱點 50)：冷預覽、暖預覽、確認並開始各 3 次，記錄原始值、中位數、最慢；分段 (診斷／策略／組卷) 另列', !!hr && scen.length === 3 && scen.every(s => s.cold && s.cold.runs.length === 3 && s.warm && s.warm.runs.length === 3 && s.confirm && s.confirm.runs.length === 3) && hr.stages && hr.stages.strategy && hr.app.build, hr ? JSON.stringify({ verdict: hr.verdict, first: hr.first }) : logText.slice(-400));
+    ok('[R-1 量測頁] 從真正畫面量測 3 個情境 (自選 50、混合 200、弱點 50)：冷預覽、暖預覽 (同設定)、確認並開始各 3 次，記錄原始值、中位數、最慢；分段 (診斷／策略／組卷) 另列', !!hr && scen.length === 3 && scen.every(s => s.cold && s.cold.runs.length === 3 && s.warm && s.warm.runs.length === 3 && s.confirm && s.confirm.runs.length === 3) && hr.stages && hr.stages.strategy && hr.app.build, hr ? JSON.stringify({ verdict: hr.verdict, first: hr.first }) : logText.slice(-400));
     ok('[R-1 量測頁] 情境都能完成 (預覽可開始、確認後建立測驗)；門檻不變 (冷 ' + (CPU > 1 ? 4000 : 2000) + ' ms、暖 300 ms)，結果標示通過／未達，不自行豁免', !!hr && !hr.verdict.missing.length && hr.thresholds.warmMs === 300 && hr.thresholds.coldMs === (CPU > 1 ? 4000 : 2000) && typeof hr.verdict.pass.warm === 'boolean', hr ? JSON.stringify(hr.verdict) : '');
+    /* 設定變更後暖重算 (Howard 2026-12-17 21:06 台北)：學生端設定頁實際點選正式設定按鈕 (官方級別取消 Level 6) 後再預覽，單獨記錄 */
+    const wc = hr && hr.warmChanged;
+    const chg = hr ? Object.values(hr.ui).flatMap(s => s.changes || []) : [];
+    ok('[R-1 量測頁] 設定變更後暖重算：每個情境 3 次都在學生端設定頁實際改設定 (官方級別 Level 1～6 → 1～5) 後再預覽，原始值、中位數、最慢單獨記錄並以暖門檻 300 ms 判定',
+      !!wc && scen.every(s => s.warmChanged && s.warmChanged.runs.length === 3 && s.warmChanged.runs.every(x => typeof x === 'number')) && chg.length === 9 &&
+      chg.every(c => c.before.join() === '1,2,3,4,5,6' && c.after.join() === '1,2,3,4,5' && ['ready', 'short'].includes(c.kind)) &&
+      wc.thresholdMs === 300 && typeof wc.pass === 'boolean' && wc.pass === (wc.medianMax <= 300 && !hr.verdict.missing.length) && /Level 6/.test(wc.change) &&
+      Object.keys(wc.perScenario || {}).join() === 'S1,S2,S3' && typeof hr.verdict.pass.warmChanged === 'boolean' && hr.verdict.pass.warm === (hr.verdict.pass.warmSame && hr.verdict.pass.warmChanged && hr.verdict.pass.confirm),
+      wc ? JSON.stringify({ wc: { change: wc.change, medianMax: wc.medianMax, slowest: wc.slowest, pass: wc.pass }, changes: chg.slice(0, 2) }) : (hr ? 'no warmChanged' : ''));
+    ok('[R-1 量測頁] 結果記錄題庫題數 (由題庫索引計算＝28,697 題、Derived 17,707) 及作答紀錄筆數', !!hr && hr.bank && hr.bank.total === 28697 && hr.bank.derived === 17707 && hr.n === DEVICE_N, hr ? JSON.stringify({ bank: hr.bank, n: hr.n }) : '');
+    /* 原始 JSON：量測後重新整理量測頁 (手機分頁被重新載入) 仍可下載上次結果 */
+    await ph.reload(); await ready(ph);
+    const saveOn = await ph.evaluate(() => !document.querySelector('#save').disabled);
+    let j1 = null;
+    if (saveOn) { const [d1] = await Promise.all([ph.waitForEvent('download', { timeout: 30000 }), ph.click('#save')]); j1 = { name: d1.suggestedFilename(), o: JSON.parse(readFileSync(await d1.path(), 'utf8')) }; }
+    ok('[R-1 量測頁] 原始 JSON：量測後重新整理量測頁仍可「下載結果 JSON」(內容＝剛才的結果，含每次原始值)', !!j1 && j1.o.at === hr.at && j1.o.ui.S1.warmChanged.runs.length === 3 && /^vocab6000-smart-perf-/.test(j1.name) && /\.json$/.test(j1.name), j1 ? JSON.stringify({ name: j1.name, at: j1.o.at }) : 'save disabled after reload');
     await ph.waitForFunction(() => !document.querySelector('#restore').disabled, null, { timeout: 60000 });
     await ph.click('#restore');
     await ph.waitForFunction(() => window.__v6kPerfHarness.lastRestore || /失敗/.test(document.querySelector('#log').textContent), null, { timeout: 300000 });
@@ -1240,6 +1276,10 @@ try {
     const pa = await cD.newPage(); await boot(pa);
     const back = await appCanon(pa); await pa.close();
     ok('[R-1 量測頁／H-01] 量測後還原：量測頁比對＋另開 App 獨立比對學習資料一致 (沒有留下模擬紀錄或量測用測驗)', lr && lr.verified && back.canon === orig.canon && back.results === orig.results && back.attempts === orig.attempts, JSON.stringify({ verified: lr && lr.verified, diff: lr && lr.diff, orig, back }));
+    ok('[R-1 量測頁／H-01] 量測前有進行中的單字卡練習與智慧複習：還原後核對一致 (只排除 App 匯入時改寫的寫入時間)', sess0.fc && sess0.srsSession && lr && lr.verified, JSON.stringify({ sess0, verified: lr && lr.verified, diff: lr && lr.diff }));
+    let j2 = null;
+    if (!(await ph.evaluate(() => document.querySelector('#save').disabled))) { const [d2] = await Promise.all([ph.waitForEvent('download', { timeout: 30000 }), ph.click('#save')]); j2 = JSON.parse(readFileSync(await d2.path(), 'utf8')); }
+    ok('[R-1 量測頁] 還原後下載的原始 JSON 含還原核對結果 (verified)', !!j2 && j2.at === hr.at && j2.safety && j2.safety.restore && j2.safety.restore.verified === true, j2 ? JSON.stringify(j2.safety && j2.safety.restore && { verified: j2.safety.restore.verified, diff: j2.safety.restore.diff }) : 'save disabled');
     ok('[R-1 量測頁] 沒有頁面錯誤、沒有外部請求', !ph.errs.length && !ph.ext.length, ph.errs.slice(0, 3).join(' | '));
     await cD.close();
   }
