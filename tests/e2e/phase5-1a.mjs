@@ -363,8 +363,13 @@ const typesInPage = p => ev(p, async M => {
         if (await p.locator('#qz-input').count()) await p.fill('#qz-input', st.ca); else await p.click(`[data-opt="${st.ci}"]`);
         await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.waitForTimeout(150);
       }
-      const openSp = order.findIndex((t, i) => t === 'spelling' && i !== order.indexOf('spelling'));
-      if (openSp >= 0) { await goQ(openSp); await p.waitForTimeout(150); }
+      /* 離開時停的題目：與原本依序作答相同，撤銷後目前題目要落在未作答題 (作廢後移到下一題)。
+         優先停在「下一個保留題是未作答克漏字」的未作答拼字題 (會被作廢)，沒有就停在未作答的克漏字題 */
+      const ans = new Set(['cloze-choice', 'spelling'].map(t => order.indexOf(t)).filter(i => i >= 0));
+      const nextKept = i => { for (let j = i + 1; j < order.length; j++) if (order[j] !== 'spelling' || ans.has(j)) return j; return -1; };
+      let stay = order.findIndex((t, i) => t === 'spelling' && !ans.has(i) && nextKept(i) >= 0 && !ans.has(nextKept(i)));
+      if (stay < 0) stay = order.findIndex((t, i) => t === 'cloze-choice' && !ans.has(i));
+      if (stay >= 0) { await goQ(stay); await p.waitForTimeout(150); }
       await p.goto(BASE + '#/'); await p.waitForTimeout(800);
       return ev(p, async M => {
         const d = (await import(M + 'quiz/qstore.js')).peekDraft();
