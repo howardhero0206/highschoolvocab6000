@@ -26,6 +26,8 @@ import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
 import { retestEligibility, blockedText, confirmCustom, consumeCustomIntent, HANDOFF_UNSUPPORTED } from './practice-entry.js';
 import { smartEntryOf, computeSmart, canStart, sameDay, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
+import { draftConsent, draftGate, nextRevBase, exactCheck, stamp } from '../quiz/start-guard.js';
+import { QUEUED_HASH, clearIntents, handoffKind } from '../quiz/handoff-intent.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { preferQuestionMap, handoffRule } from '../quiz/retest-prefer.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
@@ -54,7 +56,7 @@ function rememberSmartRun(id, memo) {
 /* 其他頁面(錯題本)要求開始一份指定字義的測驗 */
 export function queueQuiz(req) {
   try { sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ ...req, at: Date.now() })); } catch (e) { /* noop */ }
-  const target = '#/quiz?start=queued';
+  const target = QUEUED_HASH;
   if (location.hash === target) window.dispatchEvent(new HashChangeEvent('hashchange'));
   else location.hash = target;
 }
@@ -96,6 +98,11 @@ export function createQuizView(root) {
   let smart = null;             // 智慧選題預覽流程 { gen, c, entry, seed, asOf, phase, r, changes, changed }
   let smartGen = 0;             // 請求代號：取消、改設定、換頁後舊回應一律忽略
   function invalidateSmart() { smartGen++; smart = null; }
+  /* Phase 5.4C Final Hardening (F54C-02／03)：開始請求代號 (新的開始請求使較早的請求失效)；資料事件計數 (只在記憶體)：
+     測驗紀錄、本機審查決定、教師題庫、測驗清單、我的單字本改變時前進，開始前最後邊界比對 */
+  let startSeq = 0;
+  let dataRev = 0;
+  let engine54 = null;          // analytics/engine.js (智慧選題計算時才載入)：學習紀錄版本
 
   /* ------------------------------ 範圍與可用題數 ------------------------------ */
   function baseFor(source, wkey) {
@@ -530,49 +537,88 @@ export function createQuizView(root) {
   }
 
   /* ------------------------------ 開始作答 ------------------------------ */
-  /* Phase 5.4C (CUI-51／設計 §8.1)：學生同意放棄舊的未完成測驗後，等正式組卷成功才清除；
-     取消、題型改變、載入或組卷失敗都保留原草稿 (仍可繼續作答) */
+  /* Phase 5.4C (CUI-51／設計 §8.1)：學生同意放棄舊的未完成測驗後，等正式組卷成功才由新測驗取代；
+     取消、題型改變、載入或組卷失敗都保留原草稿 (仍可繼續作答)。
+     Final Hardening (F54C-02)：不先清除舊草稿。學生同意放棄的是對話框當下那一份 (編號、revision、擁有分頁)；
+     所有 await 之後、同一個同步區段內核對草稿槽 (start-guard.draftGate)，通過才 begin，由新草稿依既有草稿契約取代 (單槽覆寫)。
+     中途離開頁面、改送新的開始請求、其他分頁接手或開始了另一份 → 不開始，原草稿原樣保留。 */
   const DISCARD_DRAFT = { title: '還有一份未完成的測驗', html: '<p>開始新的測驗會放棄未完成的那一份(不會留下成績)。要繼續嗎？</p>', actions: [{ label: '取消', value: null }, { label: '放棄並開始新測驗', kind: 'danger-solid', value: 'ok' }] };
+  const DRAFT_STOP = {
+    'draft-appeared': '剛才有另一份未完成的測驗 (可能是在其他分頁開始的)。為避免覆蓋它，沒有開始新的測驗。',
+    'draft-replaced': '妳同意放棄的那份未完成測驗剛剛已換成另一份 (可能是在其他分頁開始的)。為避免覆蓋它，沒有開始新的測驗。',
+    'draft-changed': '妳同意放棄的那份未完成測驗剛剛有變動 (可能在其他分頁繼續作答)。為避免覆蓋，沒有開始新的測驗，未完成的測驗已保留。',
+    'draft-owned-elsewhere': '這份未完成的測驗正在其他分頁作答中。為避免覆蓋，沒有開始新的測驗，未完成的測驗已保留。請先在那個分頁交卷或放棄，或在這裡接手後再開始。',
+  };
+  function draftStop(reason) {
+    draft = qstore.peekDraft();
+    return modal({ title: '沒有開始新的測驗', html: `<p>${esc(DRAFT_STOP[reason] || DRAFT_STOP['draft-changed'])}</p>`, actions: [{ label: '知道了', kind: 'primary', value: true }] });
+  }
+  /* 草稿槽目前的草稿 (localStorage 為準；無法使用時用記憶體中的這一份) */
+  const slotDraft = () => qstore.peekDraft() || draft;
+  /* F54C-01：指定題型 (exactTypes) 在已確認字義範圍內是否仍全部可出題 (正式 availability／typesFor：題型政策、本機審查決定、語音、題庫)；
+     字義範圍不得縮小；試卷 (選填) 只能有確認的題型與字義 */
+  function exactProblem(c, p, ordered, exact, typeContext, questions = null) {
+    const sc = ordered ? p.scope.filter(x => ordered.has(x.s.senseId)) : p.scope;
+    const av = availability(sc, { speech: speechOK, difficulty: c.difficulty });
+    const r = exactCheck({ confirmed: ordered ? [...ordered] : sc.map(x => x.s.senseId), scopeIds: sc.map(x => x.s.senseId), types: exact, okTypes: typesFor(c, av, typeContext), questions });
+    return r.ok ? null : r;
+  }
+  async function exactStop(plan, r) {
+    const names = (r.lost || []).map(t => (TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].label : t)).join('、');
+    const why = names ? `${names} 目前不能在妳確認的字義範圍出題` : '妳確認的字義範圍或題目已改變';
+    const html = `<p>確認後題目狀態已改變：${esc(why)}，所以沒有開始測驗，也不會只用其他題型開始。請重新選擇並確認。</p>`;
+    if (plan.recover) { const x = plan.recover; await h2Recover(x.h, x.ids, x.ty, x.size, 'exact-' + (names ? 'type-lost' : 'scope'), { html }); return; }
+    modal({ title: '沒有開始測驗', html, actions: [{ label: '知道了', kind: 'primary', value: true }] });
+  }
   async function startFrom(c, plan = {}) {
-    let discard = false;
-    if (draft && !plan.ignoreDraft) {
+    const tok = ++startSeq;
+    const alive = () => !destroyed && tok === startSeq;
+    const ordered = plan.onlyOrdered && Array.isArray(plan.senseOrder) && plan.senseOrder.length ? new Set(plan.senseOrder) : null;
+    const exact = plan.exactTypes ? [...new Set(c.types || [])] : null;
+    const shown = plan.ignoreDraft ? null : slotDraft();
+    const seen = draftConsent(shown);              // 學生在對話框看到並同意放棄的那一份
+    if (shown) {
       const v = await modal(DISCARD_DRAFT);
-      if (v !== 'ok') return;
-      discard = true;
+      if (v !== 'ok' || !alive()) return;
     }
-    const p = preview(c, plan.typeContext);
+    let p = preview(c, plan.typeContext);
+    /* F54C-01：開始前先在已確認字義範圍核對 (不是整個設定範圍) */
+    if (exact) { const bad = exactProblem(c, p, ordered, exact, plan.typeContext); if (bad) { renderTab(); exactStop(plan, bad); return; } }
     const types = p.types;
-    /* Phase 5.3 FINAL (F-AUD-03)：學生已確認的指定題型 (exactTypes) 在開始時有任何一種不能出題就停止，不只用剩下的題型開始 */
-    if (plan.exactTypes && (c.types || []).some(t => !types.includes(t))) {
-      renderTab();
-      modal({ title: '沒有開始測驗', html: '<p>確認後題目狀態已改變，妳選的題型有部分目前不能出題，所以沒有開始測驗，也不會改用其他題型。請重新選擇。</p>', actions: [{ label: '知道了', kind: 'primary', value: true }] });
-      return;
-    }
     if (!types.length || !p.n) { toast('目前範圍沒有可用題目'); return; }
     showLoading('正在準備題目…');
     perfMark('v6k-quiz-start');
     /* Phase 5.3 FINAL (F-AUD-03)：只出指定字義 (onlyOrdered) 時只載入這些字義所在級別的題庫，與入口確認時的可用題型一致
        (離線時只下載了部分級別也能開始；其他級別本來就不會出題) */
-    const ordered = plan.onlyOrdered && Array.isArray(plan.senseOrder) && plan.senseOrder.length ? new Set(plan.senseOrder) : null;
     const loadLv = [...new Set((ordered ? p.scope.filter(x => ordered.has(x.s.senseId)) : p.scope).map(x => x.s.ceecLevel))];
     try { await bank.loadTypes(types, loadLv); }
-    catch (e) { console.error(e); toast('題庫載入失敗，請確認網路連線後再試一次。'); renderTab(); return; }
-    if (destroyed) return;
+    catch (e) { console.error(e); if (!alive()) return; toast('題庫載入失敗，請確認網路連線後再試一次。'); renderTab(); return; }
+    if (!alive()) return;
+    /* F54C-01：等待期間狀態可能改變 (本機審查決定、題庫、語音) → 以目前狀態重新計算範圍與可用題數再組卷 */
+    if (exact) p = preview(c, plan.typeContext);
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
     perfMark('v6k-quiz-loaded');
     const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, preferQuestion: plan.preferQuestion, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });
     perfMark('v6k-quiz-built');
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
-    if (discard) { await qstore.clearDraft(); draft = null; }
+    /* ---- 開始邊界 (從這裡到 begin 沒有 await) ---- */
+    if (exact) { const bad = exactProblem(c, p, ordered, exact, plan.typeContext, built.questions); if (bad) { renderTab(); exactStop(plan, bad); return; } }
+    const gate = draftGate(seen, qstore.peekDraft(), { elsewhere: d => qstore.ownedElsewhere(d) });
+    if (!gate.ok) { renderTab(); draftStop(gate.reason); return; }
     // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
     const want = Math.min(p.n, built.target || p.n);
     if (built.questions.length < want) toast(`本次實際出 ${fmtNum(built.questions.length)} 題：為避免同一字義或相同例句在同一次測驗重複出現，可用題目比預估的 ${fmtNum(want)} 題少。`, { duration: 6500 });
     begin(built.questions, c, { seed, label: plan.label || scopeLabel(c) });
   }
+  /* 新草稿取代草稿槽：revision 高於舊草稿 (重新整理時 loadDraft 取 revision 較高者，舊草稿不會復活)，並立即寫入 IndexedDB */
   function begin(questions, c, { seed, label, retakeOf }) {
     const timing = { kind: c.timing, perSec: c.perSec, wholeSec: c.wholeMin * 60 };
-    draft = newDraft({ questions, config: c, style: c.style, timing, label, generator: GENERATOR_VERSION, seed, retakeOf });
+    const old = slotDraft();
+    const d = newDraft({ questions, config: c, style: c.style, timing, label, generator: GENERATOR_VERSION, seed, retakeOf });
+    d.rev = nextRevBase(old, draft);
+    draft = d;
     runDraft(draft);
+    qstore.flushDraft();
   }
   /* G0-R06：繼續未完成的測驗前，以最新題庫索引檢查；未作答且已停止使用的題目移除、不計分，並說明原因
      5.1b：無法取得檢查結果 (離線且沒有題庫索引、讀取失敗) 時不靜默繼續：有未作答的 Derived 題目就請學生選擇
@@ -676,6 +722,7 @@ export function createQuizView(root) {
   /* 本次計算的輸入 (預覽與重驗共用)：先載入本次題型在範圍級別的題庫 (失敗交給策略判定 types-not-loaded／離線缺檔，不跳過題型) */
   async function smartInputs(s, asOf) {
     const [S54, E] = await Promise.all([import('../quiz/strategy54.js'), import('../analytics/engine.js')]);
+    engine54 = E;
     const onlySenseIds = s.entry === 'weakness' ? weaknessPlan(null).senseOrder : null;
     const only = onlySenseIds ? new Set(onlySenseIds) : null;
     /* 範圍與 preview() 相同 (scopeSenses＋scopeCtx)，只計算一次 (R-1：不重複計算個人範圍)；
@@ -708,36 +755,61 @@ export function createQuizView(root) {
     smart.r = r; smart.phase = 'preview';
     renderSmart();
   }
+  /* Final Hardening (F54C-03)：開始前最後邊界的環境／資料摘要 (語音、離線、題型政策、題庫索引、教師題庫、本機審查決定、資料事件) */
+  function envStamp() {
+    const ix = bank.indexInfo() || {};
+    const rv = Object.values(qstore.getReviews() || {});
+    return stamp([speechOK, typeof navigator !== 'undefined' && navigator.onLine === false, bank.typePolicy(), ix.generator || null, ix.lexiconSha256 || null,
+      (qstore.getBanks() || []).map(b => [b.bankId, b.updatedAt || 0]), rv.length, rv.reduce((m, r) => Math.max(m, (r && r.reviewedAt) || 0), 0), dataRev]);
+  }
+  /* 即時重驗結果是否仍代表「現在」：重算期間學習紀錄版本、環境／資料、日期都沒有改變 */
+  function liveStale(live, asOf, env0) {
+    const v = live && live.inputs ? live.inputs.stateVersion : undefined;
+    if (!engine54 || typeof v !== 'number' || engine54.getVersion() !== v) return 'version';
+    if (envStamp() !== env0) return 'env';
+    if (!sameDay(asOf, Date.now())) return 'day';
+    return null;
+  }
+  /* 預覽失效 (權杖不同、重算期間狀態改變)：連續 MAX_CHANGES 次就停止；否則以目前狀態重新預覽，請學生再確認 (不自動開始) */
+  async function smartChanged(s, gen, r, asOf) {
+    s.changes++;
+    if (s.changes >= MAX_CHANGES) { s.phase = 'stopped'; renderSmart(); return; }
+    s.asOf = asOf; s.changed = true;
+    if (r) { s.r = r; s.phase = 'preview'; renderSmart(); return; }
+    s.phase = 'loading'; renderSmart();
+    let r2;
+    try { r2 = await computeSmart(await smartInputs(s, s.asOf)); }
+    catch (e) { console.error('[quiz] smart refresh', e); r2 = { kind: 'error' }; }
+    if (destroyed || gen !== smartGen || smart !== s) return;
+    s.r = r2; s.phase = 'preview';
+    renderSmart();
+  }
   async function smartConfirm() {
     const s = smart;
     if (!s || s.phase !== 'preview' || !canStart(s.r, { acceptShort: true })) return;     // 短卷按鈕本身就是「接受並開始 K 題」
     const gen = s.gen;
-    let discard = null;
-    if (draft) {
+    const alive = () => !destroyed && gen === smartGen && smart === s;
+    /* F54C-02：學生同意放棄的是對話框當下那一份；不先清除，開始邊界再核對 */
+    const shown = slotDraft();
+    const seen = draftConsent(shown);
+    if (shown) {
       const v = await modal(DISCARD_DRAFT);
-      if (v !== 'ok' || destroyed || gen !== smartGen) return;
-      discard = draft.attemptId;
+      if (v !== 'ok' || !alive()) return;
     }
     s.phase = 'confirming'; renderSmart();
     const now = Date.now();
     const asOf = sameDay(s.asOf, now) ? s.asOf : now;            // 跨日：舊預覽失效，以今天重新計算
+    const env0 = envStamp();
     let live;
     try { live = await computeSmart(await smartInputs(s, asOf)); }
     catch (e) { console.error('[quiz] smart live', e); live = { kind: 'error' }; }
-    if (destroyed || gen !== smartGen || smart !== s) return;
-    if (asOf !== s.asOf || !canStart(live, { acceptShort: true }) || live.token !== s.r.token) {
-      s.changes++;
-      if (s.changes >= MAX_CHANGES) { s.phase = 'stopped'; renderSmart(); return; }
-      s.asOf = asOf; s.r = live; s.phase = 'preview'; s.changed = true;
-      renderSmart();
-      return;
-    }
-    if (draft && draft.attemptId !== discard) {
-      const v = await modal(DISCARD_DRAFT);
-      if (v !== 'ok' || destroyed || gen !== smartGen) { if (!destroyed && gen === smartGen) { s.phase = 'preview'; renderSmart(); } return; }
-    }
-    if (draft) { await qstore.clearDraft(); draft = null; }
-    if (destroyed || gen !== smartGen) return;
+    if (!alive()) return;
+    if (asOf !== s.asOf || !canStart(live, { acceptShort: true }) || live.token !== s.r.token) { smartChanged(s, gen, live, asOf); return; }
+    /* ---- 開始邊界 (從這裡到 begin 沒有 await) ----
+       F54C-03：重算期間 (讀取學習證據之後、內容指紋等待等) 學習紀錄版本、環境／資料或日期改變 → 這份重算已不是「現在」，不開始 */
+    if (liveStale(live, asOf, env0)) { smartChanged(s, gen, null, asOf); return; }
+    const gate = draftGate(seen, qstore.peekDraft(), { elsewhere: d => qstore.ownedElsewhere(d) });
+    if (!gate.ok) { s.phase = 'preview'; renderSmart(); draftStop(gate.reason); return; }
     const memo = paperMemo(live, data);
     invalidateSmart();
     strategy = 'legacy';                                         // 開始新測驗後回到一般選題 (智慧選題不記住)
@@ -852,16 +924,19 @@ export function createQuizView(root) {
     </details>`;
   }
 
-  /* Phase 5.4C H-2：自選題型交接的確認無效 (未確認、重播、過期、重新整理、內容不同) → 不開始；學生可重新選擇並確認 */
-  async function h2Recover(h, ids, ty, size, why) {
+  /* Phase 5.4C H-2：自選題型交接的確認無效 (未確認、重播、過期、重新整理、內容不同；Final Hardening：來源不同、較早的確認、
+     離開後再交接、明確空題型或格式不正確、確認後題型失效) → 不開始，也不改走學習計畫或混合；學生可重新選擇並確認 (預設不勾選) */
+  const H2_REFUSED = '<p>尚未確認自選題型，沒有開始測驗。請重新選擇並確認。</p>';
+  async function h2Recover(h, ids, ty, size, why, { html = H2_REFUSED } = {}) {
     console.warn('[quiz] H-2 intent', why);
-    const v = await modal({ title: '沒有開始測驗', html: '<p>尚未確認自選題型，沒有開始測驗。請重新選擇並確認。</p>',
-      actions: [{ label: '取消', value: null }, { label: '重新選擇題型', kind: 'primary', value: 'again' }] });
+    const v = await modal({ title: '沒有開始測驗', html, actions: [{ label: '取消', value: null }, { label: '重新選擇題型', kind: 'primary', value: 'again' }] });
     if (v !== 'again' || destroyed) return;
-    const ok = await confirmCustom({ senseIds: ids, types: ty, checked: ty.length > 1 ? [] : null, size, scopeLabel: h.label || '', title: '指定題型練習' });
+    const ok = await confirmCustom({ senseIds: ids, types: ty, checked: ty.length > 1 ? [] : null, size, scopeLabel: h.label || '', title: '指定題型練習', source: 'quiz-recover' });
     if (!ok || destroyed) return;
-    queueQuiz({ mode: 'plan', senseIds: ids, size, label: h.label, types: ok.types, intent: ok.intent });
+    queueQuiz({ mode: 'plan', senseIds: ids, size, label: h.label, types: ok.types, intent: ok.intent, source: ok.source });
   }
+  /* F54C-05 (Howard 2026-12-17 決定 A)：自選題型交接開始的測驗一律標示「自選題型練習」(作答中、結果頁、測驗紀錄)，保留來源名稱 */
+  const customLabel = label => (label ? `自選題型練習 (${String(label).slice(0, 60)})` : '自選題型練習');
 
   /* ------------------------------ 弱點分析 ------------------------------ */
   function renderWeak() {
@@ -1025,10 +1100,10 @@ export function createQuizView(root) {
   /* C-03～C-05：不符合重測資格的新題型 → 學生主動選擇的指定題型練習 (範圍、題型、可用題數 → 確認 → 既有組題器) */
   async function typePractice(a, { types, senseIds }) {
     senseIds = senseIds.slice(0, 200);                    // 確認視窗與交接用同一組字義
-    const ok = await confirmCustom({ senseIds, types, size: Math.min(20, senseIds.length), title: '用指定題型練習同一題型', scopeLabel: `${fmtTime(a.submittedAt)} 測驗中不符合重測資格的錯題字義`,
+    const ok = await confirmCustom({ senseIds, types, size: Math.min(20, senseIds.length), title: '用指定題型練習同一題型', scopeLabel: `${fmtTime(a.submittedAt)} 測驗中不符合重測資格的錯題字義`, source: 'quiz-result',
       reason: '這些題型只在「指定題型練習」提供，不列入錯題重測。可以改用同一題型練習這些字義：' });
     if (!ok || destroyed) return;
-    queueQuiz({ mode: 'plan', senseIds, size: Math.min(20, senseIds.length), types: ok.types, intent: ok.intent, label: `指定題型練習：${fmtTime(a.submittedAt)} 的錯題字義` });
+    queueQuiz({ mode: 'plan', senseIds, size: Math.min(20, senseIds.length), types: ok.types, intent: ok.intent, source: ok.source, label: `${fmtTime(a.submittedAt)} 測驗的錯題字義` });
   }
 
   /* ------------------------------ 設定抽屜 ------------------------------ */
@@ -1238,6 +1313,9 @@ export function createQuizView(root) {
   cleanups.push(() => window.removeEventListener('online', onOnline));
   cleanups.push(onQz((k, cur) => { qz = cur; if (settingsDrawer && settingsDrawer.isOpen) renderSettingsDrawer(); }));
   cleanups.push(speech.onVoices(() => { if (settingsDrawer && settingsDrawer.isOpen) renderSettingsDrawer(); }));
+  /* Final Hardening (F54C-03)：資料事件計數 (開始前最後邊界比對；草稿與回報事件不算) */
+  cleanups.push(qstore.subscribe(evt => { if (!['draft', 'draft-external', 'reports'].includes(evt.type)) dataRev++; }));
+  cleanups.push(mine.subscribe(() => { dataRev++; }));
   cleanups.push(qstore.subscribe(evt => {
     if (destroyed || screen === 'run' || screen === 'result') return;
     if (['external', 'import', 'clear', 'lists', 'delete', 'draft-external'].includes(evt.type)) {
@@ -1275,32 +1353,46 @@ export function createQuizView(root) {
     if (q.start === 'queued') {
       setHash('#/quiz');
       const h = takeHandoff();
+      if (!(h && h.mode === 'plan')) clearIntents();          // 不是指定題型交接：未使用的確認一律作廢 (F54C-04)
       /* Phase 6：學習計畫的「自我測驗」任務與弱點推薦：依計畫指定的字義與題數出題(混合題型) */
       if (h && h.mode === 'plan' && Array.isArray(h.senseIds) && h.senseIds.length) {
         const ids = h.senseIds.filter(sid => data.senseById.has(sid));
         const size = Math.max(1, Math.min(CUSTOM_SIZE_MAX, Number(h.size) || ids.length, ids.length));
-        /* Phase 7：學習分析的弱點測驗可指定題型(例如表現較弱的題型、多義字辨識)；未指定時維持混合題型 */
-        const asked = Array.isArray(h.types) ? h.types : [];
-        const ty = asked.filter(t => TYPE_BY_KEY[t] && !HANDOFF_UNSUPPORTED.includes(t));
+        /* Phase 7：學習分析的弱點測驗可指定題型(例如表現較弱的題型、多義字辨識)；未指定時維持混合題型
+           Final Hardening (F54C-04)：只有完全沒有 types 欄位 (也沒有確認編號) 才是自動學習計畫；明確空題型、null、非陣列、
+           只有確認編號都是無效的指定題型交接 → 不開始，也不改走學習計畫或混合 (請學生重新選擇並確認) */
+        const hk = handoffKind(h, t => !!TYPE_BY_KEY[t], HANDOFF_UNSUPPORTED);
         /* Phase 5.3 FINAL (F-AUD-03)：明確指定的題型有任何一種不能用這個方式出題 (學測模擬題、未知題型) 就不開始，
            不靜默拿掉題型，也不改走學習計畫或混合測驗 (指定題型都失效時以前會變成 plan 情境) */
-        if (asked.length && ty.length !== asked.length) {
+        if (hk.kind === 'unsupported') {
+          clearIntents();
           renderTab();
-          const bad = asked.filter(t => !ty.includes(t)).map(t => (TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].label : String(t)));
+          const bad = hk.bad.map(t => (TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].label : String(t)));
           modal({ title: '沒有開始測驗', html: `<p>指定的題型 (${esc(bad.join('、'))}) 不能用指定字義的方式出題，所以沒有開始測驗，也不會改用其他題型或學習計畫、混合測驗。</p>`, actions: [{ label: '知道了', kind: 'primary', value: true }] });
+          return;
+        }
+        if (hk.kind === 'invalid') {
+          clearIntents();
+          renderTab();
+          h2Recover(h, ids, QUIZ_TYPES.map(t => t.key).filter(t => !HANDOFF_UNSUPPORTED.includes(t)), size, hk.reason);
           return;
         }
         /* Phase 5.4C H-2 (D54-8，H2-N6／N11)：帶題型的交接只有在學生於本分頁按下題型確認、且確認內容 (範圍、題型、題數、題型政策)
            完全相同、60 秒內、尚未使用時，才以自選題型 (custom) 規則開始；payload 的 types 本身不是同意證明。
-           確認無效時不開始，也不改用學習計畫、混合或其他題型；由學生重新選擇並確認 (預設不勾選) */
-        if (ty.length) {
+           確認無效時不開始，也不改用學習計畫、混合或其他題型；由學生重新選擇並確認 (預設不勾選)
+           Final Hardening：另核對來源、交接目標、generation 與資料狀態；不論結果，其他未使用的確認全部作廢 (F54C-04)；
+           開始時在已確認字義範圍重新核對每個確認的題型 (exactTypes，F54C-01)；標示「自選題型練習」(F54C-05) */
+        if (hk.kind === 'typed') {
+          const ty = hk.types;
           const chk = consumeCustomIntent(h, ty);
+          clearIntents();
           if (!chk.ok) { renderTab(); h2Recover(h, ids, ty, size, chk.reason); return; }
           const c = sanitizeConfig({ ...defaultConfig(), mode: 'custom', types: ty, size: 'custom', customSize: size, style: 'practice' });
-          startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: 'custom', exactTypes: ty.length > 0 });
+          startFrom(c, { senseOrder: ids, onlyOrdered: true, label: customLabel(h.label), typeContext: 'custom', exactTypes: true, recover: { h, ids, ty, size } });
           return;
         }
         /* Phase 5.1a (H-2)：未指定題型時依「學習計畫」題型策略組題 (新題型不自動納入) */
+        clearIntents();
         const c = sanitizeConfig({ ...defaultConfig(), mode: 'mixed', size: 'custom', customSize: size, style: 'practice' });
         startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: 'plan' });
         return;

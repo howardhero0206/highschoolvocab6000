@@ -16,6 +16,7 @@
 import { buildQuiz, sizeOf } from './builder.js';
 import * as bank from './bank.js';
 import { dayIndex } from '../srs/time.js';
+import { isAnswered } from './scoring.js';
 
 export const SMART_VERSION = '5.4C-1';
 export const MAX_CHANGES = 3;                 // UI54-05：預覽連續失效 3 次就停止
@@ -159,11 +160,17 @@ function tally(memo, sids) {
   }
   return { senses: [...sids].filter(s => memo.bySense.has(s)).length, groups, levels: [...lv.entries()].sort((a, b) => a[0] - b[0]).map(([level, n]) => ({ level, n })) };
 }
-const answered = a => a && a.value !== null && a.value !== undefined && a.value !== '';
+/* Final Hardening (F54C-06)：實際有效作答＝正式計分的逐題／逐 pair 有效作答 (scoring.isAnswered；配對題只計有選擇的 pair，
+   全 null／空陣列為 0；拼寫只有空白不算)；只影響這份摘要的字義數，成績計算不變 */
+function answeredSenses(q, a) {
+  if (!q || !isAnswered(q, a)) return [];
+  if (q.type === 'matching' && Array.isArray(q.pairs)) return q.pairs.filter((p, k) => a.value[k] !== null && a.value[k] !== undefined).map(p => p.senseId);
+  return [q.senseId];
+}
 export function resultSummary(memo, attempt, data) {
   void data;
   const all = new Set(memo.bySense.keys());
   const done = new Set();
-  (attempt.questions || []).forEach((q, i) => { if (answered((attempt.answers || [])[i])) paperSenses(q).forEach(s => done.add(s)); });
+  (attempt.questions || []).forEach((q, i) => answeredSenses(q, (attempt.answers || [])[i]).forEach(s => done.add(s)));
   return { covered: tally(memo, all), answered: tally(memo, done), questions: memo.questions, kept: (attempt.questions || []).length };
 }

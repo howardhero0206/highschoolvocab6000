@@ -101,7 +101,8 @@ test('F-AUD-03 離線且部分題型未下載：startable 只含已下載題型�
 test('F-AUD-03 指定題型確認：只算可開始題型、停用不能開始的勾選；確認時所選題型有任何一種不能開始就停止並重新確認', () => {
   const cc = PE_SRC.slice(PE_SRC.indexOf('export async function confirmCustom'), PE_SRC.indexOf('/* ------------------------------ 自動弱點測驗'));
   assert.ok(/const can = new Set\(p\.startable \|\| \[\]\)/.test(cc), '可選題型與題數以 startable 計算');
-  assert.ok(/const lost = v\.filter\(t => !now\.has\(t\)\)/.test(cc) && /!lost\.length\) return \{ types: v\.slice\(\)/.test(cc), '交給組題器的題型＝學生確認的題型 (不自動拿掉)');
+  /* Phase 5.4C Final Hardening：成功時改為同時發出一次性確認 (intent)，回傳的題型仍是學生確認的題型 */
+  assert.ok(/const lost = v\.filter\(t => !now\.has\(t\)\)/.test(cc) && /!lost\.length\) \{[\s\S]*?return intent \? \{ types: v\.slice\(\)/.test(cc), '交給組題器的題型＝學生確認的題型 (不自動拿掉)');
   assert.ok(/可用題型已改變/.test(cc) && /重新確認/.test(cc) && /不會改用其他題型或入口/.test(cc), '改變時停止並請學生重新確認');
   assert.ok(/HANDOFF_UNSUPPORTED\.includes\(t\)/.test(cc), '交接不支援的題型 (學測模擬題) 不列入可選題型');
   assert.ok(/\$\{why \? 'disabled' : ''\}/.test(PE_SRC), '不能開始的題型停用勾選並顯示原因');
@@ -111,11 +112,16 @@ test('F-AUD-03 指定題型確認：只算可開始題型、停用不能開始�
 test('F-AUD-03 交接 (queued handoff)：明確指定的題型有任何一種不能出題就拒絕，不靜默改走 plan／mixed；開始時題型不齊也停止', () => {
   const h = QUIZ_SRC.slice(QUIZ_SRC.indexOf("if (h && h.mode === 'plan'"), QUIZ_SRC.indexOf("/* Phase 5.3C (D-4)"));
   assert.ok(/!HANDOFF_UNSUPPORTED\.includes\(t\)/.test(h), '排除規則與確認視窗共用 HANDOFF_UNSUPPORTED');
-  assert.ok(/if \(asked\.length && ty\.length !== asked\.length\) \{[\s\S]*?return;\s*\}/.test(h), '指定題型被排除時不開始');
-  assert.ok(/exactTypes: ty\.length > 0/.test(h), '指定題型交給 startFrom 時要求題型齊全');
+  /* Phase 5.4C Final Hardening (F54C-01／04)：分類改由 handoffKind (handoff-intent.js，以單元及 E2E 驗證行為)；
+     不支援／未知題型 → unsupported 不開始；空、null、非陣列 → invalid 不開始；精確題型改在載入前及組題後逐題型核對 */
+  assert.ok(/handoffKind\(h, t => !!TYPE_BY_KEY\[t\], HANDOFF_UNSUPPORTED\)/.test(h), '分類共用 HANDOFF_UNSUPPORTED');
+  assert.ok(/if \(hk\.kind === 'unsupported'\) \{[\s\S]*?return;\s*\}/.test(h), '指定題型被排除時不開始');
+  assert.ok(/if \(hk\.kind === 'invalid'\) \{[\s\S]*?return;\s*\}/.test(h), '無效的指定題型不開始');
+  assert.ok(/exactTypes: true/.test(h), '指定題型交給 startFrom 時要求題型齊全');
   assert.ok(!/t !== 'gsat-mock'\) : \[\];/.test(h), '舊的靜默排除已移除');
   const sf = QUIZ_SRC.slice(QUIZ_SRC.indexOf('async function startFrom'), QUIZ_SRC.indexOf('function begin('));
-  assert.ok(/if \(plan\.exactTypes && \(c\.types \|\| \[\]\)\.some\(t => !types\.includes\(t\)\)\) \{[\s\S]*?return;/.test(sf));
+  assert.ok(/if \(exact\) \{ const bad = exactProblem\(c, p, ordered, exact, plan\.typeContext\); if \(bad\) \{[\s\S]*?return; \} \}/.test(sf), '載入前核對');
+  assert.ok(/if \(exact\) \{ const bad = exactProblem\(c, p, ordered, exact, plan\.typeContext, built\.questions\); if \(bad\) \{[\s\S]*?return; \} \}/.test(sf), '組題後核對');
 });
 
 /* ------------------------------ F-AUD-01 ------------------------------ */

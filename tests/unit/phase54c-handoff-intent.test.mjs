@@ -14,7 +14,8 @@ import { ROOT } from './helpers/disk-fetch.mjs';
 const I = await import('../../js/quiz/handoff-intent.js');
 const src = rel => readFileSync(join(ROOT, rel), 'utf8');
 const T0 = Date.UTC(2026, 11, 17, 6, 30);
-const base = { senseIds: ['s1', 's2', 's3'], types: ['word-choice', 'spelling'], size: 3, policy: 'P1' };
+/* Final Hardening (F54C-04)：確認另綁定來源、交接目標與資料狀態 (細項見 phase54c-final-hardening.test.mjs) */
+const base = { senseIds: ['s1', 's2', 's3'], types: ['word-choice', 'spelling'], size: 3, policy: 'P1', source: 'analytics', target: 'quiz-custom', data: 'D1' };
 
 test('有效確認：同一內容、60 秒內 → 可消費一次', () => {
   I.clearIntents();
@@ -77,9 +78,9 @@ test('CUI-53：確認後題型、字義範圍、題數或題型政策改變 → 
 test('題型順序不同、字義重複不影響 (同一組確認)；確認內容凍結，呼叫端事後改陣列不影響', () => {
   I.clearIntents();
   const ids = ['s1', 's2', 's3'], types = ['word-choice', 'spelling'];
-  const id = I.issueIntent({ senseIds: ids, types, size: 3, policy: 'P1', now: T0 });
+  const id = I.issueIntent({ senseIds: ids, types, size: 3, policy: 'P1', source: 'analytics', target: 'quiz-custom', data: 'D1', now: T0 });
   ids.push('s9'); types.push('cloze-choice');
-  const r = I.consumeIntent(id, { senseIds: ['s1', 's2', 's2', 's3'], types: ['spelling', 'word-choice'], size: 3, policy: 'P1', now: T0 + 1 });
+  const r = I.consumeIntent(id, { senseIds: ['s1', 's2', 's2', 's3'], types: ['spelling', 'word-choice'], size: 3, policy: 'P1', source: 'analytics', target: 'quiz-custom', data: 'D1', now: T0 + 1 });
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.ok(Object.isFrozen(r.intent) && Object.isFrozen(r.intent.types) && Object.isFrozen(r.intent.senseIds));
 });
@@ -92,7 +93,7 @@ test('沒有題型或沒有字義的確認不簽發 (空選、取消不產生確
   assert.equal(I.pendingCount(), 0);
 });
 
-test('過期確認會被清除 (記憶體不累積)；每次簽發的編號不同', () => {
+test('過期確認會被清除 (記憶體不累積；一次只有一份有效確認)；每次簽發的編號不同', () => {
   I.clearIntents();
   const seen = new Set();
   for (let i = 0; i < 20; i++) seen.add(I.issueIntent({ ...base, now: T0 }));
@@ -112,10 +113,11 @@ test('接線：confirmCustom 只在學生按下確認且重新核對通過後簽
   const ready = fn.indexOf("again.status === 'ready-for-existing-builder'");
   const issue = fn.indexOf('issueIntent(');
   assert.ok(ready > 0 && issue > ready, 'issueIntent 必須在確認後重新預覽通過之後');
-  assert.match(fn, /return \{ types: v\.slice\(\), count: again\.count, intent/);
+  assert.match(fn, /return intent \? \{ types: v\.slice\(\), count: again\.count, intent, source \} : null/);
   for (const [f, re] of [['js/views/analytics.js', /queueQuiz\(\{ mode: 'plan'[^\n]*types: ok\.types, intent: ok\.intent/],
     ['js/views/gsat.js', /queueQuiz\(\{ mode: 'plan'[^\n]*types: ok\.types, intent: ok\.intent/],
     ['js/views/quiz.js', /queueQuiz\(\{ mode: 'plan'[^\n]*types: ok\.types, intent: ok\.intent/]]) {
+    assert.match(src(f), /queueQuiz\(\{ mode: 'plan'[^\n]*intent: ok\.intent, source: ok\.source/, f + '：交接同時帶確認來源 (F54C-04)');
     assert.match(src(f), re, f);
   }
 });

@@ -1,8 +1,9 @@
 /* 單元測試 (原始碼檢查)：Phase 5.4C 學生端接線的結構性守門 (行為由 tests/e2e/phase5-4c.mjs 在真實瀏覽器驗收)
    - CUI-01／D54-1：一般選題不載入智慧選題模組 (strategy54／adapter54／adaptive54／live53 只在學生按「預覽智慧選題」後動態載入)
    - CUI-10／D54-4／D54-6：選題方式不寫入 lastConfig、不新增設定欄位
-   - CUI-51／設計 §8.1：開始測驗時，舊的未完成測驗在正式組卷成功後才清除 (取消、載入或組卷失敗都保留)
-   - C-3：智慧開始前以同一 seed 即時重算並比對完整權杖；不一致不開始；連續 3 次停止 (UI54-05)
+   - CUI-51／設計 §8.1／F54C-02：開始前不清除舊的未完成測驗；所有 await 之後以同步邊界核對草稿槽，通過才由新測驗取代
+   - C-3／F54C-03：智慧開始前以同一 seed 即時重算並比對完整權杖，再核對學習紀錄版本與環境；不一致不開始；連續 3 次停止 (UI54-05)
+   - F54C-01：指定題型在已確認字義範圍、所有 await 之後重新核對
    - UI54-03：結果頁摘要只用記憶體 (結果頁掛勾 extraHTML)，沒有新增儲存 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,24 +35,49 @@ test('CUI-07：切到考試模式或錯題重測會移除這次的智慧選擇 (
   assert.match(body, /strategy = 'legacy'/);
 });
 
-test('CUI-51：startFrom 在正式組卷成功後才清除舊的未完成測驗', () => {
+/* 開始邊界：最後一個 await 之後到 begin( 之間沒有 await (同一個同步區段) */
+const syncTail = (body, mark) => { const i = body.lastIndexOf(mark); const j = body.indexOf('begin(', i); return { i, j, seg: body.slice(i, j) }; };
+test('CUI-51／F54C-02：startFrom 不先清除舊的未完成測驗；同意的是對話框當下那一份，所有 await 之後以同步邊界核對草稿槽才開始', () => {
   const body = fnBody(quiz, 'async function startFrom(c, plan = {})');
-  const build = body.indexOf('buildQuiz(');
-  const clear = body.indexOf('qstore.clearDraft()');
-  assert.ok(build > 0 && clear > build, '清除草稿必須在組卷之後');
-  assert.ok(body.indexOf('modal(') < build, '仍先徵求學生同意放棄 (行為不變)');
+  assert.doesNotMatch(body, /clearDraft\(/, '開始前不清除舊草稿 (由新草稿依既有契約取代)');
+  const consent = body.indexOf('draftConsent(');
+  const ask = body.indexOf('await modal(DISCARD_DRAFT)');
+  assert.ok(consent > 0 && ask > consent, '同意對象在對話框顯示前記錄 (編號、revision、擁有分頁)');
+  assert.ok(ask < body.indexOf('buildQuiz('), '仍先徵求學生同意放棄 (行為不變)');
+  const t = syncTail(body, 'draftGate(');
+  assert.ok(t.i > body.lastIndexOf('await ') && t.j > t.i, '草稿槽核對在最後一個 await 之後、begin 之前');
+  assert.doesNotMatch(t.seg, /await /, '核對與 begin 之間沒有 await');
+  assert.match(body, /alive\(\)/, '離開頁面或新的開始請求 → 舊請求不開始');
 });
 
-test('C-3／UI54-05：智慧開始前以同一 seed 即時重算並比對權杖，最多連續 3 次變動', () => {
+test('F54C-01：指定題型在開始前及所有 await 之後，於已確認字義範圍重新核對 (不是整個設定範圍)；組卷後再核對試卷', () => {
+  const body = fnBody(quiz, 'async function startFrom(c, plan = {})');
+  const pre = body.indexOf('exactProblem(');
+  const load = body.indexOf('await bank.loadTypes(');
+  const post = body.indexOf('exactProblem(', body.indexOf('buildQuiz('));
+  assert.ok(pre > 0 && pre < load && post > load, '載入前、組卷後各核對一次');
+  assert.match(body, /if \(exact\) p = preview\(c, plan\.typeContext\)/, '等待後以目前狀態重新計算');
+  const fn = fnBody(quiz, 'function exactProblem(');
+  assert.match(fn, /ordered \? p\.scope\.filter\(x => ordered\.has\(x\.s\.senseId\)\)/, '限定在已確認字義範圍');
+  assert.match(fn, /typesFor\(c, av, typeContext\)/, '正式題型閘門');
+});
+
+test('C-3／UI54-05／F54C-03：智慧開始前以同一 seed 即時重算並比對權杖；重算後再核對學習紀錄版本與環境；最多連續 3 次變動', () => {
   const body = fnBody(quiz, 'async function smartConfirm()');
   const recompute = body.indexOf('computeSmart(');
   const compare = body.indexOf('.token !== ');
+  const stale = body.indexOf('liveStale(');
+  const gate = body.indexOf('draftGate(');
   const begin = body.indexOf('begin(');
-  assert.ok(recompute > 0 && compare > recompute && begin > compare, '重算 → 比對 → 開始');
-  assert.match(body, /MAX_CHANGES/);
+  assert.ok(recompute > 0 && compare > recompute && stale > compare && gate > stale && begin > gate, '重算 → 比對 → 版本／環境 → 草稿槽 → 開始');
+  assert.doesNotMatch(body.slice(stale, begin), /await /, '最後核對與 begin 之間沒有 await');
+  assert.doesNotMatch(body, /clearDraft\(/, '不先清除舊草稿');
+  assert.match(fnBody(quiz, 'async function smartChanged('), /MAX_CHANGES/);
   assert.match(body, /live\.built\.questions/, '用即時重驗的快照開始 (不用預覽快照)');
-  const clear = body.indexOf('qstore.clearDraft()');
-  assert.ok(clear > compare, '舊草稿在重驗通過後才清除');
+  const ls = fnBody(quiz, 'function liveStale(');
+  assert.match(ls, /getVersion\(\) !== v/, '學習紀錄版本');
+  assert.match(ls, /envStamp\(\) !== env0/, '環境／資料');
+  assert.match(ls, /sameDay\(asOf, Date\.now\(\)\)/, '跨日');
 });
 
 test('UI54-03：結果頁摘要以 extraHTML 掛勾插入，資料只在記憶體 (模組層 Map，上限)', () => {

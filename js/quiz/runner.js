@@ -38,7 +38,7 @@ export function createRunner(root, draft, hooks) {
   const data = hooks.data;
   const speechOK = speech.supported();
   let qz = getQz();
-  let destroyed = false, submitting = false, submitted = false, lockedByOther = false;
+  let destroyed = false, submitting = false, submitted = false, lockedByOther = false, replaced = false;
   let paused = !!draft.paused;
   let matchSel = null;
   let lastTick = Date.now(), lastSave = 0;
@@ -338,6 +338,10 @@ export function createRunner(root, draft, hooks) {
     <p class="qz-nav-legend"><span class="lg done"></span>已作答<span class="lg"></span>未作答${exam ? '<span class="lg flag"></span>標記待檢查' : '<span class="lg ok"></span>答對<span class="lg bad"></span>答錯'}</p></nav>`;
   }
   function bodyHTML() {
+    if (lockedByOther && replaced) {
+      return `<div class="card qz-locked">${icon('info')}<div><h2>其他分頁已開始新的測驗</h2><p>這份未完成的測驗已在其他分頁放棄 (不會留下成績)，這個分頁已停止作答。重新整理這一頁可以看到目前的測驗。</p>
+        <button type="button" class="btn" data-qz="reload">${icon('refresh')}重新整理</button></div></div>`;
+    }
     if (lockedByOther) {
       return `<div class="card qz-locked">${icon('info')}<div><h2>這份測驗已在其他分頁繼續作答</h2><p>為了避免重複計分，這個分頁已停止作答。請回到另一個分頁繼續；如果那個分頁已經關閉，可以重新整理這一頁後接手。</p>
         <button type="button" class="btn" data-qz="reload">${icon('refresh')}重新整理</button></div></div>`;
@@ -502,9 +506,10 @@ export function createRunner(root, draft, hooks) {
     if (evt.type === 'draft-external' && !submitted) {
       const d = qstore.peekDraft();
       if (!d || d.attemptId !== draft.attemptId) {
-        // 草稿被其他分頁交卷或放棄
+        // 草稿被其他分頁交卷或放棄；Phase 5.4C Final Hardening (F54C-02)：或其他分頁經學生同意放棄這一份後開始了新的測驗
+        // (槽內已是另一份) → 這個分頁也停止作答，不再把舊測驗寫回而覆蓋新的測驗
         const at = qstore.getAttempt(draft.attemptId);
-        if (!d && !lockedByOther) { lockedByOther = true; stopTimer(); render(); if (at) hooks.onSubmitted(draft.attemptId); }
+        if (!lockedByOther) { lockedByOther = true; replaced = !!d; stopTimer(); speech.stop(); render(); if (at) hooks.onSubmitted(draft.attemptId); }
       } else if (d.owner && d.owner !== qstore.TAB_ID && (d.rev || 0) > (draft.rev || 0)) takeoverDetected();
     }
     if (evt.type === 'external' && evt.reason === 'submit' && qstore.getAttempt(draft.attemptId) && !submitted) {
