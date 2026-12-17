@@ -847,7 +847,7 @@ export function createQuizView(root) {
       <p>這次以智慧選題組成 ${fmtNum(s.questions)} 題，涵蓋 ${fmtNum(s.covered.senses)} 個字義 (配對題以 4 個字義計，同一字義只算一次)。</p>
       <dl class="qz-sm-metrics">${grp(s.covered)}</dl>
       <p>實際有效作答 ${fmtNum(s.answered.senses)} 個字義${s.kept !== s.questions ? ` (作答期間有題目停止使用，已移除的題目不列入)` : ''}。</p>
-      ${s.covered.levels.length ? `<p class="fc-hint">涵蓋級別：${s.covered.levels.map(x => `Level ${x.level} ${fmtNum(x.n)} 個`).join('、')}</p>` : ''}
+      ${s.covered.levels.length ? `<p class="fc-hint">涵蓋級別：${s.covered.levels.map(x => `Level ${x.level}：${fmtNum(x.n)} 個`).join('、')}</p>` : ''}
       <p class="fc-hint">只在這次瀏覽期間顯示；重新整理或查看舊測驗不會顯示。選題方式不影響成績計算。</p>
     </details>`;
   }

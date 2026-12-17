@@ -353,6 +353,7 @@ try {
     await p.click('[data-sm-result] summary'); await settle(p, 200);
     const rs2 = await ev(p, () => document.querySelector('[data-sm-result]').innerText);
     ok('[UI54-03／CUI-38] 摘要內容：組卷涵蓋字義、實際有效作答 3 個字義、只在本次瀏覽期間顯示', new RegExp(`涵蓋 ${sh.k} 個字義`).test(rs2) && /實際有效作答 3 個字義/.test(rs2) && /重新整理或查看舊測驗不會顯示/.test(rs2), rs2.replace(/\s+/g, ' ').slice(0, 200));
+    ok('[UI54-03] 涵蓋級別以「Level N：M 個」列出 (級別與字義數分開，不黏在一起)', /涵蓋級別：Level \d：\d+ 個/.test(rs2) && !/Level \d \d+ 個/.test(rs2), (rs2.match(/涵蓋級別[^\n]*/) || [''])[0]);
     await shot(p, 'result-smart-summary-desktop.png');
     await p.reload(); await p.waitForSelector('.qz-result', { timeout: 20000 }); await settle(p);
     ok('[UI54-03／CUI-39] 重新整理後不顯示 (不推測、不持久化)', !(await ev(p, () => !!document.querySelector('[data-sm-result]'))), '');
@@ -494,6 +495,8 @@ try {
     await p.waitForSelector('.modal [data-pe]', { timeout: 20000 });
     const rv = await ev(p, () => ({ boxes: [...document.querySelectorAll('.modal [data-pe-type]')].map(x => [x.dataset.peType, x.checked]), dis: document.querySelector('.modal-actions .btn.primary').disabled, rule: !!document.querySelector('.modal [data-pe-rule]'), text: document.querySelector('.modal').innerText }));
     ok('[H2-N6 復原／CUI-49] 重新選擇：確認視窗預設不勾選 (預填不是同意)、確認鍵停用；說明自選題型規則', rv.boxes.length >= 1 && rv.boxes.every(b => !b[1]) && rv.dis && rv.rule && /這次將使用自選題型規則練習。妳可以自行選擇中翻英或英文拼字。/.test(rv.text), JSON.stringify(rv.boxes));
+    const rvTotal = await ev(p, () => (document.querySelector('.modal [data-pe-total]') || {}).textContent || '');
+    ok('[H2-N6 復原／CUI-49] 尚未勾選時說明「請至少選擇一個題型」，不誤稱範圍沒有題目', /請至少選擇一個題型/.test(rvTotal) && !/沒有可出的題目/.test(rvTotal), rvTotal);
     await shot(p, 'h2-reconfirm-modal-desktop.png');
     await p.click('.modal [data-pe-type="spelling"]');
     await p.click('.modal-actions .btn.primary');

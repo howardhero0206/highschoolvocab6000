@@ -126,7 +126,9 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
     const editable = all.length > 1;
     let chosen = want.filter(t => can.has(t));
     const sumOf = list => p.types.filter(x => list.includes(x.type) && can.has(x.type)).reduce((n, x) => n + (x.questions || 0), 0);
-    const totalText = n => (n ? `可用 ${fmtNum(n)} 題；這次最多出 ${fmtNum(Math.min(size, n))} 題 (每個字義最多 1 題)。` : (STATUS_TEXT[p.status === 'offline-not-downloaded' ? p.status : 'no-eligible-questions']));
+    /* 尚未勾選任何題型 (預設不勾選時) → 請學生選擇，不誤稱範圍沒有題目 */
+    const totalText = (n, list) => (n ? `可用 ${fmtNum(n)} 題；這次最多出 ${fmtNum(Math.min(size, n))} 題 (每個字義最多 1 題)。`
+      : (!list.length && can.size ? '請至少選擇一個題型，才能按「確認並開始」。' : STATUS_TEXT[p.status === 'offline-not-downloaded' ? p.status : 'no-eligible-questions']));
     const html = `<div class="pe-box" data-pe>
         ${changedNote ? `<p class="notice pe-changed" role="alert" data-pe-changed>${icon('info', 'icon-sm')}<span>${esc(changedNote)}</span></p>` : ''}
         ${reason ? `<p>${reason}</p>` : ''}
@@ -134,7 +136,7 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
           <div><dt>情境</dt><dd>指定題型練習 (由妳選擇題型)</dd></div></dl>
         ${offered.some(customOnly) ? `<p class="pe-rule" data-pe-rule>這次將使用自選題型規則練習。妳可以自行選擇中翻英或英文拼字。</p>` : ''}
         <fieldset class="pe-field"><legend>題型與可用題數</legend>${typeRows(p, chosen, editable)}</fieldset>
-        <p class="pe-total" aria-live="polite" data-pe-total>${esc(totalText(sumOf(chosen)))}</p>
+        <p class="pe-total" aria-live="polite" data-pe-total>${esc(totalText(sumOf(chosen), chosen))}</p>
         <p class="notice pe-note">${icon('info', 'icon-sm')}<span>指定題型練習是依目前題庫重新出題、練習同一題型，不一定會出現原本的題目。按下「確認並開始」後會再次確認題目仍開放；作答紀錄、成績與解析都會照常保留。</span></p>
       </div>`;
     const v = await modal({
@@ -146,7 +148,7 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
           if (editable) chosen = [...w.querySelectorAll('[data-pe-type]:checked')].map(x => x.dataset.peType);
           const n = sumOf(chosen);
           btn.disabled = !n;
-          const el = w.querySelector('[data-pe-total]'); if (el) el.textContent = totalText(n);
+          const el = w.querySelector('[data-pe-total]'); if (el) el.textContent = totalText(n, chosen);
         };
         w.addEventListener('change', e => { if (e.target.matches('[data-pe-type]')) sync(); });
         sync();
