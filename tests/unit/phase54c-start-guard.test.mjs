@@ -56,9 +56,11 @@ test('F54C-01：字義範圍縮小、試卷有範圍外字義或非確認題型 
   const q = (type, senseId) => ({ type, senseId });
   assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('word-choice', 's1'), q('spelling', 's9')] }).outside, 1);
   assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('cloze-choice', 's1')] }).wrongType, 1);
-  const m = { type: 'matching', pairs: [{ senseId: 's1' }, { senseId: 's2' }, { senseId: 's3' }, { senseId: 's4' }] };
+  const m = { type: 'matching', senseId: 's1', pairs: [{ senseId: 's1' }, { senseId: 's2' }, { senseId: 's3' }, { senseId: 's4' }] };
   assert.equal(G.exactCheck({ ...base, types: ['matching'], okTypes: ['matching'], scopeIds: ['s1', 's2', 's3'], questions: [m] }).outside, 1, '配對題逐 pair');
   assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('word-choice', 's1')] }).ok, true, '短卷');
+  const m3 = { ...m, pairs: m.pairs.slice(0, 3) };
+  assert.equal(G.exactCheck({ ...base, types: ['matching'], okTypes: ['matching'], scopeIds: ['s1', 's2', 's3'], questions: [m3] }).ok, true, '配對題各 pair 都在確認範圍');
 });
 
 test('本模組只做比對：不使用儲存 API、不組卷、不改草稿', () => {

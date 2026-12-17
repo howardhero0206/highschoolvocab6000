@@ -594,8 +594,13 @@ export function createQuizView(root) {
     try { await bank.loadTypes(types, loadLv); }
     catch (e) { console.error(e); if (!alive()) return; toast('題庫載入失敗，請確認網路連線後再試一次。'); renderTab(); return; }
     if (!alive()) return;
-    /* F54C-01：等待期間狀態可能改變 (本機審查決定、題庫、語音) → 以目前狀態重新計算範圍與可用題數再組卷 */
-    if (exact) p = preview(c, plan.typeContext);
+    /* F54C-01：等待期間狀態可能改變 (本機審查決定、題庫、語音) → 以目前狀態重新計算範圍與可用題數，在已確認字義範圍再核對一次才組卷
+       (確認的題型全部失效、確認範圍變成 0 題時也說明是哪個題型，並請學生重新選擇) */
+    if (exact) {
+      p = preview(c, plan.typeContext);
+      const bad = exactProblem(c, p, ordered, exact, plan.typeContext);
+      if (bad) { renderTab(); exactStop(plan, bad); return; }
+    }
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
     perfMark('v6k-quiz-loaded');
     const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, preferQuestion: plan.preferQuestion, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });

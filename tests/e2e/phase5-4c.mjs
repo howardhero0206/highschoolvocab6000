@@ -696,7 +696,7 @@ try {
     await queue(pf, { ...baseF, types: c01b.res.types, intent: c01b.res.intent, source: c01b.res.source });
     const o01b = await outcome(pf);
     await closeModals(pf);
-    ok('[F54C-01／CUI-54] 只確認拼字、載入期間拼字全部被拒絕 (確認範圍 0 題) → 不開始、不改用其他題型', hit01b === 1 && c01b.res.types.join() === 'spelling' && !o01b.card && !o01b.slot.id, JSON.stringify({ hit01b, modal: o01b.modal.slice(0, 60), toast: o01b.toast.slice(0, 60) }));
+    ok('[F54C-01／CUI-54] 只確認拼字、載入期間拼字全部被拒絕 (確認範圍 0 題) → 不開始、不改用其他題型，說明拼字不能在確認範圍出題', hit01b === 1 && c01b.res.types.join() === 'spelling' && !o01b.card && !o01b.slot.id && /英文拼字 目前不能在妳確認的字義範圍出題/.test(o01b.modal), JSON.stringify({ hit01b, modal: o01b.modal.slice(0, 60), toast: o01b.toast.slice(0, 60) }));
     /* 已有未完成測驗：同意放棄後才發現題型失效 → 舊測驗逐位元保留 */
     await pf.reload(); await pf.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pf, 300);
     const A01 = await makeDraft(pf);

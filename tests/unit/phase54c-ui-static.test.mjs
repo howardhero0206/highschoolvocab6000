@@ -54,9 +54,10 @@ test('F54C-01：指定題型在開始前及所有 await 之後，於已確認字
   const body = fnBody(quiz, 'async function startFrom(c, plan = {})');
   const pre = body.indexOf('exactProblem(');
   const load = body.indexOf('await bank.loadTypes(');
+  const mid = body.indexOf('exactProblem(', load);
   const post = body.indexOf('exactProblem(', body.indexOf('buildQuiz('));
-  assert.ok(pre > 0 && pre < load && post > load, '載入前、組卷後各核對一次');
-  assert.match(body, /if \(exact\) p = preview\(c, plan\.typeContext\)/, '等待後以目前狀態重新計算');
+  assert.ok(pre > 0 && pre < load && mid > load && mid < body.indexOf('buildQuiz(') && post > body.indexOf('buildQuiz('), '載入前、載入後 (組卷前)、組卷後各核對一次');
+  assert.match(body, /if \(exact\) \{\s*p = preview\(c, plan\.typeContext\);\s*const bad = exactProblem\(c, p, ordered, exact, plan\.typeContext\);\s*if \(bad\) \{ renderTab\(\); exactStop\(plan, bad\); return; \}/, '等待後以目前狀態重新計算並核對');
   const fn = fnBody(quiz, 'function exactProblem(');
   assert.match(fn, /ordered \? p\.scope\.filter\(x => ordered\.has\(x\.s\.senseId\)\)/, '限定在已確認字義範圍');
   assert.match(fn, /typesFor\(c, av, typeContext\)/, '正式題型閘門');
