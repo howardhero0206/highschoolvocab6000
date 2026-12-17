@@ -65,4 +65,7 @@ test('不新增策略持久化：智慧流程與 H-2 模組不使用儲存 API�
   for (const f of ['js/quiz/smart54.js', 'js/quiz/handoff-intent.js']) assert.doesNotMatch(src(f), /localStorage|sessionStorage|indexedDB|caches\.|setQz/, f);
   const keys = [...quiz.matchAll(/LS_PREFIX \+ '([^']+)'/g)].map(m => m[1]);
   assert.deepEqual(keys, ['quiz.handoff.v1']);
+  /* 測驗頁的瀏覽器儲存呼叫與 3130f0e 相同：只有既有交接 (寫入一次、讀取後刪除)；沒有 localStorage／IndexedDB／Cache 直接呼叫 */
+  assert.deepEqual([...quiz.matchAll(/(sessionStorage|localStorage|indexedDB|caches)\.([A-Za-z]+)\(([^)]*)\)/g)].map(m => `${m[1]}.${m[2]}(${m[3].split(',')[0]})`),
+    ['sessionStorage.setItem(HANDOFF_KEY)', 'sessionStorage.getItem(HANDOFF_KEY)', 'sessionStorage.removeItem(HANDOFF_KEY)']);
 });

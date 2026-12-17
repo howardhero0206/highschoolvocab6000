@@ -169,7 +169,7 @@ const seedRecords = (p, doSeed = true) => ev(p, async ({ M, doSeed }) => {
     const qs = B.buildQuiz({ data: D, cfg, scope: weak, avail: B.availability(weak, { speech: true }), seed: 'e2e-p54c-' + t }).questions;
     made.push(await window.__p54submit(qs, now - (3 - i) * DAY, 'w'));
   }
-  return { made: made.map(m => m.ok), weak: weak.map(x => x.s.senseId), results: Q.counts().results };
+  return { made: made.map(m => m.ok), ids: made.map(m => m.id), weak: weak.map(x => x.s.senseId), results: Q.counts().results };
 }, { M, doSeed });
 
 /* H-2：學生在確認視窗按下確認 (正式 confirmCustom，未 await 的 Promise 放在 window)，取得 { types, count, intent } */
@@ -227,6 +227,34 @@ try {
     await p.reload(); await p.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(p);
     const s4 = await setupState(p);
     ok('[CUI-07／D54-6] 重新整理後回到一般選題', s4.radios[0][1] === true && !s4.smartBtn, JSON.stringify(s4.radios));
+    /* CUI-09：錯題重測不提供智慧選題 (沿用原流程) */
+    await openSetup(p, { mode: 'retest', types: [], years: [1], size: 20 });
+    const s4r = await setupState(p);
+    ok('[CUI-09] 錯題重測：不提供智慧選題 (只顯示「此模式沿用原本的選題方式」)', !s4r.radios.length && s4r.na && !s4r.smartBtn, JSON.stringify(s4r));
+    /* CUI-06：沒有弱點字義 (新使用者) → 智慧弱點測驗不能預覽或開始 */
+    await openSetup(p, { mode: 'weakness', types: [], years: [], size: 10 });
+    await chooseSmart(p);
+    const s4w = await setupState(p);
+    let w0 = null;
+    if (!s4w.disabled) { await p.click('[data-qa="start"]'); await p.waitForFunction(() => { const s = document.querySelector('.qz-smart'); return s && s.dataset.smPhase !== 'loading'; }, null, { timeout: 30000 }).catch(() => {}); w0 = await smartState(p); }
+    ok('[CUI-06] 沒有弱點字義：智慧弱點測驗不能開始 (開始鍵停用，或顯示「目前沒有符合這次弱點測驗範圍的題目。」)，不改找全庫、沒有建立測驗', (s4w.disabled || (w0 && w0.kind === 'no-weakness-scope' && /目前沒有符合這次弱點測驗範圍的題目。/.test(w0.text) && !w0.confirm)) && !(await peekDraft(p)), JSON.stringify({ disabled: s4w.disabled, kind: w0 && w0.kind }));
+    await openSetup(p, SIZE20);
+    /* CUI-41：鍵盤 (方向鍵切換選題方式；焦點保留) */
+    await p.focus('input[data-strategy][value="legacy"]');
+    await p.keyboard.press('ArrowDown'); await settle(p, 300);
+    const kb = await ev(p, () => ({ checked: (document.querySelector('input[data-strategy]:checked') || {}).value, focus: document.activeElement && document.activeElement.value, start: document.querySelector('[data-qa="start"]').innerText.trim() }));
+    ok('[CUI-41] 鍵盤：方向鍵切換到智慧選題，焦點留在選項上，開始鍵改為「預覽智慧選題」', kb.checked === 'adaptive' && kb.focus === 'adaptive' && /預覽智慧選題/.test(kb.start), JSON.stringify(kb));
+    await p.keyboard.press('ArrowUp'); await settle(p, 300);
+    /* CUI-40：觸控目標 44px */
+    const tgt = await ev(p, () => [...document.querySelectorAll('.qz-strat')].map(x => Math.round(x.getBoundingClientRect().height)));
+    ok('[CUI-40] 選題方式選項觸控高度 ≥ 44px', tgt.length === 2 && tgt.every(h => h >= 44), JSON.stringify(tgt));
+    /* CUI-31：按預覽後立刻取消 → 舊請求稍後回來不會蓋掉設定頁、不建立測驗 */
+    await chooseSmart(p);
+    await p.click('[data-qa="start"]'); await p.waitForSelector('[data-sm="cancel"]');
+    await p.click('[data-sm="cancel"]');
+    await settle(p, 2500);
+    const ghost = await ev(p, () => ({ smart: !!document.querySelector('.qz-smart'), setup: !!document.querySelector('[data-qa="start"]') }));
+    ok('[CUI-31] 計算中取消：舊回應不會重新顯示預覽 (沒有幽靈開始)、沒有建立測驗', !ghost.smart && ghost.setup && !(await peekDraft(p)), JSON.stringify(ghost));
 
     /* ============ 2. 冷啟動預覽、取消 (CUI-11／14～16／22) ============ */
     await chooseSmart(p);
@@ -247,8 +275,12 @@ try {
 
     /* ============ 3. 確認開始；開始後回一般選題 (CUI-17／33) ============ */
     await previewSmart(p);
-    await confirmSmart(p);
+    const btnH = await ev(p, () => [...document.querySelectorAll('.qz-sm-actions .btn')].map(x => Math.round(x.getBoundingClientRect().height)));
+    ok('[CUI-40] 預覽按鈕觸控高度 ≥ 44px', btnH.length === 3 && btnH.every(h => h >= 44), JSON.stringify(btnH));
+    await p.dblclick('[data-sm="confirm"]');
+    await p.waitForSelector('.qz-card', { timeout: 60000 }); await settle(p, 300);
     const st1 = await peekDraft(p);
+    ok('[CUI-32] 連點「確認並開始」：只開始一份測驗、沒有頁面錯誤', st1 && !p.errs.length, p.errs.slice(0, 2).join(' | '));
     ok('[CUI-17／33] 確認並開始：以正式組卷建立 20 題測驗 (自選題型、練習模式)；測驗設定沒有策略欄位', st1 && st1.n === 20 && st1.mode === 'custom' && st1.types.join() === 'cloze-choice' && !st1.cfgKeys.some(k => /strateg|smart|adaptive/i.test(k)), JSON.stringify(st1 && { n: st1.n, types: st1.types, keys: st1.cfgKeys }));
     info.afterSmartStart = await ev(p, () => ({ hash: location.hash, card: !!document.querySelector('.qz-card'), modal: (document.querySelector('.modal') || {}).innerText || null, text: document.querySelector('#app, main, body').innerText.slice(0, 300) }));
     await p.click('[data-qz="exit"]'); await p.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(p);
@@ -289,6 +321,9 @@ try {
     await confirmSmart(p);
     const sd2 = await peekDraft(p);
     ok('[CUI-24] 接受短卷 → 以實際 K 題開始 (只在選定範圍，不補其他字義或題型)', sd2 && sd2.n === sh.k && sd2.sids.every(s => sd.weak.includes(s)) && sd2.types.join() === 'cloze-choice', JSON.stringify(sd2 && { n: sd2.n, types: sd2.types }));
+    await ev(p, () => window.__p54bump(7)); await settle(p, 500);
+    const sd3 = await peekDraft(p);
+    ok('[CUI-37] 開始後學習紀錄更新：已開始的試卷不重排、不替換', sd3 && sd3.id === sd2.id && JSON.stringify(sd3.ids) === JSON.stringify(sd2.ids), '');
 
     /* ============ 6. 結果頁本次選題安排 (UI54-03) ============ */
     for (let i = 0; i < 3; i++) {
@@ -307,6 +342,8 @@ try {
     await shot(p, 'result-smart-summary-desktop.png');
     await p.reload(); await p.waitForSelector('.qz-result', { timeout: 20000 }); await settle(p);
     ok('[UI54-03] 重新整理後不顯示 (不推測、不持久化)', !(await ev(p, () => !!document.querySelector('[data-sm-result]'))), '');
+    await p.goto(BASE + '#/quiz?result=' + encodeURIComponent(sd.ids[0])); await p.waitForSelector('.qz-result', { timeout: 20000 }); await settle(p);
+    ok('[CUI-39] 舊測驗結果：沒有「本次選題安排」(不推測選題方式)', !(await ev(p, () => !!document.querySelector('[data-sm-result]'))), '');
 
     /* ============ 7. 開始前即時重驗與 3 次停止 (CUI-26／UI54-05) ============ */
     await openSetup(p, SIZE20);
@@ -314,8 +351,11 @@ try {
     await previewSmart(p);
     const flow = [];
     await seedRecords(p, false);          // 重新整理後重新安裝頁面內工具 (不再新增紀錄)
+    const pOther = await newPage(ctx);       // CUI-36：另一個分頁交卷
+    await boot(pOther); await seedRecords(pOther, false);
     for (let k = 0; k < 3; k++) {
-      await ev(p, k => window.__p54bump(k), k);
+      if (k === 0) { await ev(pOther, () => window.__p54bump(20)); await settle(p, 1200); }
+      else await ev(p, k => window.__p54bump(k), k);
       await settle(p, 300);
       await confirmSmart(p);
       const s = await smartState(p);
@@ -323,6 +363,8 @@ try {
       if (k === 0) await shot(p, 'smart-invalidated-desktop.png', true);
     }
     const stopText = (await smartState(p) || {}).text || '';
+    await pOther.close();
+    ok('[CUI-36] 另一個分頁交卷後按確認：偵測到學習紀錄改變，不開始', flow[0].phase === 'preview' && flow[0].changed && !flow[0].draft, JSON.stringify(flow[0]));
     ok('[CUI-26] 預覽後學習紀錄改變 → 不開始，顯示「可用題目或學習紀錄已更新，尚未開始測驗。請重新確認。」', flow[0].phase === 'preview' && flow[0].changed && !flow[0].draft && flow[1].phase === 'preview' && !flow[1].draft, JSON.stringify(flow));
     ok('[UI54-05] 連續 3 次改變 → 停止：「可用題目持續改變，尚未開始測驗。請返回設定後重新預覽。」', flow[2].phase === 'stopped' && !flow[2].draft && /可用題目持續改變，尚未開始測驗。請返回設定後重新預覽。/.test(stopText), JSON.stringify(flow[2]));
     await p.click('[data-sm="back"]'); await settle(p);
@@ -343,6 +385,47 @@ try {
     const wkd = await peekDraft(p);
     ok('[H2-N3／CUI-05] 智慧弱點測驗：只出弱點字義、不含中翻英／拼字', ['ready', 'short'].includes(wk.kind) && wkd && wkd.mode === 'weakness' && wkd.types.every(t => !['word-choice', 'spelling'].includes(t)) && wkd.sids.length > 0, JSON.stringify(wkd && { types: wkd.types, n: wkd.n }));
     await clearDraft(p);
+
+    /* ============ 9a. 題庫載入失敗、離線缺檔、沒有語音 (CUI-19／21／22) ============ */
+    {
+      const c3 = await newContext(browser);
+      const p3 = await newPage(c3);
+      await boot(p3);
+      await p3.route('**/data/quiz/L3/meaning-choice.json', r => r.abort());
+      await openSetup(p3, { mode: 'custom', types: ['meaning-choice'], years: [3], size: 10 });
+      await chooseSmart(p3);
+      const f1 = await previewSmart(p3);
+      ok('[CUI-19] 題庫載入失敗 → 「題庫尚未完成載入。請重試。」，沒有開始鍵、沒有建立測驗', f1.kind === 'types-not-loaded' && /題庫尚未完成載入。請重試。/.test(f1.text) && !f1.confirm && !(await peekDraft(p3)), JSON.stringify({ kind: f1.kind }));
+      await shot(p3, 'smart-types-not-loaded-desktop.png');
+      await p3.unroute('**/data/quiz/L3/meaning-choice.json');
+      await p3.click('[data-sm="retry"]');
+      await p3.waitForFunction(() => { const s = document.querySelector('.qz-smart'); return s && s.dataset.smPhase === 'preview'; }, null, { timeout: 60000 });
+      const f2 = await smartState(p3);
+      ok('[CUI-19] 恢復後「重新計算」→ 可預覽', ['ready', 'short'].includes(f2.kind), f2.kind);
+      await p3.click('[data-sm="edit"]'); await settle(p3);
+      /* 離線：選定題型尚未下載 */
+      await openSetup(p3, { mode: 'custom', types: ['polysemy', 'cloze-choice'], years: [6], size: 10 });
+      await c3.setOffline(true);
+      await ev(p3, () => window.dispatchEvent(new Event('offline')));
+      await chooseSmart(p3);
+      const st6 = await setupState(p3);
+      let f3 = null;
+      if (!st6.disabled) f3 = await previewSmart(p3);
+      ok('[CUI-21] 離線且選定題型尚未下載：不開始 (列出「此題型尚未下載，離線時不能開始。」或開始鍵停用)，不自動改用其他題型', (st6.disabled || (f3 && f3.kind === 'reconfirm-types' && /此題型尚未下載，離線時不能開始。/.test(f3.text) && !f3.confirm)) && !(await peekDraft(p3)), JSON.stringify({ disabled: st6.disabled, kind: f3 && f3.kind }));
+      if (f3) await shot(p3, 'smart-offline-missing-desktop.png');
+      await c3.setOffline(false);
+      await c3.close();
+      const c4 = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+      await c4.addInitScript(() => { try { localStorage.setItem('vocab6000Lab.guide.v1', JSON.stringify({ done: true })); delete window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); } catch (e) { /* noop */ } });
+      const p4 = await newPage(c4);
+      await boot(p4);
+      await openSetup(p4, { mode: 'custom', types: ['listening'], years: [1], size: 10 });
+      const st7 = await setupState(p4);
+      let f4 = null;
+      if (st7.radios.length) { await chooseSmart(p4); const s7 = await setupState(p4); if (!s7.disabled) f4 = await previewSmart(p4); }
+      ok('[CUI-22] 裝置沒有語音：聽力題型不能開始 (開始鍵停用或說明語音不可用)，不自動改成文字題型', (!f4 || (f4.kind !== 'ready' && f4.kind !== 'short' && !f4.confirm)) && !(await peekDraft(p4)), JSON.stringify({ kind: f4 && f4.kind, disabled: st7.disabled }));
+      await c4.close();
+    }
 
     /* ============ 9. 響應式、深色、無障礙 (CUI-54～58) ============ */
     for (const [w, h, theme, name] of [[320, 740, 'light', '320'], [640, 900, 'light', '200pct'], [1280, 900, 'dark', 'dark']]) {
@@ -366,8 +449,10 @@ try {
   }
 
   if (!ONLY || ONLY === 'h2') {
-    /* ============ 10. H-2 一次性確認 (D54-8：H2-P1／N6／N11／N12) ============ */
-    await clearDraft(p);
+    /* ============ 10. H-2 一次性確認 (D54-8：H2-P1／N6／N11／N12)；新分頁 (確認策略模組沒有被載入) ============ */
+    const ctxH = await newContext(browser);
+    const p = await newPage(ctxH);
+    await boot(p);
     await p.goto(BASE + '#/'); await settle(p, 300);
     const pick = await ev(p, async M => {
       const D = (await import(M + 'data.js')).getData(); const bank = await import(M + 'quiz/bank.js');
@@ -440,6 +525,31 @@ try {
     const plain = await afterQueue(p);
     ok('[H2-N1] 自動學習計畫 (沒有指定題型)：照常以學習計畫政策開始，不含中翻英／拼字', !plain.refused && plain.draft && plain.draft.types.every(t => !['word-choice', 'spelling'].includes(t)), JSON.stringify(plain.draft && plain.draft.types));
     await clearDraft(p);
+    /* H2-N5／N7、CUI-49：確認視窗預填但學生取消 → 不開始、沒有簽發確認 */
+    await ev(p, async ({ M, pick }) => { const PE = await import(M + 'views/practice-entry.js'); window.__h2 = PE.confirmCustom({ senseIds: pick, types: ['word-choice', 'spelling'], size: pick.length, scopeLabel: 'E2E 5.4C' }); }, { M, pick });
+    await p.waitForSelector('.modal [data-pe]');
+    await p.click('.modal-actions .btn:not(.primary)');
+    const n5 = await ev(p, async M => ({ res: await window.__h2, pending: (await import(M + 'quiz/handoff-intent.js')).pendingCount() }), M);
+    ok('[H2-N5／N7／CUI-49] 確認視窗預填題型但學生取消：不開始、沒有簽發確認、沒有草稿', n5.res === null && n5.pending === 0 && !(await peekDraft(p)), JSON.stringify(n5));
+    /* CUI-50：只選中翻英 */
+    await p.goto(BASE + '#/'); await settle(p, 300);
+    const cw = await confirmTypes(p, { senseIds: pick, types: ['word-choice', 'spelling'], size: pick.length, pick: ['word-choice'] });
+    await queue(p, { ...base, types: cw.res.types, intent: cw.res.intent });
+    const wc = await afterQueue(p);
+    ok('[CUI-50／H2-P1] 只勾選中翻英並確認 → 自選題型只出中翻英', !wc.refused && wc.draft && wc.draft.mode === 'custom' && wc.draft.types.join() === 'word-choice', JSON.stringify(wc.draft && wc.draft.types));
+    await clearDraft(p);
+    /* CUI-55：60 秒邊界前 (59 秒) 仍可開始 */
+    await p.goto(BASE + '#/'); await settle(p, 300);
+    const c59 = await confirmTypes(p, { senseIds: pick, types: ['spelling'], size: pick.length });
+    await ev(p, () => { const o = Date.now; window.__origNow = o; Date.now = () => o() + 59000; });
+    await queue(p, { ...base, types: c59.res.types, intent: c59.res.intent });
+    const t59 = await afterQueue(p);
+    await ev(p, () => { Date.now = window.__origNow; });
+    ok('[CUI-55] 確認後 59 秒內交接 → 可開始 (60 秒到期不能)', !t59.refused && t59.draft && t59.draft.types.join() === 'spelling', JSON.stringify(t59.draft && t59.draft.types));
+    await clearDraft(p);
+    ok('[CUI-08／CUI-58] H-2 交接、自動學習計畫都沒有載入策略模組與學習歷史模組 (交接先是一般選題)', !p.mods.length, p.mods.join(','));
+    ok('[CUI-58] H-2 分頁：沒有頁面錯誤、沒有外部請求', !p.errs.length && !p.ext.length, p.errs.slice(0, 3).join(' | '));
+    await ctxH.close();
   }
 
   ok('[CUI-58] 主頁面：沒有頁面錯誤、沒有外部請求', !p.errs.length && !p.ext.length, p.errs.slice(0, 3).join(' | ') + ' ' + p.ext.slice(0, 2).join(' '));

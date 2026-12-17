@@ -171,6 +171,25 @@ test('CUI-26／27／28：權杖涵蓋資料版本、同題號內容、准入憑�
   assert.notEqual(SM.tokenOf(swapped), SM.tokenOf(parts));
 });
 
+test('CUI-27／28：同題號但選項順序或試卷順序不同、或准入憑證不同 → 權杖不同 (不是只比題數或題號集合)', async () => {
+  const q = (id, opts, ci) => ({ questionId: id, type: 'cloze-choice', senseId: 's-' + id, options: opts, correctIndex: ci });
+  const build = paper => () => ({ questions: paper, target: paper.length, admission: { error: null, admitted: 2, built: paper.length, shortfall: 0, rejected: {} } });
+  const hintsWith = sig => () => ({ senseOrder: ['s-x', 's-y'], preferType: new Map(), candidateOrder: new Map([['cloze-choice|s-x', ['x']], ['cloze-choice|s-y', ['y']]]), onlyOrdered: true, admit: new Map([['x', sig], ['y', 'c:2']]) });
+  const fake = hf => ({ adaptivePlan: async () => ({ version: 'fake', status: 'strategy-ready', plan: { counts: { candidateRows: 2, distinctSenses: 2 }, reasons: {}, prefixMix: {}, senseOrder: [], blocked: {} }, hints: hf(), info: {} }) });
+  const cfg = cfgOf({ size: 'custom', customSize: 2 });
+  const go = (hf, paper) => run({ cfg, strategy: fake(hf), build: build(paper) });
+  const base = await go(hintsWith('c:1'), [q('x', ['a', 'b', 'c', 'd'], 0), q('y', ['e', 'f', 'g', 'h'], 1)]);
+  const again = await go(hintsWith('c:1'), [q('x', ['a', 'b', 'c', 'd'], 0), q('y', ['e', 'f', 'g', 'h'], 1)]);
+  assert.equal(base.kind, 'ready');
+  assert.equal(again.token, base.token, '完全相同 → 權杖相同');
+  const optSwap = await go(hintsWith('c:1'), [q('x', ['b', 'a', 'c', 'd'], 1), q('y', ['e', 'f', 'g', 'h'], 1)]);
+  assert.notEqual(optSwap.token, base.token, '同題號、選項順序不同');
+  const order = await go(hintsWith('c:1'), [q('y', ['e', 'f', 'g', 'h'], 1), q('x', ['a', 'b', 'c', 'd'], 0)]);
+  assert.notEqual(order.token, base.token, '同一組題號、試卷順序不同');
+  const sig = await go(hintsWith('c:9'), [q('x', ['a', 'b', 'c', 'd'], 0), q('y', ['e', 'f', 'g', 'h'], 1)]);
+  assert.notEqual(sig.token, base.token, '同一份試卷、准入憑證不同');
+});
+
 test('CUI-04／H2-N2：智慧混合題型不含中翻英／拼字 (正式政策)；CUI-05／H2-N3：智慧弱點只在限定字義、不含兩型', async () => {
   const mixed = cfgOf({ mode: 'mixed', types: [] });
   const m = await run({ cfg: mixed });
