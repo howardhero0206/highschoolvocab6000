@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { installDiskFetch } from '../unit/helpers/disk-fetch.mjs';
 import * as H from '../unit/helpers/p54a.mjs';
 import { candidateDistribution, classifyFull } from '../unit/helpers/p54a-audit.mjs';
+import { identity as legacyIdentity } from '../unit/helpers/legacy-identity.mjs';
 
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const OUT = arg('--out') || 'phase54a-audit';
@@ -24,6 +25,9 @@ const bank = await import('../../js/quiz/bank.js');
 const B = await import('../../js/quiz/builder.js');
 const LB = await import('../fixtures/phase5-4a-legacy/bank.js');
 const LBu = await import('../fixtures/phase5-4a-legacy/builder.js');
+/* F54AB-DOC-01：先核對舊版凍結副本＝main 9f93822 原檔，不符就停止 (不產生以不明基準比較的報告) */
+const LID = legacyIdentity();
+if (!LID.verified) { console.error('舊版凍結副本與 main 9f93822 不符', JSON.stringify(LID)); process.exit(1); }
 await D.loadData();
 const data = D.getData();
 const { index, rows } = await H.enumerateBank();
@@ -113,7 +117,9 @@ for (const c of cases) {
 }
 const eqReport = {
   generatedAt: new Date().toISOString(), spec: 'Addendum 1.2 FINAL §3.2 (E0 無候選變更／E1 候選變更的預期差異／E2 D2 防護引起的合法連鎖差異)',
-  legacy: 'tests/fixtures/phase5-4a-legacy (main 6879577 js/quiz/bank.js sha256 81537c99…、builder.js fa194655…，只改 import 路徑)',
+  /* F54AB-DOC-01：舊版基準不寫死，執行時讀取凍結副本實際 SHA-256 並核對＝main 9f93822 原檔 (去掉檔頭註解、import 路徑改回) */
+  legacy: `${LID.dir}：main ${LID.baseCommit.slice(0, 7)} (${LID.baseVersion}) 的 js/quiz/bank.js、builder.js 凍結副本 (只加檔頭說明、改 import 路徑；bank.js 與 6879577 相同)`,
+  legacyIdentity: LID,
   d2: typeof B.quizGuard === 'function' ? 'builder.js 含 D2 quizGuard：E2 依 trace 判定' : 'PR #33 (D2 quizGuard) 未合併：E2 不適用 (連鎖差異一律 FAIL)；D2 合併後由後合併一方依 D2_INTEGRATION_CONTRACT 重跑',
   legacyHasD2: typeof LBu.quizGuard === 'function',
   seeds: { prefix: 'p54a-a03-', count: EQ_SEEDS.length }, cases: cases.length, pairs: cases.length * EQ_SEEDS.length,
