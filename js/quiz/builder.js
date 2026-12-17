@@ -342,9 +342,55 @@ export function stemKey(q, data) {
 }
 
 /*
-  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type> }
-  回傳 { questions:[snap], skipped, types }
+  出題。plan：{ data, cfg, scope, avail, seed, senseOrder?:[senseId](重測／弱點測驗的優先順序), preferType?:Map<senseId,type>,
+               preferQuestion?:Map<senseId,[questionId]>(Phase 5.4A D54-3：重測／弱點來源的最近答錯題號，由新到舊),
+               candidateOrder?:Map<'題型|字義',[questionId]>(Phase 5.4B：智慧選題策略的已核對候選順序；只由 js/quiz/strategy54.js 產生),
+               admit?:Map<questionId,簽章>(Phase 5.4B F54B-01：智慧選題准入憑證；只由 js/quiz/strategy54.js 產生),
+               trace?:[](Phase 5.4A：只在記憶體記錄逐候選判定，不保存) }
+  回傳 { questions:[snap], skipped, types }；智慧選題模式另回傳 admission { error, admitted, built, shortfall, rejected } (只在記憶體，不保存)
+
+  Phase 5.4A (A-04)：同字義同題型有多個候選時由 pickCandidate 選題 (普通題與偏好題型迴圈共用)：
+    0. Phase 5.4B 智慧選題模式 (有 admit 或 candidateOrder) → 只依序試此字義此題型 candidateOrder 列出的候選
+       (偏好題號只在順序內優先；仍逐題 legal)，缺少／為空／都不合法就不出，不回到未列出的候選，也不執行下面 1、2
+       (F54B-02：preferQuestion 不得繞過)。一般選題不執行本段，行為與 5.4A 逐位元相同；配對題、學測模擬題不經 pickCandidate，維持原題池規則
+    1. 有合法的偏好題號 (preferQuestion，依序第一個屬於此題型、仍是候選且合法的題號) → 選它
+    Phase 5.4B F54B-01 (智慧選題准入 fail-closed)：plan 有 admit 或 candidateOrder ＝智慧選題模式 (只由 strategy54 產生)。
+      每道入卷題目 (普通題、偏好題號、偏好題型迴圈、補題迴圈、配對題池、學測模擬題池、教師題) 都必須在 admit 內且簽章相同
+      (admissionSig：所有來源綁定題目內容及選題資格，Derived 另綁定目前核准指紋 (F54B-02)；策略計算後改變 → 簽章不同＝憑證過期 → 不出)；
+      普通題沒有此字義此題型的 candidateOrder → 不出 (不回到一般選題)；動態組合配對題不是策略候選 → 不出；
+      缺少 admit (只有 candidateOrder) → 一律不出 (missing-admission)。不足時以 admission.shortfall 如實回報，不以未核准候選補足。
+      沒有智慧提示 (一般選題、考試、重測、學習計畫) 時這些檢查都不執行，與 5.4A FINAL 逐位元相同。
+    2. 否則起點 k＝候選只有 1 個時為 0；多個時用獨立亂數流 rngFor('cand:'＋seed＋':'＋題型＋':'＋字義) 決定，
+       從 k 循環找第一個合法候選；都不合法 → 此字義此題型本輪不出 (與以前「跳過」相同)
+    合法＝usable (審查／驗證／題號衝突) → Derived 題在索引有指紋表時必須有核准指紋 (只收緊) → stemTaken (題幹／dedupeGroup 去重)；
+    入選一律經 make。候選亂數不使用主亂數流，所以只有單一候選的組合與以前逐項相同。
 */
+const derivedQ = q => !!(q && (q.ruleId || q.origin === 'derived' || q.source === 'lexicon-auto' || q.source === 'example-auto'));
+/* Phase 5.4B 智慧選題准入憑證簽章 (F54B-01；F54B-02 擴大到全部來源)。strategy54 簽發憑證與組題器核對共用同一組函式。
+   - admissionContent：題目物件全部欄位的 JSON (不略過任何欄位)。涵蓋題型、題號、字義、詞條、配對成員、題幹、選項 (含順序)、
+     答案、可接受答案、解析、翻譯、難度、來源、審查／驗證狀態、教師題庫標示等影響選題與呈現的欄位。
+     不排序鍵 (效能)：策略與組題器讀的是同一個題庫物件或同一建構方式的副本 (鍵順序相同)；若將來出現鍵順序不同的等價副本，
+     結果只會是簽章不同 → 不出 (fail-closed)，不會讓內容不同的題目通過
+   - contentSig：上式的 64 位元雜湊 (兩條 32 位元乘法雜湊，同步、只在記憶體；用於變更偵測，不是安全用途)
+   - admissionSig：所有來源 'c:'＋內容簽章；Derived 另加目前核心索引的正式核准指紋 ('d:'＋內容簽章＋':'＋核准指紋)。
+     approved 參數讓策略以「同一個同步區段內讀到的核准指紋」簽發 (F54B-02 B)；組題器核對時即時讀取。
+     不擴張 Authored／學測模擬／教師題的授權制度 (只綁定內容與資格狀態，不要求核准指紋) */
+export function admissionContent(q) {
+  return JSON.stringify(q);
+}
+const h64 = s => {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0');
+};
+export function contentSig(q) { return h64(admissionContent(q)); }
+export function admissionSig(q, csig = null, approved = undefined) {
+  const c = csig || contentSig(q);
+  if (!derivedQ(q)) return 'c:' + c;
+  return 'd:' + c + ':' + ((approved === undefined ? bank.fingerprintOf(q.questionId) : approved) || '-');
+}
 export function buildQuiz(plan) {
   const { data, cfg, scope, avail } = plan;
   const seed = plan.seed || String(Date.now());
@@ -354,7 +400,19 @@ export function buildQuiz(plan) {
   const target = Math.min(sizeOf(cfg), capacity(cfg, avail, scope, plan.typeContext));
   const used = new Set(), usedEntries = new Set(), usedStems = new Set();
   const out = [];
-  if (!types.length || !target) return { questions: [], types, target: 0 };
+  // Phase 5.4B F54B-01：智慧選題模式 (有准入憑證或候選順序)；缺少憑證 → 空憑證 (一律不出)
+  const smart = plan.admit instanceof Map || plan.candidateOrder instanceof Map;
+  const admit = smart ? (plan.admit instanceof Map ? plan.admit : new Map()) : null;
+  const rejected = new Map();      // 題號 (或 題型|字義) → 拒絕原因 (每個只記一次)
+  const admitted = q => {
+    const s = admit.get(q.questionId);
+    const why = s === undefined ? 'not-admitted' : s !== admissionSig(q) ? 'stale' : null;
+    if (why && !rejected.has(q.questionId)) rejected.set(q.questionId, why);
+    return !why;
+  };
+  const admission = n => (admit ? { admission: { error: plan.admit instanceof Map ? null : 'missing-admission', admitted: admit.size, built: n, shortfall: Math.max(0, target - n),
+    rejected: [...rejected.values()].reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {}) } } : {});
+  if (!types.length || !target) return { questions: [], types, target: 0, ...(admit ? { admission: { error: plan.admit instanceof Map ? null : 'missing-admission', admitted: admit.size, built: 0, shortfall: 0, rejected: {} } } : {}) };
   const scopeIds = new Set(scope.map(x => x.s.senseId));
   const entryOf = sid => data.senseToEntry.get(sid);
 
@@ -373,13 +431,75 @@ export function buildQuiz(plan) {
   const stemOf = (type, q) => stemKeys({ ...q, type }, data);
   const qguard = quizGuard();     // Phase 5.1 D2：題面等價去重及答案洩露防護
   const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k)) || !!qguard.taken(type, q);
-  const make = (type, q) => {
+  const trace = Array.isArray(plan.trace) ? plan.trace : null;
+  const tr = (type, q, stage, result, extra) => { trace.push({ type, senseId: q.senseId, questionId: q.questionId, stage, result, ...extra }); };
+  const make = (type, q, pick = null) => {
     const snap = snapshot(q);
     snap.type = type;
     out.push(snap);
     used.add(q.senseId); usedEntries.add(q.entryId || entryOf(q.senseId));
     stemOf(type, q).forEach(k => usedStems.add(k));
     qguard.add(type, q);
+    if (trace) tr(type, q, 'make', 'pass', pick ? { via: pick.via, pos: pick.pos, n: pick.n } : { via: 'pool' });
+  };
+  // Phase 5.4A：同字義同題型的候選選擇 (見上方說明)
+  const fpOn = bank.hasFingerprints();
+  const preferQ = plan.preferQuestion instanceof Map ? plan.preferQuestion : null;
+  const candQ = plan.candidateOrder instanceof Map ? plan.candidateOrder : null;    // Phase 5.4B (選填；沒有時與 5.4A 完全相同)
+  const pickCandidate = (type, sid) => {
+    const cands = bank.autoCandidates(type, sid);
+    const n = cands.length;
+    if (!n) return null;
+    const memo = new Map();
+    const legal = i => {
+      if (memo.has(i)) return memo.get(i);
+      const q = cands[i];
+      if (admit && !admitted(q)) {
+        if (trace) tr(type, q, 'admission', 'fail', { reason: rejected.get(q.questionId) });
+        memo.set(i, false);
+        return false;
+      }
+      let ok = bank.usable(q);
+      if (trace) tr(type, q, 'usable', ok ? 'pass' : 'fail');
+      if (ok && fpOn && derivedQ(q)) {
+        ok = !!bank.fingerprintOf(q.questionId);
+        if (trace) tr(type, q, 'fingerprint', ok ? 'pass' : 'fail');
+      }
+      if (ok) {
+        ok = !stemTaken(type, q);
+        if (trace) tr(type, q, 'stemTaken', ok ? 'pass' : 'fail', ok ? undefined : { reason: stemOf(type, q).some(k => usedStems.has(k)) ? 'stem' : qguard.taken(type, q) });
+      }
+      memo.set(i, ok);
+      return ok;
+    };
+    // Phase 5.4B 智慧選題模式 (F54B-01／F54B-02)：只依策略核准的此字義此題型候選順序 (策略以正式閘門核對、准入憑證簽發的範圍)。
+    //   缺少或為空 → 不出 (no-order)，preferQuestion 也不得繞過；偏好題號 (D54-3 最近答錯題號) 只在順序內優先，其餘依順序；
+    //   每題仍經 legal (准入 → usable → 指紋 → stemTaken)；都不合法就不出，不回到未列出的候選 (fail-closed)
+    if (admit) {
+      const ord = candQ && candQ.get(type + '|' + sid);
+      if (!Array.isArray(ord) || !ord.length) { if (!rejected.has(type + '|' + sid)) rejected.set(type + '|' + sid, 'no-order'); return null; }
+      const pref = preferQ && preferQ.get(sid);
+      const tries = (Array.isArray(pref) ? pref.filter(qid => ord.includes(qid)).map(qid => [qid, 'prefer']) : []).concat(ord.map(qid => [qid, 'strategy']));
+      for (const [qid, via] of tries) {
+        const i = cands.findIndex(c => c.questionId === qid);
+        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via };
+      }
+      return null;
+    }
+    // 一般選題 (與 5.4A FINAL 相同)：偏好題號 → 獨立亂數起點循環
+    const pref = preferQ && preferQ.get(sid);
+    if (Array.isArray(pref)) {
+      for (const qid of pref) {
+        const i = cands.findIndex(c => c.questionId === qid);
+        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'prefer' };
+      }
+    }
+    const k = n > 1 ? Math.floor(rngFor('cand:' + seed + ':' + type + ':' + sid)() * n) : 0;
+    for (let j = 0; j < n; j++) {
+      const i = (k + j) % n;
+      if (legal(i)) return { q: cands[i], pos: i, n, via: j ? 'next' : 'start' };
+    }
+    return null;
   };
   // 題型配額：可用題數少的題型先分配，剩餘題數再平均分給其他題型
   const cap = Object.fromEntries(types.map(t => [t, contextQuestions(avail, t, ctx)]));
@@ -401,6 +521,7 @@ export function buildQuiz(plan) {
       for (const pass of [0, 1]) for (const q of pool) {
         if (got >= n) return got;
         if (used.has(q.senseId) || out.some(x => x.questionId === q.questionId)) continue;
+        if (admit && !admitted(q)) continue;      // F54B-01
         if (pass === 0 && usedEntries.has(q.entryId)) continue;
         if (stemTaken(type, q)) continue;
         make(type, q); got++;
@@ -417,6 +538,7 @@ export function buildQuiz(plan) {
       for (const pass of [0, 1]) for (const q of pool) {
         if (got >= n) return got;
         if (out.some(x => x.questionId === q.questionId)) continue;
+        if (admit && !admitted(q)) continue;      // F54B-01
         if (q.pairs.some(p => used.has(p.senseId))) continue;
         if (pass === 0 && q.pairs.some(p => usedEntries.has(p.entryId))) continue;
         if (qguard.taken('matching', q)) continue;
@@ -440,6 +562,7 @@ export function buildQuiz(plan) {
     }
     if (type === 'matching') {
       if (!bank.typeOpenIn('matching', ctx)) return got;     // 動態組合的配對題不屬於沿用全部情境的原 4 題
+      if (admit) { if (!rejected.has('matching|dynamic')) rejected.set('matching|dynamic', 'dynamic-matching'); return got; }   // F54B-01：動態組合不是策略候選
       const items = order.filter(sid => !used.has(sid) && bank.hasAuto(sid, 'matching')).map(sid => bank.autoQuestion('matching', sid)).filter(q => q && bank.usable(q));
       const ix = ixFor(data);
       let pool = items.filter(q => !usedEntries.has(q.entryId)).concat(items.filter(q => usedEntries.has(q.entryId)));
@@ -469,14 +592,14 @@ export function buildQuiz(plan) {
         if (pass === 0 && usedEntries.has(entryOf(sid))) continue;
         if (plan.preferType && plan.preferType.get(sid) && plan.preferType.get(sid) !== type && pass === 0 && types.includes(plan.preferType.get(sid)) && bank.hasAuto(sid, plan.preferType.get(sid))) continue;
         if (!bank.hasAuto(sid, type)) continue;
-        const q = bank.autoQuestion(type, sid);
-        if (!q || !bank.usable(q)) continue;
-        if (stemTaken(type, q)) continue;
-        make(type, q); got++;
+        const pick = pickCandidate(type, sid);
+        if (!pick) continue;
+        make(type, pick.q, pick); got++;
       }
       for (const q of teacher) {
         if (got >= n) return got;
         if (used.has(q.senseId)) continue;
+        if (admit && !admitted(q)) continue;      // F54B-01
         if (pass === 0 && usedEntries.has(q.entryId)) continue;
         if (stemTaken(type, q)) continue;
         make(type, q); got++;
@@ -491,10 +614,9 @@ export function buildQuiz(plan) {
       const t = plan.preferType.get(sid);
       if (!t || used.has(sid) || !types.includes(t) || t === 'matching' || t === 'gsat-mock' || quota[t] <= 0) continue;
       if (!bank.hasAuto(sid, t)) continue;
-      const q = bank.autoQuestion(t, sid);
-      if (!q || !bank.usable(q)) continue;
-      if (stemTaken(t, q)) continue;
-      make(t, q); quota[t]--;
+      const pick = pickCandidate(t, sid);
+      if (!pick) continue;
+      make(t, pick.q, pick); quota[t]--;
     }
   }
   sorted.forEach(t => { if (quota[t] > 0) quota[t] -= pickFor(t, quota[t]); });
@@ -516,7 +638,7 @@ export function buildQuiz(plan) {
   const pos = balancedPositions(choice.length, rnd);
   choice.forEach((q, i) => placeAnswer(q, pos[i], rnd));
   qs.forEach((q, i) => { q.n = i; });
-  return { questions: qs, types, target };
+  return { questions: qs, types, target, ...admission(qs.length) };
 }
 
 /* 重做同份測驗：沿用題目快照與選項順序 */

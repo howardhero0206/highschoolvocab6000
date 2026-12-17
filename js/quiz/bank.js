@@ -4,6 +4,11 @@
    - data/quiz/L{n}/<題型>.json：該級別已核准的題目 (authored 由 Howard 核准；derived 依已授權規則產生)。
      只有範圍包含該級別及題型時才下載。未核准或相依教材已修訂的題目不會出現在任何檔案中。
    - 本機教師題庫與本機審查決定 (qstore) 只影響這台裝置，不會修改網站上的公開題庫。
+   - Phase 5.4A (A-04)：同一字義同一題型可以有多個候選題。查詢表保留每個字義的全部候選 (依分檔內順序)，
+     由組題器 (builder.js) 依本份測驗種子在合法候選中選題；autoQuestion／autoQuestionsOf 維持「首候選」舊契約。
+     候選逐題延遲解碼 (取用哪個字義才解碼那個字義的候選)，不預先解碼整個級別。
+   - Final Hardening (F54A-01)：載入分檔時就登錄每個候選的題號 (延遲解碼項目帶有不需重建題目的題號)，
+     同一題號不同內容在載入時就判為不可用，不受解碼順序影響；只有題號重複的候選會在載入時解碼比較。
    ========================================================================== */
 import { TYPE_BY_KEY, AUTO_TYPES, DEFAULT_TYPE_POLICY } from './types.js';
 import { isUsable } from './validate.js';
@@ -17,7 +22,11 @@ const typeUrl = (n, t) => `data/quiz/L${n}/${t}.json`;
 
 let index = null, manifest = null, mock = { questions: [] }, overrides = {};
 let basePromise = null;
-const typeCache = new Map();    // type → Map(senseId → question)；配對題為 Map(questionId → 固定 4 組的題目)
+const typeCache = new Map();    // 普通題：type → Map(senseId → 候選陣列 [slot])；配對題：Map(questionId → 固定 4 組的題目)
+                                // slot：{ v: 題目或延遲解碼項目, lv: 級別, ix: 分檔內位置 } (Phase 5.4A)
+const qidIndex = new Map();     // Phase 5.4A：題號 → { type, senseId, level, index, slot } (載入分檔時登錄全部候選的題號，不需解碼；F54A-01)
+const qidConflicts = new Map(); // Phase 5.4A：同一題號出現兩次且內容不同 → 兩者都不可用 (不猜、不覆蓋)；載入時就判定，不受解碼順序影響
+let orderFixed = 0;             // 同字義候選跨分檔 (違反「一個字義只在一個級別」) 時依 (級別，檔內位置) 重新排序的次數
 const typeLevels = new Map();   // type → Set(已載入的級別)
 const fileCache = new Map();    // url → Promise<題目陣列>：同一檔案只發送一次請求 (失敗時移除，可重試)
 const lexCache = new Map();     // derived 引用表 url → Promise<lex>
@@ -75,10 +84,21 @@ async function fetchType(t, levels = null) {
   need.forEach((n, i) => {
     if (done.has(n)) return;        // 同時發出的另一個載入已合併
     done.add(n);
-    lists[i].forEach(q => {
-      const key = t === 'matching' && Array.isArray(q.pairs) ? q.questionId : q.senseId;
-      if (!m.has(key)) m.set(key, q);
+    lists[i].forEach((q, ix) => {
       if (t === 'gsat-mock') { if (!mockByLevel.has(n)) mockByLevel.set(n, []); mockByLevel.get(n).push(q); }
+      if (t === 'matching') {
+        const key = Array.isArray(q.pairs) ? q.questionId : q.senseId;
+        if (!m.has(key)) m.set(key, q);
+        return;
+      }
+      // Phase 5.4A：保留同字義的全部候選 (以前只保留第一題，後面的題目永遠抽不到)
+      let arr = m.get(q.senseId);
+      if (!arr) { arr = []; m.set(q.senseId, arr); }
+      const slot = { v: q, lv: n, ix };
+      const last = arr[arr.length - 1];
+      arr.push(slot);
+      if (last && (last.lv > n || (last.lv === n && last.ix > ix))) { arr.sort((a, b) => a.lv - b.lv || a.ix - b.ix); orderFixed++; }
+      register(t, q.senseId, slot);
     });
   });
   if (t === 'gsat-mock') mock = { bankId: 'gsat-mock', title: '學測詞彙模擬', questions: [...mockByLevel.keys()].sort((a, b) => a - b).flatMap(k => mockByLevel.get(k)) };
@@ -115,7 +135,7 @@ export function withReview(q) {
   const r = reviewOf(q);
   return r.status === q.reviewStatus ? q : { ...q, reviewStatus: r.status, reviewBy: r.by };
 }
-export function usable(q) { return isUsable(withReview(q)); }
+export function usable(q) { return !(q && qidConflicts.has(q.questionId)) && isUsable(withReview(q)); }
 
 /* ------------------------------ 可用性查詢 ------------------------------ */
 function maskOf(senseId) { return (index && index.senses[senseId]) || 0; }
@@ -127,7 +147,10 @@ export function hasAuto(senseId, type) {
   // 已發布的題目都已核准；教師可在本機以審查決定標記為「不通過」，不再出題
   if (maskOf(senseId) & (1 << bit)) {
     if (!hasDecisions()) return true;       // 沒有任何審查決定時不必解碼題目 (延遲解碼)
-    const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected';
+    if (type === 'matching') { const q = autoQuestion(type, senseId); return !q || reviewOf(q).status !== 'rejected'; }
+    // Phase 5.4A (D54-7)：至少一個候選不是「不通過」就仍可出題 (首候選被本機拒絕時改用其他合法候選)；該級尚未載入時維持 true
+    const cs = autoCandidates(type, senseId);
+    return !cs.length || cs.some(q => reviewOf(q).status !== 'rejected');
   }
   const pend = index.pending[type];
   if (pend && pend.includes(senseId)) return reviewOf({ questionId: `${type}:${senseId}`, reviewStatus: 'pending' }).status === 'approved';
@@ -144,20 +167,115 @@ export function pendingAuto() {
 
 function hasDecisions() { return qstore.reviewCount() > 0 || Object.keys(overrides).length > 0; }
 /* 延遲解碼的題目在第一次取用時重建並取代 (Phase 3.3：降低記憶體用量) */
+const isLazy = v => !!(v && typeof v.get === 'function' && !v.questionId);
 function real(m, key) {
   const v = m.get(key);
-  if (v && typeof v.get === 'function' && !v.questionId) { const q = v.get(); m.set(key, q); return q; }
+  if (isLazy(v)) { const q = v.get(); m.set(key, q); return q; }
   return v;
 }
-/* 取得一題自動題(需先 loadTypes) */
+/* Phase 5.4A：候選逐題解碼。Final Hardening (F54A-01)：解碼後的題號必須與載入時登錄的題號相同，不同 → 兩個題號都不可用 (fail-closed) */
+function realSlot(t, sid, slot) {
+  const v = slot.v;
+  if (!isLazy(v)) return v;
+  const q = v.get();
+  slot.v = q;
+  if (q && slot.id && q.questionId !== slot.id) {
+    const loc = locOf(t, sid, slot);
+    [slot.id, q.questionId].forEach(id => addConflict(id, loc, 'decoded-id-mismatch'));
+  }
+  return q;
+}
+const locOf = (t, sid, slot) => ({ type: t, senseId: sid, level: slot.lv, index: slot.ix });
+/* 不解碼取得候選題號：完整題目＝questionId；延遲解碼項目＝qid (引用列由字義組成、完整保存列直接取，js/quiz/derived-ref.js)；
+   沒有 qid 的延遲項目 (非正式格式) 直接解碼 (寧可多解碼，也不讓衝突因解碼順序被暫時放行) */
+function slotId(t, sid, slot) {
+  const v = slot.v;
+  if (!isLazy(v)) return v && typeof v.questionId === 'string' ? v.questionId : null;
+  if (typeof v.qid === 'string' && v.qid) return v.qid;
+  const q = realSlot(t, sid, slot);
+  return q && typeof q.questionId === 'string' ? q.questionId : null;
+}
+function addConflict(qid, loc, reason, prev = null) {
+  const c = qidConflicts.get(qid) || { questionId: qid, count: prev ? 1 : 0, locations: prev ? [prev] : [], reasons: [] };
+  c.count++; c.locations.push(loc);
+  if (!c.reasons.includes(reason)) c.reasons.push(reason);
+  qidConflicts.set(qid, c);
+  console.warn('[quiz] questionId conflict (' + reason + ')', qid);
+}
+/* 題號登錄 (載入分檔時，每個候選一次)：同一題號第二次出現 → 只解碼這幾個候選比較內容；相同 → 保留第一個；
+   不同 (或無法解碼) → 全部不可用並記錄 (I13)。配對題 (以題號或字義為鍵的固定題組) 不在此登錄。 */
+function register(t, sid, slot) {
+  const qid = slotId(t, sid, slot);
+  slot.id = qid;
+  if (typeof qid !== 'string' || !qid) return;
+  const loc = locOf(t, sid, slot);
+  const prev = qidIndex.get(qid);
+  if (!prev) { qidIndex.set(qid, { ...loc, slot }); return; }
+  if (prev.slot === slot) return;
+  const first = { type: prev.type, senseId: prev.senseId, level: prev.level, index: prev.index };
+  if (qidConflicts.has(qid)) { addConflict(qid, loc, 'content'); return; }
+  const a = realSlot(prev.type, prev.senseId, prev.slot), b = realSlot(t, sid, slot);
+  if (a && b && JSON.stringify(a) === JSON.stringify(b)) return;
+  addConflict(qid, loc, 'content', first);
+}
+/* 取得一題自動題(需先 loadTypes)：首候選 (舊契約；Phase 5.4A 起組題改用 autoCandidates) */
 export function autoQuestion(type, senseId) {
   const m = typeCache.get(type);
-  const q = m && real(m, senseId);
+  if (!m) return null;
+  if (type === 'matching') { const q = real(m, senseId); return q ? withReview(q) : null; }
+  const arr = m.get(senseId);
+  const q = arr && arr.length ? realSlot(type, senseId, arr[0]) : null;
   return q ? withReview(q) : null;
 }
+/* 每個字義一題 (首候選；教師審查頁及既有測試依賴) */
 export function autoQuestionsOf(type) {
   const m = typeCache.get(type);
-  return m ? [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview) : [];
+  if (!m) return [];
+  if (type === 'matching') return [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview);
+  return [...m.entries()].map(([sid, arr]) => (arr.length ? realSlot(type, sid, arr[0]) : null)).filter(Boolean).map(withReview);
+}
+/* Phase 5.4A：此字義此題型的全部候選 (依分檔內順序，含審查狀態；需先 loadTypes)。是否可出題由組題器逐題判定 */
+export function autoCandidates(type, senseId) {
+  const m = typeCache.get(type);
+  if (!m) return [];
+  if (type === 'matching') { const q = autoQuestion(type, senseId); return q ? [q] : []; }
+  const arr = m.get(senseId);
+  if (!arr) return [];
+  const out = [];
+  for (const slot of arr) { const q = realSlot(type, senseId, slot); if (q) out.push(withReview(q)); }
+  return out;
+}
+/* 此題型已載入的全部題目 (稽核／測試用；本機教師題不混入) */
+export function autoCandidatesOf(type) {
+  const m = typeCache.get(type);
+  if (!m) return [];
+  if (type === 'matching') return [...m.keys()].map(k => real(m, k)).filter(Boolean).map(withReview);
+  return [...m.keys()].flatMap(sid => autoCandidates(type, sid));
+}
+/* 題號反查 (需先 loadTypes)：不存在或題號衝突回傳 null。全部已載入候選的題號在載入時登錄，只解碼這一題 (不解碼整級) */
+export function questionById(qid) {
+  if (typeof qid !== 'string' || !qid) return null;
+  const mm = typeCache.get('matching');
+  if (mm && mm.has(qid)) { const q = real(mm, qid); return q ? withReview(q) : null; }
+  if (qidConflicts.has(qid)) return null;
+  const loc = qidIndex.get(qid);
+  if (!loc) return null;
+  const q = realSlot(loc.type, loc.senseId, loc.slot);
+  return q && !qidConflicts.has(qid) ? withReview(q) : null;
+}
+/* 同題號不同內容的紀錄 (I13) */
+export function questionIdConflicts() { return [...qidConflicts.values()].map(c => ({ ...c, locations: c.locations.map(l => ({ ...l })) })); }
+/* 候選池統計 (測試及報告用；畫面上的可用題數語意不變)：senses＝有題目的字義數、candidates＝題目數、multi＝2 題以上的字義數、decoded＝已解碼題數 */
+export function candidateStats(type = null) {
+  const one = t => {
+    const m = typeCache.get(t);
+    const r = { senses: 0, candidates: 0, multi: 0, decoded: 0 };
+    if (!m || t === 'matching') return r;
+    m.forEach(arr => { r.senses++; r.candidates += arr.length; if (arr.length > 1) r.multi++; arr.forEach(s => { if (!isLazy(s.v)) r.decoded++; }); });
+    return r;
+  };
+  if (type) return one(type);
+  return { types: Object.fromEntries([...typeCache.keys()].filter(t => t !== 'matching').map(t => [t, one(t)])), orderFixed, conflicts: qidConflicts.size };
 }
 
 /* 題庫索引中的固定配對題 (questionId → 4 個 senseId)；不需下載題目即可計算可出題數 */

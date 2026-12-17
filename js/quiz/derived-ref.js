@@ -238,14 +238,28 @@ function sharedTables(lex) {
   if (!T) { T = lexTables(lex); T.formById = new Map(T.forms.map(f => [f.formId, f])); T.senseById = new Map(T.senses.map(s => [s.senseId, s])); SHARED.set(lex, T); }
   return T;
 }
+/* Phase 5.4A Final Hardening (F54A-01)：引用列的題號 (不重建題目)。與 decodeSource 的題號規則相同：
+   例句填空／詞性辨識＝Q-{字義}-CTD|POD{例句編號末 2 碼}，其他題型＝Q-{字義}-{代碼}D01；無法判定回傳 null。
+   題庫載入時用來登錄題號 (同題號不同內容的衝突不受解碼順序影響)；解碼後題號不同時由題庫判為不可用 (fail-closed)。 */
+export function refQuestionId(row, type, T) {
+  if (!Array.isArray(row) || !T) return null;
+  const info = T.senses[row[0]];
+  if (!info || !info.senseId) return null;
+  if (type === 'cloze-typing' || type === 'pos-choice') {
+    const x = T.examples[row[1]];
+    return x && x.exampleId ? `Q-${info.senseId}-${type === 'cloze-typing' ? 'CT' : 'PO'}D${x.exampleId.slice(-2)}` : null;
+  }
+  return CODE[type] && type !== 'matching' ? `Q-${info.senseId}-${CODE[type]}D01` : null;
+}
 class LazyQ {
-  constructor(senseId, row, ctx) { this.senseId = senseId; this.row = row; this.ctx = ctx; }
+  constructor(senseId, row, ctx) { this.senseId = senseId; this.row = row; this.ctx = ctx; this.qid = refQuestionId(row, ctx.type, ctx.T); }
   get() { const c = this.ctx; const src = decodeSource(this.row, c.type, c.ruleVersion, c.level, c.T); return src ? toRuntime(src, c.T) : null; }
 }
 class FullQ {
-  constructor(q) { this.senseId = q.senseId; this.q = q; }
+  constructor(q) { this.senseId = q.senseId; this.q = q; this.qid = typeof q.questionId === 'string' ? q.questionId : null; }
   get() { return this.q; }
 }
+/* 延遲解碼項目：{ senseId, qid (題號，不需重建題目), get() } */
 export function lazyFile(file, lex) {
   const T = sharedTables(lex);
   const ctx = { type: file.type, ruleVersion: file.ruleVersion, level: file.level, T };

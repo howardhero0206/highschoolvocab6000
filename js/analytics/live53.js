@@ -141,6 +141,14 @@ export function diagnoseNow({ asOf = Date.now(), level = 'all', source = 'all', 
   const diag = diagnose({ catalog: inp.catalog, rows: inp.index('diag', level, source), asOf, level, source });
   return memoSet(key, { algorithmVersion: ALGORITHM_VERSION, quality: inp.adapted.quality, diag, actions: actionGroups(diag.senses), notebook: notebookNow(), intents: intentsOf(inp) });
 }
+/* Phase 5.4B：智慧選題 adapter 的唯讀輸入 (與 diagnoseNow 同一份記憶體快取：同一資料版本、同一 asOf 不重算；不改任何判定)。
+   catalog／rows／diag 是快取共用的物件，呼叫端只能讀取 */
+export function evidenceNow({ asOf = Date.now(), options = {} } = {}) {
+  if (!E.isReady() || !qstore.isReady()) return null;
+  const d = diagnoseNow({ asOf, level: 'all', source: 'all', options });
+  const inp = inputsFor(asOf, options);
+  return { algorithmVersion: ALGORITHM_VERSION, asOf, catalog: inp.catalog, rows: inp.adapted.rows, quality: inp.adapted.quality, diag: d.diag };
+}
 /* 既有 8 類弱點 (錯題本規則原樣計算，與測驗頁「弱點分析」相同的輸入)；highfreq 沒有歷屆對照資料時標示不可用 */
 export function legacyWeakness(asOf = Date.now()) {
   if (!E.isReady() || !qstore.isReady()) return null;

@@ -26,6 +26,7 @@ import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
 import { retestEligibility, blockedText, confirmCustom, HANDOFF_UNSUPPORTED } from './practice-entry.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
+import { preferQuestionMap, handoffRule } from '../quiz/retest-prefer.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
 import * as mine from '../mine/mstore.js';
@@ -533,7 +534,7 @@ export function createQuizView(root) {
     if (destroyed) return;
     const seed = String(Date.now()) + Math.random().toString(36).slice(2, 6);
     perfMark('v6k-quiz-loaded');
-    const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });
+    const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, preferQuestion: plan.preferQuestion, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });
     perfMark('v6k-quiz-built');
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
     // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
@@ -606,13 +607,16 @@ export function createQuizView(root) {
     root.innerHTML = `<div class="view qz-view"><div class="card qz-loading" role="status">${icon('refresh')}<span>${esc(msg)}</span></div></div>`;
   }
 
-  /* 錯題重測(第 15 種)／弱點測驗(第 16 種) */
-  function retestPlan(c, senseIds) {
+  /* 錯題重測(第 15 種)／弱點測驗(第 16 種)
+     Phase 5.4A (D54-3)：同字義有多個候選題時優先用最近答錯 (含正式交卷未作答) 且仍合法的原題號 (preferQuestion)；
+     學習計畫任務 new 以 retest 模式交接但不是錯題重測 → preferQuestion: false (一般候選規則 D54-1)。既有 preferType 不變。 */
+  function retestPlan(c, senseIds, { preferQuestion = true } = {}) {
     const ps = personalSets();
     const ids = senseIds || [...ps.wrong];
     const prefer = new Map();
     ids.forEach(sid => { const m = ps.stats.get(sid); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(sid, lw.type); });
-    return { senseOrder: ids.slice().sort((a, b) => ((ps.stats.get(b) || {}).lastWrongAt || 0) - ((ps.stats.get(a) || {}).lastWrongAt || 0)), preferType: prefer, onlyOrdered: true };
+    return { senseOrder: ids.slice().sort((a, b) => ((ps.stats.get(b) || {}).lastWrongAt || 0) - ((ps.stats.get(a) || {}).lastWrongAt || 0)), preferType: prefer, onlyOrdered: true,
+      ...(preferQuestion ? { preferQuestion: preferQuestionMap(ids, ps.stats, qstore.getAttempt) } : {}) };
   }
   function weaknessPlan(listKey) {
     const ps = personalSets();
@@ -622,7 +626,7 @@ export function createQuizView(root) {
     const ranking = weaknessRanking(chosen, ps.stats);
     const prefer = new Map();
     ranking.forEach(({ senseId }) => { const m = ps.stats.get(senseId); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(senseId, lw.type); });
-    return { senseOrder: ranking.map(r => r.senseId), preferType: prefer, onlyOrdered: true, lists };
+    return { senseOrder: ranking.map(r => r.senseId), preferType: prefer, preferQuestion: preferQuestionMap(ranking.map(r => r.senseId), ps.stats, qstore.getAttempt), onlyOrdered: true, lists };
   }
   async function startCurrent() {
     let plan = {};
@@ -1054,12 +1058,13 @@ export function createQuizView(root) {
         const ps = personalSets();
         const prefer = new Map();
         ids.forEach(sid => { const m = ps.stats.get(sid); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(sid, lw.type); });
-        startFrom(c, { senseOrder: ids, preferType: prefer, onlyOrdered: true, label: h.label || '弱點測驗' });
+        startFrom(c, { senseOrder: ids, preferType: prefer, preferQuestion: preferQuestionMap(ids, ps.stats, qstore.getAttempt), onlyOrdered: true, label: h.label || '弱點測驗' });
         return;
       }
       if (h && Array.isArray(h.senseIds) && h.senseIds.length) {
         const c = sanitizeConfig({ ...defaultConfig(), mode: h.mode === 'weakness' ? 'weakness' : 'retest', size: 'custom', customSize: Math.min(CUSTOM_SIZE_MAX, h.senseIds.length), style: h.style || 'practice' });
-        const plan = h.mode === 'weakness' ? weaknessPlan(null) : retestPlan(c, h.senseIds);
+        /* Phase 5.4A：是否為錯題重測依既有交接欄位判定 (Decision Register §2.3)，不因有 preferType 就視為重測 */
+        const plan = h.mode === 'weakness' ? weaknessPlan(null) : retestPlan(c, h.senseIds, { preferQuestion: handoffRule(h) === 'D54-3' });
         if (h.mode !== 'weakness') { plan.senseOrder = h.senseIds.slice(); }
         startFrom(c, { ...plan, label: h.label || '錯題重測' });
         return;
