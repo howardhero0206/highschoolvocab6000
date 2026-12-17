@@ -44,7 +44,7 @@ const APPROVAL2 = AUTH2.questions;
 const AUTH_D2 = readJSON(join(ROOT, 'content', 'review', 'phase5-1-d2', 'HOWARD_D2_AUTHORIZATION.json'));
 const APPROVAL_D2 = AUTH_D2.questions;
 const PREV = String(args.prev || 'd5821f3');      // v0.16.1 (Phase 5.1b 第一階段正式版本)
-const PREV_VER = '0.16.1', CUR_VER = '0.18.0';
+const PREV_VER = '0.16.1', CUR_VER = '0.19.0';
 const MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01'];
 const NEW_TYPES = ['meaning-choice', 'word-choice', 'spelling', 'cloze-typing', 'pos-choice', 'matching'];
 const LISTEN = ['listening', 'listen-spell'];
