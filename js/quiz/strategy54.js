@@ -34,12 +34,18 @@ export function livePolicy() {
   return { types: Object.fromEntries(QUIZ_TYPES.map(t => [t.key, (p && p[t.key]) || DEFAULT_TYPE_POLICY[t.key]])) };
 }
 
-/* 內容指紋 (SHA-256) 快取 (F54B-01)：以題目物件為鍵，記錄「計算時的內容簽章」c；只有目前內容簽章相同才沿用 (同一物件原地修改
+/* 內容指紋 (SHA-256) 快取 (F54B-01)：記錄「計算時的內容簽章」c；只有目前內容簽章相同才沿用 (同一物件原地修改
    → 重新計算；題庫重新載入是新物件 → 重新計算)。核准指紋 (核心索引) 每次在快照內即時讀取，不快取。
-   正式指紋函式用全域快取；測試注入的指紋函式只用本次呼叫的暫存 (pre)。 */
+   - 全域快取 fpMemo (只用於正式指紋函式)：以題目物件為鍵 (WeakMap)。
+   - 本次呼叫的暫存 pre (F54B-03)：以 (題號, 內容簽章) 為鍵，不以物件身分為鍵。bank.withReview 在實際審查狀態與題庫檔案不同時
+     (本機／已發布審查決定) 每次讀取都回傳內容相同的新物件；以物件為鍵時下一輪快照找不到上一輪的結果 → 合法題被誤擋。
+     內容簽章涵蓋題目全部欄位 (含題號、審查狀態)，同題號不同內容 → 不同鍵、各自計算；不只依題號沿用，也不以核准指紋代替。
+     內容簽章與准入憑證是同一個函式 (builder.contentSig)，此鍵不增加准入憑證以外的信任假設。 */
 const fpMemo = new WeakMap();
+const preGet = (pre, q, csig) => { const s = pre.get(q.questionId); return s ? s.get(csig) : undefined; };
+const preSet = (pre, q, m) => { let s = pre.get(q.questionId); if (!s) pre.set(q.questionId, (s = new Map())); s.set(m.c, m); };
 const known = (q, csig, fpFn, pre) => {
-  const m = pre.get(q) || (fpFn === fingerprint ? fpMemo.get(q) : null);
+  const m = preGet(pre, q, csig) || (fpFn === fingerprint ? fpMemo.get(q) : null);
   return m && m.c === csig ? m : null;
 };
 /* 非同步預先計算內容指紋 (F54B-02 B)：記錄呼叫當時的內容簽章 c (正式指紋函式在第一個 await 之前同步取內容)；
@@ -50,7 +56,7 @@ async function prefetch(qs, fpFn, pre) {
     if (known(q, c, fpFn, pre)) continue;
     const fp = await fpFn(q);
     const m = { c, fp };
-    pre.set(q, m);
+    preSet(pre, q, m);
     if (fpFn === fingerprint) fpMemo.set(q, m);
   }
 }

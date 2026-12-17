@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = 'fd3ae8e1731b';
+const BUILD = 'cd8214cb3fce';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -112,7 +112,7 @@ const CORE = [
   ["js/quiz/runner.js","cd8fe4c7c6cfa0d14cef653183071d5ea28538270cd9cfda6e396c17191ff03f",32382],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
   ["js/quiz/scoring.js","00d15e19d43c0f39ddf60da775ba789abd64f7972428a5317582f165547068d3",7821],
-  ["js/quiz/strategy54.js","a63c76b7c054d8b585dab4588d77917bf058163bd244c4d4d22d46d1d7f06aca",13987],
+  ["js/quiz/strategy54.js","61b28f3409c04fd7a829c51ba7d7a2777d89301cce81236f1776849564d1d458",14848],
   ["js/quiz/teacher.js","45420f4a57b85e6176eeec471f49105ba6ba8f6be76cdef5b1bc76575a882f76",27419],
   ["js/quiz/types.js","d0fb27720af7efb283840ebf886df44fc61732a6dc58c065cd8ce3cd70055773",9073],
   ["js/quiz/validate.js","b43e40e7645b7d94dd66789e2e6f1f37efe2714bfd51587d10769745fc12c906",10615],
