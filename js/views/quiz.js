@@ -767,9 +767,12 @@ export function createQuizView(root) {
   function smartSettingsHTML(s, m) {
     const c = s.c;
     const types = c.mode === 'custom' ? c.types : preview(c).types;
+    /* 範圍：級別＋其他篩選條件 (題型另列一行，級別不重複) */
+    const levels = c.years.length ? c.years.slice().sort((a, b) => a - b).map(y => `Level ${y}`).join('、') : 'Level 1～6';
+    const filters = scopeLabel({ ...c, mode: 'custom', types: [], years: [] });
     return `<dl class="qz-sm-set">
         <div><dt>入口</dt><dd>${esc(ENTRY_LABEL[s.entry] || '')}・練習模式</dd></div>
-        <div><dt>範圍</dt><dd>${esc(c.years.length ? c.years.slice().sort((a, b) => a - b).map(y => `Level ${y}`).join('、') : 'Level 1～6')}・${esc(scopeLabel(c))}</dd></div>
+        <div><dt>範圍</dt><dd>${esc(levels)}${filters ? `・${esc(filters)}` : ''}</dd></div>
         <div><dt>題型</dt><dd>${esc(types.map(typeLabel).join('、') || '—')}</dd></div>
         <div><dt>需求題數</dt><dd>${fmtNum(m ? m.requested : sizeOf(c))} 題</dd></div>
       </dl>`;

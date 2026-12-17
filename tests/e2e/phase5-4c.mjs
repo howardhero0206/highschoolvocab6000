@@ -278,6 +278,8 @@ try {
     ok('[CUI-03／CUI-16] 預覽：合法候選 N、可用字義 M、本次可出 K＝20 (正式預組卷)；CTA「確認並開始 20 題」', pv.k === 20 && pv.candidates >= pv.senses && pv.senses >= 20 && /確認並開始 20 題/.test(pv.confirm.text) && !pv.confirm.disabled, JSON.stringify({ k: pv.k, n: pv.candidates, m: pv.senses, c: pv.confirm }));
     ok('[CUI-14] 預覽分組只標示字義排序目標 (優先加強／探索練習／維持練習)，說明「並非正式題數比例」', Object.keys(pv.groups).sort().join() === 'explore,maintain,reinforce' && /字義排序目標，並非正式題數比例/.test(pv.text), JSON.stringify(pv.groups));
     ok('[CUI-16／UI54-02] 預覽不含題號、字義 ID 或答案', !/Q-[A-Z0-9-]{6,}|CEEC\d+-L\d/.test(pv.text), '');
+    const setRows = await ev(p, () => Object.fromEntries([...document.querySelectorAll('.qz-sm-set > div')].map(d => [d.querySelector('dt').innerText.trim(), d.querySelector('dd').innerText.trim()])));
+    ok('[UI54-02] 設定摘要：範圍只列級別及篩選條件各一次 (不重複級別，不重複題型列)', setRows['範圍'] === 'Level 1' && setRows['題型'] === '英文例句克漏字', JSON.stringify(setRows));
     ok('[UI54-02／CUI-41] 預覽標題取得焦點 (讀屏)', pv.focus === 'qz-sm-h', pv.focus);
     await shot(p, 'smart-preview-cold-desktop.png', true);
     axeOk('[CUI-41] axe：智慧選題預覽沒有 critical／serious', await axeRun(p, '.qz-smart'));
