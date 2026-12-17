@@ -14,7 +14,11 @@
   - 以 iframe 開啟同一個 commit 的正式 App，注入與 tests/e2e/phase5-4b.mjs 相同規模的 10 萬筆產生器
     (正式題號與題目快照)，從真正的學生端畫面操作：選題方式「智慧選題」→「預覽智慧選題」→「確認並開始」，
     量測從按下按鈕到畫面可操作的時間 (含 5.3 診斷、5.4B 策略與准入憑證、正式預組卷、開始前即時重驗及繪製)。
-  - 冷＝清除 5.3 診斷暫存後第一次預覽；暖＝同一資料「修改設定」後再預覽；確認＝開始前即時重驗＋建立測驗＋繪製。
+  - 冷＝清除 5.3 診斷暫存後第一次預覽；暖＝同一資料「修改設定」後不改設定再預覽；確認＝開始前即時重驗＋建立測驗＋繪製。
+  - 設定變更後暖重算 (R-1／I40 流程補齊，Howard 2026-12-17 21:06 台北)：預覽後按「修改設定」，在學生端設定頁實際點選
+    正式設定按鈕 (官方級別取消 Level 6：Level 1～6 → Level 1～5) 再預覽；單獨記錄原始值、中位數、最慢，以暖門檻 300 ms 判定。
+    之後的「確認並開始」是確認這次 (改設定後) 的預覽。暖整體判定＝同設定暖預覽、設定變更後暖預覽、確認重驗三組都通過。
+  - 結果記錄題庫題數 (由題庫索引計算) 及作答紀錄筆數；最後一次結果存在本頁資料庫，重新整理後仍可「下載結果 JSON」。
     另以相同輸入直接呼叫正式模組，分列診斷、策略 (含候選／簽章)、正式組卷時間，只作分段參考。
   - 取代資料前的備份、下載、還原核對與 insight-device.html 相同 (同一個還原紀錄：任一量測頁取代資料後都要先還原)。
   - 門檻不變：冷桌機 ≤2 秒、冷手機 ≤4 秒、暖 (預覽重算、確認重驗) ≤300 毫秒；每類 3 次，記錄原始值、中位數及最慢。
@@ -50,6 +54,7 @@
       <li>下載備份檔保存 (必要)。萬一無法在本頁還原，可在 App「設定 → 匯入備份」用這個檔案還原。</li>
       <li>開始量測 (約 3～10 分鐘)。請關閉其他 App、接上電源、螢幕保持開啟。</li>
       <li>還原量測前資料：還原後自動比對學習資料內容一致才算完成。還原前不能重新備份或重新量測。</li>
+      <li>還原完成後按「下載結果 JSON」保存原始結果 (含還原核對)。頁面重新整理後也可以再下載最後一次結果。</li>
     </ol>
   </div>
   <div class="card">
@@ -78,7 +83,7 @@
   <iframe id="app" title="Vocab 6000 (量測中)" src="about:blank"></iframe>
 </main>
 <script type="module">
-import { envCheck, guardState, canonicalBackup, sectionDiff, backupSummary, sha256Hex, readRecovery, writeRecovery, localDay, GUARD_DB, EXCLUDED_FIELDS } from './device-safety.js';
+import { envCheck, guardState, canonicalBackup, backupSummary, sha256Hex, readRecovery, writeRecovery, restoreVerdict, readResult, writeResult, localDay, GUARD_DB, EXCLUDED_FIELDS } from './device-safety.js';
 const $ = s => document.querySelector(s);
 const logEl = $('#log');
 const log = m => { logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
@@ -196,6 +201,27 @@ async function clickPreview() {
   return { ms: performance.now() - t0, kind: s.dataset.smKind, phase: s.dataset.smPhase, k: k ? Number(k.textContent.replace(/[^0-9]/g, '')) : null };
 }
 async function clickEdit() { const b = document.querySelector('[data-sm="edit"]'); if (b) b.click(); await until(() => document.querySelector('[data-qa="start"][data-smart="1"]'), 10000); await frame(); }
+/* 設定變更後暖重算：在學生端設定頁實際點選正式的設定按鈕 (與學生操作相同的點擊事件)；每個情境都改「官方級別」取消 Level 6 */
+const CHANGE = { group: 'years', value: '6', label: '官方級別：取消 Level 6 (Level 1～6 → Level 1～5)' };
+async function changeSetting() {
+  const sel = '[data-cfg="' + CHANGE.group + '"][data-v="' + CHANGE.value + '"]';
+  const b = document.querySelector(sel);
+  if (!b) throw new Error('找不到設定按鈕 (' + CHANGE.label + ')');
+  const before = ((QS.getQz().lastConfig || {}).years || []).slice();
+  const pressed = b.getAttribute('aria-pressed');
+  const t0 = performance.now();
+  b.click();
+  await until(() => { const x = document.querySelector(sel); return x && x.getAttribute('aria-pressed') !== pressed && document.querySelector('[data-qa="start"][data-smart="1"]') ? x : null; }, 10000);
+  await frame();
+  return { renderMs: Math.round(performance.now() - t0), before, after: ((QS.getQz().lastConfig || {}).years || []).slice() };
+}
+/* 題庫題數 (由正式題庫索引計算，不寫死) */
+async function bankInfo() {
+  const ix = await (await fetch('${base}data/quiz/index.json', { cache: 'no-store' })).json();
+  const total = Object.values(ix.counts || {}).reduce((a, b) => a + b, 0);
+  const derived = Object.keys(ix.fingerprints || {}).length;
+  return { total, derived, authored: total - derived, generator: ix.generator || null };
+}
 async function clickConfirm() {
   const t0 = performance.now();
   document.querySelector('[data-sm="confirm"]').click();
@@ -216,19 +242,24 @@ async function first() {
 async function measureUI(runs = 3) {
   const out = {};
   for (const [name, cfg] of Object.entries(SCEN)) {
-    const T = { cold: [], warm: [], confirm: [], legacy: [] }, kinds = [];
+    const T = { cold: [], warm: [], warmChanged: [], confirm: [], legacy: [] }, kinds = [], changes = [];
     for (let k = 0; k < runs; k++) {
       await cleanDraft(); await openSetup(cfg); await chooseSmart();
       L.clearMemo();
       const c = await clickPreview(); T.cold.push(c.ms); kinds.push(c.kind + ':' + c.k);
       await clickEdit();
       const w = await clickPreview(); T.warm.push(w.ms);
-      if (['ready', 'short'].includes(w.kind)) { const f = await clickConfirm(); T.confirm.push(f.result === 'started' ? f.ms : null); kinds.push('confirm:' + f.result); }
+      /* 設定變更後暖重算 (單獨記錄)：修改設定 → 學生端實際改設定 → 再預覽 */
+      await clickEdit();
+      const ch = await changeSetting();
+      const wc = await clickPreview(); T.warmChanged.push(wc.ms); kinds.push('changed:' + wc.kind + ':' + wc.k);
+      changes.push({ ...ch, kind: wc.kind, k: wc.k, ms: Math.round(wc.ms) });
+      if (['ready', 'short'].includes(wc.kind)) { const f = await clickConfirm(); T.confirm.push(f.result === 'started' ? f.ms : null); kinds.push('confirm:' + f.result); }
       else T.confirm.push(null);
       await cleanDraft();
       if (name === 'S1') { await openSetup(cfg); T.legacy.push(await legacyStart()); await cleanDraft(); }
     }
-    out[name] = { cfg, kinds, cold: st(T.cold), warm: st(T.warm), confirm: st(T.confirm), legacy: name === 'S1' ? st(T.legacy) : null };
+    out[name] = { cfg, kinds, cold: st(T.cold), warm: st(T.warm), warmChanged: st(T.warmChanged), changes, confirm: st(T.confirm), legacy: name === 'S1' ? st(T.legacy) : null };
   }
   return out;
 }
@@ -258,7 +289,7 @@ async function measureStages(runs = 3) {
   return Object.fromEntries(Object.entries(T).map(([k, v]) => [k, st(v)]));
 }
 async function mem() { await sleep(300); return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, memo: L.memoInfo(), requests: res0() }; }
-window.__v6kPerf = { snapshot, verify, restore, nsInfo, seed, first, measureUI, measureStages, mem, cleanDraft };
+window.__v6kPerf = { snapshot, verify, restore, nsInfo, seed, first, measureUI, measureStages, mem, cleanDraft, bankInfo, change: CHANGE.label };
 window.dispatchEvent(new Event('v6kperf-ready'));
 `;
 
@@ -344,18 +375,23 @@ $('#run').addEventListener('click', () => busy(async () => {
   log('開啟 App…');
   const w = await openApp();
   const H = w.__v6kPerf;
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，不開始量測。請重新建立並下載備份。');
   const nowCanon = await sha256Hex(canonicalBackup(JSON.parse(await H.snapshot()), { dayLimit: rec.day }));
-  if (nowCanon !== rec.canon) throw new Error('備份後學習資料有變更，為了不遺失這些變更，不開始量測。請重新建立並下載備份。');
+  const recCanon = await sha256Hex(canonicalBackup(JSON.parse(rec.json), { dayLimit: rec.day }));   // 依目前規則由備份內容計算
+  if (nowCanon !== recCanon) throw new Error('備份後學習資料有變更，為了不遺失這些變更，不開始量測。請重新建立並下載備份。');
   REC = await writeRecovery({ ...rec, state: 'replaced', replacedAt: new Date().toISOString(), n: N, profile });
   await refresh();
   log('已確認量測前備份 (SHA-256 ' + rec.sha256.slice(0, 16) + '…)。產生 ' + N.toLocaleString() + ' 筆作答紀錄…');
   let t0 = performance.now(); const n = await H.seed(N); const seedMs = Math.round(performance.now() - t0);
-  log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。開啟測驗設定，第一次預覽 (含模組及題型檔載入，只記錄)…');
+  const bank = await H.bankInfo();
+  log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。題庫 ' + bank.total.toLocaleString() + ' 題 (Authored ' + bank.authored.toLocaleString() + '＋Derived ' + bank.derived.toLocaleString() + '，由題庫索引計算)。');
+  log('開啟測驗設定，第一次預覽 (含模組及題型檔載入，只記錄)…');
   await new Promise(r => setTimeout(r, 1500));
   const m0 = await H.mem();
   const first = await H.first();
   log('第一次預覽：' + first.ms + ' ms (' + first.kind + '，K＝' + first.k + '，請求 ' + first.requests + ' 個)');
-  log('畫面量測：S1 自選 4 題型 50 題、S2 混合 200 題、S3 弱點 50 題；各 3 次 (冷預覽、暖預覽、確認並開始；S1 另量一般選題開始作對照)…');
+  log('畫面量測：S1 自選 4 題型 50 題、S2 混合 200 題、S3 弱點 50 題；各 3 次 (冷預覽、暖預覽、設定變更後暖預覽、確認並開始；S1 另量一般選題開始作對照)…');
+  log('設定變更：' + H.change + '，在學生端設定頁實際點選後再預覽。');
   const ui = await H.measureUI(3);
   const m1 = await H.mem();
   log('分段量測 (S1 直接呼叫正式模組，只作參考)…');
@@ -365,29 +401,41 @@ $('#run').addEventListener('click', () => busy(async () => {
   const coldLimit = profile === 'mobile' ? 4000 : 2000;
   const cold = Math.max(...Object.values(ui).map(s => s.cold ? s.cold.median : Infinity));
   const coldSlow = Math.max(...Object.values(ui).map(s => s.cold ? s.cold.slowest : Infinity));
-  const warmVals = Object.values(ui).flatMap(s => [s.warm, s.confirm]).filter(Boolean);
+  const agg = f => { const v = Object.values(ui).map(s => s[f]).filter(Boolean); return v.length ? { medianMax: Math.max(...v.map(x => x.median)), slowest: Math.max(...v.map(x => x.slowest)) } : { medianMax: null, slowest: null }; };
+  const aSame = agg('warm'), aChanged = agg('warmChanged'), aConfirm = agg('confirm');
+  const warmVals = Object.values(ui).flatMap(s => [s.warm, s.warmChanged, s.confirm]).filter(Boolean);
   const warm = Math.max(...warmVals.map(v => v.median));
   const warmSlow = Math.max(...warmVals.map(v => v.slowest));
-  const missing = Object.entries(ui).filter(([, s]) => !s.cold || !s.warm || !s.confirm || s.confirm.runs.some(x => x == null)).map(([k]) => k);
+  const missing = Object.entries(ui).filter(([, s]) => !s.cold || !s.warm || !s.warmChanged || !s.confirm || s.confirm.runs.some(x => x == null) || s.warmChanged.runs.some(x => x == null)).map(([k]) => k);
   const memStatus = m0.heapMB == null ? 'NOT_MEASURABLE' : 'MEASURED';
-  const pass = { cold: cold <= coldLimit && !missing.length, warm: warm <= 300 && !missing.length, memoryStatus: memStatus };
-  RESULT = { tool: 'tests/perf/smart-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit: ENV.commit || null }, env: ENV.kind, profile, n, device: dev, seedMs, first, ui, stages,
-    memory: { start: m0, afterUI: m1, afterStages: m2 }, thresholds: { coldMs: coldLimit, warmMs: 300 }, verdict: { coldMedianMax: cold, coldSlowest: coldSlow, warmMedianMax: warm, warmSlowest: warmSlow, missing, pass },
+  const ok300 = a => a.medianMax != null && a.medianMax <= 300 && !missing.length;
+  const pass = { cold: cold <= coldLimit && !missing.length, warmSame: ok300(aSame), warmChanged: ok300(aChanged), confirm: ok300(aConfirm), memoryStatus: memStatus };
+  pass.warm = pass.warmSame && pass.warmChanged && pass.confirm;
+  const warmChanged = { change: H.change, thresholdMs: 300, perScenario: Object.fromEntries(Object.entries(ui).map(([k, s]) => [k, { ...s.warmChanged, changes: s.changes }])), medianMax: aChanged.medianMax, slowest: aChanged.slowest, pass: pass.warmChanged,
+    note: '預覽後按「修改設定」，在學生端設定頁實際點選正式設定按鈕後再預覽；從按下「預覽智慧選題」到畫面可操作。單獨記錄，不與同設定暖預覽合併。' };
+  RESULT = { tool: 'tests/perf/smart-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit: ENV.commit || null }, env: ENV.kind, profile, n, bank, device: dev, seedMs, first, ui, warmChanged, stages,
+    memory: { start: m0, afterUI: m1, afterStages: m2 }, thresholds: { coldMs: coldLimit, warmMs: 300 },
+    verdict: { coldMedianMax: cold, coldSlowest: coldSlow, warmMedianMax: warm, warmSlowest: warmSlow, warmSameMedianMax: aSame.medianMax, warmSameSlowest: aSame.slowest, warmChangedMedianMax: aChanged.medianMax, warmChangedSlowest: aChanged.slowest, confirmMedianMax: aConfirm.medianMax, confirmSlowest: aConfirm.slowest, missing, pass },
     safety: { guardDb: GUARD_DB, backupSha256: rec.sha256, backupBytes: rec.bytes, backupDownloaded: true, restore: null },
-    note: '實機量測 (本裝置)；冷＝清除 5.3 診斷暫存後預覽；暖＝同一資料修改設定後再預覽；確認＝開始前即時重驗＋建立測驗＋繪製；3 次取中位數與最慢；記憶體不可量測時維持 PENDING；門檻不變、不豁免' };
+    note: '實機量測 (本裝置)；冷＝清除 5.3 診斷暫存後預覽；暖＝同一資料按「修改設定」後不改設定再預覽；設定變更後暖＝在學生端設定頁實際改設定後再預覽 (單獨記錄)；確認＝(改設定後的預覽) 開始前即時重驗＋建立測驗＋繪製；3 次取中位數與最慢；暖整體＝三組都 ≤300 ms；記憶體不可量測時維持 PENDING；門檻不變、不豁免' };
+  try { await writeResult(RESULT); } catch (e) { log('無法保存結果 (仍可在本頁下載)：' + (e && e.message || e)); }
   for (const [k, s] of Object.entries(ui)) {
     log(k + ' (' + s.kinds.join('、') + ')');
-    for (const f of ['cold', 'warm', 'confirm', 'legacy']) if (s[f]) log('  ' + { cold: '冷預覽', warm: '暖預覽', confirm: '確認並開始', legacy: '一般選題開始 (對照)' }[f] + '：中位數 ' + s[f].median + ' ms，最慢 ' + s[f].slowest + ' ms (' + s[f].runs.join(' / ') + ')');
+    for (const f of ['cold', 'warm', 'warmChanged', 'confirm', 'legacy']) if (s[f]) log('  ' + { cold: '冷預覽', warm: '暖預覽 (同設定)', warmChanged: '設定變更後暖預覽', confirm: '確認並開始', legacy: '一般選題開始 (對照)' }[f] + '：中位數 ' + s[f].median + ' ms，最慢 ' + s[f].slowest + ' ms (' + s[f].runs.join(' / ') + ')');
   }
   for (const [k, v] of Object.entries(stages)) if (v) log('分段 ' + k + '：中位數 ' + v.median + ' ms，最慢 ' + v.slowest + ' ms (' + v.runs.join(' / ') + ')');
   log('記憶體 (MB，瀏覽器不支援時為 null)：開始 ' + m0.heapMB + '、畫面量測後 ' + m1.heapMB + '、分段後 ' + m2.heapMB + '；5.3 暫存 ' + m2.memo.size + '／' + m2.memo.max + '；資源請求累計 ' + m2.requests);
   const tag = ok => '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? '通過' : '未達') + '</span>';
   $('#verdict').innerHTML = '冷預覽中位數最大 ' + cold + ' ms，最慢 ' + coldSlow + ' ms (≤' + coldLimit + ')：' + tag(pass.cold) +
-    '<br>暖預覽／確認重驗中位數最大 ' + warm + ' ms，最慢 ' + warmSlow + ' ms (≤300)：' + tag(pass.warm) +
+    '<br>暖預覽 (同設定) 中位數最大 ' + aSame.medianMax + ' ms，最慢 ' + aSame.slowest + ' ms (≤300)：' + tag(pass.warmSame) +
+    '<br><b>設定變更後暖預覽</b> 中位數最大 ' + aChanged.medianMax + ' ms，最慢 ' + aChanged.slowest + ' ms (≤300)：' + tag(pass.warmChanged) +
+    '<br>確認重驗中位數最大 ' + aConfirm.medianMax + ' ms，最慢 ' + aConfirm.slowest + ' ms (≤300)：' + tag(pass.confirm) +
+    '<br>暖整體 (三組都 ≤300)：' + tag(pass.warm) +
     (missing.length ? '<br><span class="fail">有情境沒有完成 (' + missing.join('、') + ')，不算通過。</span>' : '') +
     '<br>記憶體：' + (memStatus === 'NOT_MEASURABLE' ? '<span class="pending" data-mem="not-measurable">不可量測 (PENDING)</span>' : '已記錄 (開始 ' + m0.heapMB + ' MB → ' + m2.heapMB + ' MB)') +
-    '<br><b>請按「4. 還原量測前資料」。</b>';
-  log('量測完成。請按「4. 還原量測前資料」(還原前不能重新量測)。');
+    '<br>題庫 ' + bank.total.toLocaleString() + ' 題；作答紀錄 ' + n.toLocaleString() + ' 筆' +
+    '<br><b>請按「4. 還原量測前資料」，完成後再按「下載結果 JSON」。</b>';
+  log('量測完成。請按「4. 還原量測前資料」(還原前不能重新量測)，還原核對完成後再按「下載結果 JSON」。');
   $('#copy').disabled = false; $('#save').disabled = false;
 }));
 
@@ -402,11 +450,10 @@ $('#restore').addEventListener('click', () => busy(async () => {
   await new Promise(r => setTimeout(r, 500));
   const w2 = await openApp({ reload: true });     // 重新載入 App，從儲存的資料核對 (不是只看本頁記憶體)
   const after = JSON.parse(await w2.__v6kPerf.snapshot());
-  const diff = sectionDiff(JSON.parse(rec.json), after, { dayLimit: rec.day });
-  const canon = await sha256Hex(canonicalBackup(after, { dayLimit: rec.day }));
-  const verified = !diff.length && canon === rec.canon;
-  const info = { at: new Date().toISOString(), verified, diff, canon, excluded: EXCLUDED_FIELDS.slice() };
-  if (RESULT) RESULT.safety.restore = info;
+  const v = await restoreVerdict(rec.json, after, { dayLimit: rec.day });   // 基準由保存的備份 (已核對 SHA-256) 依目前規則計算
+  const { verified, diff, canon } = v;
+  const info = { at: new Date().toISOString(), verified, diff, canon, expected: v.expected, excluded: EXCLUDED_FIELDS.slice() };
+  if (RESULT && RESULT.safety && RESULT.safety.backupSha256 === rec.sha256) { RESULT.safety.restore = info; try { await writeResult(RESULT); } catch (e) { /* 仍可在本頁下載 */ } }
   window.__v6kPerfHarness.lastRestore = info;
   if (!verified) { log('還原後核對不一致 (' + (diff.join('、') || '內容雜湊不同') + ')。還原紀錄保留，可以再按一次還原，或用下載的備份檔在 App「設定 → 匯入備份」還原。'); return; }
   REC = await writeRecovery({ ...rec, state: 'restored', restoredAt: info.at, restoreCanon: canon });
@@ -414,9 +461,15 @@ $('#restore').addEventListener('click', () => busy(async () => {
   if (W) { W.location.hash = '#/'; }
 }));
 $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(RESULT, null, 2)); log('已複製結果。'); } catch (e) { log('無法複製，請改用下載。'); } });
+/* 下載結果 JSON (原始結果：每次原始值、中位數、最慢、裝置、題庫、還原核對)；手機分頁重新載入後也可下載最後一次結果 */
 $('#save').addEventListener('click', () => {
+  if (!RESULT) return;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(RESULT, null, 2)], { type: 'application/json' }));
-  a.download = 'vocab6000-smart-perf-' + (RESULT.profile || '') + '-' + Date.now() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  const stamp = String(RESULT.at || '').replace(/[:.]/g, '-');
+  a.download = 'vocab6000-smart-perf-' + (RESULT.profile || '') + '-' + ((RESULT.app && RESULT.app.commit) || 'local').slice(0, 12) + '-' + (RESULT.n || '') + '-' + stamp + (RESULT.safety && RESULT.safety.restore && RESULT.safety.restore.verified ? '-restored' : '') + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  log('已提供下載：' + a.download);
 });
 window.__v6kPerfHarness = { get result() { return RESULT; }, get record() { return REC ? { ...REC, json: undefined } : null; }, env: ENV, fileCheck: null, lastRestore: null, ready: false };
 
@@ -424,6 +477,8 @@ window.__v6kPerfHarness = { get result() { return RESULT; }, get record() { retu
 (async () => {
   if (!ENV.ok) { log(ENV.reason); await refresh(); window.__v6kPerfHarness.ready = true; return; }
   try { await readRecovery(); GUARD_OK = true; } catch (e) { GUARD_OK = false; }
+  if (GUARD_OK) { try { RESULT = await readResult(); } catch (e) { RESULT = null; } }
+  if (RESULT) { $('#copy').disabled = false; $('#save').disabled = false; log('可下載上次的量測結果 (' + RESULT.at + '，' + (RESULT.profile === 'mobile' ? '手機' : '桌機') + '，' + Number(RESULT.n || 0).toLocaleString() + ' 筆；' + (RESULT.safety && RESULT.safety.restore ? (RESULT.safety.restore.verified ? '已還原並核對一致' : '還原核對不一致') : '尚未還原') + ')。'); }
   const g = await refresh();
   if (REC && REC.state === 'replaced') log('上次量測後尚未還原。請按「4. 還原量測前資料」。');
   window.__v6kPerfHarness.ready = true;

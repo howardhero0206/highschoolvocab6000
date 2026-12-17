@@ -6,6 +6,8 @@
    - 狀態：armed (已備份、尚未取代) → replaced (已取代為模擬資料) → restored (已還原並核對一致)
      replaced 之後只能還原，不能重新備份或重新量測 (避免用模擬資料覆蓋原備份)
    - 還原後以「學習資料內容」比對：只排除匯出時間、檢查碼、App 資訊及 App 匯入時本來就會改寫的寫入時間 (EXCLUDED_FIELDS)
+     R-1／I40 實機流程補齊 (2026-12-17)：另排除進行中的單字卡練習、智慧複習的 updatedAt (App 匯入時設成匯入時間；
+     v0.18.0 iPhone 實機還原核對不一致的原因)；比對基準由保存的備份內容依目前規則重新計算 (restoreVerdict)
    - 記憶體：瀏覽器不提供 heap 數值 (例如 Safari) 時標記「不可量測」，不算通過
    本檔在 tests/ 之下，不會進入 GitHub Pages 正式產物 (tools/build_site.mjs 禁止 tests/)。
    ========================================================================== */
@@ -56,12 +58,15 @@ export function guardState(rec, { env = { ok: true }, agreed = false } = {}) {
 /* 比對用的標準內容：排除匯出時間、檢查碼、App 資訊，以及 App 匯入 (還原) 時本來就會改寫的「寫入時間」：
    學習計畫設定 updatedAt、每筆智慧複習狀態 updatedAt (紀錄寫入時間，不是排程欄位；due、stability、difficulty 等排程欄位照樣逐筆比對)。
    每日熟悉度快照只比到備份當天 (跨日還原時 App 會自動加上當天快照)。物件鍵排序後輸出。 */
-export const EXCLUDED_FIELDS = Object.freeze(['exportedAt', 'integrity', 'app', 'planner.settings.updatedAt', 'srs.states[].updatedAt', 'analytics.days (備份日之後)']);
+export const EXCLUDED_FIELDS = Object.freeze(['exportedAt', 'integrity', 'app', 'planner.settings.updatedAt', 'srs.states[].updatedAt', 'flashcardSession.updatedAt', 'srs.session.updatedAt', 'analytics.days (備份日之後)']);
 export function canonicalBackup(obj, { dayLimit = null } = {}) {
   const o = JSON.parse(JSON.stringify(obj || {}));
   delete o.exportedAt; delete o.integrity; delete o.app;
   if (o.planner && o.planner.settings && typeof o.planner.settings === 'object') delete o.planner.settings.updatedAt;
   if (o.srs && Array.isArray(o.srs.states)) o.srs.states.forEach(x => { if (x && typeof x === 'object') delete x.updatedAt; });
+  /* 進行中的單字卡練習／智慧複習：App 匯入時把 updatedAt 設成匯入時間 (寫入時間)；進度、題目等其他欄位照樣比對 */
+  if (o.flashcardSession && typeof o.flashcardSession === 'object') delete o.flashcardSession.updatedAt;
+  if (o.srs && o.srs.session && typeof o.srs.session === 'object') delete o.srs.session.updatedAt;
   if (dayLimit && o.analytics && Array.isArray(o.analytics.days)) {
     o.analytics.days = o.analytics.days.filter(d => !(d && typeof d.day === 'string' && d.day > dayLimit));
     if (o.counts && typeof o.counts === 'object' && 'analyticsDays' in o.counts) o.counts.analyticsDays = o.analytics.days.length;
@@ -79,6 +84,16 @@ export function sectionDiff(a, b, opts = {}) {
   return [...new Set([...Object.keys(A), ...Object.keys(B)])].filter(k => stable(A[k]) !== stable(B[k])).sort();
 }
 export function localDay(ms) { const d = new Date(ms); const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+
+/* 還原核對：backupJson＝保存的量測前備份 (呼叫端已核對 SHA-256)，afterObj＝還原後重新載入 App 匯出的備份。
+   比對基準依目前規則由備份內容重新計算 (舊版量測頁保存的 canon 不再是唯一依據，否則規則更新前的紀錄永遠無法完成還原) */
+export async function restoreVerdict(backupJson, afterObj, { dayLimit = null } = {}) {
+  const before = JSON.parse(backupJson);
+  const diff = sectionDiff(before, afterObj, { dayLimit });
+  const expected = await sha256Hex(canonicalBackup(before, { dayLimit }));
+  const canon = await sha256Hex(canonicalBackup(afterObj, { dayLimit }));
+  return { verified: !diff.length && canon === expected, diff, canon, expected };
+}
 
 /* 備份摘要 (筆數)，並確認 counts 與實際內容一致 */
 export function backupSummary(obj) {
@@ -131,4 +146,19 @@ export async function writeRecovery(rec, idb) {
   const back = await readRecovery(idb);
   if (!back || back.sha256 !== rec.sha256 || back.state !== rec.state || (rec.json && back.json !== rec.json)) throw new Error('還原紀錄寫入後核對不一致');
   return back;
+}
+
+/* ---------------- 量測結果 (R-1／I40)：最後一次結果存在同一個資料庫的另一個鍵 (手機分頁被重新載入後仍可下載原始 JSON) ---------------- */
+export const RESULT_KEY = 'smart-last-result';
+export async function readResult(idb) {
+  const db = await openGuard(idb);
+  try {
+    return await new Promise((res, rej) => { const t = db.transaction(GUARD_STORE, 'readonly'); const g = t.objectStore(GUARD_STORE).get(RESULT_KEY); g.onsuccess = () => res(g.result || null); g.onerror = () => rej(g.error); });
+  } finally { db.close(); }
+}
+export async function writeResult(result, idb) {
+  const db = await openGuard(idb);
+  try {
+    await new Promise((res, rej) => { const t = db.transaction(GUARD_STORE, 'readwrite'); t.objectStore(GUARD_STORE).put(JSON.parse(JSON.stringify(result)), RESULT_KEY); t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('寫入中止')); });
+  } finally { db.close(); }
 }
