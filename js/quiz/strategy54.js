@@ -56,7 +56,7 @@ async function prefetch(qs, fpFn, pre) {
 }
 
 /* 候選描述 (旗標全部來自正式閘門；PHASE5_4B_STRATEGY_SPEC.md §3)。同步：只用快照當下的內容簽章、核准指紋及已算好的內容指紋 */
-function describe(q, type, { origin, available, downloaded, active, fpFn, pre, sigs, need, fpOn }) {
+function describe(q, type, { origin, available, downloaded, active }, { fpFn, pre, sigs, need, fpOn }) {
   const st = q.reviewStatus;
   const derived = origin === 'derived';
   const csig = contentSig(q);
@@ -89,7 +89,8 @@ function snapshotOf({ scope, types, activeIds, offline }, fpFn, pre) {
   const levels = [...new Set(scope.map(x => x.s.ceecLevel))].sort((a, b) => a - b);
   const out = [], notLoaded = [], offlineSenses = {}, sigs = new Map(), need = [];
   const fpOn = bank.hasFingerprints();
-  const desc = (q, type, o) => out.push(describe(q, type, { ...o, fpFn, pre, sigs, need, fpOn }));
+  const ctx = { fpFn, pre, sigs, need, fpOn };
+  const desc = (q, type, o) => out.push(describe(q, type, o, ctx));
   const miss = (type, level) => { if (!notLoaded.some(x => x.type === type && x.level === level)) notLoaded.push({ type, level }); };
   for (const type of types) {
     if (!TYPE_BY_KEY[type]) continue;

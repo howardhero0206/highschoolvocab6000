@@ -367,15 +367,16 @@ export function stemKey(q, data) {
 */
 const derivedQ = q => !!(q && (q.ruleId || q.origin === 'derived' || q.source === 'lexicon-auto' || q.source === 'example-auto'));
 /* Phase 5.4B 智慧選題准入憑證簽章 (F54B-01；F54B-02 擴大到全部來源)。strategy54 簽發憑證與組題器核對共用同一組函式。
-   - admissionContent：題目物件全部欄位 (鍵排序) 的 JSON，只略過題庫外層標示 (bankId、bankTitle、reviewBy)。涵蓋題型、題號、
-     字義、詞條、配對成員、題幹、選項 (含順序)、答案、可接受答案、解析、翻譯、難度、來源、審查／驗證狀態等影響選題與呈現的欄位
+   - admissionContent：題目物件全部欄位的 JSON (不略過任何欄位)。涵蓋題型、題號、字義、詞條、配對成員、題幹、選項 (含順序)、
+     答案、可接受答案、解析、翻譯、難度、來源、審查／驗證狀態、教師題庫標示等影響選題與呈現的欄位。
+     不排序鍵 (效能)：策略與組題器讀的是同一個題庫物件或同一建構方式的副本 (鍵順序相同)；若將來出現鍵順序不同的等價副本，
+     結果只會是簽章不同 → 不出 (fail-closed)，不會讓內容不同的題目通過
    - contentSig：上式的 64 位元雜湊 (兩條 32 位元乘法雜湊，同步、只在記憶體；用於變更偵測，不是安全用途)
    - admissionSig：所有來源 'c:'＋內容簽章；Derived 另加目前核心索引的正式核准指紋 ('d:'＋內容簽章＋':'＋核准指紋)。
      approved 參數讓策略以「同一個同步區段內讀到的核准指紋」簽發 (F54B-02 B)；組題器核對時即時讀取。
      不擴張 Authored／學測模擬／教師題的授權制度 (只綁定內容與資格狀態，不要求核准指紋) */
-const ADMIT_SKIP = new Set(['bankId', 'bankTitle', 'reviewBy']);
 export function admissionContent(q) {
-  return JSON.stringify(Object.keys(q).filter(k => !ADMIT_SKIP.has(k)).sort().map(k => [k, q[k]]));
+  return JSON.stringify(q);
 }
 const h64 = s => {
   let a = 0xdeadbeef, b = 0x41c6ce57;
