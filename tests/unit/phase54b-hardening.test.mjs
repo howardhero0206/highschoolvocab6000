@@ -209,7 +209,9 @@ test('F54B-01 本機教師題：策略擋下的教師題不得經教師題池入
     assert.ok(!qids(built).includes(T.questionId), '智慧模式經教師題池選入了沒有准入憑證的題目');
     assertAdmitted(a.r, built, '教師題');
     assert.ok(built.admission.rejected['not-admitted'] >= 1);
-    const admit = new Map([...a.r.hints.admit, [T.questionId, B.admissionSig(T)]]);
+    /* F54B-02：教師題憑證綁定題庫中的題目內容 (含載入時加上的 local 等資格欄位)，以題庫物件簽章 (與策略相同) */
+    const TQ = bank.teacherPool('word-choice').find(q => q.questionId === T.questionId);
+    const admit = new Map([...a.r.hints.admit, [T.questionId, B.admissionSig(TQ)]]);
     const withTicket = a.build({ admit });
     assert.ok(qids(withTicket).includes(T.questionId), '有准入憑證時教師題照常 (證明路徑可達、閘門才是排除原因)');
   } finally { await Q.deleteBank('f54b01-teacher'); }

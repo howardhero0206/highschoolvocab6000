@@ -380,7 +380,7 @@ test('X05 回歸：沒有智慧提示時 buildQuiz 與 5.4A FINAL (dca21bf 凍�
   assert.ok(n >= 200);
 });
 
-test('候選順序 (正式多候選組)：只依序試列出的候選；列出的都不能用就不出 (不回到未列出的候選)；preferQuestion 優先', () => {
+test('候選順序 (正式多候選組)：只依序試列出的候選；列出的都不能用就不出 (不回到未列出的候選)；preferQuestion 只在順序內優先', () => {
   for (const g of groups.slice(0, 30)) {
     const scope = H.scopeFrom(data, [g.senseId]);
     const cfg = H.cfgFor(B, g.type, 'custom', 10);
@@ -398,8 +398,10 @@ test('候選順序 (正式多候選組)：只依序試列出的候選；列出�
       const t = [];
       B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ids.slice().reverse()]]), admit, trace: t });
       assert.ok(t.some(x => x.stage === 'make' && x.via === 'strategy'));
-      const pq = B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, [ids[1]]]]), admit, preferQuestion: new Map([[g.senseId, [ids[0]]]]) }).questions.map(q => q.questionId);
-      assert.deepEqual(pq, [ids[0]], 'D54-3 preferQuestion 先於策略順序');
+      /* F54B-02 C：智慧選題模式的 preferQuestion 只在策略核准的順序內優先 (順序外的偏好題號不選，改依順序) */
+      const pq = ord => B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ord]]), admit, preferQuestion: new Map([[g.senseId, [ids[0]]]]) }).questions.map(q => q.questionId);
+      assert.deepEqual(pq([ids[1], ids[0]]), [ids[0]], 'D54-3 preferQuestion 在策略順序內優先');
+      assert.deepEqual(pq([ids[1]]), [ids[1]], 'F54B-02 順序外的 preferQuestion 不得選入');
     }
   }
 });

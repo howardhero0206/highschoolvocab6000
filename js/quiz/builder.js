@@ -8,7 +8,6 @@ import { QUIZ_TYPES, TYPE_BY_KEY, AUTO_TYPES, SIZES, PER_QUESTION_SECONDS, WHOLE
 import { rngFor, shuffle, balancedPositions, composeMatching, buildIndex, GENERATOR_VERSION } from './generate.js';
 import { leftOrderOf } from './matching.js';
 import * as bank from './bank.js';
-import { fpCanon } from './fingerprint.js';
 
 export const CONFIG_VERSION = 1;
 export const CUSTOM_SIZE_MAX = 200;
@@ -296,12 +295,13 @@ export function stemKey(q, data) {
   回傳 { questions:[snap], skipped, types }；智慧選題模式另回傳 admission { error, admitted, built, shortfall, rejected } (只在記憶體，不保存)
 
   Phase 5.4A (A-04)：同字義同題型有多個候選時由 pickCandidate 選題 (普通題與偏好題型迴圈共用)：
+    0. Phase 5.4B 智慧選題模式 (有 admit 或 candidateOrder) → 只依序試此字義此題型 candidateOrder 列出的候選
+       (偏好題號只在順序內優先；仍逐題 legal)，缺少／為空／都不合法就不出，不回到未列出的候選，也不執行下面 1、2
+       (F54B-02：preferQuestion 不得繞過)。一般選題不執行本段，行為與 5.4A 逐位元相同；配對題、學測模擬題不經 pickCandidate，維持原題池規則
     1. 有合法的偏好題號 (preferQuestion，依序第一個屬於此題型、仍是候選且合法的題號) → 選它
-    1b. Phase 5.4B：有此字義此題型的 candidateOrder → 只依序試列出的候選 (仍逐題 legal)，都不合法就不出，不回到未列出的候選
-        (沒有 candidateOrder 時本段不執行，行為與 5.4A 逐位元相同；配對題、學測模擬題不經 pickCandidate，維持原題池規則)
     Phase 5.4B F54B-01 (智慧選題准入 fail-closed)：plan 有 admit 或 candidateOrder ＝智慧選題模式 (只由 strategy54 產生)。
       每道入卷題目 (普通題、偏好題號、偏好題型迴圈、補題迴圈、配對題池、學測模擬題池、教師題) 都必須在 admit 內且簽章相同
-      (admissionSig：Derived＝內容正規化雜湊＋目前核准指紋；策略計算後內容或核准指紋改變 → 簽章不同＝憑證過期 → 不出)；
+      (admissionSig：所有來源綁定題目內容及選題資格，Derived 另綁定目前核准指紋 (F54B-02)；策略計算後改變 → 簽章不同＝憑證過期 → 不出)；
       普通題沒有此字義此題型的 candidateOrder → 不出 (不回到一般選題)；動態組合配對題不是策略候選 → 不出；
       缺少 admit (只有 candidateOrder) → 一律不出 (missing-admission)。不足時以 admission.shortfall 如實回報，不以未核准候選補足。
       沒有智慧提示 (一般選題、考試、重測、學習計畫) 時這些檢查都不執行，與 5.4A FINAL 逐位元相同。
@@ -311,14 +311,29 @@ export function stemKey(q, data) {
     入選一律經 make。候選亂數不使用主亂數流，所以只有單一候選的組合與以前逐項相同。
 */
 const derivedQ = q => !!(q && (q.ruleId || q.origin === 'derived' || q.source === 'lexicon-auto' || q.source === 'example-auto'));
-/* Phase 5.4B F54B-01：智慧選題准入憑證簽章 (strategy54 建立憑證與組題器核對共用同一函式)
-   - contentSig：題目內容正規化字串 (與核准內容指紋相同的投影 fpCanon) 的兩個 FNV-1a 32 位元雜湊 (同步、只在記憶體)
-   - admissionSig：Derived 題 (資格取決於內容指紋＝核准指紋) → 內容雜湊＋目前核心索引核准指紋；其他來源 → 'id' (只核對題號在准入清單) */
-const fnv = (s, h) => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(16).padStart(8, '0'); };
-export function contentSig(q) { const c = fpCanon(q); return fnv(c, 2166136261) + fnv(c, 0x9e3779b9); }
-export function admissionSig(q, csig = null) {
-  if (!derivedQ(q)) return 'id';
-  return (csig || contentSig(q)) + ':' + (bank.fingerprintOf(q.questionId) || '-');
+/* Phase 5.4B 智慧選題准入憑證簽章 (F54B-01；F54B-02 擴大到全部來源)。strategy54 簽發憑證與組題器核對共用同一組函式。
+   - admissionContent：題目物件全部欄位 (鍵排序) 的 JSON，只略過題庫外層標示 (bankId、bankTitle、reviewBy)。涵蓋題型、題號、
+     字義、詞條、配對成員、題幹、選項 (含順序)、答案、可接受答案、解析、翻譯、難度、來源、審查／驗證狀態等影響選題與呈現的欄位
+   - contentSig：上式的 64 位元雜湊 (兩條 32 位元乘法雜湊，同步、只在記憶體；用於變更偵測，不是安全用途)
+   - admissionSig：所有來源 'c:'＋內容簽章；Derived 另加目前核心索引的正式核准指紋 ('d:'＋內容簽章＋':'＋核准指紋)。
+     approved 參數讓策略以「同一個同步區段內讀到的核准指紋」簽發 (F54B-02 B)；組題器核對時即時讀取。
+     不擴張 Authored／學測模擬／教師題的授權制度 (只綁定內容與資格狀態，不要求核准指紋) */
+const ADMIT_SKIP = new Set(['bankId', 'bankTitle', 'reviewBy']);
+export function admissionContent(q) {
+  return JSON.stringify(Object.keys(q).filter(k => !ADMIT_SKIP.has(k)).sort().map(k => [k, q[k]]));
+}
+const h64 = s => {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0');
+};
+export function contentSig(q) { return h64(admissionContent(q)); }
+export function admissionSig(q, csig = null, approved = undefined) {
+  const c = csig || contentSig(q);
+  if (!derivedQ(q)) return 'c:' + c;
+  return 'd:' + c + ':' + ((approved === undefined ? bank.fingerprintOf(q.questionId) : approved) || '-');
 }
 export function buildQuiz(plan) {
   const { data, cfg, scope, avail } = plan;
@@ -399,6 +414,21 @@ export function buildQuiz(plan) {
       memo.set(i, ok);
       return ok;
     };
+    // Phase 5.4B 智慧選題模式 (F54B-01／F54B-02)：只依策略核准的此字義此題型候選順序 (策略以正式閘門核對、准入憑證簽發的範圍)。
+    //   缺少或為空 → 不出 (no-order)，preferQuestion 也不得繞過；偏好題號 (D54-3 最近答錯題號) 只在順序內優先，其餘依順序；
+    //   每題仍經 legal (准入 → usable → 指紋 → stemTaken)；都不合法就不出，不回到未列出的候選 (fail-closed)
+    if (admit) {
+      const ord = candQ && candQ.get(type + '|' + sid);
+      if (!Array.isArray(ord) || !ord.length) { if (!rejected.has(type + '|' + sid)) rejected.set(type + '|' + sid, 'no-order'); return null; }
+      const pref = preferQ && preferQ.get(sid);
+      const tries = (Array.isArray(pref) ? pref.filter(qid => ord.includes(qid)).map(qid => [qid, 'prefer']) : []).concat(ord.map(qid => [qid, 'strategy']));
+      for (const [qid, via] of tries) {
+        const i = cands.findIndex(c => c.questionId === qid);
+        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via };
+      }
+      return null;
+    }
+    // 一般選題 (與 5.4A FINAL 相同)：偏好題號 → 獨立亂數起點循環
     const pref = preferQ && preferQ.get(sid);
     if (Array.isArray(pref)) {
       for (const qid of pref) {
@@ -406,18 +436,6 @@ export function buildQuiz(plan) {
         if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'prefer' };
       }
     }
-    // Phase 5.4B：智慧選題的候選順序 (已由策略 adapter 以正式閘門核對)。有此字義此題型的順序時只依序試列出的候選，
-    // 每題仍經 legal (usable → 指紋 → stemTaken)；全部不合法就不出這個組合，不回到未列出的候選 (fail-closed)
-    const ord = candQ && candQ.get(type + '|' + sid);
-    if (Array.isArray(ord)) {
-      for (const qid of ord) {
-        const i = cands.findIndex(c => c.questionId === qid);
-        if (i >= 0 && legal(i)) return { q: cands[i], pos: i, n, via: 'strategy' };
-      }
-      return null;
-    }
-    // F54B-01：智慧選題模式沒有此字義此題型的候選順序 → 策略沒有核准任何候選，不回到一般選題
-    if (admit) { if (!rejected.has(type + '|' + sid)) rejected.set(type + '|' + sid, 'no-order'); return null; }
     const k = n > 1 ? Math.floor(rngFor('cand:' + seed + ':' + type + ':' + sid)() * n) : 0;
     for (let j = 0; j < n; j++) {
       const i = (k + j) % n;

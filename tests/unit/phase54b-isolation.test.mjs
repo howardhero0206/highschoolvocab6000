@@ -87,7 +87,7 @@ test('S07 不寫死基準統計 (74、12,166、10,189、1,176 等)；題數全�
   }
 });
 
-test('S08 buildQuiz 的 5.4B 變更：pickCandidate 選填候選順序＋智慧模式准入 (F54B-01)；沒有提示時不執行', () => {
+test('S08 buildQuiz 的 5.4B 變更：pickCandidate 選填候選順序＋智慧模式准入 (F54B-01／F54B-02)；沒有提示時不執行', () => {
   const s = code('js/quiz/builder.js');
   assert.equal((s.match(/candQ/g) || []).length, 3, 'candQ 只宣告一次、使用兩次');
   assert.match(s, /const candQ = plan\.candidateOrder instanceof Map \? plan\.candidateOrder : null;/);
@@ -99,7 +99,13 @@ test('S08 buildQuiz 的 5.4B 變更：pickCandidate 選填候選順序＋智慧�
   assert.match(s, /if \(admit && !admitted\(q\)\) \{\n\s+if \(trace\) tr\(type, q, 'admission'/);
   assert.equal((s.match(/if \(admit && !admitted\(q\)\) continue;/g) || []).length, 3, '學測模擬、固定配對、教師題');
   assert.match(s, /if \(admit\) \{ if \(!rejected\.has\('matching\|dynamic'\)\)/);
-  assert.match(s, /if \(admit\) \{ if \(!rejected\.has\(type \+ '\|' \+ sid\)\)/);
+  /* F54B-02 C：智慧模式先取此字義此題型的候選順序，缺少或為空就 no-order (preferQuestion 不得繞過)；偏好題號只在順序內；
+     一般選題 (admit 為 null) 的偏好題號→亂數起點與 5.4A 相同，且在智慧模式區塊之後 */
+  assert.match(s, /if \(admit\) \{\n\s+const ord = candQ && candQ\.get\(type \+ '\|' \+ sid\);\n\s+if \(!Array\.isArray\(ord\) \|\| !ord\.length\) \{ if \(!rejected\.has\(type \+ '\|' \+ sid\)\) rejected\.set\(type \+ '\|' \+ sid, 'no-order'\); return null; \}/);
+  assert.match(s, /pref\.filter\(qid => ord\.includes\(qid\)\)/);
+  const pc = s.slice(s.indexOf('const pickCandidate'), s.indexOf('// 題型配額'));
+  assert.ok(pc.indexOf('if (admit) {') < pc.indexOf("via: 'prefer' };"), '智慧模式區塊在一般選題偏好題號之前');
+  assert.equal((pc.match(/return null;/g) || []).length, 4, '沒有候選、no-order、智慧模式都不合法、一般選題都不合法');
   /* 入卷只有 make 與固定配對題 (out.push) 兩處，固定配對題之前已檢查准入 */
   const body = s.slice(s.indexOf('export function buildQuiz'), s.indexOf('export function cloneQuestions'));
   assert.equal((body.match(/out\.push\(/g) || []).length, 3, 'make、固定配對、動態配對 (智慧模式已先 return)');

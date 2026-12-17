@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.18.0';
-const BUILD = 'b0b9f1419aaa';
+const BUILD = '92acfea9ede6';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -94,7 +94,7 @@ const CORE = [
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
   ["js/quiz/availability.js","6da976c5dda2803e8bf8c9e8f416fa88d996ae7b3dae248ca91b59db654094e0",5979],
   ["js/quiz/bank.js","0f65e76af4fd509a663cbbdd59b1c44cda312e4bdf98b272bc1fd7a380769fa8",21102],
-  ["js/quiz/builder.js","e8fa29d33863b82d83fb00e1519ba4cb3e9c7a8f2dba300bdd301d4c7231ce32",35106],
+  ["js/quiz/builder.js","63045ae752fa93bb074f9042212aeadecb4306956e70395c52f7869c7d726c90",36752],
   ["js/quiz/derived-ref.js","43bb2c6750e5373010be0d03fa100dd41b6ac2202ca580ec21fb0a108c961b70",17972],
   ["js/quiz/draft-void.js","062deaac589c9a012a6b7bba81aa5d278a81205eee6d924d80abf9fa853260f6",5918],
   ["js/quiz/fingerprint.js","ee93e82fb62019b93bf0f0f524b0d44543dd24d7899f1c31852fbb354de14c46",4166],
@@ -112,7 +112,7 @@ const CORE = [
   ["js/quiz/runner.js","cd8fe4c7c6cfa0d14cef653183071d5ea28538270cd9cfda6e396c17191ff03f",32382],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
   ["js/quiz/scoring.js","00d15e19d43c0f39ddf60da775ba789abd64f7972428a5317582f165547068d3",7821],
-  ["js/quiz/strategy54.js","06f8981c81f60345e5057838ef566be3e896c152a379a2e815bd1fed306d9093",11650],
+  ["js/quiz/strategy54.js","19baf0bb2e963ecc052323befe9adff61b5431463a1dd561c3ffcaf9c4cab37a",13907],
   ["js/quiz/teacher.js","45420f4a57b85e6176eeec471f49105ba6ba8f6be76cdef5b1bc76575a882f76",27419],
   ["js/quiz/types.js","d0fb27720af7efb283840ebf886df44fc61732a6dc58c065cd8ce3cd70055773",9073],
   ["js/quiz/validate.js","b43e40e7645b7d94dd66789e2e6f1f37efe2714bfd51587d10769745fc12c906",10615],

@@ -9,6 +9,8 @@
      仍由唯一正式組卷器 buildQuiz 逐題核對、去重、配額、計分 (本模組不組卷、不計分、不寫入)。
    - Final Hardening F54B-01：提示另帶准入憑證 admit (策略核准的每個候選題號 → builder.admissionSig 簽章)；
      buildQuiz 在智慧選題模式只出有憑證且簽章仍相同的題目 (所有出題路徑)，沒有核准候選就不出、不退回一般選題。
+  - F54B-02：所有來源的憑證綁定題目內容及選題資格 (Derived 另綁定核准指紋)；候選描述、內容指紋、核准指紋及簽章
+     在同一個同步快照內取得 (非同步計算內容指紋後重新快照，期間改變就重算或不核准)，不簽發不一致的憑證。
    - 不寫入 IndexedDB／localStorage／Cache Storage／FSRS，不新增策略持久化欄位 (D54-4)，不保存為下次預設 (D54-6)。
    - 呼叫前題庫要先載入 (與 buildQuiz 相同；本模組不下載題庫檔)：尚未載入且在線 → types-not-loaded (不以部分候選排序)。
    ========================================================================== */
@@ -32,25 +34,34 @@ export function livePolicy() {
   return { types: Object.fromEntries(QUIZ_TYPES.map(t => [t.key, (p && p[t.key]) || DEFAULT_TYPE_POLICY[t.key]])) };
 }
 
-/* 內容指紋快取 (F54B-01)：以題目物件為鍵，並記錄計算當時的內容簽章 (contentSig，同步)；每次使用前重新算簽章比對，
-   內容改變 (含同一物件原地修改) → 重新計算 SHA-256；題庫重新載入是新物件 → 重新計算。核准指紋 (核心索引) 每次即時讀取，不快取。
-   測試注入的指紋函式不經快取。 */
+/* 內容指紋 (SHA-256) 快取 (F54B-01)：以題目物件為鍵，記錄「計算時的內容簽章」c；只有目前內容簽章相同才沿用 (同一物件原地修改
+   → 重新計算；題庫重新載入是新物件 → 重新計算)。核准指紋 (核心索引) 每次在快照內即時讀取，不快取。
+   正式指紋函式用全域快取；測試注入的指紋函式只用本次呼叫的暫存 (pre)。 */
 const fpMemo = new WeakMap();
-async function contentFp(q, fn, csig) {
-  if (fn !== fingerprint) return fn(q);
-  const m = fpMemo.get(q);
-  if (m && m.c === csig) return m.fp;
-  const v = await fn(q);
-  fpMemo.set(q, { c: csig, fp: v });
-  return v;
+const known = (q, csig, fpFn, pre) => {
+  const m = pre.get(q) || (fpFn === fingerprint ? fpMemo.get(q) : null);
+  return m && m.c === csig ? m : null;
+};
+/* 非同步預先計算內容指紋 (F54B-02 B)：呼叫前後各算一次內容簽章，期間內容改變就不保存 (由下一輪快照重新判定) */
+async function prefetch(qs, fpFn, pre) {
+  for (const q of qs) {
+    const c = contentSig(q);
+    if (known(q, c, fpFn, pre)) continue;
+    const fp = await fpFn(q);
+    if (contentSig(q) !== c) continue;
+    const m = { c, fp };
+    pre.set(q, m);
+    if (fpFn === fingerprint) fpMemo.set(q, m);
+  }
 }
 
-/* 候選描述 (旗標全部來自正式閘門；PHASE5_4B_STRATEGY_SPEC.md §3) */
-async function describe(q, type, { origin, available, downloaded, active, fpFn, sigs }) {
+/* 候選描述 (旗標全部來自正式閘門；PHASE5_4B_STRATEGY_SPEC.md §3)。同步：只用快照當下的內容簽章、核准指紋及已算好的內容指紋 */
+function describe(q, type, { origin, available, downloaded, active, fpFn, pre, sigs, need, fpOn }) {
   const st = q.reviewStatus;
   const derived = origin === 'derived';
-  const fpOn = bank.hasFingerprints();
-  const cur = derived ? (fpOn ? bank.fingerprintOf(q.questionId) : null) : undefined;
+  const csig = contentSig(q);
+  const approved = derived ? bank.fingerprintOf(q.questionId) || null : undefined;
+  const cur = derived && fpOn ? approved : null;
   const d = {
     id: q.questionId, type, origin,
     verified: bank.usable(q), reviewed: REVIEWED.has(st), active: active && q.validationStatus !== 'failed',
@@ -60,25 +71,25 @@ async function describe(q, type, { origin, available, downloaded, active, fpFn, 
   if (type === 'matching') d.senseIds = Array.isArray(q.pairs) ? q.pairs.map(p => p.senseId) : [];
   else d.senseId = q.senseId;
   if (derived) {
-    const csig = contentSig(q);
     d.currentFingerprint = cur || null;
-    d.fingerprint = cur ? await contentFp(q, fpFn, csig) : null;
-    sigs.set(q.questionId, admissionSig(q, csig));
-  } else sigs.set(q.questionId, admissionSig(q));
+    const m = cur ? known(q, csig, fpFn, pre) : null;
+    d.fingerprint = m ? m.fp : null;           // 未知 (內容改變或尚未計算) → null＝指紋不符，不核准
+    if (cur && !m) need.push(q);
+  }
+  sigs.set(q.questionId, admissionSig(q, csig, approved));
   if (origin === 'local') d.localPermitted = bank.usable(q) && !!(q.local === true);
   if (type === 'gsat-mock') d.difficulty = q.difficulty || null;
   return d;
 }
 
-/*
-  以正式閘門列出範圍內、所選題型的全部候選。
-  scope：[{ s, e }]；types：模型題型；activeIds：目前字庫有效字義；offline：離線 (未下載的分檔不能用)
-  回傳 { candidates, notLoaded:[{type, level}], offlineSenses:{type: 字義數}, sigs: Map(題號 → 准入簽章) }
-*/
-export async function candidatesFor({ scope, types, activeIds, offline = false, fpFn = fingerprint }) {
+/* 一次同步快照：以正式閘門列出範圍內、所選題型的全部候選並描述、簽章 (期間沒有 await，內容、內容指紋、核准指紋、
+   題庫載入狀態屬於同一狀態)。need：需要 (重新) 計算內容指紋的 Derived 候選 */
+function snapshotOf({ scope, types, activeIds, offline }, fpFn, pre) {
   const ids = new Set(scope.map(x => x.s.senseId));
   const levels = [...new Set(scope.map(x => x.s.ceecLevel))].sort((a, b) => a - b);
-  const out = [], notLoaded = [], offlineSenses = {}, sigs = new Map();
+  const out = [], notLoaded = [], offlineSenses = {}, sigs = new Map(), need = [];
+  const fpOn = bank.hasFingerprints();
+  const desc = (q, type, o) => out.push(describe(q, type, { ...o, fpFn, pre, sigs, need, fpOn }));
   const miss = (type, level) => { if (!notLoaded.some(x => x.type === type && x.level === level)) notLoaded.push({ type, level }); };
   for (const type of types) {
     if (!TYPE_BY_KEY[type]) continue;
@@ -86,11 +97,11 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       if (!bank.mockReady(levels)) levels.forEach(l => { if (!bank.mockReady([l])) miss(type, l); });
       for (const q of bank.mockAll()) {
         if (q.questionType !== 'gsat-mock' || !ids.has(q.senseId)) continue;
-        out.push(await describe(q, type, { origin: 'authored', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
+        desc(q, type, { origin: 'authored', available: true, downloaded: true, active: activeIds.has(q.senseId) });
       }
       for (const q of bank.teacherAll()) {
         if (q.questionType !== 'gsat-mock' || !ids.has(q.senseId)) continue;
-        out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
+        desc(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId) });
       }
       continue;
     }
@@ -101,7 +112,7 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       for (const qid of bank.matchingIndex(ids)) if (!have.has(qid)) levels.forEach(l => { if (!bank.typeLoaded('matching', l)) miss(type, l); });
       for (const q of loaded) {
         if (!Array.isArray(q.pairs) || !q.pairs.some(p => ids.has(p.senseId))) continue;
-        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available: listed.has(q.questionId), downloaded: true, active: q.pairs.every(p => activeIds.has(p.senseId)), fpFn, sigs }));
+        desc(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available: listed.has(q.questionId), downloaded: true, active: q.pairs.every(p => activeIds.has(p.senseId)) });
       }
       continue;
     }
@@ -113,15 +124,36 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       }
       const available = bank.hasAuto(sid, type);
       for (const q of bank.autoCandidates(type, sid)) {
-        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available, downloaded: true, active: activeIds.has(sid), fpFn, sigs }));
+        desc(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available, downloaded: true, active: activeIds.has(sid) });
       }
     }
     for (const q of bank.teacherAll()) {
       if (q.questionType !== type || !ids.has(q.senseId)) continue;
-      out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
+      desc(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId) });
     }
   }
-  return { candidates: out, notLoaded, offlineSenses, sigs };
+  return { candidates: out, notLoaded, offlineSenses, sigs, need };
+}
+
+/*
+  以正式閘門列出範圍內、所選題型的全部候選 (F54B-02 B：兩階段)。
+  1. 同步快照；Derived 內容指紋都已知 (暖快取) → 直接回傳，期間沒有任何 await
+  2. 否則非同步計算缺少的內容指紋，再取一次完整同步快照 (重新讀取內容、核准指紋、載入狀態)；期間有改變 → 再計算，
+     最多 FP_ROUNDS 輪；仍無法確定的 Derived 候選內容指紋＝null (指紋不符，不核准、不簽發可用的憑證)
+  回傳的描述與准入簽章 sigs 一律出自最後一次同步快照 (同一有效狀態)。
+  scope：[{ s, e }]；types：模型題型；activeIds：目前字庫有效字義；offline：離線 (未下載的分檔不能用)
+  回傳 { candidates, notLoaded:[{type, level}], offlineSenses:{type: 字義數}, sigs: Map(題號 → 准入簽章) }
+*/
+const FP_ROUNDS = 3;
+export async function candidatesFor({ scope, types, activeIds, offline = false, fpFn = fingerprint }) {
+  const pre = new Map(), ctx = { scope, types, activeIds, offline };
+  let s = snapshotOf(ctx, fpFn, pre);
+  for (let r = 0; r < FP_ROUNDS && s.need.length; r++) {
+    await prefetch(s.need, fpFn, pre);
+    s = snapshotOf(ctx, fpFn, pre);
+  }
+  const { need, ...rest } = s;
+  return { ...rest, unresolved: need.length };
 }
 
 /* 入口 → 測驗設定 mode (與 views/quiz.js 及 entry53 相同) */
@@ -162,11 +194,11 @@ export async function adaptivePlan(opts = {}) {
   const input = modelInput({ base, scope, evidence: ev, candidates: c.candidates });
   const out = A.plan(input);
   if (Object.keys(c.offlineSenses).length) out.blocked['offline-not-downloaded'] = Object.values(c.offlineSenses).reduce((a, b) => a + b, 0);
-  /* 5. 准入憑證 (F54B-01)：模型核准的每個候選 (含配對題、學測模擬題特殊池) → 簽章 */
+  /* 5. 准入憑證 (F54B-01／F54B-02)：模型核准的每個候選 (含配對題、學測模擬題特殊池) → 最後同步快照的簽章 (步驟 4、5 沒有 await) */
   const hints = A.toBuildHints(out);
   if (hints) hints.admit = new Map(Object.values(out.candidateOrder).flat().map(id => [id, c.sigs.get(id)]));
   return res(out.status, {
     plan: out, hints,
-    info: { algorithmVersion: ev.algorithmVersion || null, candidates: c.candidates.length, exposures: input.exposures.length, scope: input.scope.length, offlineSenses: c.offlineSenses },
+    info: { algorithmVersion: ev.algorithmVersion || null, candidates: c.candidates.length, exposures: input.exposures.length, scope: input.scope.length, offlineSenses: c.offlineSenses, unresolvedFingerprints: c.unresolved },
   });
 }
