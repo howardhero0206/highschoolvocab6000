@@ -140,3 +140,37 @@ test('不變：即時重驗、權杖比對、開始邊界核對、候選／准�
   assert.match(st, /hints\.admit = new Map\(/);
   assert.doesNotMatch(src('js/quiz/builder.js'), /bySenseMemo|reuseAsOf/);
 });
+
+/* ------------------------------ 5. 其他沿用 (GREEN 時補上的回歸守門) ------------------------------ */
+test('activeErrorSet：與 notebookItems 篩選 (未隱藏、未改善) 的結果及順序完全相同 (含已改善、已隱藏、重測答對、之後又答錯)', () => {
+  let x = 7; const rnd = () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+  const rs = [];
+  for (let i = 0; i < 4000; i++) {
+    const sid = 'E' + Math.floor(rnd() * 300) + '-S1';
+    const o = rnd();
+    rs.push(R(i, sid, o < 0.5 ? 'correct' : o < 0.9 ? 'wrong' : 'unanswered', T0 - Math.floor(rnd() * 90 * 86400000)));
+  }
+  rs.sort((a, b) => a.at - b.at);
+  const stats = NB.bySense(rs);
+  const notes = {};
+  for (const m of stats.values()) {
+    const k = rnd();
+    if (k < 0.15) notes[m.senseId] = { improvedAt: (m.lastWrongAt || T0) + (rnd() < 0.5 ? 1000 : -1000) };
+    else if (k < 0.3) notes[m.senseId] = { hidden: true, hiddenAt: (m.lastWrongAt || T0) + (rnd() < 0.5 ? 1000 : -1000) };
+    else if (k < 0.35) notes[m.senseId] = { hidden: true };
+    else if (k < 0.4) notes[m.senseId] = { note: 'x', reasons: ['pos'] };
+  }
+  const want = NB.notebookItems(stats, notes).filter(it => !it.hidden && it.status !== 'improved').map(it => it.senseId);
+  const got = [...NB.activeErrorSet(stats, notes)];
+  assert.ok(want.length > 50 && want.length < stats.size, '資料涵蓋各種狀態');
+  assert.deepEqual(got, want);
+});
+test('測驗頁：智慧弱點範圍只取弱點排序 (weaknessRanked，結果與 weaknessPlan 的 senseOrder 相同)；預覽顯示用題型每次預覽只算一次', () => {
+  const si = fnBody(quiz, 'async function smartInputs(');
+  assert.match(si, /weaknessRanked\(null\)\.ranking\.map\(r => r\.senseId\)/);
+  const wp = fnBody(quiz, 'function weaknessPlan(');
+  assert.match(wp, /const \{ ps, lists, ranking \} = weaknessRanked\(listKey\);/);
+  assert.match(wp, /senseOrder: ranking\.map\(r => r\.senseId\)/);
+  const ss = fnBody(quiz, 'function smartSettingsHTML(');
+  assert.match(ss, /if \(!s\.shownTypes\) s\.shownTypes = /);
+});

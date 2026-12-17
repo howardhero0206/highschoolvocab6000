@@ -143,6 +143,19 @@ export function canStart(r, { acceptShort = false } = {}) {
 }
 export function sameDay(a, b) { return dayIndex(a) === dayIndex(b); }
 
+/* R-1／I40 暖預覽 (Howard 2026-12-18 00:06 台北授權效能優化；門檻不變、不弱化准入核對)：
+   同一頁再次按「預覽智慧選題」時，學習紀錄版本與上一次計算相同、同一天、10 分鐘內 → 沿用上一次的分析時間 asOf，
+   5.3 診斷記憶體快取 (鍵含 asOf) 因此命中，不重算全部作答紀錄。與開始前即時重驗沿用預覽 asOf 的規則一致 (同一天、版本不變)，
+   另加 10 分鐘上限，避免長時間閒置後仍以舊時間預覽。版本改變 (交卷、匯入、筆記、其他分頁更新等)、跨日、超過上限、
+   時鐘倒退、沒有上一次或版本不明 → 現在時間。只決定分析時間；策略、候選、准入憑證、組卷器、權杖比對都不變。
+   last：{ asOf, version } (上一次計算的分析時間與當時的學習紀錄版本)；version：現在的學習紀錄版本 */
+export const ASOF_REUSE_MS = 10 * 60 * 1000;
+export function reuseAsOf(last, now, version) {
+  if (!last || !Number.isFinite(last.asOf) || typeof version !== 'number' || last.version !== version) return now;
+  if (now < last.asOf || now - last.asOf > ASOF_REUSE_MS || !sameDay(last.asOf, now)) return now;
+  return last.asOf;
+}
+
 /* ------------------------------ 結果頁摘要 (UI54-03：只在本次記憶體) ------------------------------ */
 export function paperMemo(r, data) {
   const reasons = (r.res.plan && r.res.plan.reasons) || {};

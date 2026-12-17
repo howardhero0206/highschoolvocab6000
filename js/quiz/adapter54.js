@@ -78,16 +78,39 @@ export function scopeOf(scope, diag, catalogIds) {
   }
   return out;
 }
+/* R-1／I40 暖預覽 (Howard 2026-12-18 00:06 台北授權效能優化)：只依 5.3 結果列 (及 asOf／診斷) 計算的部分，
+   同一份結果列陣列只計算一次。結果列與診斷是 live53 記憶體快取共用的物件 (同一資料版本、同一 asOf 才是同一物件；
+   資料改變就是新的陣列)，呼叫端只讀；模型 (adaptive54.plan) 也只讀這些輸入。結果與原函式完全相同。
+   rows → { exposures, seen: Map(asOf → 已見題型), latest: WeakMap(診斷 → 最新答錯題型) } */
+const rowMemo = new WeakMap();
+function rowsMemo(rows) {
+  if (!Array.isArray(rows)) return null;
+  let m = rowMemo.get(rows);
+  if (!m) { m = { exposures: null, seen: new Map(), latest: new WeakMap() }; rowMemo.set(rows, m); }
+  return m;
+}
+function seenOf(m, rows, asOf) {
+  if (!m) return seenSenseTypesOf(rows, asOf);
+  if (!m.seen.has(asOf)) { if (m.seen.size >= 8) m.seen.clear(); m.seen.set(asOf, seenSenseTypesOf(rows, asOf)); }
+  return m.seen.get(asOf);
+}
+function latestOf(m, diag, rows) {
+  if (!m || !diag || typeof diag !== 'object') return latestWrongTypeOf(diag, rows);
+  if (!m.latest.has(diag)) m.latest.set(diag, latestWrongTypeOf(diag, rows));
+  return m.latest.get(diag);
+}
+
 /* 模型輸入 (evidence：{ catalog, rows, diag }；candidates：strategy54 以正式閘門建立的候選) */
 export function modelInput({ base, scope, evidence, candidates }) {
   const ids = new Set((evidence.catalog || []).filter(x => x && x.active !== false).map(x => x.senseId));
+  const m = rowsMemo(evidence.rows);
   return {
     ...base,
     scope: scopeOf(scope, evidence.diag, ids),
     candidates,
-    exposures: exposuresOf(evidence.rows),
-    latestWrongType: latestWrongTypeOf(evidence.diag, evidence.rows),
+    exposures: m ? (m.exposures || (m.exposures = exposuresOf(evidence.rows))) : exposuresOf(evidence.rows),
+    latestWrongType: latestOf(m, evidence.diag, evidence.rows),
     typeObservations: typeObservationsOf(evidence.diag),
-    seenSenseTypes: seenSenseTypesOf(evidence.rows, base.asOf),
+    seenSenseTypes: seenOf(m, evidence.rows, base.asOf),
   };
 }

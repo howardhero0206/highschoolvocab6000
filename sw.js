@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = 'c07ccf8fdd66';
+const BUILD = '17e96598af3a';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -89,7 +89,7 @@ const CORE = [
   ["js/planner/pstore.js","9279926fdf774c3a0b2d1c6356aff229dbd1573ac01f1c6f3e03914e4fd1580c",20188],
   ["js/progress.js","33bc52b915a7da69ea98f2743749f723c6e518279dbe72a5ed966d5b00fc93e9",4095],
   ["js/pwa.js","4b95c68ed341692abdd680b9bdd1d8fb224fa0c45c1aa9c53c7d9f2986d82960",17962],
-  ["js/quiz/adapter54.js","15befd29a6fb77b99d1cfe27db073a9c8c8465123e66e95ef4895cb2376eb20c",5244],
+  ["js/quiz/adapter54.js","20473bcb094025e2d95e7873acbcf9e739ed64601ba92f06bf61f0cd29b19ddf",6576],
   ["js/quiz/adaptive54.js","c27e99ca932e8f5ed599da37f95cf555ef13475d363547bf9f9f236ef1d388b2",14010],
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
   ["js/quiz/availability.js","6da976c5dda2803e8bf8c9e8f416fa88d996ae7b3dae248ca91b59db654094e0",5979],
@@ -103,7 +103,7 @@ const CORE = [
   ["js/quiz/inflect.js","13ee4a750cba7ca03e0cf068f8ecc5b891bcb926d62fb0c2bb47d5a7286e2e56",9099],
   ["js/quiz/lang.js","57f819382d0e84c9f582ec0c0337afc56245c10cf491ed9ec5614bb730b9e827",15008],
   ["js/quiz/matching.js","15086df983bfa905c5ccdc72bbdbf412f38a2c31dbcb86cbc2eb32031e4b0042",2201],
-  ["js/quiz/notebook.js","c3ef7d5357f838c64f6695b81d682b8e0c0b7458bb9de4931684f697e6e4bf0f",10036],
+  ["js/quiz/notebook.js","8e7193356c48ed26ce7701be169669e76f0bcb5ce91ae327b7768f442169f954",11283],
   ["js/quiz/qsettings.js","fb6c2acca6cd15c3d1875c3b6a6eec17aea04e1a017c4afaa01502c8ff0ddb0a",3465],
   ["js/quiz/qstore.js","25e65e999223bfa346dfb1e430c74cc81525336981b6092e900df2104f7eadb4",29055],
   ["js/quiz/qview.js","efcbccb8bdca352aab6989c5961cd46342577b300e8705bd9f4092d5a3f2da5d",6264],
@@ -113,7 +113,7 @@ const CORE = [
   ["js/quiz/runner.js","533d229da786da42c30385a7eec0835a98b8103fe842c29923979664a07d3dc5",33072],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
   ["js/quiz/scoring.js","00d15e19d43c0f39ddf60da775ba789abd64f7972428a5317582f165547068d3",7821],
-  ["js/quiz/smart54.js","260c1fbe0026aa653f04bc5eec20aab0d1c307b4fe92fb9b5829a7274b62c692",11904],
+  ["js/quiz/smart54.js","237983e240032a57c4707973281f3850581f3467e9cc81612084ffd6f06b6b0e",13152],
   ["js/quiz/start-guard.js","5a2338a5b38925ff9e8d61f9aeda6793c7289c0c8ea42171381d55f121f5c709",4346],
   ["js/quiz/strategy54.js","61b28f3409c04fd7a829c51ba7d7a2777d89301cce81236f1776849564d1d458",14848],
   ["js/quiz/teacher.js","45420f4a57b85e6176eeec471f49105ba6ba8f6be76cdef5b1bc76575a882f76",27419],
@@ -146,7 +146,7 @@ const CORE = [
   ["js/views/planner-wizard.js","b201db13435b051e37bd42f9f5af9970774518e988a27c0e7475c060c6fadfab",47806],
   ["js/views/planner.js","570f1ae701eb8bf69cda0dacf0f57c4107977c27c746caac91b11f1ec2eab879",64594],
   ["js/views/practice-entry.js","159595fbe8cfbb36eab74f24490c2cab31fb3f45eb5046f1d537eba3d3fb44fb",18169],
-  ["js/views/quiz.js","01527ed0c5fb7ee793190fda7e223a18a922a25f0e3fcf52d55d4ff13e4cc10e",114236],
+  ["js/views/quiz.js","26955956d49c06b3a19dea31aedf833b28774e10abd5f24e20b40a157df0d8f2",115385],
   ["js/views/review.js","b21f4f0bcf6b828f612b7617eb0d28dc31cabd3b81f807130894e5f826c5e351",108101],
   ["js/views/settings.js","2c8cb10f897bf3db77fe5a20fc44fff8024cf948bff8c6acee70efaa24e0e706",61538],
   ["js/views/tools.js","317d857c8d8a35d69456f341c79bd26295176f1bd7709f68fb961f87152d7bd5",41897],

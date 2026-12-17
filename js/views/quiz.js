@@ -25,10 +25,10 @@ import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
 import { retestEligibility, blockedText, confirmCustom, consumeCustomIntent, HANDOFF_UNSUPPORTED } from './practice-entry.js';
-import { smartEntryOf, computeSmart, canStart, sameDay, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
+import { smartEntryOf, computeSmart, canStart, sameDay, reuseAsOf, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
 import { draftConsent, draftGate, nextRevBase, exactCheck, stamp } from '../quiz/start-guard.js';
 import { QUEUED_HASH, clearIntents, handoffKind } from '../quiz/handoff-intent.js';
-import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
+import { bySenseMemo, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { preferQuestionMap, handoffRule } from '../quiz/retest-prefer.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
 import { senseInfo, typeLabel, fmtDuration } from '../quiz/qview.js';
@@ -103,6 +103,7 @@ export function createQuizView(root) {
   let startSeq = 0;
   let dataRev = 0;
   let engine54 = null;          // analytics/engine.js (智慧選題計算時才載入)：學習紀錄版本
+  let smartClock = null;        // R-1：本頁上一次智慧預覽的分析時間與當時的學習紀錄版本 { asOf, version } (只在本頁記憶體)
 
   /* ------------------------------ 範圍與可用題數 ------------------------------ */
   function baseFor(source, wkey) {
@@ -136,7 +137,7 @@ export function createQuizView(root) {
       } catch (e) { console.error(e); }
       srsCtxCache = { at: Date.now(), due, leech };
     }
-    const stats = bySense(qstore.allResults());
+    const stats = bySenseMemo(qstore.allResults());       // R-1：同一份作答紀錄只計算一次 (紀錄變動就換新陣列、重新計算)
     return { ...srsCtxCache, stats, wrong: activeErrorSet(stats, qstore.getNotes()), wrongEver: new Set([...stats.values()].filter(m => m.wrong).map(m => m.senseId)) };
   }
   function scopeCtx(c) {
@@ -697,14 +698,18 @@ export function createQuizView(root) {
       ...(preferQuestion ? { preferQuestion: preferQuestionMap(ids, ps.stats, qstore.getAttempt) } : {}) };
   }
   function weaknessPlan(listKey) {
+    const { ps, lists, ranking } = weaknessRanked(listKey);
+    const prefer = new Map();
+    ranking.forEach(({ senseId }) => { const m = ps.stats.get(senseId); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(senseId, lw.type); });
+    return { senseOrder: ranking.map(r => r.senseId), preferType: prefer, preferQuestion: preferQuestionMap(ranking.map(r => r.senseId), ps.stats, qstore.getAttempt), onlyOrdered: true, lists };
+  }
+  /* 弱點字義排序 (弱點測驗的範圍及順序)；R-1：智慧選題只需要範圍，不另算偏好題型／題號 (結果與 weaknessPlan 的 senseOrder 相同) */
+  function weaknessRanked(listKey) {
     const ps = personalSets();
     const allSenses = []; data.entries.forEach(e => (e.senses || []).forEach(s => allSenses.push({ s, e })));
     const lists = weakLists(ps.stats, qstore.getNotes(), { now: Date.now(), level: store.getSenseLevel, leech: sid => ps.leech.has(sid), allSenses });
     const chosen = listKey ? lists.filter(l => l.key === listKey) : lists;
-    const ranking = weaknessRanking(chosen, ps.stats);
-    const prefer = new Map();
-    ranking.forEach(({ senseId }) => { const m = ps.stats.get(senseId); const lw = m && m.wrongResults[m.wrongResults.length - 1]; if (lw) prefer.set(senseId, lw.type); });
-    return { senseOrder: ranking.map(r => r.senseId), preferType: prefer, preferQuestion: preferQuestionMap(ranking.map(r => r.senseId), ps.stats, qstore.getAttempt), onlyOrdered: true, lists };
+    return { ps, lists, ranking: weaknessRanking(chosen, ps.stats) };
   }
   async function startCurrent() {
     if (strategy === 'adaptive' && smartEntryOf(cfg)) { smartPreview(); return; }
@@ -728,7 +733,7 @@ export function createQuizView(root) {
   async function smartInputs(s, asOf) {
     const [S54, E] = await Promise.all([import('../quiz/strategy54.js'), import('../analytics/engine.js')]);
     engine54 = E;
-    const onlySenseIds = s.entry === 'weakness' ? weaknessPlan(null).senseOrder : null;
+    const onlySenseIds = s.entry === 'weakness' ? weaknessRanked(null).ranking.map(r => r.senseId) : null;
     const only = onlySenseIds ? new Set(onlySenseIds) : null;
     /* 範圍與 preview() 相同 (scopeSenses＋scopeCtx)，只計算一次 (R-1：不重複計算個人範圍)；
        載入題型檔期間學習紀錄若改變 → 重新計算範圍，範圍與權杖的學習紀錄版本一致 */
@@ -751,11 +756,14 @@ export function createQuizView(root) {
     if (!entry || strategy !== 'adaptive') return;
     invalidateSmart();
     const gen = smartGen;
-    smart = { gen, c: cfg, entry, seed: String(Date.now()) + Math.random().toString(36).slice(2, 6), asOf: Date.now(), phase: 'loading', r: null, changes: 0, changed: false };
+    /* R-1：學習紀錄版本與本頁上一次預覽相同、同一天、10 分鐘內 → 沿用上一次的分析時間 (5.3 診斷快取命中)；否則現在時間 */
+    const asOf = reuseAsOf(smartClock, Date.now(), engine54 ? engine54.getVersion() : null);
+    smart = { gen, c: cfg, entry, seed: String(Date.now()) + Math.random().toString(36).slice(2, 6), asOf, phase: 'loading', r: null, changes: 0, changed: false };
     renderSmart();
     let r;
     try { r = await computeSmart(await smartInputs(smart, smart.asOf)); }
     catch (e) { console.error('[quiz] smart preview', e); r = { kind: 'error' }; }
+    if (r && r.inputs && typeof r.inputs.stateVersion === 'number') smartClock = { asOf, version: r.inputs.stateVersion };
     if (destroyed || gen !== smartGen || !smart) return;        // 已取消或有更新的請求
     smart.r = r; smart.phase = 'preview';
     renderSmart();
@@ -843,7 +851,9 @@ export function createQuizView(root) {
   }
   function smartSettingsHTML(s, m) {
     const c = s.c;
-    const types = c.mode === 'custom' ? c.types : preview(c).types;
+    /* 同一次預覽 (計算中、預覽兩次繪製) 只計算一次顯示用的題型 (R-1) */
+    if (!s.shownTypes) s.shownTypes = c.mode === 'custom' ? c.types : preview(c).types;
+    const types = s.shownTypes;
     /* 範圍：級別＋其他篩選條件 (題型另列一行，級別不重複) */
     const levels = c.years.length ? c.years.slice().sort((a, b) => a - b).map(y => `Level ${y}`).join('、') : 'Level 1～6';
     const filters = scopeLabel({ ...c, mode: 'custom', types: [], years: [] });
@@ -910,7 +920,7 @@ export function createQuizView(root) {
           <button type="button" class="btn ghost" data-sm="cancel" ${busy ? 'disabled' : ''}>取消</button>
         </div>`;
     }
-    frame(`<section class="card qz-smart" aria-labelledby="qz-sm-h" data-sm-phase="${esc(s.phase)}" data-sm-kind="${esc(r ? r.kind || '' : '')}">${body}</section>`);
+    frame(`<section class="card qz-smart" aria-labelledby="qz-sm-h" data-sm-phase="${esc(s.phase)}" data-sm-kind="${esc(r ? r.kind || '' : '')}" data-sm-asof="${esc(String(s.asOf))}">${body}</section>`);
     const h = root.querySelector('#qz-sm-h');
     if (h && s.phase !== 'confirming') h.focus({ preventScroll: false });
   }

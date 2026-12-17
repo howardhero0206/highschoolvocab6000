@@ -55,6 +55,19 @@ export function bySense(results) {
   return map;
 }
 
+/* R-1／I40 暖預覽：同一個作答紀錄陣列只計算一次 bySense (結果與 bySense 完全相同)。
+   qstore.allResults() 回傳凍結的共用陣列，紀錄有任何變動 (交卷、刪除、匯入、其他分頁) 就換成新的陣列，所以以陣列為鍵沿用；
+   只沿用凍結的陣列 (不能原地增刪)，其他陣列每次重新計算。
+   回傳的 Map 由呼叫端共用，只能讀取 (目前測驗頁的 notebookItems／activeErrorSet／weakLists／weaknessRanking／
+   preferQuestionMap 都只讀取) */
+const senseMemo = new WeakMap();
+export function bySenseMemo(results) {
+  if (!Array.isArray(results) || !Object.isFrozen(results)) return bySense(results || []);
+  let m = senseMemo.get(results);
+  if (!m) { m = bySense(results); senseMemo.set(results, m); }
+  return m;
+}
+
 /*
   錯題本項目(曾經答錯或未作答的字義)。notes：qstore.getNotes()
   status：'active'(待加強)｜'retested'(最近一次重測答對，可標記已改善)｜'improved'(已標記改善)
@@ -79,7 +92,17 @@ export const STATUS_LABEL = { active: '待加強', retested: '重測已答對', 
 
 /* 有效錯題(錯題重測的範圍)：待加強＋重測已答對(尚未標記改善)，不含已隱藏 */
 export function activeErrorSet(stats, notes) {
-  return new Set(notebookItems(stats, notes).filter(x => !x.hidden && x.status !== 'improved').map(x => x.senseId));
+  /* R-1：與 notebookItems(stats, notes).filter(x => !x.hidden && x.status !== 'improved') 相同的判定與順序，
+     不複製每個字義的全部欄位 (10 萬筆作答紀錄時每次可省數十毫秒) */
+  const out = new Set();
+  stats.forEach(m => {
+    if (!m.wrong) return;
+    const n = notes[m.senseId] || {};
+    if (n.improvedAt && n.improvedAt >= m.lastWrongAt) return;            // 已改善
+    if (!!n.hidden && (n.hiddenAt || 0) >= m.lastWrongAt) return;         // 已隱藏
+    out.add(m.senseId);
+  });
+  return out;
 }
 
 /* ------------------------------ 弱點分析 ------------------------------ */
