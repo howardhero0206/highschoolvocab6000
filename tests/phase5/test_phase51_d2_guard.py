@@ -12,6 +12,9 @@ ChatGPT Post-Authorization Independent Audit (PR #33 HEAD 6cd7f16)：正式授�
 - Howard 宣告欄位須與重算一致，Howard 清單＝各單位授權快照聯集；重複宣告、重複 levelGrant 項目、宣告單位沒有項目都會失敗，且不覆蓋先前問題；
 - 合法的略過項目 (例：授權前已列入審查暫緩的題目) 仍可通過 (不破壞 skipped 契約)。
 負向測試只在暫存副本執行 (content 複製到暫存資料夾)，不寫入 repo。先在 6cd7f16 執行確認失敗 (RED)，修正後轉綠 (GREEN)。
+RB8 Independent Final Guard Audit 後續 (Final Release Preparation，基準 4159d3b)：逐欄比對改為嚴格 canonical 契約——
+多出值為 null 的欄位、整數改成等值浮點數 (或布林) 表示、巢狀欄位 (severities、skipped) 的同類變形、授權題目項目多出欄位、
+Howard 宣告數值改成等值浮點數，都要偵測得到；欄位順序不同 (canonical 相同) 仍通過，合法 skipped 情境仍通過 (StrictCanonicalContract 等)。
 python3 -m unittest tests.phase5.test_phase51_d2_guard   (由 .github/workflows/e2e.yml phase5 工作以 discover 執行)
 """
 import copy
@@ -197,6 +200,81 @@ class ChatGPTNegativeTests(unittest.TestCase):
         self.assertTrue(self.tampered(f))
 
 
+class StrictCanonicalContract(unittest.TestCase):
+    """RB8：levelGrant 與重算結果須依嚴格 canonical 契約相同 (json.dumps sort_keys)。
+    缺欄與值為 null 的多餘欄位不可混同；1733 與 1733.0、1 與 True 是不同表示；巢狀欄位同樣處理；欄位順序不影響。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.grants = B.declared_level_grants()
+        cls.doc = rules()
+
+    def tampered(self, fn):
+        a = copy.deepcopy(target_entry(self.doc))
+        fn(a)
+        return B.level_grant_entry_problems(a, self.grants)
+
+    def test_extra_null_field_rejected(self):
+        """RB8 變形 1：新增未定義欄位 unrecognized: null"""
+        p = self.tampered(lambda a: a['levelGrant'].__setitem__('unrecognized', None))
+        self.assertIn('levelGrant-fields≠verified: unrecognized', p)
+
+    def test_every_field_set_to_null_rejected(self):
+        """每一欄改成 null (與缺欄不同的另一種表示)：都偵測得到，且診斷指出該欄"""
+        for k in GRANT_FIELDS:
+            p = self.tampered(lambda a: a['levelGrant'].__setitem__(k, None))
+            self.assertIn(f'levelGrant-fields≠verified: {k}', p, k)
+
+    def test_int_as_equal_float_rejected(self):
+        """RB8 變形 2：整數欄位 (reviewed 等) 改成相同數值的浮點表示"""
+        g = target_entry(self.doc)['levelGrant']
+        ints = [k for k in GRANT_FIELDS if type(g[k]) is int]
+        self.assertEqual(ints, ['population', 'requiredSample', 'reviewed', 'passedInSample', 'authorized'])
+        for k in ints:
+            p = self.tampered(lambda a: a['levelGrant'].__setitem__(k, float(a['levelGrant'][k])))
+            self.assertIn(f'levelGrant-fields≠verified: {k}', p, k)
+
+    def test_nested_severities_equal_float_rejected(self):
+        """RB8 變形 3：severities 內 none 改成相同數值的浮點表示 (巢狀欄位)；minor 同樣"""
+        for k in ('none', 'minor'):
+            p = self.tampered(lambda a: a['levelGrant']['severities'].__setitem__(k, float(a['levelGrant']['severities'][k])))
+            self.assertIn('levelGrant-fields≠verified: severities', p, k)
+
+    def test_nested_extra_null_or_zero_rejected(self):
+        """巢狀欄位多出 null 或 0 鍵 (verify_level_unit 只列非 0 嚴重度、略過原因)：與重算表示不同"""
+        for fn in (lambda a: a['levelGrant']['severities'].__setitem__('moderate', None),
+                   lambda a: a['levelGrant']['severities'].__setitem__('moderate', 0),
+                   lambda a: a['levelGrant']['skipped'].__setitem__('review-hold', None),
+                   lambda a: a['levelGrant']['skipped'].__setitem__('review-hold', 0)):
+            p = self.tampered(fn)
+            self.assertTrue(any(x.startswith('levelGrant-fields≠verified: ') for x in p), p)
+
+    def test_several_fields_listed_in_diagnostic(self):
+        """多欄同時變形：逐欄診斷全部列出 (依欄位名稱排序)"""
+        def f(a):
+            a['levelGrant']['reviewed'] = float(a['levelGrant']['reviewed'])
+            a['levelGrant']['unrecognized'] = None
+        self.assertIn('levelGrant-fields≠verified: reviewed,unrecognized', self.tampered(f))
+
+    def test_question_item_extra_null_field_rejected(self):
+        """授權題目項目多出值為 null 的欄位：授權快照的 canonical 表示不同"""
+        p = self.tampered(lambda a: a['questions'][0].__setitem__('note', None))
+        self.assertIn('questions-fields≠verified-snapshot', p)
+
+    def test_canonical_order_independent_control(self):
+        """控制組：欄位順序、巢狀欄位順序、題目順序不同，經 JSON 往返 (canonical 相同) 仍通過"""
+        def f(a):
+            g = a['levelGrant']
+            sev = dict(reversed(list(g['severities'].items())))
+            a['levelGrant'] = dict(reversed(list(dict(g, severities=sev).items())))
+            a['questions'] = [dict(reversed(list(x.items()))) for x in reversed(a['questions'])]
+        a = copy.deepcopy(target_entry(self.doc))
+        f(a)
+        a = json.loads(json.dumps(a, ensure_ascii=False, indent=3))
+        self.assertEqual(B.level_grant_entry_problems(a, self.grants), [])
+        self.assertEqual(self.tampered(lambda a: None), [])
+
+
 class DuplicateAndCoverage(unittest.TestCase):
     """重複單位不得覆蓋先前失敗結果；每個宣告單位恰好一筆項目；同一題不可在兩筆整級授權。"""
 
@@ -346,6 +424,16 @@ class RecordAndDeclarationGuard(unittest.TestCase):
             grants = self.T.write(ha, self.rec)
             self.assertIn(f'declared-{field}', grants[KEY]['problems'], field)
 
+    def test_declared_equal_float_or_bool_rejected(self):
+        """RB8：Howard 宣告的數值改成相同數值的浮點表示 (或 0 改成 false)：與重算的整數表示不同"""
+        g0 = next(x for x in self.ha['levelGrants'] if (x['level'], x['ruleId']) == TARGET)
+        for field, value in (('populationCount', float(g0['populationCount'])), ('requiredSample', float(g0['requiredSample'])),
+                             ('samplePass', float(g0['samplePass'])), ('none', float(g0['none'])), ('severe', False)):
+            ha = copy.deepcopy(self.ha)
+            next(x for x in ha['levelGrants'] if (x['level'], x['ruleId']) == TARGET)[field] = value
+            grants = self.T.write(ha, self.rec)
+            self.assertIn(f'declared-{field}', grants[KEY]['problems'], field)
+
     def test_duplicate_declared_unit_keeps_first_problems(self):
         """Howard 重複宣告同一單位：第一筆宣告的錯誤不可被第二筆覆蓋"""
         ha = copy.deepcopy(self.ha)
@@ -434,6 +522,16 @@ class LegitimateSkippedContract(unittest.TestCase):
         a = copy.deepcopy(self.entry)
         a['levelGrant']['skipped'] = {'review-hold': 1, 'excluded': 0}
         self.assertTrue(B.level_grant_entry_problems(a, self.grants))
+
+    def test_skipped_equal_float_bool_null_rejected(self):
+        """RB8：合法 skipped 的巢狀計數改成等值浮點、布林，或多出 null 鍵；authorized 改成等值浮點：都偵測得到"""
+        for sk in ({'review-hold': 1.0}, {'review-hold': True}, {'review-hold': 1, 'excluded': None}):
+            a = copy.deepcopy(self.entry)
+            a['levelGrant']['skipped'] = sk
+            self.assertIn('levelGrant-fields≠verified: skipped', B.level_grant_entry_problems(a, self.grants), sk)
+        a = copy.deepcopy(self.entry)
+        a['levelGrant']['authorized'] = 1732.0
+        self.assertIn('levelGrant-fields≠verified: authorized', B.level_grant_entry_problems(a, self.grants))
 
     def test_held_question_cannot_be_added(self):
         """把暫緩題加回授權 (authorized＋1、skipped 清空，Howard 清單同步加入)：不屬於授權快照"""
