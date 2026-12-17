@@ -392,8 +392,9 @@ class BaselineLevelGrantGuard(unittest.TestCase):
         self.assertIsNotNone(ha)
         tmp = Path(tempfile.mkdtemp(prefix='v6k-d2bl-'))
         try:
+            # RB7 Final Guard 起，宣告單位以 verify_level_unit 重算 (需要候選題、授權、暫緩)：暫存 root 改為完整複製 content，只竄改紀錄檔
+            shutil.copytree(ROOT / 'content', tmp / 'content')
             d = tmp / 'content' / 'review' / 'phase5-1-d2'
-            d.mkdir(parents=True)
 
             def write(h, r):
                 (d / 'HOWARD_D2_AUTHORIZATION.json').write_text(json.dumps(h, ensure_ascii=False), encoding='utf-8')

@@ -119,6 +119,25 @@ class FormalDataStillValid(unittest.TestCase):
         self.assertEqual(setp, [])
 
 
+class FailClosed(unittest.TestCase):
+    """無法重算 (root 沒有 content) 時，每個宣告單位都列為問題 (fail-closed)，不會略過核對。"""
+
+    def test_missing_content_fails_closed(self):
+        tmp = Path(tempfile.mkdtemp(prefix='v6k-d2guard-nc-'))
+        try:
+            d = tmp / D2REL
+            d.mkdir(parents=True)
+            for n in (HA_NAME, REC_NAME):
+                shutil.copy(ROOT / D2REL / n, d / n)
+            grants = B.declared_level_grants(tmp)
+            self.assertEqual(len(grants), 12)
+            self.assertTrue(all(any(p.startswith('verify-level-unit: 無法載入') for p in v['problems']) for v in grants.values()))
+            for a in grants_d2(rules()):
+                self.assertTrue(B.level_grant_entry_problems(a, grants))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class ChatGPTNegativeTests(unittest.TestCase):
     """ChatGPT 實際執行的 5 項負向測試 (函式層級)：全部要偵測得到。"""
 
