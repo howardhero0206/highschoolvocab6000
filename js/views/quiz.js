@@ -1055,10 +1055,27 @@ export function createQuizView(root) {
     });
     return go === 'ok' && !destroyed ? keep : null;
   }
+  /* 結果頁／測驗紀錄的「重做同份測驗」「錯題重測」(Howard 2026-12-17，基準 5e4fe78)：已有未完成的測驗時沿用一般開始的放棄確認 (DISCARD_DRAFT)
+     與開始邊界草稿槽核對 (start-guard.draftGate)。取消 → 原測驗原樣保留可續答；等待期間 (對話框、題目可用性／重測資格核對)
+     另一個分頁接手或更新 → 不開始、保留最新草稿；只有學生同意且核對通過才 begin (新草稿依既有草稿契約取代單槽)。
+     回傳 null＝不開始；{ seen, alive }＝學生同意放棄的那一份 (沒有草稿時為 null) 及請求是否仍有效 (離開頁面或改送新的開始請求即失效) */
+  async function askDiscard() {
+    const tok = ++startSeq;
+    const alive = () => !destroyed && tok === startSeq;
+    const shown = slotDraft();
+    const seen = draftConsent(shown);
+    if (shown) { const v = await modal(DISCARD_DRAFT); if (v !== 'ok' || !alive()) return null; }
+    return { seen, alive };
+  }
   async function retake(a) {
+    const go = await askDiscard();
+    if (!go) return;
     const keep = await playable(a, a.questions.map((q, i) => i), '這份測驗');
-    if (!keep) return;
+    if (!keep || !go.alive()) return;
     const qs = keep.length === a.questions.length ? a.questions : keep.map(i => a.questions[i]);
+    /* ---- 開始邊界 (從這裡到 begin 沒有 await) ---- */
+    const gate = draftGate(go.seen, qstore.peekDraft(), { elsewhere: d => qstore.ownedElsewhere(d) });
+    if (!gate.ok) { draftStop(gate.reason); return; }
     begin(cloneQuestions(qs), a.config, { seed: a.seed, label: `重做：${a.label || ''}`, retakeOf: a.attemptId });
   }
   function again(a) {
@@ -1072,14 +1089,17 @@ export function createQuizView(root) {
   async function retestWrong(a) {
     const all = wrongQuestionIdx(a);
     if (!all.length) return;
+    const go = await askDiscard();                 // 已有未完成的測驗：先詢問是否放棄 (取消 → 原樣保留)
+    if (!go) return;
     /* F-AUD-01：每次等待學生確認後、建立測驗前都重新核對資格；逐題位置判定有任何改變就重新說明並再次取得確認，
        不使用確認前的題目位置。連續改變 3 次就停止 (不開始測驗)。 */
     const check = async () => { try { return await retestEligibility(all.map(i => a.questions[i]), { confirmed: true }); } catch (e) { console.error(e); return null; } };
     const same = (x, y) => x.ok.length === y.ok.length && x.ok.every((v, k) => v === y.ok[k] && (x.reasons || [])[k] === (y.reasons || [])[k]);
     let el = await check();
+    if (!go.alive()) return;
     if (!el) { toast('題庫載入失敗，請確認網路連線後再試一次。'); return; }
     for (let round = 0; ; round++) {
-      if (destroyed) return;
+      if (!go.alive()) return;
       const idx = all.filter((_, k) => el.ok[k]);
       const why = blockedText(el.blocked);
       if (!idx.length) {
@@ -1088,18 +1108,22 @@ export function createQuizView(root) {
       }
       if (idx.length === all.length && !round) break;          // 全部符合：剛完成檢查，直接開始
       if (round >= 3) { toast('重測資格持續改變，沒有開始測驗。請稍後再試。'); return; }
-      const go = await modal({ title: round ? '重測資格已改變' : '部分錯題不符合重測資格', html: `${round ? '<p>剛才確認後重新檢查，符合重測資格的題目已改變。</p>' : ''}<p>這次答錯或未作答 ${fmtNum(all.length)} 題：符合錯題重測資格 ${fmtNum(idx.length)} 題、不符合 ${fmtNum(all.length - idx.length)} 題${why ? ` (${esc(why)})` : ''}。不符合的題目紀錄與解析照常保留。</p><p>要用符合資格的 ${fmtNum(idx.length)} 題開始錯題重測嗎？</p>`,
+      const v = await modal({ title: round ? '重測資格已改變' : '部分錯題不符合重測資格', html: `${round ? '<p>剛才確認後重新檢查，符合重測資格的題目已改變。</p>' : ''}<p>這次答錯或未作答 ${fmtNum(all.length)} 題：符合錯題重測資格 ${fmtNum(idx.length)} 題、不符合 ${fmtNum(all.length - idx.length)} 題${why ? ` (${esc(why)})` : ''}。不符合的題目紀錄與解析照常保留。</p><p>要用符合資格的 ${fmtNum(idx.length)} 題開始錯題重測嗎？</p>`,
         actions: [{ label: '取消', value: null }, { label: `開始 ${fmtNum(idx.length)} 題`, kind: 'primary', value: 'ok' }] });
-      if (go !== 'ok' || destroyed) return;
+      if (v !== 'ok' || !go.alive()) return;
       const now = await check();
+      if (!go.alive()) return;
       if (!now) { toast('題庫載入失敗，沒有開始測驗。請確認網路連線後再試一次。'); return; }
       if (same(el, now)) { el = now; break; }
       el = now;
     }
-    if (destroyed) return;
+    if (!go.alive()) return;
     const idx = all.filter((_, k) => el.ok[k]);
     const qs = reshuffle(idx.map(i => a.questions[i]), Date.now());
     const c = sanitizeConfig({ ...a.config, mode: 'retest', size: 'custom', customSize: Math.min(CUSTOM_SIZE_MAX, qs.length) });
+    /* ---- 開始邊界 (從這裡到 begin 沒有 await) ---- */
+    const gate = draftGate(go.seen, qstore.peekDraft(), { elsewhere: d => qstore.ownedElsewhere(d) });
+    if (!gate.ok) { draftStop(gate.reason); return; }
     begin(qs, c, { seed: String(Date.now()), label: `錯題重測：${fmtTime(a.submittedAt)} 的測驗`, retakeOf: a.attemptId });
   }
   /* C-03～C-05：不符合重測資格的新題型 → 學生主動選擇的指定題型練習 (範圍、題型、可用題數 → 確認 → 既有組題器) */

@@ -135,6 +135,9 @@ function runRetest(script, { cancelAt = null } = {}) {
     modal: async ({ title }) => { log.modals.push(title); return cancelAt === log.modals.length ? null : 'ok'; },
     retestEligibility: async () => { const r = script[Math.min(log.checks, script.length - 1)]; log.checks++; return r && { ok: r.ok, reasons: r.ok.map(x => (x ? null : 'policy')), blocked: { policy: r.ok.filter(x => !x).length }, blockedTypes: ['word-choice'] }; },
     reshuffle: qs => qs, sanitizeConfig: c => c, begin: qs => { log.started = qs.map(q => q.questionId); },
+    /* 5e4fe78 後：已有未完成的測驗時的放棄確認與開始邊界草稿槽核對 (這裡沒有未完成的測驗；行為見 phase54c-retake-draft.test.mjs) */
+    askDiscard: async () => ({ seen: null, alive: () => true }), draftGate: () => ({ ok: true, reason: null }),
+    qstore: { peekDraft: () => null, ownedElsewhere: () => false }, draftStop: r => { log.stopped = r; },
   };
   const fn = new Function(...Object.keys(deps), `return (${RW_SRC});`)(...Object.values(deps));
   return { log, run: fn };
