@@ -292,6 +292,30 @@ try {
     const afterCancel = { draft: await peekDraft(p), dump: await dump(p), st: await setupState(p), focus: await ev(p, () => document.activeElement && document.activeElement.dataset.qa) };
     ok('[CUI-25] 取消：回到設定 (焦點回到原按鈕)、沒有建立測驗、本機紀錄雜湊不變', !afterCancel.draft && afterCancel.dump.sha === h0.sha && afterCancel.focus === 'start' && afterCancel.st.smartBtn, JSON.stringify({ sha: [h0.sha, afterCancel.dump.sha], focus: afterCancel.focus, draft: afterCancel.draft && afterCancel.draft.n, st: afterCancel.st }));
 
+    /* ============ 2b. R-1 暖預覽 (Howard 2026-12-18 00:06 台北授權優化)：同一頁再次預覽沿用分析時間 (5.3 診斷快取命中)；
+       學習紀錄改變後改用新的分析時間 ============ */
+    const smAsOf = () => ev(p, () => { const s = document.querySelector('.qz-smart'); return s ? Number(s.dataset.smAsof) : null; });
+    const memoN = () => ev(p, async M => (await import(M + 'analytics/live53.js')).memoInfo(), M);
+    const smartReady = async () => { if (!(await setupState(p)).smartBtn) await chooseSmart(p); };
+    await smartReady();
+    const w1 = await previewSmart(p); const a1 = await smAsOf(); const m1 = await memoN();
+    await p.click('[data-sm="cancel"]'); await settle(p);
+    await smartReady();
+    const w2 = await previewSmart(p); const a2 = await smAsOf(); const m2 = await memoN();
+    ok('[R-1 暖預覽] 同一頁再次預覽 (學習紀錄沒有改變)：沿用上一次的分析時間，5.3 診斷記憶體快取命中 (沒有新增快取項目)；預覽結果相同',
+      Number.isFinite(a1) && a1 > 0 && a2 === a1 && m2.size === m1.size && m2.version === m1.version && w2.k === w1.k && w2.candidates === w1.candidates && w2.senses === w1.senses,
+      JSON.stringify({ a1, a2, m1, m2, k: [w1.k, w2.k] }));
+    await p.click('[data-sm="cancel"]'); await settle(p);
+    const sidR1 = await ev(p, async M => { const D = (await import(M + 'data.js')).getData(); const sid = D.entries[3].senses[0].senseId; await (await import(M + 'quiz/qstore.js')).updateNotes({ [sid]: { note: 'R-1' } }); return sid; }, M);
+    await settle(p, 400);
+    await smartReady();
+    const w3 = await previewSmart(p); const a3 = await smAsOf();
+    ok('[R-1 暖預覽] 學習紀錄改變 (錯題本筆記) 後再預覽：改用新的分析時間，不沿用舊時間', Number.isFinite(a3) && Number.isFinite(a1) && a3 > a1 && w3.phase === 'preview', JSON.stringify({ a1, a3, phase: w3.phase }));
+    await p.click('[data-sm="cancel"]'); await settle(p);
+    await ev(p, async ({ M, sid }) => (await import(M + 'quiz/qstore.js')).updateNotes({ [sid]: { note: '' } }), { M, sid: sidR1 });
+    await settle(p, 300);
+    await smartReady();
+
     /* ============ 3. 確認開始；開始後回一般選題 (CUI-10／32／33) ============ */
     await previewSmart(p);
     const btnH = await ev(p, () => [...document.querySelectorAll('.qz-sm-actions .btn')].map(x => Math.round(x.getBoundingClientRect().height)));
