@@ -30,6 +30,7 @@ COMPETITORS = L.load_json(ROOT / 'content' / 'derived-competitors.json')['compet
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+D2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions'])   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：12 單位整級授權 16,531 題
 HOWARD_AUTH2 = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')
 HOWARD_AUTH = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')
 
@@ -103,8 +104,13 @@ class SevereAmbiguityTests(unittest.TestCase):
         # 只在中文義項相同或幾乎相同時排除誘答 (不用實義字重疊，避免牽動其他已審查題目)
         self.assertEqual(cool.get('matchMode'), 'close')
         self.assertEqual(strategy.get('matchMode'), 'close')
-        # 既有 14 筆維持原判斷
-        self.assertFalse([c for c in COMPETITORS if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
+        # 既有 14 筆維持原判斷 (Phase 5.1 D2 新增的共同競爭字另由 tests/phase5/test_phase51_d2.py 檢查)
+        # Remediation A 新增的 6 筆 (D-23 within、D-20 五組) 另由 tests/phase5/test_phase51_d2a.py 檢查
+        # Remediation B 新增的 15 筆 selectionOnly (D-05) 另由 tests/phase5/test_phase51_d2b.py、tests/unit/derived-rules-d2b.test.mjs 檢查
+        orig = [c for c in COMPETITORS if 'D2 FINAL' not in c.get('evidence', '') and 'D2 Extended' not in c.get('evidence', '')
+                and 'Remediation A' not in c.get('evidence', '') and not c.get('selectionOnly')]
+        self.assertEqual(len(orig), 16)
+        self.assertFalse([c for c in orig if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
 
     def test_calm_cool_spelling_removed(self):
         self.assertFalse(SP_CALM in QS, SP_CALM)
@@ -176,7 +182,21 @@ class PhaseHoldTests(unittest.TestCase):
         for x in _Build.get():
             sk.setdefault(x['reason'], []).append(x)
         got = sorted(f"Q-{x['senseId']}-" for x in sk.get('howard-phase-hold', []))
-        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD))
+        # Remediation A D-20：Howard 核准暫緩的五題拼字中，weird、surge 兩題以 howard-phase-hold 略過；drip、horrible、race 在競爭字登錄後
+        # 先由引擎判定 hint-not-unique (略過原因以引擎為準，見 content/review/phase5-1-d2/D2_D20_SUSPENSION.json effectiveSkipReason)
+        sus = L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'D2_D20_SUSPENSION.json')
+        d20 = [x['questionId'] for x in sus['questions'] if x['effectiveSkipReason'] == 'howard-phase-hold']
+        self.assertEqual(len(d20), 2)
+        # Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題，24 題都以 howard-phase-hold 略過 (引擎沒有更早的略過原因)
+        rb = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T18:46:24+08:00']
+        self.assertEqual(len(rb), 24)
+        # D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩，以 howard-phase-hold 略過
+        fc = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-16T22:59:02+08:00']
+        self.assertEqual(fc, ['Q-CEEC108-L5-0539-S001-SPD01'])
+        # D2 Main Sync：Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩，以 howard-phase-hold 略過
+        ms = [h['questionId'] for h in HOLDS.values() if h.get('decidedAt') == '2026-12-17T04:58:17+08:00']
+        self.assertEqual(ms, ['Q-CEEC108-L5-0599-S001-SPD01'])
+        self.assertEqual(got, sorted(q.rsplit('-', 1)[0] + '-' for q in PHASE_HOLD + d20 + rb + fc + ms))
         self.assertEqual(len([x for x in sk.get('howard-excluded', [])]), 3)
 
     def test_phase_hold_requires_howard(self):
@@ -215,10 +235,16 @@ class PassedContentPreservedTests(unittest.TestCase):
         rules = L.load_json(ROOT / 'content' / 'quiz-rules.json')
         auth = rules.get('authorized', [])
         got = {q['questionId']: q['sha256'] for a in auth for q in a.get('questions', [])}
-        self.assertEqual(sorted(got), sorted(MATCH4 + STAGE1 + STAGE2))      # v0.16.2：＋聽力 182 題 (Stage2AuthorizationTests)
+        # v0.16.2：＋聽力 182 題 (Stage2AuthorizationTests)；Phase 5.1 D2 (Howard 2026-12-17 06:22:30 台北)：＋D2 整級授權 16,531 題 (test_phase51_d2_auth)
+        self.assertEqual(sorted(got), sorted(MATCH4 + STAGE1 + STAGE2 + D2))
         self.assertEqual({x['questionId']: x['sha256'] for x in HOWARD_AUTH['questions']}, {i: got[i] for i in STAGE1})
         self.assertEqual({x['questionId'] for x in APPROVAL}, set(STAGE1))
-        self.assertFalse([a for a in auth if a.get('levelGrant')])
+        # 整級授權只有 Phase 5.1 D2 的 12 筆 (批次 D2，不含第一、二階段任何題目)；第一階段 990 題全部是逐題授權
+        lg = [a for a in auth if a.get('levelGrant')]
+        self.assertEqual(len(lg), 12)
+        self.assertTrue(all(a['levelGrant']['batch'] == 'D2' for a in lg))
+        self.assertFalse({q['questionId'] for a in lg for q in a['questions']} & set(STAGE1 + STAGE2 + MATCH4))
+        auth = [a for a in auth if not a.get('levelGrant')]
         self.assertFalse([i for i in got if L.question_hash(QS[i]) != got[i]])
         rec = L.load_json(ROOT / HOWARD_AUTH['reviewRecord'])
         new = [a for a in auth if a['ruleId'] != 'R-matching' or any(q['questionId'] not in MATCH4 for q in a['questions'])]
@@ -236,15 +262,20 @@ class PassedContentPreservedTests(unittest.TestCase):
         self.assertEqual(dec, set(STAGE1))
 
     def test_approach_separate_rereview_not_authorized(self):
-        """approach 新版另案複審 pass：只保存紀錄，不授權、不改變第一階段範圍。"""
+        """approach 新版另案複審 pass：只保存紀錄，不授權、不改變第一階段範圍。
+        Phase 5.1 D2 Remediation 中翻英改版 1.3.0 後，approach 候選題雜湊改變 → 另案 pass 失效 (紀錄保留、不沿用，須隨 D2 重新審查)。"""
         v = L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'approach-separate' / 'VERIFICATION.json')
         self.assertEqual(v['question']['questionId'], WC_APPROACH)
-        self.assertEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
+        self.assertEqual(v['question']['sha256'], '000a8ebb56c6' + v['question']['sha256'][12:])          # 紀錄本身不改
+        self.assertNotEqual(L.question_hash(QS[WC_APPROACH]), v['question']['sha256'])
+        # Remediation A：中翻英 1.4.0 (approach 這題只有規則版本改變、語言內容相同，仍未授權；跨批次 D1 待審題另列報告)
+        # Remediation B：中翻英 1.5.0 (同上，仍只有規則版本改變，仍未授權)
+        self.assertEqual(QS[WC_APPROACH]['ruleVersion'], '1.5.0')
         self.assertEqual(v['status'], 'reviewed-pass-not-authorized')
         self.assertNotIn(WC_APPROACH, STAGE1)
         pinned = {q['questionId'] for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
         self.assertNotIn(WC_APPROACH, pinned)
-        self.assertEqual(pinned, set(MATCH4 + STAGE1 + STAGE2))
+        self.assertEqual(pinned, set(MATCH4 + STAGE1 + STAGE2 + D2))              # Phase 5.1 D2 正式授權：＋16,531 題 (approach 仍未授權)
 
 
 class Stage2AuthorizationTests(unittest.TestCase):
@@ -316,9 +347,11 @@ class Stage2AuthorizationTests(unittest.TestCase):
     def test_student_side_counts(self):
         ix = L.load_json(ROOT / 'data' / 'quiz' / 'index.json')
         m = L.load_json(ROOT / 'data' / 'manifest.json')
-        self.assertEqual(m['counts']['approvedQuestions'] + m['counts']['derivedQuestions'], 12166)
-        self.assertEqual((m['counts']['approvedQuestions'], m['counts']['derivedQuestions']), (10990, 1176))
-        self.assertEqual(len(ix['fingerprints']), 1176)
+        # v0.16.2：12,166 (10,990＋1,176)；Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：＋16,531 → 28,697 (10,990＋17,707)
+        self.assertEqual(m['counts']['approvedQuestions'] + m['counts']['derivedQuestions'], 12166 + len(D2))
+        self.assertEqual(m['counts']['approvedQuestions'] + m['counts']['derivedQuestions'], 28697)
+        self.assertEqual((m['counts']['approvedQuestions'], m['counts']['derivedQuestions']), (10990, 17707))
+        self.assertEqual(len(ix['fingerprints']), 17707)
         self.assertTrue(all(i in ix['fingerprints'] for i in STAGE2))
 
 
@@ -329,7 +362,7 @@ class BaselineHowardAuthorizationTests(unittest.TestCase):
         import phase5_baseline_check as B
         allowed, info, problems = B.howard_authorizations()
         self.assertEqual(problems, [])
-        self.assertEqual(sorted(allowed), sorted(STAGE1 + STAGE2))
+        self.assertEqual(sorted(allowed), sorted(STAGE1 + STAGE2 + D2))           # Phase 5.1 D2：HOWARD_D2_AUTHORIZATION.json 16,531 題
 
     def test_tampered_records_detected(self):
         import phase5_baseline_check as B

@@ -1,0 +1,67 @@
+{
+ "format": "vocab6000-lab/test-fixture",
+ "purpose": "Phase 5.1 D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准) 回歸 fixture：對 93e5c71 的完整題目差異 (規則版本不變，雜湊含 ruleVersion)",
+ "baseCommit": "93e5c714dc69a1ee468a14f787edd672c64636d3",
+ "baseCount": 54372,
+ "expectedCount": 54371,
+ "hashMethodZh": "canonical SHA-256 (v6klib.question_hash：json.dumps sort_keys=True、ensure_ascii=False)，含 ruleVersion (本輪不改版)",
+ "changed": {
+  "Q-CEEC108-L1-0801-S001-WCD01": {
+   "baseSha256": "fac942c0c708f8a5760c4a25cd168d873421ba921395be6672c82cb782761905",
+   "expectedSha256": "b44aff25c0f670b550e3fccf6a21bdcb23e8074f22a2a6b6cdb2dce42a195e0a",
+   "baseOptions": [
+    "much",
+    "each",
+    "some",
+    "few"
+   ],
+   "expectedOptions": [
+    "much",
+    "each",
+    "some",
+    "less"
+   ],
+   "removedDistractors": [
+    "few"
+   ]
+  },
+  "Q-CEEC108-L2-0704-S001-WCD01": {
+   "baseSha256": "5027509f0a4c2a5454a2b8f4efc709b05157052fd3e904f4b1eab8869d7c694a",
+   "expectedSha256": "7cfd26ca556b7c49979ad4e1ef5c28ce09cd9e9452b4271537222f344bd1458b",
+   "baseOptions": [
+    "plenty",
+    "rather",
+    "that",
+    "too"
+   ],
+   "expectedOptions": [
+    "anyhow",
+    "rather",
+    "that",
+    "too"
+   ],
+   "removedDistractors": [
+    "plenty",
+    "highly"
+   ]
+  }
+ },
+ "removed": {
+  "Q-CEEC108-L5-0539-S001-SPD01": "a08ea0262d3c977e64663311b49285f04b6d04d7a42f020ba1ba3a06cc73c3b4"
+ },
+ "removedContentSha256": {
+  "Q-CEEC108-L5-0539-S001-SPD01": "7e7ef65bac682cd26c4466e0181dfcf734f3b634571b30feb786e94a3b391fcd"
+ },
+ "removedContentShaMethodZh": "去掉 ruleVersion 的內容雜湊 (同 d2b fixture 方法)；供 test_phase51_d2b 版本等價檢查還原 ad35f00 對照集合 (miniature 拼字在 Remediation B 為版本等價題，本輪才移除)",
+ "unchanged": {
+  "count": 54369,
+  "aggregateSha256": "0ed19bbd125ad0cbf068ad66ab94b3ac41468be5ee06fbf201cd27494e28e843",
+  "aggregateRecipeZh": "sha256(依題目 ID 排序的「questionId<TAB>完整 SHA<LF>」串接)"
+ },
+ "baseRegisterCounts": {
+  "competitors": 89,
+  "holds": 88,
+  "answerVariants": 4
+ },
+ "expectedSourceZh": "預期題目來自 93e5c71 暫存工作樹只加 3 筆 selectionOnly 競爭字 (few、plenty、highly) 的試算；正式實作必須逐題相同"
+}

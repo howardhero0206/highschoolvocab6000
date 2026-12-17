@@ -271,6 +271,61 @@ export function stemKeys(q, data) {
   }
   return keys;
 }
+/*
+  Phase 5.1 D2 (D2_DUPLICATE_AUDIT_FINAL)：組卷層的題面等價去重及答案洩露防護。只影響「同一份測驗選哪些題」，
+  不合併官方詞條、字義、固定題目 ID、教材修訂、學習紀錄或 FSRS 排程 (L1 與 L6 兩個 chair 官方詞條、各自的題目 ID 及紀錄完整保留)。
+  1. 題面等價 (faceKey)：題型、題幹、正解 (大小寫不分) 完全相同的題目 (例：L1-0155 與 L6-0138 的拼字題「n. 主席；主持人」→ chair)
+     同一份測驗最多一題。不同字義只要題幹或正解不同就不合併。
+  2. 答案洩露 (quizTargets／typedAnswers)：要「輸入拼字」的題目 (拼字、聽音拼字、例句填空) 的答案，不可在同一份測驗的其他題目中
+     以正解、選項或題幹單字出現 (先在中翻英看到 chair 再考 chair 拼字)；兩題輸入題答案相同也只出一題。
+  題庫不足時依固定種子少出題 (與題幹去重相同，結果可重現)，不退回重複或洩露的組合。
+*/
+const FACE_TYPES = new Set(['word-choice', 'spelling', 'listen-spell', 'meaning-choice', 'listening', 'cloze-typing', 'cloze-choice', 'pos-choice', 'preposition', 'polysemy', 'rare-sense']);
+const TYPING_TYPES = new Set(['spelling', 'listen-spell', 'cloze-typing']);
+const normWord = s => String(s || '').normalize('NFC').toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ').trim();
+const isLatin = s => /^[A-Za-z][A-Za-z' .-]*$/.test(String(s || '').trim());
+export function faceKey(q) {
+  const type = q.type || q.questionType;
+  if (!FACE_TYPES.has(type) || !q.questionText) return null;
+  return `face:${type}|${String(q.questionText).replace(/\s+/g, ' ').trim()}|${normWord(q.correctAnswer)}`;
+}
+/* 輸入題的答案 (正解及可接受答案)；其他題型回傳空陣列 */
+export function typedAnswers(q) {
+  const type = q.type || q.questionType;
+  if (!TYPING_TYPES.has(type)) return [];
+  return [...new Set([q.correctAnswer, ...(q.acceptedAnswers || [])].map(normWord).filter(Boolean))];
+}
+/* 題目在作答前 (或作答後回饋) 會讓學生看到的英文目標字：英文正解、英文選項、單字題幹、例句標示字、配對英文字 */
+export function quizTargets(q) {
+  const out = new Set(typedAnswers(q));
+  if (isLatin(q.correctAnswer)) out.add(normWord(q.correctAnswer));
+  (q.options || []).forEach(o => { const t = typeof o === 'string' ? o : o && o.text; if (isLatin(t)) out.add(normWord(t)); });
+  if (isLatin(q.questionText) && !/\s/.test(String(q.questionText).trim())) out.add(normWord(q.questionText));
+  if (q.highlight && isLatin(q.highlight.text)) out.add(normWord(q.highlight.text));
+  (q.pairs || []).forEach(p => { const w = p.word || p.en; if (isLatin(w)) out.add(normWord(w)); });
+  return [...out];
+}
+/* 組卷防護狀態：taken(q) 是否與已選題目題面等價或洩露答案；add(q) 記錄已選題目 */
+export function quizGuard() {
+  const faces = new Set(), shown = new Set(), typed = new Set();
+  return {
+    taken(type, q) {
+      const x = { ...q, type };
+      const f = faceKey(x);
+      if (f && faces.has(f)) return 'face';
+      if (typedAnswers(x).some(a => shown.has(a))) return 'answer-shown';
+      if (quizTargets(x).some(w => typed.has(w))) return 'reveals-typed-answer';
+      return null;
+    },
+    add(type, q) {
+      const x = { ...q, type };
+      const f = faceKey(x);
+      if (f) faces.add(f);
+      quizTargets(x).forEach(w => shown.add(w));
+      typedAnswers(x).forEach(a => typed.add(a));
+    },
+  };
+}
 export function stemKey(q, data) {
   const type = q.type || q.questionType;
   if (!type || type === 'matching') return null;
@@ -316,13 +371,15 @@ export function buildQuiz(plan) {
   const allowIds = plan.onlyOrdered ? new Set(order) : scopeIds;
 
   const stemOf = (type, q) => stemKeys({ ...q, type }, data);
-  const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k));
+  const qguard = quizGuard();     // Phase 5.1 D2：題面等價去重及答案洩露防護
+  const stemTaken = (type, q) => stemOf(type, q).some(k => usedStems.has(k)) || !!qguard.taken(type, q);
   const make = (type, q) => {
     const snap = snapshot(q);
     snap.type = type;
     out.push(snap);
     used.add(q.senseId); usedEntries.add(q.entryId || entryOf(q.senseId));
     stemOf(type, q).forEach(k => usedStems.add(k));
+    qguard.add(type, q);
   };
   // 題型配額：可用題數少的題型先分配，剩餘題數再平均分給其他題型
   const cap = Object.fromEntries(types.map(t => [t, contextQuestions(avail, t, ctx)]));
@@ -362,6 +419,7 @@ export function buildQuiz(plan) {
         if (out.some(x => x.questionId === q.questionId)) continue;
         if (q.pairs.some(p => used.has(p.senseId))) continue;
         if (pass === 0 && q.pairs.some(p => usedEntries.has(p.entryId))) continue;
+        if (qguard.taken('matching', q)) continue;
         const snap = {
           questionId: q.questionId, type: 'matching', questionType: 'matching', senseId: q.pairs[0].senseId, entryId: q.pairs[0].entryId,
           source: q.source, origin: q.origin, ruleId: q.ruleId, ruleVersion: q.ruleVersion, reviewStatus: q.reviewStatus, validationStatus: 'passed',
@@ -375,6 +433,7 @@ export function buildQuiz(plan) {
         if (fp) snap.fp = fp;
         out.push(snap);
         q.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
+        qguard.add('matching', snap);
         got++;
       }
       return got;
@@ -396,6 +455,7 @@ export function buildQuiz(plan) {
         };
         out.push(snap);
         m.pairs.forEach(p => { used.add(p.senseId); usedEntries.add(p.entryId); });
+        qguard.add('matching', snap);
         pool = pool.filter(q => !ids.has(q.senseId));
         got++;
       }

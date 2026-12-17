@@ -385,6 +385,20 @@ def option_senses(q):
     return [o.get('senseId') for o in q.get('options') or [] if o.get('senseId') and o.get('senseId') != q.get('senseId')]
 
 
+D4_FOLLOWUP = Path('review') / 'phase5-1-d2' / 'D4_COMPETITOR_FOLLOWUP.json'
+
+
+def authorization_blockers(content_dir):
+    """Remediation A D-20 (Howard 2026-12-16)：D4 獨立審查完成前不可授權的題目 {questionId: 原因}。
+    只用於 tools/authorize_rules.py 的授權閘門；不影響候選題產生、審查包母體或鎖定雜湊 (D4 母體不變)。"""
+    p = Path(content_dir) / D4_FOLLOWUP
+    if not p.exists():
+        return {}
+    d = load_json(p)
+    return {x['questionId']: f'D-20 競爭字 {x.get("competitor")} 對例句填空的作用暫緩，待 D4 獨立審查 ({D4_FOLLOWUP.as_posix()})'
+            for x in d.get('questions') or [] if x.get('blocksAuthorization') and x.get('status') == 'pending-D4-review'}
+
+
 def derived_policy_blocker(content_dir, rules, cix):
     """回傳函式 q → 阻擋原因 (None＝可出題)。依 quiz-rules.json eligibilityPolicy (缺少時從嚴＝排除)。"""
     pol = (rules or {}).get('eligibilityPolicy') or {}
@@ -654,6 +668,11 @@ def validate_questions(doc, cix, rules, issues: Issues):
     blevel = int(m.group(1)) if m else None
     seen = set()
     rule_versions = {(r.get('ruleId'), r.get('version')) for r in (rules or {}).get('rules', [])}
+    # Phase 5.1 D2 (引擎 1.4.0)：rules[].pinnedVersions 是「已授權固定題」保留的舊規則版本，
+    # 只有已逐題授權 (authorized 同版本、questionId 及內容雜湊相同) 的題目可以使用；新產生的候選題一律用目前版本。
+    pinned_versions = {(r.get('ruleId'), v) for r in (rules or {}).get('rules', []) for v in r.get('pinnedVersions') or []}
+    pinned_auth = {(a.get('ruleId'), a.get('version'), x.get('questionId'), x.get('sha256'))
+                   for a in (rules or {}).get('authorized') or [] for x in a.get('questions') or []}
     for q in doc['questions']:
         stats['questions'] += 1
         qid = q.get('questionId', '')
@@ -686,8 +705,13 @@ def validate_questions(doc, cix, rules, issues: Issues):
             issues.err('ref-mismatch', qid, f'formId 應為字義所屬詞形 {s.get("formId")}。')
         if e.get('level') != q.get('officialLevel'):
             issues.err('ref-mismatch', qid, 'officialLevel 與詞條級別不一致。')
-        if q.get('source') == 'derived' and (q.get('ruleId'), q.get('ruleVersion')) not in rule_versions:
-            issues.err('rule-unknown', qid, f'組題規則 {q.get("ruleId")} {q.get("ruleVersion")} 不在 content/quiz-rules.json。')
+        rv = (q.get('ruleId'), q.get('ruleVersion'))
+        if q.get('source') == 'derived' and rv not in rule_versions:
+            if rv not in pinned_versions:
+                issues.err('rule-unknown', qid, f'組題規則 {q.get("ruleId")} {q.get("ruleVersion")} 不在 content/quiz-rules.json。')
+            elif (rv[0], rv[1], qid, question_hash(q)) not in pinned_auth:
+                issues.err('rule-pinned-unauthorized', qid, f'組題規則 {rv[0]} {rv[1]} 是固定題保留版本 (pinnedVersions)，'
+                           '只有已逐題授權且內容雜湊相同的題目可以使用；新候選題必須用目前規則版本。')
         if q.get('source') == 'derived':
             hs = [x for x in question_senses(q) if x in _holds_cache()]
             if hs:
@@ -905,3 +929,32 @@ def question_hash(q):
     """題目內容雜湊 (逐題授權用)：題目任何欄位 (含 dependsOn 修訂號) 改變，雜湊就不同，舊授權失效。"""
     import hashlib as _h
     return _h.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
+
+
+def revert_unauthorized_pinned(content_dir, audit_path=None):
+    """測試 fixture 用 (Phase 5.1 D2)：暫存 content 副本撤銷授權後，把不再有授權的固定題 (規則版本在 pinnedVersions) 換成目前規則產生的內容，
+    結果與撤銷授權後執行 node tools/build_derived.mjs 相同 (固定題稽核 content/review/phase5-1-d2/D2_PINNED_AUDIT.json 記錄目前規則的組題結果；
+    tests/phase5/test_phase51_d2.py 核對該稽核與引擎一致)。只改暫存副本，回傳換掉／移除的題數。"""
+    content_dir = Path(content_dir)
+    rules = load_json(content_dir / 'quiz-rules.json')
+    pinned_vers = {r['ruleId']: set(r.get('pinnedVersions') or []) for r in rules['rules']}
+    cur = {r['ruleId']: r['version'] for r in rules['rules']}
+    auth = {x['questionId']: x['sha256'] for a in rules.get('authorized') or [] for x in a.get('questions') or []}
+    audit = {x['questionId']: x for x in load_json(audit_path or (content_dir / 'review' / 'phase5-1-d2' / 'D2_PINNED_AUDIT.json'))['pinned']}
+    n = 0
+    for p in sorted((content_dir / 'derived').glob('L*/*.json')):
+        doc = load_json(p)
+        out, changed = [], False
+        for q in doc.get('questions') or []:
+            rid, ver, qid = q.get('ruleId'), q.get('ruleVersion'), q['questionId']
+            if ver != cur.get(rid) and ver in pinned_vers.get(rid, set()) and auth.get(qid) != question_hash(q):
+                a = audit[qid]
+                changed, n = True, n + 1
+                if a.get('currentRuleSkip'):
+                    continue
+                q = a['currentRuleContent'] if a.get('currentRuleContent') else dict(q, ruleVersion=a['currentRuleVersion'])
+            out.append(q)
+        if changed:
+            doc['questions'] = out
+            p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return n

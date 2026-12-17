@@ -1,0 +1,146 @@
+{
+ "format": "vocab6000-lab/d4-competitor-followup",
+ "formatVersion": 1,
+ "status": "pending-D4-review",
+ "descriptionZh": "D-20 五組拼字競爭字 (Remediation A) 對 D4 例句填空的另案隔離紀錄。Howard 2026-12-16 07:50 (台北) 只核准 D4 另案稽核，不核准修改、刪除或重新授權 D4 題目；所以 content/derived-competitors.json 這五筆競爭字以 deferredFor: [\"cloze-typing\"] 暫緩作用於例句填空 (D4 母體不變)，期間下列 D4 題目列為正式授權前阻擋事項 (tools/authorize_rules.py 拒絕逐題授權及含這些題目的整級授權)。這不是永久豁免：D4 獨立審查完成後須把 status 改為審查結果、移除 deferredFor 並重新產生 (競爭字恢復作用；tools/build_derived.mjs 在本紀錄不是 pending-D4-review 時停止建置)。",
+ "approval": {
+  "by": "Howard Chang",
+  "at": "2026-12-16T07:50:45+08:00",
+  "scopeZh": "只核准 D4 另案稽核及阻擋授權；不核准 D4 題目變更"
+ },
+ "source": "ChatGPT 最新獨立語言複審 D4_competitor_context_5.csv (五題皆 hold_for_D4_independent_review；不建議一律設定 notFor cloze-typing)",
+ "competitors": [
+  {
+   "word": "rush",
+   "pos": "vi.",
+   "meaningZh": "迅速移動",
+   "deferredFor": [
+    "cloze-typing"
+   ],
+   "targetWord": "race"
+  },
+  {
+   "word": "drop",
+   "pos": "v.",
+   "meaningZh": "滴下",
+   "deferredFor": [
+    "cloze-typing"
+   ],
+   "targetWord": "drip"
+  },
+  {
+   "word": "horrific",
+   "pos": "adj.",
+   "meaningZh": "可怕的",
+   "deferredFor": [
+    "cloze-typing"
+   ],
+   "targetWord": "horrible"
+  },
+  {
+   "word": "wacky",
+   "pos": "adj.",
+   "meaningZh": "古怪的；異想天開的",
+   "deferredFor": [
+    "cloze-typing"
+   ],
+   "targetWord": "weird"
+  },
+  {
+   "word": "swell",
+   "pos": "v.",
+   "meaningZh": "增加；膨脹(數量或規模)",
+   "deferredFor": [
+    "cloze-typing"
+   ],
+   "targetWord": "surge"
+  }
+ ],
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L1-0693-S003-CTD01",
+   "sha256": "131430b310d07309e6b574d58d93b95847a66234865f2d87f3d0ea0a83ec638a",
+   "officialLevel": 1,
+   "answer": "race",
+   "competitor": "rush",
+   "competitorPos": "vi.",
+   "competitorMeaningZh": "迅速移動",
+   "prompt": "The boys love to _____ across the field after school.",
+   "substitutedSentence": "The boys love to rush across the field after school.",
+   "inD4FormalSample": false,
+   "chatgptRecommendation": "hold_for_D4_independent_review",
+   "chatgptReasonZh": "代入競爭字後句法及語義仍可能成立；不建議一律設定 notFor cloze-typing。",
+   "status": "pending-D4-review",
+   "blocksAuthorization": true,
+   "engineEffectIfDeferralRemovedZh": "移除 (CT-ALT other-plausible-answer：CEEC108-L1-0693-S003-EX01：rush (審查指出的教材外競爭字「迅速移動」))"
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0262-S002-CTD01",
+   "sha256": "f59235a7b9344668c43ec640dcfc4cf51eb365c231b18131fec8d888ebb7b2ff",
+   "officialLevel": 3,
+   "answer": "drip",
+   "competitor": "drop",
+   "competitorPos": "v.",
+   "competitorMeaningZh": "滴下",
+   "prompt": "Please hang your wet umbrella near the door so that water will not _____ onto the wooden floor.",
+   "substitutedSentence": "Please hang your wet umbrella near the door so that water will not drop onto the wooden floor.",
+   "inD4FormalSample": false,
+   "chatgptRecommendation": "hold_for_D4_independent_review",
+   "chatgptReasonZh": "代入競爭字後句法及語義仍可能成立；不建議一律設定 notFor cloze-typing。",
+   "status": "pending-D4-review",
+   "blocksAuthorization": true,
+   "engineEffectIfDeferralRemovedZh": "移除 (CT-ALT other-plausible-answer：CEEC108-L3-0262-S002-EX01：drop (審查指出的教材外競爭字「滴下」))"
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0412-S001-CTD01",
+   "sha256": "1e9c7069e05c12a8aaaf80b941ad5e3e655f3c9528c714d7b70f4900109410cc",
+   "officialLevel": 3,
+   "answer": "horrible",
+   "competitor": "horrific",
+   "competitorPos": "adj.",
+   "competitorMeaningZh": "可怕的",
+   "prompt": "We had a _____ journey home because the bus was crowded and the air conditioning had stopped working.",
+   "substitutedSentence": "We had a horrific journey home because the bus was crowded and the air conditioning had stopped working.",
+   "inD4FormalSample": true,
+   "chatgptRecommendation": "hold_for_D4_independent_review",
+   "chatgptReasonZh": "代入競爭字後句法及語義仍可能成立；不建議一律設定 notFor cloze-typing。",
+   "status": "pending-D4-review",
+   "blocksAuthorization": true,
+   "engineEffectIfDeferralRemovedZh": "移除 (CT-ALT other-plausible-answer：CEEC108-L3-0412-S001-EX01：horrific (審查指出的教材外競爭字「可怕的」))"
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0984-S001-CTD01",
+   "sha256": "0339a97277531eea79e33aa8cd859965b555d41984e800afbb23797df57ec589",
+   "officialLevel": 5,
+   "answer": "weird",
+   "competitor": "wacky",
+   "competitorPos": "adj.",
+   "competitorMeaningZh": "古怪的；異想天開的",
+   "prompt": "Although the strange sound seemed _____ at first, we eventually discovered that it came from an old fan whose blades needed to be replaced.",
+   "substitutedSentence": "Although the strange sound seemed wacky at first, we eventually discovered that it came from an old fan whose blades needed to be replaced.",
+   "inD4FormalSample": false,
+   "chatgptRecommendation": "hold_for_D4_independent_review",
+   "chatgptReasonZh": "代入競爭字後句法及語義仍可能成立；不建議一律設定 notFor cloze-typing。",
+   "status": "pending-D4-review",
+   "blocksAuthorization": true,
+   "engineEffectIfDeferralRemovedZh": "不受影響 (核准登錄義與題目字義不構成意思相近；仍待 D4 獨立審查語境)"
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0891-S002-CTD01",
+   "sha256": "d8948e20b02a060021647caf6a5e213b20dedde790408bd870ec296f54a76b37",
+   "officialLevel": 6,
+   "answer": "surge",
+   "competitor": "swell",
+   "competitorPos": "v.",
+   "competitorMeaningZh": "增加；膨脹(數量或規模)",
+   "prompt": "Interest in community gardening may _____ when residents discover that shared green spaces can improve social connections and provide opportunities for meaningful outdoor activities.",
+   "substitutedSentence": "Interest in community gardening may swell when residents discover that shared green spaces can improve social connections and provide opportunities for meaningful outdoor activities.",
+   "inD4FormalSample": false,
+   "chatgptRecommendation": "hold_for_D4_independent_review",
+   "chatgptReasonZh": "代入競爭字後句法及語義仍可能成立；不建議一律設定 notFor cloze-typing。",
+   "status": "pending-D4-review",
+   "blocksAuthorization": true,
+   "engineEffectIfDeferralRemovedZh": "不受影響 (核准登錄義與題目字義不構成意思相近；仍待 D4 獨立審查語境)"
+  }
+ ]
+}

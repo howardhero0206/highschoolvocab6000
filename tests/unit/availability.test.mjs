@@ -57,8 +57,12 @@ test('內容改變 (逐題授權雜湊不符後重新授權的新內容) 時，�
 });
 
 test('Derived 題型已不開放 (例：拼字題撤銷)：快照不能重做', async () => {
+  // Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 後 L1 center 拼字 (L1-0153-S001-SPD01) 已整級授權：
+  // 舊版快照 (1.1.0、內容不同) 改判「內容已改變」；未授權情境改用逐題暫緩、從未授權的 miniature 拼字 (L5-0539-S001-SPD01)
   const snap = { questionId: 'Q-CEEC108-L1-0153-S001-SPD01', type: 'spelling', questionType: 'spelling', senseId: 'CEEC108-L1-0153-S001', source: 'lexicon-auto', ruleId: 'R-spelling', ruleVersion: '1.1.0', questionText: '中心', correctAnswer: 'center', options: [] };
-  const r = await A.availabilityOf([snap]);
+  assert.deepEqual(await A.availabilityOf([snap]), { ok: [false], blocked: 1, reasons: ['changed'] });
+  const held = { questionId: 'Q-CEEC108-L5-0539-S001-SPD01', type: 'spelling', questionType: 'spelling', senseId: 'CEEC108-L5-0539-S001', source: 'lexicon-auto', ruleId: 'R-spelling', ruleVersion: '1.5.0', questionText: '小型的', correctAnswer: 'miniature', options: [] };
+  const r = await A.availabilityOf([held]);
   assert.deepEqual(r, { ok: [false], blocked: 1, reasons: ['revoked'] });
 });
 

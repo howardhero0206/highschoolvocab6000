@@ -68,6 +68,8 @@ function prepare() {
   const r0 = readJSON(rp); r0.authorized = r0.authorized.filter(a => (a.questions || []).every(x => MATCH4.includes(x.questionId))); writeFileSync(rp, JSON.stringify(r0, null, 2) + '\n');
   const pp = join(TMP, 'content', 'derived-pinned.json');
   const p0 = readJSON(pp); p0.questions = p0.questions.filter(q => MATCH4.includes(q.questionId)); writeFileSync(pp, JSON.stringify(p0, null, 2) + '\n');
+  // Phase 5.1 D2：不再有授權的固定題 (規則保留版本 pinnedVersions) 換成目前規則的內容 (與重新執行 build_derived 相同)
+  execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import v6klib as L; L.revert_unauthorized_pinned(sys.argv[2])', join(ROOT, 'tools'), join(TMP, 'content')], { stdio: 'inherit' });
   rebuildSite('cur');
   // auth：L1 拼字授權 (暫存副本)
   const rd = readJSON(rp); rd.authorizationPolicy.requireReviewRecord = false; writeFileSync(rp, JSON.stringify(rd, null, 2) + '\n');
