@@ -97,9 +97,10 @@ test('狀態對應：未知或不應出現的狀態一律 fail-closed (不開始
 test('呼叫策略的參數：學生明確選擇智慧 (strategy adaptive、confirmed)；本次 seed、asOf；弱點限定字義', async () => {
   let seen = null;
   const s = { adaptivePlan: async o => { seen = o; return { status: 'no-eligible', plan: null, hints: null, info: {} }; } };
-  await run({ strategy: s, onlySenseIds: ['a', 'b'], cfg: cfgOf({ mode: 'weakness' }) });
+  const two = SIDS.slice(0, 2);       // 範圍內的弱點字義 (範圍外或空的弱點範圍見 CUI-06)
+  await run({ strategy: s, onlySenseIds: two, cfg: cfgOf({ mode: 'weakness' }) });
   assert.equal(seen.strategy, 'adaptive'); assert.equal(seen.confirmed, true); assert.equal(seen.handoff, false);
-  assert.equal(seen.entry, 'weakness'); assert.deepEqual(seen.onlySenseIds, ['a', 'b']);
+  assert.equal(seen.entry, 'weakness'); assert.deepEqual(seen.onlySenseIds, two);
   assert.equal(seen.seed, 'p54c-seed-1'); assert.equal(seen.asOf, NOW);
 });
 
@@ -202,6 +203,24 @@ test('CUI-04／H2-N2：智慧混合題型不含中翻英／拼字 (正式政策)
   assert.ok(w.built.questions.every(q => only.includes(q.senseId) && !['word-choice', 'spelling'].includes(q.type)));
   const none = await run({ cfg: weak, onlySenseIds: [] });
   assert.equal(none.kind, 'no-weakness-scope');
+});
+
+test('CUI-06：學生端只帶弱點字義範圍 (沒有弱點字義 → 範圍、可用題型都是空的) → no-weakness-scope (不找全庫、不組卷)；弱點範圍缺少 → fail-closed', async () => {
+  const weak = cfgOf({ mode: 'weakness', types: [], size: 10 });
+  let calls = 0;
+  const build = (...a) => { calls++; return B.buildQuiz(...a); };
+  const empty = await run({ cfg: weak, onlySenseIds: [], scope: [], avail: B.availability([], { speech: true }), build });
+  assert.equal(empty.kind, 'no-weakness-scope');
+  assert.equal(calls, 0);
+  /* 有弱點字義但都不在本次範圍 (學生端範圍已限定) → 同樣是 no-weakness-scope */
+  const gone = await run({ cfg: weak, onlySenseIds: ['S-not-in-scope'], scope: [], avail: B.availability([], { speech: true }), build });
+  assert.equal(gone.kind, 'no-weakness-scope');
+  assert.equal(calls, 0);
+  /* 弱點範圍缺少 (不是陣列) → 不當成空弱點，交由策略 fail-closed (不開始) */
+  const missing = await run({ cfg: weak, onlySenseIds: null, build });
+  assert.equal(missing.kind, 'unavailable');
+  assert.equal(calls, 0);
+  assert.equal(SM.canStart(empty, { acceptShort: true }), false);
 });
 
 test('H2-P4：智慧自選中翻英／拼字 → 每題都有本次准入憑證且簽章相同', async () => {

@@ -54,7 +54,8 @@ async function newContext(browser, { width = 1280, height = 900, theme = 'light'
 }
 async function newPage(ctx) {
   const p = await ctx.newPage();
-  p.errs = []; p.ext = []; p.mods = [];
+  p.errs = []; p.ext = []; p.mods = []; p.loads = 0;
+  p.on('load', () => { p.loads++; });
   p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push('console ' + m.text().slice(0, 200)); });
   p.on('response', r => { if (r.status() >= 400) p.errs.push('http ' + r.status() + ' ' + r.url()); });
@@ -547,7 +548,10 @@ try {
     await ev(p, () => { Date.now = window.__origNow; });
     ok('[CUI-55] 確認後 59 秒內交接 → 可開始 (60 秒到期不能)', !t59.refused && t59.draft && t59.draft.types.join() === 'spelling', JSON.stringify(t59.draft && t59.draft.types));
     await clearDraft(p);
-    ok('[CUI-08／CUI-58] H-2 交接、自動學習計畫都沒有載入策略模組與學習歷史模組 (交接先是一般選題)', !p.mods.length, p.mods.join(','));
+    /* 5.3 分析模組 (live53／diagnose53／adapter53) 由 App 靜態模組圖在每次載入頁面時取得 (app.js → views/analytics.js → analytics-insight.js；
+       3130f0e 基準相同)，不是選題時讀取學習歷史；選題時讀取學習歷史只經過 strategy54 (adaptivePlan → live53.evidenceNow)。 */
+    const strat = p.mods.filter(u => /\/js\/quiz\//.test(u)), a53 = p.mods.filter(u => /\/js\/analytics\//.test(u));
+    ok('[CUI-08／CUI-58] H-2 交接、自動學習計畫都沒有載入策略模組 (strategy54／adaptive54／adapter54，交接先是一般選題)；5.3 分析模組只隨頁面載入取得 (每次載入最多 3 個)', !strat.length && a53.length <= 3 * p.loads, JSON.stringify({ strat, a53: a53.length, loads: p.loads }));
     ok('[CUI-58] H-2 分頁：沒有頁面錯誤、沒有外部請求', !p.errs.length && !p.ext.length, p.errs.slice(0, 3).join(' | '));
     await ctxH.close();
   }

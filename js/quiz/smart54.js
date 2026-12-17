@@ -97,6 +97,14 @@ export async function computeSmart({ data, cfg, scope, avail, entry, onlySenseId
     policy: bank.typePolicy ? bank.typePolicy() : null,
     avail: avail && avail.byType ? Object.fromEntries(Object.entries(avail.byType).map(([t, a]) => [t, a ? { q: a.questions || 0, r: a.reason || null } : null])) : null,
   };
+  /* CUI-06：弱點測驗的範圍就是弱點字義 (學生端只帶這些字義)。沒有弱點字義或都不在範圍內 → 空範圍，不改找全庫、不呼叫策略及組卷器。
+     弱點範圍缺少 (不是陣列) 不算空範圍，交由策略 fail-closed。 */
+  if (entry === 'weakness' && Array.isArray(onlySenseIds)) {
+    const only = new Set(onlySenseIds);
+    if (!only.size || !(Array.isArray(scope) ? scope : []).some(x => x && x.s && only.has(x.s.senseId))) {
+      return { kind: 'no-weakness-scope', status: 'no-weakness-scope', res: null, inputs, unavailableTypes: [], notLoaded: [] };
+    }
+  }
   let res;
   try {
     res = await strategy.adaptivePlan({
