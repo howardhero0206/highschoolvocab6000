@@ -48,6 +48,14 @@ test('F54C-01／02：startFrom 對話框之後、題庫載入之後都核對請�
   assert.match(sc, /const env0 = envStamp\(\);[\s\S]*computeSmart\(/, '重算前記下環境摘要');
 });
 
+test('F54C-02／03：開始邊界的草稿槽核對結果不通過就不開始 (一般開始與智慧開始)', () => {
+  const body = fnBody(quiz, 'async function startFrom(c, plan = {})');
+  assert.match(body, /const gate = draftGate\(seen, qstore\.peekDraft\(\), \{ elsewhere: d => qstore\.ownedElsewhere\(d\) \}\);\s*if \(!gate\.ok\) \{ renderTab\(\); draftStop\(gate\.reason\); return; \}/);
+  const sc = fnBody(quiz, 'async function smartConfirm()');
+  assert.match(sc, /const gate = draftGate\(seen, qstore\.peekDraft\(\), \{ elsewhere: d => qstore\.ownedElsewhere\(d\) \}\);\s*if \(!gate\.ok\) \{ s\.phase = 'preview'; renderSmart\(\); draftStop\(gate\.reason\); return; \}/);
+  assert.match(sc, /if \(liveStale\(live, asOf, env0\)\) \{ smartChanged\(s, gen, null, asOf\); return; \}/);
+});
+
 test('F54C-03：環境／資料摘要涵蓋語音、離線、題型政策、題庫索引、教師題庫、審查決定及資料事件；資料事件計數不算草稿與回報', () => {
   const e = fnBody(quiz, 'function envStamp()');
   for (const k of ['speechOK', 'navigator.onLine === false', 'bank.typePolicy()', 'ix.generator', 'ix.lexiconSha256', 'qstore.getBanks()', 'reviewedAt', 'dataRev']) assert.ok(e.includes(k), k);

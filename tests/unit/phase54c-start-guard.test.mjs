@@ -52,10 +52,15 @@ test('F54C-01：已確認題型在已確認範圍全部可出題 → ok；任一
 
 test('F54C-01：字義範圍縮小、試卷有範圍外字義或非確認題型 → 不開始；短卷 (題型都仍可出題) → ok', () => {
   const base = { confirmed: ['s1', 's2', 's3'], types: ['word-choice', 'spelling'], okTypes: ['word-choice', 'spelling'] };
-  assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2'] }).missing, 1);
+  const shrunk = G.exactCheck({ ...base, scopeIds: ['s1', 's2'] });
+  assert.equal(shrunk.missing, 1);
+  assert.equal(shrunk.ok, false, '字義範圍縮小不開始');
   const q = (type, senseId) => ({ type, senseId });
   assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('word-choice', 's1'), q('spelling', 's9')] }).outside, 1);
-  assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('cloze-choice', 's1')] }).wrongType, 1);
+  const wt = G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('cloze-choice', 's1')] });
+  assert.equal(wt.wrongType, 1);
+  assert.equal(wt.ok, false, '試卷有非確認題型不開始');
+  assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('word-choice', 's1'), q('spelling', 's9')] }).ok, false, '試卷有範圍外字義不開始');
   const m = { type: 'matching', senseId: 's1', pairs: [{ senseId: 's1' }, { senseId: 's2' }, { senseId: 's3' }, { senseId: 's4' }] };
   assert.equal(G.exactCheck({ ...base, types: ['matching'], okTypes: ['matching'], scopeIds: ['s1', 's2', 's3'], questions: [m] }).outside, 1, '配對題逐 pair');
   assert.equal(G.exactCheck({ ...base, scopeIds: ['s1', 's2', 's3'], questions: [q('word-choice', 's1')] }).ok, true, '短卷');
