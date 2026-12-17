@@ -186,6 +186,7 @@ export function createResultView(root, attempt, hooks) {
   function render() {
     root.innerHTML = `<div class="view qz-view qz-result${paper ? ' qz-paper' : ''}">
       ${headHTML()}
+      ${paper || typeof hooks.extraHTML !== 'function' ? '' : hooks.extraHTML(attempt) || ''}
       ${paper ? '' : breakdownHTML()}
       ${paper ? '' : changesHTML()}
       ${paper ? `<p class="fc-hint">共 ${attempt.questions.length} 題，題目與選項順序與當時作答相同(題目快照)。</p>` : ''}

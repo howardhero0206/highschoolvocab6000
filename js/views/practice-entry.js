@@ -19,6 +19,7 @@ import * as bank from '../quiz/bank.js';
 import * as speech from '../flashcards/speech.js';
 import { previewEntry } from '../analytics/entry53.js';
 import { TYPE_BY_KEY } from '../quiz/types.js';
+import { issueIntent, consumeIntent } from '../quiz/handoff-intent.js';
 import { getData } from '../data.js';
 import { esc, icon, fmtNum, modal, toast } from '../ui.js';
 
@@ -92,9 +93,24 @@ function typeRows(p, chosen, editable) {
   }).join('')}</ul>`;
 }
 
+/* ------------------------------ Phase 5.4C H-2：指定題型交接的一次性確認 ------------------------------
+   自選題型限定的題型 (正式題型政策：custom 開放、mixed／plan 不開放，例如中翻英、英文拼字)；由題型政策動態判斷，不寫死 */
+const customOnly = t => { const p = (bank.typePolicy() || {})[t]; return !!(p && p.custom && !p.mixed && !p.plan); };
+/* 題型政策摘要：確認當時與開始時的政策必須相同 (政策改變 → 確認失效) */
+export function intentPolicy(types) {
+  const pol = bank.typePolicy() || {};
+  return JSON.stringify([...new Set(types || [])].sort().map(t => [t, pol[t] ? { custom: !!pol[t].custom, mixed: !!pol[t].mixed, plan: !!pol[t].plan } : null]));
+}
+/* 交接消費端：h.types 存在時必須帶本分頁記憶體中、尚未使用、60 秒內、內容完全相同的確認編號 (H2-N6、H2-N11) */
+export function consumeCustomIntent(h, types) {
+  return consumeIntent(h && typeof h.intent === 'string' ? h.intent : null, { senseIds: (h && h.senseIds) || [], types, size: Number(h && h.size), policy: intentPolicy(types) });
+}
+
 /* ------------------------------ 指定題型練習 (D-3) ------------------------------
    senseIds：範圍字義；types：可選題型；checked：預先勾選的題型 (預設全部；[]＝由學生自己勾選)；scopeLabel：範圍說明
-   回傳 null (取消／不能開始) 或 { types, count }：呼叫端再交給既有入口 (queueQuiz) */
+   回傳 null (取消／不能開始) 或 { types, count, intent }：呼叫端再交給既有入口 (queueQuiz，帶 intent)
+   Phase 5.4C H-2 (D54-8)：學生按下「確認並開始」且重新核對通過後，才簽發一次性確認 (只在記憶體，綁定範圍、題型、題數、題型政策；
+   60 秒、讀取一次就作廢)。預先勾選不是同意，按下確認才是；交接 payload 的 types 本身不是同意證明 (H2-N6)。 */
 export async function confirmCustom({ senseIds, types, checked = null, title = '指定題型練習', scopeLabel = '', reason = '', size = 20 }) {
   const ids = [...new Set(senseIds || [])];
   const offered = [...new Set(types || [])].filter(t => TYPE_BY_KEY[t] && !HANDOFF_UNSUPPORTED.includes(t));
@@ -116,6 +132,7 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
         ${reason ? `<p>${reason}</p>` : ''}
         <dl class="pe-kv"><div><dt>範圍</dt><dd>${esc(scopeLabel || '選取的字義')} (${fmtNum(scopeOf(ids).length)} 個字義)</dd></div>
           <div><dt>情境</dt><dd>指定題型練習 (由妳選擇題型)</dd></div></dl>
+        ${offered.some(customOnly) ? `<p class="pe-rule" data-pe-rule>這次將使用自選題型規則練習。妳可以自行選擇中翻英或英文拼字。</p>` : ''}
         <fieldset class="pe-field"><legend>題型與可用題數</legend>${typeRows(p, chosen, editable)}</fieldset>
         <p class="pe-total" aria-live="polite" data-pe-total>${esc(totalText(sumOf(chosen)))}</p>
         <p class="notice pe-note">${icon('info', 'icon-sm')}<span>指定題型練習是依目前題庫重新出題、練習同一題型，不一定會出現原本的題目。按下「確認並開始」後會再次確認題目仍開放；作答紀錄、成績與解析都會照常保留。</span></p>
@@ -142,7 +159,8 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
     catch (e) { toast('題庫載入失敗，請確認網路連線後再試一次。'); return null; }
     const now = new Set(again.startable || []);
     const lost = v.filter(t => !now.has(t));
-    if (again.status === 'ready-for-existing-builder' && !lost.length) return { types: v.slice(), count: again.count };
+    /* H-2：學生按下確認且重新核對通過 → 簽發一次性確認 (只在本分頁記憶體) */
+    if (again.status === 'ready-for-existing-builder' && !lost.length) return { types: v.slice(), count: again.count, intent: issueIntent({ senseIds: ids, types: v, size, policy: intentPolicy(v), source: title }) };
     want = v;
     changedNote = lost.length
       ? `可用的題型已改變：${lost.map(typeName).join('、')} 目前不能開始 (${(again.needsDownload || []).some(t => lost.includes(t)) && envNow().offline ? '離線且題庫尚未下載' : '題目狀態已改變'})。請重新確認要練習的題型。`

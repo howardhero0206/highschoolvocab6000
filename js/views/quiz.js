@@ -24,7 +24,8 @@ import { createRunner, newDraft, QUIZ_SHORTCUTS } from '../quiz/runner.js';
 import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
-import { retestEligibility, blockedText, confirmCustom, HANDOFF_UNSUPPORTED } from './practice-entry.js';
+import { retestEligibility, blockedText, confirmCustom, consumeCustomIntent, HANDOFF_UNSUPPORTED } from './practice-entry.js';
+import { smartEntryOf, computeSmart, canStart, sameDay, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
 import { bySense, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
 import { preferQuestionMap, handoffRule } from '../quiz/retest-prefer.js';
 import { createTeacherPanel } from '../quiz/teacher.js';
@@ -41,6 +42,14 @@ const TABS = [
   { key: 'bank', label: '教師題庫', icon: 'book' },
 ];
 const HANDOFF_KEY = store.LS_PREFIX + 'quiz.handoff.v1';
+/* Phase 5.4C (UI54-03)：本次以智慧選題開始的測驗 → 組卷摘要 (字義組別、級別)。只在本頁記憶體 (模組層，換頁仍在、重新整理即消失)；
+   不寫入測驗紀錄、草稿、備份或任何儲存，也不推測舊測驗或重新整理後的選題方式 (沒有就不顯示) */
+const SMART_RUNS_MAX = 20;
+const smartRuns = new Map();
+function rememberSmartRun(id, memo) {
+  smartRuns.delete(id); smartRuns.set(id, memo);
+  while (smartRuns.size > SMART_RUNS_MAX) smartRuns.delete(smartRuns.keys().next().value);
+}
 
 /* 其他頁面(錯題本)要求開始一份指定字義的測驗 */
 export function queueQuiz(req) {
@@ -81,6 +90,12 @@ export function createQuizView(root) {
   let histFilter = { q: '', from: '', to: '', years: [], parts: [], types: [] };
   let baseCache = { key: null };
   const cleanups = [];
+  /* Phase 5.4C：選題方式 (D54-4／D54-6)。'legacy'＝一般選題 (預設)；'adaptive'＝學生這次在設定頁主動選擇智慧選題。
+     只在本頁記憶體：不寫入 lastConfig 或任何設定；換到考試、錯題重測即移除；開始測驗、重新整理、再次練習都回到一般選題 */
+  let strategy = 'legacy';
+  let smart = null;             // 智慧選題預覽流程 { gen, c, entry, seed, asOf, phase, r, changes, changed }
+  let smartGen = 0;             // 請求代號：取消、改設定、換頁後舊回應一律忽略
+  function invalidateSmart() { smartGen++; smart = null; }
 
   /* ------------------------------ 範圍與可用題數 ------------------------------ */
   function baseFor(source, wkey) {
@@ -338,6 +353,8 @@ export function createQuizView(root) {
   }
   function renderSetup(opts = {}) {
     screen = 'setup';
+    if (smart) invalidateSmart();          // 回到設定頁：已產生的智慧預覽失效 (需重新預覽)
+    const smartOn = strategy === 'adaptive' && !!smartEntryOf(cfg);
     const sc = staticCounts();
     const lib = baseFor('library'), my = baseFor('my');
     let p = preview(cfg);
@@ -415,6 +432,10 @@ export function createQuizView(root) {
               <div class="qz-tgroups" role="group" aria-label="題型">${typeGroupsHTML(p.avail)}</div></div>` : `<div class="fc-field"><div class="fc-label">本次會使用的題型</div>
               <div class="chips">${p.types.length ? p.types.map(t => `<span class="badge">${esc(typeLabel(t))}</span>`).join('') : '<span class="muted">目前範圍沒有可用題型</span>'}</div>
               ${customOnly.length ? `<p class="fc-hint qz-policy-hint">${icon('info', 'icon-sm')}${esc(customOnly.join('、'))}目前只在「自選題型」提供，不列入混合題型、錯題重測及弱點測驗。</p>` : ''}</div>`}
+            ${smartEntryOf(cfg) ? `<fieldset class="fc-field qz-strategy" data-qz-strategy><legend class="fc-label">選題方式</legend>
+              <label class="qz-strat"><input type="radio" name="qz-strategy" value="legacy" data-strategy ${smartOn ? '' : 'checked'}><span class="qz-strat-text"><strong>一般選題 (預設)</strong><small>依妳的範圍及題型安排題目。</small></span></label>
+              <label class="qz-strat"><input type="radio" name="qz-strategy" value="adaptive" data-strategy ${smartOn ? 'checked' : ''}><span class="qz-strat-text"><strong>智慧選題</strong><small>依妳近期有效學習紀錄、待加強字義與題目練習情形安排題目。</small></span></label>
+            </fieldset>` : `<p class="fc-hint qz-strategy-na" data-qz-strategy-na>此模式沿用原本的選題方式。</p>`}
             ${!speechOK ? `<p class="fc-hint warn">${icon('info', 'icon-sm')}這個瀏覽器不支援語音播放。聽音辨義與聽音拼字目前無法使用，其他題型不受影響。</p>` : ''}
             <p class="fc-hint">${icon('info', 'icon-sm')}學測詞彙模擬題共 ${mockTotal} 題，已通過教師審查 ${mockOk} 題${pendingRare ? `；熟字僻義題目前 ${pendingRare} 題待教師審查` : ''}。未通過審查的題目不會出現在測驗中。</p>
           </section>
@@ -448,7 +469,7 @@ export function createQuizView(root) {
           </dl>
           <p class="fc-sum-desc">${esc(scopeLabel(cfg))}</p>
           ${p.n && p.n < sizeOf(cfg) ? `<p class="fc-sum-note">目前範圍最多只能出 ${fmtNum(p.cap)} 題(每個字義一題)，已自動調整。</p>` : ''}
-          <button type="button" class="btn primary fc-start" data-qa="start" ${p.n && !(cfg.source === 'list' && !cfg.listId) && !(cfg.source === 'wlist' && !cfg.wlistKey) ? '' : 'disabled'}>${icon('target')}開始${cfg.style === 'exam' ? '考試' : '練習'}${p.n ? `<span class="fc-start-n">(${fmtNum(p.n)} 題)</span>` : ''}</button>
+          <button type="button" class="btn primary fc-start" data-qa="start" ${smartOn ? 'data-smart="1"' : ''} ${p.n && !(cfg.source === 'list' && !cfg.listId) && !(cfg.source === 'wlist' && !cfg.wlistKey) ? '' : 'disabled'}>${icon('target')}${smartOn ? '預覽智慧選題' : `開始${cfg.style === 'exam' ? '考試' : '練習'}${p.n ? `<span class="fc-start-n">(${fmtNum(p.n)} 題)</span>` : ''}`}</button>
           ${p.n ? '' : `<p class="fc-sum-note">${cfg.mode === 'custom' && !p.types.length ? '所選題型在目前範圍沒有可用題目，請改選題型或放寬範圍。' : '沒有符合條件的題目，請放寬範圍。'}</p>`}
           <div class="fc-sum-links">
             <button type="button" class="link-btn" data-qa="settings">${icon('sliders', 'icon-sm')}作答與發音設定</button>
@@ -500,6 +521,7 @@ export function createQuizView(root) {
     if (g === 'source' && v === 'list' && !next.listId && qstore.getLists().length) next.listId = qstore.getLists()[0].id;
     if (g === 'source' && v === 'wlist' && !next.wlistKey) { const ls = mine.isReady() ? mine.allLists({ archived: false }) : []; const c0 = smartCounts(); next.wlistKey = ls.length ? ls[0].id : (SMART.find(x => c0[x.key] > 0) ? 'smart:' + SMART.find(x => c0[x.key] > 0).key : null); }
     cfg = sanitizeConfig(next);
+    if (!smartEntryOf(cfg)) strategy = 'legacy';     // CUI-07：考試模式、錯題重測不提供智慧選題 (切回仍是一般選題)
     setQz('lastConfig', cfg);
     const y = window.scrollY;
     renderSetup({ focus: { g, v: String(b.dataset.v) } });
@@ -508,11 +530,15 @@ export function createQuizView(root) {
   }
 
   /* ------------------------------ 開始作答 ------------------------------ */
+  /* Phase 5.4C (CUI-51／設計 §8.1)：學生同意放棄舊的未完成測驗後，等正式組卷成功才清除；
+     取消、題型改變、載入或組卷失敗都保留原草稿 (仍可繼續作答) */
+  const DISCARD_DRAFT = { title: '還有一份未完成的測驗', html: '<p>開始新的測驗會放棄未完成的那一份(不會留下成績)。要繼續嗎？</p>', actions: [{ label: '取消', value: null }, { label: '放棄並開始新測驗', kind: 'danger-solid', value: 'ok' }] };
   async function startFrom(c, plan = {}) {
+    let discard = false;
     if (draft && !plan.ignoreDraft) {
-      const v = await modal({ title: '還有一份未完成的測驗', html: '<p>開始新的測驗會放棄未完成的那一份(不會留下成績)。要繼續嗎？</p>', actions: [{ label: '取消', value: null }, { label: '放棄並開始新測驗', kind: 'danger-solid', value: 'ok' }] });
+      const v = await modal(DISCARD_DRAFT);
       if (v !== 'ok') return;
-      await qstore.clearDraft(); draft = null;
+      discard = true;
     }
     const p = preview(c, plan.typeContext);
     const types = p.types;
@@ -537,6 +563,7 @@ export function createQuizView(root) {
     const built = buildQuiz({ data, cfg: c, scope: p.scope, avail: p.avail, seed, senseOrder: plan.senseOrder, preferType: plan.preferType, preferQuestion: plan.preferQuestion, onlyOrdered: plan.onlyOrdered, typeContext: plan.typeContext });
     perfMark('v6k-quiz-built');
     if (!built.questions.length) { toast('目前範圍沒有可用題目'); renderTab(); return; }
+    if (discard) { await qstore.clearDraft(); draft = null; }
     // Phase 8.2.1：同一字義、相同例句(或同一字義的審查修訂題)不重複出題，實際題數可能比預估少；不以重複題或待審題補足
     const want = Math.min(p.n, built.target || p.n);
     if (built.questions.length < want) toast(`本次實際出 ${fmtNum(built.questions.length)} 題：為避免同一字義或相同例句在同一次測驗重複出現，可用題目比預估的 ${fmtNum(want)} 題少。`, { duration: 6500 });
@@ -629,11 +656,203 @@ export function createQuizView(root) {
     return { senseOrder: ranking.map(r => r.senseId), preferType: prefer, preferQuestion: preferQuestionMap(ranking.map(r => r.senseId), ps.stats, qstore.getAttempt), onlyOrdered: true, lists };
   }
   async function startCurrent() {
+    if (strategy === 'adaptive' && smartEntryOf(cfg)) { smartPreview(); return; }
     let plan = {};
     if (cfg.mode === 'retest') plan = retestPlan(cfg);
     if (cfg.mode === 'weakness') plan = weaknessPlan(null);
     if ((cfg.mode === 'retest' || cfg.mode === 'weakness') && !plan.senseOrder.length) { toast(cfg.mode === 'retest' ? '錯題本目前沒有待加強的字義' : '目前還沒有足夠的紀錄可以分析弱點'); return; }
     startFrom(cfg, plan);
+  }
+
+  /* ------------------------------ Phase 5.4C 智慧選題 (S2 計算中 → S3 預覽 → S4 開始前即時重驗) ------------------------------
+     - 學生在設定頁主動選擇「智慧選題」並按「預覽智慧選題」才載入策略模組及學習紀錄 (一般選題完全不經過這裡，CUI-01)。
+     - seed 在預覽前固定；預覽是同一 seed 的正式 buildQuiz 唯讀預組卷 (不建立測驗、不動草稿、不寫任何紀錄)。
+     - 開始前以同一 seed、asOf 重新計算策略與組卷，逐字比對完整權杖；不同就不開始並請學生重新確認，連續 3 次停止 (UI54-05)。
+     - 明確智慧意圖缺少本次策略產出的兩個 Map → 不呼叫組卷器、不改用一般選題 (smart54.computeSmart 守門，CUI-59／60)。
+     - 學生同意放棄舊的未完成測驗後，等重驗通過才清除；取消、失效、失敗都保留 (CUI-51)。 */
+  const ENTRY_LABEL = { custom: '自選題型', mixed: '混合題型', weakness: '個人弱點測驗' };
+  const GROUP_LABEL = { reinforce: '優先加強', explore: '探索練習', maintain: '維持練習' };
+  const GROUP_WHY = { reinforce: '近期有足夠證據需要加強', explore: '部分字義需要更多練習', maintain: '兼顧已練習內容' };
+  /* 本次計算的輸入 (預覽與重驗共用)：先載入本次題型在範圍級別的題庫 (失敗交給策略判定 types-not-loaded／離線缺檔，不跳過題型) */
+  async function smartInputs(s, asOf) {
+    const onlySenseIds = s.entry === 'weakness' ? weaknessPlan(null).senseOrder : null;
+    let p = preview(s.c);
+    const types = s.entry === 'custom' ? (s.c.types || []) : p.types;
+    const only = onlySenseIds ? new Set(onlySenseIds) : null;
+    const lv = [...new Set((only ? p.scope.filter(x => only.has(x.s.senseId)) : p.scope).map(x => x.s.ceecLevel))];
+    try { if (types.length && lv.length) await bank.loadTypes(types, lv); } catch (e) { console.warn('[quiz] smart load', e); }
+    const [S54, E] = await Promise.all([import('../quiz/strategy54.js'), import('../analytics/engine.js')]);
+    p = preview(s.c);
+    /* 弱點測驗：範圍就是這次的弱點字義 (與一般弱點測驗只出指定字義相同)；只載入、核對這些字義所在級別 */
+    const scope = only ? p.scope.filter(x => only.has(x.s.senseId)) : p.scope;
+    const avail = only ? availability(scope, { speech: speechOK, difficulty: s.c.difficulty }) : p.avail;
+    return { data, cfg: s.c, scope, avail, entry: s.entry, onlySenseIds, seed: s.seed, asOf, speech: speechOK,
+      offline: typeof navigator !== 'undefined' && navigator.onLine === false, strategy: S54, stateVersion: E.getVersion() };
+  }
+  async function smartPreview() {
+    const entry = smartEntryOf(cfg);
+    if (!entry || strategy !== 'adaptive') return;
+    invalidateSmart();
+    const gen = smartGen;
+    smart = { gen, c: cfg, entry, seed: String(Date.now()) + Math.random().toString(36).slice(2, 6), asOf: Date.now(), phase: 'loading', r: null, changes: 0, changed: false };
+    renderSmart();
+    let r;
+    try { r = await computeSmart(await smartInputs(smart, smart.asOf)); }
+    catch (e) { console.error('[quiz] smart preview', e); r = { kind: 'error' }; }
+    if (destroyed || gen !== smartGen || !smart) return;        // 已取消或有更新的請求
+    smart.r = r; smart.phase = 'preview';
+    renderSmart();
+  }
+  async function smartConfirm() {
+    const s = smart;
+    if (!s || s.phase !== 'preview' || !canStart(s.r, { acceptShort: true })) return;     // 短卷按鈕本身就是「接受並開始 K 題」
+    const gen = s.gen;
+    let discard = null;
+    if (draft) {
+      const v = await modal(DISCARD_DRAFT);
+      if (v !== 'ok' || destroyed || gen !== smartGen) return;
+      discard = draft.attemptId;
+    }
+    s.phase = 'confirming'; renderSmart();
+    const now = Date.now();
+    const asOf = sameDay(s.asOf, now) ? s.asOf : now;            // 跨日：舊預覽失效，以今天重新計算
+    let live;
+    try { live = await computeSmart(await smartInputs(s, asOf)); }
+    catch (e) { console.error('[quiz] smart live', e); live = { kind: 'error' }; }
+    if (destroyed || gen !== smartGen || smart !== s) return;
+    if (asOf !== s.asOf || !canStart(live, { acceptShort: true }) || live.token !== s.r.token) {
+      s.changes++;
+      if (s.changes >= MAX_CHANGES) { s.phase = 'stopped'; renderSmart(); return; }
+      s.asOf = asOf; s.r = live; s.phase = 'preview'; s.changed = true;
+      renderSmart();
+      return;
+    }
+    if (draft && draft.attemptId !== discard) {
+      const v = await modal(DISCARD_DRAFT);
+      if (v !== 'ok' || destroyed || gen !== smartGen) { if (!destroyed && gen === smartGen) { s.phase = 'preview'; renderSmart(); } return; }
+    }
+    if (draft) { await qstore.clearDraft(); draft = null; }
+    if (destroyed || gen !== smartGen) return;
+    const memo = paperMemo(live, data);
+    invalidateSmart();
+    strategy = 'legacy';                                         // 開始新測驗後回到一般選題 (智慧選題不記住)
+    begin(live.built.questions, s.c, { seed: s.seed, label: scopeLabel(s.c) });
+    if (draft) rememberSmartRun(draft.attemptId, memo);
+  }
+  function smartBack(focusStart = true) {
+    invalidateSmart();
+    renderSetup();
+    if (focusStart) { const b = root.querySelector('[data-qa="start"]'); if (b) b.focus(); }
+  }
+  function typeReason(t) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return '此題型尚未下載，離線時不能開始。';
+    if (TYPE_BY_KEY[t] && TYPE_BY_KEY[t].speech && !speechOK) return '此裝置目前無法使用語音，請調整題型或重新確認語音功能。';
+    return '目前沒有可用題目。';
+  }
+  function smartMessage(r) {
+    const k = r ? r.kind : 'error';
+    if (k === 'no-weakness-scope') return { title: '目前沒有可用題目', text: '目前沒有符合這次弱點測驗範圍的題目。' };
+    if (k === 'no-eligible' || k === 'empty') return { title: '目前沒有可用題目', text: '目前沒有符合這些設定的可用題目。' };
+    if (k === 'diagnosis-unavailable') return { title: '目前無法取得學習診斷', text: '目前無法取得學習診斷。請重新計算，或改選一般選題。', retry: true };
+    if (k === 'types-not-loaded') return { title: '題庫尚未完成載入', text: '題庫尚未完成載入。請重試。', retry: true };
+    if (k === 'reconfirm-types') return { title: '部分題型目前無法開始', text: '可用題型已改變，沒有開始測驗。', types: r.unavailableTypes || [] };
+    if (k === 'invalid-hints') return { title: '目前無法確認智慧選題', text: '目前無法確認智慧選題的可用題目。請重新計算，或返回設定並改選一般選題。', retry: true };
+    return { title: '目前無法使用智慧選題', text: '目前無法確認智慧選題的可用題目。請重新計算，或返回設定並改選一般選題。', retry: true };
+  }
+  function smartSettingsHTML(s, m) {
+    const c = s.c;
+    const types = c.mode === 'custom' ? c.types : preview(c).types;
+    return `<dl class="qz-sm-set">
+        <div><dt>入口</dt><dd>${esc(ENTRY_LABEL[s.entry] || '')}・練習模式</dd></div>
+        <div><dt>範圍</dt><dd>${esc(c.years.length ? c.years.slice().sort((a, b) => a - b).map(y => `Level ${y}`).join('、') : 'Level 1～6')}・${esc(scopeLabel(c))}</dd></div>
+        <div><dt>題型</dt><dd>${esc(types.map(typeLabel).join('、') || '—')}</dd></div>
+        <div><dt>需求題數</dt><dd>${fmtNum(m ? m.requested : sizeOf(c))} 題</dd></div>
+      </dl>`;
+  }
+  function renderSmart() {
+    if (destroyed || !smart) return;
+    screen = 'smart';
+    const s = smart, r = s.r;
+    let body;
+    if (s.phase === 'loading') {
+      body = `<h2 class="fc-sec-title qz-sm-title" id="qz-sm-h" tabindex="-1">正在準備本次練習</h2>
+        <p class="qz-sm-status" role="status" aria-live="polite">${icon('refresh', 'icon-sm')}<span>正在核對可用題目與學習紀錄…</span></p>
+        <div class="qz-sm-actions"><button type="button" class="btn" data-sm="cancel">取消</button></div>`;
+    } else if (s.phase === 'stopped') {
+      body = `<h2 class="fc-sec-title qz-sm-title" id="qz-sm-h" tabindex="-1">尚未開始測驗</h2>
+        <p class="notice warn" role="alert">${icon('info', 'icon-sm')}<span>可用題目持續改變，尚未開始測驗。請返回設定後重新預覽。</span></p>
+        <div class="qz-sm-actions"><button type="button" class="btn primary" data-sm="back">返回設定</button></div>`;
+    } else if (!r || !['ready', 'short'].includes(r.kind)) {
+      const msg = smartMessage(r);
+      body = `<h2 class="fc-sec-title qz-sm-title" id="qz-sm-h" tabindex="-1">${esc(msg.title)}</h2>
+        ${s.changed ? `<p class="notice" role="status">${icon('info', 'icon-sm')}<span>可用題目或學習紀錄已更新，尚未開始測驗。</span></p>` : ''}
+        <p class="notice warn" role="alert">${icon('info', 'icon-sm')}<span>${esc(msg.text)}</span></p>
+        ${msg.types && msg.types.length ? `<ul class="qz-sm-types">${msg.types.map(t => `<li><strong>${esc(typeLabel(t))}</strong>：${esc(typeReason(t))}</li>`).join('')}</ul>` : ''}
+        ${smartSettingsHTML(s, null)}
+        <div class="qz-sm-actions">${msg.retry ? '<button type="button" class="btn primary" data-sm="retry">重新計算</button>' : ''}<button type="button" class="btn${msg.retry ? '' : ' primary'}" data-sm="edit">修改設定</button></div>`;
+    } else {
+      const m = r.model;
+      const busy = s.phase === 'confirming';
+      const total = GROUPS.reduce((n, g) => n + (m.groups[g] || 0), 0);
+      const years = s.c.years.length ? s.c.years.slice().sort((a, b) => a - b) : [1, 2, 3, 4, 5, 6];
+      const lv = new Map(m.levels.map(x => [x.level, x]));
+      body = `<h2 class="fc-sec-title qz-sm-title" id="qz-sm-h" tabindex="-1">智慧選題預覽</h2>
+        ${s.changed ? `<p class="notice warn" role="alert" data-sm-changed>${icon('info', 'icon-sm')}<span>可用題目或學習紀錄已更新，尚未開始測驗。請重新確認。</span></p>` : ''}
+        <p class="qz-sm-lead">智慧選題會優先安排有足夠證據顯示需要加強的字義，同時保留探索與維持練習。實際題數及分布仍依題型、合法候選與去重規則決定。</p>
+        ${m.cold ? `<p class="notice" data-sm-cold>${icon('info', 'icon-sm')}<span>目前有效學習紀錄較少，這次將以探索練習為主；多一些作答紀錄後，選題會更有依據。</span></p>` : ''}
+        ${r.kind === 'short' ? `<p class="notice warn" role="alert" data-sm-short>${icon('info', 'icon-sm')}<span>妳設定了 ${fmtNum(r.requested)} 題，目前依已選範圍與題型，本次可組成 ${fmtNum(r.K)} 題。沒有自動增加其他題型或字義。</span></p>` : ''}
+        ${smartSettingsHTML(s, m)}
+        <dl class="qz-sm-metrics">
+          <div><dt>合法候選題</dt><dd data-sm-k="candidates">${fmtNum(m.candidates)}</dd></div>
+          <div><dt>可用字義</dt><dd data-sm-k="senses">${fmtNum(m.senses)}</dd></div>
+          <div class="big"><dt>本次可出</dt><dd data-sm-k="k">${fmtNum(m.k)}<span class="unit">題</span></dd></div>
+        </dl>
+        <h3 class="qz-sm-sub">這次練習如何安排</h3>
+        ${total ? `<div class="qz-sm-bar" aria-hidden="true">${GROUPS.map(g => (m.groups[g] ? `<span class="g-${g}" style="width:${(100 * m.groups[g] / total).toFixed(2)}%"></span>` : '')).join('')}</div>` : ''}
+        <ul class="qz-sm-groups">${GROUPS.map(g => `<li><span class="qz-sm-dot g-${g}" aria-hidden="true"></span><span class="t">${GROUP_LABEL[g]}</span><span class="n" data-sm-g="${g}">${fmtNum(m.groups[g] || 0)} 個字義</span></li>`).join('')}</ul>
+        <p class="fc-hint">字義排序目標，並非正式題數比例。實際分布受題型、合法候選及去重規則影響。</p>
+        ${m.unavailable ? `<p class="fc-hint" data-sm-unavail>${icon('info', 'icon-sm')}部分題目目前無法使用 (${fmtNum(m.unavailable)} 題)，已排除；只保留目前合法且可核對的題目。</p>` : ''}
+        <details class="qz-sm-more"><summary>查看級別涵蓋及選題說明</summary>
+          <table class="qz-sm-levels"><thead><tr><th scope="col">級別</th><th scope="col">可用字義</th><th scope="col">本次涵蓋字義</th></tr></thead>
+            <tbody>${years.map(y => { const x = lv.get(y); return `<tr><th scope="row">Level ${y}</th><td>${x ? fmtNum(x.available) : '—'}</td><td>${x ? fmtNum(x.covered) : '—'}</td></tr>`; }).join('')}</tbody></table>
+          <ul class="qz-sm-why">${GROUPS.map(g => `<li><strong>${GROUP_LABEL[g]}</strong>：${GROUP_WHY[g]}</li>`).join('')}</ul>
+          <p class="fc-hint">依 ${esc(fmtTime(s.asOf))} 的本機學習紀錄計算 (只在這台裝置，不會上傳)。配對題一題含 4 個字義。</p>
+        </details>
+        ${busy ? `<p class="qz-sm-status" role="status" aria-live="polite">${icon('refresh', 'icon-sm')}<span>正在確認可用題目…</span></p>` : ''}
+        <div class="qz-sm-actions">
+          <button type="button" class="btn primary" data-sm="confirm" ${busy || !canStart(r, { acceptShort: true }) ? 'disabled' : ''}>${icon('target')}${r.kind === 'short' ? '接受並開始' : '確認並開始'} ${fmtNum(r.K)} 題</button>
+          <button type="button" class="btn" data-sm="edit" ${busy ? 'disabled' : ''}>修改設定</button>
+          <button type="button" class="btn ghost" data-sm="cancel" ${busy ? 'disabled' : ''}>取消</button>
+        </div>`;
+    }
+    frame(`<section class="card qz-smart" aria-labelledby="qz-sm-h" data-sm-phase="${esc(s.phase)}" data-sm-kind="${esc(r ? r.kind || '' : '')}">${body}</section>`);
+    const h = root.querySelector('#qz-sm-h');
+    if (h && s.phase !== 'confirming') h.focus({ preventScroll: false });
+  }
+  /* UI54-03：結果頁「本次選題安排」(只有本頁記憶體中有這份測驗的組卷摘要才顯示) */
+  function smartResultHTML(a) {
+    const memo = a && smartRuns.get(a.attemptId);
+    if (!memo) return '';
+    const s = resultSummary(memo, a, data);
+    const grp = x => GROUPS.map(g => `<div><dt>${GROUP_LABEL[g]}</dt><dd>${fmtNum(x.groups[g] || 0)}</dd></div>`).join('');
+    return `<details class="card qz-sm-result" data-sm-result><summary>本次選題安排</summary>
+      <p>這次以智慧選題組成 ${fmtNum(s.questions)} 題，涵蓋 ${fmtNum(s.covered.senses)} 個字義 (配對題以 4 個字義計，同一字義只算一次)。</p>
+      <dl class="qz-sm-metrics">${grp(s.covered)}</dl>
+      <p>實際有效作答 ${fmtNum(s.answered.senses)} 個字義${s.kept !== s.questions ? ` (作答期間有題目停止使用，已移除的題目不列入)` : ''}。</p>
+      ${s.covered.levels.length ? `<p class="fc-hint">涵蓋級別：${s.covered.levels.map(x => `Level ${x.level} ${fmtNum(x.n)} 個`).join('、')}</p>` : ''}
+      <p class="fc-hint">只在這次瀏覽期間顯示；重新整理或查看舊測驗不會顯示。選題方式不影響成績計算。</p>
+    </details>`;
+  }
+
+  /* Phase 5.4C H-2：自選題型交接的確認無效 (未確認、重播、過期、重新整理、內容不同) → 不開始；學生可重新選擇並確認 */
+  async function h2Recover(h, ids, ty, size, why) {
+    console.warn('[quiz] H-2 intent', why);
+    const v = await modal({ title: '沒有開始測驗', html: '<p>尚未確認自選題型，沒有開始測驗。請重新選擇並確認。</p>',
+      actions: [{ label: '取消', value: null }, { label: '重新選擇題型', kind: 'primary', value: 'again' }] });
+    if (v !== 'again' || destroyed) return;
+    const ok = await confirmCustom({ senseIds: ids, types: ty, checked: ty.length > 1 ? [] : null, size, scopeLabel: h.label || '', title: '指定題型練習' });
+    if (!ok || destroyed) return;
+    queueQuiz({ mode: 'plan', senseIds: ids, size, label: h.label, types: ok.types, intent: ok.intent });
   }
 
   /* ------------------------------ 弱點分析 ------------------------------ */
@@ -801,7 +1020,7 @@ export function createQuizView(root) {
     const ok = await confirmCustom({ senseIds, types, size: Math.min(20, senseIds.length), title: '用指定題型練習同一題型', scopeLabel: `${fmtTime(a.submittedAt)} 測驗中不符合重測資格的錯題字義`,
       reason: '這些題型只在「指定題型練習」提供，不列入錯題重測。可以改用同一題型練習這些字義：' });
     if (!ok || destroyed) return;
-    queueQuiz({ mode: 'plan', senseIds, size: Math.min(20, senseIds.length), types: ok.types, label: `指定題型練習：${fmtTime(a.submittedAt)} 的錯題字義` });
+    queueQuiz({ mode: 'plan', senseIds, size: Math.min(20, senseIds.length), types: ok.types, intent: ok.intent, label: `指定題型練習：${fmtTime(a.submittedAt)} 的錯題字義` });
   }
 
   /* ------------------------------ 設定抽屜 ------------------------------ */
@@ -887,7 +1106,8 @@ export function createQuizView(root) {
     }
   }
   function switchTab(t) {
-    if (t === tab) return;
+    if (t === tab && screen !== 'smart') return;
+    invalidateSmart();
     tab = t;
     setHash('#/quiz' + (t !== 'start' ? `?tab=${t}` : ''));
     renderTab();
@@ -908,6 +1128,15 @@ export function createQuizView(root) {
     const tb = e.target.closest('[data-tab]');
     if (tb) { switchTab(tb.dataset.tab); return; }
     if (screen === 'setup' && onSetupClick(e)) return;
+    const sm = e.target.closest('[data-sm]');
+    if (sm && screen === 'smart') {
+      if (sm.disabled) return;
+      const a = sm.dataset.sm;
+      if (a === 'confirm') smartConfirm();
+      else if (a === 'retry') smartPreview();
+      else if (a === 'cancel' || a === 'edit' || a === 'back') smartBack();
+      return;
+    }
     const w = e.target.closest('[data-w]');
     if (w) { if (w.dataset.w === 'weakSize') weakSize = Number(w.dataset.v); else weakStyle = w.dataset.v; renderWeak(); return; }
     const h = e.target.closest('[data-h]');
@@ -927,7 +1156,7 @@ export function createQuizView(root) {
     }
     else if (act === 'settings') openSettings();
     else if (act === 'keys') showKeys();
-    else if (act === 'reset') { cfg = defaultConfig(); setQz('lastConfig', cfg); renderSetup(); toast('已重設測驗條件'); }
+    else if (act === 'reset') { cfg = defaultConfig(); strategy = 'legacy'; setQz('lastConfig', cfg); renderSetup(); toast('已重設測驗條件'); }
     else if (act === 'weak-start') startWeak(null);
     else if (act === 'weak-list') startWeak(b.dataset.k);
     else if (act === 'h-retake') { const a = qstore.getAttempt(b.dataset.id); if (a) retake(a); }
@@ -939,6 +1168,14 @@ export function createQuizView(root) {
   let inputTimer = null;
   function onInput(e) {
     const t = e.target;
+    /* Phase 5.4C：選題方式 (只在本頁記憶體；不寫入 lastConfig) */
+    if (t.matches('[data-strategy]')) {
+      if (e.type !== 'change' || screen !== 'setup') return;
+      strategy = t.value === 'adaptive' && t.checked && smartEntryOf(cfg) ? 'adaptive' : 'legacy';
+      refreshSetup(`[data-strategy][value="${strategy}"]`);
+      const el = root.querySelector(`[data-strategy][value="${strategy}"]`); if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+      return;
+    }
     if (t.matches('[data-cfg-input="customSize"]')) {
       clearTimeout(inputTimer);
       inputTimer = setTimeout(() => {
@@ -1020,6 +1257,7 @@ export function createQuizView(root) {
       sub = createResultView(root, a, {
         data, paper: q.view === 'paper',
         again, retake, retestWrong, typePractice,
+        extraHTML: smartResultHTML,
         openPaper: x => { location.hash = `#/quiz?result=${encodeURIComponent(x.attemptId)}&view=paper`; },
         openResult: x => { location.hash = `#/quiz?result=${encodeURIComponent(x.attemptId)}`; },
       });
@@ -1044,9 +1282,19 @@ export function createQuizView(root) {
           modal({ title: '沒有開始測驗', html: `<p>指定的題型 (${esc(bad.join('、'))}) 不能用指定字義的方式出題，所以沒有開始測驗，也不會改用其他題型或學習計畫、混合測驗。</p>`, actions: [{ label: '知道了', kind: 'primary', value: true }] });
           return;
         }
-        const c = sanitizeConfig({ ...defaultConfig(), mode: ty.length ? 'custom' : 'mixed', ...(ty.length ? { types: ty } : {}), size: 'custom', customSize: size, style: 'practice' });
-        /* Phase 5.1a (H-2)：未指定題型時依「學習計畫」題型策略組題 (新題型不自動納入)；學生明確指定題型時視同自選 */
-        startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: ty.length ? 'custom' : 'plan', exactTypes: ty.length > 0 });
+        /* Phase 5.4C H-2 (D54-8，H2-N6／N11)：帶題型的交接只有在學生於本分頁按下題型確認、且確認內容 (範圍、題型、題數、題型政策)
+           完全相同、60 秒內、尚未使用時，才以自選題型 (custom) 規則開始；payload 的 types 本身不是同意證明。
+           確認無效時不開始，也不改用學習計畫、混合或其他題型；由學生重新選擇並確認 (預設不勾選) */
+        if (ty.length) {
+          const chk = consumeCustomIntent(h, ty);
+          if (!chk.ok) { renderTab(); h2Recover(h, ids, ty, size, chk.reason); return; }
+          const c = sanitizeConfig({ ...defaultConfig(), mode: 'custom', types: ty, size: 'custom', customSize: size, style: 'practice' });
+          startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: 'custom', exactTypes: ty.length > 0 });
+          return;
+        }
+        /* Phase 5.1a (H-2)：未指定題型時依「學習計畫」題型策略組題 (新題型不自動納入) */
+        const c = sanitizeConfig({ ...defaultConfig(), mode: 'mixed', size: 'custom', customSize: size, style: 'practice' });
+        startFrom(c, { senseOrder: ids, onlyOrdered: true, label: h.label || '學習計畫測驗', typeContext: 'plan' });
         return;
       }
       /* Phase 5.3C (D-4)：學習分析的弱點推薦 → 自動弱點測驗 (mixed 政策；題型依既有 weakness selector 以上次答錯的題型優先)，

@@ -19,7 +19,8 @@ const S54 = await import('../../js/quiz/strategy54.js');
 await M.D.loadData();
 const data = M.D.getData();
 await bank.loadBase();
-await bank.loadTypes(['cloze-choice', 'word-choice', 'spelling', 'meaning-choice', 'polysemy', 'matching'], [1]);
+const { QUIZ_TYPES } = await import('../../js/quiz/types.js');
+await bank.loadTypes(QUIZ_TYPES.map(t => t.key), [1]);
 const NOW = Date.UTC(2026, 11, 17, 4);
 
 /* 範圍：L1 前 40 個有中翻英及例句選擇題的字義 (動態挑選) */
@@ -27,11 +28,12 @@ const SIDS = H.levelScope(data, 1).map(x => x.s.senseId).filter(sid => bank.hasA
 const scope = H.scopeFrom(data, SIDS);
 const cfgOf = (extra = {}) => B.sanitizeConfig({ ...B.defaultConfig(), mode: 'custom', types: ['cloze-choice'], typesAuto: false, size: 20, style: 'practice', ...extra });
 const availOf = cfg => B.availability(scope, { speech: true, difficulty: cfg.difficulty });
-/* 學習紀錄：前 10 個字義答錯兩次 (證據足夠且弱)，其餘無紀錄 */
-const prior = B.buildQuiz({ data, cfg: cfgOf({ size: 10 }), scope: H.scopeFrom(data, SIDS.slice(0, 10)), avail: B.availability(H.scopeFrom(data, SIDS.slice(0, 10)), { speech: true }), seed: 'p54c-prior' });
-const A1 = attemptOf(M, prior.questions, { id: 'A-p54c-1', at: NOW - 3 * 86400000, how: () => 'w' });
-const A2 = attemptOf(M, prior.questions, { id: 'A-p54c-2', at: NOW - 2 * 86400000, how: () => 'w' });
-const EV = evidenceFrom(M, data, { results: [...A1.results, ...A2.results], attempts: [A1.attempt, A2.attempt], asOf: NOW });
+/* 學習紀錄：前 10 個字義以 3 種題型各答錯一次 (5.3 字義證據門檻：3 題、2 次測驗；同一題重複作答只算一題) → 證據足夠且弱，其餘無紀錄 */
+const sc10 = H.scopeFrom(data, SIDS.slice(0, 10));
+const PRIOR = ['cloze-choice', 'word-choice', 'spelling'].map((t, i) => attemptOf(M,
+  B.buildQuiz({ data, cfg: cfgOf({ size: 10, types: [t] }), scope: sc10, avail: B.availability(sc10, { speech: true }), seed: 'p54c-prior-' + t }).questions,
+  { id: 'A-p54c-' + (i + 1), at: NOW - (3 - i) * 86400000, how: () => 'w' }));
+const EV = evidenceFrom(M, data, { results: PRIOR.flatMap(a => a.results), attempts: PRIOR.map(a => a.attempt), asOf: NOW });
 const EV0 = evidenceFrom(M, data, { results: [], attempts: [], asOf: NOW });
 
 const run = (extra = {}) => {
@@ -39,7 +41,7 @@ const run = (extra = {}) => {
   return SM.computeSmart({ data, cfg, scope, avail: availOf(cfg), entry: SM.smartEntryOf(cfg), seed: 'p54c-seed-1', asOf: NOW, speech: true, offline: false,
     strategy: S54, evidence: () => EV, stateVersion: 7, ...extra });
 };
-const fakeRes = (hints, status = 'strategy-ready') => ({ adaptivePlan: async o => ({ version: 'fake', status, delegated: false, opts: o,
+const fakeRes = (hints, ...st) => ({ adaptivePlan: async o => ({ version: 'fake', status: st.length ? st[0] : 'strategy-ready', delegated: false, opts: o,
   plan: { counts: { candidateRows: 3, distinctSenses: 3 }, reasons: {}, prefixMix: {}, senseOrder: [], blocked: {} }, hints, info: {} }) });
 const okHints = () => ({ senseOrder: [], preferType: new Map(), candidateOrder: new Map(), onlyOrdered: false, admit: new Map([['x', 'c:1']]) });
 

@@ -160,8 +160,9 @@ try {
     ok('[I29] 同 seed／asOf 重算：策略與組卷結果相同', r.custom.same === true);
     ok('[I30] 計算策略、預覽組卷、取消 (不開始) 前後 IndexedDB／localStorage／Cache 雜湊相同；沒有草稿', d0.sha === d1.sha && !r.draft, JSON.stringify({ before: d0, after: d1 }));
     ok('[I26] 網站開啟、交卷、進入測驗頁都沒有載入 5.4B 模組 (學生端未啟用)', loaded0 === 0, String(loaded0));
-    const ui = await p.evaluate(() => document.body.innerText);
-    ok('[5.4C 範圍] 學生端測驗設定沒有智慧選題入口 (5.4B 不接介面)', !/智慧選題|選題方式/.test(ui));
+    /* Phase 5.4C 預期差異：學生端已接上「選題方式」(一般選題預設、智慧選題由學生每次主動選擇)；原「沒有智慧選題入口」改為「一般選題為預設、未選擇智慧選題」 */
+    const ui = await p.evaluate(() => ({ radios: [...document.querySelectorAll('input[data-strategy]')].map(x => [x.value, x.checked]), start: (document.querySelector('[data-qa="start"]') || {}).innerText || '' }));
+    ok('[5.4C 預期差異] 學生端測驗設定：一般選題為預設，未主動選擇智慧選題 (開始鍵維持原流程)', !ui.radios.length || (ui.radios[0][0] === 'legacy' && ui.radios[0][1] && !ui.radios[1][1] && !/預覽智慧選題/.test(ui.start)), JSON.stringify(ui));
     ok('沒有錯誤、沒有外部請求', p.errs.length === 0 && p.ext.length === 0, p.errs.concat(p.ext).join(' | '));
     await ctx.close();
   }

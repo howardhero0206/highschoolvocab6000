@@ -46,11 +46,18 @@ test('S02 不使用儲存、網路、亂數及目前時間', () => {
   assert.ok(!/loadTypes|loadBase|setReview|saveReview/.test(code('js/quiz/strategy54.js')), '不載入題庫、不寫審查');
 });
 
-test('S03 5.4B 不接學生端介面：網站其他模組都不匯入 5.4B 模組；buildQuiz 不匯入策略', () => {
+/* Phase 5.4C 預期差異 (學生端整合正式授權 2026-12-17)：原 S03「5.4B 不接學生端介面」改為「只有測驗頁在學生按『預覽智慧選題』時
+   動態載入 strategy54 (恰好一處；不靜態匯入)，其他模組仍不匯入 5.4B 模組」。其餘檢查 (不傳候選順序、evidenceNow 只給 strategy54) 不變 */
+test('S03 5.4B 模組只由測驗頁在學生主動預覽智慧選題時動態載入 (5.4C)；其他模組不匯入；buildQuiz 不匯入策略', () => {
   const files = walk('js').concat(['sw.js']);
   for (const f of files) {
     if (NEW.includes(f.replace(/\\/g, '/'))) continue;
-    const s = f === 'sw.js' ? src(f).replace(/\["js\/quiz\/(adaptive54|adapter54|strategy54)\.js",/g, '') : code(f);
+    let s = f === 'sw.js' ? src(f).replace(/\["js\/quiz\/(adaptive54|adapter54|strategy54)\.js",/g, '') : code(f);
+    if (f.replace(/\\/g, '/') === 'js/views/quiz.js') {
+      assert.equal((s.match(/import\('\.\.\/quiz\/strategy54\.js'\)/g) || []).length, 1, '測驗頁只在預覽時動態載入一次');
+      assert.ok(!/^import [^\n]*(adaptive54|adapter54|strategy54)/m.test(s), '測驗頁不靜態匯入 5.4B 模組');
+      s = s.replace("import('../quiz/strategy54.js')", '');
+    }
     assert.ok(!/adaptive54|adapter54|strategy54/.test(s), f + ' 不應匯入 5.4B 模組');
   }
   assert.ok(!/candidateOrder/.test(src('js/views/quiz.js')), '測驗頁不傳候選順序');
@@ -67,10 +74,17 @@ test('S04 sw.js 離線清單收錄 5.4B 模組 (之後接上介面時離線可�
   assert.ok(sw.includes(`const VERSION = '${cur}'`));
 });
 
+/* Phase 5.4C 預期差異：測驗頁加入只在記憶體的選題方式變數 (strategy／'adaptive')，所以 quiz.js 改為逐一核對所有可能持久化的呼叫
+   (setQz、newDraft、sessionStorage／localStorage) 都不帶選題方式；其他持久化模組維持完全不出現 strategy／adaptive */
 test('S05 不新增策略持久化欄位 (D54-4)、不保存為下次預設 (D54-6)', () => {
-  for (const f of ['js/quiz/qstore.js', 'js/backup.js', 'js/quiz/runner.js', 'js/views/quiz.js', 'js/quiz/qsettings.js', 'js/store.js']) {
+  for (const f of ['js/quiz/qstore.js', 'js/backup.js', 'js/quiz/runner.js', 'js/quiz/qsettings.js', 'js/store.js']) {
     assert.ok(!/strategy|adaptive/i.test(code(f)), f);
   }
+  const q = code('js/views/quiz.js');
+  for (const m of q.matchAll(/setQz\(([^)]*)\)/g)) assert.ok(!/strateg|adaptive|smart/i.test(m[1]), m[0]);
+  for (const m of q.matchAll(/newDraft\(\{([^}]*)\}/g)) assert.ok(!/strateg|adaptive|smart/i.test(m[1]), m[0]);
+  for (const m of q.matchAll(/(?:sessionStorage|localStorage)\.setItem\(([^;]*)/g)) assert.ok(!/strateg|adaptive|smart/i.test(m[1]), m[0]);
+  assert.ok(!/attempt\.(strategy|smart)/.test(q));
   for (const f of NEW) assert.ok(!/attempt\.(strategy|config\.selection)|lastConfig|saveConfig|setSettings/.test(code(f)), f);
 });
 

@@ -139,7 +139,7 @@ export function createGsatView(root) {
       const pick = pool.slice(0, 200);
       /* Phase 5.3C (D-3)：指定題型的捷徑先顯示範圍、題型、可用題數，學生確認後才開始 (仍為指定題型練習) */
       if (extra.types && extra.types.length) {
-        confirmCustom({ senseIds: pick, types: extra.types, scopeLabel: label, size: Math.min(20, pick.length) }).then(ok => { if (ok) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label, types: ok.types }); });
+        confirmCustom({ senseIds: pick, types: extra.types, scopeLabel: label, size: Math.min(20, pick.length) }).then(ok => { if (ok) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label, types: ok.types, intent: ok.intent }); });
         return;
       }
       queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label });

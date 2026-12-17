@@ -12,7 +12,7 @@ import { ROOT } from './helpers/disk-fetch.mjs';
 
 const src = rel => readFileSync(join(ROOT, rel), 'utf8');
 const quiz = src('js/views/quiz.js');
-const fnBody = (s, head) => { const i = s.indexOf(head); assert.ok(i >= 0, head); let d = 0, j = s.indexOf('{', i); for (let k = j; k < s.length; k++) { if (s[k] === '{') d++; else if (s[k] === '}' && --d === 0) return s.slice(i, k + 1); } return s.slice(i); };
+const fnBody = (s, head) => { const i = s.indexOf(head); assert.ok(i >= 0, head); let d = 0, j = s.indexOf('{', i + head.length); for (let k = j; k < s.length; k++) { if (s[k] === '{') d++; else if (s[k] === '}' && --d === 0) return s.slice(i, k + 1); } return s.slice(i); };
 
 test('CUI-01：測驗頁不靜態載入智慧選題模組與學習歷史模組', () => {
   const imports = quiz.split('\n').filter(l => /^import /.test(l)).join('\n');
