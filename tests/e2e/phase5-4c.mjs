@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    Phase 5.4C 學生端整合 端對端測試 (正式 data/，瀏覽器內實際預覽、重驗、組卷、作答、交卷)
-   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|device]
+   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|hard|device]
                                       [--device 2000 (智慧選題實機量測頁的作答紀錄筆數；0＝不跑)] [--cpu 4 (量測頁 CPU 降速，只作工程參考)]
    驗證 (編號對應 CUI_CHECKLIST.md、Decision Register v1.1 H2-P／H2-N、工程交接包 C-1～C-8)：
      1. 一般選題是預設；未選智慧選題時不載入策略模組 (CUI-01)；選擇不寫入 lastConfig，重新整理、開始測驗、換到考試都回一般 (CUI-07／10)
@@ -12,6 +12,9 @@
      6. 結果頁「本次選題安排」只在本頁記憶體 (重新整理、舊測驗不顯示) (UI54-03)
      7. H-2 一次性確認：沒有確認、偽造、重播、改題型、改題數、重新整理、超過 60 秒 → 不開始 (H2-N6／N11)；確認後才以自選題型開始 (H2-P1)
      8. 320px、200% 縮放、深色、鍵盤焦點、axe-core (critical／serious 0)；沒有頁面錯誤、沒有外部請求；IndexedDB／localStorage 不新增欄位
+     9. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～05，--only hard)：精確題型在等待後於確認範圍重新核對；舊草稿在開始成功前不清除、
+        多分頁與 IndexedDB 延遲／失敗不遺失；智慧選題最後邊界重新核對學習紀錄版本；明確空題型等無效交接不改走學習計畫，
+        確認綁定來源、generation 並在離開後作廢；自選題型練習的標示
    - 只讀正式資料，不寫入 repo；學習紀錄只存在測試瀏覽器內。效能數字是 Headless Chromium 模擬，不代替 R-1／I40 實機驗收。
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -190,7 +193,7 @@ async function confirmTypes(p, { senseIds, types, size, pick = null }) {
   const view = await ev(p, () => ({ text: document.querySelector('.modal').innerText, boxes: [...document.querySelectorAll('.modal [data-pe-type]')].map(x => [x.dataset.peType, x.checked]), rule: !!document.querySelector('.modal [data-pe-rule]') }));
   if (pick) for (const [t, on] of view.boxes) if (pick.includes(t) !== on) await p.click(`.modal [data-pe-type="${t}"]`);
   await p.click('.modal-actions .btn.primary');
-  const res = await ev(p, async () => { const r = await window.__h2; return r ? { types: r.types, count: r.count, intent: r.intent } : null; });
+  const res = await ev(p, async () => { const r = await window.__h2; return r ? { types: r.types, count: r.count, intent: r.intent, source: r.source } : null; });
   return { view, res };
 }
 const queue = (p, req) => ev(p, async ({ M, req }) => (await import(M + 'views/quiz.js')).queueQuiz(req), { M, req });
@@ -513,17 +516,17 @@ try {
     await p.goto(BASE + '#/'); await settle(p, 300);
     const c1 = await confirmTypes(p, { senseIds: pick, types: ['word-choice', 'spelling'], size: pick.length });
     ok('[H2-N12／CUI-57] 確認視窗：標示「指定題型練習」並說明自選題型規則', /指定題型練習/.test(c1.view.text) && c1.view.rule, '');
-    await queue(p, { ...base, types: c1.res.types, intent: c1.res.intent });
+    await queue(p, { ...base, types: c1.res.types, intent: c1.res.intent, source: c1.res.source });
     const pos = await afterQueue(p);
     ok('[H2-P1／H2-P2／CUI-50] 學生確認後交接 → 以自選題型開始 (中翻英＋拼字)', !pos.refused && pos.draft && pos.draft.mode === 'custom' && pos.draft.types.every(t => ['word-choice', 'spelling'].includes(t)), JSON.stringify(pos.draft && pos.draft.types));
     await clearDraft(p);
     await p.goto(BASE + '#/'); await settle(p, 300);
-    await queue(p, { ...base, types: c1.res.types, intent: c1.res.intent });
+    await queue(p, { ...base, types: c1.res.types, intent: c1.res.intent, source: c1.res.source });
     const replay = await afterQueue(p); await closeModals(p);
     ok('[H2-N11／CUI-52／CUI-55] 同一確認編號重播 → 不開始', replay.refused && !replay.draft, JSON.stringify(replay));
     /* 內容不同：題型、題數、範圍 */
     const mism = [];
-    for (const [k, mut] of [['types', r => ({ ...base, types: ['spelling'], intent: r.intent })], ['size', r => ({ ...base, size: pick.length - 1, types: r.types, intent: r.intent })], ['scope', r => ({ ...base, senseIds: pick.slice().reverse(), types: r.types, intent: r.intent })]]) {
+    for (const [k, mut] of [['types', r => ({ ...base, types: ['spelling'], intent: r.intent, source: r.source })], ['size', r => ({ ...base, size: pick.length - 1, types: r.types, intent: r.intent, source: r.source })], ['scope', r => ({ ...base, senseIds: pick.slice().reverse(), types: r.types, intent: r.intent, source: r.source })]]) {
       await p.goto(BASE + '#/'); await settle(p, 300);
       const c = await confirmTypes(p, { senseIds: pick, types: ['word-choice', 'spelling'], size: pick.length });
       await queue(p, mut(c.res));
@@ -535,14 +538,14 @@ try {
     await p.goto(BASE + '#/'); await settle(p, 300);
     const c2r = await confirmTypes(p, { senseIds: pick, types: ['spelling'], size: pick.length });
     await p.reload(); await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(p, 300);
-    await queue(p, { ...base, types: c2r.res.types, intent: c2r.res.intent });
+    await queue(p, { ...base, types: c2r.res.types, intent: c2r.res.intent, source: c2r.res.source });
     const rl = await afterQueue(p); await closeModals(p);
     ok('[H2-N11／CUI-55] 確認後重新整理再交接 → 不開始 (確認只在本頁記憶體)', rl.refused && !rl.draft, JSON.stringify(rl));
     /* 超過 60 秒 (時間前移 61 秒) */
     await p.goto(BASE + '#/'); await settle(p, 300);
     const c3 = await confirmTypes(p, { senseIds: pick, types: ['spelling'], size: pick.length });
     await ev(p, () => { const o = Date.now; window.__origNow = o; Date.now = () => o() + 61000; });
-    await queue(p, { ...base, types: c3.res.types, intent: c3.res.intent });
+    await queue(p, { ...base, types: c3.res.types, intent: c3.res.intent, source: c3.res.source });
     const ttl = await afterQueue(p); await closeModals(p);
     await ev(p, () => { Date.now = window.__origNow; });
     ok('[H2-N11／CUI-55] 確認超過 60 秒才交接 → 不開始', ttl.refused && !ttl.draft, JSON.stringify(ttl));
@@ -572,7 +575,7 @@ try {
     /* CUI-50：只選中翻英 */
     await p.goto(BASE + '#/'); await settle(p, 300);
     const cw = await confirmTypes(p, { senseIds: pick, types: ['word-choice', 'spelling'], size: pick.length, pick: ['word-choice'] });
-    await queue(p, { ...base, types: cw.res.types, intent: cw.res.intent });
+    await queue(p, { ...base, types: cw.res.types, intent: cw.res.intent, source: cw.res.source });
     const wc = await afterQueue(p);
     ok('[CUI-50／H2-P1] 只勾選中翻英並確認 → 自選題型只出中翻英', !wc.refused && wc.draft && wc.draft.mode === 'custom' && wc.draft.types.join() === 'word-choice', JSON.stringify(wc.draft && wc.draft.types));
     await clearDraft(p);
@@ -580,7 +583,7 @@ try {
     await p.goto(BASE + '#/'); await settle(p, 300);
     const c59 = await confirmTypes(p, { senseIds: pick, types: ['spelling'], size: pick.length });
     await ev(p, () => { const o = Date.now; window.__origNow = o; Date.now = () => o() + 59000; });
-    await queue(p, { ...base, types: c59.res.types, intent: c59.res.intent });
+    await queue(p, { ...base, types: c59.res.types, intent: c59.res.intent, source: c59.res.source });
     const t59 = await afterQueue(p);
     await ev(p, () => { Date.now = window.__origNow; });
     ok('[CUI-55] 確認後 59 秒內交接 → 可開始 (60 秒到期不能)', !t59.refused && t59.draft && t59.draft.types.join() === 'spelling', JSON.stringify(t59.draft && t59.draft.types));
@@ -591,6 +594,355 @@ try {
     ok('[CUI-08／CUI-58] H-2 交接、自動學習計畫都沒有載入策略模組 (strategy54／adaptive54／adapter54，交接先是一般選題)；5.3 分析模組只隨頁面載入取得 (每次載入最多 3 個)', !strat.length && a53.length <= 3 * p.loads, JSON.stringify({ strat, a53: a53.length, loads: p.loads }));
     ok('[B15／B16] H-2 分頁：沒有頁面錯誤、沒有外部請求', !p.errs.length && !p.ext.length, p.errs.slice(0, 3).join(' | '));
     await ctxH.close();
+  }
+
+  if (!ONLY || ONLY === 'hard') {
+    /* ============ 11. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～05)：真實畫面 (正式 quiz.js／practice-entry／runner) ============
+       掛勾只用瀏覽器原生 API (不改產品程式)：IndexedDB 刪除草稿延遲、草稿寫入失敗、Web Crypto 內容指紋等待時插入變化、網路分檔延遲。 */
+    const HOOKS = () => {
+      const del = IDBObjectStore.prototype.delete;
+      IDBObjectStore.prototype.delete = function (k) {
+        const r = del.call(this, k);
+        if (k === 'quizDraft' && window.__holdMs > 0) {
+          const os = this, end = performance.now() + window.__holdMs;
+          window.__holdMs = 0; window.__held = (window.__held || 0) + 1;
+          const spin = () => { if (performance.now() < end) os.count().onsuccess = spin; };
+          spin();
+        }
+        return r;
+      };
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (v, k) { if (window.__failDraftPut && v && v.key === 'quizDraft') throw new DOMException('blocked by e2e', 'DataError'); return put.call(this, v, k); };
+      const dg = crypto.subtle.digest.bind(crypto.subtle);
+      crypto.subtle.digest = async (...a) => { const f = window.__onDigest; if (typeof f === 'function') { window.__onDigest = null; await f(); } return dg(...a); };
+    };
+    /* 前置 (另一個瀏覽器環境)：L2 同時有中翻英與拼字的字義、其拼字候選題號；測試環境尚未載入 L2 分檔 */
+    const cP = await newContext(browser); const pp = await newPage(cP); await boot(pp);
+    const PK = await ev(pp, async M => {
+      const D = (await import(M + 'data.js')).getData(); const bank = await import(M + 'quiz/bank.js');
+      await bank.loadBase(); await bank.loadTypes(['spelling', 'word-choice'], [2]);
+      const ok = D.entries.flatMap(e => e.senses).filter(s => s.ceecLevel === 2 && bank.hasAuto(s.senseId, 'spelling') && bank.hasAuto(s.senseId, 'word-choice'));
+      const pick = ok.slice(10, 16).map(s => s.senseId);
+      return { pick, other: ok.slice(30, 31).map(s => s.senseId), sp: pick.flatMap(sid => bank.autoCandidates('spelling', sid).map(q => q.questionId)) };
+    }, M);
+    await cP.close();
+    const ctxF = await newContext(browser);
+    await ctxF.addInitScript(HOOKS);
+    const pf = await newPage(ctxF);
+    await boot(pf);
+    const baseF = { mode: 'plan', senseIds: PK.pick, size: PK.pick.length, label: 'E2E 硬化' };
+    const setReviews = (p, ids, st) => ev(p, async ({ M, ids, st }) => { const Q = await import(M + 'quiz/qstore.js'); for (const id of ids) await Q.setReview(id, st ? { reviewStatus: st } : null); return Q.reviewCount(); }, { M, ids, st });
+    /* 草稿槽 (localStorage 原文＋IndexedDB) */
+    const slot = p => ev(p, async M => {
+      const Q = await import(M + 'quiz/qstore.js'); const S = await import(M + 'store.js');
+      const raw = localStorage.getItem(Q.LS_DRAFT);
+      const db = S.getDB();
+      const idb = db && [...db.objectStoreNames].includes('meta') ? await new Promise(res => { const r = db.transaction('meta', 'readonly').objectStore('meta').get('quizDraft'); r.onsuccess = () => res(r.result ? r.result.value : null); r.onerror = () => res(null); }) : null;
+      const l = raw ? JSON.parse(raw) : null;
+      return { raw, id: l && l.attemptId, rev: l && l.rev, owner: l && l.owner, label: l && l.label, mode: l && l.config.mode, types: l ? [...new Set(l.questions.map(q => q.type))] : [], n: l ? l.questions.length : 0, idb: idb ? { id: idb.attemptId, rev: idb.rev } : null };
+    }, M);
+    /* 以正式畫面建立一份未完成的測驗 (開始 → 離開) */
+    async function makeDraft(p, cfg = SIZE20) {
+      await openSetup(p, cfg);
+      await p.click('[data-qa="start"]');
+      if (await p.waitForSelector('.modal', { timeout: 1500 }).catch(() => null)) await p.click('.modal-actions .btn.danger-solid');
+      await p.waitForSelector('.qz-card', { timeout: 30000 });
+      await p.click('[data-qz="exit"]'); await p.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(p);
+      return slot(p);
+    }
+    /* 等待結果：對話框、作答畫面或提示訊息 */
+    async function outcome(p, ms = 30000) {
+      await p.waitForFunction(() => !!document.querySelector('.modal') || !!document.querySelector('.qz-card') || !!document.querySelector('.toast'), null, { timeout: ms }).catch(() => {});
+      await settle(p, 250);
+      return { modal: await modalText(p), card: await ev(p, () => !!document.querySelector('.qz-card')), toast: await ev(p, () => [...document.querySelectorAll('.toast')].map(t => t.innerText).join(' ')), slot: await slot(p) };
+    }
+    /* 放棄舊測驗的同意：按下後等同意對話框關閉 */
+    const consent = async p => { await p.click('.modal-actions .btn.danger-solid'); await p.waitForFunction(() => !/還有一份未完成的測驗/.test((document.querySelector('.modal') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {}); };
+    const home = async p => { await ev(p, () => { location.hash = '#/'; }); await settle(p, 400); };
+
+    /* ---------- F54C-01：精確題型在 await 後於已確認字義範圍重新核對 (H2-N8／H2-P5／CUI-50／53／54、I32) ---------- */
+    await home(pf);
+    let hit01 = 0;
+    await pf.route('**/data/quiz/L2/spelling.json', async r => { hit01++; await setReviews(pf, PK.sp, 'rejected'); await r.continue(); });
+    const c01 = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await queue(pf, { ...baseF, types: c01.res.types, intent: c01.res.intent, source: c01.res.source });
+    const o01 = await outcome(pf);
+    const glob = await ev(pf, async ({ M, other }) => (await import(M + 'quiz/bank.js')).hasAuto(other[0], 'spelling'), { M, other: PK.other });
+    await shot(pf, 'f54c01-exact-type-lost-desktop.png');
+    ok('[F54C-01／H2-N8／CUI-53／I32] 確認中翻英＋拼字後，載入題庫期間這些字義的拼字題全部被拒絕：不開始 (不只用中翻英開始)，說明拼字不能在確認範圍出題並請重新選擇',
+      hit01 === 1 && glob && !o01.card && !o01.slot.id && /沒有開始測驗/.test(o01.modal) && /英文拼字/.test(o01.modal) && /重新選擇/.test(o01.modal),
+      JSON.stringify({ hit01, globalSpellingElsewhere: glob, started: o01.slot.id ? o01.slot.types : null, modal: o01.modal.slice(0, 120) }));
+    /* 重新選擇：拼字已不能選，學生改選中翻英並確認 → 只出中翻英 (學生明確的新選擇) */
+    let rs01 = null;
+    if (/重新選擇/.test(o01.modal)) {
+      await pf.click('.modal-actions .btn.primary');
+      await pf.waitForSelector('.modal [data-pe]', { timeout: 20000 });
+      const bx = await ev(pf, () => [...document.querySelectorAll('.modal [data-pe-type]')].map(x => [x.dataset.peType, x.checked, x.disabled]));
+      if (bx.some(b => b[0] === 'word-choice' && !b[1] && !b[2])) await pf.click('.modal [data-pe-type="word-choice"]');
+      await pf.click('.modal-actions .btn.primary');
+      await pf.waitForFunction(() => !document.querySelector('.modal [data-pe]'), null, { timeout: 20000 }).catch(() => {});
+      const o = await outcome(pf);
+      rs01 = { boxes: bx, types: o.slot.types, mode: o.slot.mode };
+    }
+    ok('[F54C-01／H2-P5] 重新選擇時拼字顯示不能選；學生改選中翻英並確認 → 以自選題型只出中翻英', rs01 && rs01.boxes.some(b => b[0] === 'spelling' && b[2]) && rs01.mode === 'custom' && rs01.types.join() === 'word-choice', JSON.stringify(rs01));
+    await clearDraft(pf);
+    await setReviews(pf, PK.sp, null);
+    await pf.unroute('**/data/quiz/L2/spelling.json');
+    /* 只確認拼字，載入期間全部被拒絕 (確認範圍 0 題)：不開始 */
+    await pf.reload(); await pf.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pf, 300);
+    let hit01b = 0;
+    await pf.route('**/data/quiz/L2/spelling.json', async r => { hit01b++; await setReviews(pf, PK.sp, 'rejected'); await r.continue(); });
+    const c01b = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length, pick: ['spelling'] });
+    await queue(pf, { ...baseF, types: c01b.res.types, intent: c01b.res.intent, source: c01b.res.source });
+    const o01b = await outcome(pf);
+    await closeModals(pf);
+    ok('[F54C-01／CUI-54] 只確認拼字、載入期間拼字全部被拒絕 (確認範圍 0 題) → 不開始、不改用其他題型', hit01b === 1 && c01b.res.types.join() === 'spelling' && !o01b.card && !o01b.slot.id, JSON.stringify({ hit01b, modal: o01b.modal.slice(0, 60), toast: o01b.toast.slice(0, 60) }));
+    /* 已有未完成測驗：同意放棄後才發現題型失效 → 舊測驗逐位元保留 */
+    await pf.reload(); await pf.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pf, 300);
+    const A01 = await makeDraft(pf);
+    await home(pf);
+    let hit01c = 0;
+    await pf.route('**/data/quiz/L2/spelling.json', async r => { hit01c++; await setReviews(pf, PK.sp, 'rejected'); await r.continue(); });
+    const c01c = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await queue(pf, { ...baseF, types: c01c.res.types, intent: c01c.res.intent, source: c01c.res.source });
+    await pf.waitForSelector('.modal', { timeout: 20000 });
+    const d01c = await modalText(pf);
+    if (/還有一份未完成的測驗/.test(d01c)) await consent(pf);
+    const o01c = await outcome(pf);
+    await closeModals(pf);
+    ok('[F54C-01／F54C-02／CUI-51] 有未完成測驗、同意放棄後題型失效 → 不開始，舊測驗逐位元保留 (localStorage 原文相同)', hit01c === 1 && !o01c.card && o01c.slot.raw === A01.raw, JSON.stringify({ hit01c, same: o01c.slot.raw === A01.raw, now: o01c.slot.id, old: A01.id, types: o01c.slot.types }));
+    await setReviews(pf, PK.sp, null);
+    await pf.unroute('**/data/quiz/L2/spelling.json');
+    /* 離線：確認後才離線、題庫尚未下載 → 不開始 */
+    await pf.reload(); await pf.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pf, 300);
+    await clearDraft(pf); await home(pf);
+    const c01d = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await ctxF.setOffline(true); await ev(pf, () => window.dispatchEvent(new Event('offline')));
+    await queue(pf, { ...baseF, types: c01d.res.types, intent: c01d.res.intent, source: c01d.res.source });
+    const o01d = await outcome(pf);
+    await ctxF.setOffline(false); await ev(pf, () => window.dispatchEvent(new Event('online')));
+    await closeModals(pf);
+    ok('[F54C-01／I33] 確認後離線且題庫尚未下載：不開始 (說明題庫載入失敗)，不改用其他題型', !o01d.card && !o01d.slot.id && /題庫載入失敗/.test(o01d.toast + o01d.modal), JSON.stringify({ toast: o01d.toast.slice(0, 80), modal: o01d.modal.slice(0, 80) }));
+
+    /* ---------- F54C-02：舊草稿交易安全 (CUI-25／26／31／32／51、H2-N5) ---------- */
+    /* (a) 智慧選題：同意放棄後、開始完成前離開頁面 (IndexedDB 刪除延遲 2.5 秒) */
+    await clearDraft(pf);
+    const A02 = await makeDraft(pf);
+    await openSetup(pf, SIZE20); await chooseSmart(pf); await previewSmart(pf);
+    await ev(pf, () => { window.__holdMs = 2500; window.__held = 0; });
+    await pf.click('[data-sm="confirm"]');
+    await pf.waitForSelector('.modal', { timeout: 10000 });
+    await pf.click('.modal-actions .btn.danger-solid');
+    await settle(pf, 400);
+    const nav02a = await ev(pf, () => ({ card: !!document.querySelector('.qz-card'), phase: (document.querySelector('.qz-smart') || { dataset: {} }).dataset.smPhase || null }));
+    await home(pf); await settle(pf, 3000);
+    const s02a = await slot(pf);
+    const held02a = await ev(pf, () => { const h = window.__held; window.__holdMs = 0; return h; });
+    ok('[F54C-02／CUI-51／CUI-31] 智慧選題：同意放棄舊測驗後、開始完成前離開頁面 → 舊測驗不會消失 (仍是原內容；或已正式開始新測驗才取代)',
+      nav02a.card ? (s02a.id && s02a.id !== A02.id && s02a.idb && s02a.idb.id === s02a.id) : s02a.raw === A02.raw,
+      JSON.stringify({ atNav: nav02a, held: held02a, old: A02.id, now: s02a.id, idb: s02a.idb }));
+    /* (b) 一般開始：同意放棄後、開始完成前離開頁面 → 不在已離開的頁面開始 (沒有幽靈測驗)，舊測驗保留 */
+    await clearDraft(pf);
+    const A02b = await makeDraft(pf);
+    await openSetup(pf, SIZE20);
+    await ev(pf, () => { window.__holdMs = 2500; window.__held = 0; });
+    await pf.click('[data-qa="start"]'); await pf.waitForSelector('.modal', { timeout: 10000 }); await pf.click('.modal-actions .btn.danger-solid');
+    await settle(pf, 400);
+    const nav02b = await ev(pf, () => ({ card: !!document.querySelector('.qz-card') }));
+    await home(pf); await settle(pf, 3000);
+    const s02b = await slot(pf);
+    await ev(pf, () => { window.__holdMs = 0; });
+    ok('[F54C-02／CUI-51] 一般開始：同意放棄後、開始完成前離開頁面 → 沒有在已離開的頁面建立新測驗，舊測驗保留 (或開始畫面已出現才取代)',
+      nav02b.card ? (s02b.id && s02b.id !== A02b.id) : s02b.raw === A02b.raw, JSON.stringify({ atNav: nav02b, old: A02b.id, now: s02b.id }));
+    /* (c) 載入題庫期間離開頁面 → 舊測驗保留、沒有新測驗 */
+    await clearDraft(pf);
+    const A02c = await makeDraft(pf);
+    await openSetup(pf, { mode: 'custom', types: ['meaning-choice'], years: [5], size: 10 });
+    await pf.route('**/data/quiz/L5/meaning-choice.json', async r => { await new Promise(x => setTimeout(x, 2500)); await r.continue().catch(() => {}); });
+    await pf.click('[data-qa="start"]'); await pf.waitForSelector('.modal', { timeout: 10000 }); await pf.click('.modal-actions .btn.danger-solid');
+    await settle(pf, 400); await home(pf); await settle(pf, 3000);
+    const s02c = await slot(pf);
+    await pf.unroute('**/data/quiz/L5/meaning-choice.json');
+    ok('[F54C-02／CUI-31] 同意放棄後、題庫載入期間離開頁面 → 舊測驗逐位元保留、沒有新測驗', s02c.raw === A02c.raw, JSON.stringify({ old: A02c.id, now: s02c.id }));
+    /* (d) 多分頁：開始期間另一個分頁建立了未完成測驗 (沒有同意放棄它) → 不覆蓋 */
+    await clearDraft(pf);
+    const p2 = await newPage(ctxF); await boot(p2);
+    let C02 = null;
+    await openSetup(pf, { mode: 'custom', types: ['meaning-choice'], years: [4], size: 10 });
+    await pf.route('**/data/quiz/L4/meaning-choice.json', async r => { C02 = await makeDraft(p2); await r.continue(); });
+    await pf.click('[data-qa="start"]');
+    const o02d = await outcome(pf, 60000);
+    const s02d = await slot(pf);
+    await shot(pf, 'f54c02-draft-appeared-desktop.png');
+    await closeModals(pf);
+    await pf.unroute('**/data/quiz/L4/meaning-choice.json');
+    ok('[F54C-02／CUI-36] 開始期間另一個分頁建立了未完成測驗 → 不開始、不覆蓋它 (說明原因)', C02 && s02d.raw === C02.raw && !o02d.card && /沒有開始新的測驗/.test(o02d.modal), JSON.stringify({ other: C02 && C02.id, now: s02d.id, modal: o02d.modal.slice(0, 100) }));
+    /* (e) 多分頁：同意放棄後，舊測驗在另一個分頁接手作答 (revision／擁有者改變) → 不開始，保留另一個分頁的最新內容 */
+    await p2.goto(BASE + '#/'); await settle(p2, 300);
+    const A02e = await slot(pf);
+    await openSetup(pf, { mode: 'custom', types: ['meaning-choice'], years: [6], size: 10 });
+    let tookOver = null;
+    await pf.route('**/data/quiz/L6/meaning-choice.json', async r => {
+      await p2.goto(BASE + '#/quiz'); await p2.waitForSelector('[data-qa="resume"]', { timeout: 20000 }); await p2.click('[data-qa="resume"]');
+      await p2.waitForSelector('.qz-card', { timeout: 20000 }); await settle(p2, 300);
+      await p2.click('[data-qz="exit"]'); await p2.waitForSelector('[data-qa="start"]', { timeout: 20000 });
+      tookOver = await slot(p2);
+      await r.continue();
+    });
+    await pf.click('[data-qa="start"]');
+    await pf.waitForSelector('.modal', { timeout: 10000 });
+    await consent(pf);
+    const o02e = await outcome(pf, 60000);
+    const s02e = await slot(pf);
+    await closeModals(pf);
+    await pf.unroute('**/data/quiz/L6/meaning-choice.json');
+    ok('[F54C-02／H2-N5] 同意放棄後、舊測驗在另一個分頁接手 (revision 與擁有者改變) → 不開始、保留接手後的內容',
+      tookOver && tookOver.id === A02e.id && tookOver.rev > A02e.rev && s02e.raw === tookOver.raw && !o02e.card && /沒有開始新的測驗/.test(o02e.modal),
+      JSON.stringify({ old: [A02e.id, A02e.rev, A02e.owner], took: tookOver && [tookOver.id, tookOver.rev, tookOver.owner], now: [s02e.id, s02e.rev], modal: o02e.modal.slice(0, 80) }));
+    /* (f) 舊測驗在另一個分頁開著但心跳已逾時；這裡同意放棄並開始 → 另一個分頁停止作答，不再寫回舊測驗 (沒有互相覆蓋) */
+    await pf.goto(BASE + '#/'); await settle(pf, 300);
+    await p2.goto(BASE + '#/quiz'); await p2.waitForSelector('[data-qa="resume"]', { timeout: 20000 }); await p2.click('[data-qa="resume"]'); await p2.waitForSelector('.qz-card', { timeout: 20000 });
+    const A02f = await slot(p2);
+    await ev(pf, k => { const d = JSON.parse(localStorage.getItem(k)); d.ownerAt = 0; localStorage.setItem(k, JSON.stringify(d)); }, 'vocab6000Lab.quiz.draft.v1');
+    await openSetup(pf, SIZE20);
+    await pf.click('[data-qa="start"]'); await pf.waitForSelector('.modal', { timeout: 10000 }); await consent(pf);
+    const o02f = await outcome(pf, 30000);
+    await closeModals(pf);
+    await settle(p2, 600);
+    const locked = await ev(p2, () => !!document.querySelector('.qz-locked'));
+    if (!locked) { const b = await p2.$('[data-opt="0"]'); if (b) await b.click().catch(() => {}); }
+    await settle(p2, 6000);
+    const s02f = await slot(pf);
+    ok('[F54C-02] 另一個分頁的舊測驗心跳已逾時：同意放棄並開始後，另一個分頁停止作答 (不再寫回舊測驗)；或因仍在其他分頁作答而不開始',
+      o02f.card ? (s02f.id && s02f.id !== A02f.id && locked) : (s02f.id === A02f.id),
+      JSON.stringify({ started: o02f.card, locked, old: A02f.id, now: s02f.id, modal: o02f.modal.slice(0, 60) }));
+    await p2.close();
+    /* (g) IndexedDB 寫入失敗：新測驗開始後立即重新整理 → 仍是新測驗 (舊測驗不復活) */
+    await clearDraft(pf);
+    const A02g = await makeDraft(pf);
+    await openSetup(pf, SIZE20);
+    await ev(pf, () => { window.__failDraftPut = true; });
+    await pf.click('[data-qa="start"]'); await pf.waitForSelector('.modal', { timeout: 10000 }); await pf.click('.modal-actions .btn.danger-solid');
+    await pf.waitForSelector('.qz-card', { timeout: 30000 });
+    const B02g = await slot(pf);
+    await pf.reload(); await pf.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pf, 500);
+    const L02g = await ev(pf, async M => { const d = await (await import(M + 'quiz/qstore.js')).loadDraft(); return d && d.attemptId; }, M);
+    ok('[F54C-02] 新測驗開始時 IndexedDB 寫入失敗、立即重新整理 → 載入的是新測驗 (舊測驗不復活)', B02g.id !== A02g.id && L02g === B02g.id, JSON.stringify({ old: A02g.id, neu: B02g.id, loaded: L02g }));
+    await clearDraft(pf);
+
+    /* ---------- F54C-03：開始前最後邊界重新核對 (I32、CUI-26／29／31～33／36) ---------- */
+    await seedRecords(pf, false);
+    const SPL = { mode: 'custom', types: ['spelling'], years: [1], size: 20 };
+    /* 讓範圍內一題 Derived 拼字題每次計算都需重新計算內容指紋 (本機審查決定與題庫狀態不同但仍可出題)，製造證據讀取後的等待 */
+    const cold = await ev(pf, async M => {
+      const bank = await import(M + 'quiz/bank.js'); const Q = await import(M + 'quiz/qstore.js'); const D = (await import(M + 'data.js')).getData();
+      await bank.loadTypes(['spelling'], [1]);
+      for (const s of D.entries.flatMap(e => e.senses).filter(s => s.ceecLevel === 1)) {
+        const q = bank.autoCandidates('spelling', s.senseId).find(x => bank.fingerprintOf(x.questionId) && ['auto', 'approved'].includes(x.reviewStatus));
+        if (q) { const to = q.reviewStatus === 'auto' ? 'approved' : 'auto'; await Q.setReview(q.questionId, { reviewStatus: to }); if (bank.usable(bank.withReview(q))) return { qid: q.questionId, from: q.reviewStatus, to }; await Q.setReview(q.questionId, null); }
+      }
+      return null;
+    }, M);
+    await openSetup(pf, SPL); await chooseSmart(pf);
+    const pv03 = await previewSmart(pf);
+    await ev(pf, () => { window.__dgHit = 0; window.__onDigest = async () => { window.__dgHit++; await window.__p54bump(31); }; });
+    await pf.click('[data-sm="confirm"]');
+    await pf.waitForFunction(() => !!document.querySelector('.qz-card') || (document.querySelector('.qz-smart') && ['preview', 'stopped'].includes(document.querySelector('.qz-smart').dataset.smPhase) && window.__dgHit > 0), null, { timeout: 60000 }).catch(() => {});
+    await settle(pf, 400);
+    const r03 = { hit: await ev(pf, () => window.__dgHit), st: await smartState(pf), slot: await slot(pf) };
+    await ev(pf, () => { window.__onDigest = null; });
+    await shot(pf, 'f54c03-changed-after-evidence-desktop.png', true);
+    ok('[F54C-03／I32／CUI-26／CUI-33] 確認後重算：讀取學習證據之後 (內容指紋等待期間) 學習紀錄改變 → 不以舊權杖開始，回到預覽並請重新確認',
+      cold && pv03.kind && r03.hit === 1 && !r03.slot.id && r03.st && r03.st.phase === 'preview' && r03.st.changed,
+      JSON.stringify({ cold, hit: r03.hit, started: r03.slot.id ? r03.slot.n : null, phase: r03.st && r03.st.phase, changed: r03.st && r03.st.changed }));
+    let ok03 = null;
+    if (r03.st && r03.st.phase === 'preview' && r03.st.confirm) { await confirmSmart(pf); ok03 = await slot(pf); }
+    ok('[F54C-03] 狀態穩定後再按確認 → 開始 (同一份已核對的預覽)', ok03 && ok03.id && ok03.mode === 'custom' && ok03.types.join() === 'spelling', JSON.stringify(ok03 && { n: ok03.n, types: ok03.types }));
+    await clearDraft(pf);
+    /* 計算期間另一個分頁開始了測驗 → 不覆蓋 (沒有新的同意) */
+    {
+      const p3 = await newPage(ctxF); await boot(p3);
+      await openSetup(pf, SPL); await chooseSmart(pf); await previewSmart(pf);
+      let C03 = null;
+      await ev(pf, () => { window.__onDigest = async () => { window.__wait03 = true; await new Promise(r => { window.__go03 = r; }); }; });
+      await pf.click('[data-sm="confirm"]');
+      await pf.waitForFunction(() => window.__wait03 === true, null, { timeout: 30000 }).catch(() => {});
+      C03 = await makeDraft(p3, SIZE20);
+      await ev(pf, () => window.__go03 && window.__go03());
+      const o03 = await outcome(pf, 30000);
+      const m03 = o03.modal;
+      if (/還有一份未完成的測驗/.test(m03)) await pf.click('.modal-actions .btn:not(.danger-solid)');
+      await closeModals(pf);
+      const s03 = await slot(pf);
+      ok('[F54C-03／F54C-02／CUI-36] 智慧選題計算期間另一個分頁開始了測驗 → 不開始、不覆蓋 (說明原因或重新徵求同意)', C03 && s03.raw === C03.raw && !o03.card, JSON.stringify({ other: C03 && C03.id, now: s03.id, modal: m03.slice(0, 80) }));
+      await ev(pf, () => { window.__onDigest = null; window.__wait03 = false; });
+      await p3.close();
+      await clearDraft(pf);
+    }
+    if (cold) await setReviews(pf, [cold.qid], null);
+
+    /* ---------- F54C-04：交接分類與確認綁定 (H2-N5／N6／N7／N9／N10／N11、CUI-49／51／52／53／55) ---------- */
+    const res04 = [];
+    for (const [k, payload] of [['types: []', { ...baseF, types: [] }], ['types: null', { ...baseF, types: null }], ['types: "spelling"', { ...baseF, types: 'spelling' }], ['只有確認編號', { ...baseF, intent: 'h2-0123456789abcdef01234567' }]]) {
+      await home(pf);
+      await queue(pf, payload);
+      const r = await afterQueue(pf); await closeModals(pf);
+      res04.push({ k, refused: r.refused, started: r.draft ? r.draft.mode : null });
+      if (r.draft) await clearDraft(pf);
+    }
+    ok('[F54C-04／H2-N5／H2-N7／CUI-52] 明確空題型、null、非陣列、只有確認編號 → 不開始、不改走學習計畫 (請重新選擇並確認)', res04.every(x => x.refused && !x.started), JSON.stringify(res04));
+    await home(pf);
+    const c04s = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await queue(pf, { ...baseF, types: c04s.res.types, intent: c04s.res.intent, source: 'e2e-other-source' });
+    const r04s = await afterQueue(pf); await closeModals(pf);
+    if (r04s.draft) await clearDraft(pf);
+    ok('[F54C-04／H2-N11] 確認的來源與交接來源不同 → 不開始', r04s.refused && !r04s.draft, JSON.stringify({ source: c04s.res.source, refused: r04s.refused, started: !!r04s.draft }));
+    await home(pf);
+    const c04a = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await queue(pf, { ...baseF, types: c04a.res.types, intent: c04a.res.intent, source: c04a.res.source });
+    const r04a = await afterQueue(pf); await closeModals(pf);
+    if (r04a.draft) await clearDraft(pf);
+    ok('[F54C-04／H2-N11] 之後又確認了一次：較早的確認 (舊 callback) 不能開始', r04a.refused && !r04a.draft, JSON.stringify({ refused: r04a.refused, started: !!r04a.draft }));
+    await home(pf);
+    const c04n = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await ev(pf, () => { location.hash = '#/my'; }); await settle(pf, 600);
+    await queue(pf, { ...baseF, types: c04n.res.types, intent: c04n.res.intent, source: c04n.res.source });
+    const r04n = await afterQueue(pf); await closeModals(pf);
+    if (r04n.draft) await clearDraft(pf);
+    ok('[F54C-04／H2-N11／CUI-55] 確認後離開 (返回或切到其他頁面) 再交接 → 不開始', r04n.refused && !r04n.draft, JSON.stringify({ refused: r04n.refused, started: !!r04n.draft }));
+
+    /* ---------- F54C-05：標示為自選題型練習 (H2-N12、CUI-57) ---------- */
+    await home(pf);
+    const c05 = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    await queue(pf, { ...baseF, types: c05.res.types, intent: c05.res.intent, source: c05.res.source });
+    const r05 = await afterQueue(pf);
+    const lab = { draft: r05.draft && r05.draft.label, mode: r05.draft && r05.draft.mode };
+    if (r05.draft) {
+      await pf.click('[data-qz="exit"]'); await pf.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(pf);
+      lab.resume = await ev(pf, () => (document.querySelector('.qz-resume') || {}).innerText || '');
+      await pf.click('[data-qa="resume"]'); await pf.waitForSelector('.qz-card', { timeout: 20000 });
+      await pf.click('[data-qz="submit-early"]'); await pf.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      if (await pf.locator('.modal').count()) await pf.click('.modal-actions .btn.primary');
+      await pf.waitForSelector('.qz-result', { timeout: 20000 }); await settle(pf);
+      lab.result = await ev(pf, () => (document.querySelector('.qz-result .page-desc') || {}).innerText || '');
+      await shot(pf, 'f54c05-result-label-desktop.png');
+      await pf.goto(BASE + '#/quiz?tab=history'); await pf.waitForSelector('.qz-hist-item', { timeout: 20000 }); await settle(pf);
+      lab.history = await ev(pf, () => (document.querySelector('.qz-hist-item .qz-hist-desc') || {}).innerText || '');
+    }
+    const bad05 = /學習計畫測驗|錯題重測/;
+    ok('[F54C-05／H2-N12／CUI-57] 自選題型交接開始後，作答中 (繼續作答卡)、結果頁、測驗紀錄都標示「自選題型練習」(不是學習計畫或錯題重測)',
+      lab.mode === 'custom' && /^自選題型練習/.test(lab.draft || '') && /自選題型練習/.test(lab.resume || '') && /自選題型練習/.test(lab.result || '') && /自選題型練習/.test(lab.history || '') && ![lab.draft, lab.resume, lab.result, lab.history].some(x => bad05.test(x || '')),
+      JSON.stringify(lab));
+    await home(pf);
+    const c05b = await confirmTypes(pf, { senseIds: PK.pick, types: ['word-choice', 'spelling'], size: PK.pick.length });
+    const { label: _drop, ...noLabel } = baseF;
+    await queue(pf, { ...noLabel, types: c05b.res.types, intent: c05b.res.intent, source: c05b.res.source });
+    const r05b = await afterQueue(pf);
+    ok('[F54C-05／H2-N12] 交接沒有名稱時：標示「自選題型練習」(不是「學習計畫測驗」)', r05b.draft && r05b.draft.label === '自選題型練習', JSON.stringify(r05b.draft && r05b.draft.label));
+    await clearDraft(pf);
+    ok('[B15／B16] Final Hardening 分頁：沒有頁面錯誤、沒有外部請求', !pf.errs.filter(e => !/blocked by e2e|fetch|ERR_|NetworkError/i.test(e)).length && !pf.ext.length, pf.errs.slice(0, 3).join(' | '));
+    await ctxF.close();
   }
 
   /* ============ 10. 智慧選題實機效能量測頁 (tests/perf/smart-device.html，R-1／I40) ＋ H-01 資料保護 ============
