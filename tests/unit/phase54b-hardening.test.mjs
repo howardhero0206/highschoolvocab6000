@@ -190,3 +190,28 @@ test('F54B-01 一般選題 (沒有智慧提示) 完全不變：不回報准入�
   assert.equal(built.admission, undefined);
   assert.ok(qids(built).includes(XA.questionId), '一般選題照 5.4A 規則 (核准指紋存在即可)');
 });
+
+/* 變異測試補強 (Final Hardening 自我稽核)：教師題池准入閘門原本沒有測試覆蓋 → 補下面一項 (動態組合配對題另見 phase54b-hardening-dynmatch.test.mjs)。
+   在修正前程式 (e8bde2d) 失敗、在 F54B-01 GREEN 通過；拿掉教師題池閘門 (變異 M5) 時失敗。
+   教師題 (本機題庫) 也是策略候選 (describe origin local)；這裡以「字義停用」讓策略擋下它，再確認 buildQuiz 不經教師題池選入。 */
+test('F54B-01 本機教師題：策略擋下的教師題不得經教師題池入卷；有准入憑證才出 (路徑可達)', async () => {
+  const Q = await import('../../js/quiz/qstore.js');
+  const T = { ...XA, questionId: 'T-F54B01-TEACHER-01', source: 'teacher-import', origin: 'teacher', ruleId: undefined, ruleVersion: undefined, reviewStatus: 'approved', validationStatus: 'passed' };
+  await Q.saveBank({ bankId: 'f54b01-teacher', title: 'F54B-01 測試', questions: [T] });
+  try {
+    assert.ok(bank.teacherPool('word-choice').some(q => q.questionId === T.questionId), '前置：教師題可用');
+    const plainScope = H.scopeFrom(data, [XA.senseId, ...OK_WC.map(q => q.senseId)]);
+    const a0 = await adaptive({ sids: [XA.senseId, ...OK_WC.map(q => q.senseId)], types: ['word-choice'], cfg: cfgOf(['word-choice'], 10), fp: fingerprint });
+    assert.ok(a0.r.hints.admit.has(T.questionId), '前置：字義有效時教師題是策略候選 (有准入憑證)');
+    const a = await adaptive({ sids: plainScope.map(x => x.s.senseId), types: ['word-choice'], cfg: cfgOf(['word-choice'], 10), evidence: () => evInactive(XA.senseId) });
+    assert.ok(!a.r.hints.admit.has(T.questionId), '策略擋下 (字義停用) 的教師題沒有准入憑證');
+    const built = a.build();
+    assert.ok(!qids(built).includes(T.questionId), '智慧模式經教師題池選入了沒有准入憑證的題目');
+    assertAdmitted(a.r, built, '教師題');
+    assert.ok(built.admission.rejected['not-admitted'] >= 1);
+    const admit = new Map([...a.r.hints.admit, [T.questionId, B.admissionSig(T)]]);
+    const withTicket = a.build({ admit });
+    assert.ok(qids(withTicket).includes(T.questionId), '有准入憑證時教師題照常 (證明路徑可達、閘門才是排除原因)');
+  } finally { await Q.deleteBank('f54b01-teacher'); }
+  assert.ok(!bank.teacherPool('word-choice').some(q => q.questionId === T.questionId));
+});
