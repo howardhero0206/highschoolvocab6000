@@ -42,13 +42,13 @@ const known = (q, csig, fpFn, pre) => {
   const m = pre.get(q) || (fpFn === fingerprint ? fpMemo.get(q) : null);
   return m && m.c === csig ? m : null;
 };
-/* 非同步預先計算內容指紋 (F54B-02 B)：呼叫前後各算一次內容簽章，期間內容改變就不保存 (由下一輪快照重新判定) */
+/* 非同步預先計算內容指紋 (F54B-02 B)：記錄呼叫當時的內容簽章 c (正式指紋函式在第一個 await 之前同步取內容)；
+   計算期間內容若改變，下一輪快照的內容簽章 ≠ c → 視為未知、重新計算 */
 async function prefetch(qs, fpFn, pre) {
   for (const q of qs) {
     const c = contentSig(q);
     if (known(q, c, fpFn, pre)) continue;
     const fp = await fpFn(q);
-    if (contentSig(q) !== c) continue;
     const m = { c, fp };
     pre.set(q, m);
     if (fpFn === fingerprint) fpMemo.set(q, m);

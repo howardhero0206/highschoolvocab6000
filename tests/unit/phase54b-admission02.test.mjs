@@ -113,6 +113,19 @@ test('F54B-02 A Derived：核准指紋投影以外的欄位 (解析) 改變 → 
   assert.ok(built.admission.rejected.stale >= 1);
 });
 
+/* 補充 (GREEN 後，變異測試 N5 需要)：內容不變、核准指紋改成另一個值 (例：重新核准) → Derived 憑證另綁定核准指紋 */
+test('F54B-02 A Derived：內容不變但策略後核准指紋改為其他值 → 舊憑證不得入卷；還原後照常', async () => {
+  const a = await adaptive({ sids: [DER, ...OK_WC].map(q => q.senseId), types: ['word-choice'] });
+  const id = DER.questionId, orig = IXREF.fingerprints[id];
+  assert.ok(qids(a.build()).includes(id), '前置');
+  let built;
+  try { IXREF.fingerprints[id] = orig.split('').reverse().join(''); built = a.build(); }
+  finally { IXREF.fingerprints[id] = orig; }
+  assert.ok(!qids(built).includes(id), '核准指紋改變後舊憑證仍被接受');
+  assert.ok(built.admission.rejected.stale >= 1);
+  assert.ok(qids(a.build()).includes(id), '還原後照常出題');
+});
+
 test('F54B-02 A 配對題：配對成員欄位 (詞條) 改變 → 舊憑證不得入卷', async () => {
   const a = await adaptive({ sids: MS.pairs.map(p => p.senseId), types: ['matching'] });
   assert.ok(qids(a.build()).includes(MS.questionId), '前置');
@@ -186,6 +199,20 @@ test('F54B-02 B 正向：非同步計算較慢但狀態沒有改變 → 正常�
   assert.equal(built.questions.length, 7);
   assert.equal(built.admission.shortfall, built.target - 7);
   assert.deepEqual(built.admission.rejected, {});
+});
+
+/* 補充 (GREEN 後，變異測試 S3 需要)：每一輪計算期間內容都改變 → 重試上限後仍無法確定 */
+test('F54B-02 B 每一輪計算期間內容都改變：達到重試上限仍無法確定 → 不核准 (不得沿用核准指紋)，其他候選照常', async () => {
+  const orig = DER3.questionText; let n = 0;
+  const fp = async q => { const v = await fingerprint(q); if (q.questionId === DER3.questionId) DER3.questionText = orig + '#' + (++n); return v; };
+  let a;
+  try { a = await adaptive({ sids: [DER3, ...OK_WC].map(q => q.senseId), types: ['word-choice'], fp }); }
+  finally { DER3.questionText = orig; }
+  assert.ok(!a.r.hints.admit.has(DER3.questionId), '內容指紋無法確定的題目仍簽發了憑證');
+  assert.ok(n >= 2, '內容改變後有重新計算');
+  assert.equal(a.r.info.unresolvedFingerprints, 1);
+  assert.ok(OK_WC.every(q => a.r.hints.admit.has(q.questionId)), '其他正常候選不受影響');
+  assert.ok(!qids(a.build()).includes(DER3.questionId));
 });
 
 /* ------------------------------ C. preferQuestion 不得繞過候選順序 ------------------------------ */
