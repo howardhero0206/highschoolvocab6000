@@ -370,8 +370,10 @@ test('X05 回歸：沒有智慧提示時 buildQuiz 與 5.4A FINAL (dca21bf 凍�
       const b = BASE.buildQuiz({ data, cfg: c.cfg, scope: c.scope, avail, seed, ...(c.extra || {}), trace: t2 });
       assert.equal(JSON.stringify(a), JSON.stringify(b), seed);
       assert.equal(JSON.stringify(t1), JSON.stringify(t2));
+      assert.equal(a.admission, undefined, '一般選題不回報准入 (F54B-01 檢查不執行)');
+      /* F54B-01：空的 candidateOrder 也是智慧選題提示 → 沒有准入憑證，一律不出 (不再等於一般選題) */
       const e = B.buildQuiz({ data, cfg: c.cfg, scope: c.scope, avail, seed, ...(c.extra || {}), candidateOrder: new Map() });
-      assert.equal(JSON.stringify(e), JSON.stringify(a), '空的 candidateOrder＝沒有提示');
+      assert.equal(e.questions.length, 0, '只有候選順序沒有准入憑證＝fail-closed');
       n++;
     }
   }
@@ -385,16 +387,18 @@ test('候選順序 (正式多候選組)：只依序試列出的候選；列出�
     const avail = B.availability(scope, { speech: true });
     const key = g.type + '|' + g.senseId;
     const ids = g.rows.map(r => r.questionId);
+    /* F54B-01：智慧選題提示必須附准入憑證 (與 strategy54 相同的簽章) */
+    const admit = new Map(ids.map(id => [id, B.admissionSig(bank.questionById(id))]));
     for (const k of [0, 1, 2, 3]) {
       const seed = H.SEEDS_A01[k];
-      const pick = ord => B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ord]]) }).questions.map(q => q.questionId);
+      const pick = ord => B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ord]]), admit }).questions.map(q => q.questionId);
       assert.deepEqual(pick(ids.slice().reverse()), [ids[ids.length - 1]], key + ' 依策略順序');
       assert.deepEqual(pick([ids[0]]), [ids[0]]);
       assert.deepEqual(pick(['Q-NOT-A-CANDIDATE']), [], key + ' fail-closed');
       const t = [];
-      B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ids.slice().reverse()]]), trace: t });
+      B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, ids.slice().reverse()]]), admit, trace: t });
       assert.ok(t.some(x => x.stage === 'make' && x.via === 'strategy'));
-      const pq = B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, [ids[1]]]]), preferQuestion: new Map([[g.senseId, [ids[0]]]]) }).questions.map(q => q.questionId);
+      const pq = B.buildQuiz({ data, cfg, scope, avail, seed, candidateOrder: new Map([[key, [ids[1]]]]), admit, preferQuestion: new Map([[g.senseId, [ids[0]]]]) }).questions.map(q => q.questionId);
       assert.deepEqual(pq, [ids[0]], 'D54-3 preferQuestion 先於策略順序');
     }
   }

@@ -87,9 +87,20 @@ test('S07 不寫死基準統計 (74、12,166、10,189、1,176 等)；題數全�
   }
 });
 
-test('S08 buildQuiz 的 5.4B 變更只在 pickCandidate 加一段選填提示 (沒有提示時不執行)', () => {
+test('S08 buildQuiz 的 5.4B 變更：pickCandidate 選填候選順序＋智慧模式准入 (F54B-01)；沒有提示時不執行', () => {
   const s = code('js/quiz/builder.js');
   assert.equal((s.match(/candQ/g) || []).length, 3, 'candQ 只宣告一次、使用兩次');
   assert.match(s, /const candQ = plan\.candidateOrder instanceof Map \? plan\.candidateOrder : null;/);
   assert.match(s, /const ord = candQ && candQ\.get\(type \+ '\|' \+ sid\);/);
+  /* F54B-01：智慧模式＝有 admit 或 candidateOrder；缺 admit → 空憑證 */
+  assert.match(s, /const smart = plan\.admit instanceof Map \|\| plan\.candidateOrder instanceof Map;/);
+  assert.match(s, /const admit = smart \? \(plan\.admit instanceof Map \? plan\.admit : new Map\(\)\) : null;/);
+  /* 每條出題路徑都有准入檢查：legal (普通題、偏好題號、偏好題型迴圈、補題)、學測模擬、固定配對、教師題、動態配對、沒有候選順序 */
+  assert.match(s, /if \(admit && !admitted\(q\)\) \{\n\s+if \(trace\) tr\(type, q, 'admission'/);
+  assert.equal((s.match(/if \(admit && !admitted\(q\)\) continue;/g) || []).length, 3, '學測模擬、固定配對、教師題');
+  assert.match(s, /if \(admit\) \{ if \(!rejected\.has\('matching\|dynamic'\)\)/);
+  assert.match(s, /if \(admit\) \{ if \(!rejected\.has\(type \+ '\|' \+ sid\)\)/);
+  /* 入卷只有 make 與固定配對題 (out.push) 兩處，固定配對題之前已檢查准入 */
+  const body = s.slice(s.indexOf('export function buildQuiz'), s.indexOf('export function cloneQuestions'));
+  assert.equal((body.match(/out\.push\(/g) || []).length, 3, 'make、固定配對、動態配對 (智慧模式已先 return)');
 });

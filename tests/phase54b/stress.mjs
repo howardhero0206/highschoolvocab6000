@@ -108,6 +108,7 @@ async function child(scenario, phase) {
     uniqueSenses: new Set(senses).size === senses.length,
     inCandidateOrder: q.every(x => x.type === 'matching' || x.type === 'gsat-mock' || !(use.r.hints.candidateOrder.has(x.type + '|' + x.senseId)) || use.r.hints.candidateOrder.get(x.type + '|' + x.senseId).includes(x.questionId)),
     legal: q.every(x => x.type === 'matching' || x.type === 'gsat-mock' || (bank.questionById(x.questionId) && bank.usable(bank.questionById(x.questionId)))),
+    admitted: q.every(x => use.r.hints.admit instanceof Map && use.r.hints.admit.has(x.questionId)) && !!(use.quiz && use.quiz.admission && use.quiz.admission.error === null),   // F54B-01
     deterministic: second ? JSON.stringify(first.r) === JSON.stringify(second.r) && JSON.stringify(first.quiz) === JSON.stringify(second.quiz) : null,
   };
   return {
@@ -115,7 +116,7 @@ async function child(scenario, phase) {
     ms: { diagnosis: tDiag, strategy: use.strategy, build: use.build, total: tDiag + use.strategy + use.build, plainBuild: tPlain },
     heapMB: { start: Math.round(m0 / 1048576), end: Math.round(m1 / 1048576) },
     counts: use.r.plan ? { candidates: use.r.info.candidates, eligible: use.r.plan.counts.candidateRows, senses: use.r.plan.counts.distinctSenses, senseOrder: use.r.plan.senseOrder.length, prefixMix: use.r.plan.prefixMix, blocked: use.r.plan.blocked } : null,
-    questions: q.length, plainQuestions: plain.questions.length, target: B.sizeOf(cfg),
+    questions: q.length, plainQuestions: plain.questions.length, target: B.sizeOf(cfg), admission: use.quiz ? use.quiz.admission : null,
     hash: { plan: sha(JSON.stringify(use.r.plan)), quiz: sha(JSON.stringify(use.quiz)) },
     ok,
   };
@@ -148,7 +149,7 @@ for (const s of SCENARIOS) {
     heapMB: rows.cold.map(r => r.heapMB),
     sample: rows.warm[0],
     deterministicAcrossProcesses: hashes.size === 1,
-    allOk: rows.cold.concat(rows.warm).every(r => r.ok.status === 'strategy-ready' && r.ok.inScope && r.ok.uniqueIds && r.ok.uniqueSenses && r.ok.inCandidateOrder && r.ok.legal && r.ok.deterministic !== false),
+    allOk: rows.cold.concat(rows.warm).every(r => r.ok.status === 'strategy-ready' && r.ok.inScope && r.ok.uniqueIds && r.ok.uniqueSenses && r.ok.inCandidateOrder && r.ok.legal && r.ok.admitted && r.ok.deterministic !== false),
   };
   console.log(s, JSON.stringify({ cold: report.scenarios[s].cold.total, warmStrategy: report.scenarios[s].warm.strategy, det: report.scenarios[s].deterministicAcrossProcesses, ok: report.scenarios[s].allOk, q: rows.warm[0].questions + '/' + rows.warm[0].target }));
 }

@@ -125,7 +125,9 @@ const compute = (p, fx, asOf) => p.evaluate(async ({ fx, asOf }) => {
   out.weaknessBeforeLoad = wBefore.status;
   out.custom = { status: r.status, prefixMix: r.plan && r.plan.prefixMix, senseOrder: r.plan && r.plan.senseOrder.slice(0, 12), buckets: r.plan && r.plan.senseOrder.slice(0, 12).map(s => r.plan.reasons[s].bucket),
     preferType: r.plan && fx.weak.map(s => r.plan.preferType[s]), questions: quiz ? quiz.questions.map(q => ({ id: q.questionId, sid: q.senseId, type: q.type })) : [], same: JSON.stringify(r) === JSON.stringify(r2) && JSON.stringify(quiz) === JSON.stringify(quiz2),
-    exposures: r.info.exposures, algorithmVersion: r.info.algorithmVersion };
+    exposures: r.info.exposures, algorithmVersion: r.info.algorithmVersion,
+    /* F54B-01：每題都有策略准入憑證，回報准入結果 */
+    admitted: !!(quiz && r.hints.admit instanceof Map && quiz.questions.every(q => r.hints.admit.has(q.questionId))), admission: quiz ? quiz.admission : null };
   out.weakness = { status: w.status, onlyOrdered: w.hints && w.hints.onlyOrdered, senseOrder: w.plan && w.plan.senseOrder };
   out.draft = !!Q.peekDraft();
   out.counts = Q.counts ? Q.counts() : null;
@@ -153,7 +155,7 @@ try {
     ok('[I21～I24] 主動啟用 (custom)：讀網站實際紀錄 (live53.evidenceNow)，弱字義在加強群、5:3:2 前綴、弱字義偏好最近答錯題型', r.custom.status === 'strategy-ready' && r.custom.exposures > 0 && fx.weak.every(s => r.custom.senseOrder.includes(s)) && r.custom.buckets[0] === 'reinforce' && r.custom.preferType.every(t => t === 'spelling'),
       JSON.stringify({ status: r.custom.status, mix: r.custom.prefixMix, buckets: r.custom.buckets, prefer: r.custom.preferType, exposures: r.custom.exposures, v: r.custom.algorithmVersion }));
     const inScope = new Set([...fx.weak, ...fx.stable, ...fx.other]);
-    ok('[I24／I28] 正式 buildQuiz 以提示組卷：10 題、範圍內、題號與字義不重複、只用選定題型', r.custom.questions.length === 10 && r.custom.questions.every(q => inScope.has(q.sid) && ['meaning-choice', 'word-choice', 'spelling'].includes(q.type)) && new Set(r.custom.questions.map(q => q.id)).size === 10 && new Set(r.custom.questions.map(q => q.sid)).size === 10, JSON.stringify(r.custom.questions.map(q => q.type)));
+    ok('[I24／I28] 正式 buildQuiz 以提示組卷：10 題、範圍內、題號與字義不重複、只用選定題型；每題都有策略准入憑證 (F54B-01)', r.custom.admitted && r.custom.admission && r.custom.admission.error === null && r.custom.admission.shortfall === 0 && r.custom.questions.length === 10 && r.custom.questions.every(q => inScope.has(q.sid) && ['meaning-choice', 'word-choice', 'spelling'].includes(q.type)) && new Set(r.custom.questions.map(q => q.id)).size === 10 && new Set(r.custom.questions.map(q => q.sid)).size === 10, JSON.stringify(r.custom.questions.map(q => q.type)));
     ok('[I25] 弱點入口：題庫未載入時 types-not-loaded；載入後只在既有弱點選取內排序 (onlyOrdered)', r.weaknessBeforeLoad === 'types-not-loaded' && r.weakness.status === 'strategy-ready' && r.weakness.onlyOrdered === true && r.weakness.senseOrder.every(s => fx.weak.includes(s) || fx.stable.includes(s)), JSON.stringify({ before: r.weaknessBeforeLoad, ...r.weakness }));
     ok('[I29] 同 seed／asOf 重算：策略與組卷結果相同', r.custom.same === true);
     ok('[I30] 計算策略、預覽組卷、取消 (不開始) 前後 IndexedDB／localStorage／Cache 雜湊相同；沒有草稿', d0.sha === d1.sha && !r.draft, JSON.stringify({ before: d0, after: d1 }));

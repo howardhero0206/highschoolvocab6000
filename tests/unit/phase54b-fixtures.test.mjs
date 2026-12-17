@@ -116,11 +116,16 @@ test('候選順序 fail-closed：驗證失敗的候選不入策略順序；不�
   assert.deepEqual(r.hints.candidateOrder.get('cloze-choice|' + I0.senseId), [I0.questionId], '驗證失敗候選被模型擋下');
   assert.equal(r.plan.blocked.unverified, 1);
   assert.deepEqual(ids(build()), [I0.questionId]);
-  /* 列出的只有驗證失敗候選 → 正式閘門擋下，也不回到未列出的原題 */
-  const only = B.buildQuiz({ data, cfg, scope, avail, seed: 's', candidateOrder: new Map([['cloze-choice|' + I0.senseId, [FX.INVAL.questionId]]]) });
+  /* 列出的只有驗證失敗候選 → 正式閘門擋下，也不回到未列出的原題 (即使原題有准入憑證) */
+  const admit = new Map([FX.INVAL, I0].map(q => [q.questionId, B.admissionSig(q)]));
+  const only = B.buildQuiz({ data, cfg, scope, avail, seed: 's', candidateOrder: new Map([['cloze-choice|' + I0.senseId, [FX.INVAL.questionId]]]), admit });
   assert.deepEqual(ids(only), []);
-  /* 沒有列出這個組合 → 與 5.4A 相同 (原題) */
-  assert.deepEqual(ids(B.buildQuiz({ data, cfg, scope, avail, seed: 's', candidateOrder: new Map([['cloze-choice|other', ['x']]]) })), [I0.questionId]);
+  /* 智慧選題模式沒有列出這個組合 → 不出 (F54B-01：不退回一般選題；5.4B 初版會回到原題) */
+  const none = B.buildQuiz({ data, cfg, scope, avail, seed: 's', candidateOrder: new Map([['cloze-choice|other', ['x']]]), admit });
+  assert.deepEqual(ids(none), []);
+  assert.equal(none.admission.rejected['no-order'], 1);
+  /* 沒有任何智慧提示 → 與 5.4A 相同 (原題) */
+  assert.deepEqual(ids(B.buildQuiz({ data, cfg, scope, avail, seed: 's' })), [I0.questionId]);
 });
 
 test('離線／未載入：在線但範圍級別未載入 → types-not-loaded；離線 → 只用已下載級別並計數；指定題型都未下載 → reconfirm-types', async () => {

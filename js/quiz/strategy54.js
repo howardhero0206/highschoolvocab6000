@@ -7,12 +7,14 @@
    - 候選逐題以正式閘門建立 (bank.usable、審查狀態、Derived 授權指紋 (重新計算內容指紋並比對核心索引)、情境政策、
      語音、離線下載、難度、範圍)；模型輸出轉成 buildQuiz 的 senseOrder／preferType／candidateOrder／onlyOrdered 提示，
      仍由唯一正式組卷器 buildQuiz 逐題核對、去重、配額、計分 (本模組不組卷、不計分、不寫入)。
+   - Final Hardening F54B-01：提示另帶准入憑證 admit (策略核准的每個候選題號 → builder.admissionSig 簽章)；
+     buildQuiz 在智慧選題模式只出有憑證且簽章仍相同的題目 (所有出題路徑)，沒有核准候選就不出、不退回一般選題。
    - 不寫入 IndexedDB／localStorage／Cache Storage／FSRS，不新增策略持久化欄位 (D54-4)，不保存為下次預設 (D54-6)。
    - 呼叫前題庫要先載入 (與 buildQuiz 相同；本模組不下載題庫檔)：尚未載入且在線 → types-not-loaded (不以部分候選排序)。
    ========================================================================== */
 import * as bank from './bank.js';
 import { QUIZ_TYPES, TYPE_BY_KEY, DEFAULT_TYPE_POLICY } from './types.js';
-import { sizeOf, typesFor } from './builder.js';
+import { sizeOf, typesFor, contentSig, admissionSig } from './builder.js';
 import { fingerprint } from './fingerprint.js';
 import * as A from './adaptive54.js';
 import { modelInput } from './adapter54.js';
@@ -30,17 +32,21 @@ export function livePolicy() {
   return { types: Object.fromEntries(QUIZ_TYPES.map(t => [t.key, (p && p[t.key]) || DEFAULT_TYPE_POLICY[t.key]])) };
 }
 
-/* 內容指紋 (同一題目物件只算一次；題庫重新載入會是新物件) */
+/* 內容指紋快取 (F54B-01)：以題目物件為鍵，並記錄計算當時的內容簽章 (contentSig，同步)；每次使用前重新算簽章比對，
+   內容改變 (含同一物件原地修改) → 重新計算 SHA-256；題庫重新載入是新物件 → 重新計算。核准指紋 (核心索引) 每次即時讀取，不快取。
+   測試注入的指紋函式不經快取。 */
 const fpMemo = new WeakMap();
-async function contentFp(q, fn) {
-  if (fn === fingerprint && fpMemo.has(q)) return fpMemo.get(q);
+async function contentFp(q, fn, csig) {
+  if (fn !== fingerprint) return fn(q);
+  const m = fpMemo.get(q);
+  if (m && m.c === csig) return m.fp;
   const v = await fn(q);
-  if (fn === fingerprint) fpMemo.set(q, v);
+  fpMemo.set(q, { c: csig, fp: v });
   return v;
 }
 
 /* 候選描述 (旗標全部來自正式閘門；PHASE5_4B_STRATEGY_SPEC.md §3) */
-async function describe(q, type, { origin, available, downloaded, active, fpFn }) {
+async function describe(q, type, { origin, available, downloaded, active, fpFn, sigs }) {
   const st = q.reviewStatus;
   const derived = origin === 'derived';
   const fpOn = bank.hasFingerprints();
@@ -53,7 +59,12 @@ async function describe(q, type, { origin, available, downloaded, active, fpFn }
   };
   if (type === 'matching') d.senseIds = Array.isArray(q.pairs) ? q.pairs.map(p => p.senseId) : [];
   else d.senseId = q.senseId;
-  if (derived) { d.currentFingerprint = cur || null; d.fingerprint = cur ? await contentFp(q, fpFn) : null; }
+  if (derived) {
+    const csig = contentSig(q);
+    d.currentFingerprint = cur || null;
+    d.fingerprint = cur ? await contentFp(q, fpFn, csig) : null;
+    sigs.set(q.questionId, admissionSig(q, csig));
+  } else sigs.set(q.questionId, admissionSig(q));
   if (origin === 'local') d.localPermitted = bank.usable(q) && !!(q.local === true);
   if (type === 'gsat-mock') d.difficulty = q.difficulty || null;
   return d;
@@ -62,12 +73,12 @@ async function describe(q, type, { origin, available, downloaded, active, fpFn }
 /*
   以正式閘門列出範圍內、所選題型的全部候選。
   scope：[{ s, e }]；types：模型題型；activeIds：目前字庫有效字義；offline：離線 (未下載的分檔不能用)
-  回傳 { candidates, notLoaded:[{type, level}], offlineSenses:{type: 字義數} }
+  回傳 { candidates, notLoaded:[{type, level}], offlineSenses:{type: 字義數}, sigs: Map(題號 → 准入簽章) }
 */
 export async function candidatesFor({ scope, types, activeIds, offline = false, fpFn = fingerprint }) {
   const ids = new Set(scope.map(x => x.s.senseId));
   const levels = [...new Set(scope.map(x => x.s.ceecLevel))].sort((a, b) => a - b);
-  const out = [], notLoaded = [], offlineSenses = {};
+  const out = [], notLoaded = [], offlineSenses = {}, sigs = new Map();
   const miss = (type, level) => { if (!notLoaded.some(x => x.type === type && x.level === level)) notLoaded.push({ type, level }); };
   for (const type of types) {
     if (!TYPE_BY_KEY[type]) continue;
@@ -75,11 +86,11 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       if (!bank.mockReady(levels)) levels.forEach(l => { if (!bank.mockReady([l])) miss(type, l); });
       for (const q of bank.mockAll()) {
         if (q.questionType !== 'gsat-mock' || !ids.has(q.senseId)) continue;
-        out.push(await describe(q, type, { origin: 'authored', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn }));
+        out.push(await describe(q, type, { origin: 'authored', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
       }
       for (const q of bank.teacherAll()) {
         if (q.questionType !== 'gsat-mock' || !ids.has(q.senseId)) continue;
-        out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn }));
+        out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
       }
       continue;
     }
@@ -90,7 +101,7 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       for (const qid of bank.matchingIndex(ids)) if (!have.has(qid)) levels.forEach(l => { if (!bank.typeLoaded('matching', l)) miss(type, l); });
       for (const q of loaded) {
         if (!Array.isArray(q.pairs) || !q.pairs.some(p => ids.has(p.senseId))) continue;
-        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available: listed.has(q.questionId), downloaded: true, active: q.pairs.every(p => activeIds.has(p.senseId)), fpFn }));
+        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available: listed.has(q.questionId), downloaded: true, active: q.pairs.every(p => activeIds.has(p.senseId)), fpFn, sigs }));
       }
       continue;
     }
@@ -102,15 +113,15 @@ export async function candidatesFor({ scope, types, activeIds, offline = false, 
       }
       const available = bank.hasAuto(sid, type);
       for (const q of bank.autoCandidates(type, sid)) {
-        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available, downloaded: true, active: activeIds.has(sid), fpFn }));
+        out.push(await describe(q, type, { origin: isDerived(q) ? 'derived' : 'authored', available, downloaded: true, active: activeIds.has(sid), fpFn, sigs }));
       }
     }
     for (const q of bank.teacherAll()) {
       if (q.questionType !== type || !ids.has(q.senseId)) continue;
-      out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn }));
+      out.push(await describe(q, type, { origin: 'local', available: true, downloaded: true, active: activeIds.has(q.senseId), fpFn, sigs }));
     }
   }
-  return { candidates: out, notLoaded, offlineSenses };
+  return { candidates: out, notLoaded, offlineSenses, sigs };
 }
 
 /* 入口 → 測驗設定 mode (與 views/quiz.js 及 entry53 相同) */
@@ -151,8 +162,11 @@ export async function adaptivePlan(opts = {}) {
   const input = modelInput({ base, scope, evidence: ev, candidates: c.candidates });
   const out = A.plan(input);
   if (Object.keys(c.offlineSenses).length) out.blocked['offline-not-downloaded'] = Object.values(c.offlineSenses).reduce((a, b) => a + b, 0);
+  /* 5. 准入憑證 (F54B-01)：模型核准的每個候選 (含配對題、學測模擬題特殊池) → 簽章 */
+  const hints = A.toBuildHints(out);
+  if (hints) hints.admit = new Map(Object.values(out.candidateOrder).flat().map(id => [id, c.sigs.get(id)]));
   return res(out.status, {
-    plan: out, hints: A.toBuildHints(out),
+    plan: out, hints,
     info: { algorithmVersion: ev.algorithmVersion || null, candidates: c.candidates.length, exposures: input.exposures.length, scope: input.scope.length, offlineSenses: c.offlineSenses },
   });
 }
