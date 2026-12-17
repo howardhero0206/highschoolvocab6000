@@ -675,19 +675,24 @@ export function createQuizView(root) {
   const GROUP_WHY = { reinforce: '近期有足夠證據需要加強', explore: '部分字義需要更多練習', maintain: '兼顧已練習內容' };
   /* 本次計算的輸入 (預覽與重驗共用)：先載入本次題型在範圍級別的題庫 (失敗交給策略判定 types-not-loaded／離線缺檔，不跳過題型) */
   async function smartInputs(s, asOf) {
-    const onlySenseIds = s.entry === 'weakness' ? weaknessPlan(null).senseOrder : null;
-    let p = preview(s.c);
-    const types = s.entry === 'custom' ? (s.c.types || []) : p.types;
-    const only = onlySenseIds ? new Set(onlySenseIds) : null;
-    const lv = [...new Set((only ? p.scope.filter(x => only.has(x.s.senseId)) : p.scope).map(x => x.s.ceecLevel))];
-    try { if (types.length && lv.length) await bank.loadTypes(types, lv); } catch (e) { console.warn('[quiz] smart load', e); }
     const [S54, E] = await Promise.all([import('../quiz/strategy54.js'), import('../analytics/engine.js')]);
-    p = preview(s.c);
+    const onlySenseIds = s.entry === 'weakness' ? weaknessPlan(null).senseOrder : null;
+    const only = onlySenseIds ? new Set(onlySenseIds) : null;
+    /* 範圍與 preview() 相同 (scopeSenses＋scopeCtx)，只計算一次 (R-1：不重複計算個人範圍)；
+       載入題型檔期間學習紀錄若改變 → 重新計算範圍，範圍與權杖的學習紀錄版本一致 */
+    const scopeNow = () => { const sc = scopeSenses(data, s.c, scopeCtx(s.c)); ensureMock([...new Set(sc.map(x => x.s.ceecLevel))]); return sc; };
+    const opts = { speech: speechOK, difficulty: s.c.difficulty };
+    let version = E.getVersion();
+    let full = scopeNow();
+    const types = s.entry === 'custom' ? (s.c.types || []) : typesFor(s.c, availability(full, opts), null);
+    const lv = [...new Set((only ? full.filter(x => only.has(x.s.senseId)) : full).map(x => x.s.ceecLevel))];
+    try { if (types.length && lv.length) await bank.loadTypes(types, lv); } catch (e) { console.warn('[quiz] smart load', e); }
+    if (E.getVersion() !== version) { version = E.getVersion(); full = scopeNow(); }
     /* 弱點測驗：範圍就是這次的弱點字義 (與一般弱點測驗只出指定字義相同)；只載入、核對這些字義所在級別 */
-    const scope = only ? p.scope.filter(x => only.has(x.s.senseId)) : p.scope;
-    const avail = only ? availability(scope, { speech: speechOK, difficulty: s.c.difficulty }) : p.avail;
+    const scope = only ? full.filter(x => only.has(x.s.senseId)) : full;
+    const avail = availability(scope, opts);
     return { data, cfg: s.c, scope, avail, entry: s.entry, onlySenseIds, seed: s.seed, asOf, speech: speechOK,
-      offline: typeof navigator !== 'undefined' && navigator.onLine === false, strategy: S54, stateVersion: E.getVersion() };
+      offline: typeof navigator !== 'undefined' && navigator.onLine === false, strategy: S54, stateVersion: version };
   }
   async function smartPreview() {
     const entry = smartEntryOf(cfg);

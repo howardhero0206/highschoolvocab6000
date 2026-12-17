@@ -168,7 +168,7 @@ async function seed(N) {
 const ALL = [1, 2, 3, 4, 5, 6];
 const SCEN = {
   S1: { mode: 'custom', types: ['meaning-choice', 'word-choice', 'cloze-choice', 'polysemy'], years: ALL, size: 50 },
-  S2: { mode: 'mixed', types: [], years: ALL, size: 200 },
+  S2: { mode: 'mixed', types: [], years: ALL, size: 'custom', customSize: 200 },
   S3: { mode: 'weakness', types: [], years: ALL, size: 50 },
 };
 const smart = () => document.querySelector('.qz-smart');
