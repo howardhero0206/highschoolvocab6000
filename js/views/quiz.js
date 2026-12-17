@@ -25,7 +25,7 @@ import { createResultView, wrongQuestionIdx } from '../quiz/results.js';
 import { availabilityOf } from '../quiz/availability.js';
 import { checkDraft, voidUnverifiable, reasonText } from '../quiz/draft-void.js';
 import { retestEligibility, blockedText, confirmCustom, consumeCustomIntent, HANDOFF_UNSUPPORTED } from './practice-entry.js';
-import { smartEntryOf, computeSmart, canStart, sameDay, reuseAsOf, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
+import { smartEntryOf, computeSmart, canStart, sameDay, reuseAsOf, stableRun, confirmAsOf, paperMemo, resultSummary, MAX_CHANGES, GROUPS } from '../quiz/smart54.js';
 import { draftConsent, draftGate, nextRevBase, exactCheck, stamp } from '../quiz/start-guard.js';
 import { QUEUED_HASH, clearIntents, handoffKind } from '../quiz/handoff-intent.js';
 import { bySenseMemo, activeErrorSet, weakLists, weaknessRanking, WEAK_LISTS, notebookItems } from '../quiz/notebook.js';
@@ -751,22 +751,43 @@ export function createQuizView(root) {
     return { data, cfg: s.c, scope, avail, entry: s.entry, onlySenseIds, seed: s.seed, asOf, speech: speechOK,
       offline: typeof navigator !== 'undefined' && navigator.onLine === false, strategy: S54, stateVersion: version };
   }
+  /* R-1 複驗 (a415d5d HOLD)：一次有效的預覽計算。選定分析時間當下的學習紀錄版本 v0 到計算完成都沒有改變，結果才有效；
+     等待題庫載入或計算期間有新紀錄 (交卷、其他分頁同步等) → 舊的時間與版本一起失效，以新的快照及現在時間重新計算
+     (最多 MAX_CHANGES 輪；仍在變動就回傳最後一輪並標示不穩定：不更新快取，開始前必定以現在時間重算並請學生再確認)。
+     pick(v0)：第一輪的分析時間。請求失效 (取消、換頁、較新的請求) → null，呼叫端不得更新快取或畫面 */
+  async function smartRun(s, pick, alive) {
+    let out = null;
+    for (let i = 0; i < MAX_CHANGES; i++) {
+      const E = engine54 || (engine54 = await import('../analytics/engine.js'));
+      if (!alive()) return null;
+      const v0 = E.getVersion();
+      const asOf = i === 0 ? pick(v0) : Date.now();
+      if (s.phase === 'loading') { s.asOf = asOf; s.v = v0; }
+      let r;
+      try { r = await computeSmart(await smartInputs(s, asOf)); }
+      catch (e) { console.error('[quiz] smart compute', e); r = { kind: 'error' }; }
+      if (!alive()) return null;
+      out = { r, asOf, v: v0, stable: stableRun(v0, r, E.getVersion()) };
+      if (out.stable) return out;
+    }
+    return out;
+  }
+  function smartShow(s, run) { s.asOf = run.asOf; s.v = run.v; s.r = run.r; s.phase = 'preview'; renderSmart(); }
   async function smartPreview() {
     const entry = smartEntryOf(cfg);
     if (!entry || strategy !== 'adaptive') return;
     invalidateSmart();
     const gen = smartGen;
-    /* R-1：學習紀錄版本與本頁上一次預覽相同、同一天、10 分鐘內 → 沿用上一次的分析時間 (5.3 診斷快取命中)；否則現在時間 */
-    const asOf = reuseAsOf(smartClock, Date.now(), engine54 ? engine54.getVersion() : null);
-    smart = { gen, c: cfg, entry, seed: String(Date.now()) + Math.random().toString(36).slice(2, 6), asOf, phase: 'loading', r: null, changes: 0, changed: false };
+    smart = { gen, c: cfg, entry, seed: String(Date.now()) + Math.random().toString(36).slice(2, 6), asOf: reuseAsOf(smartClock, Date.now(), engine54 ? engine54.getVersion() : null), v: null, phase: 'loading', r: null, changes: 0, changed: false };
+    const s = smart;
+    const alive = () => !destroyed && gen === smartGen && smart === s;
     renderSmart();
-    let r;
-    try { r = await computeSmart(await smartInputs(smart, smart.asOf)); }
-    catch (e) { console.error('[quiz] smart preview', e); r = { kind: 'error' }; }
-    if (r && r.inputs && typeof r.inputs.stateVersion === 'number') smartClock = { asOf, version: r.inputs.stateVersion };
-    if (destroyed || gen !== smartGen || !smart) return;        // 已取消或有更新的請求
-    smart.r = r; smart.phase = 'preview';
-    renderSmart();
+    /* R-1：學習紀錄版本與本頁上一次有效預覽相同、同一天、10 分鐘內 → 沿用上一次的分析時間 (5.3 診斷快取命中)；否則現在時間 */
+    const run = await smartRun(s, v0 => reuseAsOf(smartClock, Date.now(), v0), alive);
+    if (!run) return;                                             // 已取消或有更新的請求：不更新快取、不繪製
+    /* 只有仍有效、且計算期間紀錄沒有改變的預覽可以更新快取 */
+    if (run.stable && run.r && run.r.inputs && typeof run.r.inputs.stateVersion === 'number') smartClock = { asOf: run.asOf, version: run.v };
+    smartShow(s, run);
   }
   /* Final Hardening (F54C-03)：開始前最後邊界的環境／資料摘要 (語音、離線、題型政策、題庫索引、教師題庫、本機審查決定、資料事件) */
   function envStamp() {
@@ -783,19 +804,17 @@ export function createQuizView(root) {
     if (!sameDay(asOf, Date.now())) return 'day';
     return null;
   }
-  /* 預覽失效 (權杖不同、重算期間狀態改變)：連續 MAX_CHANGES 次就停止；否則以目前狀態重新預覽，請學生再確認 (不自動開始) */
-  async function smartChanged(s, gen, r, asOf) {
+  /* 預覽失效 (權杖不同、重算期間狀態改變)：連續 MAX_CHANGES 次就停止；否則以目前狀態重新預覽，請學生再確認 (不自動開始)。
+     run：即時重驗的結果；只有計算期間紀錄沒有改變 (stable) 才直接作為新預覽，否則 (或 null) 以新的快照及現在時間重新預覽 */
+  async function smartChanged(s, gen, run) {
     s.changes++;
     if (s.changes >= MAX_CHANGES) { s.phase = 'stopped'; renderSmart(); return; }
-    s.asOf = asOf; s.changed = true;
-    if (r) { s.r = r; s.phase = 'preview'; renderSmart(); return; }
+    s.changed = true;
+    if (run && run.stable) { smartShow(s, run); return; }
     s.phase = 'loading'; renderSmart();
-    let r2;
-    try { r2 = await computeSmart(await smartInputs(s, s.asOf)); }
-    catch (e) { console.error('[quiz] smart refresh', e); r2 = { kind: 'error' }; }
-    if (destroyed || gen !== smartGen || smart !== s) return;
-    s.r = r2; s.phase = 'preview';
-    renderSmart();
+    const run2 = await smartRun(s, () => Date.now(), () => !destroyed && gen === smartGen && smart === s);
+    if (!run2) return;
+    smartShow(s, run2);
   }
   async function smartConfirm() {
     const s = smart;
@@ -810,17 +829,22 @@ export function createQuizView(root) {
       if (v !== 'ok' || !alive()) return;
     }
     s.phase = 'confirming'; renderSmart();
-    const now = Date.now();
-    const asOf = sameDay(s.asOf, now) ? s.asOf : now;            // 跨日：舊預覽失效，以今天重新計算
     const env0 = envStamp();
+    const E = engine54 || (engine54 = await import('../analytics/engine.js'));
+    if (!alive()) return;
+    /* 跨日或預覽之後學習紀錄有改變 (例：其他分頁交卷)：舊預覽的分析時間失效，以現在時間重新計算並請學生再確認 (R-1 複驗) */
+    const v0 = E.getVersion();
+    const asOf = confirmAsOf(s, Date.now(), v0);
     let live;
     try { live = await computeSmart(await smartInputs(s, asOf)); }
     catch (e) { console.error('[quiz] smart live', e); live = { kind: 'error' }; }
     if (!alive()) return;
-    if (asOf !== s.asOf || !canStart(live, { acceptShort: true }) || live.token !== s.r.token) { smartChanged(s, gen, live, asOf); return; }
+    const run = { r: live, asOf, v: v0, stable: stableRun(v0, live, E.getVersion()) };
+    if (asOf !== s.asOf || v0 !== s.v || !canStart(live, { acceptShort: true }) || live.token !== s.r.token) { smartChanged(s, gen, run); return; }
     /* ---- 開始邊界 (從這裡到 begin 沒有 await) ----
-       F54C-03：重算期間 (讀取學習證據之後、內容指紋等待等) 學習紀錄版本、環境／資料或日期改變 → 這份重算已不是「現在」，不開始 */
-    if (liveStale(live, asOf, env0)) { smartChanged(s, gen, null, asOf); return; }
+       F54C-03：重算期間 (讀取學習證據之後、內容指紋等待等) 學習紀錄版本、環境／資料或日期改變 → 這份重算已不是「現在」，不開始；
+       R-1 複驗：改以新的快照及現在時間重新預覽 (不沿用舊時間) */
+    if (liveStale(live, asOf, env0)) { smartChanged(s, gen, null); return; }
     const gate = draftGate(seen, qstore.peekDraft(), { elsewhere: d => qstore.ownedElsewhere(d) });
     if (!gate.ok) { s.phase = 'preview'; renderSmart(); draftStop(gate.reason); return; }
     const memo = paperMemo(live, data);

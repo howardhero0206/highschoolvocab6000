@@ -155,6 +155,20 @@ export function reuseAsOf(last, now, version) {
   if (now < last.asOf || now - last.asOf > ASOF_REUSE_MS || !sameDay(last.asOf, now)) return now;
   return last.asOf;
 }
+/* R-1 複驗 (a415d5d HOLD，跨分頁交卷)：一次計算是否代表「這個分析時間的完整學習紀錄」。
+   v0＝選定分析時間當下的學習紀錄版本；end＝計算完成時的版本 (版本只會遞增)。等待題庫載入或計算期間有新紀錄
+   (交卷、其他分頁同步、匯入、筆記等) → 版本改變 → 這次計算的時間與版本一起失效 (不可沿用、不可直接開始)，
+   要以新的快照及現在時間重新計算。結果帶的 stateVersion (載入後讀取) 也必須是 v0 */
+export function stableRun(v0, r, end) {
+  if (typeof v0 !== 'number' || end !== v0) return false;
+  const v = r && r.inputs ? r.inputs.stateVersion : undefined;
+  return v === undefined || v === v0;
+}
+/* 開始前即時重驗的分析時間：預覽 s ({ asOf, v }) 的分析時間只在同一天、且學習紀錄版本仍是預覽計算時的版本才沿用；
+   否則用現在時間 (舊預覽失效，重新預覽並請學生再確認，不直接開始) */
+export function confirmAsOf(s, now, version) {
+  return s && Number.isFinite(s.asOf) && typeof version === 'number' && s.v === version && sameDay(s.asOf, now) ? s.asOf : now;
+}
 
 /* ------------------------------ 結果頁摘要 (UI54-03：只在本次記憶體) ------------------------------ */
 export function paperMemo(r, data) {
