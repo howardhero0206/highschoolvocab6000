@@ -840,8 +840,8 @@ export function createAnalyticsView(root) {
     if (kind === 'quiz') {
       const pick = list.slice(0, 200);
       if (types && types.length) {
-        const ok = await confirmCustom({ senseIds: pick, types, checked: extra.checked || null, title: extra.title || '指定題型練習', scopeLabel: label, size: Math.min(20, pick.length) });
-        if (ok && !destroyed) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60), types: ok.types });
+        const ok = await confirmCustom({ senseIds: pick, types, checked: extra.checked || null, title: extra.title || '指定題型練習', scopeLabel: label, size: Math.min(20, pick.length), source: 'analytics' });
+        if (ok && !destroyed) queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60), types: ok.types, intent: ok.intent, source: ok.source });
         return;
       }
       if (pctx === 'plan') { queueQuiz({ mode: 'plan', senseIds: pick, size: Math.min(20, pick.length), label: label.slice(0, 60) }); return; }

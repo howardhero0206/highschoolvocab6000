@@ -147,10 +147,20 @@ async function answerAll(p, { wrongFirst = true, shot = null } = {}) {
   return { seen, att };
 }
 
+/* Phase 5.4C 預期差異 (H-2，Decision Register D54-8)：指定題型的交接要先由學生在確認視窗按下確認 (一次性確認編號)；
+   不能只把 types 放進交接 (H2-N6)。沒有指定題型的交接照舊。 */
+/* Phase 5.4C Final Hardening (F54C-04)：確認綁定來源，交接要帶 confirmCustom 回傳的 source (與正式呼叫端 analytics／gsat／quiz 相同) */
+async function queueConfirmed(p, req) {
+  if (!req.types || !req.types.length) { await p.evaluate(async r => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz(r), req); return true; }
+  await p.evaluate(async r => { const PE = await import('/highschoolvocab6000/js/views/practice-entry.js'); window.__h2 = PE.confirmCustom({ senseIds: r.senseIds, types: r.types, size: r.size, scopeLabel: r.label }); }, req);
+  await p.waitForSelector('.modal [data-pe]', { timeout: 20000 });
+  try { await p.click('.modal-actions .btn.primary', { timeout: 10000 }); } catch (e) { await p.keyboard.press('Escape'); }
+  return p.evaluate(async r => { const ok = await window.__h2; if (!ok) return false; (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ ...r, types: ok.types, intent: ok.intent, source: ok.source }); return true; }, req);
+}
 /* 第三輪 Authored (v0.9.0)：學習計畫指定字義出題 (queueQuiz mode plan)，全部答對並確認作答紀錄 */
 async function planQuiz(p, base, senseIds, types) {
   await p.goto(base + '#/'); await p.waitForTimeout(200);
-  await p.evaluate(async ([ids, ty]) => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: ids, size: ids.length, ...(ty ? { types: ty } : {}), label: 'e2e 指定字義' }), [senseIds, types || null]);
+  await queueConfirmed(p, { mode: 'plan', senseIds, size: senseIds.length, ...(types ? { types } : {}), label: 'e2e 指定字義' });
   const how = await Promise.race([
     p.waitForSelector('.qz-card', { timeout: 15000 }).then(() => 'card'),
     p.waitForSelector('.toast-stack .toast', { timeout: 15000 }).then(async el => 'toast:' + (await el.textContent())),
@@ -325,7 +335,7 @@ json.dump(d,open(p,'w'),ensure_ascii=False)`]));
       for (const qid of SPRING.filter(id => !(id in res))) {
         const sid = qid.replace(/^Q-/, '').replace(/-CTD01$/, '');
         await p.goto(base + '#/'); await p.waitForTimeout(200);
-        await p.evaluate(async s => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ mode: 'plan', senseIds: [s], size: 1, types: ['cloze-typing'], label: 'e2e spring' }), sid);
+        await queueConfirmed(p, { mode: 'plan', senseIds: [sid], size: 1, types: ['cloze-typing'], label: 'e2e spring' });
         await p.waitForSelector('.qz-card', { timeout: 15000 });
         const st = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d ? { cur: d.cur, qid: d.questions[d.cur].questionId } : null; });
         if (!st || st.qid !== qid) { res[qid] = 'plan:' + (st && st.qid); continue; }

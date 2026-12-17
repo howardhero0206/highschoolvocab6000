@@ -19,6 +19,8 @@ import * as bank from '../quiz/bank.js';
 import * as speech from '../flashcards/speech.js';
 import { previewEntry } from '../analytics/entry53.js';
 import { TYPE_BY_KEY } from '../quiz/types.js';
+import { issueIntent, consumeIntent, INTENT_TARGET } from '../quiz/handoff-intent.js';
+import * as qstore from '../quiz/qstore.js';
 import { getData } from '../data.js';
 import { esc, icon, fmtNum, modal, toast } from '../ui.js';
 
@@ -92,11 +94,39 @@ function typeRows(p, chosen, editable) {
   }).join('')}</ul>`;
 }
 
+/* ------------------------------ Phase 5.4C H-2：指定題型交接的一次性確認 ------------------------------
+   自選題型限定的題型 (正式題型政策：custom 開放、mixed／plan 不開放，例如中翻英、英文拼字)；由題型政策動態判斷，不寫死 */
+const customOnly = t => { const p = (bank.typePolicy() || {})[t]; return !!(p && p.custom && !p.mixed && !p.plan); };
+/* 題型政策摘要：確認當時與開始時的政策必須相同 (政策改變 → 確認失效) */
+export function intentPolicy(types) {
+  const pol = bank.typePolicy() || {};
+  return JSON.stringify([...new Set(types || [])].sort().map(t => [t, pol[t] ? { custom: !!pol[t].custom, mixed: !!pol[t].mixed, plan: !!pol[t].plan } : null]));
+}
+/* 資料狀態摘要 (Final Hardening F54C-04)：題庫索引、本機審查決定、教師題庫；確認當時與開始時必須相同 */
+export function dataStamp() {
+  const ix = bank.indexInfo() || {};
+  const rv = Object.values(qstore.getReviews() || {});
+  const bk = (qstore.getBanks() || []).map(b => [b.bankId, b.updatedAt || 0]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  return JSON.stringify([ix.generator || null, ix.lexiconSha256 || null, rv.length, rv.reduce((m, r) => Math.max(m, (r && r.reviewedAt) || 0), 0), bk]);
+}
+/* 交接消費端：h.types 存在時必須帶本分頁記憶體中、尚未使用、60 秒內、內容完全相同的確認編號 (H2-N6、H2-N11)；
+   Final Hardening：同時核對來源、交接目標、generation 與資料狀態 (F54C-04) */
+export function consumeCustomIntent(h, types) {
+  return consumeIntent(h && typeof h.intent === 'string' ? h.intent : null, { senseIds: (h && h.senseIds) || [], types, size: Number(h && h.size), policy: intentPolicy(types),
+    source: h && typeof h.source === 'string' ? h.source : null, target: INTENT_TARGET, data: dataStamp() });
+}
+
 /* ------------------------------ 指定題型練習 (D-3) ------------------------------
    senseIds：範圍字義；types：可選題型；checked：預先勾選的題型 (預設全部；[]＝由學生自己勾選)；scopeLabel：範圍說明
-   回傳 null (取消／不能開始) 或 { types, count }：呼叫端再交給既有入口 (queueQuiz) */
-export async function confirmCustom({ senseIds, types, checked = null, title = '指定題型練習', scopeLabel = '', reason = '', size = 20 }) {
+   回傳 null (取消／不能開始) 或 { types, count, intent, source }：呼叫端再交給既有入口 (queueQuiz，帶 intent 與 source)
+   Phase 5.4C H-2 (D54-8)：學生按下「確認並開始」且重新核對通過後，才簽發一次性確認 (只在記憶體，綁定範圍、題型、題數、題型政策；
+   60 秒、讀取一次就作廢)。預先勾選不是同意，按下確認才是；交接 payload 的 types 本身不是同意證明 (H2-N6)。
+   Final Hardening (F54C-04)：確認另綁定來源 (source：呼叫的入口)、交接目標、generation 與資料狀態；
+   對話框期間學生已離開原頁面 (舊 callback) → 不簽發、不交接。 */
+export async function confirmCustom({ senseIds, types, checked = null, title = '指定題型練習', scopeLabel = '', reason = '', size = 20, source = 'practice-entry' }) {
   const ids = [...new Set(senseIds || [])];
+  const routeOf = () => (typeof location !== 'undefined' ? String(location.hash || '').split('?')[0] : '');
+  const route = routeOf();
   const offered = [...new Set(types || [])].filter(t => TYPE_BY_KEY[t] && !HANDOFF_UNSUPPORTED.includes(t));
   if (!ids.length || !offered.length) { toast('目前沒有可以練習的字義或題型'); return null; }
   let want = (checked || offered).filter(t => offered.includes(t));      // 學生的選擇 (跨重新確認保留)
@@ -110,14 +140,17 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
     const editable = all.length > 1;
     let chosen = want.filter(t => can.has(t));
     const sumOf = list => p.types.filter(x => list.includes(x.type) && can.has(x.type)).reduce((n, x) => n + (x.questions || 0), 0);
-    const totalText = n => (n ? `可用 ${fmtNum(n)} 題；這次最多出 ${fmtNum(Math.min(size, n))} 題 (每個字義最多 1 題)。` : (STATUS_TEXT[p.status === 'offline-not-downloaded' ? p.status : 'no-eligible-questions']));
+    /* 尚未勾選任何題型 (預設不勾選時) → 請學生選擇，不誤稱範圍沒有題目 */
+    const totalText = (n, list) => (n ? `可用 ${fmtNum(n)} 題；這次最多出 ${fmtNum(Math.min(size, n))} 題 (每個字義最多 1 題)。`
+      : (!list.length && can.size ? '請至少選擇一個題型，才能按「確認並開始」。' : STATUS_TEXT[p.status === 'offline-not-downloaded' ? p.status : 'no-eligible-questions']));
     const html = `<div class="pe-box" data-pe>
         ${changedNote ? `<p class="notice pe-changed" role="alert" data-pe-changed>${icon('info', 'icon-sm')}<span>${esc(changedNote)}</span></p>` : ''}
         ${reason ? `<p>${reason}</p>` : ''}
         <dl class="pe-kv"><div><dt>範圍</dt><dd>${esc(scopeLabel || '選取的字義')} (${fmtNum(scopeOf(ids).length)} 個字義)</dd></div>
           <div><dt>情境</dt><dd>指定題型練習 (由妳選擇題型)</dd></div></dl>
+        ${offered.some(customOnly) ? `<p class="pe-rule" data-pe-rule>這次將使用自選題型規則練習。妳可以自行選擇中翻英或英文拼字。</p>` : ''}
         <fieldset class="pe-field"><legend>題型與可用題數</legend>${typeRows(p, chosen, editable)}</fieldset>
-        <p class="pe-total" aria-live="polite" data-pe-total>${esc(totalText(sumOf(chosen)))}</p>
+        <p class="pe-total" aria-live="polite" data-pe-total>${esc(totalText(sumOf(chosen), chosen))}</p>
         <p class="notice pe-note">${icon('info', 'icon-sm')}<span>指定題型練習是依目前題庫重新出題、練習同一題型，不一定會出現原本的題目。按下「確認並開始」後會再次確認題目仍開放；作答紀錄、成績與解析都會照常保留。</span></p>
       </div>`;
     const v = await modal({
@@ -129,7 +162,7 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
           if (editable) chosen = [...w.querySelectorAll('[data-pe-type]:checked')].map(x => x.dataset.peType);
           const n = sumOf(chosen);
           btn.disabled = !n;
-          const el = w.querySelector('[data-pe-total]'); if (el) el.textContent = totalText(n);
+          const el = w.querySelector('[data-pe-total]'); if (el) el.textContent = totalText(n, chosen);
         };
         w.addEventListener('change', e => { if (e.target.matches('[data-pe-type]')) sync(); });
         sync();
@@ -142,7 +175,12 @@ export async function confirmCustom({ senseIds, types, checked = null, title = '
     catch (e) { toast('題庫載入失敗，請確認網路連線後再試一次。'); return null; }
     const now = new Set(again.startable || []);
     const lost = v.filter(t => !now.has(t));
-    if (again.status === 'ready-for-existing-builder' && !lost.length) return { types: v.slice(), count: again.count };
+    /* H-2：學生按下確認且重新核對通過 → 簽發一次性確認 (只在本分頁記憶體) */
+    if (again.status === 'ready-for-existing-builder' && !lost.length) {
+      if (routeOf() !== route) return null;                          // 已離開原頁面：舊 callback 不簽發
+      const intent = issueIntent({ senseIds: ids, types: v, size, policy: intentPolicy(v), source, target: INTENT_TARGET, data: dataStamp() });
+      return intent ? { types: v.slice(), count: again.count, intent, source } : null;
+    }
     want = v;
     changedNote = lost.length
       ? `可用的題型已改變：${lost.map(typeName).join('、')} 目前不能開始 (${(again.needsDownload || []).some(t => lost.includes(t)) && envNow().offline ? '離線且題庫尚未下載' : '題目狀態已改變'})。請重新確認要練習的題型。`

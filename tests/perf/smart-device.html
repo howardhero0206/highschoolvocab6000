@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vocab 6000｜智慧選題實機效能量測 (Phase 5.4C／R-1／I40)</title>
+<!--
+  Phase 5.4C 智慧選題實機效能量測頁 (R-1／I40)；資料保護沿用 Phase 5.3 FINAL H-01 (tests/perf/device-safety.js)。
+  - 只在指定測試環境執行：本機，或固定 commit (40 碼) 的 githack 預覽網址
+    (rawcdn.githack.com/howardhero0206/highschoolvocab6000/<commit>/tests/perf/smart-device.html)。
+    正式網站 (*.github.io)、分支網址、其他網站一律拒絕，且不讀寫任何資料。
+  - 不在正式網站：tools/build_site.mjs 禁止 tests/ 進入 GitHub Pages 產物。
+  - 以 iframe 開啟同一個 commit 的正式 App，注入與 tests/e2e/phase5-4b.mjs 相同規模的 10 萬筆產生器
+    (正式題號與題目快照)，從真正的學生端畫面操作：選題方式「智慧選題」→「預覽智慧選題」→「確認並開始」，
+    量測從按下按鈕到畫面可操作的時間 (含 5.3 診斷、5.4B 策略與准入憑證、正式預組卷、開始前即時重驗及繪製)。
+  - 冷＝清除 5.3 診斷暫存後第一次預覽；暖＝同一資料「修改設定」後不改設定再預覽；確認＝開始前即時重驗＋建立測驗＋繪製。
+  - 設定變更後暖重算 (R-1／I40 流程補齊，Howard 2026-12-17 21:06 台北)：預覽後按「修改設定」，在學生端設定頁實際點選
+    正式設定按鈕 (官方級別取消 Level 6：Level 1～6 → Level 1～5) 再預覽；單獨記錄原始值、中位數、最慢，以暖門檻 300 ms 判定。
+    之後的「確認並開始」是確認這次 (改設定後) 的預覽。暖整體判定＝同設定暖預覽、設定變更後暖預覽、確認重驗三組都通過。
+  - 結果記錄題庫題數 (由題庫索引計算) 及作答紀錄筆數；最後一次結果存在本頁資料庫，重新整理後仍可「下載結果 JSON」。
+    另以相同輸入直接呼叫正式模組，分列診斷、策略 (含候選／簽章)、正式組卷時間，只作分段參考。
+  - 取代資料前的備份、下載、還原核對與 insight-device.html 相同 (同一個還原紀錄：任一量測頁取代資料後都要先還原)。
+  - 門檻不變：冷桌機 ≤2 秒、冷手機 ≤4 秒、暖 (預覽重算、確認重驗) ≤300 毫秒；每類 3 次，記錄原始值、中位數及最慢。
+    瀏覽器不提供 heap 數值 (例如 Safari) 時，記憶體標記「不可量測」，不算通過。本頁結果只代表執行的裝置。
+-->
+<style>
+  :root { color-scheme: light dark; --brand: #203D63; --line: #c9d3e0; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif; background: #F1F5FA; color: #101827; }
+  @media (prefers-color-scheme: dark) { body { background: #101827; color: #e8eef6; } .card { background: #1B293D !important; } }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.25rem; color: inherit; margin: 0 0 8px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+  .warn { border-color: #b45309; }
+  button, select { font: inherit; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button:disabled { opacity: .5; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 50vh; overflow: auto; }
+  iframe { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .pass { color: #15803d; font-weight: 700; } .fail { color: #b91c1c; font-weight: 700; } .pending { color: #b45309; font-weight: 700; }
+  .steps { margin: 0; padding-left: 1.4em; } .guard { font-weight: 600; } .rec { font-size: 14px; word-break: break-all; }
+  @media (prefers-color-scheme: dark) { .pass { color: #4ade80; } .fail { color: #f87171; } .pending { color: #fbbf24; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>智慧選題實機效能量測 (R-1／I40)</h1>
+  <div class="card warn" role="note">
+    <p><b>只在指定測試環境使用</b> (固定 commit 的預覽網址或本機)。量測會用模擬作答紀錄<b>暫時取代這個預覽網址</b>的學習紀錄；正式網站 howardhero0206.github.io 的資料不受影響，本頁在正式網站不會執行。</p>
+    <ol class="steps">
+      <li>建立量測前備份：使用 App 本身的備份格式，通過 App 的匯入驗證及檢查碼後，存在這個瀏覽器 (重新整理或手機關掉頁面也不會遺失)。</li>
+      <li>下載備份檔保存 (必要)。萬一無法在本頁還原，可在 App「設定 → 匯入備份」用這個檔案還原。</li>
+      <li>開始量測 (約 3～10 分鐘)。請關閉其他 App、接上電源、螢幕保持開啟。</li>
+      <li>還原量測前資料：還原後自動比對學習資料內容一致才算完成。還原前不能重新備份或重新量測。</li>
+      <li>還原完成後按「下載結果 JSON」保存原始結果 (含還原核對)。頁面重新整理後也可以再下載最後一次結果。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <p id="guard" class="guard" role="status" aria-live="polite">正在檢查執行環境…</p>
+    <p id="rec" class="rec"></p>
+    <div class="row">
+      <label>裝置類型 <select id="profile"><option value="mobile">手機 (冷 ≤4 秒)</option><option value="desktop">桌機 (冷 ≤2 秒)</option></select></label>
+      <label>作答紀錄 <select id="n"><option value="100000">100,000 筆 (R-1)</option><option value="20000">20,000 筆 (試跑)</option><option value="2000">2,000 筆 (檢查用)</option></select></label>
+    </div>
+    <div class="row">
+      <button type="button" id="backup" disabled>1. 建立量測前備份</button>
+      <button type="button" id="download" disabled>2. 下載備份檔</button>
+      <label>核對已下載的備份檔 (選用) <input type="file" id="verifyFile" accept="application/json,.json" disabled></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="agree" disabled> 我了解會暫時取代這個預覽網址的學習紀錄</label>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="run" disabled>3. 開始量測</button>
+      <button type="button" id="restore" disabled>4. 還原量測前資料</button>
+      <button type="button" id="copy" disabled>複製結果</button>
+      <button type="button" id="save" disabled>下載結果 JSON</button>
+    </div>
+  </div>
+  <div class="card"><h2 style="font-size:1rem;margin:0">結果</h2><div id="verdict" aria-live="polite"></div><pre id="log"></pre></div>
+  <iframe id="app" title="Vocab 6000 (量測中)" src="about:blank"></iframe>
+</main>
+<script type="module">
+import { envCheck, guardState, canonicalBackup, backupSummary, sha256Hex, readRecovery, writeRecovery, restoreVerdict, readResult, writeResult, localDay, GUARD_DB, EXCLUDED_FIELDS } from './device-safety.js';
+const $ = s => document.querySelector(s);
+const logEl = $('#log');
+const log = m => { logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+const BASE = new URL('../../', location.href).href;
+const frame = $('#app');
+const ENV = envCheck(location.href);
+const APP_DB = 'vocab6000-lab', APP_FORMAT = 'vocab6000-lab/progress';
+let RESULT = null, REC = null, W = null, BUSY = false, GUARD_OK = false;
+
+/* 依保存的還原紀錄決定可以按哪些按鈕 (每次都從 IndexedDB 重新讀取，不只依賴這個分頁的記憶體) */
+async function refresh() {
+  if (ENV.ok && GUARD_OK) { try { REC = await readRecovery(); } catch (e) { REC = null; GUARD_OK = false; log('無法讀取還原紀錄：' + (e && e.message || e)); } }
+  const env = !ENV.ok ? ENV : GUARD_OK ? ENV : { ok: false, reason: '這個瀏覽器無法保存還原紀錄 (IndexedDB 不可用，例如私密瀏覽)，為了保護資料不執行量測。' };
+  const g = guardState(REC, { env, agreed: $('#agree').checked });
+  $('#guard').textContent = g.message;
+  $('#backup').disabled = BUSY || !g.canBackup;
+  $('#download').disabled = BUSY || !g.canDownload;
+  $('#verifyFile').disabled = BUSY || !(REC && REC.sha256);
+  $('#agree').disabled = BUSY || !env.ok;
+  $('#run').disabled = BUSY || !g.canRun;
+  $('#restore').disabled = BUSY || !g.canRestore;
+  $('#rec').textContent = REC ? `還原紀錄：${{ armed: '已備份，尚未取代', replaced: '已取代為模擬資料，尚未還原', restored: '已還原並核對一致' }[REC.state] || REC.state}；建立 ${REC.createdAt}；${REC.bytes.toLocaleString()} 字元；作答紀錄 ${REC.summary.quizResults.toLocaleString()} 筆、測驗 ${REC.summary.quizAttempts.toLocaleString()} 份、字義紀錄 ${REC.summary.senses.toLocaleString()} 筆；SHA-256 ${REC.sha256}${REC.downloaded ? '；已提供下載' : ''}` : '';
+  return g;
+}
+async function busy(fn) {
+  if (BUSY) return;
+  BUSY = true; await refresh();
+  try { await fn(); } catch (e) { log('失敗：' + (e && e.message || e)); } finally { BUSY = false; await refresh(); }
+}
+
+const wait = (fn, ms = 60000, step = 100) => new Promise((res, rej) => {
+  const t0 = Date.now();
+  const tick = () => { let v; try { v = fn(); } catch (e) { v = null; } if (v) return res(v); if (Date.now() - t0 > ms) return rej(new Error('逾時')); setTimeout(tick, step); };
+  tick();
+});
+
+/* 注入到 App (iframe) 的量測程式：10 萬筆產生器與 tests/e2e/phase5-4b.mjs 相同 (正式題號與題目快照)；量測從真正的學生端畫面操作 */
+const HELPER = base => `
+import * as B from '${base}js/backup.js';
+import * as L from '${base}js/analytics/live53.js';
+import * as QS from '${base}js/quiz/qsettings.js';
+import * as QST from '${base}js/quiz/qstore.js';
+import * as bank from '${base}js/quiz/bank.js';
+import * as BLD from '${base}js/quiz/builder.js';
+import { getData } from '${base}js/data.js';
+import { NS } from '${base}js/namespace.js';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const frame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+const until = (fn, ms = 180000) => new Promise((res, rej) => { const t0 = performance.now(); const tick = () => { let v = null; try { v = fn(); } catch (e) { v = null; } if (v) return res(v); if (performance.now() - t0 > ms) return rej(new Error('逾時')); requestAnimationFrame(tick); }; tick(); });
+async function snapshot() { return JSON.stringify(await B.buildBackup()); }
+async function verify(json) { const p = await B.parseBackup(JSON.parse(json)); return { ok: !!p.ok, integrity: p.integrity || null, error: p.error || null }; }
+/* 還原：App 匯入對「測驗設定」是合併 (備份的 lastConfig 為 null 時不會清掉量測時寫入的範圍)，
+   所以匯入後把測驗設定寫回備份當時的原樣 (同一個 App 儲存鍵、同一份內容)，再由量測頁重新載入 App 後核對 */
+async function restore(json) {
+  const obj = JSON.parse(json);
+  const p = await B.parseBackup(obj); if (!p.ok) throw new Error('備份驗證失敗：' + p.error);
+  await B.applyBackup(p, 'replace', { noSafety: true, allowNoSafety: true });
+  if (obj.quizSettings && typeof obj.quizSettings === 'object') localStorage.setItem(QS.LS_QUIZ_SETTINGS, JSON.stringify(QS.sanitize(obj.quizSettings)));
+}
+function nsInfo() { return { db: NS.db, backupFormat: NS.backupFormat }; }
+/* 10 萬筆：正式題號與題目快照 (每份 25 題、取自正式題庫候選)，60% 答對、30% 答錯、10% 未作答，120 天內 */
+async function seed(N) {
+  const types = ['meaning-choice', 'word-choice', 'cloze-choice', 'polysemy', 'preposition', 'rare-sense', 'spelling', 'pos-choice'];
+  await bank.loadBase(); await bank.loadTypes(types, [1, 2, 3, 4, 5, 6]);
+  const pool = types.flatMap(t => bank.autoCandidatesOf(t).map(q => ({ t, q })));
+  const now = Date.now(), DAY = 86400000;
+  let x = 5402; const rnd = () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+  const results = [], attempts = [];
+  for (let a = 0; a * 25 < N; a++) {
+    const at = now - Math.floor(rnd() * 120 * DAY) - 1000, questions = [], answers = [];
+    for (let k = 0; k < 25 && a * 25 + k < N; k++) {
+      const { t, q } = pool[Math.floor(rnd() * pool.length)];
+      const o = rnd(), outcome = o < 0.6 ? 'correct' : o < 0.9 ? 'wrong' : 'unanswered';
+      questions.push({ type: t, questionType: t, senseId: q.senseId, entryId: q.entryId, questionId: q.questionId, options: [], correctIndex: 0 });
+      answers.push({ value: outcome === 'unanswered' ? null : 0 });
+      results.push({ resultId: 'PF' + a + '-' + k, attemptId: 'PF' + a, qIndex: k, senseId: q.senseId, entryId: q.entryId, type: t, questionId: q.questionId, outcome, correct: outcome === 'correct', quizMode: 'custom', at });
+    }
+    attempts.push({ attemptId: 'PF' + a, v: 1, status: 'submitted', createdAt: at - 60000, submittedAt: at, config: { mode: 'custom', types: [] }, questions, answers });
+  }
+  const bk = await B.buildBackup();
+  const o = { ...bk, formatVersion: 5, quiz: { ...bk.quiz, results, attempts } };
+  ['mine', 'prefs', 'flashcardSession', 'integrity', 'app'].forEach(f => delete o[f]);
+  await B.applyBackup(await B.parseBackup(o), 'replace', { noSafety: true, allowNoSafety: true });
+  return results.length;
+}
+/* 情境 (與 R-1 紀錄相同規模；200 題上限)：S1 自選 4 題型全部級別 50 題 (同 5.4B 工程量測)；S2 混合題型全部級別 200 題；S3 個人弱點 50 題 */
+const ALL = [1, 2, 3, 4, 5, 6];
+const SCEN = {
+  S1: { mode: 'custom', types: ['meaning-choice', 'word-choice', 'cloze-choice', 'polysemy'], years: ALL, size: 50 },
+  S2: { mode: 'mixed', types: [], years: ALL, size: 'custom', customSize: 200 },
+  S3: { mode: 'weakness', types: [], years: ALL, size: 50 },
+};
+const smart = () => document.querySelector('.qz-smart');
+async function home() { if (location.hash.startsWith('#/quiz')) { location.hash = '#/'; await sleep(400); } }
+async function openSetup(cfg) {
+  await home();
+  QS.setQz('lastConfig', { style: 'practice', timing: 'none', typesAuto: false, ...cfg });
+  location.hash = '#/'; await sleep(300);
+  location.hash = '#/quiz';
+  await until(() => document.querySelector('[data-qa="start"]'), 60000);
+  await sleep(300);
+}
+async function chooseSmart() {
+  const r = document.querySelector('input[data-strategy][value="adaptive"]');
+  if (!r) throw new Error('這個情境沒有智慧選題選項');
+  r.click(); await until(() => document.querySelector('[data-qa="start"][data-smart="1"]'), 10000); await frame();
+}
+/* 按下按鈕 → 畫面可操作 (預覽或停止狀態已繪製，再等一個繪製週期) */
+async function clickPreview() {
+  const t0 = performance.now();
+  document.querySelector('[data-qa="start"]').click();
+  const s = await until(() => { const x = smart(); return x && ['preview', 'stopped'].includes(x.dataset.smPhase) ? x : null; });
+  await frame();
+  const k = s.querySelector('[data-sm-k="k"]');
+  return { ms: performance.now() - t0, kind: s.dataset.smKind, phase: s.dataset.smPhase, k: k ? Number(k.textContent.replace(/[^0-9]/g, '')) : null };
+}
+async function clickEdit() { const b = document.querySelector('[data-sm="edit"]'); if (b) b.click(); await until(() => document.querySelector('[data-qa="start"][data-smart="1"]'), 10000); await frame(); }
+/* 設定變更後暖重算：在學生端設定頁實際點選正式的設定按鈕 (與學生操作相同的點擊事件)；每個情境都改「官方級別」取消 Level 6 */
+const CHANGE = { group: 'years', value: '6', label: '官方級別：取消 Level 6 (Level 1～6 → Level 1～5)' };
+async function changeSetting() {
+  const sel = '[data-cfg="' + CHANGE.group + '"][data-v="' + CHANGE.value + '"]';
+  const b = document.querySelector(sel);
+  if (!b) throw new Error('找不到設定按鈕 (' + CHANGE.label + ')');
+  const before = ((QS.getQz().lastConfig || {}).years || []).slice();
+  const pressed = b.getAttribute('aria-pressed');
+  const t0 = performance.now();
+  b.click();
+  await until(() => { const x = document.querySelector(sel); return x && x.getAttribute('aria-pressed') !== pressed && document.querySelector('[data-qa="start"][data-smart="1"]') ? x : null; }, 10000);
+  await frame();
+  return { renderMs: Math.round(performance.now() - t0), before, after: ((QS.getQz().lastConfig || {}).years || []).slice() };
+}
+/* 題庫題數 (由正式題庫索引計算，不寫死) */
+async function bankInfo() {
+  const ix = await (await fetch('${base}data/quiz/index.json', { cache: 'no-store' })).json();
+  const total = Object.values(ix.counts || {}).reduce((a, b) => a + b, 0);
+  const derived = Object.keys(ix.fingerprints || {}).length;
+  return { total, derived, authored: total - derived, generator: ix.generator || null };
+}
+async function clickConfirm() {
+  const t0 = performance.now();
+  document.querySelector('[data-sm="confirm"]').click();
+  const r = await until(() => document.querySelector('.qz-card') ? 'started' : (smart() && ['preview', 'stopped'].includes(smart().dataset.smPhase) && smart().querySelector('[data-sm-changed]') ? 'changed' : null));
+  await frame();
+  return { ms: performance.now() - t0, result: r };
+}
+async function legacyStart() { const t0 = performance.now(); document.querySelector('[data-qa="start"]').click(); await until(() => document.querySelector('.qz-card')); await frame(); return performance.now() - t0; }
+async function cleanDraft() { await home(); await QST.clearDraft(); await sleep(200); }
+const st = v => { const s = v.filter(x => x != null).slice().sort((x, y) => x - y); return s.length ? { median: Math.round(s[Math.floor((s.length - 1) / 2)]), slowest: Math.round(s[s.length - 1]), runs: v.map(x => x == null ? null : Math.round(x)) } : null; };
+const res0 = () => performance.getEntriesByType('resource').length;
+async function first() {
+  /* 第一次預覽 (含策略模組及各級題型檔載入)：只記錄，不算在冷／暖 */
+  await cleanDraft(); await openSetup(SCEN.S1); await chooseSmart();
+  const r0 = res0(); const p = await clickPreview(); await clickEdit();
+  return { ...p, ms: Math.round(p.ms), requests: res0() - r0 };
+}
+async function measureUI(runs = 3) {
+  const out = {};
+  for (const [name, cfg] of Object.entries(SCEN)) {
+    const T = { cold: [], warm: [], warmChanged: [], confirm: [], legacy: [] }, kinds = [], changes = [];
+    for (let k = 0; k < runs; k++) {
+      await cleanDraft(); await openSetup(cfg); await chooseSmart();
+      L.clearMemo();
+      const c = await clickPreview(); T.cold.push(c.ms); kinds.push(c.kind + ':' + c.k);
+      await clickEdit();
+      const w = await clickPreview(); T.warm.push(w.ms);
+      /* 設定變更後暖重算 (單獨記錄)：修改設定 → 學生端實際改設定 → 再預覽 */
+      await clickEdit();
+      const ch = await changeSetting();
+      const wc = await clickPreview(); T.warmChanged.push(wc.ms); kinds.push('changed:' + wc.kind + ':' + wc.k);
+      changes.push({ ...ch, kind: wc.kind, k: wc.k, ms: Math.round(wc.ms) });
+      if (['ready', 'short'].includes(wc.kind)) { const f = await clickConfirm(); T.confirm.push(f.result === 'started' ? f.ms : null); kinds.push('confirm:' + f.result); }
+      else T.confirm.push(null);
+      await cleanDraft();
+      if (name === 'S1') { await openSetup(cfg); T.legacy.push(await legacyStart()); await cleanDraft(); }
+    }
+    out[name] = { cfg, kinds, cold: st(T.cold), warm: st(T.warm), warmChanged: st(T.warmChanged), changes, confirm: st(T.confirm), legacy: name === 'S1' ? st(T.legacy) : null };
+  }
+  return out;
+}
+/* 分段 (同 S1 輸入直接呼叫正式模組，只作參考)：5.3 診斷、5.4B 策略 (含候選／簽章)、正式組卷 */
+async function measureStages(runs = 3) {
+  const D = getData();
+  const S54 = await import('${base}js/quiz/strategy54.js');
+  const c = SCEN.S1;
+  await bank.loadTypes(c.types, ALL);
+  const scope = D.entries.flatMap(e => e.senses.map(s => ({ s, e })));
+  const cfg = BLD.sanitizeConfig({ ...BLD.defaultConfig(), mode: 'custom', types: c.types, typesAuto: false, size: c.size });
+  const avail = BLD.availability(scope, { speech: true });
+  const T = { diag: [], strategy: [], build: [], warmStrategyBuild: [] };
+  for (let k = 0; k < runs; k++) {
+    L.clearMemo(); const asOf = Date.now() + k;
+    let t0 = performance.now(); L.evidenceNow({ asOf }); const t1 = performance.now();
+    const r = await S54.adaptivePlan({ entry: 'custom', strategy: 'adaptive', confirmed: true, cfg, scope, avail, seed: 'dev-' + k, asOf, speech: true });
+    const t2 = performance.now();
+    BLD.buildQuiz({ data: D, cfg, scope, avail, seed: 'dev-' + k, ...r.hints });
+    const t3 = performance.now();
+    T.diag.push(t1 - t0); T.strategy.push(t2 - t1); T.build.push(t3 - t2);
+    t0 = performance.now();
+    const r2 = await S54.adaptivePlan({ entry: 'custom', strategy: 'adaptive', confirmed: true, cfg, scope, avail, seed: 'dev-' + k, asOf, speech: true });
+    BLD.buildQuiz({ data: D, cfg, scope, avail, seed: 'dev-' + k, ...r2.hints });
+    T.warmStrategyBuild.push(performance.now() - t0);
+  }
+  return Object.fromEntries(Object.entries(T).map(([k, v]) => [k, st(v)]));
+}
+async function mem() { await sleep(300); return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, memo: L.memoInfo(), requests: res0() }; }
+window.__v6kPerf = { snapshot, verify, restore, nsInfo, seed, first, measureUI, measureStages, mem, cleanDraft, bankInfo, change: CHANGE.label };
+window.dispatchEvent(new Event('v6kperf-ready'));
+`;
+
+async function openApp({ reload = false } = {}) {
+  if (!reload && W && W.__v6kPerf && frame.contentWindow === W) return W;
+  if (reload && frame.contentWindow && frame.contentWindow.__v6kBooted) {
+    /* 重新載入 App (重新讀取儲存的資料)：先在舊頁面做記號，等新頁面啟動完成 */
+    W = null; frame.contentWindow.__v6kReloading = true; frame.contentWindow.location.reload();
+    await wait(() => frame.contentWindow && !frame.contentWindow.__v6kReloading && frame.contentWindow.__v6kBooted === true, 90000);
+  } else {
+    frame.src = new URL('index.html#/', BASE).href;
+  }
+  await wait(() => frame.contentWindow && frame.contentWindow.__v6kBooted === true, 90000);
+  if (frame.contentWindow.__v6kBooted !== true) throw new Error('App 沒有正常啟動');
+  const w = frame.contentWindow, d = frame.contentDocument;
+  const s = d.createElement('script'); s.type = 'module'; s.textContent = HELPER(BASE);
+  d.head.appendChild(s);
+  await wait(() => w.__v6kPerf, 30000);
+  const ns = w.__v6kPerf.nsInfo();
+  if (ns.db !== APP_DB || ns.backupFormat !== APP_FORMAT) throw new Error('iframe 裡不是 Vocab 6000 的 App (' + ns.db + ')，不執行。');
+  W = w;
+  return w;
+}
+async function appInfo() {
+  try { const s = await (await fetch(new URL('sw.js', BASE), { cache: 'no-store' })).text(); return { version: (s.match(/const VERSION = '([^']+)'/) || [])[1] || null, build: (s.match(/const BUILD = '([^']+)'/) || [])[1] || null }; } catch (e) { return {}; }
+}
+
+/* 1. 建立量測前備份：App 備份格式 → App 匯入驗證＋檢查碼 → 筆數一致 → 存入本頁 IndexedDB 並讀回核對 */
+$('#backup').addEventListener('click', () => busy(async () => {
+  const cur = await readRecovery();
+  if (cur && cur.state === 'replaced') throw new Error('尚未還原，不能重新建立備份 (會用模擬資料覆蓋原備份)。');
+  log('開啟 App 並建立量測前備份…');
+  const w = await openApp();
+  const json = await w.__v6kPerf.snapshot();
+  const obj = JSON.parse(json);
+  if (obj.format !== APP_FORMAT) throw new Error('備份格式不符：' + obj.format);
+  const v = await w.__v6kPerf.verify(json);
+  if (!v.ok || v.integrity !== 'ok') throw new Error('備份沒有通過 App 匯入驗證 (' + (v.error || '檢查碼 ' + v.integrity) + ')，不繼續。');
+  const summary = backupSummary(obj);
+  if (!summary.consistent) throw new Error('備份筆數與內容不一致：' + summary.mismatch.join('、'));
+  const day = localDay(Date.now());
+  const sha = await sha256Hex(json), canon = await sha256Hex(canonicalBackup(obj, { dayLimit: day }));
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  REC = await writeRecovery({ v: 1, state: 'armed', createdAt: new Date().toISOString(), day, env: ENV.kind, commit: ENV.commit || null, href: location.href, sha256: sha, canon, bytes: json.length, summary, json, downloaded: false, fileName: `vocab6000-lab-backup-before-perf-${(ENV.commit || 'local').slice(0, 12)}-${stamp}.json` });
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* 只是盡量保存 */ }
+  log('已建立並驗證量測前備份 (App 匯入驗證通過、檢查碼相符、筆數一致；已存在這個瀏覽器並讀回核對)。SHA-256 ' + sha);
+  log('請按「2. 下載備份檔」保存檔案後再開始量測。');
+}));
+/* 2. 下載備份檔 (與保存的還原紀錄是同一份內容；取代資料後也可以再下載) */
+$('#download').addEventListener('click', () => busy(async () => {
+  const rec = await readRecovery();
+  if (!rec || !rec.json) throw new Error('沒有量測前備份。');
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，請不要使用。');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rec.json], { type: 'application/json' }));
+  a.download = rec.fileName; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  if (!rec.downloaded) REC = await writeRecovery({ ...rec, downloaded: true, downloadedAt: new Date().toISOString() });
+  log('已提供下載：' + rec.fileName + ' (SHA-256 ' + rec.sha256 + ')。可用下方「核對已下載的備份檔」確認檔案完整。');
+}));
+/* 核對已下載的備份檔 (選用)：檔案的 SHA-256 與保存的備份相同 */
+$('#verifyFile').addEventListener('change', e => busy(async () => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const rec = await readRecovery();
+  const h = await sha256Hex(await f.text());
+  const same = !!rec && h === rec.sha256;
+  log(same ? '備份檔核對一致：' + f.name + ' (SHA-256 ' + h + ')。' : '備份檔核對不一致：' + f.name + ' (SHA-256 ' + h + ')。請重新下載。');
+  window.__v6kPerfHarness.fileCheck = { name: f.name, sha256: h, same };
+  e.target.value = '';
+}));
+$('#agree').addEventListener('change', () => refresh());
+
+/* 3. 開始量測：先確認仍是「已備份、尚未取代」、已下載，而且資料在備份後沒有變更；
+   取代前先把狀態寫成 replaced (之後頁面被終止也只能還原，不能重新量測) */
+$('#run').addEventListener('click', () => busy(async () => {
+  const N = Number($('#n').value), profile = $('#profile').value;
+  logEl.textContent = ''; $('#verdict').textContent = ''; RESULT = null; $('#copy').disabled = true; $('#save').disabled = true;
+  const rec = await readRecovery();
+  if (!rec || rec.state !== 'armed') throw new Error('沒有可用的量測前備份 (或尚未還原)，不開始量測。');
+  if (!rec.downloaded) throw new Error('請先下載備份檔，不開始量測。');
+  if (!$('#agree').checked) throw new Error('請先勾選同意，不開始量測。');
+  const dev = { ua: navigator.userAgent, cores: navigator.hardwareConcurrency || null, deviceMemoryGB: navigator.deviceMemory || null, dpr: window.devicePixelRatio, viewport: [innerWidth, innerHeight], screen: [screen.width, screen.height] };
+  log('裝置：' + dev.ua);
+  log('開啟 App…');
+  const w = await openApp();
+  const H = w.__v6kPerf;
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，不開始量測。請重新建立並下載備份。');
+  const nowCanon = await sha256Hex(canonicalBackup(JSON.parse(await H.snapshot()), { dayLimit: rec.day }));
+  const recCanon = await sha256Hex(canonicalBackup(JSON.parse(rec.json), { dayLimit: rec.day }));   // 依目前規則由備份內容計算
+  if (nowCanon !== recCanon) throw new Error('備份後學習資料有變更，為了不遺失這些變更，不開始量測。請重新建立並下載備份。');
+  REC = await writeRecovery({ ...rec, state: 'replaced', replacedAt: new Date().toISOString(), n: N, profile });
+  await refresh();
+  log('已確認量測前備份 (SHA-256 ' + rec.sha256.slice(0, 16) + '…)。產生 ' + N.toLocaleString() + ' 筆作答紀錄…');
+  let t0 = performance.now(); const n = await H.seed(N); const seedMs = Math.round(performance.now() - t0);
+  const bank = await H.bankInfo();
+  log('匯入完成 ' + n.toLocaleString() + ' 筆 (' + seedMs + ' ms)。題庫 ' + bank.total.toLocaleString() + ' 題 (Authored ' + bank.authored.toLocaleString() + '＋Derived ' + bank.derived.toLocaleString() + '，由題庫索引計算)。');
+  log('開啟測驗設定，第一次預覽 (含模組及題型檔載入，只記錄)…');
+  await new Promise(r => setTimeout(r, 1500));
+  const m0 = await H.mem();
+  const first = await H.first();
+  log('第一次預覽：' + first.ms + ' ms (' + first.kind + '，K＝' + first.k + '，請求 ' + first.requests + ' 個)');
+  log('畫面量測：S1 自選 4 題型 50 題、S2 混合 200 題、S3 弱點 50 題；各 3 次 (冷預覽、暖預覽、設定變更後暖預覽、確認並開始；S1 另量一般選題開始作對照)…');
+  log('設定變更：' + H.change + '，在學生端設定頁實際點選後再預覽。');
+  const ui = await H.measureUI(3);
+  const m1 = await H.mem();
+  log('分段量測 (S1 直接呼叫正式模組，只作參考)…');
+  const stages = await H.measureStages(3);
+  const m2 = await H.mem();
+  await H.cleanDraft();
+  const coldLimit = profile === 'mobile' ? 4000 : 2000;
+  const cold = Math.max(...Object.values(ui).map(s => s.cold ? s.cold.median : Infinity));
+  const coldSlow = Math.max(...Object.values(ui).map(s => s.cold ? s.cold.slowest : Infinity));
+  const agg = f => { const v = Object.values(ui).map(s => s[f]).filter(Boolean); return v.length ? { medianMax: Math.max(...v.map(x => x.median)), slowest: Math.max(...v.map(x => x.slowest)) } : { medianMax: null, slowest: null }; };
+  const aSame = agg('warm'), aChanged = agg('warmChanged'), aConfirm = agg('confirm');
+  const warmVals = Object.values(ui).flatMap(s => [s.warm, s.warmChanged, s.confirm]).filter(Boolean);
+  const warm = Math.max(...warmVals.map(v => v.median));
+  const warmSlow = Math.max(...warmVals.map(v => v.slowest));
+  const missing = Object.entries(ui).filter(([, s]) => !s.cold || !s.warm || !s.warmChanged || !s.confirm || s.confirm.runs.some(x => x == null) || s.warmChanged.runs.some(x => x == null)).map(([k]) => k);
+  const memStatus = m0.heapMB == null ? 'NOT_MEASURABLE' : 'MEASURED';
+  const ok300 = a => a.medianMax != null && a.medianMax <= 300 && !missing.length;
+  const pass = { cold: cold <= coldLimit && !missing.length, warmSame: ok300(aSame), warmChanged: ok300(aChanged), confirm: ok300(aConfirm), memoryStatus: memStatus };
+  pass.warm = pass.warmSame && pass.warmChanged && pass.confirm;
+  const warmChanged = { change: H.change, thresholdMs: 300, perScenario: Object.fromEntries(Object.entries(ui).map(([k, s]) => [k, { ...s.warmChanged, changes: s.changes }])), medianMax: aChanged.medianMax, slowest: aChanged.slowest, pass: pass.warmChanged,
+    note: '預覽後按「修改設定」，在學生端設定頁實際點選正式設定按鈕後再預覽；從按下「預覽智慧選題」到畫面可操作。單獨記錄，不與同設定暖預覽合併。' };
+  RESULT = { tool: 'tests/perf/smart-device.html', at: new Date().toISOString(), app: { ...(await appInfo()), commit: ENV.commit || null }, env: ENV.kind, profile, n, bank, device: dev, seedMs, first, ui, warmChanged, stages,
+    memory: { start: m0, afterUI: m1, afterStages: m2 }, thresholds: { coldMs: coldLimit, warmMs: 300 },
+    verdict: { coldMedianMax: cold, coldSlowest: coldSlow, warmMedianMax: warm, warmSlowest: warmSlow, warmSameMedianMax: aSame.medianMax, warmSameSlowest: aSame.slowest, warmChangedMedianMax: aChanged.medianMax, warmChangedSlowest: aChanged.slowest, confirmMedianMax: aConfirm.medianMax, confirmSlowest: aConfirm.slowest, missing, pass },
+    safety: { guardDb: GUARD_DB, backupSha256: rec.sha256, backupBytes: rec.bytes, backupDownloaded: true, restore: null },
+    note: '實機量測 (本裝置)；冷＝清除 5.3 診斷暫存後預覽；暖＝同一資料按「修改設定」後不改設定再預覽；設定變更後暖＝在學生端設定頁實際改設定後再預覽 (單獨記錄)；確認＝(改設定後的預覽) 開始前即時重驗＋建立測驗＋繪製；3 次取中位數與最慢；暖整體＝三組都 ≤300 ms；記憶體不可量測時維持 PENDING；門檻不變、不豁免' };
+  try { await writeResult(RESULT); } catch (e) { log('無法保存結果 (仍可在本頁下載)：' + (e && e.message || e)); }
+  for (const [k, s] of Object.entries(ui)) {
+    log(k + ' (' + s.kinds.join('、') + ')');
+    for (const f of ['cold', 'warm', 'warmChanged', 'confirm', 'legacy']) if (s[f]) log('  ' + { cold: '冷預覽', warm: '暖預覽 (同設定)', warmChanged: '設定變更後暖預覽', confirm: '確認並開始', legacy: '一般選題開始 (對照)' }[f] + '：中位數 ' + s[f].median + ' ms，最慢 ' + s[f].slowest + ' ms (' + s[f].runs.join(' / ') + ')');
+  }
+  for (const [k, v] of Object.entries(stages)) if (v) log('分段 ' + k + '：中位數 ' + v.median + ' ms，最慢 ' + v.slowest + ' ms (' + v.runs.join(' / ') + ')');
+  log('記憶體 (MB，瀏覽器不支援時為 null)：開始 ' + m0.heapMB + '、畫面量測後 ' + m1.heapMB + '、分段後 ' + m2.heapMB + '；5.3 暫存 ' + m2.memo.size + '／' + m2.memo.max + '；資源請求累計 ' + m2.requests);
+  const tag = ok => '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? '通過' : '未達') + '</span>';
+  $('#verdict').innerHTML = '冷預覽中位數最大 ' + cold + ' ms，最慢 ' + coldSlow + ' ms (≤' + coldLimit + ')：' + tag(pass.cold) +
+    '<br>暖預覽 (同設定) 中位數最大 ' + aSame.medianMax + ' ms，最慢 ' + aSame.slowest + ' ms (≤300)：' + tag(pass.warmSame) +
+    '<br><b>設定變更後暖預覽</b> 中位數最大 ' + aChanged.medianMax + ' ms，最慢 ' + aChanged.slowest + ' ms (≤300)：' + tag(pass.warmChanged) +
+    '<br>確認重驗中位數最大 ' + aConfirm.medianMax + ' ms，最慢 ' + aConfirm.slowest + ' ms (≤300)：' + tag(pass.confirm) +
+    '<br>暖整體 (三組都 ≤300)：' + tag(pass.warm) +
+    (missing.length ? '<br><span class="fail">有情境沒有完成 (' + missing.join('、') + ')，不算通過。</span>' : '') +
+    '<br>記憶體：' + (memStatus === 'NOT_MEASURABLE' ? '<span class="pending" data-mem="not-measurable">不可量測 (PENDING)</span>' : '已記錄 (開始 ' + m0.heapMB + ' MB → ' + m2.heapMB + ' MB)') +
+    '<br>題庫 ' + bank.total.toLocaleString() + ' 題；作答紀錄 ' + n.toLocaleString() + ' 筆' +
+    '<br><b>請按「4. 還原量測前資料」，完成後再按「下載結果 JSON」。</b>';
+  log('量測完成。請按「4. 還原量測前資料」(還原前不能重新量測)，還原核對完成後再按「下載結果 JSON」。');
+  $('#copy').disabled = false; $('#save').disabled = false;
+}));
+
+/* 4. 還原量測前資料：用保存的備份 (檢查碼核對) 還原，再比對學習資料內容一致才標記完成 */
+$('#restore').addEventListener('click', () => busy(async () => {
+  const rec = await readRecovery();
+  if (!rec || !rec.json) throw new Error('沒有量測前備份。');
+  if (await sha256Hex(rec.json) !== rec.sha256) throw new Error('保存的備份檢查碼不符，沒有還原。請改用下載的備份檔在 App「設定 → 匯入備份」還原。');
+  log('還原量測前資料…');
+  const w = await openApp();
+  await w.__v6kPerf.restore(rec.json);
+  await new Promise(r => setTimeout(r, 500));
+  const w2 = await openApp({ reload: true });     // 重新載入 App，從儲存的資料核對 (不是只看本頁記憶體)
+  const after = JSON.parse(await w2.__v6kPerf.snapshot());
+  const v = await restoreVerdict(rec.json, after, { dayLimit: rec.day });   // 基準由保存的備份 (已核對 SHA-256) 依目前規則計算
+  const { verified, diff, canon } = v;
+  const info = { at: new Date().toISOString(), verified, diff, canon, expected: v.expected, excluded: EXCLUDED_FIELDS.slice() };
+  if (RESULT && RESULT.safety && RESULT.safety.backupSha256 === rec.sha256) { RESULT.safety.restore = info; try { await writeResult(RESULT); } catch (e) { /* 仍可在本頁下載 */ } }
+  window.__v6kPerfHarness.lastRestore = info;
+  if (!verified) { log('還原後核對不一致 (' + (diff.join('、') || '內容雜湊不同') + ')。還原紀錄保留，可以再按一次還原，或用下載的備份檔在 App「設定 → 匯入備份」還原。'); return; }
+  REC = await writeRecovery({ ...rec, state: 'restored', restoredAt: info.at, restoreCanon: canon });
+  log('已還原量測前資料並核對一致 (學習資料內容 SHA-256 ' + canon.slice(0, 16) + '…；只排除 ' + EXCLUDED_FIELDS.join('、') + ')。');
+  if (W) { W.location.hash = '#/'; }
+}));
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(RESULT, null, 2)); log('已複製結果。'); } catch (e) { log('無法複製，請改用下載。'); } });
+/* 下載結果 JSON (原始結果：每次原始值、中位數、最慢、裝置、題庫、還原核對)；手機分頁重新載入後也可下載最後一次結果 */
+$('#save').addEventListener('click', () => {
+  if (!RESULT) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(RESULT, null, 2)], { type: 'application/json' }));
+  const stamp = String(RESULT.at || '').replace(/[:.]/g, '-');
+  a.download = 'vocab6000-smart-perf-' + (RESULT.profile || '') + '-' + ((RESULT.app && RESULT.app.commit) || 'local').slice(0, 12) + '-' + (RESULT.n || '') + '-' + stamp + (RESULT.safety && RESULT.safety.restore && RESULT.safety.restore.verified ? '-restored' : '') + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  log('已提供下載：' + a.download);
+});
+window.__v6kPerfHarness = { get result() { return RESULT; }, get record() { return REC ? { ...REC, json: undefined } : null; }, env: ENV, fileCheck: null, lastRestore: null, ready: false };
+
+/* 啟動：環境不符就什麼都不讀寫 (不開 App、不開資料庫) */
+(async () => {
+  if (!ENV.ok) { log(ENV.reason); await refresh(); window.__v6kPerfHarness.ready = true; return; }
+  try { await readRecovery(); GUARD_OK = true; } catch (e) { GUARD_OK = false; }
+  if (GUARD_OK) { try { RESULT = await readResult(); } catch (e) { RESULT = null; } }
+  if (RESULT) { $('#copy').disabled = false; $('#save').disabled = false; log('可下載上次的量測結果 (' + RESULT.at + '，' + (RESULT.profile === 'mobile' ? '手機' : '桌機') + '，' + Number(RESULT.n || 0).toLocaleString() + ' 筆；' + (RESULT.safety && RESULT.safety.restore ? (RESULT.safety.restore.verified ? '已還原並核對一致' : '還原核對不一致') : '尚未還原') + ')。'); }
+  const g = await refresh();
+  if (REC && REC.state === 'replaced') log('上次量測後尚未還原。請按「4. 還原量測前資料」。');
+  window.__v6kPerfHarness.ready = true;
+  return g;
+})();
+</script>
+</body>
+</html>

@@ -151,12 +151,14 @@ function diffDump(a, b) {
   for (const [k, v] of Object.entries(a.ls)) if (b.ls[k] !== v && !/quiz\.handoff|lastCheck|swUpdate|update/i.test(k)) bad.push(`localStorage ${k} ${b.ls[k] === undefined ? '遺失' : '改變'}`);
   return bad;
 }
-const draftState = p => ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const d = S.peekDraft(); if (!d) return null; const q = d.questions[d.cur]; return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null }; }, M);
+const draftState = p => ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const d = S.peekDraft(); if (!d) return null; const q = d.questions[d.cur]; return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null, chk: !!(d.answers[d.cur] && d.answers[d.cur].checked) }; }, M);
 async function answerAll(p, { wrongFirst = false, typed = null } = {}) {
   const seen = [];
   for (let k = 0; k < 250; k++) {
     const st = await draftState(p);
     if (!st) break;
+    /* 已作答的題目 (先用題號導覽作答過) 直接到下一題 */
+    if (st.chk) { await p.click('[data-qz="next"]'); await p.waitForTimeout(100); if (await ev(p, async M => !(await import(M + 'quiz/qstore.js')).peekDraft(), M)) break; continue; }
     if (!seen.some(x => x.cur === st.cur)) seen.push(st);
     const wrong = wrongFirst && st.cur === 0;
     if (st.type === 'matching') {
@@ -182,9 +184,19 @@ async function runCfg(p, cfg) {
   await start.click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
   return answerAll(p);
 }
+/* Phase 5.4C 預期差異 (H-2，Decision Register D54-8)：指定題型的交接要先由學生在確認視窗按下確認 (一次性確認編號)；
+   不能只把 types 放進交接 (H2-N6)。沒有指定題型的交接照舊。 */
+/* Phase 5.4C Final Hardening (F54C-04)：確認綁定來源，交接要帶 confirmCustom 回傳的 source (與正式呼叫端 analytics／gsat／quiz 相同) */
+async function queueConfirmed(p, req) {
+  if (!req.types || !req.types.length) { await p.evaluate(async r => (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz(r), req); return true; }
+  await p.evaluate(async r => { const PE = await import('/highschoolvocab6000/js/views/practice-entry.js'); window.__h2 = PE.confirmCustom({ senseIds: r.senseIds, types: r.types, size: r.size, scopeLabel: r.label }); }, req);
+  await p.waitForSelector('.modal [data-pe]', { timeout: 20000 });
+  try { await p.click('.modal-actions .btn.primary', { timeout: 10000 }); } catch (e) { await p.keyboard.press('Escape'); }
+  return p.evaluate(async r => { const ok = await window.__h2; if (!ok) return false; (await import('/highschoolvocab6000/js/views/quiz.js')).queueQuiz({ ...r, types: ok.types, intent: ok.intent, source: ok.source }); return true; }, req);
+}
 async function queue(p, req) {
   await p.goto(BASE + '#/'); await p.waitForTimeout(200);
-  await ev(p, async ({ M, req }) => (await import(M + 'views/quiz.js')).queueQuiz(req), { M, req });
+  await queueConfirmed(p, req);
   return p.waitForSelector('.qz-card', { timeout: 20000 }).then(() => true).catch(() => false);
 }
 /* Level 1 範圍：各情境實際使用的題型 (與測驗設定畫面相同的計算) */
@@ -337,13 +349,28 @@ const typesInPage = p => ev(p, async M => {
       await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['spelling', 'cloze-choice'], size: 10, years: [1], style: 'practice', timing: 'none' }), M);
       await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
       await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
-      const doneTypes = new Set();
-      for (let k = 0; k < 8 && !(k >= 2 && doneTypes.size === 2); k++) {
+      /* 出題順序是亂數：依序作答時，若前 5 題剛好都是克漏字，會把克漏字全部答完 (前提不成立，約 1/252)。
+         改用題號導覽：各作答 1 題克漏字與 1 題拼字，再停在 1 題未作答的拼字題離開 (斷言不變，只是不依賴出題順序) */
+      const order = await ev(p, async M => (await import(M + 'quiz/qstore.js')).peekDraft().questions.map(q => q.type), M);
+      const goQ = async i => {
+        if (!(await p.locator(`[data-go="${i}"]`).count())) await p.click('[data-qz="nav"]');
+        await p.click(`[data-go="${i}"]`);
+        await p.waitForFunction(i => { const b = document.querySelector(`[data-go="${i}"]`); return !!b && b.getAttribute('aria-current') === 'true'; }, i, { timeout: 5000 });
+      };
+      for (const t of ['cloze-choice', 'spelling']) {
+        const i = order.indexOf(t); if (i < 0) continue;
+        await goQ(i);
         const st = await draftState(p);
-        doneTypes.add(st.type);
         if (await p.locator('#qz-input').count()) await p.fill('#qz-input', st.ca); else await p.click(`[data-opt="${st.ci}"]`);
-        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.click('[data-qz="next"]'); await p.waitForTimeout(150);
+        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.waitForTimeout(150);
       }
+      /* 離開時停的題目：與原本依序作答相同，撤銷後目前題目要落在未作答題 (作廢後移到下一題)。
+         優先停在「下一個保留題是未作答克漏字」的未作答拼字題 (會被作廢)，沒有就停在未作答的克漏字題 */
+      const ans = new Set(['cloze-choice', 'spelling'].map(t => order.indexOf(t)).filter(i => i >= 0));
+      const nextKept = i => { for (let j = i + 1; j < order.length; j++) if (order[j] !== 'spelling' || ans.has(j)) return j; return -1; };
+      let stay = order.findIndex((t, i) => t === 'spelling' && !ans.has(i) && nextKept(i) >= 0 && !ans.has(nextKept(i)));
+      if (stay < 0) stay = order.findIndex((t, i) => t === 'cloze-choice' && !ans.has(i));
+      if (stay >= 0) { await goQ(stay); await p.waitForTimeout(150); }
       await p.goto(BASE + '#/'); await p.waitForTimeout(800);
       return ev(p, async M => {
         const d = (await import(M + 'quiz/qstore.js')).peekDraft();
