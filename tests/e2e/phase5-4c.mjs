@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    Phase 5.4C 學生端整合 端對端測試 (正式 data/，瀏覽器內實際預覽、重驗、組卷、作答、交卷)
-   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|hard|retake|device]
+   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|hard|retake|warm|device]
                                       [--device 2000 (智慧選題實機量測頁的作答紀錄筆數；0＝不跑)] [--cpu 4 (量測頁 CPU 降速，只作工程參考)]
    驗證 (編號對應 CUI_CHECKLIST.md、Decision Register v1.1 H2-P／H2-N、工程交接包 C-1～C-8)：
      1. 一般選題是預設；未選智慧選題時不載入策略模組 (CUI-01)；選擇不寫入 lastConfig，重新整理、開始測驗、換到考試都回一般 (CUI-07／10)
@@ -1211,6 +1211,162 @@ try {
     }
     ok('[B15／B16] 結果頁重做／錯題重測分頁：沒有頁面錯誤、沒有外部請求', !pr.errs.length && !pt.errs.length && !pr.ext.length && !pt.ext.length, [...pr.errs, ...pt.errs].slice(0, 3).join(' | '));
     await ctxR.close();
+  }
+
+  /* ============ 11. R-1 複驗 (a415d5d HOLD)：暖預覽等待期間其他分頁交卷／紀錄改變 ============
+     A、B 兩個分頁 (同一個網站資料)。題庫請求以 route 暫停，讓 B 在 A 計算期間交卷；核對 A 的分析時間 (data-sm-asof)、
+     正式 5.3 證據是否納入 B 剛同步的作答列、取消及較舊回應延遲返回、確認前紀錄改變時保留原草稿並請學生再確認。 */
+  if (!ONLY || ONLY === 'warm') {
+    const cW = await newContext(browser);
+    const pb = await newPage(cW); const pa = await newPage(cW);
+    await boot(pb); await boot(pa);
+    const WCFG = { mode: 'custom', years: [1], types: ['cloze-choice'], size: 10 };
+    const asOfW = pg => ev(pg, () => { const s = document.querySelector('.qz-smart'); return s ? Number(s.dataset.smAsof) : null; });
+    const verW = pg => ev(pg, async M => (await import(M + 'analytics/engine.js')).getVersion(), M);
+    const rowsIn = (pg, id, asOf) => ev(pg, async ({ M, id, asOf }) => (await import(M + 'analytics/live53.js')).evidenceNow({ asOf }).rows.filter(r => r.attemptId === id).length, { M, id, asOf });
+    const memoW = pg => ev(pg, async M => (await import(M + 'analytics/live53.js')).memoInfo(), M);
+    const phaseW = pg => ev(pg, () => { const s = document.querySelector('.qz-smart'); return s ? s.dataset.smPhase : null; });
+    const waitPv = pg => pg.waitForFunction(() => { const s = document.querySelector('.qz-smart'); return s && ['preview', 'stopped'].includes(s.dataset.smPhase); }, null, { timeout: 60000 });
+    const editW = async pg => { await pg.click('[data-sm="edit"]'); await pg.waitForSelector('[data-qa="start"][data-smart="1"]', { timeout: 10000 }); await settle(pg, 200); };
+    const cancelW = async pg => { await pg.click('[data-sm="cancel"]'); await pg.waitForSelector('[data-qa="start"]', { timeout: 10000 }); await settle(pg, 200); };
+    const startPv = async pg => { await pg.click('[data-qa="start"]'); await waitPv(pg); await settle(pg, 150); };
+    const ensureSmart = async pg => { if (!(await setupState(pg)).smartBtn) await chooseSmart(pg); };
+    async function hold(pg, glob) {
+      let seen, go; const s = new Promise(r => { seen = r; }); const g = new Promise(r => { go = r; });
+      await pg.route(glob, async route => { seen(); await g; await route.continue(); });
+      const t = setTimeout(go, 60000);
+      return { seen: Promise.race([s, new Promise((_, rej) => setTimeout(() => rej(new Error('題庫請求沒有出現：' + glob)), 15000))]), release: () => { clearTimeout(t); go(); }, off: () => pg.unroute(glob) };
+    }
+    async function bStart(pg) {
+      await openSetup(pg, WCFG);
+      await pg.click('[data-qa="start"]'); await pg.waitForSelector('.qz-card', { timeout: 30000 });
+      await pg.click('.qz-card [data-opt="0"]'); await settle(pg, 150);
+      if (await pg.locator('[data-qz="check"]:not([disabled])').count()) await pg.click('[data-qz="check"]');
+      await settle(pg, 200);
+    }
+    async function bSubmit(pg) {
+      await pg.click('[data-qz="submit-early"]'); await pg.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      if (await pg.locator('.modal').count()) await pg.click('.modal-actions .btn.primary');
+      await pg.waitForSelector('.qz-result', { timeout: 20000 }); await settle(pg);
+      return ev(pg, () => decodeURIComponent((location.hash.match(/result=([^&]+)/) || [])[1] || ''));
+    }
+    const synced = (pg, id, v) => pg.waitForFunction(async ({ M, id, v }) => {
+      const [Q, E] = await Promise.all([import(M + 'quiz/qstore.js'), import(M + 'analytics/engine.js')]);
+      return E.getVersion() > v && (!id || Q.allResults().some(r => r.attemptId === id));
+    }, { M, id, v }, { timeout: 30000, polling: 100 });
+    const bNote = (pg, k) => ev(pg, async ({ M, k }) => { const D = (await import(M + 'data.js')).getData(); const sid = D.entries[10 + k].senses[0].senseId; await (await import(M + 'quiz/qstore.js')).updateNotes({ [sid]: { note: 'R1-' + k } }); return sid; }, { M, k });
+    const W = {};
+
+    /* --- A. 暖預覽載入 Level 2 期間，B 交卷 --- */
+    await bStart(pb);
+    await openSetup(pa, WCFG); await chooseSmart(pa);
+    await startPv(pa); const a1 = await asOfW(pa);
+    await editW(pa);
+    const h2 = await hold(pa, '**/data/quiz/L2/cloze-choice.json');
+    await pa.click('[data-cfg="years"][data-v="2"]'); await settle(pa, 200);
+    const vA = await verW(pa);
+    await pa.click('[data-qa="start"]');
+    await h2.seen;
+    const loadA = { phase: await phaseW(pa), asOf: await asOfW(pa) };
+    const idA = await bSubmit(pb);
+    await synced(pa, idA, vA);
+    h2.release(); await waitPv(pa); await settle(pa, 150); await h2.off();
+    const a2 = await asOfW(pa);
+    const subA = await ev(pa, async ({ M, id }) => { const rs = (await import(M + 'quiz/qstore.js')).allResults().filter(r => r.attemptId === id); return { n: rs.length, max: Math.max(...rs.map(r => r.at)) }; }, { M, id: idA });
+    const rowsA2 = await rowsIn(pa, idA, a2);
+    W.A = { a1, loadA, a2, subA, rowsA2 };
+    ok('[R-1 複驗 A] 暖預覽等待題庫載入期間其他分頁交卷：舊的分析時間失效，以新的快照及現在時間重新預覽；剛同步的作答列全部納入正式 5.3 證據',
+      loadA.phase === 'loading' && subA.n === 10 && a2 > a1 && a2 >= subA.max && rowsA2 === subA.n, JSON.stringify(W.A));
+    await editW(pa);
+    const mA = await memoW(pa);
+    await startPv(pa);
+    const a3 = await asOfW(pa); const mA2 = await memoW(pa); const rowsA3 = await rowsIn(pa, idA, a3);
+    W.A.next = { a3, mA, mA2, rowsA3 };
+    ok('[R-1 複驗 A] 之後紀錄沒有改變時再次預覽：沿用新的分析時間，5.3 診斷快取命中 (暖預覽重用仍有效)，納入的作答列不變',
+      a3 === a2 && mA2.size === mA.size && mA2.version === mA.version && rowsA3 === subA.n, JSON.stringify(W.A.next));
+    await pa.click('[data-sm="confirm"]');
+    await pa.waitForFunction(() => !!document.querySelector('.qz-card') || !!document.querySelector('.modal') || !!document.querySelector('[data-sm-changed]'), null, { timeout: 60000 });
+    const openA = await ev(pa, () => ({ card: !!document.querySelector('.qz-card'), modal: !!document.querySelector('.modal'), changed: !!document.querySelector('[data-sm-changed]') }));
+    const dA = await peekDraft(pa);
+    ok('[R-1 複驗 A] 確認並開始：以完整納入新紀錄的預覽開卷 (10 題)', openA.card && dA && dA.n === 10, JSON.stringify({ openA, n: dA && dA.n }));
+    await clearDraft(pa);
+
+    /* --- B. 對照：計算期間取消，B 交卷後舊請求才回來 → 不更新快取；下一次預覽用現在時間 --- */
+    await bStart(pb);
+    await openSetup(pa, WCFG); await ensureSmart(pa);
+    await startPv(pa); const b1 = await asOfW(pa);
+    await editW(pa);
+    const h3 = await hold(pa, '**/data/quiz/L3/cloze-choice.json');
+    await pa.click('[data-cfg="years"][data-v="3"]'); await settle(pa, 200);
+    const vB = await verW(pa);
+    await pa.click('[data-qa="start"]');
+    await h3.seen;
+    await cancelW(pa);
+    const idB = await bSubmit(pb);
+    await synced(pa, idB, vB);
+    h3.release(); await settle(pa, 2500); await h3.off();
+    const ghostB = await ev(pa, () => !!document.querySelector('.qz-smart'));
+    await ensureSmart(pa);
+    await startPv(pa);
+    const b2 = await asOfW(pa); const rowsB2 = await rowsIn(pa, idB, b2);
+    W.B = { b1, b2, rowsB2, ghostB };
+    ok('[R-1 複驗 B] 計算中取消、其他分頁交卷後舊請求才返回：舊請求不更新快取也不顯示；下一次預覽用現在時間並納入新作答列',
+      !ghostB && b2 > b1 && rowsB2 === 10, JSON.stringify(W.B));
+    await cancelW(pa);
+
+    /* --- C. 對照：較舊的請求延遲返回 (較新的請求已完成) → 快取保留較新的分析時間 --- */
+    await ensureSmart(pa);
+    await startPv(pa); const c1 = await asOfW(pa);
+    await editW(pa);
+    const h4 = await hold(pa, '**/data/quiz/L4/cloze-choice.json');
+    await pa.click('[data-cfg="years"][data-v="4"]'); await settle(pa, 200);
+    await pa.click('[data-qa="start"]');
+    await h4.seen;
+    await cancelW(pa);
+    const vC = await verW(pa);
+    await bNote(pb, 1);
+    await synced(pa, null, vC);
+    await pa.click('[data-cfg="years"][data-v="4"]'); await settle(pa, 200);
+    await ensureSmart(pa);
+    await startPv(pa); const c2 = await asOfW(pa);
+    await cancelW(pa);
+    h4.release(); await settle(pa, 2500); await h4.off();
+    await ensureSmart(pa);
+    await startPv(pa); const c3 = await asOfW(pa);
+    W.C = { c1, c2, c3 };
+    ok('[R-1 複驗 C] 較舊的預覽請求在較新的請求完成後才返回：不覆寫快取；下一次預覽沿用較新請求的分析時間', c2 > c1 && c3 === c2, JSON.stringify(W.C));
+    await cancelW(pa);
+
+    /* --- D. 預覽之後其他分頁改變紀錄，再按確認：保留原未完成測驗，以現在時間重新預覽並請學生再確認 --- */
+    await clearDraft(pb); await clearDraft(pa);
+    await openSetup(pa, WCFG);
+    await pa.click('[data-qa="start"]'); await pa.waitForSelector('.qz-card', { timeout: 30000 });
+    await pa.click('[data-qz="exit"]'); await pa.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(pa);
+    const d0 = await peekDraft(pa);
+    await ensureSmart(pa);
+    await startPv(pa); const e1 = await asOfW(pa);
+    const vD = await verW(pa);
+    await bNote(pb, 2);
+    await synced(pa, null, vD);
+    await pa.click('[data-sm="confirm"]');
+    await pa.waitForSelector('.modal', { timeout: 10000 });
+    await pa.click('.modal-actions .btn.danger-solid');
+    await pa.waitForFunction(() => !!document.querySelector('.qz-card') || (document.querySelector('.qz-smart') && ['preview', 'stopped'].includes(document.querySelector('.qz-smart').dataset.smPhase) && !!document.querySelector('[data-sm-changed]')), null, { timeout: 60000 });
+    await settle(pa, 200);
+    const stD = await ev(pa, () => ({ card: !!document.querySelector('.qz-card'), changed: !!document.querySelector('[data-sm-changed]') }));
+    const e2 = await asOfW(pa); const d1 = await peekDraft(pa);
+    W.D = { d0: d0 && d0.id, d1: d1 && d1.id, e1, e2, stD };
+    ok('[R-1 複驗 D] 預覽之後其他分頁改變學習紀錄再按確認：不開卷，原未完成測驗保留，以現在時間重新預覽並請學生再確認',
+      !!d0 && !stD.card && stD.changed && d1 && d1.id === d0.id && e2 > e1, JSON.stringify(W.D));
+    await pa.click('[data-sm="confirm"]');
+    if (await pa.waitForSelector('.modal', { timeout: 5000 }).catch(() => null)) await pa.click('.modal-actions .btn.danger-solid');
+    await pa.waitForSelector('.qz-card', { timeout: 60000 }); await settle(pa, 200);
+    const d2 = await peekDraft(pa);
+    ok('[R-1 複驗 D] 再次確認 (紀錄沒有再改變)：同意後才以新的預覽開卷，取代原未完成測驗', d2 && d2.id !== d0.id && d2.n === 10, JSON.stringify({ d0: d0.id, d2: d2 && d2.id }));
+    await clearDraft(pa);
+    info.r1Warm = W;
+    ok('[R-1 複驗] 兩個分頁沒有頁面錯誤、沒有外部請求', !pa.errs.length && !pb.errs.length && !pa.ext.length && !pb.ext.length, [...pa.errs, ...pb.errs].slice(0, 3).join(' | '));
+    await cW.close();
   }
 
   /* ============ 10. 智慧選題實機效能量測頁 (tests/perf/smart-device.html，R-1／I40) ＋ H-01 資料保護 ============

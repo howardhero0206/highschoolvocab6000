@@ -126,7 +126,7 @@ test('測驗頁：智慧預覽以 reuseAsOf 決定分析時間 (上一次計算�
   const pv = fnBody(quiz, 'async function smartPreview()');
   assert.match(pv, /reuseAsOf\(/);
   assert.doesNotMatch(pv, /asOf: Date\.now\(\)/);
-  assert.match(pv, /smartClock = \{ asOf[,:][^}]*version: r\.inputs\.stateVersion/);
+  assert.match(pv, /smartClock = \{ asOf: run\.asOf, version: run\.v \}/);
   const rs = fnBody(quiz, 'function renderSmart()');
   assert.match(rs, /data-sm-asof="/);
 });
@@ -173,4 +173,46 @@ test('測驗頁：智慧弱點範圍只取弱點排序 (weaknessRanked，結果�
   assert.match(wp, /senseOrder: ranking\.map\(r => r\.senseId\)/);
   const ss = fnBody(quiz, 'function smartSettingsHTML(');
   assert.match(ss, /if \(!s\.shownTypes\) s\.shownTypes = /);
+});
+
+/* ------------------------------ 6. 複驗 a415d5d HOLD：跨分頁交卷後不再沿用舊的分析時間 ------------------------------ */
+test('stableRun：選定分析時間到計算完成，學習紀錄版本都沒有改變才有效', () => {
+  assert.equal(typeof S.stableRun, 'function');
+  const r = v => ({ kind: 'ready', inputs: { stateVersion: v } });
+  assert.equal(S.stableRun(3, r(3), 3), true);
+  assert.equal(S.stableRun(3, { kind: 'error' }, 3), true, '沒有輸入摘要 (計算前失敗) 只看版本');
+  assert.equal(S.stableRun(3, r(4), 4), false, '題庫載入期間其他分頁交卷 (載入後讀到新版本)');
+  assert.equal(S.stableRun(3, r(3), 4), false, '計算後段 (讀取證據、內容指紋) 期間紀錄改變');
+  assert.equal(S.stableRun(3, r(4), 3), false, '結果的版本與選定時間時不同');
+  assert.equal(S.stableRun(null, r(3), 3), false, '版本不明');
+  assert.equal(S.stableRun(undefined, r(3), 3), false);
+});
+test('confirmAsOf：只有同一天、且學習紀錄版本仍是預覽計算時的版本才沿用預覽的分析時間；否則現在時間', () => {
+  assert.equal(typeof S.confirmAsOf, 'function');
+  const s = { asOf: T0, v: 5 };
+  assert.equal(S.confirmAsOf(s, T0 + MIN, 5), T0);
+  assert.equal(S.confirmAsOf(s, T0 + MIN, 6), T0 + MIN, '預覽之後其他分頁交卷');
+  assert.equal(S.confirmAsOf({ asOf: T0, v: null }, T0 + MIN, 5), T0 + MIN, '預覽版本不明 (不穩定預覽)');
+  assert.equal(S.confirmAsOf(s, T0 + MIN, null), T0 + MIN);
+  assert.equal(S.confirmAsOf({ asOf: Date.UTC(2026, 11, 17, 15, 59), v: 5 }, Date.UTC(2026, 11, 17, 16, 1), 5), Date.UTC(2026, 11, 17, 16, 1), '跨日');
+  assert.equal(S.confirmAsOf(null, T0, 5), T0);
+});
+test('接線：預覽每輪先讀版本再選時間，等待後版本改變就以現在時間重算；只有仍有效且穩定的預覽可以更新快取 (寫入在失效核對之後)', () => {
+  const run = fnBody(quiz, 'async function smartRun(');
+  assert.match(run, /const v0 = E\.getVersion\(\);\s*const asOf = i === 0 \? pick\(v0\) : Date\.now\(\);/);
+  assert.match(run, /if \(!alive\(\)\) return null;\s*out = \{ r, asOf, v: v0, stable: stableRun\(v0, r, E\.getVersion\(\)\) \};/);
+  assert.match(run, /for \(let i = 0; i < MAX_CHANGES; i\+\+\)/);
+  const pv = fnBody(quiz, 'async function smartPreview()');
+  const ret = pv.indexOf('if (!run) return;'), write = pv.indexOf('smartClock = {');
+  assert.ok(ret > 0 && write > ret, '快取寫入在請求失效核對之後');
+  assert.match(pv, /if \(run\.stable && [^\n]*\) smartClock = /, '只有穩定的計算更新快取');
+  assert.doesNotMatch(pv, /computeSmart\(/, '預覽一律經過 smartRun');
+  const ch = fnBody(quiz, 'async function smartChanged(');
+  assert.match(ch, /if \(run && run\.stable\) \{ smartShow\(s, run\); return; \}/);
+  assert.match(ch, /smartRun\(s, \(\) => Date\.now\(\),/, '重新預覽用現在時間');
+  assert.doesNotMatch(ch, /s\.asOf = asOf/, '不再沿用舊的分析時間');
+  const cf = fnBody(quiz, 'async function smartConfirm()');
+  assert.match(cf, /const v0 = E\.getVersion\(\);\s*const asOf = confirmAsOf\(s, Date\.now\(\), v0\);/);
+  assert.match(cf, /if \(asOf !== s\.asOf \|\| v0 !== s\.v \|\| !canStart\(live, \{ acceptShort: true \}\) \|\| live\.token !== s\.r\.token\) \{ smartChanged\(s, gen, run\); return; \}/);
+  assert.doesNotMatch(quiz, /smartClock = [^\n]*r\.inputs\.stateVersion/, '不再把新版本掛在舊時間上');
 });

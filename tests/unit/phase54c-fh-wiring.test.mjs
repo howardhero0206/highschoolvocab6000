@@ -53,7 +53,8 @@ test('F54C-02／03：開始邊界的草稿槽核對結果不通過就不開始 (
   assert.match(body, /const gate = draftGate\(seen, qstore\.peekDraft\(\), \{ elsewhere: d => qstore\.ownedElsewhere\(d\) \}\);\s*if \(!gate\.ok\) \{ renderTab\(\); draftStop\(gate\.reason\); return; \}/);
   const sc = fnBody(quiz, 'async function smartConfirm()');
   assert.match(sc, /const gate = draftGate\(seen, qstore\.peekDraft\(\), \{ elsewhere: d => qstore\.ownedElsewhere\(d\) \}\);\s*if \(!gate\.ok\) \{ s\.phase = 'preview'; renderSmart\(\); draftStop\(gate\.reason\); return; \}/);
-  assert.match(sc, /if \(liveStale\(live, asOf, env0\)\) \{ smartChanged\(s, gen, null, asOf\); return; \}/);
+  /* R-1 複驗 (a415d5d HOLD)：重算期間狀態改變後的重新預覽改用新的快照及現在時間 (不再把舊的 asOf 傳下去) */
+  assert.match(sc, /if \(liveStale\(live, asOf, env0\)\) \{ smartChanged\(s, gen, null\); return; \}/);
 });
 
 test('F54C-03：環境／資料摘要涵蓋語音、離線、題型政策、題庫索引、教師題庫、審查決定及資料事件；資料事件計數不算草稿與回報', () => {
