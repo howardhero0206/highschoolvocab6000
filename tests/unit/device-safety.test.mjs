@@ -132,3 +132,16 @@ test('H-01 量測頁、規則模組及所有 tests/ 檔案不進入 GitHub Pages
     assert.equal(/tests\/perf|insight-device|device-safety/.test(sw), false, 'Service Worker 不快取量測頁');
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
+
+test('5.4C 智慧選題量測頁 (smart-device.html)：同一套環境規則 (本機、固定 commit 預覽可以；正式網站、分支、其他路徑拒絕)', () => {
+  const SM = GH.replace('insight-device', 'smart-device');
+  assert.deepEqual([S.envCheck(SM).ok, S.envCheck(SM).kind, S.envCheck(SM).commit], [true, 'preview', SHA]);
+  assert.equal(S.envCheck('http://localhost:8765/highschoolvocab6000/tests/perf/smart-device.html').kind, 'local');
+  const bad = [
+    ['https://howardhero0206.github.io/highschoolvocab6000/tests/perf/smart-device.html', 'production'],
+    ['https://rawcdn.githack.com/howardhero0206/highschoolvocab6000/main/tests/perf/smart-device.html', 'preview-ref'],
+    ['https://rawcdn.githack.com/howardhero0206/highschoolvocab6000/' + SHA + '/tests/perf/other-device.html', 'path'],
+    ['http://localhost:8765/highschoolvocab6000/tests/perf/smart-device.html.bak', 'path'],
+  ];
+  for (const [u, kind] of bad) { const r = S.envCheck(u); assert.equal(r.ok, false, u); assert.equal(r.kind, kind, u); }
+});

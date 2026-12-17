@@ -15,6 +15,8 @@ export const GUARD_STORE = 'recovery';
 export const GUARD_KEY = 'current';
 export const REPO_PATH = '/howardhero0206/highschoolvocab6000/';
 export const TOOL_PATH = 'tests/perf/insight-device.html';
+/* Phase 5.4C：智慧選題實機量測頁 (R-1／I40) 沿用同一套環境規則及還原紀錄 (同一個 GUARD_DB：任一量測頁取代資料後，兩頁都只能先還原) */
+export const TOOL_PATHS = [TOOL_PATH, 'tests/perf/smart-device.html'];
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
 const PREVIEW_HOSTS = new Set(['rawcdn.githack.com', 'raw.githack.com']);
 
@@ -25,11 +27,11 @@ export function envCheck(href) {
   const host = u.hostname.toLowerCase();
   if (/(^|\.)github\.io$/.test(host)) return { ok: false, kind: 'production', reason: '這裡是正式網站 (github.io)，不執行量測，也不會讀寫任何學習資料。請改用指定的預覽網址。' };
   if (u.protocol !== 'http:' && u.protocol !== 'https:') return { ok: false, kind: 'protocol', reason: '只能用 http／https 開啟，不執行量測。' };
-  if (!u.pathname.endsWith('/' + TOOL_PATH)) return { ok: false, kind: 'path', reason: '量測頁的路徑不正確，不執行量測。' };
+  if (!TOOL_PATHS.some(t => u.pathname.endsWith('/' + t))) return { ok: false, kind: 'path', reason: '量測頁的路徑不正確，不執行量測。' };
   if (LOCAL_HOSTS.has(host)) return { ok: true, kind: 'local', commit: null, reason: '本機測試環境' };
   if (PREVIEW_HOSTS.has(host)) {
     if (u.protocol !== 'https:') return { ok: false, kind: 'protocol', reason: '預覽網址必須使用 https，不執行量測。' };
-    const m = u.pathname.match(/^\/howardhero0206\/highschoolvocab6000\/([0-9a-f]{40})\/tests\/perf\/insight-device\.html$/);
+    const m = u.pathname.match(/^\/howardhero0206\/highschoolvocab6000\/([0-9a-f]{40})\/tests\/perf\/(?:insight|smart)-device\.html$/);
     if (!m) return { ok: false, kind: 'preview-ref', reason: '預覽網址必須指定完整 commit (40 碼)，不能用分支名稱或其他 repo，不執行量測。' };
     return { ok: true, kind: 'preview', commit: m[1], reason: '固定 commit 的預覽網址' };
   }
