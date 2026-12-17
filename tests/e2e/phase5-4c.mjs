@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    Phase 5.4C 學生端整合 端對端測試 (正式 data/，瀏覽器內實際預覽、重驗、組卷、作答、交卷)
-   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|hard|device]
+   用法：node tests/e2e/phase5-4c.mjs [--out e2e-phase5-4c.json] [--axe <axe.min.js>] [--shots <截圖資料夾>] [--only smart|h2|hard|retake|device]
                                       [--device 2000 (智慧選題實機量測頁的作答紀錄筆數；0＝不跑)] [--cpu 4 (量測頁 CPU 降速，只作工程參考)]
    驗證 (編號對應 CUI_CHECKLIST.md、Decision Register v1.1 H2-P／H2-N、工程交接包 C-1～C-8)：
      1. 一般選題是預設；未選智慧選題時不載入策略模組 (CUI-01)；選擇不寫入 lastConfig，重新整理、開始測驗、換到考試都回一般 (CUI-07／10)
@@ -15,6 +15,8 @@
      9. Final Hardening (ChatGPT fe0299c 複驗 F54C-01～06，--only hard)：精確題型在等待後於確認範圍重新核對；舊草稿在開始成功前不清除、
         多分頁與 IndexedDB 延遲／失敗不遺失；智慧選題最後邊界重新核對學習紀錄版本；明確空題型等無效交接不改走學習計畫，
         確認綁定來源、generation 並在離開後作廢；自選題型練習的標示；智慧選題結果摘要配對題逐 pair 計數
+    10. 結果頁「重做同份測驗」「錯題重測」(--only retake)：已有未完成的測驗時沿用放棄確認與開始邊界草稿核對；
+        取消可續答、等待期間其他分頁接手或更新 → 不開始並保留最新內容、同意且核對通過才建立新測驗
    - 只讀正式資料，不寫入 repo；學習紀錄只存在測試瀏覽器內。效能數字是 Headless Chromium 模擬，不代替 R-1／I40 實機驗收。
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -965,6 +967,226 @@ try {
       !!r06.q0 && r06.q0.type === 'matching' && Array.isArray(r06.value) && r06.value.filter(v => v !== null && v !== undefined).length === 1 && /實際有效作答 1 個字義/.test(r06.summary || ''), JSON.stringify(r06).slice(0, 400));
     ok('[B15／B16] Final Hardening 分頁：沒有頁面錯誤、沒有外部請求', !pf.errs.filter(e => !/blocked by e2e|fetch|ERR_|NetworkError/i.test(e)).length && !pf.ext.length, pf.errs.slice(0, 3).join(' | '));
     await ctxF.close();
+  }
+
+  /* ============ 12. 結果頁「重做同份測驗」「錯題重測」：已有未完成的測驗時 (Howard 2026-12-17 19:56 台北指示，基準 5e4fe78；--only retake)
+     兩個入口都沿用一般開始的放棄確認 (「還有一份未完成的測驗」) 與開始邊界草稿槽核對 (start-guard.draftGate)：
+     - 取消 → 留在結果頁，未完成的測驗原樣保留 (答案與進度可續答)
+     - 等待期間 (詢問對話框、題目可用性核對、部分不符合資格的說明) 另一個分頁接手或更新了那份測驗 → 不開始、說明原因，保留最新內容
+     - 只有學生同意且核對通過才建立新測驗 (取代未完成的那一份)；沒有未完成的測驗時照常直接開始
+     真實畫面 (正式 quiz.js／results.js／runner)；另一個分頁＝同一瀏覽器環境的第二個分頁 (共用 localStorage／IndexedDB)。
+     掛勾只用瀏覽器原生 API (不改產品程式)：Web Crypto 內容指紋計算時呼叫測試端，讓另一個分頁在「確認後的等待期間」更新測驗。 */
+  if (!ONLY || ONLY === 'retake') {
+    const LSK = 'vocab6000Lab.quiz.draft.v1';
+    const ATT = { mode: 'custom', types: ['cloze-choice'], years: [1], size: 10 };                 // 結果頁來源：全部是混合測驗開放的題型
+    const ATT2 = { mode: 'custom', types: ['cloze-choice', 'word-choice'], years: [1], size: 10 };  // 含程式組題 (內容指紋) 及不列入錯題重測的題型
+    const DR = { mode: 'custom', types: ['cloze-choice'], years: [2], size: 10 };                  // 未完成的測驗
+    const ctxR = await newContext(browser);
+    await ctxR.addInitScript(() => {
+      const dg = crypto.subtle.digest.bind(crypto.subtle);
+      crypto.subtle.digest = async (...a) => { const f = window.__onDigest; if (typeof f === 'function') { window.__onDigest = null; await f(); } return dg(...a); };
+    });
+    const pr = await newPage(ctxR); await boot(pr);
+    const pt = await newPage(ctxR); await boot(pt);          // 另一個分頁
+    const rs = p => ev(p, k => {
+      const raw = localStorage.getItem(k); const l = raw ? JSON.parse(raw) : null;
+      return { raw, id: l && l.attemptId, rev: l && l.rev, owner: l && l.owner, label: l && l.label, retakeOf: l && l.retakeOf, mode: l && l.config.mode, n: l ? l.questions.length : 0, cur: l ? l.cur : null, answered: l ? l.answers.filter(a => a && a.value !== null && a.value !== undefined).length : 0 };
+    }, LSK);
+    const card = p => ev(p, () => !!document.querySelector('.qz-card'));
+    async function answerOne(p) {
+      await p.click('.qz-card [data-opt="0"]'); await settle(p, 150);
+      if (await p.locator('[data-qz="check"]:not([disabled])').count()) await p.click('[data-qz="check"]');
+      await p.waitForSelector('[data-qz="next"]', { timeout: 10000 }); await settle(p, 200);
+      await p.click('[data-qz="next"]'); await settle(p, 300);
+    }
+    async function exitRun(p) { await p.click('[data-qz="exit"]'); await p.waitForSelector('[data-qa="start"]', { timeout: 20000 }); await settle(p); }
+    /* 以正式畫面完成一份測驗 (作答 1 題後提早交卷)：回傳測驗紀錄編號 */
+    async function makeAttempt(p, cfg) {
+      await clearDraft(p);
+      await openSetup(p, cfg);
+      await p.click('[data-qa="start"]');
+      await p.waitForSelector('.qz-card', { timeout: 30000 });
+      await answerOne(p);
+      await p.click('[data-qz="submit-early"]'); await p.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      if (await p.locator('.modal').count()) await p.click('.modal-actions .btn.primary');
+      await p.waitForSelector('.qz-result', { timeout: 20000 }); await settle(p);
+      return ev(p, () => decodeURIComponent((location.hash.match(/result=([^&]+)/) || [])[1] || ''));
+    }
+    /* 以正式畫面建立一份未完成的測驗 (作答 1 題、到第 2 題後離開) */
+    async function makeDraftR(p) {
+      await clearDraft(p);
+      await openSetup(p, DR);
+      await p.click('[data-qa="start"]');
+      await p.waitForSelector('.qz-card', { timeout: 30000 });
+      await answerOne(p);
+      await exitRun(p);
+      return rs(p);
+    }
+    async function openResult(p, id) {
+      await p.goto(BASE + '#/'); await settle(p, 200);
+      await p.goto(BASE + '#/quiz?result=' + encodeURIComponent(id));
+      await p.waitForSelector('.qz-result', { timeout: 20000 }); await settle(p);
+    }
+    /* 回到測驗頁按「繼續作答」：回傳作答畫面中的測驗 (編號、目前題號、已作答題數) */
+    async function resumeAt(p) {
+      await p.goto(BASE + '#/'); await settle(p, 200);
+      await p.goto(BASE + '#/quiz');
+      if (!(await p.waitForSelector('[data-qa="resume"]', { timeout: 20000 }).catch(() => null))) return null;
+      await p.click('[data-qa="resume"]');
+      if (!(await p.waitForSelector('.qz-card', { timeout: 20000 }).catch(() => null))) return null;
+      await settle(p, 300);
+      const r = await ev(p, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); return d ? { id: d.attemptId, cur: d.cur, answered: d.answers.filter(a => a && a.value !== null && a.value !== undefined).length } : null; }, M);
+      await exitRun(p);
+      return r;
+    }
+    /* 另一個分頁：接手未完成的測驗、再作答 1 題後離開 */
+    async function otherTabUpdate() {
+      await pt.goto(BASE + '#/'); await settle(pt, 200);
+      await pt.goto(BASE + '#/quiz'); await pt.waitForSelector('[data-qa="resume"]', { timeout: 20000 });
+      await pt.click('[data-qa="resume"]'); await pt.waitForSelector('.qz-card', { timeout: 20000 }); await settle(pt, 300);
+      await answerOne(pt);
+      await exitRun(pt);
+      return rs(pt);
+    }
+    await pr.exposeFunction('__e2eOtherTab', async () => { info.retakeOther = await otherTabUpdate(); return true; });
+    /* 按下入口後：等到詢問對話框、作答畫面或其他對話框 */
+    async function press(p, sel) {
+      await p.click(sel);
+      await p.waitForFunction(() => !!document.querySelector('.modal') || !!document.querySelector('.qz-card'), null, { timeout: 20000 }).catch(() => {});
+      await settle(p, 250);
+      return { modal: await modalText(p), card: await card(p) };
+    }
+    const DISCARD = /還有一份未完成的測驗/;
+    /* 結果：開始了新測驗，或出現「沒有開始新的測驗」 */
+    async function afterConsent(p) {
+      await p.click('.modal-actions .btn.danger-solid');
+      await p.waitForFunction(() => !!document.querySelector('.qz-card') || /沒有開始新的測驗|不符合重測資格/.test([...document.querySelectorAll('.modal')].map(m => m.innerText).join('\n')), null, { timeout: 30000 }).catch(() => {});
+      await settle(p, 300);
+      return { modal: await modalText(p), card: await card(p), slot: await rs(p) };
+    }
+    async function reset(p) { await closeModals(p); if (await card(p)) await exitRun(p); }
+
+    const AID = await makeAttempt(pr, ATT);
+    const AID2 = await makeAttempt(pr, ATT2);
+    info.retakeAttempts = { AID, AID2 };
+    const ENTRIES = [
+      { k: 'retake', sel: '[data-res="retake"]', name: '重做同份測驗', label: /^重做：/ },
+      { k: 'retest', sel: '[data-res="retest-wrong"]', name: '錯題重測', label: /^錯題重測：/ },
+    ];
+    for (const E of ENTRIES) {
+      /* (1) 取消：留在結果頁，原測驗原樣保留，可繼續作答 (答案與進度相同) */
+      const A = await makeDraftR(pr);
+      await openResult(pr, AID);
+      const o1 = await press(pr, E.sel);
+      if (E.k === 'retake') await shot(pr, 'retake-discard-ask-desktop.png');
+      if (DISCARD.test(o1.modal)) { await pr.click('.modal-actions .btn:not(.danger-solid)'); await settle(pr, 600); }
+      const s1 = await rs(pr);
+      const stay1 = await ev(pr, () => !!document.querySelector('.qz-result') && !document.querySelector('.qz-card') && !document.querySelector('.modal'));
+      await reset(pr);
+      const r1 = s1.id === A.id ? await resumeAt(pr) : null;
+      ok(`[結果頁／${E.name}] 已有未完成的測驗：先詢問是否放棄；按「取消」→ 留在結果頁、未完成的測驗原樣保留 (localStorage 原文相同)，回到測驗頁可繼續作答 (答案與進度相同)`,
+        A.id && A.answered === 1 && A.cur === 1 && DISCARD.test(o1.modal) && !o1.card && stay1 && s1.raw === A.raw && r1 && r1.id === A.id && r1.answered === A.answered && r1.cur === A.cur,
+        JSON.stringify({ asked: DISCARD.test(o1.modal), startedAtOnce: o1.card, stay: stay1, same: s1.raw === A.raw, old: [A.id, A.answered, A.cur], now: [s1.id, s1.answered, s1.cur, s1.label], resumed: r1 }));
+
+      /* (2) 其他分頁更新 (詢問對話框期間)：另一個分頁接手並多答 1 題 → 同意後不開始、說明原因，保留最新內容 */
+      let A2 = await rs(pr);
+      if (!A2.id || A2.id === null) A2 = await makeDraftR(pr);
+      await openResult(pr, AID);
+      const o2 = await press(pr, E.sel);
+      let U = null, o2b = { modal: '', card: o2.card, slot: await rs(pr) };
+      if (DISCARD.test(o2.modal)) {
+        U = await otherTabUpdate();
+        o2b = await afterConsent(pr);
+        if (E.k === 'retake') await shot(pr, 'retake-other-tab-stop-desktop.png');
+      }
+      await reset(pr);
+      const r2 = await resumeAt(pr);
+      ok(`[結果頁／${E.name}] 詢問期間另一個分頁接手並繼續作答 (多答 1 題) → 同意後不開始、說明原因 (「沒有開始新的測驗」)，保留另一個分頁的最新內容 (可從最新進度繼續)`,
+        DISCARD.test(o2.modal) && U && U.id === A2.id && U.answered === A2.answered + 1 && U.rev > A2.rev && !o2b.card && /沒有開始新的測驗/.test(o2b.modal) && o2b.slot.raw === U.raw && r2 && r2.id === U.id && r2.answered === U.answered && r2.cur === U.cur,
+        JSON.stringify({ asked: DISCARD.test(o2.modal), startedAtOnce: o2.card, old: [A2.id, A2.rev, A2.answered], other: U && [U.id, U.rev, U.answered], now: [o2b.slot.id, o2b.slot.rev, o2b.slot.answered], modal: o2b.modal.slice(0, 90), resumed: r2 }));
+
+      /* (3) 同意：核對通過才建立新測驗 (取代未完成的那一份；重新整理後也不會回到舊測驗) */
+      let A3 = await rs(pr);
+      if (!A3.id) A3 = await makeDraftR(pr);
+      await openResult(pr, AID);
+      if (E.k === 'retake' && SHOTS) await pr.setViewportSize({ width: 390, height: 844 });
+      const o3 = await press(pr, E.sel);
+      if (E.k === 'retake') await shot(pr, 'retake-discard-ask-mobile.png');
+      if (E.k === 'retake' && SHOTS) await pr.setViewportSize({ width: 1280, height: 900 });
+      let o3b = { modal: '', card: o3.card, slot: await rs(pr) };
+      if (DISCARD.test(o3.modal)) o3b = await afterConsent(pr);
+      let re3 = null;
+      if (o3b.card) {
+        await pr.reload(); await pr.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 30000 }); await settle(pr, 500);
+        re3 = await ev(pr, async M => { const d = await (await import(M + 'quiz/qstore.js')).loadDraft(); return d && d.attemptId; }, M);
+      }
+      ok(`[結果頁／${E.name}] 同意放棄且開始前核對通過 → 才建立新測驗 (${E.name}，取代未完成的那一份；重新整理後是新測驗，不會回到舊測驗)`,
+        DISCARD.test(o3.modal) && !o3.card && o3b.card && o3b.slot.id && o3b.slot.id !== A3.id && o3b.slot.retakeOf === AID && E.label.test(o3b.slot.label || '') && re3 === o3b.slot.id,
+        JSON.stringify({ asked: DISCARD.test(o3.modal), startedAtOnce: o3.card, old: A3.id, neu: [o3b.slot.id, o3b.slot.retakeOf, o3b.slot.label, o3b.slot.mode], reloaded: re3 }));
+      await clearDraft(pr);
+
+      /* (4) 沒有未完成的測驗：照常直接開始 (不多問) */
+      await openResult(pr, AID);
+      const o4 = await press(pr, E.sel);
+      const s4 = await rs(pr);
+      ok(`[結果頁／${E.name}] 沒有未完成的測驗時照常直接開始 (不顯示放棄詢問)`, !DISCARD.test(o4.modal) && o4.card && s4.retakeOf === AID && E.label.test(s4.label || ''), JSON.stringify({ modal: o4.modal.slice(0, 60), card: o4.card, label: s4.label }));
+      await reset(pr); await clearDraft(pr);
+    }
+
+    /* (5) 確認後的等待期間另一個分頁更新 (詢問已同意之後)：
+       重做同份測驗：同意後核對題目可用性 (程式組題內容指紋計算) 期間；錯題重測：同意後「部分錯題不符合重測資格」說明期間 */
+    {
+      const A5 = await makeDraftR(pr);
+      await openResult(pr, AID2);
+      const o5 = await press(pr, '[data-res="retake"]');
+      let o5b = { modal: '', card: o5.card, slot: await rs(pr) }, hooked = false;
+      info.retakeOther = null;
+      if (DISCARD.test(o5.modal)) {
+        await ev(pr, () => { window.__onDigest = () => window.__e2eOtherTab(); });
+        o5b = await afterConsent(pr);
+        hooked = await ev(pr, () => window.__onDigest === null);
+      }
+      const U5 = info.retakeOther;
+      await ev(pr, () => { window.__onDigest = null; });
+      await reset(pr);
+      ok('[結果頁／重做同份測驗] 同意放棄後、核對題目可用性 (內容指紋) 期間另一個分頁接手並繼續作答 → 不開始，保留最新內容',
+        DISCARD.test(o5.modal) && hooked && U5 && U5.id === A5.id && U5.answered === A5.answered + 1 && !o5b.card && /沒有開始新的測驗/.test(o5b.modal) && o5b.slot.raw === U5.raw,
+        JSON.stringify({ asked: DISCARD.test(o5.modal), startedAtOnce: o5.card, hooked, old: [A5.id, A5.rev, A5.answered], other: U5 && [U5.id, U5.rev, U5.answered], now: [o5b.slot.id, o5b.slot.rev], modal: o5b.modal.slice(0, 90) }));
+
+      const A6 = await rs(pr);
+      await openResult(pr, AID2);
+      const o6 = await press(pr, '[data-res="retest-wrong"]');
+      let o6b = { modal: '', card: o6.card, slot: await rs(pr) }, U6 = null, partial = false;
+      if (DISCARD.test(o6.modal)) {
+        o6b = await afterConsent(pr);
+        partial = /部分錯題不符合重測資格/.test(o6b.modal);
+        if (partial) {
+          U6 = await otherTabUpdate();
+          await pr.click('.modal-actions .btn.primary');
+          await pr.waitForFunction(() => !!document.querySelector('.qz-card') || /沒有開始新的測驗/.test([...document.querySelectorAll('.modal')].map(m => m.innerText).join('\n')), null, { timeout: 30000 }).catch(() => {});
+          await settle(pr, 300);
+          o6b = { modal: await modalText(pr), card: await card(pr), slot: await rs(pr) };
+        }
+      }
+      await reset(pr);
+      ok('[結果頁／錯題重測] 同意放棄後、「部分錯題不符合重測資格」說明期間另一個分頁接手並繼續作答 → 按開始也不開始，保留最新內容',
+        DISCARD.test(o6.modal) && partial && U6 && U6.id === A6.id && U6.answered === A6.answered + 1 && !o6b.card && /沒有開始新的測驗/.test(o6b.modal) && o6b.slot.raw === U6.raw,
+        JSON.stringify({ asked: DISCARD.test(o6.modal), startedAtOnce: o6.card, partial, old: [A6.id, A6.rev, A6.answered], other: U6 && [U6.id, U6.rev, U6.answered], now: [o6b.slot.id, o6b.slot.rev], modal: o6b.modal.slice(0, 90) }));
+    }
+
+    /* (6) 測驗紀錄分頁的「重做同份測驗」也是同一個入口：先詢問，取消保留 */
+    {
+      const A7 = await rs(pr).then(s => (s.id ? s : makeDraftR(pr)));
+      await pr.goto(BASE + '#/'); await settle(pr, 200);
+      await pr.goto(BASE + '#/quiz?tab=history'); await pr.waitForSelector('[data-qa="h-retake"]', { timeout: 20000 }); await settle(pr);
+      const o7 = await press(pr, '[data-qa="h-retake"]');
+      if (DISCARD.test(o7.modal)) { await pr.click('.modal-actions .btn:not(.danger-solid)'); await settle(pr, 600); }
+      const s7 = await rs(pr);
+      await reset(pr);
+      ok('[測驗紀錄／重做同份測驗] 已有未完成的測驗：先詢問；取消 → 未完成的測驗原樣保留', DISCARD.test(o7.modal) && !o7.card && s7.raw === A7.raw, JSON.stringify({ asked: DISCARD.test(o7.modal), startedAtOnce: o7.card, same: s7.raw === A7.raw }));
+    }
+    ok('[B15／B16] 結果頁重做／錯題重測分頁：沒有頁面錯誤、沒有外部請求', !pr.errs.length && !pt.errs.length && !pr.ext.length && !pt.ext.length, [...pr.errs, ...pt.errs].slice(0, 3).join(' | '));
+    await ctxR.close();
   }
 
   /* ============ 10. 智慧選題實機效能量測頁 (tests/perf/smart-device.html，R-1／I40) ＋ H-01 資料保護 ============
