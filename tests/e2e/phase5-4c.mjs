@@ -118,10 +118,16 @@ const setupState = p => ev(p, () => {
 });
 async function chooseSmart(p) { await p.check('input[data-strategy][value="adaptive"]'); await settle(p, 250); }
 async function previewSmart(p) {
+  /* 計算中畫面可能很短 (快的機器)：按下前先掛 MutationObserver，記錄第一次出現的計算中狀態 (不依賴讀取時機) */
+  await ev(p, () => {
+    window.__smSeen = null; if (window.__smMo) window.__smMo.disconnect();
+    const look = () => { const s = document.querySelector('.qz-smart'); if (s && s.dataset.smPhase === 'loading' && !window.__smSeen) window.__smSeen = { phase: 'loading', text: s.innerText }; };
+    window.__smMo = new MutationObserver(look); window.__smMo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-sm-phase'] });
+  });
   await p.click('[data-qa="start"]');
   await p.waitForSelector('.qz-smart', { timeout: 10000 });
-  const loading = await ev(p, () => { const s = document.querySelector('.qz-smart'); return s ? { phase: s.dataset.smPhase, text: s.innerText } : null; });
   await p.waitForFunction(() => { const s = document.querySelector('.qz-smart'); return s && ['preview', 'stopped'].includes(s.dataset.smPhase); }, null, { timeout: 60000 });
+  const loading = await ev(p, () => { if (window.__smMo) window.__smMo.disconnect(); window.__smMo = null; return window.__smSeen; });
   return { loading, ...(await smartState(p)) };
 }
 const smartState = p => ev(p, () => {
