@@ -151,12 +151,14 @@ function diffDump(a, b) {
   for (const [k, v] of Object.entries(a.ls)) if (b.ls[k] !== v && !/quiz\.handoff|lastCheck|swUpdate|update/i.test(k)) bad.push(`localStorage ${k} ${b.ls[k] === undefined ? '遺失' : '改變'}`);
   return bad;
 }
-const draftState = p => ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const d = S.peekDraft(); if (!d) return null; const q = d.questions[d.cur]; return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null }; }, M);
+const draftState = p => ev(p, async M => { const S = await import(M + 'quiz/qstore.js'); const d = S.peekDraft(); if (!d) return null; const q = d.questions[d.cur]; return { cur: d.cur, n: d.questions.length, type: q.type, qid: q.questionId, sid: q.senseId, ci: q.correctIndex, ca: q.correctAnswer, mo: q.meaningOrder || null, chk: !!(d.answers[d.cur] && d.answers[d.cur].checked) }; }, M);
 async function answerAll(p, { wrongFirst = false, typed = null } = {}) {
   const seen = [];
   for (let k = 0; k < 250; k++) {
     const st = await draftState(p);
     if (!st) break;
+    /* 已作答的題目 (先用題號導覽作答過) 直接到下一題 */
+    if (st.chk) { await p.click('[data-qz="next"]'); await p.waitForTimeout(100); if (await ev(p, async M => !(await import(M + 'quiz/qstore.js')).peekDraft(), M)) break; continue; }
     if (!seen.some(x => x.cur === st.cur)) seen.push(st);
     const wrong = wrongFirst && st.cur === 0;
     if (st.type === 'matching') {
@@ -346,13 +348,23 @@ const typesInPage = p => ev(p, async M => {
       await ev(p, async M => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', { mode: 'custom', types: ['spelling', 'cloze-choice'], size: 10, years: [1], style: 'practice', timing: 'none' }), M);
       await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
       await p.locator('[data-qa="start"]').click(); await p.waitForSelector('.qz-card', { timeout: 20000 });
-      const doneTypes = new Set();
-      for (let k = 0; k < 8 && !(k >= 2 && doneTypes.size === 2); k++) {
+      /* 出題順序是亂數：依序作答時，若前 5 題剛好都是克漏字，會把克漏字全部答完 (前提不成立，約 1/252)。
+         改用題號導覽：各作答 1 題克漏字與 1 題拼字，再停在 1 題未作答的拼字題離開 (斷言不變，只是不依賴出題順序) */
+      const order = await ev(p, async M => (await import(M + 'quiz/qstore.js')).peekDraft().questions.map(q => q.type), M);
+      const goQ = async i => {
+        if (!(await p.locator(`[data-go="${i}"]`).count())) await p.click('[data-qz="nav"]');
+        await p.click(`[data-go="${i}"]`);
+        await p.waitForFunction(i => { const b = document.querySelector(`[data-go="${i}"]`); return !!b && b.getAttribute('aria-current') === 'true'; }, i, { timeout: 5000 });
+      };
+      for (const t of ['cloze-choice', 'spelling']) {
+        const i = order.indexOf(t); if (i < 0) continue;
+        await goQ(i);
         const st = await draftState(p);
-        doneTypes.add(st.type);
         if (await p.locator('#qz-input').count()) await p.fill('#qz-input', st.ca); else await p.click(`[data-opt="${st.ci}"]`);
-        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.click('[data-qz="next"]'); await p.waitForTimeout(150);
+        await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]', { timeout: 5000 }); await p.waitForTimeout(150);
       }
+      const openSp = order.findIndex((t, i) => t === 'spelling' && i !== order.indexOf('spelling'));
+      if (openSp >= 0) { await goQ(openSp); await p.waitForTimeout(150); }
       await p.goto(BASE + '#/'); await p.waitForTimeout(800);
       return ev(p, async M => {
         const d = (await import(M + 'quiz/qstore.js')).peekDraft();
