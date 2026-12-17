@@ -45,6 +45,12 @@ function preStage1Authorization(c) {
   const pd = JSON.parse(readFileSync(pp, 'utf8'));
   pd.questions = pd.questions.filter(q => MATCH4_ALL.includes(q.questionId));
   writeFileSync(pp, JSON.stringify(pd, null, 2) + '\n');
+  revertUnauthorizedPinned(c);
+}
+/* Phase 5.1 D2：撤銷授權後，規則保留版本 (pinnedVersions) 的固定題不再有授權，換成目前規則的內容
+   (與撤銷授權後重新執行 build_derived 相同；見 tools/v6klib.py revert_unauthorized_pinned)。 */
+function revertUnauthorizedPinned(c) {
+  execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import v6klib as L; L.revert_unauthorized_pinned(sys.argv[2])', join(ROOT, 'tools'), c], { stdio: 'inherit' });
 }
 /* Phase 5.1a：暫存 fixture 只測題型引擎，不經審查包流程 (authorizationPolicy.requireReviewRecord=false)；
    full 另模擬「日後 Howard 決定全部開放」：熟字僻義納入 Derived 並重新組題、題型策略全部情境開放 (正式設定見 content/quiz-type-policy.json)。 */

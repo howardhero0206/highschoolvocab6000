@@ -27,6 +27,7 @@ CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+D2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions'])   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：12 單位整級授權 16,531 題
 
 
 def run(*cmd):
@@ -50,13 +51,21 @@ class RuleVersionTests(unittest.TestCase):
         self.assertEqual(VERS['R-matching'], '1.1.0')
         self.assertEqual(VERS['R-meaning-choice'], '1.3.0')
         self.assertEqual(VERS['R-listening'], '1.3.0')
-        for r in ('R-word-choice', 'R-spelling', 'R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
+        for r in ('R-cloze-typing', 'R-listen-spell', 'R-pos-choice'):
             self.assertEqual(VERS[r], '1.2.0', r)
+        # Phase 5.1 D2：中翻英、拼字改版 1.3.0；v0.16.1 授權的 1.2.0 固定題以 pinnedVersions 保留 (雜湊不變，見下方逐題核對)
+        pinned = {r['ruleId']: r.get('pinnedVersions') for r in RULES['rules']}
+        # Remediation A (Howard 2026-12-16)：中翻英、拼字 1.3.0 → 1.4.0；1.2.0 固定題的 pinnedVersions 不變
+        # Remediation B (Howard 2026-12-16 18:46 台北)：中翻英、拼字 1.4.0 → 1.5.0；pinnedVersions 仍不變
+        for r in ('R-word-choice', 'R-spelling'):
+            self.assertEqual(VERS[r], '1.5.0', r)
+            self.assertEqual(pinned[r], ['1.2.0'], r)
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))     # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題
-        for qid in MATCH4 + STAGE1 + STAGE2:
+        # v0.16.1：原 4 題配對＋Howard 逐題授權 990 題；v0.16.2：聽力 182 題；Phase 5.1 D2 (Howard 2026-12-17 06:22:30 台北)：整級授權 16,531 題
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2 + D2))
+        for qid in MATCH4 + STAGE1 + STAGE2 + D2:
             self.assertEqual(L.question_hash(QS[qid]), auth[qid], qid)
-        self.assertEqual(len(QS), 54531)   # 5.1b Final：54,572 → 54,531 (tests/phase5/test_phase51b_final.py)
+        self.assertEqual(len(QS), 54370)   # D2 Main Sync (Howard 2026-12-17 04:58 overturn 拼字逐題暫緩)：54,371 → 54,370；5.1b Final：54,572 → 54,531；5.1 D2 Remediation：54,531 → 54,402；Remediation A (D-20 拼字暫緩 5 題)：54,402 → 54,397；Remediation B (D-08 逐題暫緩 24 題＋perfect 候選不足停出 1 題)：54,397 → 54,372；Final Targeted Closure (Howard 22:59 miniature 拼字逐題暫緩)：54,372 → 54,371 (tests/phase5/test_phase51a.py)
 
 
 class D1DispositionTests(unittest.TestCase):
@@ -345,8 +354,37 @@ class BaselineAppendOnlyTests(unittest.TestCase):
         ok, added = B.append_only(B.git('rev-parse', 'v0.15.6^{commit}').strip(), 'content/derived-holds.json')
         self.assertTrue(ok)
         self.assertEqual(added[:3], ['Q-CEEC108-L3-0131-S002-CTD01', 'Q-CEEC108-L3-0131-S002-POD01', 'Q-CEEC108-L3-0131-S002-MCD01'])
-        # 5.1b Final：Howard 同意現階段暫不開放 39 題 (D1 完整複審 35 hold＋4 rule-fix) 附加在最後
-        self.assertEqual(len(added), 3 + 39)
+        # 5.1b Final：Howard 同意現階段暫不開放 39 題 (D1 完整複審 35 hold＋4 rule-fix) 附加在其後
+        # 5.1 D2 Remediation：ChatGPT D2 正式 3 題＋延伸 3 題 hold 依審查判定列為審查暫緩 (教材待審，不是 Howard 決定)，只附加在最後
+        d2 = ['Q-CEEC108-L3-0372-S001-SPD01', 'Q-CEEC108-L6-0931-S001-WCD01', 'Q-CEEC108-L6-0931-S001-SPD01',
+              'Q-CEEC108-L1-0870-S002-SPD01', 'Q-CEEC108-L1-0870-S002-WCD01', 'Q-CEEC108-L3-0372-S001-WCD01']
+        # 5.1 D2 Remediation A (D-20)：Howard 2026-12-16 07:50 核准五題拼字暫緩 (phase-hold，附原始雜湊及恢復條件)，只附加在最後
+        d20 = ['Q-CEEC108-L3-0262-S002-SPD01', 'Q-CEEC108-L3-0412-S001-SPD01', 'Q-CEEC108-L5-0984-S001-SPD01',
+               'Q-CEEC108-L6-0891-S002-SPD01', 'Q-CEEC108-L1-0693-S003-SPD01']
+        # 5.1 D2 Remediation B (D-08)：Howard 2026-12-16 18:46 核准逐題暫緩 24 題 (phase-hold，附原始雜湊及恢復條件)，只附加在最後
+        rb = [h['questionId'] for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds'][64:88]]
+        self.assertEqual(len(rb), 24)
+        # 5.1 D2 Final Targeted Closure：Howard 2026-12-16 22:59 台北核准 miniature 拼字逐題暫緩 1 題，只附加在最後
+        fc = ['Q-CEEC108-L5-0539-S001-SPD01']
+        # 5.1 D2 Main Sync：Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩 1 題，只附加在最後
+        ms = ['Q-CEEC108-L5-0599-S001-SPD01']
+        self.assertEqual(len(added), 3 + 39 + len(d2) + len(d20) + len(rb) + len(fc) + len(ms))
+        self.assertEqual(added[-len(ms):], ms)
+        added = added[:-len(ms)]
+        self.assertEqual(added[-len(fc):], fc)
+        added = added[:-len(fc)]
+        self.assertEqual(added[-len(rb):], rb)
+        added = added[:-len(rb)]
+        self.assertEqual(added[-len(d20) - len(d2):-len(d20)], d2)
+        self.assertEqual(added[-len(d20):], d20)
+        holds = {h['questionId']: h for h in L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']}
+        for qid in d2:
+            self.assertTrue(holds[qid].get('materialReview'))
+            self.assertIsNone(holds[qid].get('decision'))
+        for qid in d20:
+            self.assertEqual(holds[qid].get('decision'), 'phase-hold', qid)
+            self.assertEqual(holds[qid].get('decidedBy'), 'Howard Chang', qid)
+            self.assertTrue(holds[qid].get('originalSha256') and holds[qid].get('recoveryZh'), qid)
 
     def test_casual_permanent_exclusion_by_howard(self):
         # Howard 2026-12-15 決策卡：casual S002 例句相關 3 題永久不出 (不修訂教材)

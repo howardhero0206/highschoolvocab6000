@@ -1,0 +1,376 @@
+{
+ "format": "vocab6000-lab/d2-d20-suspension",
+ "formatVersion": 1,
+ "descriptionZh": "D-20 五道 D2 拼字題暫緩命題的可追溯紀錄 (Remediation A)。不刪除教材、不整詞封鎖、不改 acceptedAnswers；保留 Question ID、原始 SHA-256 (PR #33 519debc)、原題完整內容、移除原因及恢復條件。聽音拼字 (notFor listen-spell) 及已授權題目不受影響。",
+ "approval": {
+  "by": "Howard Chang",
+  "at": "2026-12-16T07:50:45+08:00"
+ },
+ "questions": [
+  {
+   "questionId": "Q-CEEC108-L3-0262-S002-SPD01",
+   "senseId": "CEEC108-L3-0262-S002",
+   "formId": "CEEC108-L3-0262-F01",
+   "entryId": "CEEC108-L3-0262",
+   "answer": "drip",
+   "competitor": "drop",
+   "competitorPos": "v.",
+   "competitorMeaningZh": "滴下",
+   "originalSha256": "396ac4236df568b8461ca2180c150d6c12387a0ff1d15ad68d54391d47f917ac",
+   "originalRuleVersion": "1.3.0",
+   "originalQuestion": {
+    "questionId": "Q-CEEC108-L3-0262-S002-SPD01",
+    "questionType": "spelling",
+    "entryId": "CEEC108-L3-0262",
+    "formId": "CEEC108-L3-0262-F01",
+    "senseId": "CEEC108-L3-0262-S002",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "v. 滴下；滴水",
+    "options": [],
+    "correctAnswer": "drip",
+    "acceptedAnswers": [
+     "drip"
+    ],
+    "explanation": "「滴下；滴水」(v.)的英文拼法是 drip(4 個字母)。",
+    "partOfSpeech": "v.",
+    "hint": {
+     "firstLetter": "d",
+     "letterCount": 4,
+     "partOfSpeech": "v."
+    },
+    "dedupeGroup": "DG-CEEC108-L3-0262-S002-SPELL",
+    "source": "derived",
+    "ruleId": "R-spelling",
+    "ruleVersion": "1.3.0",
+    "review": {
+     "status": "pending",
+     "author": "tools/build_derived.mjs",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0262-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0262-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0262",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "review": {
+    "sample": "formal",
+    "reviewNo": "416",
+    "decision": "rule-fix",
+    "severity": "severe",
+    "verdictCode": "COMP",
+    "reasonZh": "drop 可描述液滴落下；drip onto sth 無法排除 drop onto sth。",
+    "suggestionZh": "D-20 登錄語義「滴下」；可另試 drip with water，但不要假定登錄後構式能保留題目。",
+    "approval": "recommendation_only"
+   },
+   "effectiveSkipReason": "hint-not-unique",
+   "mechanismZh": "精確登錄義與題幹中文義項相同或幾乎相同 (extClose)：競爭字登錄本身使拼字題答案不唯一 (hint-not-unique)；derived-holds.json phase-hold 另作可追溯紀錄",
+   "recoveryZh": "恢復條件：ChatGPT 確認可排除 drop 的構式或語境 (例：教材既有搭配；不得新編英文內容) 並通過答案唯一性重新檢查，經 Howard 核准解除暫緩。競爭字登錄維持。"
+  },
+  {
+   "questionId": "Q-CEEC108-L3-0412-S001-SPD01",
+   "senseId": "CEEC108-L3-0412-S001",
+   "formId": "CEEC108-L3-0412-F01",
+   "entryId": "CEEC108-L3-0412",
+   "answer": "horrible",
+   "competitor": "horrific",
+   "competitorPos": "adj.",
+   "competitorMeaningZh": "可怕的",
+   "originalSha256": "5e8906fae75b72cb8f7868a225b684b2ccee4da3ee6a66fd919012263dd5e8a6",
+   "originalRuleVersion": "1.3.0",
+   "originalQuestion": {
+    "questionId": "Q-CEEC108-L3-0412-S001-SPD01",
+    "questionType": "spelling",
+    "entryId": "CEEC108-L3-0412",
+    "formId": "CEEC108-L3-0412-F01",
+    "senseId": "CEEC108-L3-0412-S001",
+    "officialLevel": 3,
+    "cefr": "B1",
+    "questionText": "adj. 可怕的；糟糕的",
+    "options": [],
+    "correctAnswer": "horrible",
+    "acceptedAnswers": [
+     "horrible"
+    ],
+    "explanation": "「可怕的；糟糕的」(adj.)的英文拼法是 horrible(8 個字母)。",
+    "partOfSpeech": "adj.",
+    "hint": {
+     "firstLetter": "h",
+     "letterCount": 8,
+     "partOfSpeech": "adj."
+    },
+    "dedupeGroup": "DG-CEEC108-L3-0412-S001-SPELL",
+    "source": "derived",
+    "ruleId": "R-spelling",
+    "ruleVersion": "1.3.0",
+    "review": {
+     "status": "pending",
+     "author": "tools/build_derived.mjs",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L3-0412-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0412-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L3-0412",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "review": {
+    "sample": "formal",
+    "reviewNo": "422",
+    "decision": "rule-fix",
+    "severity": "severe",
+    "verdictCode": "COMP",
+    "reasonZh": "horrific 表可怕的，與 horrible 部分義重疊；experience/smell 皆可能。",
+    "suggestionZh": "D-20 登錄，暫緩裸拼字題；不修改 acceptedAnswers。",
+    "approval": "recommendation_only"
+   },
+   "effectiveSkipReason": "hint-not-unique",
+   "mechanismZh": "精確登錄義與題幹中文義項相同或幾乎相同 (extClose)：競爭字登錄本身使拼字題答案不唯一 (hint-not-unique)；derived-holds.json phase-hold 另作可追溯紀錄",
+   "recoveryZh": "恢復條件：取得可排除 horrific 的已核准構式或教材修訂 (ChatGPT 審定)，重新檢查答案唯一性後經 Howard 核准解除暫緩；不得把 horrific 加入 acceptedAnswers。"
+  },
+  {
+   "questionId": "Q-CEEC108-L5-0984-S001-SPD01",
+   "senseId": "CEEC108-L5-0984-S001",
+   "formId": "CEEC108-L5-0984-F01",
+   "entryId": "CEEC108-L5-0984",
+   "answer": "weird",
+   "competitor": "wacky",
+   "competitorPos": "adj.",
+   "competitorMeaningZh": "古怪的；異想天開的",
+   "originalSha256": "cd033ca658e221956ec441187d5d59dae243fd6976c201d5de8059bd6b330975",
+   "originalRuleVersion": "1.3.0",
+   "originalQuestion": {
+    "questionId": "Q-CEEC108-L5-0984-S001-SPD01",
+    "questionType": "spelling",
+    "entryId": "CEEC108-L5-0984",
+    "formId": "CEEC108-L5-0984-F01",
+    "senseId": "CEEC108-L5-0984-S001",
+    "officialLevel": 5,
+    "cefr": "B2",
+    "questionText": "adj. 怪異的",
+    "options": [],
+    "correctAnswer": "weird",
+    "acceptedAnswers": [
+     "weird"
+    ],
+    "explanation": "「怪異的」(adj.)的英文拼法是 weird(5 個字母)。",
+    "partOfSpeech": "adj.",
+    "hint": {
+     "firstLetter": "w",
+     "letterCount": 5,
+     "partOfSpeech": "adj."
+    },
+    "dedupeGroup": "DG-CEEC108-L5-0984-S001-SPELL",
+    "source": "derived",
+    "ruleId": "R-spelling",
+    "ruleVersion": "1.3.0",
+    "review": {
+     "status": "pending",
+     "author": "tools/build_derived.mjs",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L5-0984-S001",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0984-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L5-0984",
+      "revision": 1,
+      "role": "answer"
+     }
+    ]
+   },
+   "review": {
+    "sample": "formal",
+    "reviewNo": "726",
+    "decision": "rule-fix",
+    "severity": "severe",
+    "verdictCode": "COMP",
+    "reasonZh": "wacky 表古怪、異想天開，與「怪異的」重疊；noise/feeling 不保證排除。",
+    "suggestionZh": "D-20 登錄「古怪的；異想天開的」，保留語氣差別；重跑碰撞檢查。",
+    "approval": "recommendation_only"
+   },
+   "effectiveSkipReason": "howard-phase-hold",
+   "mechanismZh": "精確登錄義與題幹中文不構成意思相近 (extClose 不成立；不擴大字義)，競爭字登錄不會排除此題；依 Howard 核准以 derived-holds.json phase-hold 暫緩命題",
+   "recoveryZh": "恢復條件：ChatGPT 審定 wacky 與「怪異的」的重疊範圍及可區分的構式 (或教材精確化字義)，重新檢查答案唯一性後經 Howard 核准解除暫緩。"
+  },
+  {
+   "questionId": "Q-CEEC108-L6-0891-S002-SPD01",
+   "senseId": "CEEC108-L6-0891-S002",
+   "formId": "CEEC108-L6-0891-F01",
+   "entryId": "CEEC108-L6-0891",
+   "answer": "surge",
+   "competitor": "swell",
+   "competitorPos": "v.",
+   "competitorMeaningZh": "增加；膨脹(數量或規模)",
+   "originalSha256": "ed9112c69c0f9eb8dc3adf8e7ee39b0f5100496a81ba6bca11619ee2be91b253",
+   "originalRuleVersion": "1.3.0",
+   "originalQuestion": {
+    "questionId": "Q-CEEC108-L6-0891-S002-SPD01",
+    "questionType": "spelling",
+    "entryId": "CEEC108-L6-0891",
+    "formId": "CEEC108-L6-0891-F01",
+    "senseId": "CEEC108-L6-0891-S002",
+    "officialLevel": 6,
+    "cefr": "C1",
+    "questionText": "vi. 激增；湧動",
+    "options": [],
+    "correctAnswer": "surge",
+    "acceptedAnswers": [
+     "surge"
+    ],
+    "explanation": "「激增；湧動」(vi.)的英文拼法是 surge(5 個字母)。",
+    "partOfSpeech": "vi.",
+    "hint": {
+     "firstLetter": "s",
+     "letterCount": 5,
+     "partOfSpeech": "vi."
+    },
+    "dedupeGroup": "DG-CEEC108-L6-0891-S002-SPELL",
+    "source": "derived",
+    "ruleId": "R-spelling",
+    "ruleVersion": "1.3.0",
+    "review": {
+     "status": "pending",
+     "author": "tools/build_derived.mjs",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L6-0891-S002",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0891-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L6-0891",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "review": {
+    "sample": "formal",
+    "reviewNo": "846",
+    "decision": "rule-fix",
+    "severity": "severe",
+    "verdictCode": "COMP",
+    "reasonZh": "swell 表逐漸或大量增加，surge 強調突然急劇增加；現有激增／湧動提示仍寬。",
+    "suggestionZh": "D-20 詞義宜「增加；膨脹（數量或規模）」而非單純激增，測試語義接近度與價格構式。",
+    "approval": "recommendation_only"
+   },
+   "effectiveSkipReason": "howard-phase-hold",
+   "mechanismZh": "精確登錄義與題幹中文不構成意思相近 (extClose 不成立；不擴大字義)，競爭字登錄不會排除此題；依 Howard 核准以 derived-holds.json phase-hold 暫緩命題",
+   "recoveryZh": "恢復條件：ChatGPT 審定 swell 與 surge「激增；湧動」的區分方式 (價格構式等已核准搭配或教材精確化字義)，重新檢查答案唯一性後經 Howard 核准解除暫緩。"
+  },
+  {
+   "questionId": "Q-CEEC108-L1-0693-S003-SPD01",
+   "senseId": "CEEC108-L1-0693-S003",
+   "formId": "CEEC108-L1-0693-F01",
+   "entryId": "CEEC108-L1-0693",
+   "answer": "race",
+   "competitor": "rush",
+   "competitorPos": "vi.",
+   "competitorMeaningZh": "迅速移動",
+   "originalSha256": "10da4da1539cbed1c69798a0eba3f29b04308fb60a9849b6e0a3a6e562805561",
+   "originalRuleVersion": "1.3.0",
+   "originalQuestion": {
+    "questionId": "Q-CEEC108-L1-0693-S003-SPD01",
+    "questionType": "spelling",
+    "entryId": "CEEC108-L1-0693",
+    "formId": "CEEC108-L1-0693-F01",
+    "senseId": "CEEC108-L1-0693-S003",
+    "officialLevel": 1,
+    "cefr": "A2",
+    "questionText": "vi. 競速；迅速移動",
+    "options": [],
+    "correctAnswer": "race",
+    "acceptedAnswers": [
+     "race"
+    ],
+    "explanation": "「競速；迅速移動」(vi.)的英文拼法是 race(4 個字母)。",
+    "partOfSpeech": "vi.",
+    "hint": {
+     "firstLetter": "r",
+     "letterCount": 4,
+     "partOfSpeech": "vi."
+    },
+    "dedupeGroup": "DG-CEEC108-L1-0693-S003-SPELL",
+    "source": "derived",
+    "ruleId": "R-spelling",
+    "ruleVersion": "1.3.0",
+    "review": {
+     "status": "pending",
+     "author": "tools/build_derived.mjs",
+     "revision": 0
+    },
+    "dependsOn": [
+     {
+      "id": "CEEC108-L1-0693-S003",
+      "revision": 1,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0693-F01",
+      "revision": 0,
+      "role": "answer"
+     },
+     {
+      "id": "CEEC108-L1-0693",
+      "revision": 0,
+      "role": "answer"
+     }
+    ]
+   },
+   "review": {
+    "sample": "targeted",
+    "reviewNo": "186",
+    "decision": "rule-fix",
+    "severity": "severe",
+    "verdictCode": "COMP",
+    "reasonZh": "rush 可迅速移動，race 亦可；race against sb 較能限制競速義。",
+    "suggestionZh": "D-20 登錄迅速移動；如另案保留 race，需先修正構式感知碰撞流程並驗證。",
+    "approval": "recommendation_only"
+   },
+   "effectiveSkipReason": "hint-not-unique",
+   "mechanismZh": "精確登錄義與題幹中文義項相同或幾乎相同 (extClose)：競爭字登錄本身使拼字題答案不唯一 (hint-not-unique)；derived-holds.json phase-hold 另作可追溯紀錄",
+   "recoveryZh": "恢復條件：取得可限定競速義的已核准構式 (例：教材既有 race against sb) 並修正構式感知碰撞流程、重新驗證答案唯一性，經 Howard 核准解除暫緩。"
+  }
+ ]
+}

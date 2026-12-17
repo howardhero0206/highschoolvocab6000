@@ -146,6 +146,8 @@ class Ctx:
         self.content = Path(content)
         self.rules = L.load_json(self.content / 'quiz-rules.json')
         self.versions = {r['ruleId']: r['version'] for r in self.rules['rules']}
+        # Phase 5.1 D2：規則改版後，已授權且雜湊相同的固定題可保留在 pinnedVersions 列出的舊版本 (與 v6klib.validate_questions 相同)
+        self.pinned_versions = {r['ruleId']: list(r.get('pinnedVersions') or []) for r in self.rules['rules']}
         docs = L.active_content_docs(self.content)
         self.cix = L.content_index(docs)
         self.pilot_batches = sorted(d['batchId'] for d in docs if d['batchId'].split('-')[2][:3] == '000')
@@ -300,7 +302,10 @@ def schema_ok(ctx, ids):
         if b:
             probs[qid].append('資格閘門：' + b)
         if q.get('ruleVersion') != ctx.versions.get(q.get('ruleId')):
-            probs[qid].append(f"規則版本 {q.get('ruleVersion')} 不是目前版本 {ctx.versions.get(q.get('ruleId'))}")
+            pinned_ok = (q.get('ruleVersion') in ctx.pinned_versions.get(q.get('ruleId'), [])
+                         and qid in ctx.auth and ctx.auth[qid][1] == ctx.qhash(qid))
+            if not pinned_ok:
+                probs[qid].append(f"規則版本 {q.get('ruleVersion')} 不是目前版本 {ctx.versions.get(q.get('ruleId'))}")
     return probs
 
 

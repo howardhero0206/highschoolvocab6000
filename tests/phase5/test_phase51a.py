@@ -24,6 +24,7 @@ import derived_review_pack as P  # noqa: E402
 MATCH4 = ['Q-CEEC108-L3-0003-S001-MAD01', 'Q-CEEC108-L5-0037-S001-MAD01', 'Q-CEEC108-L6-0058-S001-MAD01', 'Q-CEEC108-L6-0065-S001-MAD01']
 STAGE1 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE1_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 19:40 逐題授權 990 題
 STAGE2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1b' / 'HOWARD_STAGE2_AUTHORIZATION.json')['questions'])   # Howard 2026-12-15 22:25 豁免 TTS 實機驗收，逐題授權聽力 182 題
+D2 = sorted(x['questionId'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions'])   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北)：12 單位整級授權 16,531 題
 TYPED = ('spelling', 'listen-spell', 'cloze-typing')
 
 
@@ -49,6 +50,9 @@ def pre_stage1_authorization(content):
     pd = L.load_json(pp)
     pd['questions'] = [q for q in pd.get('questions') or [] if q['questionId'] in m4]
     pp.write_text(json.dumps(pd, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # Phase 5.1 D2：中翻英、拼字改版 1.3.0 後，v0.16.1 授權題固定在 1.2.0 (pinnedVersions)；撤銷授權的暫存副本改用目前規則的組題結果
+    # (等同撤銷授權後重新執行 build_derived)，否則固定版本題目沒有授權會被驗證拒絕 (rule-pinned-unauthorized)
+    L.revert_unauthorized_pinned(content)
 
 
 QS = all_candidates()
@@ -90,10 +94,10 @@ class EligibilityTests(unittest.TestCase):
         for q in QS:
             if q['questionType'] == 'matching':
                 self.assertEqual(len(L.question_senses(q)), 4)
-        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題) 都沒有暫不出題字義，雜湊未變
+        # 已授權題目 (4 組配對＋v0.16.1 Howard 逐題授權 990 題＋v0.16.2 聽力 182 題＋Phase 5.1 D2 整級授權 16,531 題) 都沒有暫不出題字義，雜湊未變
         auth = {x['questionId']: x['sha256'] for a in RULES['authorized'] for x in a['questions']}
         byid = {q['questionId']: q for q in QS}
-        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2))
+        self.assertEqual(sorted(auth), sorted(MATCH4 + STAGE1 + STAGE2 + D2))
         for qid, h in auth.items():
             self.assertEqual(L.question_hash(byid[qid]), h)
 
@@ -115,8 +119,17 @@ class EligibilityTests(unittest.TestCase):
         c = Counter(q['questionType'] for q in QS)
         # Phase 5.1b 引擎 1.3.0 (D1 Pilot 共同規則修正) 後：54,667 → 54,572 (只移除 95 題、不新增；配對 853 不變)
         # Phase 5.1b Final (D1 完整複審後)：54,572 → 54,531 (Howard 同意現階段暫不開放 39 題＋calm／cool 拼字及填空 2 題；不新增)
-        self.assertEqual(len(QS), 54531)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8966, 'spelling': 8079, 'cloze-typing': 8401, 'listening': 3272,
+        # Phase 5.1 D2 Remediation (引擎 1.4.0；ChatGPT D2 FINAL＋延伸審查的共同規則)：54,531 → 54,402
+        # (中翻英 −35、拼字 −48、例句填空 −46，只移除、不新增；英翻中、聽力、詞性辨識、配對逐題不變；每一題移除原因記錄在略過紀錄)
+        # Phase 5.1 D2 Remediation A (引擎 1.5.0；中翻英、拼字 1.4.0)：54,402 → 54,397 (D-20：Howard 核准五題拼字暫緩，只移除、不新增；
+        # 其他題型逐題不變 (D-20 競爭字對例句填空以 deferredFor 暫緩、D4 母體不變)；移除原因記錄在 content/review/phase5-1-d2/D2_D20_SUSPENSION.json)
+        # Phase 5.1 D2 Remediation B (引擎 1.6.0；中翻英、拼字 1.5.0；Howard 2026-12-16 18:46 台北核准)：54,397 → 54,372
+        # (中翻英 −12、拼字 −13：Howard 核准逐題暫緩 24 題＋perfect 中翻英同類誘答不足自動停出；只移除、不新增；其他題型逐題不變)
+        # Phase 5.1 D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准；規則不改版)：54,372 → 54,371
+        # (拼字 −1：miniature 逐題暫緩；some、rather 中翻英只改誘答不增減；其他題型逐題不變)
+        # Phase 5.1 D2 Main Sync (Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩；規則不改版)：54,371 → 54,370 (拼字 −1；其他題型逐題不變)
+        self.assertEqual(len(QS), 54370)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8011, 'cloze-typing': 8355, 'listening': 3272,
                                      'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):
@@ -266,7 +279,10 @@ class SamplingTests(unittest.TestCase):
         cls.ctx = P.Ctx(ROOT / 'content')
 
     def test_reproducible(self):
-        for b in ('D2', 'D4'):
+        # Phase 5.1 D2 正式授權後 D2 待審母體為 0 (16,531 題已整級授權，抽樣結果由 D2 審查紀錄的母體鎖定保存，test_phase51_d2_auth 另測)；
+        # 改以仍待審的 D3、D4 驗證固定種子可重現
+        self.assertEqual(P.plan_batch(self.ctx, 'D2', 'seed-A')[0], [])
+        for b in ('D3', 'D4'):
             s1, st1 = P.plan_batch(self.ctx, b, 'seed-A')
             s2, st2 = P.plan_batch(self.ctx, b, 'seed-A')
             self.assertEqual(s1, s2)
@@ -295,7 +311,10 @@ class SamplingTests(unittest.TestCase):
             self.assertFalse(s & d1, f'{b} 與 D1 重複')
             self.assertFalse(s & allp)
             allp |= s
-        self.assertEqual(len(allp) + len(d1), len(QS))
+        # Phase 5.1 D2 正式授權後，D2 的 16,531 題已整級授權 (不再屬於待審母體)，另列為一組，與各批次不重疊
+        d2auth = set(D2)
+        self.assertFalse(d2auth & (allp | d1))
+        self.assertEqual(len(allp) + len(d1) + len(d2auth), len(QS))
         for qid in d1:
             self.assertTrue(self.ctx.pilot_related(self.ctx.questions[qid]))
 
