@@ -344,10 +344,13 @@ try {
     const shown = await ev(p, () => [...document.querySelectorAll('.qz-options .qz-opt-wrap')].map(w => { const s = w.querySelector('.fav-star'); return s ? (s.dataset.favEntry ? 'e:' + s.dataset.favEntry : 's:' + s.dataset.favSid) : null; }));
     ok(`[F01] ${width}px 作答後：誘答的星星與規則相同 (字義／詞條／沒有)`, JSON.stringify(shown) === JSON.stringify(exp), `${JSON.stringify(shown)} / ${JSON.stringify(exp)}`);
     const wrap = p.locator('.qz-options .qz-opt-wrap').nth(di);
-    const gloss = await wrap.locator('.qz-entry-gloss').innerText().catch(() => '');
-    const text = await wrap.locator('.qz-opt-text').innerText();
+    // 依元素順序比對 (解析可能以選項英文開頭，不能用文字位置判斷)：選項文字 → 字庫字義 → 誘答解析
+    const lines = await wrap.locator('.qz-opt-text > span').evaluateAll(els => els.map(e => ({ cls: e.className, text: e.textContent })));
     const rat = q.options[di].rationaleZh;
-    ok(`[F02] ${width}px 誘答「${q.options[di].text}」下方顯示字庫字義，誘答解析保留`, gloss.length > 1 && (!rat || text.includes(rat.slice(0, 8))) && text.indexOf(gloss) < (rat ? text.indexOf(rat.slice(0, 8)) : Infinity), `${gloss} | ${rat.slice(0, 20)}`);
+    const gi = lines.findIndex(l => /\bqz-entry-gloss\b/.test(l.cls));
+    const gloss = gi >= 0 ? lines[gi].text : '';
+    const ri = rat ? lines.findIndex(l => l.text === rat) : -1;
+    ok(`[F02] ${width}px 誘答「${q.options[di].text}」下方顯示字庫字義，誘答解析保留`, gi === 1 && lines[0].text === q.options[di].text && gloss.length > 1 && (!rat || ri === gi + 1), `${gloss} | ${(rat || '').slice(0, 20)} | ${JSON.stringify(lines.map(l => l.cls))}`);
     const star = wrap.locator('.fav-star');
     ok(`[F02] ${width}px 詞條星星名稱「收藏詞條：…」、提示「加入單字本(整個詞条)」`.replace('条', '條'), /^收藏詞條：.+/.test(await star.getAttribute('aria-label')) && (await star.getAttribute('title')) === '加入單字本(整個詞條)' && (await star.getAttribute('aria-pressed')) === 'false', await star.getAttribute('aria-label'));
     const st0 = await cur(p);
