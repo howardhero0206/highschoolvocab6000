@@ -11,8 +11,16 @@
 import * as F from '../srs/fsrs.js';
 import * as M from '../srs/model.js';
 import { dayIndex, dayStartOfIndex, DAY, MINUTE } from '../srs/time.js';
+import { recommendations } from '../analytics/diagnose53.js';
 import { roundAt, touchedAt } from './activity.js';
 import { planSpan, dayType, countDays, keyToIdx, idxToKey, MULTI_SENSE_MIN, HIGH_FREQ_YEARS, FOCUS_KEYS } from './model.js';
+
+export function confirmedErrors(eligibleIds, diagnosedSenses) {
+  const eligible = new Set(eligibleIds);
+  const supported = diagnosedSenses.filter(d =>
+    eligible.has(d.senseId) && d.action === 'inspect_errors' && d.obs.enough);
+  return recommendations(supported).map(d => d.senseId);
+}
 
 /* ------------------------------ 時間估算 ------------------------------ */
 /* 初始估算值(秒)：還沒有足夠紀錄時使用，畫面上會標示「初始估算」 */
@@ -290,11 +298,16 @@ export function computeStatus(plan, ctx) {
   const todayLearn = active && plan.tasks.new && learnTypes.includes(type);
 
   /* 智慧複習：範圍內目前可複習的字義(到期、逾期、學習步驟已到時間) */
-  let availNow = 0, overdue = 0;
+  let availNow = 0, overdue = 0, nextReviewAt = Infinity;
   sc.ids.forEach(sid => {
     const st = ctx.getState(sid);
     if (!st || !st.mem || done.review.has(sid)) return;
-    if (M.isAvailable(st, now)) { availNow++; if (M.dueBucket(st, now) === 'overdue') overdue++; }
+    if (M.isAvailable(st, now)) {
+      availNow++;
+      if (M.dueBucket(st, now) === 'overdue') overdue++;
+    } else if (st.status !== 'review') {
+      nextReviewAt = Math.min(nextReviewAt, st.due - M.RULE.learnAheadMin * MINUTE);
+    }
   });
   const studyDay = active && (type === 'study' || type === 'final');
   const rcap = plan.load.reviewCap;
@@ -325,6 +338,10 @@ export function computeStatus(plan, ctx) {
     finalDaysLeft = countDays(plan, today, span.e, ['final'], span);
     if (isFinal && active) finalTarget = Math.min(plan.load.finalPerDay, finalUncovered0, ceilDiv(finalUncovered0, finalDaysLeft) || 0);
   }
+  /* Phase 5.5：考前總複習還沒開始時，預估圖表的考前重點以目前的重點字義數估算 (之後新學的字義在 project 內加入)；
+     只影響預估，不改今天的任務與重點清單 */
+  const finalPending = !fin && span.finalDays > 0 && today < span.finalStart;
+  const finalEstimate = finalPending ? finalCandidates(plan, sc, ctx).length : finalUncovered0;
 
   /* 今天的新字義目標：平滑(避免暴增)＋時間預算(先留時間給到期複習) */
   const t = k => (times[k] ? times[k].sec : 0);
@@ -352,7 +369,7 @@ export function computeStatus(plan, ctx) {
   const sched = ctx.schedCache || scheduledLoad(sc.ids, ctx.getState, now, Math.max(horizon, today));
   const proj = project(plan, { today, span, sched, times, remaining0, newToday: newTarget, doneNewToday: done.new.size,
     reviewDoneToday: done.review.size, reviewTarget, quizTarget, errorsTarget, focusTargets: FOCUS_KEYS.reduce((n, k) => n + focus[k].target, 0),
-    finalUncovered0, finalDaysLeft, learnTypes, learnEnd, errAvail: errAvail + done.errors.size, learnedCount: learnedIds.length });
+    finalUncovered0: finalEstimate, finalPending, finalDaysLeft, learnTypes, learnEnd, errAvail: errAvail + done.errors.size, learnedCount: learnedIds.length });
 
   /* 任務 */
   const T = (key, target, doneN, sec, extra = {}) => ({ key, target, done: doneN, remaining: Math.max(0, target - doneN), sec,
@@ -383,7 +400,7 @@ export function computeStatus(plan, ctx) {
   const status = {
     plan, now, today, type, sc, counts, remainingIds, remaining0, done, tasks, totals, dates, times, fin,
     pace: { required: Number.isFinite(required) ? required : null, cap, pace, newTarget, notes, mode: plan.rebalance, learnDaysLeft: Math.max(0, learnDaysLeft) },
-    review: { availNow, overdue, target: reviewTarget },
+    review: { availNow, overdue, target: reviewTarget }, nextReviewAt,
     projection: proj,
   };
   status.warnings = warningsFor(status);
@@ -411,10 +428,12 @@ export function project(plan, o) {
   let backlog = 0;
   let finishIdx = o.remaining0 <= 0 ? o.today - 1 : null;
   let finalLeft = o.finalUncovered0;
+  let learnedBefore = 0;   // 考前總複習開始前預估新學的字義 (學過就列入考前重點；finalAllowNew 時重點本來就含未學字義)
   let overBudget = 0, budgetLimited = 0, peak = 0, sumMin = 0, nStudy = 0;
   const limit = Math.min(o.span.e, o.today + 730);
   for (let i = o.today; i <= limit; i++) {
     const type = plan.status === 'paused' && i === o.today ? 'paused' : dayType(plan, i, o.span);
+    if (o.finalPending && i === o.span.finalStart && !plan.finalAllowNew) finalLeft += Math.max(0, learnedBefore - (o.doneNewToday || 0));
     const load = backlog + (o.sched.get(i) || 0) + Math.round((extra.get(i) || 0) * LAPSE_FACTOR * 100) / 100;
     const row = { idx: i, type, new: 0, reviews: 0, backlog: 0, quiz: 0, errors: 0, focus: 0, final: 0, minutes: 0, limited: false };
     const study = plan.status !== 'archived' && plan.status !== 'completed' && (type === 'study' || type === 'final');
@@ -459,6 +478,7 @@ export function project(plan, o) {
       backlog = load;
       if (i === o.today && o.doneNewToday > 0) { remP -= Math.min(remP, o.doneNewToday); row.new = o.doneNewToday; if (remP <= 0 && finishIdx == null) finishIdx = i; }
     }
+    if (o.finalPending && i < o.span.finalStart) learnedBefore += row.new;
     row.backlog = Math.round(backlog);
     days.push(row);
   }

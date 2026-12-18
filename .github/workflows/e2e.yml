@@ -178,3 +178,26 @@ jobs:
           name: e2e-results-5.4c
           path: e2e-phase5-4c.json
           if-no-files-found: ignore
+
+  # Phase 5.5：個人化今日任務排序、複習負擔預估、資料相容及 10 萬筆效能 E2E。另開工作，不影響既有檢查名稱及 60 分鐘上限。
+  e2e-55:
+    name: e2e-5.5
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: Phase 5.5 E2E (今日任務排序、跨分頁／臺北跨日、預估圖表＝表格、320px／200%／深色／axe、備份還原、草稿、H-2、離線、10 萬筆錯題優先一致與效能)
+        run: node tests/e2e/phase5-5.mjs --out e2e-phase5-5.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-5.5
+          path: e2e-phase5-5.json
+          if-no-files-found: ignore
