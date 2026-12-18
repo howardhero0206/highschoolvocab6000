@@ -267,12 +267,16 @@ try {
     await p.waitForFunction(s => document.querySelector(`.qz-item[data-i="0"] .qz-opt-star[data-fav-sid="${s}"]`).getAttribute('aria-pressed') === 'false', sid0);
     ok('[B03] 結果回顧按主要按鈕取消：星星同步', !(await isFav(p, sid0)));
     if (await p.locator('[data-res="paper"]').count()) {
+      // 錯題重測資格算完後結果頁會重繪 (按鈕位置下移)：等重繪完成再按「完整試卷」，並確認進入完整試卷畫面
+      await p.waitForFunction(() => !document.querySelector('[data-retest="pending"]'), null, { timeout: 15000 }).catch(() => null);
       await p.click('[data-res="paper"]');
+      await p.waitForSelector('.qz-paper .qz-item', { timeout: 15000 }).catch(() => null);
       const total = valid.reduce((a, b) => a + b, 0);
       // 完整試卷重繪完成後再計數
       await p.waitForFunction(({ n, total }) => document.querySelectorAll('.qz-item').length === n && document.querySelectorAll('.qz-options .fav-star').length === total, { n: qs.length, total }, { timeout: 10000 }).catch(() => null);
       const paper = await p.locator('.qz-options .fav-star').count();
-      ok('[B04] 完整試卷同樣有選項星星', paper === total, `${paper}`);
+      const where = paper === total ? '' : await ev(p, () => `${location.hash} | ${(document.querySelector('h1') || {}).textContent || ''} | items ${document.querySelectorAll('.qz-item').length} | paper ${!!document.querySelector('.qz-paper')}`);
+      ok('[B04] 完整試卷同樣有選項星星', paper === total, `${paper}${where ? ' | ' + where : ''}`);
     }
     ok('[B05] 沒有頁面錯誤', !p.errs.length, p.errs.join(' | '));
     await p.context().close();
