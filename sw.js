@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '72e0dd721ba3';
+const BUILD = '488a312e160b';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -22,11 +22,11 @@ const CORE = [
   ["assets/icons/icon-512.png","fa1b74b37db183e6eb4151bd56ce0cefd46ad3509ffd045e9befac39bda0d807",19985],
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
-  ["css/analytics.css","da8093463dd58e60a460d28c2fa459244a1b856e885aa2fe8eb88c9049651605",28580],
-  ["css/app.css","4968993f290e7da5251557f656128ed1636443b42f2f79cb02c0db5a22f4b4fa",70956],
+  ["css/analytics.css","357697c411c376454444205b8d04f184bbf5b5f910cc87d05ad12daae75f7f8c",28603],
+  ["css/app.css","73e7aa86c39ba018171981e87e5c1309a327dd718736c0d697739cbfb1824558",71438],
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
-  ["css/mine.css","850fb7c4eb25bbe4e5f8aafd813c37bd6afc6394428db901cb229b84c3d12ac8",19136],
-  ["css/planner.css","c7687dd667ba1985e790ec51264f773319cc18347b9bcdf9e94a66153eae748d",27531],
+  ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
+  ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
   ["css/quiz.css","b8e877db70e24e368e7d4e5ab3a7626f0a5e0af7912a6aa43f589289f606aa7c",51735],
   ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
   ["css/tools.css","d8c15954308cb02aa0d145359ee462e7473a7884a300fd6ae1e8155ced3dec20",12173],
