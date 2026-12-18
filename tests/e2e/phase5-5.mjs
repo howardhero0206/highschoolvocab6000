@@ -442,10 +442,13 @@ try {
       await M.bank.loadBase(); await M.bank.loadTypes(types, [1, 2, 3, 4, 5, 6]);
       const pool = types.flatMap(t => M.bank.autoCandidatesOf(t).map(q => ({ t, q })));
       const now = Date.now(), DAY = 86400000;
+      // 作答時間一律在「今天」(臺北) 之前：原本 now − 3 小時起算，晚上執行時會有部分錯題落在今天而算成今日已重測，
+      // 錯題任務提早完成 (例 22:40 臺北 errors 107／100)，P-01 隨執行時刻失敗
+      const today0 = new Date(now); today0.setHours(0, 0, 0, 0);
       let x = 5402; const rnd = () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
       const results = [], attempts = [];
       for (let a = 0; a * 25 < N; a++) {
-        const at = now - Math.floor(rnd() * 120 * DAY) - 3 * 3600000, questions = [], answers = [];
+        const at = today0.getTime() - Math.floor(rnd() * 120 * DAY) - 3 * 3600000, questions = [], answers = [];
         for (let k = 0; k < 25 && a * 25 + k < N; k++) {
           const { t, q } = pool[Math.floor(rnd() * pool.length)];
           const o = rnd(), outcome = o < 0.6 ? 'correct' : o < 0.9 ? 'wrong' : 'unanswered';

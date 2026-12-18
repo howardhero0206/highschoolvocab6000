@@ -27,6 +27,7 @@ import v6klib as L  # noqa: E402
 
 QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']}
 FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')
+F4 = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd4_stem_expected.json')   # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：ambitious、anchor 例句填空及 administrate 詞性辨識改寫題幹
 BASE = FX['baseCommit']
 COMBINE = ('Q-CEEC108-L2-0176-S001-LID01', 'Q-CEEC108-L2-0176-S001-LSD01')
 EXCELLENT = 'Q-CEEC108-L1-0277-S001-LID01'
@@ -57,7 +58,9 @@ class Scope(unittest.TestCase):
         self.assertEqual(L.question_hash(QS[EXCELLENT]), FX['changed'][EXCELLENT]['to'])
         keep = sorted(q for q in QS if q not in FX['changed'])
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        agg = hashlib.sha256(''.join(f'{q}\t{L.question_hash(QS[q])}\n' for q in keep).encode()).hexdigest()
+        # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：3 題改寫題幹；以 d4_stem fixture 記錄的 8a99f03 完整雜湊 (與 44fcb2e 相同) 補回，其他 54,364 題仍實際計算
+        sha = {q: (F4['changed'][q]['from'] if q in F4['changed'] else L.question_hash(QS[q])) for q in keep}
+        agg = hashlib.sha256(''.join(f'{q}\t{sha[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
         # alongside 題庫內容不變 (只改畫面提示文字)，仍在 D4 母體
         self.assertIn(ALONGSIDE, QS)
@@ -146,12 +149,14 @@ class Relock(unittest.TestCase):
         return ids, sample, P.canon_sha(lock)
 
     def test_d3_d4_locks_unchanged(self):
-        """D3、D4 母體鎖定與 ChatGPT 審查包相同 (alongside 只改畫面文字，D4 判定 73 筆仍綁定)"""
+        """D3、D4 母體鎖定與 ChatGPT 審查包相同 (alongside 只改畫面文字，D4 判定 73 筆仍綁定)。
+        D4 之後因 PART04 rule-fix 3 題改寫題幹重新鎖定 (母體、樣本不變，只有題目 SHA 改變；見 test_phase51_d4_stem)"""
+        self.assertEqual(F4['locks']['D4']['previous']['populationLockSha256'], FX['locks']['D4']['populationLockSha256'])
         for b in ('D3', 'D4'):
             ids, sample, sha = self.lock(b)
             self.assertEqual(len(ids), FX['locks'][b]['population'], b)
             self.assertEqual(len(sample), FX['locks'][b]['sample'], b)
-            self.assertEqual(sha, FX['locks'][b]['populationLockSha256'], b)
+            self.assertEqual(sha, F4['locks']['D4']['populationLockSha256'] if b == 'D4' else FX['locks'][b]['populationLockSha256'], b)
 
     def test_d5_relock_and_carry_over(self):
         """D5 母體 10,925→10,923、樣本 590；combine 移出樣本、ketchup 補入；ChatGPT 72 筆判定中 70 筆 ID＋SHA 相同可承接"""
