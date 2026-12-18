@@ -9,7 +9,8 @@ import * as store from '../store.js';
 import * as srs from '../srs/engine.js';
 import * as M from '../srs/model.js';
 import * as qstore from '../quiz/qstore.js';
-import { diagnoseNow } from '../analytics/live53.js';
+import { retrievability } from '../srs/fsrs.js';
+import { diagnoseTargets } from './priority55.js';
 import { bySense, activeErrorSet, notebookItems, weakLists as quizWeakLists } from '../quiz/notebook.js';
 import { dayIndex, dayKey, MINUTE } from '../srs/time.js';
 import * as P from './pstore.js';
@@ -204,11 +205,22 @@ function eligibleErrors(st) {
   return sc.ids.filter(sid => ctx.activeErrors.has(sid) && !answeredToday(sc, sid, today));
 }
 
+/*
+  錯題優先 (Phase 5.5)：只診斷計畫內待重測的錯題字義 (priority55.diagnoseTargets，與全站 5.3B 診斷同規則、同 asOf，
+  每個字義的結果逐欄相同)，不必每次重算全站 10 萬筆紀錄。同一份紀錄版本、asOf 與字義清單只算一次。
+*/
+let prioMemo = null;
 function priorityErrors(st, ids) {
   if (st.plan.rebalance !== 'auto' || st.type !== 'study' || !ids.length ||
       !st.tasks.some(task => task.key === 'errors' && task.remaining > 0)) return [];
-  const result = diagnoseNow({ asOf: st.now });
-  return result ? confirmedErrors(ids, result.diag.senses) : [];
+  if (!data || !qstore.isReady()) return [];
+  const key = `${version}|${st.now}|${ids.join(',')}`;
+  if (prioMemo && prioMemo.key === key) return prioMemo.out.slice();
+  const senses = diagnoseTargets({ data, results: qstore.allResults(), attempts: qstore.allAttempts(), ids, asOf: st.now,
+    acc: { level: sid => store.getSenseLevel(sid), state: sid => srs.getState(sid), retrievability, isAvailable: M.isAvailable } });
+  const out = confirmedErrors(ids, senses);
+  prioMemo = { key, out };
+  return out.slice();
 }
 
 /*

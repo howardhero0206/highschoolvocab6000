@@ -138,7 +138,7 @@ export function loadChart(days, { title = '每日預估學習量', maxDays = 28,
     <p class="sr-only">${esc(title)}，共 ${n} 天；詳細數字請展開下方表格。</p>
     <p class="pl-note">假設未來的複習評價為 Good。順延量是當日結束時預估仍待複習的數量，留到下一個學習日。</p>
     <details class="pl-table-details"><summary>以表格檢視</summary>
-      <div class="table-wrap"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">新字義</th><th scope="col" class="num">智慧複習</th><th scope="col" class="num">考前重點</th><th scope="col" class="num">日末順延</th><th scope="col" class="num">預估時間</th></tr></thead>
+      <div class="table-wrap" role="region" aria-label="${esc(title)}表格" tabindex="0"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">新字義</th><th scope="col" class="num">智慧複習</th><th scope="col" class="num">考前重點</th><th scope="col" class="num">日末順延</th><th scope="col" class="num">預估時間</th></tr></thead>
       <tbody>${rows.map(r => `<tr><th scope="row">${esc(fmtIdx(r.idx))}</th><td>${esc(DAY_TYPE_LABEL[r.type] || '')}</td><td class="num">${fmtNum(r.new || 0)}</td><td class="num">${fmtNum(Math.round(r.reviews || 0))}</td><td class="num">${fmtNum(r.final || 0)}</td><td class="num">${fmtNum(r.backlog || 0)}</td><td class="num">${r.type === 'study' || r.type === 'final' ? `${Math.round(r.minutes)} 分` : '—'}</td></tr>`).join('')}</tbody></table></div>
     </details>
   </figure>`;
