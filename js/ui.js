@@ -77,12 +77,13 @@ export function toast(message, opts = {}) {
 }
 
 /* ------------------------------- 對話框 ------------------------------- */
-/* modal({ title, html, actions:[{label, kind, value}], onRender(el) }) → Promise<value|null> */
-export function modal({ title, html, actions, onRender }) {
+/* modal({ title, html, actions:[{label, kind, value}], onRender(el, close), cls }) → Promise<value|null>
+   onRender 的第二個參數 close(value) 讓內容區自己的按鈕關閉對話框；cls 加在外層 (例如手機底部選單樣式) */
+export function modal({ title, html, actions, onRender, cls }) {
   return new Promise(resolve => {
     const prevFocus = document.activeElement;
     const wrap = document.createElement('div');
-    wrap.className = 'modal-wrap';
+    wrap.className = 'modal-wrap' + (cls ? ' ' + cls : '');
     wrap.innerHTML = `<div class="scrim open" data-close></div>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <h2 id="modal-title">${esc(title)}</h2>
@@ -91,7 +92,10 @@ export function modal({ title, html, actions, onRender }) {
           `<button type="button" class="btn ${a.kind || ''}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div>
       </div>`;
     document.body.appendChild(wrap);
+    let closed = false;
     const done = v => {
+      if (closed) return;
+      closed = true;
       document.removeEventListener('keydown', onKey, true);
       wrap.remove();
       if (prevFocus && prevFocus.focus) prevFocus.focus();
@@ -111,7 +115,7 @@ export function modal({ title, html, actions, onRender }) {
       if (v === undefined) return; // 由 value() 回傳 undefined 表示不關閉
       done(v);
     });
-    if (onRender) onRender(wrap);
+    if (onRender) onRender(wrap, done);
     const first = wrap.querySelector('.modal-actions .btn.primary, .modal-actions .btn.danger-solid') || wrap.querySelector('.modal-actions .btn');
     if (first) first.focus();
   });
