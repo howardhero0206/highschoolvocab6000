@@ -79,6 +79,8 @@ async function axeRun(p) {
     return r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious').map(v => `${v.id}×${v.nodes.length} ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
   });
 }
+/* 答題後回饋區以平滑捲動移入畫面；捲動停止後才檢查 (捲動途中的位置只是動畫的一格，不是學生停留的畫面) */
+const scrollSettled = p => p.evaluate(() => new Promise(res => { let last = -1, same = 0; const t = () => { if (scrollY === last) { if (++same > 5) return res(); } else { same = 0; last = scrollY; } requestAnimationFrame(t); }; t(); }));
 const axeOk = (name, v) => ok(name, AXE && v && v.length === 0, AXE ? (v || []).join(' ;; ').slice(0, 400) : 'axe-core 未安裝 (請以 --axe 指定或 npm install axe-core)');
 
 async function answerCurrent(p, wrong) {
@@ -222,7 +224,7 @@ try {
     const after = await p.evaluate(async () => { const d = (await import('/highschoolvocab6000/js/quiz/qstore.js')).peekDraft(); return d && { id: d.attemptId, cur: d.cur, n: d.questions.length }; });
     ok('[首頁] 繼續作答回到同一份草稿與同一題 (不重開、不覆蓋)', after && after.id === before.id && after.cur === before.cur && after.n === before.n, JSON.stringify({ before, after }));
     /* 完成測驗 → 回饋、結果、錯題本 axe (V04) */
-    const fbAxe = await (async () => { await answerCurrent(p, true); return axeRun(p); })();
+    const fbAxe = await (async () => { await answerCurrent(p, true); await scrollSettled(p); return axeRun(p); })();
     axeOk('[無障礙] 練習模式答錯回饋畫面 axe critical／serious 0 (淺色)', fbAxe);
     for (let k = 0; k < 40; k++) {
       await p.click('[data-qz="next"]'); await p.waitForTimeout(150);
