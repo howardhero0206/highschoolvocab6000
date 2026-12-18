@@ -111,12 +111,25 @@ async function answerRest(p) {
   }
   await p.waitForSelector('.qz-res, .qz-item, [data-res]', { timeout: 15000 }).catch(() => null);
 }
+/* axe：整張卡片跑 WCAG 2.2 AA；收藏星星的 target-size 另外逐顆檢查——先把星星捲到畫面中央再跑。
+   手機底部的固定作答列 (sticky) 會蓋住剛好在畫面下緣的星星一部分 (只剩 11～18px)，那是捲動位置、
+   不是星星本身的大小；使用者會先捲到星星再點 (Phase 5.5 驗證 thread 探查：main 48e308d 42 個情境 7 個)。 */
 async function axeRun(p, sel) {
   if (!AXE) return null;
   if (!(await ev(p, () => !!window.axe))) await p.addScriptTag({ content: AXE });
   return ev(p, async s => {
-    const r = await window.axe.run({ include: [s] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
-    return r.violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => `${v.id}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
+    const fmt = r => r.violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => `${v.id}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
+    const root = document.querySelector(s);
+    const stars = root ? [...root.querySelectorAll('.fav-star')].filter(b => b.offsetParent) : [];
+    const out = fmt(await window.axe.run({ include: [s], exclude: stars.length ? [[s + ' .fav-star']] : [] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }));
+    // 星星的其他規則 (名稱、對比等) 在同一次一起檢查，只有 target-size 逐顆捲到中央後檢查
+    if (stars.length) out.push(...fmt(await window.axe.run({ include: [[s + ' .fav-star']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }, rules: { 'target-size': { enabled: false } } })));
+    for (const b of stars) {
+      b.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      out.push(...fmt(await window.axe.run(b, { runOnly: { type: 'rule', values: ['target-size'] } })));
+    }
+    return [...new Set(out)];
   }, sel);
 }
 /* 星星版面：44×44、在選項卡片內、不遮住代號／文字／對錯標記，點中心點到的是星星本身 */
