@@ -111,12 +111,25 @@ async function answerRest(p) {
   }
   await p.waitForSelector('.qz-res, .qz-item, [data-res]', { timeout: 15000 }).catch(() => null);
 }
+/* axe：整張卡片跑 WCAG 2.2 AA；收藏星星的 target-size 另外逐顆檢查——先把星星捲到畫面中央再跑。
+   手機底部的固定作答列 (sticky) 會蓋住剛好在畫面下緣的星星一部分 (只剩 11～18px)，那是捲動位置、
+   不是星星本身的大小；使用者會先捲到星星再點 (Phase 5.5 驗證 thread 探查：main 48e308d 42 個情境 7 個)。 */
 async function axeRun(p, sel) {
   if (!AXE) return null;
   if (!(await ev(p, () => !!window.axe))) await p.addScriptTag({ content: AXE });
   return ev(p, async s => {
-    const r = await window.axe.run({ include: [s] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
-    return r.violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => `${v.id}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
+    const fmt = r => r.violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => `${v.id}: ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
+    const root = document.querySelector(s);
+    const stars = root ? [...root.querySelectorAll('.fav-star')].filter(b => b.offsetParent) : [];
+    const out = fmt(await window.axe.run({ include: [s], exclude: stars.length ? [[s + ' .fav-star']] : [] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }));
+    // 星星的其他規則 (名稱、對比等) 在同一次一起檢查，只有 target-size 逐顆捲到中央後檢查
+    if (stars.length) out.push(...fmt(await window.axe.run({ include: [[s + ' .fav-star']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }, rules: { 'target-size': { enabled: false } } })));
+    for (const b of stars) {
+      b.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      out.push(...fmt(await window.axe.run(b, { runOnly: { type: 'rule', values: ['target-size'] } })));
+    }
+    return [...new Set(out)];
   }, sel);
 }
 /* 星星版面：44×44、在選項卡片內、不遮住代號／文字／對錯標記，點中心點到的是星星本身 */
@@ -344,10 +357,13 @@ try {
     const shown = await ev(p, () => [...document.querySelectorAll('.qz-options .qz-opt-wrap')].map(w => { const s = w.querySelector('.fav-star'); return s ? (s.dataset.favEntry ? 'e:' + s.dataset.favEntry : 's:' + s.dataset.favSid) : null; }));
     ok(`[F01] ${width}px 作答後：誘答的星星與規則相同 (字義／詞條／沒有)`, JSON.stringify(shown) === JSON.stringify(exp), `${JSON.stringify(shown)} / ${JSON.stringify(exp)}`);
     const wrap = p.locator('.qz-options .qz-opt-wrap').nth(di);
-    const gloss = await wrap.locator('.qz-entry-gloss').innerText().catch(() => '');
-    const text = await wrap.locator('.qz-opt-text').innerText();
+    // 依元素順序比對 (解析可能以選項英文開頭，不能用文字位置判斷)：選項文字 → 字庫字義 → 誘答解析
+    const lines = await wrap.locator('.qz-opt-text > span').evaluateAll(els => els.map(e => ({ cls: e.className, text: e.textContent })));
     const rat = q.options[di].rationaleZh;
-    ok(`[F02] ${width}px 誘答「${q.options[di].text}」下方顯示字庫字義，誘答解析保留`, gloss.length > 1 && (!rat || text.includes(rat.slice(0, 8))) && text.indexOf(gloss) < (rat ? text.indexOf(rat.slice(0, 8)) : Infinity), `${gloss} | ${rat.slice(0, 20)}`);
+    const gi = lines.findIndex(l => /\bqz-entry-gloss\b/.test(l.cls));
+    const gloss = gi >= 0 ? lines[gi].text : '';
+    const ri = rat ? lines.findIndex(l => l.text === rat) : -1;
+    ok(`[F02] ${width}px 誘答「${q.options[di].text}」下方顯示字庫字義，誘答解析保留`, gi === 1 && lines[0].text === q.options[di].text && gloss.length > 1 && (!rat || ri === gi + 1), `${gloss} | ${(rat || '').slice(0, 20)} | ${JSON.stringify(lines.map(l => l.cls))}`);
     const star = wrap.locator('.fav-star');
     ok(`[F02] ${width}px 詞條星星名稱「收藏詞條：…」、提示「加入單字本(整個詞条)」`.replace('条', '條'), /^收藏詞條：.+/.test(await star.getAttribute('aria-label')) && (await star.getAttribute('title')) === '加入單字本(整個詞條)' && (await star.getAttribute('aria-pressed')) === 'false', await star.getAttribute('aria-label'));
     const st0 = await cur(p);
