@@ -30,6 +30,7 @@ import { createGsatView } from './views/gsat.js';
 import { createToolsView } from './views/tools.js';
 import * as speech from './flashcards/speech.js';
 import * as pwa from './pwa.js';
+import * as favstar from './favstar.js';
 
 const main = document.getElementById('main');
 let current = null;
@@ -318,6 +319,7 @@ async function boot() {
     renderSaveStatus(evt);
     if (evt.type !== 'saved') renderNav();
   });
+  favstar.install(); // 測驗中的個別字義星星收藏 (全站事件委派與狀態同步)
 
   try {
     await loadData();
