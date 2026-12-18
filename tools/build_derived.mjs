@@ -60,6 +60,8 @@
      B3P 軟類別：一般正解不用答語、時間標記、分配副詞、數值性質、順序指涉定語當誘答；軟類別正解優先同類；what／which 等疑問限定詞為限定詞 (PR10)；
           little 這類另有尺寸義項的限定詞當一般形容詞 (B3D)。
      SELONLY 競爭字 selectionOnly：只在中翻英選取誘答時比對 (單向，不進已知字義表)；構式提示登錄新增 priority、meaningFocus、showColZh (只作用於登錄的字義及題型)。
+     STEM-OVERRIDE (Phase 5.1 D4 PART04，Howard 2026-12-18 21:52 (台北) 指示，規則不改版)：content/derived-stem-overrides.json 逐題 (questionId) 替換
+          例句填空、詞性辨識的題幹句子及翻譯 (教材例句不變)；baseEn 須等於目前教材例句，改寫句仍走全部組題檢查，登錄未被使用即停止建置。
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
@@ -292,6 +294,7 @@ export function loadApproved(contentDir) {
   const ix = { infos, glossesOf, ipaWords, groupsOfWord, groupKeysOfWord, revs, batchOfLevel, officialVerbs, ext, competitors };
   ix.cueRegister = loadCueRegister(contentDir, infos);     // 1.4.0 CUE-CONSTRUCTION／SP-CUE-PRECISION
   ix.numberReview = loadNumberReview(contentDir, infos);   // 1.6.0 B1V2 語法數審查例外
+  ix.stemOverrides = loadStemOverrides(contentDir, infos); // STEM-OVERRIDE (D4 PART04)
   buildScaleIndexes(ix);
   ix.extBySpell = new Map();
   for (const w of ext.keys()) pushTo(ix.extBySpell, letterKey(w), w);
@@ -1208,6 +1211,58 @@ export function variantNoteZh(variants) {
   }).join('');
 }
 
+/* ------------------------------ STEM-OVERRIDE (Phase 5.1 D4 PART04)：逐題題幹改寫 ------------------------------ */
+/*
+  審查指出某一題的教材例句無法保證答案唯一 (例句填空) 或直接提示答案 (詞性辨識) 時，content/derived-stem-overrides.json 以 questionId
+  指定只替換該題的題幹句子、中文翻譯及目標字；教材例句 (Phase 4 結案凍結) 及同一例句的其他題型不變。
+  fail-closed：exampleId 必須是該字義的已核准例句、baseEn 逐字等於目前教材例句、questionId 與引擎產生的題號相同、每筆登錄都必須被使用。
+*/
+const STEM_TYPES = new Set(['cloze-typing', 'pos-choice']);
+export function loadStemOverrides(contentDir, infos) {
+  const p = join(contentDir, 'derived-stem-overrides.json');
+  const out = new Map();
+  if (!existsSync(p)) return out;
+  const seen = new Set();
+  for (const o of loadJSON(p).overrides || []) {
+    const tag = `derived-stem-overrides.json ${o.overrideId}`;
+    if (!/^DSO-\d{4}$/.test(o.overrideId || '') || seen.has(o.overrideId)) throw new Error(`${tag}：overrideId 格式錯誤或重複`);
+    seen.add(o.overrideId);
+    if (!STEM_TYPES.has(o.questionType)) throw new Error(`${tag}：questionType 只能是 cloze-typing、pos-choice`);
+    for (const k of ['questionId', 'exampleId', 'baseEn', 'en', 'zh', 'reasonZh']) if (typeof o[k] !== 'string' || !o[k].trim()) throw new Error(`${tag}：缺少 ${k}`);
+    if (!o.target || typeof o.target.text !== 'string' || o.target.occurrence !== 1) throw new Error(`${tag}：target 須為 { text, occurrence: 1 }`);
+    const info = infos.find(x => (x.examples || []).some(e => e.exampleId === o.exampleId));
+    if (!info) throw new Error(`${tag}：${o.exampleId} 不是已核准字義的例句 (教材已修訂？須重新審查此登錄)`);
+    const ex = info.examples.find(e => e.exampleId === o.exampleId);
+    if (ex.en !== o.baseEn) throw new Error(`${tag}：baseEn 與目前教材例句 ${o.exampleId} 不同 (教材已修訂？須重新審查此登錄)`);
+    const key = `${o.exampleId}|${o.questionType}`;
+    if (out.has(key)) throw new Error(`${tag}：${key} 重複登錄`);
+    out.set(key, { ...o, used: 0 });
+  }
+  return out;
+}
+/* 題幹使用的例句：登錄的 (例句、題型) 改用改寫句，其他照教材 */
+function stemExamples(ix, info, type) {
+  const m = ix.stemOverrides;
+  if (!m || !m.size) return info.examples;
+  return info.examples.map(x => {
+    const o = m.get(`${x.exampleId}|${type}`);
+    return o ? { ...x, en: o.en, zh: o.zh, target: o.target, _override: o } : x;
+  });
+}
+function applyStemOverride(q, x) {
+  const o = x._override;
+  if (!o) return q;
+  if (q.questionId !== o.questionId) throw new Error(`derived-stem-overrides.json ${o.overrideId}：登錄 ${o.questionId}，引擎產生 ${q.questionId}`);
+  o.used += 1;
+  q.review.changeNote = `題幹改寫 (${o.overrideId}，content/derived-stem-overrides.json)：教材例句 ${o.exampleId} 不變，本題改用登錄句子。`;
+  return q;
+}
+/* 建置結束時：每筆登錄都必須產生題目 (教材或資格規則改變使題目不再產生 → 停止建置，須重新審查登錄) */
+export function assertStemOverridesUsed(ix) {
+  const bad = [...(ix.stemOverrides || new Map()).values()].filter(o => o.used !== 1);
+  if (bad.length) throw new Error(`derived-stem-overrides.json 未被使用或重複使用：${bad.map(o => `${o.overrideId} ${o.questionId} (${o.used})`).join('、')}`);
+}
+
 /* ------------------------------ 4. 英文例句填空 ------------------------------ */
 function altAnswer(ix, info, surface, tag) {
   const first = surface[0].toLowerCase();
@@ -1232,7 +1287,7 @@ function genClozeTyping(ix, info, rules) {
   const type = 'cloze-typing';
   if (!SINGLE.test(info.target)) return { skip: 'not-single-word' };
   let last = 'no-example', lastNote = '';
-  for (const x of info.examples) {
+  for (const x of stemExamples(ix, info, type)) {
     const nn = Number(x.exampleId.slice(-2));
     const surface = (x.target || {}).text;
     if (!surface || !SINGLE.test(surface)) { last = 'target-not-single-word'; continue; }
@@ -1252,7 +1307,7 @@ function genClozeTyping(ix, info, rules) {
       dedupeGroup: `DG-${x.exampleId}`,
       dependsOn: deps(ix, info, [[x.exampleId, 'stem']]),
     }, typedVariants(surface, hint, normEn(surface) === info.tnorm ? info.variants : [])));
-    return { q };
+    return { q: applyStemOverride(q, x) };
   }
   return lastNote && last === 'other-plausible-answer' ? { skip: last, note: lastNote } : { skip: last };
 }
@@ -1266,7 +1321,7 @@ function genPos(ix, info, rules) {
   const gs = ix.groupsOfWord.get(info.tnorm) || new Set();
   if ((info.group === 'n' || info.group === 'adj') && gs.has('n') && gs.has('adj')) return { skip: 'noun-adjective-ambiguous' };
   let last = 'no-example';
-  for (const x of info.examples) {
+  for (const x of stemExamples(ix, info, type)) {
     const nn = Number(x.exampleId.slice(-2));
     const surface = (x.target || {}).text;
     if (!surface || !SINGLE.test(surface)) { last = 'target-not-single-word'; continue; }
@@ -1299,7 +1354,7 @@ function genPos(ix, info, rules) {
       dependsOn: deps(ix, info, [[x.exampleId, 'stem']]),
     });
     q._next = nextToken(x.en, sp[0][1]);
-    return { q };
+    return { q: applyStemOverride(q, x) };
   }
   return { skip: last };
 }
@@ -1422,6 +1477,7 @@ export const __forTests = {
   genWordChoice: (ix, info, rules) => genWordChoice(ix, info, rules),
   genSpelling: (ix, info, rules, listening = false) => genSpelling(ix, info, rules, listening),
   genClozeTyping: (ix, info, rules) => genClozeTyping(ix, info, rules),
+  genPos: (ix, info, rules) => genPos(ix, info, rules),
 };
 export function generate(contentDir) {
   const rulesDoc = loadJSON(join(contentDir, 'quiz-rules.json'));
@@ -1522,6 +1578,7 @@ export function generate(contentDir) {
     m.qs.forEach(q => review.push(reviewRow(q, ix.infos.find(x => x.senseId === q.senseId), {}, {})));
     m.skips.forEach(([x, reason, note]) => skipped.push({ level: n, type: 'matching', senseId: x.senseId, target: x.target, gloss: x.gloss, pos: x.pos, reason, note: note || '' }));
   }
+  assertStemOverridesUsed(ix);   // STEM-OVERRIDE
   // Phase 4：已逐題授權的題目 (content/derived-pinned.json，由 authorize_rules.py 產生) 沿用授權時的內容，
   // 不因新增教材使誘答池或配對分組改變而重新組題；條件：雜湊與授權紀錄相同，且 dependsOn 修訂號全部仍是目前已核准教材的版本。
   const pinPath = join(contentDir, 'derived-pinned.json');

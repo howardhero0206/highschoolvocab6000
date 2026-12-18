@@ -24,6 +24,7 @@ QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*
 FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 BASE = FX['baseCommit']
 FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
+F4 = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd4_stem_expected.json')   # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：ambitious、anchor 例句填空及 administrate 詞性辨識改寫題幹
 APPROVED_AT = '2026-12-17T04:58:17+08:00'
 OVERTURN = 'Q-CEEC108-L5-0599-S001-SPD01'
 
@@ -45,13 +46,17 @@ class SyncScope(unittest.TestCase):
         for q in FX['removed']:
             self.assertNotIn(q, QS)
         # 以 d345 fixture 記錄的 44fcb2e 完整雜湊 (與 28a2cff 相同) 補回 3 題，其他 54,365 題仍逐題實際計算
-        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FE['changed']}
+        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FE['changed'] and q not in F4['changed']}
         for q, sha in FE['baseFullSha256'].items():
             self.assertNotIn(q, rows)
             rows[q] = sha
+        # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：3 題改寫題幹；以 d4_stem fixture 記錄的 8a99f03 完整雜湊 (與 28a2cff 相同) 補回
+        for q, h in F4['changed'].items():
+            self.assertNotIn(q, rows)
+            rows[q] = h['from']
         keep = sorted(rows)
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        self.assertEqual(len(keep) - len(FE['baseFullSha256']), 54367)
+        self.assertEqual(len(keep) - len(FE['baseFullSha256']) - len(F4['changed']), 54364)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 

@@ -97,8 +97,9 @@ def make_fixture_content(root, official):
     # derived-cue-register.json 逐筆對應正式已核准字義 (對不上就停止組題)，模擬教材不適用，與其他正式登錄一樣清空
     # derived-number-review.json (Remediation B D-16，引擎 1.6.0) 同樣逐筆對應正式已核准名詞字義 (gum S002、allowance S003)，
     # 對不上即停止建置 (fail-closed)；模擬教材沒有這些字義，同樣清空
+    # derived-stem-overrides.json (D4 PART04 題幹改寫) 逐筆對應正式教材例句 (baseEn)，對不上即停止建置；模擬教材同樣清空
     for name in ('derived-pinned.json', 'derived-holds.json', 'derived-answer-variants.json', 'authored-holds.json', 'derived-cue-register.json',
-                 'derived-number-review.json'):
+                 'derived-number-review.json', 'derived-stem-overrides.json'):
         if (c / name).exists():
             empty_lists(c / name)
     tpls, qtpls = M.load_templates()

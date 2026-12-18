@@ -157,6 +157,9 @@ class Ctx:
         self.excluded = {x['questionId']: x for x in self.rules.get('exclusions') or []}
         hp = self.content / 'derived-holds.json'
         self.review_holds = {x['questionId'] for x in (L.load_json(hp).get('holds') or [])} if hp.exists() else set()
+        # STEM-OVERRIDE (D4 PART04)：逐題題幹改寫登錄；審查包的 exampleEn／exampleZh 顯示該題實際使用的改寫句
+        op = self.content / 'derived-stem-overrides.json'
+        self.stem_overrides = {o['questionId']: o for o in (L.load_json(op).get('overrides') or [])} if op.exists() else {}
         self.questions = {}
         self.file_of = {}
         for p in sorted((self.content / 'derived').glob('L*/*.json')):
@@ -533,6 +536,9 @@ def row_of(ctx, q, rank, batch):
     qid = q['questionId']
     es = ctx.cix['senses'].get(q.get('senseId'))
     ex = ctx.cix['examples'].get(q.get('exampleId')) if q.get('exampleId') else None
+    ov = ctx.stem_overrides.get(qid)
+    if ov and ex:
+        ex = (ex[0], ex[1], {**ex[2], 'en': ov['en'], 'zh': ov['zh']})
     return {
         'reviewNo': rank, 'batch': batch, 'questionId': qid, 'status': ctx.status(q), 'pilotRelated': ctx.pilot_related(q),
         'level': q['officialLevel'], 'type': q['questionType'], 'typeZh': TYPE_ZH[q['questionType']], 'ruleId': q['ruleId'], 'ruleVersion': q['ruleVersion'],
