@@ -7,7 +7,10 @@
      (選項的 senseId、配對題 pairs[].senseId、同一詞條的字義清單)，不可依英文拼字或中文字義推測。
    - 收藏只改 fav／favAt：不改熟悉度、首次／最近學習時間、FSRS 排程、作答紀錄、錯題本與學習分析。
    - 點擊在 document 捕捉階段處理並停止傳遞：不會選取選項、提交答案、前往下一題、播放發音或展開其他區塊。
-   - 先更新畫面，再等待寫入完成 (store.whenSaved)；寫入失敗時還原紀錄與星星，並顯示錯誤提示 (不顯示成功)。
+   - 先更新畫面，再確認已寫入 (IndexedDB 讀回同一筆紀錄，或 IndexedDB 失敗時 localStorage 備援快照)；
+     寫入失敗時還原紀錄與星星，並顯示錯誤提示 (不顯示成功)。
+   - 不修改 store.js：Phase 5 基準保存檢查要求學習紀錄程式 (store／backup／qstore／srs) 與 v0.15.6 相同，
+     這裡只使用 store 既有的 applyChange／restore (不進全站復原堆疊，與單字卡相同)、subscribe、getStatus、getDB、lsGet。
    - 所有星星與「收藏這個字義」主要按鈕都依 store 即時同步 (同頁、其他分頁、匯入備份後)。
    ========================================================================== */
 import * as store from './store.js';
@@ -20,8 +23,53 @@ export const EVENT = 'vocab6000:sensefav'; // 收藏成功後在 document 上發
 const TITLE_ON = '已收藏(再點一下取消)';
 const TITLE_OFF = '加入單字本';
 
+const SAVE_TIMEOUT = 5000;   // 等待寫入結果的上限；逾時以讀回結果為準
+
 const pending = new Set();
 let installed = false;
+
+/* IndexedDB 中這個字義目前的收藏狀態 (讀不到時回傳 null) */
+function idbFav(sid) {
+  return new Promise(resolve => {
+    const db = store.getDB();
+    if (!db) { resolve(null); return; }
+    try {
+      const r = db.transaction(store.STORE_SENSE, 'readonly').objectStore(store.STORE_SENSE).get(sid);
+      r.onsuccess = () => resolve(r.result ? !!r.result.fav : false);
+      r.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+/* localStorage 備援快照中這個字義的收藏狀態 (快照格式見 store.js snapshot()：s[id][1] 為收藏 1／0) */
+function lsFav(sid) {
+  const snap = store.lsGet(store.LS_BACKUP, null);
+  if (!snap || typeof snap !== 'object' || !snap.s) return null;
+  const a = snap.s[sid];
+  return a ? a[1] === 1 : false;
+}
+/*
+  確認這次修改已寫入：回傳 Promise<boolean>。
+  - IndexedDB 可用：等 store 的 'saved'／'error' 事件；'saved' 後讀回 IndexedDB 確認 (較早一批的寫入完成時還沒有這次的修改，就繼續等)；
+    'error' (IndexedDB 寫入失敗) 時 store 已同步寫入 localStorage 備援快照，以快照內容為準。
+  - 只有 localStorage：等備援快照寫入後讀回快照。兩邊都無法使用：false。
+*/
+function confirmSaved(sid, want) {
+  const st = store.getStatus();
+  if (!st.idb && !st.ls) return Promise.resolve(false);
+  return new Promise(resolve => {
+    let done = false, timer = null, off = null;
+    const finish = ok => { if (done) return; done = true; clearTimeout(timer); if (off) off(); resolve(ok); };
+    const check = async evtType => {
+      if (done) return;
+      if (evtType === 'error') { finish(lsFav(sid) === want); return; }
+      const now = store.getStatus().idb ? await idbFav(sid) : lsFav(sid);
+      if (now === want) finish(true);
+      else if (evtType === 'timeout') finish(false);
+    };
+    off = store.subscribe(evt => { if (evt.type === 'saved' || evt.type === 'error') check(evt.type); });
+    timer = setTimeout(() => check('timeout'), SAVE_TIMEOUT);
+  });
+}
 
 /* 字庫中確實存在的字義 ID 才可收藏 */
 export function isValidSense(data, sid) {
@@ -74,13 +122,13 @@ export async function toggle(sid, eid) {
   setBusy(sid, true);
   let res = null;
   try {
-    res = store.applyChange([{ kind: 'sense', id: sid, entryId: eid || undefined, fav: on }], on ? '收藏字義' : '取消收藏字義', 'fav-star');
+    res = store.applyChange([{ kind: 'sense', id: sid, entryId: eid || undefined, fav: on }], on ? '收藏字義' : '取消收藏字義');
   } catch (e) { console.error('[favstar]', e); res = null; }
   let ok = !!res;
   if (res && res.count) {
     sync();
-    try { ok = await store.whenSaved(); } catch (e) { ok = false; }
-    if (!ok) { try { store.restore(res.before, '收藏未儲存，已還原', 'fav-star'); } catch (e) { console.error('[favstar] restore', e); } }
+    try { ok = await confirmSaved(sid, on); } catch (e) { ok = false; }
+    if (!ok) { try { store.restore(res.before, '收藏未儲存，已還原'); } catch (e) { console.error('[favstar] restore', e); } }
   }
   pending.delete(sid);
   setBusy(sid, false);

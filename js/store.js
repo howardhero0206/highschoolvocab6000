@@ -200,7 +200,6 @@ function writeSnapshotNow() {
 const pendingE = new Map();
 const pendingS = new Map();
 let flushScheduled = false;
-let saveWaiters = []; // 測驗星星收藏：whenSaved() 的等待者，由下一次 flushIDB() 完成時通知
 function queue(eRecs, sRecs) {
   eRecs.forEach(r => pendingE.set(r.id, r));
   sRecs.forEach(r => pendingS.set(r.id, r));
@@ -212,15 +211,11 @@ function queue(eRecs, sRecs) {
 }
 async function flushIDB() {
   flushScheduled = false;
-  /* 測驗星星收藏：這一批寫入完成 (或失敗) 時通知 whenSaved() 的等待者 */
-  const waiters = saveWaiters;
-  saveWaiters = [];
-  const done = ok => waiters.forEach(fn => { try { fn(ok); } catch (e) { /* noop */ } });
-  if (!db) { status.saving = false; done(writeSnapshotNow()); return; }
+  if (!db) { status.saving = false; return; }
   const es = [...pendingE.values()];
   const ss = [...pendingS.values()];
   pendingE.clear(); pendingS.clear();
-  if (!es.length && !ss.length) { status.saving = false; done(true); return; }
+  if (!es.length && !ss.length) { status.saving = false; return; }
   try {
     await idbWrite(es, ss, false);
     status.saving = false;
@@ -228,28 +223,12 @@ async function flushIDB() {
     status.lastSavedAt = Date.now();
     notify({ type: 'saved' });
     broadcast();
-    done(true);
   } catch (err) {
     status.saving = false;
     status.error = 'IndexedDB 寫入失敗，已改由 localStorage 備援保存。';
-    const lsOk = writeSnapshotNow();
+    writeSnapshotNow();
     notify({ type: 'error', error: err });
-    done(!!(lsOk && status.ls));
   }
-}
-
-/*
-  測驗星星收藏 (favstar.js)：等待目前已排入佇列的修改寫入完成。
-  回傳 Promise<boolean>：true＝已寫入 IndexedDB (或 IndexedDB 失敗但 localStorage 備援快照成功)；false＝兩邊都沒有寫入。
-  只等待呼叫之前已排入的修改；不會改變寫入流程本身。
-*/
-export function whenSaved() {
-  return new Promise(resolve => {
-    if (!status.idb) { resolve(status.ls ? writeSnapshotNow() : false); return; }
-    if (!flushScheduled && !pendingE.size && !pendingS.size) { resolve(true); return; }
-    saveWaiters.push(resolve);
-    if (!flushScheduled) { flushScheduled = true; status.saving = true; setTimeout(flushIDB, 0); }
-  });
 }
 
 /* ------------------------------ 跨分頁同步 ------------------------------ */
@@ -390,18 +369,17 @@ export function change(ops, label, opts = {}) {
   Phase 3：單字卡專用的修改入口。與 change() 相同地寫入紀錄並通知各頁面，
   但不放進全站復原堆疊，而是把「修改前狀態」交給呼叫端(單字卡自己的復原紀錄，會一併復原作答紀錄與進度)。
   回傳 { count, before, entryIds }；before 可原封不動交給 restore() 還原。
-  測驗星星收藏 (favstar.js) 也使用這個入口 (source 'fav-star')，寫入失敗時以 restore() 還原；預設 source 仍為 'flashcards'。
 */
-export function applyChange(ops, label, source = 'flashcards') {
+export function applyChange(ops, label) {
   const { before, eOut, sOut, touchedEntries } = applyOps(ops);
   if (!eOut.length && !sOut.length) return { count: 0, before: [], entryIds: [] };
   queue(eOut, sOut);
-  notify({ type: 'change', entryIds: [...touchedEntries], label, source });
+  notify({ type: 'change', entryIds: [...touchedEntries], label, source: 'flashcards' });
   return { count: eOut.length + sOut.length, before, entryIds: [...touchedEntries] };
 }
 
 /* 將 applyChange() 回傳的修改前狀態寫回(以新的時間戳寫入，確保合併匯入時以復原後為準) */
-export function restore(before, label, source = 'flashcards') {
+export function restore(before, label) {
   if (!Array.isArray(before) || !before.length) return 0;
   const t = stamp();
   const eOut = [], sOut = [];
@@ -412,7 +390,7 @@ export function restore(before, label, source = 'flashcards') {
     else { senses.set(rec.id, rec); sOut.push(rec); touched.add(rec.entryId); }
   });
   queue(eOut, sOut);
-  notify({ type: 'change', entryIds: [...touched], label: label || '復原', undo: true, source });
+  notify({ type: 'change', entryIds: [...touched], label: label || '復原', undo: true, source: 'flashcards' });
   return eOut.length + sOut.length;
 }
 

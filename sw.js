@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '7fd3e978b4f6';
+const BUILD = '13d13b93a817';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -61,7 +61,7 @@ const CORE = [
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
   ["js/data.js","8ff7520e0c188ea21c47d5f987f76e0140c0b2c3a9fe31cb6d776b5079adbaf6",17513],
   ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
-  ["js/favstar.js","29df5d9cc537c6a0d438eaf3b521bc5486ac4867532bd753e94383489314075f",6401],
+  ["js/favstar.js","444cb7aebc17e2dbebc85561df081a7899aab122e665c8572a5b5aef62cd8cee",8871],
   ["js/flashcards/cloze.js","28316c59d5ccbe652df692e763cf0b86abcead821a353079e953b22316962e40",14042],
   ["js/flashcards/deck.js","5bda0e8e71f7f5f3df5bae6efd19c529d0b3f0677cfea0916576baf29c227e6e",12238],
   ["js/flashcards/fcsettings.js","292411d1dc53cfeb98e1d0a876060ee7dc4f3f292b153dec1d3ff592c6a041bd",4937],
@@ -131,7 +131,7 @@ const CORE = [
   ["js/srs/session.js","645c11544b35cc6c3ba53ebfc719b4db06f4ae131191eb92b63bdc1b554c2c24",7830],
   ["js/srs/settings.js","04b2d99cd58f79c023ff51375e9e57645026205321d3f68895e5aed51e2c0db8",5541],
   ["js/srs/time.js","94bc2656f0cf375d4230ba028e619eef6f8cdac0023cf5275bf15902698b5222",3786],
-  ["js/store.js","faef909fa7cbb580f72a437652f321fbf9fb4a30745e07c79b08a1f3df28ced2",25348],
+  ["js/store.js","56d2276145f432f2dd52aed365460ba742c07b08b2ea5c4ba9f9de3243c10ca0",24032],
   ["js/tools/csv.js","10684a419576ecb8b475879186032cbf1dd0f16589684e9a0c40eedf1d732235",2079],
   ["js/tools/export.js","07434f94fb283120906a3f2ede686b25b176b145fa2ab7bacf95b824ccd204b8",8812],
   ["js/ui.js","df9965c7279cb0aeeee82ca2a3a637f9424c6b5c294f718f2d8ae59a387b7162",7847],

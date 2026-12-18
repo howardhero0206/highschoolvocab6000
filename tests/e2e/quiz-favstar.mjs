@@ -8,7 +8,8 @@
        鍵盤 Enter／空白鍵只切換收藏；紀錄只改 fav／favAt；重新整理後保留；結果頁「新增收藏」
      B 考試模式 (英文例句克漏字)：作答期間完全沒有星星；交卷後結果回顧與完整試卷可收藏，與主要按鈕同步
      C 配對題：作答後「正確配對」每組一顆星星
-     D 寫入失敗 (IndexedDB 與 localStorage 都無法寫入)：星星還原並顯示「收藏沒有儲存成功，請再試一次」
+     D 寫入失敗 (IndexedDB 與 localStorage 都無法寫入)：星星還原並顯示「收藏沒有儲存成功，請再試一次」；
+       只有 IndexedDB 失敗而 localStorage 備援成功時視為已收藏
      E 版面：320／390／768／1280px × 淺色／深色，星星 44×44、在選項卡片內、不遮住代號／文字／對錯標記、沒有水平溢出；
        axe-core (critical／serious 0)；沒有頁面錯誤、沒有新增儲存鍵
    ========================================================================== */
@@ -70,7 +71,7 @@ const cur = p => ev(p, async M => {
 const isFav = (p, sid) => ev(p, async ({ M, sid }) => (await import(M + 'store.js')).isSenseFav(sid), { M, sid });
 const rec = (p, sid) => ev(p, async ({ M, sid }) => ({ ...(await import(M + 'store.js')).getSenseRec(sid) }), { M, sid });
 const idbRec = (p, sid) => ev(p, async ({ M, sid }) => {
-  const st = await import(M + 'store.js'); await st.whenSaved();
+  const st = await import(M + 'store.js');
   const db = st.getDB();
   return new Promise(res => { const r = db.transaction('senseStates', 'readonly').objectStore('senseStates').get(sid); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
 }, { M, sid });
@@ -287,6 +288,15 @@ try {
     await p.waitForTimeout(400);
     await p.click(`.qz-opt-star[data-fav-sid="${sid}"]`);
     ok('[D02] 恢復後再按一次即可收藏', await toastText(p, '已加入單字本') && await isFav(p, sid));
+    // 只有 IndexedDB 失敗、localStorage 備援快照寫入成功：視為已儲存 (與既有學習紀錄的備援規則相同)
+    const sid2 = st.opts[(st.ci + 2) % 4];
+    await p.evaluate(() => document.querySelectorAll('.toast-stack .toast, .toast').forEach(t => t.remove()));
+    await ev(p, () => { window.__orig2 = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function () { throw new Error('E2E 模擬 IndexedDB 寫入失敗'); }; });
+    await p.click(`.qz-opt-star[data-fav-sid="${sid2}"]`);
+    const t3 = await toastText(p, '已加入單字本', 6000);
+    const snap = await ev(p, ({ sid }) => { const s = JSON.parse(localStorage.getItem('vocab6000Lab.progressBackup.v1') || '{}'); return s.s && s.s[sid] ? s.s[sid][1] : null; }, { sid: sid2 });
+    ok('[D03] 只有 IndexedDB 失敗、localStorage 備援成功：視為已收藏', t3 && await isFav(p, sid2) && snap === 1, `snap=${snap}`);
+    await ev(p, () => { IDBObjectStore.prototype.put = window.__orig2; });
     await p.context().close();
   }
 

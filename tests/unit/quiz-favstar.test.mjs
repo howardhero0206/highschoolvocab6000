@@ -4,7 +4,8 @@
    FS03 答案公布後 (feedback／review)：只有記錄了有效字義 ID 的選項有星星，星星與選項按鈕並列 (不巢狀)
    FS04 沒有開啟 favStars 的呼叫端 (其他頁面) 輸出不變；配對題正確配對、同詞條其他字義各有星星
    FS05 無效／已停止使用的字義 ID 不顯示星星；字義說明用半形括號
-   FS06 靜態保證：收藏沿用 senseStates.fav (store.applyChange)、不新增儲存鍵；事件名稱屬於本站命名空間 */
+   FS06 靜態保證：收藏沿用 senseStates.fav (store.applyChange)、不新增儲存鍵；事件名稱屬於本站命名空間；
+        學習紀錄程式 (store／backup／qstore／srs／ids／namespace) 不修改 (Phase 5 基準保存檢查) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -152,9 +153,10 @@ test('FS05 無效或已停止使用的字義 ID 不顯示星星；字義說明�
 test('FS06 靜態保證：收藏沿用 senseStates.fav、不新增儲存鍵；主要按鈕與星星共用 favstar.toggle', () => {
   const fav = read('js/favstar.js');
   assert.match(fav, /store\.applyChange\(\[\{ kind: 'sense', id: sid, entryId: eid \|\| undefined, fav: on \}\]/);
-  assert.match(fav, /store\.whenSaved\(\)/);
+  assert.match(fav, /await confirmSaved\(sid, on\)/, '確認寫入後才顯示成功');
   assert.match(fav, /store\.restore\(res\.before/);
-  assert.doesNotMatch(fav, /localStorage|indexedDB|lsSet|caches|BroadcastChannel/);
+  const favCode = fav.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  assert.doesNotMatch(favCode, /localStorage|indexedDB|lsSet|caches|BroadcastChannel|'readwrite'|\.put\(/, '只讀回確認，不自行寫入儲存');
   assert.match(F.EVENT, /^vocab6000:/, '事件名稱屬於本站');
   for (const f of ['js/quiz/runner.js', 'js/quiz/results.js']) {
     const src = read(f);
@@ -167,9 +169,6 @@ test('FS06 靜態保證：收藏沿用 senseStates.fav、不新增儲存鍵；�
   const css = read('css/quiz.css');
   assert.match(css, /\.fav-star \{[^}]*width: 44px; height: 44px;/, '可點範圍 44×44');
   assert.match(css, /@media print \{[\s\S]*\.fav-star \{ display: none !important; \}/, '列印時隱藏');
-  // store 只多了等待寫入完成與來源參數，預設來源仍為 flashcards (單字卡紀錄不受影響)
-  const st = read('js/store.js');
-  assert.match(st, /export function applyChange\(ops, label, source = 'flashcards'\)/);
-  assert.match(st, /export function restore\(before, label, source = 'flashcards'\)/);
-  assert.match(st, /export function whenSaved\(\)/);
+  // 學習紀錄程式完全不修改：收藏只經由 store 既有介面
+  for (const f of ['js/store.js', 'js/backup.js', 'js/quiz/qstore.js', 'js/ids.js', 'js/namespace.js']) assert.doesNotMatch(read(f), /favstar/, f);
 });
