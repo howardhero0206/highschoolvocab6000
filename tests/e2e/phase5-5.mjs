@@ -375,7 +375,23 @@ try {
       const c = await ev(p, () => window.__p55.chart('#pl-chart'));
       check(c, want, `今日任務 ${w}px ${theme}`);
       ok(`[F-02] 今日任務 ${w}px ${theme}：沒有水平溢位，圖表在畫面內`, await noOverflow(p) && c.w <= c.vw, `${c.w}/${c.vw}`);
-      if (w === 320) axeOk(`[F-02] 今日任務 ${w}px ${theme}：預估區塊 axe (critical／serious 0)`, await axeRun(p, '#pl-chart'));
+      if (w === 320) {
+        /* 表格展開狀態下核對：7 欄在 320px 需要水平捲動，外框要能用鍵盤聚焦及捲動 (axe scrollable-region-focusable) */
+        const kb = async () => {
+          await ev(p, () => { document.querySelector('#pl-chart .pl-table-details').open = true; const w0 = document.querySelector('#pl-chart .table-wrap'); w0.scrollLeft = 0; w0.focus(); });
+          const st = await ev(p, () => { const w0 = document.querySelector('#pl-chart .table-wrap'); return { open: document.querySelector('#pl-chart .pl-table-details').open, over: w0.scrollWidth > w0.clientWidth, focused: document.activeElement === w0, tab: w0.getAttribute('tabindex'), role: w0.getAttribute('role'), label: w0.getAttribute('aria-label') }; });
+          await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
+          st.scrolled = await ev(p, () => document.querySelector('#pl-chart .table-wrap').scrollLeft);
+          return st;
+        };
+        await p.waitForTimeout(1200); /* 切換計畫設定後引擎 0.5 秒合併通知＋畫面 0.12 秒重繪，等重繪結束再展開表格 */
+        await ev(p, () => { window.__p55chartEl = document.querySelector('#pl-chart'); });
+        const st = await kb();
+        const ax = await axeRun(p, '#pl-chart');
+        st.openAfterAxe = await ev(p, () => document.querySelector('#pl-chart .pl-table-details').open && window.__p55chartEl === document.querySelector('#pl-chart'));
+        ok(`[F-03] 今日任務 ${w}px ${theme}：表格需要水平捲動時，外框可用鍵盤聚焦 (Tab) 並以方向鍵捲動`, st.open && st.over && st.focused && st.tab === '0' && st.role === 'region' && !!st.label && st.scrolled > 0, JSON.stringify(st));
+        axeOk(`[F-02] 今日任務 ${w}px ${theme}：預估區塊 axe (critical／serious 0；表格展開狀態)`, st.openAfterAxe ? ax : ['表格在檢查期間被收合']);
+      }
       await ev(p, () => { const el = document.querySelector('#pl-chart'); if (el) el.scrollIntoView({ block: 'start' }); }); await shot(p, `forecast-today-${w}-${theme}.png`);
     }
     /* 200% 字級 (320px)；計畫詳情 4 週 */
