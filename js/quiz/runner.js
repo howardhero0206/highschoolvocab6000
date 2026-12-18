@@ -225,7 +225,7 @@ export function createRunner(root, draft, hooks) {
   }
   /* 收藏成功 (星星或主要按鈕) 後記入本次測驗的「新增收藏」清單；不改作答內容、計分與計時 */
   function onFavChanged(e) {
-    if (destroyed || submitted || lockedByOther || !e.detail) return;
+    if (destroyed || submitted || lockedByOther || !e.detail || !e.detail.senseId) return;   // 詞條星星不列入字義的新增收藏
     const sid = e.detail.senseId;
     draft.favAdded = (draft.favAdded || []).filter(x => x !== sid);
     if (e.detail.on) draft.favAdded.push(sid);
@@ -444,7 +444,7 @@ export function createRunner(root, draft, hooks) {
   /* ------------------------------ 事件 ------------------------------ */
   function onClick(e) {
     const t = e.target;
-    if (t.closest('[data-fav-sid]')) return; // 星星只負責收藏 (favstar.js 已在捕捉階段處理)，不選取、不作答
+    if (t.closest('[data-fav-sid], [data-fav-entry]')) return; // 星星只負責收藏 (favstar.js 已在捕捉階段處理)，不選取、不作答
     const opt = t.closest('[data-opt]');
     if (opt && !opt.getAttribute('aria-disabled')) { choose(Number(opt.dataset.opt)); return; }
     const mw = t.closest('[data-mw]');
