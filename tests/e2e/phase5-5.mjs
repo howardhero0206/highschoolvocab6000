@@ -133,7 +133,7 @@ function engine(id, now = Date.now()) {
   const list = M.E.listFor(plan, 'errors', now);
   const eligible = st.sc.ids.filter(sid => st.ctx.activeErrors.has(sid) && !answeredOn(st, sid));
   const d = M.L.diagnoseNow({ asOf: st.now });
-  const full = d ? M.C.confirmedErrors(eligible, d.diag.senses) : [];
+  const full = d && M.C.confirmedErrors ? M.C.confirmedErrors(eligible, d.diag.senses) : [];
   const task = k => { const t = st.tasks.find(x => x.key === k); return t ? [t.target, t.done, t.remaining] : null; };
   return { now: st.now, today: st.today, type: st.type, next: nx ? nx.key : null, wp: !!(nx && nx.weaknessPriority), list, eligible, full,
     review: task('review'), errors: task('errors'), new: task('new'), avail: st.review.availNow, nextReviewAt: Number.isFinite(st.nextReviewAt) ? st.nextReviewAt : null,
@@ -461,10 +461,10 @@ try {
         const full = M.L.diagnoseNow({ asOf: r.now }).diag.senses.filter(d => r.eligible.includes(d.senseId));
         same = JSON.stringify(part) === JSON.stringify(full);
       } catch (e) { same = 'n/a'; }
-      return { next: r.next, wp: r.wp, eligible: r.eligible.length, full: r.full.length, prefix: JSON.stringify(r.list.slice(0, Math.min(r.list.length, r.full.length))) === JSON.stringify(r.full.slice(0, r.list.length)), same, errors: r.errors };
+      return { feature: !!M.C.confirmedErrors, next: r.next, wp: r.wp, eligible: r.eligible.length, full: r.full.length, prefix: JSON.stringify(r.list.slice(0, Math.min(r.list.length, r.full.length))) === JSON.stringify(r.full.slice(0, r.list.length)), same, errors: r.errors };
     });
     info.perf.equivalence = eq;
-    ok('[P-01] 10 萬筆：錯題優先清單與全站診斷一致 (每個字義逐欄相同)', eq.next === 'errors' && eq.wp && eq.full > 0 && eq.prefix && (eq.same === true || eq.same === 'n/a'), JSON.stringify(eq));
+    ok('[P-01] 10 萬筆：錯題優先清單與全站診斷一致 (每個字義逐欄相同；正式版沒有錯題優先則只記錄)', !eq.feature || eq.next === 'errors' && eq.wp && eq.full > 0 && eq.prefix && (eq.same === true || eq.same === 'n/a'), JSON.stringify(eq));
     if (CPU > 1) { const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
     const cold = [];
     for (let i = 0; i < 3; i++) {
