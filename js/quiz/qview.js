@@ -134,7 +134,8 @@ export function hintHTML(q) {
       return `<p class="qz-hint">提示：共 ${words.length} 個字，每個字的第一個字母依序是 ${firsts}(${lens} 個字母${rel})</p>`;
     }
     const len = h.length || String(q.correctAnswer || '').length;
-    return `<p class="qz-hint">提示：第一個字母是 <strong class="qz-letter">${esc(h.first)}</strong>(${len} 個字母)</p>`;
+    // Phase 5.1 D4 (alongside 與 along with 同為 a 開頭 9 個字母)：單字答案明示只填 1 個字
+    return `<p class="qz-hint">提示：1 個字，第一個字母是 <strong class="qz-letter">${esc(h.first)}</strong>(${len} 個字母)</p>`;
   }
   const slots = Array.from({ length: h.length }, (_, i) => (i === 0 ? esc(h.first) : '_')).join(' ');
   const dis = h.disambiguationZh ? `<p class="qz-hint">${esc(h.disambiguationZh)}(有同音字)</p>` : '';

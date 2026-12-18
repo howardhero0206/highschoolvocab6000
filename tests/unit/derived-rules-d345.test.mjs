@@ -25,7 +25,7 @@ test('[D345-HET] combine 列入同形異音字：聽音辨義、聽音拼字不�
   assert.ok(Lg.isKnownHeteronym('combine'));
   assert.ok(Lg.isKnownHeteronym('Combine'));
   assert.ok(Lg.KNOWN_HETERONYMS.includes('combine'));
-  assert.equal(Lg.KNOWN_HETERONYMS.length, 96);
+  assert.equal(Lg.KNOWN_HETERONYMS.length, 91);   // 既有 90 字＋combine
   for (const w of ['affect', 'record', 'present']) assert.ok(Lg.isKnownHeteronym(w), w);   // 既有清單不變
   assert.equal(QS['Q-CEEC108-L2-0176-S001-LID01'], undefined);
   assert.equal(QS['Q-CEEC108-L2-0176-S001-LSD01'], undefined);

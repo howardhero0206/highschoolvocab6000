@@ -50,6 +50,8 @@
 
 `js/quiz/lang.js KNOWN_HETERONYMS` (affect、record、present…) 在 `derived-tts-evidence.json` 驗收前不產生聽力候選題 (原 affect 兩題 D1 No. 507／508 因此維持不出題)。驗收通過後重新產生候選題，產生的新題目仍須逐題審查。
 
+Phase 5.1 D3～D5 (Howard 2026-12-18 核准) 加入 combine：名詞 /ˈkɒmbaɪn/、動詞 /kəmˈbaɪn/ 重音不同，ChatGPT D5 審查判 rule-fix。原 D5 聽音辨義、聽音拼字各 1 題 (Q-CEEC108-L2-0176-S001-LID01／LSD01) 因此不產生，取得動詞實機語音紀錄後才會重新產生並重新審查。
+
 ## Howard 豁免 TTS 實機驗收 (v0.16.2 起)
 
 Howard 可以明示豁免實機驗收，直接授權指定題目。豁免**不是驗收通過**，紀錄一律標為「Howard 豁免 TTS 實機驗收」。

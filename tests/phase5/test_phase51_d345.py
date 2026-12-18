@@ -75,10 +75,15 @@ class Scope(unittest.TestCase):
 
 class Combine(unittest.TestCase):
     def test_combine_in_heteronym_list(self):
-        """combine 加入同形異音字清單 (只附加，既有 95 字不變)；沒有實機語音驗收紀錄"""
+        """combine 加入同形異音字清單 (只附加，既有 90 字不變)；沒有實機語音驗收紀錄"""
         h = heteronyms()
         self.assertIn('combine', h)
-        self.assertEqual(len(h), 96)
+        self.assertEqual(len(h), 91)
+        r = subprocess.run(['git', '-C', str(ROOT), 'show', f'{BASE}:js/quiz/lang.js'], capture_output=True, text=True)
+        if r.returncode == 0:
+            old = set(re.search(r'const HETERONYM_LIST = `([^`]*)`', r.stdout).group(1).split())
+            self.assertEqual(h - old, {'combine'})
+            self.assertEqual(old - h, set())
         ev = json.dumps(L.load_json(ROOT / 'content' / 'derived-tts-evidence.json'), ensure_ascii=False)
         self.assertNotIn('"combine"', ev)
 
