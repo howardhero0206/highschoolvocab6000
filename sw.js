@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '844df3328a7e';
+const BUILD = '72e0dd721ba3';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -23,7 +23,7 @@ const CORE = [
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
   ["css/analytics.css","da8093463dd58e60a460d28c2fa459244a1b856e885aa2fe8eb88c9049651605",28580],
-  ["css/app.css","41c32f7ec577e0baf4f82025bbf36a9da459f7e8f312d4a3ff099490650668e7",68258],
+  ["css/app.css","4968993f290e7da5251557f656128ed1636443b42f2f79cb02c0db5a22f4b4fa",70956],
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
   ["css/mine.css","850fb7c4eb25bbe4e5f8aafd813c37bd6afc6394428db901cb229b84c3d12ac8",19136],
   ["css/planner.css","c7687dd667ba1985e790ec51264f773319cc18347b9bcdf9e94a66153eae748d",27531],
@@ -90,7 +90,7 @@ const CORE = [
   ["js/planner/priority55.js","1090f37c56444033bbfd0031dbddf13c57e0bf8c956abe88bbf94f99a0a442c5",3514],
   ["js/planner/pstore.js","9279926fdf774c3a0b2d1c6356aff229dbd1573ac01f1c6f3e03914e4fd1580c",20188],
   ["js/progress.js","33bc52b915a7da69ea98f2743749f723c6e518279dbe72a5ed966d5b00fc93e9",4095],
-  ["js/pwa.js","4b95c68ed341692abdd680b9bdd1d8fb224fa0c45c1aa9c53c7d9f2986d82960",17962],
+  ["js/pwa.js","8f1256afa0385d211268cd0ad73c2487841fcf300742a8961ab1f0bdfd0d8663",18197],
   ["js/quiz/adapter54.js","20473bcb094025e2d95e7873acbcf9e739ed64601ba92f06bf61f0cd29b19ddf",6576],
   ["js/quiz/adaptive54.js","c27e99ca932e8f5ed599da37f95cf555ef13475d363547bf9f9f236ef1d388b2",14010],
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
@@ -141,7 +141,7 @@ const CORE = [
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
   ["js/views/gsat.js","7d95715a042c9f709c023bb63a0ad187c41b81ab0f6b4b8169397564e36bdde5",15115],
-  ["js/views/home.js","6513396b4810ec0b92e9516486b6642b364176fafdb648ee537d1671d2b9313d",19959],
+  ["js/views/home.js","938d516910a05b6bddf123e8aa3d71534327625b6fe46eaa5580f1d5fc6d773e",26722],
   ["js/views/library.js","34ba6dfc254b5d656f81ddae7bf32dc99261730e222097c74beea6bb64bae7c1",78920],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","12a6de061193877f6bbdc14ae14bd71edae33ef8fdfdf3fd291c2f08c4a108df",11482],
