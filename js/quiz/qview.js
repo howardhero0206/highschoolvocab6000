@@ -69,6 +69,46 @@ export function optionDetail(data, q, opt) {
   }
   return '';
 }
+/*
+  誘答選項對應官方詞條 (Howard 2026-12-18 決定：撰寫題的誘答「收藏整個詞條」，並顯示該字的字庫字義)
+  只在選項沒有記錄字庫字義 ID、選項是英文字詞，而且拼字 (不分大小寫) 與某一個官方詞條的詞頭或詞形完全相同、
+  只對應到一個詞條時成立；不去字尾、不猜變化形 (melted、orders 等不對應)，也不指定是哪一個字義。只讀官方資料，不改題目。
+*/
+const ENTRY_WORDS = new WeakMap();
+const EN_WORD = /^[A-Za-z][A-Za-z'’.\- ]*$/;
+const normWord = w => String(w || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+function entryWordIndex(data) {
+  let m = ENTRY_WORDS.get(data);
+  if (m) return m;
+  m = new Map();
+  const add = (w, eid) => { const k = normWord(w); if (!k) return; const set = m.get(k) || new Set(); set.add(eid); m.set(k, set); };
+  (data.entries || []).forEach(e => { add(e.headword, e.entryId); (e.forms || []).forEach(f => add(f.text, e.entryId)); });
+  ENTRY_WORDS.set(data, m);
+  return m;
+}
+export function optionEntryId(data, q, opt) {
+  if (!data || !data.byId || !opt || typeof opt.text !== 'string') return null;
+  if (opt.senseId) return null;                                                          // 有字義 ID：用字義星星 (失效的字義 ID 也不改猜詞條)
+  if (!EN_WORD.test(opt.text.trim())) return null;                                      // 中文選項 (多義字、熟字僻義)、詞性標籤不對應
+  const set = entryWordIndex(data).get(normWord(opt.text));
+  if (!set || set.size !== 1) return null;                                               // 沒有或對應到兩個以上詞條：不顯示
+  const e = data.byId.get([...set][0]);
+  return e && (e.senses || []).length ? e.entryId : null;
+}
+/* 詞條的字庫字義 (詞性＋中文，最多 max 個；其餘以「共 N 個字義」說明)。
+   給了 word 且有字義屬於這個詞形 (例如 argue(argument) 的 argue) 時，只列這個詞形的字義 */
+export function entryGlossText(data, eid, max = 3, word = '') {
+  const e = data && data.byId ? data.byId.get(eid) : null;
+  if (!e) return '';
+  const all = e.senses || [];
+  const k = normWord(word);
+  const own = k ? all.filter(s => normWord(s.formText) === k) : [];
+  const list = [...new Map((own.length ? own : all).filter(s => s.meaningZh || s.gloss).map(s => [`${s.posRaw || ''}|${s.meaningZh || s.gloss}`, s])).values()];
+  // 連續同詞性的字義只寫一次詞性：vi. 落下；跌倒／下降；下跌／v. 變成
+  let prev = null;
+  const parts = list.slice(0, max).map(s => { const pos = (s.posRaw || '').trim(); const t = `${pos && pos !== prev ? pos + ' ' : ''}${s.meaningZh || s.gloss}`; prev = pos; return t; });
+  return parts.join('／') + (list.length > max ? `／…(共 ${list.length} 個字義)` : '');
+}
 /* 學測模擬題、介系詞題的選項：查字庫是否收錄該字(沒有可靠資料就不解釋) */
 export function lexiconGlossOf(data, word, lookups) {
   if (!lookups) return null;

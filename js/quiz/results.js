@@ -211,7 +211,7 @@ export function createResultView(root, attempt, hooks) {
     toast(`已建立複習清單(${sids.length} 個字義)${v.fav ? '，並加入收藏' : ''}`);
   }
   function onClick(e) {
-    if (e.target.closest('[data-fav-sid]')) return; // 星星只負責收藏 (favstar.js 已處理)
+    if (e.target.closest('[data-fav-sid], [data-fav-entry]')) return; // 星星只負責收藏 (favstar.js 已處理)
     const f = e.target.closest('[data-res-filter]');
     if (f) { filter = f.dataset.resFilter; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
     const b = e.target.closest('[data-res]');
