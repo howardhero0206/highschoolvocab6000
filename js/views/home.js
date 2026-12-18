@@ -1,6 +1,7 @@
 /* ==========================================================================
    學習總覽(Dashboard)：所有數字皆由字庫與個人紀錄即時計算；新使用者從 0 開始
    Phase 5.2 定稿版面：標語與學習時間 → 瀏覽分級字庫 → 字庫與學習進度四格 → 接續學習 → 四個捷徑 → 詳細學習統計 (預設收合)
+   標題列右側：資料與版本膠囊 (平時顯示目前版本，有已下載完成的新版時改為「有新版本」)，點開「資料與版本」面板檢查／套用更新
    ========================================================================== */
 import * as store from '../store.js';
 import { LEVELS } from '../levels.js';
@@ -9,7 +10,8 @@ import { getLastView, getSettings, setSetting } from '../settings.js';
 import { guideCardHTML, handleGuideClick } from '../guide.js';
 import { backupReminderHTML, handleReminderClick, welcomeImportHTML, handleWelcomeClick } from '../backup.js';
 import { computeStats, RULES } from '../progress.js';
-import { esc, icon, fmtNum, fmtPct, fmtTime } from '../ui.js';
+import { esc, icon, fmtNum, fmtPct, fmtTime, modal } from '../ui.js';
+import * as pwa from '../pwa.js';
 import { openLibraryWith, setPendingScroll } from '../nav.js';
 import { CREDIT, SITE } from '../site.js';
 import { ceecLabel } from '../ids.js';
@@ -155,8 +157,102 @@ export function createHomeView(root) {
       </section>`;
   }
 
+  /* ---------- 資料與版本：標題列右側膠囊＋面板 (更新流程全部沿用 pwa.js：先儲存進度、學生確認後才切換新版) ---------- */
+  let senseCount = 0;        // 「字庫資料」字義數：與四格「可學字義」同一次計算
+  let closePanel = null;
+  function verPillInner() {
+    const s = pwa.state();
+    if (s.waiting) return { cls: 'home-ver is-new', html: `${icon('refresh')}<span>有新版本</span>`, label: '有新版本，點一下查看並更新' };
+    return { cls: 'home-ver', html: `${icon(s.online ? 'check' : 'wifi-off')}<span>v${esc(SITE.version)}</span>`, label: `資料與版本：目前 v${SITE.version}，點一下檢查更新` };
+  }
+  function verPillHTML() {
+    const p = verPillInner();
+    return `<button type="button" class="${p.cls}" data-act="ver" aria-haspopup="dialog" aria-label="${esc(p.label)}">${p.html}</button>`;
+  }
+  function paintPill() {
+    const b = root.querySelector('[data-act="ver"]');
+    if (!b) return;
+    const p = verPillInner();
+    b.className = p.cls; b.innerHTML = p.html; b.setAttribute('aria-label', p.label);
+  }
+  const CHECK_TEXT = { none: '已是最新版本', installing: '正在下載新版，完成後會在這裡顯示', offline: '目前離線，無法檢查更新', error: '暫時無法檢查更新，請稍後再試', unsupported: '這個瀏覽器不支援自動更新檢查' };
+  function openVersionPanel() {
+    if (closePanel) return;
+    let busy = false, result = '', off, news = [], mode = '', unsubP = null;
+    const statusText = s => {
+      if (s.waiting) { const v = s.waitingInfo && s.waitingInfo.version; return `新版${v && v !== SITE.version ? ` v${v} ` : ''}已下載完成，可以更新`; }
+      if (busy) return '檢查中…';
+      if (result && CHECK_TEXT[result]) return CHECK_TEXT[result];
+      if (!s.supported) return '這個瀏覽器不支援自動更新檢查';
+      return '網站會在背景自動檢查新版';
+    };
+    const offText = s => {
+      if (!s.supported) return location.protocol === 'file:' ? '以檔案方式開啟時無法離線使用' : '這個瀏覽器不支援離線使用';
+      if (off === undefined) return '讀取中…';
+      if (!off) return '正在準備離線檔案…';
+      return off.ready ? '已完成，可離線使用' : `未完成：缺少 ${fmtNum(off.missing.length)} 個檔案`;
+    };
+    const lastText = () => { const t = pwa.lastCheck(); return t ? `${relTime(t)} (${fmtTime(t)})` : '尚未檢查'; };
+    const body = `<dl class="kv ver-kv">
+        <dt>目前版本</dt><dd data-k="ver">v${esc(SITE.version)}</dd>
+        <dt>更新狀態</dt><dd data-k="status" aria-live="polite"></dd>
+        <dt>上次檢查</dt><dd data-k="last"></dd>
+        <dt>字庫資料</dt><dd data-k="data">${fmtNum(data.entries.length)} 個詞條・${fmtNum(senseCount)} 個字義</dd>
+        <dt>離線檔案</dt><dd data-k="offline"></dd>
+      </dl>
+      <p class="ver-note" data-k="net" hidden>目前離線，連上網路後才能檢查更新。學習紀錄一直儲存在這台裝置，不受影響。</p>
+      <div data-k="news"></div>
+      <a class="ver-link" href="#/settings?section=offline" data-ver="settings">離線與 App 設定${icon('chevron')}</a>`;
+    modal({
+      title: '資料與版本', cls: 'ver-sheet', html: body, actions: [],
+      onRender(wrap, done) {
+        closePanel = done;
+        const $ = k => wrap.querySelector(`[data-k="${k}"]`);
+        const acts = wrap.querySelector('.modal-actions');
+        const paint = () => {
+          const s = pwa.state();
+          $('status').textContent = statusText(s);
+          $('last').textContent = lastText();
+          $('offline').textContent = offText(s);
+          $('net').hidden = s.online || s.waiting;
+          $('news').innerHTML = s.waiting && news.length ? `<details class="ver-news"><summary>更新內容${icon('chevron')}</summary>${news.map(v => `<h3 class="my-sub">v${esc(v.version)}・${esc(v.date || '')}</h3><p>${esc(v.title || '')}</p><ul>${(v.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : '';
+          const m = s.waiting ? 'apply' : busy ? 'busy' : 'check';
+          const canCheck = s.online && s.registered;
+          if (m === mode && m !== 'check') return;
+          const hadFocus = acts.contains(document.activeElement);
+          mode = m;
+          acts.innerHTML = m === 'apply'
+            ? '<button type="button" class="btn ghost" data-ver="later">稍後</button><button type="button" class="btn primary" data-ver="apply">立即更新</button>'
+            : `<button type="button" class="btn ghost" data-ver="log">版本更新紀錄</button><button type="button" class="btn primary" data-ver="check" ${busy || !canCheck ? 'disabled' : ''}>${icon('refresh', busy ? 'spin' : '')}${busy ? '檢查中…' : '檢查更新'}</button>`;
+          if (hadFocus) { const f = acts.querySelector('.btn.primary:not([disabled])') || acts.querySelector('.btn'); if (f) f.focus(); }
+        };
+        const loadNews = () => { if (pwa.state().waiting && !news.length) pwa.whatsNew().then(l => { news = l || []; if (closePanel) paint(); }).catch(() => {}); };
+        unsubP = pwa.onPwa(() => { if (!closePanel) return; paint(); loadNews(); });
+        wrap.addEventListener('click', async e => {
+          const b = e.target.closest('[data-ver]');
+          if (!b) return;
+          const k = b.dataset.ver;
+          if (k === 'settings') { done(null); return; }     // 連結照常前往設定頁
+          if (k === 'later') { done(null); return; }
+          if (k === 'log') { done(null); location.hash = '#/settings?section=changelog'; return; }
+          if (k === 'apply') { done(null); pwa.applyUpdate(); return; }
+          if (k === 'check' && !busy) {
+            busy = true; result = ''; paint();
+            let r = 'error';
+            try { r = await pwa.checkUpdate(); } catch (err) { r = 'error'; }
+            busy = false; result = r === 'ready' ? '' : r;
+            if (closePanel) { paint(); loadNews(); }
+          }
+        });
+        paint(); loadNews();
+        pwa.offlineStatus().then(v => { off = v; if (closePanel) paint(); }).catch(() => { off = null; if (closePanel) paint(); });
+      },
+    }).then(() => { closePanel = null; if (unsubP) unsubP(); });
+  }
+
   function render() {
     const st = computeStats(data);
+    senseCount = st.senses;
     let rv = null;
     try { rv = reviewInfo(); } catch (e) { console.error(e); }
     const dOpen = detailsOpen();
@@ -168,6 +264,7 @@ export function createHomeView(root) {
       <header class="page-head home-head">
         <p class="hero-eyebrow" lang="en">${esc(SITE.name)}</p>
         <h1 class="page-title">學習總覽</h1>
+        ${verPillHTML()}
         <p class="hero-motto" lang="en">${esc(CREDIT.motto)}</p>
         ${hasTimes ? timesHTML(st) : '<div class="home-times"><p class="home-times-row home-times-empty">開始學習後，這裡會顯示首次與最近學習時間。</p></div>'}
         <a class="btn home-lib" href="#/library">${icon('book')}瀏覽分級字庫</a>
@@ -234,6 +331,7 @@ export function createHomeView(root) {
   }
 
   function onClick(e) {
+    if (e.target.closest('[data-act="ver"]')) { openVersionPanel(); return; }
     if (e.target.closest('[data-act="home-details"]')) {
       const open = !detailsOpen();
       setSetting('homeDetails', open ? 'open' : 'closed');
@@ -265,6 +363,7 @@ export function createHomeView(root) {
   const unsub = store.subscribe(evt => { if (evt.type !== 'saved' && evt.type !== 'error') render(); });
   const unsubSrs = srs.subscribe(evt => { if (evt.type !== 'rate' && evt.type !== 'undo') render(); });
   const unsubQz = qstore.subscribe(evt => { if (evt.type !== 'notes' && evt.type !== 'reports') render(); });
+  const unsubPwa = pwa.onPwa(paintPill);
   render();
-  return { destroy() { unsub(); unsubSrs(); unsubQz(); root.removeEventListener('click', onClick); } };
+  return { destroy() { unsub(); unsubSrs(); unsubQz(); unsubPwa(); if (closePanel) closePanel(null); root.removeEventListener('click', onClick); } };
 }

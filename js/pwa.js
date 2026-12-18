@@ -120,6 +120,8 @@ export async function ownCacheNames() {
 }
 
 /* ------------------------------ 更新 ------------------------------ */
+/* 上次檢查更新的時間 (學生按「檢查更新」或恢復連線時自動檢查)；從未檢查時為 null */
+export function lastCheck() { const t = Number(meta().lastCheck); return Number.isFinite(t) && t > 0 ? t : null; }
 export async function checkUpdate() {
   if (!reg) return 'unsupported';
   if (!navigator.onLine) return 'offline';
