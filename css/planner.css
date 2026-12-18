@@ -147,6 +147,7 @@
 .pl-legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
 .pl-legend .k.nw { background: var(--cv-fresh); }
 .pl-legend .k.rv { background: var(--cv-scheduled); }
+.pl-legend .k.final { background: var(--cv-projected); }
 .pl-legend .k.off { background: var(--border-strong); height: 3px; }
 .pl-chart-plot { position: relative; height: 120px; border-bottom: 1px solid var(--border-strong); padding-top: 4px; }
 .pl-chart-max { position: absolute; top: -4px; left: 0; font-size: calc(11px * var(--fs)); color: var(--text-3); background: var(--surface); padding-right: 4px; font-variant-numeric: tabular-nums; z-index: 1; }
@@ -157,6 +158,7 @@
 .pl-col .seg { display: block; width: 100%; min-height: 2px; }
 .pl-col .seg:last-of-type { border-radius: 4px 4px 0 0; }
 .pl-col .seg.rv { background: var(--cv-scheduled); }
+.pl-col .seg.final { background: var(--cv-projected); }
 .pl-col .seg.nw { background: var(--cv-fresh); }
 .pl-col .seg.offm { height: 3px; min-height: 3px; background: var(--border-strong); border-radius: 2px; }
 .pl-chart-axis { position: relative; height: 18px; font-size: calc(11px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums; }

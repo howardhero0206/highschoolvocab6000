@@ -88,7 +88,8 @@ export function taskRow(plan, t, { canStart = true, past = false } = {}) {
         ${t.target > 0 ? `<span>剩餘 <b data-task-left>${fmtNum(t.remaining)}</b> ${unit}</span>` : ''}
         ${t.target > 0 && !past ? `<span>${t.remaining ? `約 ${fmtMin(t.estMin)}` : '已完成'}</span>` : ''}
         ${t.key === 'review' && t.capped ? '<span>超過每日上限的複習會留到之後</span>' : ''}
-        ${t.key === 'new' && t.notes && t.notes.length ? '<span>已依今天的負擔調整</span>' : ''}
+        ${t.key === 'new' && t.notes?.some(note => note.key === 'budget') ? '<span>已先保留複習等任務的時間</span>' : ''}
+        ${t.key === 'new' && t.notes?.some(note => note.key === 'smooth') ? '<span>已按近期進度調整新字義量</span>' : ''}
       </div>
     </div>
     <div class="pl-task-act">${btn}</div>
@@ -107,7 +108,7 @@ export function warningsHTML(ws, { scope = 'plan', limit = 6 } = {}) {
 
 /* ------------------------------ 預估圖表 ------------------------------ */
 /*
-  每天預估的「到期複習」與「新字義」數量(堆疊長條；顏色沿用 Phase 4 已驗證的圖表色，淺色／深色各自驗證)。
+  每天預估的智慧複習、考前重點與新字義數量。日末剩餘的複習量顯示為順延。
   每根長條有滑鼠停留說明，並提供表格檢視，數字不只靠顏色辨識。
 */
 export function loadChart(days, { title = '每日預估學習量', maxDays = 28, id = 'pl-chart' } = {}) {
@@ -116,11 +117,13 @@ export function loadChart(days, { title = '每日預估學習量', maxDays = 28,
   const vals = rows.map(r => (r.reviews || 0) + (r.new || 0) + (r.final || 0));
   const max = Math.max(5, ...vals);
   const cols = rows.map(r => {
-    const rv = Math.round((r.reviews || 0) + (r.final || 0)), nw = r.new || 0;
+    const rv = Math.round(r.reviews || 0), nw = r.new || 0, final = r.final || 0;
     const off = r.type !== 'study' && r.type !== 'final';
-    const tip = `${fmtIdx(r.idx)}：${DAY_TYPE_LABEL[r.type] || ''}${off ? '' : `，複習約 ${fmtNum(rv)}、新字義 ${fmtNum(nw)}、約 ${Math.round(r.minutes)} 分鐘`}`;
+    const work = off ? '' : `，複習約 ${fmtNum(rv)}、新字義 ${fmtNum(nw)}、考前重點 ${fmtNum(final)}、約 ${Math.round(r.minutes)} 分鐘`;
+    const tip = `${fmtIdx(r.idx)}：${DAY_TYPE_LABEL[r.type] || ''}${work}，預估順延 ${fmtNum(r.backlog || 0)}`;
     return `<div class="pl-col${off ? ' off' : ''}" title="${esc(tip)}">
       ${rv > 0 ? `<span class="seg rv" style="height:${(rv / max * 100).toFixed(2)}%"></span>` : ''}
+      ${final > 0 ? `<span class="seg final" style="height:${(final / max * 100).toFixed(2)}%"></span>` : ''}
       ${nw > 0 ? `<span class="seg nw" style="height:${(nw / max * 100).toFixed(2)}%"></span>` : ''}
       ${off ? '<span class="seg offm"></span>' : ''}
     </div>`;
@@ -129,13 +132,14 @@ export function loadChart(days, { title = '每日預估學習量', maxDays = 28,
   const ticks = rows.map((r, i) => (i === 0 || i === n - 1 || (i % 7 === 0 && n - 1 - i >= 3)) ? `<span style="left:${((i + .5) / n * 100).toFixed(2)}%">${esc(fmtIdx(r.idx, { week: false }))}</span>` : '').join('');
   return `<figure class="pl-chart" id="${id}">
     <figcaption class="pl-chart-head"><span class="pl-chart-title">${esc(title)}</span>
-      <span class="pl-legend"><span><i class="k nw"></i>新字義</span><span><i class="k rv"></i>到期複習(含考前重點)</span><span><i class="k off"></i>休息／暫停</span></span></figcaption>
+      <span class="pl-legend"><span><i class="k nw"></i>新字義</span><span><i class="k rv"></i>智慧複習</span><span><i class="k final"></i>考前重點</span><span><i class="k off"></i>休息／暫停</span></span></figcaption>
     <div class="pl-chart-plot" aria-hidden="true"><span class="pl-chart-max">${fmtNum(Math.round(max))}</span><div class="pl-cols">${cols}</div></div>
     <div class="pl-chart-axis" aria-hidden="true">${ticks}</div>
     <p class="sr-only">${esc(title)}，共 ${n} 天；詳細數字請展開下方表格。</p>
+    <p class="pl-note">假設未來的複習評價為 Good。順延量是當日結束時預估仍待複習的數量，留到下一個學習日。</p>
     <details class="pl-table-details"><summary>以表格檢視</summary>
-      <div class="table-wrap"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">新字義</th><th scope="col" class="num">複習</th><th scope="col" class="num">預估時間</th></tr></thead>
-      <tbody>${rows.map(r => `<tr><th scope="row">${esc(fmtIdx(r.idx))}</th><td>${esc(DAY_TYPE_LABEL[r.type] || '')}</td><td class="num">${fmtNum(r.new || 0)}</td><td class="num">${fmtNum(Math.round((r.reviews || 0) + (r.final || 0)))}</td><td class="num">${r.type === 'study' || r.type === 'final' ? `${Math.round(r.minutes)} 分` : '—'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="table-wrap"><table class="pl-table"><thead><tr><th scope="col">日期</th><th scope="col">類型</th><th scope="col" class="num">新字義</th><th scope="col" class="num">智慧複習</th><th scope="col" class="num">考前重點</th><th scope="col" class="num">日末順延</th><th scope="col" class="num">預估時間</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><th scope="row">${esc(fmtIdx(r.idx))}</th><td>${esc(DAY_TYPE_LABEL[r.type] || '')}</td><td class="num">${fmtNum(r.new || 0)}</td><td class="num">${fmtNum(Math.round(r.reviews || 0))}</td><td class="num">${fmtNum(r.final || 0)}</td><td class="num">${fmtNum(r.backlog || 0)}</td><td class="num">${r.type === 'study' || r.type === 'final' ? `${Math.round(r.minutes)} 分` : '—'}</td></tr>`).join('')}</tbody></table></div>
     </details>
   </figure>`;
 }

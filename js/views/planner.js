@@ -170,6 +170,7 @@ export function createPlannerView(root) {
           <a class="btn" href="#/planner?plan=${plan.id}">${icon('chart')}查看計畫詳情</a>
           ${plan.status === 'paused' ? `<button type="button" class="btn" data-pl-act="resume" data-id="${plan.id}">${icon('play')}恢復計畫</button>` : ''}
         </div>
+        ${nxt?.weaknessPriority ? '<p class="pl-note">這份計畫有近期需要加強的字義，建議先做錯題重測。</p>' : ''}
       </section>
       ${warningsHTML(st.warnings, { scope: plan.id })}
       <section class="section" aria-labelledby="pl-h-tasks">
@@ -179,7 +180,7 @@ export function createPlannerView(root) {
         ${otherLive}
       </section>
       ${nextDays.length ? `<section class="section" aria-labelledby="pl-h-next"><div class="section-head"><h2 class="section-title" id="pl-h-next">接下來的安排</h2><span class="section-note">預估值，會依每天實際完成的情況自動調整</span></div>
-        <div class="card pl-chart-card">${loadChart(nextDays, { title: '未來 4 週每日預估學習量' })}<p class="pl-note">${esc(timesNote(st.times))}</p></div></section>` : ''}`;
+        <div class="card pl-chart-card">${loadChart(nextDays, { title: '這份計畫的每日預估學習量', maxDays: 7 })}<p class="pl-note">${esc(timesNote(st.times))}</p></div></section>` : ''}`;
   }
 
   /* ============================== 我的計畫 ============================== */

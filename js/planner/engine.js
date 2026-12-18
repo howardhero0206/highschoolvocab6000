@@ -9,11 +9,12 @@ import * as store from '../store.js';
 import * as srs from '../srs/engine.js';
 import * as M from '../srs/model.js';
 import * as qstore from '../quiz/qstore.js';
+import { diagnoseNow } from '../analytics/live53.js';
 import { bySense, activeErrorSet, notebookItems, weakLists as quizWeakLists } from '../quiz/notebook.js';
 import { dayIndex, dayKey, MINUTE } from '../srs/time.js';
 import * as P from './pstore.js';
 import { buildActivity } from './activity.js';
-import { computeStatus, estimateTimes, dayDone, scheduledLoad, finalCandidates } from './calc.js';
+import { confirmedErrors, computeStatus, estimateTimes, dayDone, scheduledLoad, finalCandidates } from './calc.js';
 import { planSpan, dayType, idxToKey, keyToIdx, FOCUS_KEYS, MULTI_SENSE_MIN } from './model.js';
 import { weakLists } from './insights.js';
 
@@ -92,7 +93,7 @@ export function statusOf(plan, now = Date.now()) {
   const today = dayIndex(now);
   const key = `${plan.id}:${plan.rev}:${plan.updatedAt}:${today}`;
   const c = statusCache.get(key);
-  if (c && now - c.now < 60000) return c;
+  if (c && now >= c.now && now - c.now < 60000 && now < c.nextReviewAt) return c;
   const ctx = ctxFor(now, plan);
   ctx.prevTarget = prevTargetOf(plan, idxToKey(today));
   const span = planSpan(plan);
@@ -198,6 +199,18 @@ function sortBy(ids, score, sc) {
 const practicedToday = (sc, sid, d) => { const x = sc.act.days.get(d); return !!(x && (x.fc.some(v => v.sid === sid) || x.srs.some(v => v.sid === sid))); };
 const answeredToday = (sc, sid, d) => { const x = sc.act.days.get(d); return !!(x && x.quiz.some(v => v.sid === sid && v.outcome !== 'unanswered')); };
 
+function eligibleErrors(st) {
+  const { sc, ctx, today } = st;
+  return sc.ids.filter(sid => ctx.activeErrors.has(sid) && !answeredToday(sc, sid, today));
+}
+
+function priorityErrors(st, ids) {
+  if (st.plan.rebalance !== 'auto' || st.type !== 'study' || !ids.length ||
+      !st.tasks.some(task => task.key === 'errors' && task.remaining > 0)) return [];
+  const result = diagnoseNow({ asOf: st.now });
+  return result ? confirmedErrors(ids, result.diag.senses) : [];
+}
+
 /*
   回傳開始任務需要的字義清單(依優先順序)。n＝建議數量(剩餘量；已完成時提供「再多練習」的份量)。
 */
@@ -226,8 +239,12 @@ export function listFor(plan, key, now = Date.now()) {
   }
   if (key === 'errors') {
     const stats = derivedSets(now).stats;
-    return sc.ids.filter(sid => ctx.activeErrors.has(sid) && !answeredToday(sc, sid, today))
-      .sort((a, b) => ((stats.get(b) || {}).lastWrongAt || 0) - ((stats.get(a) || {}).lastWrongAt || 0)).slice(0, n);
+    const ids = eligibleErrors(st);
+    const first = priorityErrors(st, ids);
+    const prioritized = new Set(first);
+    const others = ids.filter(sid => !prioritized.has(sid))
+      .sort((a, b) => ((stats.get(b) || {}).lastWrongAt || 0) - ((stats.get(a) || {}).lastWrongAt || 0));
+    return first.concat(others).slice(0, n);
   }
   if (key === 'quiz') {
     const lastQuiz = sid => { const r = sc.act.sense.get(sid); return r && r.quiz.length ? r.quiz[r.quiz.length - 1] : 0; };
@@ -283,7 +300,15 @@ export function launchSpec(plan, key) {
 /* 「繼續今日學習」：建議順序(先完成到期複習)中第一個還沒完成的任務 */
 export const SUGGESTED_ORDER = ['review', 'new', 'final', 'errors', 'quiz', 'original', 'polysemy', 'fav'];
 export function nextTask(st) {
-  for (const k of SUGGESTED_ORDER) { const t = st.tasks.find(x => x.key === k); if (t && t.remaining > 0) return t; }
+  for (const k of SUGGESTED_ORDER) {
+    const task = st.tasks.find(x => x.key === k && x.remaining > 0);
+    if (!task) continue;
+    if (k === 'new' && st.plan.rebalance === 'auto' && st.type === 'study') {
+      const errors = st.tasks.find(x => x.key === 'errors' && x.remaining > 0);
+      if (errors && priorityErrors(st, eligibleErrors(st)).length) return { ...errors, weaknessPriority: true };
+    }
+    return task;
+  }
   return null;
 }
 

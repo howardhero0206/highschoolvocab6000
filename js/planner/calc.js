@@ -11,8 +11,16 @@
 import * as F from '../srs/fsrs.js';
 import * as M from '../srs/model.js';
 import { dayIndex, dayStartOfIndex, DAY, MINUTE } from '../srs/time.js';
+import { recommendations } from '../analytics/diagnose53.js';
 import { roundAt, touchedAt } from './activity.js';
 import { planSpan, dayType, countDays, keyToIdx, idxToKey, MULTI_SENSE_MIN, HIGH_FREQ_YEARS, FOCUS_KEYS } from './model.js';
+
+export function confirmedErrors(eligibleIds, diagnosedSenses) {
+  const eligible = new Set(eligibleIds);
+  const supported = diagnosedSenses.filter(d =>
+    eligible.has(d.senseId) && d.action === 'inspect_errors' && d.obs.enough);
+  return recommendations(supported).map(d => d.senseId);
+}
 
 /* ------------------------------ 時間估算 ------------------------------ */
 /* 初始估算值(秒)：還沒有足夠紀錄時使用，畫面上會標示「初始估算」 */
@@ -290,11 +298,16 @@ export function computeStatus(plan, ctx) {
   const todayLearn = active && plan.tasks.new && learnTypes.includes(type);
 
   /* 智慧複習：範圍內目前可複習的字義(到期、逾期、學習步驟已到時間) */
-  let availNow = 0, overdue = 0;
+  let availNow = 0, overdue = 0, nextReviewAt = Infinity;
   sc.ids.forEach(sid => {
     const st = ctx.getState(sid);
     if (!st || !st.mem || done.review.has(sid)) return;
-    if (M.isAvailable(st, now)) { availNow++; if (M.dueBucket(st, now) === 'overdue') overdue++; }
+    if (M.isAvailable(st, now)) {
+      availNow++;
+      if (M.dueBucket(st, now) === 'overdue') overdue++;
+    } else if (st.status !== 'review') {
+      nextReviewAt = Math.min(nextReviewAt, st.due - M.RULE.learnAheadMin * MINUTE);
+    }
   });
   const studyDay = active && (type === 'study' || type === 'final');
   const rcap = plan.load.reviewCap;
@@ -383,7 +396,7 @@ export function computeStatus(plan, ctx) {
   const status = {
     plan, now, today, type, sc, counts, remainingIds, remaining0, done, tasks, totals, dates, times, fin,
     pace: { required: Number.isFinite(required) ? required : null, cap, pace, newTarget, notes, mode: plan.rebalance, learnDaysLeft: Math.max(0, learnDaysLeft) },
-    review: { availNow, overdue, target: reviewTarget },
+    review: { availNow, overdue, target: reviewTarget }, nextReviewAt,
     projection: proj,
   };
   status.warnings = warningsFor(status);
