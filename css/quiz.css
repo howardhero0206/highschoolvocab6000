@@ -253,6 +253,29 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 .qz-related ul { margin: 6px 0 0; padding-left: 18px; }
 .qz-related li { margin: 4px 0; }
 
+/* ------------------------------ 測驗個別字義星星收藏 (沿用 GSAT Vocabulary Lab v8.2.3) ------------------------------
+   圖示 20px、點擊範圍 44×44；未收藏＝空心灰色，已收藏＝實心 (與分級字庫收藏星號同色)。
+   只在答案公布後出現 (練習模式作答後、考試模式交卷後的結果回顧)，不改變其他版面。 */
+.fav-star { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-3); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.fav-star .icon { width: 20px; height: 20px; transition: transform .12s; }
+.fav-star[aria-pressed="true"] { color: #C49A3C; }
+:root[data-theme="dark"] .fav-star[aria-pressed="true"] { color: #D9B45E; }
+.fav-star[aria-pressed="true"] .icon { fill: currentColor; }
+.fav-star:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 10px; }
+.fav-star[aria-busy="true"] { opacity: .55; }
+@media (hover: hover) { .fav-star:hover { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-2); } .fav-star[aria-pressed="true"]:hover { color: #B08530; } :root[data-theme="dark"] .fav-star[aria-pressed="true"]:hover { color: #E5C470; } }
+.reduce .fav-star .icon { transition: none; }
+/* 選項卡片：星星是選項旁的獨立按鈕 (不巢狀)，疊在卡片右側；選項右側預留空間，正確／錯誤標記不會被遮住 */
+.qz-opt-wrap { position: relative; min-width: 0; display: flex; }
+.qz-opt-wrap > .qz-opt { flex: 1 1 auto; min-width: 0; }
+.qz-options.has-stars .qz-opt { padding-right: 46px; }
+.qz-options.has-stars .qz-mark { margin-left: -4px; }
+.qz-opt-star { position: absolute; top: 50%; right: 1px; transform: translateY(-50%); }
+/* 同一詞條的其他字義、配對題正確配對：每列文字＋右側星星；保留原本的項目符號 (配對題的對錯顏色) */
+.qz-star-row { display: flex; align-items: center; gap: 4px; min-height: 44px; margin-right: -10px; }
+.qz-star-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.qz-related li.has-star, .qz-match-key li.has-star { margin: 0; }
+
 .qz-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .qz-actions-spacer { flex: 1; }
 .qz-actions .btn { min-height: 44px; }
@@ -454,6 +477,8 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
   .main { margin-left: 0 !important; }
   .qz-item { break-inside: avoid; box-shadow: none; }
   .qz-related { display: none; }
+  .fav-star { display: none !important; }
+  .qz-options.has-stars .qz-opt { padding-right: 14px; }
 }
 /* 文字中含 <strong>／<code>／連結的說明：改回一般段落排版(.fc-hint 預設為 flex，會把行內元素拆成獨立區塊) */
 .fc-hint.qz-flow { display: block; }

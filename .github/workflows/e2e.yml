@@ -110,6 +110,29 @@ jobs:
           path: e2e-*.json
           if-no-files-found: ignore
 
+  # 測驗個別字義星星收藏 (沿用 GSAT Vocabulary Lab v8.2.3)。約 1 分鐘；另開工作，不改既有 Required 檢查的名稱，也不加長 e2e 工作。
+  e2e-favstar:
+    name: e2e-favstar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 測驗星星收藏 E2E (作答前不顯示、只收藏不作答、主要按鈕同步、鍵盤、考試交卷後、配對、寫入失敗還原、320～1280px 深淺色、axe)
+        run: node tests/e2e/quiz-favstar.mjs --out e2e-quiz-favstar.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-favstar
+          path: e2e-quiz-favstar.json
+          if-no-files-found: ignore
+
   # Phase 5.4C：學生端智慧選題整合及 H-2 一次性確認 E2E。e2e 工作已接近 60 分鐘上限，另開工作 (不改既有三個 Required 檢查的名稱)。
   e2e-54c:
     name: e2e-5.4c
