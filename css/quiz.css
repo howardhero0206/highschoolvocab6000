@@ -68,12 +68,56 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 .qz-side-links { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
 .qz-side-links .quick-item { width: 100%; }
 .qz-eb-chev { display: none; }
+/* 方案 B：題型改為單行 (編號、名稱、狀態與可出題數)；說明文字移到「題型說明」，讀屏仍會讀出 */
+.qz-setup .qz-types { gap: 6px; }
+.qz-setup .qz-type { align-items: center; gap: 10px; min-height: 48px; padding: 7px 12px; border-radius: 10px; }
+.qz-setup .qz-type .qz-type-no { width: 26px; height: 26px; border-radius: 7px; }
+.qz-setup .qz-type .fc-mode-text { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 1px; }
+.qz-setup .qz-type .fc-mode-text .t { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+.qz-setup .qz-type .qz-type-desc { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.qz-setup .qz-type .qz-avail { margin: 0 0 0 auto; display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; text-align: right; line-height: 1.45; }
+.qz-setup .qz-type .qz-avail .qz-avail-tag { vertical-align: 0; }
+.qz-setup .qz-type .qz-avail.off { flex-basis: 100%; margin-left: 0; justify-content: flex-start; text-align: left; }
+.qz-types-label { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+.qz-types-help { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-weight: 600; color: var(--accent-ink); }
+.qz-types-help .icon-sm { width: 14px; height: 14px; }
+/* 分組「全選／清除」：放在 details 內 (不在 summary 裡，避免巢狀互動元素)，畫面上對齊在分組標題右側 */
+.qz-tgroup { position: relative; }
+.qz-tgroup > summary { position: relative; flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding-right: 36px; }
+.qz-tgroup[open] > summary.has-all { padding-right: 96px; }
+.qz-tgroup > summary .qz-tgroup-icon { position: absolute; right: 10px; top: 14px; margin: 0; }
+.qz-tgroup-title { white-space: nowrap; }
+.qz-tgroup-all { position: absolute; top: 0; right: 34px; min-height: 44px; min-width: 44px; padding: 0 8px; font-size: calc(13px * var(--fs)); font-weight: 650; color: var(--accent-ink); }
+/* 電腦版：題數在右側「本次測驗」開始按鈕上方 */
+.qz-summary .qz-size-field { margin-top: 14px; }
+.qz-summary .qz-size-field .fc-seg button { padding: 6px 10px; }
+.qz-summary .qz-inline-field { flex-wrap: wrap; }
+/* 題數選單、題型說明 */
+.qz-ss-note { margin: 0 0 12px !important; font-size: calc(13px * var(--fs)) !important; color: var(--text-3) !important; }
+.qz-ss-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qz-ss-opt { min-height: 48px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; font-size: calc(15px * var(--fs)); font-variant-numeric: tabular-nums; }
+.qz-ss-opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+:root[data-theme="dark"] .qz-ss-opt[aria-pressed="true"] { color: #101827; }
+.qz-ss-custom { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
+.qz-ss-custom[hidden] { display: none; }
+.qz-ss-custom .qz-inline-field { margin: 0; }
+.qz-ss-custom .btn { min-height: 44px; min-width: 72px; }
+.qz-ss-hint { flex-basis: 100%; margin: 0 !important; font-size: calc(12px * var(--fs)) !important; color: var(--text-3) !important; }
+.qz-th-group { margin: 14px 0 6px; font-size: calc(14px * var(--fs)); color: var(--text-2); }
+.qz-th-group:first-child { margin-top: 0; }
+.qz-th-list { margin: 0; }
+.qz-th-list > div { padding: 8px 0; border-top: 1px solid var(--border); }
+.qz-th-list dt { font-weight: 650; font-size: calc(14px * var(--fs)); color: var(--text); }
+.qz-th-list dd { margin: 2px 0 0; font-size: calc(13px * var(--fs)); color: var(--text-2); line-height: 1.5; }
+.qz-th-st { display: block; margin-top: 2px; font-size: calc(12px * var(--fs)); color: var(--text-3); }
+.qz-dock { display: none; }
 /* v8.2.2 手機與平板(≤899px)：固定在下方的「本次測驗」摘要改為三層緊湊排版
    上：2×2 資訊格(範圍內字義／可用題數／預估時間／時間限制；本次題數已顯示在按鈕上)
    中：全寬「開始練習(N 題)」按鈕　下：單行錯題本入口
    只覆寫 .qz-summary，單字卡設定頁的 .fc-summary 維持原樣；電腦版(≥900px)不受影響。 */
 @media (max-width: 899px) {
-  .qz-summary.fc-summary { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 12px 0; }
+  /* 方案 B：完整面板留在頁尾、不再整塊浮動 (樣式不變)；浮動的只剩下方精簡列 .qz-dock */
+  .qz-summary.fc-summary { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 12px 0; position: relative; top: auto; bottom: auto; z-index: auto; box-shadow: var(--shadow-sm); }
   .qz-summary .fc-sum-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .qz-summary .fc-sum-kv > div { min-width: 0; background: var(--surface-2); border: 0; border-radius: 8px; padding: 4px 10px 5px; }
   .qz-summary .fc-sum-kv > .big { display: none; }
@@ -100,8 +144,38 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
   .qz-summary .qz-side-links .qi-desc { margin: 0; font-size: calc(12.5px * var(--fs)); white-space: nowrap; }
   .qz-summary .qz-eb-chev { display: inline-flex; color: var(--text-3); }
   .qz-summary .qz-eb-chev .icon { width: 16px; height: 16px; transform: rotate(-90deg); }
-  /* 鍵盤或程式捲動到題型選項時，停在摘要面板上方，不被遮住 */
-  .qz-setup .fc-setup-main :is(button, input, a, select) { scroll-margin-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 250px); }
+  /* 鍵盤或程式捲動到設定選項時，停在浮動列上方，不被遮住 */
+  .qz-setup .fc-setup-main :is(button, input, a, select) { scroll-margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); }
+  .qz-dock {
+    position: fixed; left: calc(var(--rail-w) + 16px); right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 30;
+    display: flex; align-items: center; gap: 8px; padding: 7px; max-width: 640px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  }
+  .qz-dock.is-off { opacity: 0; visibility: hidden; transform: translateY(10px); pointer-events: none; }
+  .qz-dock-size {
+    flex: none; min-height: 44px; padding: 3px 10px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+    font: inherit; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.15; text-align: left;
+  }
+  .qz-dock-size .k { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+  .qz-dock-size .v { display: inline-flex; align-items: center; gap: 2px; font-size: calc(15px * var(--fs)); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .qz-dock-size .v .icon { width: 14px; height: 14px; }
+  .qz-dock-info { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; font-size: calc(12px * var(--fs)); line-height: 1.3; color: var(--text-3); }
+  .qz-dock-info > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qz-dock-start { flex: 1 1 auto; min-width: 0; height: 44px; min-height: 44px; padding: 0 12px; justify-content: center; white-space: nowrap; font-size: calc(15px * var(--fs)); }
+  /* 題數選單：手機以底部選單呈現 */
+  .modal-wrap.qz-sheet { place-items: end stretch; padding: 0; }
+  .qz-sheet .modal { width: 100%; max-width: none; max-height: 86vh; border-radius: 18px 18px 0 0; padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .qz-sheet .modal-actions { margin-top: 12px; }
+  .qz-sheet .modal-actions .btn { flex: 1; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .qz-dock { left: 10px; right: 10px; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+  .qz-setup .fc-setup-main :is(button, input, a, select) { scroll-margin-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 82px); }
+}
+@media (max-width: 359px) {
+  .qz-dock-info { display: none; }
+  .qz-ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* 極窄畫面(<360px)：字體設為「特大」時數值上限 18.5px，避免「整份 60 分鐘」換行；
    萬一仍放不下，只允許在空格處換行(keep-all：不逐字換行、不截斷、不溢出) */

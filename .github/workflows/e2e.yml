@@ -133,6 +133,29 @@ jobs:
           path: e2e-quiz-favstar.json
           if-no-files-found: ignore
 
+  # 測驗設定頁方案 B (手機精簡浮動列、題數選單、題型單行與分組全選)。約 1 分鐘；另開工作，不加長 e2e 工作。
+  e2e-quiz-setup:
+    name: e2e-quiz-setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 測驗設定頁 E2E (浮動列不遮擋、完整面板留在頁尾、題數選單、電腦版題數在右側、題型單行、分組全選、題型說明、320～1280px 深淺色與特大字級、axe)
+        run: node tests/e2e/quiz-setup-dock.mjs --out e2e-quiz-setup-dock.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-quiz-setup
+          path: e2e-quiz-setup-dock.json
+          if-no-files-found: ignore
+
   # Phase 5.4C：學生端智慧選題整合及 H-2 一次性確認 E2E。e2e 工作已接近 60 分鐘上限，另開工作 (不改既有三個 Required 檢查的名稱)。
   e2e-54c:
     name: e2e-5.4c
