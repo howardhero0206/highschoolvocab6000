@@ -12,18 +12,29 @@
 import { adapt, buildCatalog } from '../analytics/adapter53.js';
 import { diagnose } from '../analytics/diagnose53.js';
 
-const slotKey = r => r.attemptId + '\u0001' + r.qIndex;
 const slotted = r => Number.isInteger(r.qIndex) && r.qIndex >= 0;
 
-/* 會影響目標字義結果列的紀錄 (保留原本順序；可能多含無關紀錄，不會少) */
+/* 會影響目標字義結果列的紀錄 (保留原本順序；可能多含無關紀錄，不會少)。
+   題目位置以「測驗 ID 字串 → 位置集合」比對，不必為 10 萬筆紀錄逐筆組合字串鍵 (結果與「測驗＋位置」字串鍵相同)。 */
 export function relevantResults(results, targets) {
-  const ids = new Set(), slots = new Set();
+  const ids = new Set(), slots = new Map();
   for (const r of results) {
     if (!r || !targets.has(r.senseId)) continue;
     ids.add(r.resultId);
-    if (slotted(r)) slots.add(slotKey(r));
+    if (slotted(r)) {
+      const a = String(r.attemptId);
+      let s = slots.get(a);
+      if (!s) slots.set(a, s = new Set());
+      s.add(r.qIndex);
+    }
   }
-  if (slots.size) for (const r of results) { if (r && slotted(r) && slots.has(slotKey(r))) ids.add(r.resultId); }
+  if (slots.size) {
+    for (const r of results) {
+      if (!r || !slotted(r)) continue;
+      const s = slots.get(String(r.attemptId));
+      if (s && s.has(r.qIndex)) ids.add(r.resultId);
+    }
+  }
   return results.filter(r => r && ids.has(r.resultId));
 }
 
