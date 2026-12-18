@@ -19,6 +19,7 @@ import { leftOrderOf, selectWord, assignMatch } from './matching.js';
 import { stemHTML, optionsHTML, explainHTML } from './render.js';
 import { LETTERS, fmtClock, sourceBadge } from './qview.js';
 import { lexiconLookups } from './validate.js';
+import * as favstar from '../favstar.js';
 
 export const QUIZ_SHORTCUTS = [
   ['A／B／C／D 或 1／2／3／4', '選擇選項(配對題：1～4 選英文、A～D 選中文)'],
@@ -45,7 +46,8 @@ export function createRunner(root, draft, hooks) {
   let timer = null, hbTimer = null;
   let focus = !!(draft.focus ?? qz.focusDefault);
   if (!LOOKUPS) LOOKUPS = lexiconLookups(data);
-  const ctxBase = () => ({ data, lookups: LOOKUPS, speechOK, playLimit: qz.playLimit, matchSel });
+  // favStars：答案公布後在選項、同詞條字義與配對正確配對旁顯示個別字義星星 (作答中不顯示，見 render.js)
+  const ctxBase = () => ({ data, lookups: LOOKUPS, speechOK, playLimit: qz.playLimit, matchSel, favStars: true });
   const Q = () => draft.questions[draft.cur];
   const A = (i = draft.cur) => draft.answers[i];
   const exam = draft.style === 'exam';
@@ -214,16 +216,19 @@ export function createRunner(root, draft, hooks) {
     if (!qz.autoPlay || !speechOK || a.checked || a.locked) return;
     if ((q.type === 'listening' || q.type === 'listen-spell') && !(a.plays > 0) && running()) setTimeout(() => { if (!destroyed && Q() === q) play(); }, 250);
   }
+  /* 「收藏這個字義」主要按鈕：與星星共用同一個收藏流程與紀錄 (favstar.toggle)；
+     畫面由 favstar.sync() 就地更新，不重繪題目 (展開中的「同一詞條的其他字義」不會收合) */
   function toggleFav() {
     const q = Q();
-    const sid = q.senseId;
-    const on = !store.isSenseFav(sid);
-    store.change([{ kind: 'sense', id: sid, entryId: q.entryId, fav: on }], on ? '收藏字義' : '取消收藏字義');
+    favstar.toggle(q.senseId, q.entryId || data.senseToEntry.get(q.senseId));
+  }
+  /* 收藏成功 (星星或主要按鈕) 後記入本次測驗的「新增收藏」清單；不改作答內容、計分與計時 */
+  function onFavChanged(e) {
+    if (destroyed || submitted || lockedByOther || !e.detail) return;
+    const sid = e.detail.senseId;
     draft.favAdded = (draft.favAdded || []).filter(x => x !== sid);
-    if (on) draft.favAdded.push(sid);
+    if (e.detail.on) draft.favAdded.push(sid);
     save();
-    toast(on ? '已收藏這個字義' : '已取消收藏');
-    renderBody();
   }
   function togglePause() {
     if (submitted || lockedByOther) return;
@@ -390,7 +395,7 @@ export function createRunner(root, draft, hooks) {
       <div class="qz-fb-head">${icon(g.correct ? 'check' : 'info')}<strong>${esc(head)}</strong>${!g.correct && q.type !== 'matching' && TYPE_BY_KEY[q.type].input === 'choice' ? `<span>正確答案是 <strong>${LETTERS[q.correctIndex]}</strong></span>` : ''}</div>
       ${explainHTML(q, a, ctxBase())}
       <div class="qz-fb-actions">
-        ${q.type !== 'matching' ? `<button type="button" class="btn sm ${fav ? 'on' : ''}" data-qz="fav" aria-pressed="${fav}">${icon('star')}${fav ? '已收藏' : '收藏這個字義'}</button>` : ''}
+        ${q.type !== 'matching' ? `<button type="button" class="btn sm ${fav ? 'on' : ''}" data-qz="fav" data-fav-main="${esc(q.senseId)}" aria-pressed="${fav}">${favstar.mainLabelHTML(fav)}</button>` : ''}
         ${speechOK && q.type !== 'matching' ? `<button type="button" class="btn sm" data-qz="play">${icon('sound')}單字發音</button><button type="button" class="btn sm" data-qz="play-ex">${icon('sound')}例句發音</button>` : ''}
       </div>
     </section>`;
@@ -421,6 +426,7 @@ export function createRunner(root, draft, hooks) {
   /* ------------------------------ 事件 ------------------------------ */
   function onClick(e) {
     const t = e.target;
+    if (t.closest('[data-fav-sid]')) return; // 星星只負責收藏 (favstar.js 已在捕捉階段處理)，不選取、不作答
     const opt = t.closest('[data-opt]');
     if (opt && !opt.getAttribute('aria-disabled')) { choose(Number(opt.dataset.opt)); return; }
     const mw = t.closest('[data-mw]');
@@ -520,6 +526,7 @@ export function createRunner(root, draft, hooks) {
   root.addEventListener('click', onClick);
   root.addEventListener('input', onInput);
   document.addEventListener('keydown', onKey);
+  document.addEventListener(favstar.EVENT, onFavChanged);
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('pagehide', onPageHide);
 
@@ -538,6 +545,7 @@ export function createRunner(root, draft, hooks) {
       root.removeEventListener('click', onClick);
       root.removeEventListener('input', onInput);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener(favstar.EVENT, onFavChanged);
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pagehide', onPageHide);
       document.body.classList.remove('qz-focus', 'qz-running');
