@@ -5,9 +5,9 @@
 import { esc, icon } from '../ui.js';
 import { TYPE_BY_KEY } from './types.js';
 import { VERDICT_LABEL, diffChars } from './answer.js';
-import { LETTERS, markSpans, blankHTML, hintHTML, optionDetail, senseInfo, relatedSenses, lexiconGlossOf } from './qview.js';
+import { LETTERS, markSpans, blankHTML, hintHTML, optionDetail, senseInfo, relatedSenses, lexiconGlossOf, optionEntryId, entryGlossText } from './qview.js';
 import { leftOrderOf } from './matching.js';
-import { starHTML, isValidSense } from '../favstar.js';
+import { starHTML, entryStarHTML, isValidSense } from '../favstar.js';
 
 const inputOf = q => (TYPE_BY_KEY[q.type] || {}).input;
 
@@ -23,6 +23,11 @@ function senseLabel(data, sid) {
 }
 function senseStar(ctx, sid, cls = '') {
   return isValidSense(ctx.data, sid) ? starHTML(ctx.data, sid, senseLabel(ctx.data, sid), cls) : '';
+}
+/* 誘答沒有記錄字義、但拼字與官方詞條完全相同：收藏整個詞條 (見 qview.optionEntryId) */
+function entryStar(ctx, eid, word, cls = '') {
+  const e = ctx.data.byId.get(eid);
+  return e ? entryStarHTML(ctx.data, eid, `${e.headword} ${entryGlossText(ctx.data, eid, 2, word)}`, cls) : '';
 }
 
 /* 題幹(不含選項) */
@@ -77,7 +82,9 @@ export function optionsHTML(q, ans, mode, ctx) {
   if (input === 'typed') return typedHTML(q, ans, mode, ctx);
   const reveal = mode !== 'run';
   const chosen = ans && Number.isInteger(ans.value) ? ans.value : null;
-  const stars = starsOn(mode, ctx) && q.options.some(o => isValidSense(ctx.data, o.senseId));
+  // 答案公布後：沒有字義 ID 的英文誘答對應官方詞條 (顯示字庫字義、詞條星星)；作答中不計算、不輸出
+  const eids = reveal && ctx && ctx.data ? q.options.map(o => optionEntryId(ctx.data, q, o)) : q.options.map(() => null);
+  const stars = starsOn(mode, ctx) && q.options.some((o, i) => isValidSense(ctx.data, o.senseId) || eids[i]);
   return `<div class="qz-options${stars ? ' has-stars' : ''}" role="radiogroup" aria-label="選項">${q.options.map((o, i) => {
     const isCorrect = i === q.correctIndex;
     const cls = ['qz-opt'];
@@ -85,16 +92,19 @@ export function optionsHTML(q, ans, mode, ctx) {
     if (reveal && isCorrect) cls.push('correct');
     if (reveal && chosen === i && !isCorrect) cls.push('wrong');
     const detail = reveal && ctx && ctx.data ? optionDetail(ctx.data, q, o) : '';
-    const lex = reveal && !o.senseId && q.type === 'gsat-mock' && ctx && ctx.lookups ? lexiconGlossOf(ctx.data, o.text, ctx.lookups) : null;
+    const eg = !detail && eids[i] ? entryGlossText(ctx.data, eids[i], 3, o.text) : '';
+    const lex = reveal && !eg && !o.senseId && q.type === 'gsat-mock' && ctx && ctx.lookups ? lexiconGlossOf(ctx.data, o.text, ctx.lookups) : null;
     const lang = /[A-Za-z]/.test(o.text) && !/[一-鿿]/.test(o.text) ? ' lang="en"' : '';
     const btn = `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${chosen === i}" data-opt="${i}" ${reveal ? 'aria-disabled="true"' : ''}>
       <span class="qz-letter-badge" aria-hidden="true">${LETTERS[i]}</span>
-      <span class="qz-opt-text"><span class="t"${lang}>${esc(o.text)}</span>${detail ? `<span class="d">${esc(detail)}</span>` : ''}${reveal && o.rationaleZh && !isCorrect ? `<span class="d">${esc(o.rationaleZh)}</span>` : lex ? `<span class="d">字庫字義：${esc(lex)}</span>` : ''}</span>
+      <span class="qz-opt-text"><span class="t"${lang}>${esc(o.text)}</span>${detail ? `<span class="d">${esc(detail)}</span>` : ''}${eg ? `<span class="d qz-entry-gloss">${esc(eg)}</span>` : ''}${reveal && o.rationaleZh && !isCorrect ? `<span class="d">${esc(o.rationaleZh)}</span>` : lex ? `<span class="d">字庫字義：${esc(lex)}</span>` : ''}</span>
       ${reveal && isCorrect ? `<span class="qz-mark ok" aria-label="正確答案">${icon('check')}</span>` : ''}
       ${reveal && chosen === i && !isCorrect ? `<span class="qz-mark bad" aria-label="妳的答案">${icon('x')}</span>` : ''}
     </button>`;
-    // 星星與選項是兩個並列的按鈕 (不巢狀)；選項沒有字庫字義 ID 時不顯示星星
-    return stars ? `<div class="qz-opt-wrap">${btn}${senseStar(ctx, o.senseId, 'qz-opt-star')}</div>` : btn;
+    // 星星與選項是兩個並列的按鈕 (不巢狀)；有字義 ID 收藏字義，對應到官方詞條的誘答收藏整個詞條，其他不顯示星星
+    if (!stars) return btn;
+    const star = isValidSense(ctx.data, o.senseId) ? senseStar(ctx, o.senseId, 'qz-opt-star') : eids[i] ? entryStar(ctx, eids[i], o.text, 'qz-opt-star') : '';
+    return `<div class="qz-opt-wrap">${btn}${star}</div>`;
   }).join('')}</div>`;
 }
 
