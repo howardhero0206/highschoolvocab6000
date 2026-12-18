@@ -199,6 +199,8 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 .qz-opt-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .qz-opt-text .t { word-break: break-word; }
 .qz-opt-text .d { font-size: calc(12.5px * var(--fs)); color: var(--text-2); margin-top: 2px; }
+/* 誘答對應官方詞條的字庫字義：比誘答解析深一階，與解析區分 */
+.qz-opt-text .d.qz-entry-gloss { color: var(--text); }
 .qz-mark { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
 .qz-mark.ok { color: var(--qz-ok); }
 .qz-mark.bad { color: var(--qz-bad); }
