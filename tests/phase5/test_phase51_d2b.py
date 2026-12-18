@@ -26,6 +26,7 @@ FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2b_expected.js
 FC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2c_expected.json')
 # D2 Main Sync (Howard 2026-12-17 04:58 台北核准)：再移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)
 FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
+FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
 RULES = {r['ruleId']: r for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
 D2_AUTH = {x['questionId']: x['sha256'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 12 單位整級授權 16,531 題
 PINS_ALL = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
@@ -58,8 +59,9 @@ class RemediationBPopulation(unittest.TestCase):
         # Remediation B 54,372；Final Targeted Closure 再移除 miniature 拼字 1 題 (Howard 22:59 逐題暫緩) → 54,371
         self.assertEqual(FX['expectedCount'], 54372)
         # D2 Main Sync 再移除 overturn 拼字 1 題 (Howard 04:58 逐題暫緩) → 54,370
-        self.assertEqual(len(QS), FX['expectedCount'] - len(FC['removed']) - len(FD['removed']))
-        self.assertEqual(len(QS), 54370)
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：再移除 combine 聽力 2 題 → 54,368
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FC['removed']) - len(FD['removed']) - len(FE['removed']))
+        self.assertEqual(len(QS), 54368)
         for q in list(FX['changed']) + list(FX['removed']):
             self.assertRegex(q, r'-(WC|SP)D\d+$')
         self.assertEqual(sum(1 for v in FX['changed'].values() if v['type'] == 'WC'), 377)
@@ -104,11 +106,15 @@ class RemediationBPopulation(unittest.TestCase):
         for q in gone:
             self.assertNotIn(q, QS)
             self.assertNotIn(q, FX['changed'])
-        rows = {q: strip(QS[q]) for q in QS if q not in FX['changed']}
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：combine 聽力 2 題移除、excellent 聽音辨義換誘答；以 d345 fixture 記錄的 44fcb2e 內容雜湊 (與 ad35f00 相同) 補回，其他 53,984 題仍實際計算
+        for q in FE['removed']:
+            self.assertNotIn(q, QS)
+        gone.update(FE['baseContentSha256'])
+        rows = {q: strip(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed']}
         rows.update(gone)
         same = sorted(rows)
         self.assertEqual(len(same), FX['unchanged']['count'])
-        self.assertEqual(len(same) - len(gone), 53987)
+        self.assertEqual(len(same) - len(gone), 53984)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in same).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
@@ -176,8 +182,10 @@ class RemediationBRegisters(unittest.TestCase):
         add = new['competitors'][74:89]
         self.assertEqual(len(add), 15)
         self.assertTrue(all(c.get('selectionOnly') is True and c['exclusion'] == 'selection' and c['matchMode'] == 'close' for c in add))
-        self.assertEqual([c['word'] for c in new['competitors'][89:]], ['few', 'plenty', 'highly'])
-        self.assertEqual(new['version'], '5.1-D2-C')
+        self.assertEqual([c['word'] for c in new['competitors'][89:92]], ['few', 'plenty', 'highly'])
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：再附加 excellent 第 93 筆，版本 5.1-D345-A (另由 test_phase51_d345 斷言)
+        self.assertEqual([c['word'] for c in new['competitors'][92:]], ['excellent'])
+        self.assertEqual(new['version'], '5.1-D345-A')
 
     def test_cue_register_changes(self):
         """caution n. 改用 issue a caution (同一字義，只改搭配及紀錄)；新增 gentle、term、terminal、lead；OK n. 不加"""

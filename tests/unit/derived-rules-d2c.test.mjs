@@ -57,7 +57,7 @@ test('[FC-RATHER] rather「相當；頗」：plenty、highly (含「非常」) �
 
 test('[FC-SEL] 選取專用登錄：few→「一些」、plenty／highly→「相當；頗」只作用在字義相近的正解 (同詞性群)，其他題 few、plenty 照常可當誘答', () => {
   const C = J('content/derived-competitors.json').competitors;
-  const add = C.slice(89);
+  const add = C.slice(89, 92);   // Phase 5.1 D3～D5 再附加 excellent 第 93 筆 (見 derived-rules-d345.test.mjs)
   assert.deepEqual(add.map(c => [c.word, c.pos, c.meaningZh]), [['few', 'adj.', '一些'], ['plenty', 'adv.', '相當；頗'], ['highly', 'adv.', '相當；頗']]);
   for (const c of add) { assert.equal(c.selectionOnly, true); assert.doesNotThrow(() => D.validateCompetitor(c, null)); }
   // 中文逐字等於正解已核准字義 (Claude 不寫新語言內容)

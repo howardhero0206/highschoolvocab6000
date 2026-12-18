@@ -23,6 +23,7 @@ import v6klib as L  # noqa: E402
 QS = {q['questionId']: q for p in sorted((ROOT / 'content' / 'derived').glob('L*/*.json')) for q in L.load_json(p)['questions']}
 FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 BASE = FX['baseCommit']
+FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
 APPROVED_AT = '2026-12-17T04:58:17+08:00'
 OVERTURN = 'Q-CEEC108-L5-0599-S001-SPD01'
 
@@ -38,13 +39,20 @@ class SyncScope(unittest.TestCase):
         """對 28a2cff：只移除 overturn 拼字 1 題，沒有改變、沒有新增；其餘 54,370 題完整 SHA 相同 (main 同步不影響題庫)"""
         self.assertEqual(FX['baseCount'], 54371)
         self.assertEqual(FX['changed'], {})
-        self.assertEqual(len(QS), FX['expectedCount'])
-        self.assertEqual(len(QS), 54370)
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：再移除 combine 聽力 2 題 → 54,368；excellent 換誘答
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FE['removed']))
+        self.assertEqual(len(QS), 54368)
         for q in FX['removed']:
             self.assertNotIn(q, QS)
-        keep = sorted(QS)
+        # 以 d345 fixture 記錄的 44fcb2e 完整雜湊 (與 28a2cff 相同) 補回 3 題，其他 54,365 題仍逐題實際計算
+        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FE['changed']}
+        for q, sha in FE['baseFullSha256'].items():
+            self.assertNotIn(q, rows)
+            rows[q] = sha
+        keep = sorted(rows)
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        agg = hashlib.sha256(''.join(f'{q}\t{L.question_hash(QS[q])}\n' for q in keep).encode()).hexdigest()
+        self.assertEqual(len(keep) - len(FE['baseFullSha256']), 54367)
+        agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
     def test_rules_and_registers_unchanged(self):
@@ -62,6 +70,9 @@ class SyncScope(unittest.TestCase):
                 d2 = [a for a in cur['authorized'] if (a.get('levelGrant') or {}).get('batch') == 'D2']
                 self.assertEqual(len(d2), 12)
                 cur = dict(cur, authorized=[a for a in cur['authorized'] if a not in d2])
+            if f == 'derived-competitors.json':   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：只附加 excellent 第 93 筆並改版本 5.1-D345-A (另由 test_phase51_d345 斷言)
+                self.assertEqual([c['word'] for c in cur['competitors'][len(old['competitors']):]], ['excellent'])
+                cur = dict(cur, competitors=cur['competitors'][:len(old['competitors'])], version=old['version'])
             if f == 'derived-pinned.json':
                 self.assertEqual(len([q for q in cur['questions'] if q['questionId'] in d2auth]), 16531)
                 cur = dict(cur, questions=[q for q in cur['questions'] if q['questionId'] not in d2auth])

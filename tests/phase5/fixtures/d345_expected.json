@@ -136,5 +136,21 @@
   "Q-CEEC108-L6-0221-S001-LID01": "c17d28c3df4fc172fead0f659ff289bef7fbf3e7b257417efbce9727b90fd2f0"
  },
  "d5CarriedSourceZh": "ChatGPT PART03 D5_CUMULATIVE_record.json (sha 85df2532…) 72 筆中 ID＋SHA 與新鎖定樣本相同者",
- "expectedSourceZh": "預期內容來自 bf48953 暫存工作樹試算 (combine 加入同形異音字清單＋excellent 已知字義)；main bf48953→44fcb2e content 無變更；正式實作必須逐題相同"
+ "expectedSourceZh": "預期內容來自 bf48953 暫存工作樹試算 (combine 加入同形異音字清單＋excellent 已知字義)；main bf48953→44fcb2e content 無變更；正式實作必須逐題相同",
+ "baseFullSha256": {
+  "Q-CEEC108-L1-0277-S001-LID01": "0536e36fdbab20ae2c432d0698c760d451f10840d1185ba51c0ecadcfcd12297",
+  "Q-CEEC108-L2-0176-S001-LID01": "545dd6fa488b5004cf66a3a0f758a61b6c6c870cd4a8a72349ca5c9caa947a8b",
+  "Q-CEEC108-L2-0176-S001-LSD01": "370764774e320701abb4ed00211d6a50e58d55f31a29b65194d432e74a7ccdd1"
+ },
+ "baseContentSha256": {
+  "Q-CEEC108-L1-0277-S001-LID01": "4fd992408c699894cff83734cd6a7043a201ea8fa77fa8a6955b54e3a9ace4cc",
+  "Q-CEEC108-L2-0176-S001-LID01": "533ae96994bb89e0bcb01f79b4f828ca25e9b6cc9287670047c535a8d9ec3c6d",
+  "Q-CEEC108-L2-0176-S001-LSD01": "a81e0f5213d0b89d70a0d9f8c98b93932674c28f5067e1326590d0934bf71484"
+ },
+ "baseTypes": {
+  "Q-CEEC108-L2-0176-S001-LID01": "listening",
+  "Q-CEEC108-L2-0176-S001-LSD01": "listen-spell",
+  "Q-CEEC108-L1-0277-S001-LID01": "listening"
+ },
+ "baseShaNoteZh": "移除 2 題＋改變 1 題在 44fcb2e 的完整雜湊 (含 ruleVersion) 及去掉 ruleVersion 的內容雜湊；供既有回歸測試 (d2a／d2b／d2c／d2d) 補回對照集合，其他題目仍逐題實際計算 (不放寬)"
 }

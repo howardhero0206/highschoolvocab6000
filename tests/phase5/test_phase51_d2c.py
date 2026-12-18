@@ -30,6 +30,7 @@ MINI = 'Q-CEEC108-L5-0539-S001-SPD01'
 # D2 Main Sync (Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩)：本 fixture 是 Final Targeted Closure (28a2cff) 的狀態；
 # 其後只移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)，下列測試以 d2d fixture 明確補回，其他斷言不變
 FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
+FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
 
 
 def base_json(path):
@@ -48,8 +49,9 @@ class FinalClosureScope(unittest.TestCase):
         self.assertEqual(FX['baseCount'], 54372)
         # Final Targeted Closure 54,371；D2 Main Sync 再移除 overturn 拼字 1 題 (Howard 04:58 逐題暫緩) → 54,370
         self.assertEqual(FX['expectedCount'], 54371)
-        self.assertEqual(len(QS), FX['expectedCount'] - len(FD['removed']))
-        self.assertEqual(len(QS), 54370)
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：再移除 combine 聽力 2 題 → 54,368
+        self.assertEqual(len(QS), FX['expectedCount'] - len(FD['removed']) - len(FE['removed']))
+        self.assertEqual(len(QS), 54368)
         for q, v in FX['changed'].items():
             self.assertIn(q, QS)
             self.assertNotEqual(L.question_hash(QS[q]), v['baseSha256'], q)
@@ -57,14 +59,18 @@ class FinalClosureScope(unittest.TestCase):
         for q in FX['removed']:
             self.assertNotIn(q, QS)
         # overturn 拼字在 28a2cff 與 93e5c71 完整 SHA 相同 (屬 54,369 題)；以 d2d fixture 記錄的完整雜湊補回，其他 54,368 題仍實際計算
-        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FX['changed']}
+        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed']}
         for q, sha in FD['removed'].items():
             self.assertNotIn(q, QS)
             self.assertNotIn(q, rows)
             rows[q] = sha
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：移除 2 題、excellent 換誘答 1 題；以 d345 fixture 記錄的 44fcb2e 完整雜湊 (與 93e5c71 相同) 補回
+        for q, sha in FE['baseFullSha256'].items():
+            self.assertNotIn(q, rows)
+            rows[q] = sha
         keep = sorted(rows)
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        self.assertEqual(len(keep) - len(FD['removed']), 54368)
+        self.assertEqual(len(keep) - len(FD['removed']) - len(FE['baseFullSha256']), 54365)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
@@ -123,10 +129,10 @@ class Registers(unittest.TestCase):
         new = L.load_json(ROOT / 'content' / 'derived-competitors.json')
         self.assertEqual(len(self.old_c['competitors']), FX['baseRegisterCounts']['competitors'])
         self.assertEqual(new['competitors'][:89], self.old_c['competitors'])
-        add = new['competitors'][89:]
+        add = new['competitors'][89:92]   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北) 再附加 excellent 第 93 筆 (另由 test_phase51_d345 斷言)
         self.assertEqual([(c['word'], c['pos'], c['meaningZh']) for c in add], [('few', 'adj.', '一些'), ('plenty', 'adv.', '相當；頗'), ('highly', 'adv.', '相當；頗')])
         self.assertTrue(all(c['selectionOnly'] is True and c['exclusion'] == 'selection' and c['matchMode'] == 'close' and 'Howard' in c['evidence'] for c in add))
-        self.assertEqual(new['version'], '5.1-D2-C')
+        self.assertEqual(new['version'], '5.1-D345-A')   # Final Targeted Closure 5.1-D2-C；D3～D5 rule-fix 5.1-D345-A
         self.assertEqual({k: v for k, v in new.items() if k not in ('competitors', 'version', 'source')}, {k: v for k, v in self.old_c.items() if k not in ('competitors', 'version', 'source')})
         # 中文逐字等於正解已核准字義 (Claude 不寫新語言內容)
         self.assertEqual(QS[SOME]['questionText'], 'adj. 一些')
