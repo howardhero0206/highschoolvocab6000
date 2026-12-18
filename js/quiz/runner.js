@@ -171,6 +171,7 @@ export function createRunner(root, draft, hooks) {
     renderBody();
     renderTop();
     const fb = root.querySelector('.qz-feedback');
+    syncScrollPad();
     if (fb && !reducedMotion()) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     else if (fb) fb.scrollIntoView({ block: 'nearest' });
   }
@@ -401,6 +402,21 @@ export function createRunner(root, draft, hooks) {
     </section>`;
   }
   function renderTop() { const el = root.querySelector('.qz-top'); if (el) el.innerHTML = topHTML(); }
+  /*
+    捲動保留區：作答頁頂端固定的作答列、手機底部固定的按鈕列 (含導覽列) 會蓋住捲到下面的內容。
+    以 scroll-padding 告訴瀏覽器這兩塊不算可見範圍，答題後捲到回饋、鍵盤移動焦點時，回饋、選項及旁邊的收藏星星
+    就不會停在固定列底下 (原本最上面選項的星星常停在返回／暫停按鈕底下，只露出一小截)。離開作答頁時移除。
+  */
+  function syncScrollPad() {
+    const de = document.documentElement;
+    if (destroyed) { de.style.scrollPaddingTop = ''; de.style.scrollPaddingBottom = ''; return; }
+    const top = root.querySelector('.qz-top'), act = root.querySelector('.qz-actions');
+    const sticky = el => el && getComputedStyle(el).position === 'sticky';
+    const t = sticky(top) ? Math.ceil(top.getBoundingClientRect().height) + 8 : 0;
+    const b = sticky(act) ? Math.ceil(act.getBoundingClientRect().height + (parseFloat(getComputedStyle(act).bottom) || 0)) + 8 : 0;
+    de.style.scrollPaddingTop = t ? `${t}px` : '';
+    de.style.scrollPaddingBottom = b ? `${b}px` : '';
+  }
   function renderBody() {
     const el = root.querySelector('.qz-body');
     if (!el) return;
@@ -409,6 +425,7 @@ export function createRunner(root, draft, hooks) {
     el.innerHTML = bodyHTML();
     const inp = el.querySelector('#qz-input');
     if (inp && (wasInput || !matchMedia('(hover: none)').matches)) { inp.focus({ preventScroll: true }); const v = inp.value; inp.setSelectionRange(v.length, v.length); }
+    syncScrollPad();
   }
   function render() {
     document.body.classList.toggle('qz-focus', focus);
@@ -419,6 +436,7 @@ export function createRunner(root, draft, hooks) {
       <header class="qz-top">${topHTML()}</header>
       <div class="qz-body">${bodyHTML()}</div>
     </div>`;
+    syncScrollPad();
     const inp = root.querySelector('#qz-input');
     if (inp && !matchMedia('(hover: none)').matches) inp.focus({ preventScroll: true });
   }
@@ -529,6 +547,7 @@ export function createRunner(root, draft, hooks) {
   document.addEventListener(favstar.EVENT, onFavChanged);
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('resize', syncScrollPad);
 
   save(true);
   render();
@@ -548,7 +567,9 @@ export function createRunner(root, draft, hooks) {
       document.removeEventListener(favstar.EVENT, onFavChanged);
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('resize', syncScrollPad);
       document.body.classList.remove('qz-focus', 'qz-running');
+      syncScrollPad();
     },
     get draft() { return draft; },
     submitNow: () => submit('manual'),
