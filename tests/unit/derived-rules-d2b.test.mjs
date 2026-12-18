@@ -233,7 +233,8 @@ test('[R3-REG-02／R3-REG-03] selectionOnly 15 筆：exclusion selection＋match
   const S = C.slice(74, 89);
   assert.equal(S.length, 15);
   assert.deepEqual(S.map(c => !!c.selectionOnly), Array(15).fill(true));     // 只附加在 Remediation A 的 74 筆之後
-  assert.deepEqual(C.slice(89).map(c => c.word), ['few', 'plenty', 'highly']);
+  // Phase 5.1 D3～D5 (Howard 2026-12-18 19:40 台北) 再附加 excellent 第 93 筆 (exclusion selection，非 selectionOnly；見 derived-rules-d345.test.mjs)
+  assert.deepEqual(C.slice(89, 92).map(c => c.word), ['few', 'plenty', 'highly']);
   assert.equal(S.filter(c => c.meaningZh === '多麼').length, 6);
   assert.equal(S.filter(c => c.word === 'past' && c.meaningZh === '當時的').length, 1);
   for (const c of S) {

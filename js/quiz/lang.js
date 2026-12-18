@@ -208,9 +208,10 @@ export const POS_GROUP_LABEL = { n: '名詞', v: '動詞', adj: '形容詞', adv
    教材音標只列出已核准字義的讀音 (例：affect 只有動詞 /əˈfekt/)，但裝置語音合成 (TTS) 讀單獨一個字時
    可能採用另一個讀音 (affect 名詞 /ˈæfekt/)。表中的字在聽音辨義、聽音拼字一律暫緩，
    直到 content/derived-tts-evidence.json 有 Howard 確認的實機語音驗收紀錄。只會「少出題」。
+   Phase 5.1 D3～D5 (Howard 2026-12-18 核准)：加入 combine (名詞 /ˈkɒmbaɪn/、動詞 /kəmˈbaɪn/；ChatGPT D5 審查 rule-fix)。
    ------------------------------------------------------------------ */
 const HETERONYM_LIST = `abstract abuse address affect alternate annex appropriate associate attribute bass bow close combat
-compact compound compress conduct conflict console consort construct content contest contract contrast converse convert convict
+combine compact compound compress conduct conflict console consort construct content contest contract contrast converse convert convict
 coordinate decrease defect delegate deliberate desert digest discount does dove duplicate elaborate entrance escort estimate excuse
 export extract frequent graduate house import impact incline increase insert insult intimate invalid lead live minute moderate
 object permit perfect present proceeds produce progress project protest read rebel record refund refuse reject row separate sewer

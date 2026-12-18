@@ -128,9 +128,10 @@ class EligibilityTests(unittest.TestCase):
         # Phase 5.1 D2 Final Targeted Closure (Howard 2026-12-16 22:59 台北核准；規則不改版)：54,372 → 54,371
         # (拼字 −1：miniature 逐題暫緩；some、rather 中翻英只改誘答不增減；其他題型逐題不變)
         # Phase 5.1 D2 Main Sync (Howard 2026-12-17 04:58 台北核准 overturn 拼字逐題暫緩；規則不改版)：54,371 → 54,370 (拼字 −1；其他題型逐題不變)
-        self.assertEqual(len(QS), 54370)
-        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8011, 'cloze-typing': 8355, 'listening': 3272,
-                                     'listen-spell': 7835, 'pos-choice': 8182, 'matching': 853}))
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：combine 列入同形異音字 → 54,370 → 54,368 (聽音辨義、聽音拼字各 −1；excellent 只換誘答；其他題型逐題不變)
+        self.assertEqual(len(QS), 54368)
+        self.assertEqual(c, Counter({'meaning-choice': 8943, 'word-choice': 8919, 'spelling': 8011, 'cloze-typing': 8355, 'listening': 3271,
+                                     'listen-spell': 7834, 'pos-choice': 8182, 'matching': 853}))
 
     def test_validator_rejects_held_derived(self):
         q = json.loads(json.dumps(next(x for x in QS if x['questionType'] == 'spelling')))

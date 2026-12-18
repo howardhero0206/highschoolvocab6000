@@ -108,7 +108,8 @@ class SevereAmbiguityTests(unittest.TestCase):
         # Remediation A 新增的 6 筆 (D-23 within、D-20 五組) 另由 tests/phase5/test_phase51_d2a.py 檢查
         # Remediation B 新增的 15 筆 selectionOnly (D-05) 另由 tests/phase5/test_phase51_d2b.py、tests/unit/derived-rules-d2b.test.mjs 檢查
         orig = [c for c in COMPETITORS if 'D2 FINAL' not in c.get('evidence', '') and 'D2 Extended' not in c.get('evidence', '')
-                and 'Remediation A' not in c.get('evidence', '') and not c.get('selectionOnly')]
+                and 'Remediation A' not in c.get('evidence', '') and not c.get('selectionOnly')
+                and 'Phase 5.1 D3～D5' not in c.get('evidence', '')]   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北) 的 excellent 另由 test_phase51_d345 檢查
         self.assertEqual(len(orig), 16)
         self.assertFalse([c for c in orig if c['word'] not in ('cool', 'strategy') and (c.get('matchMode') or c.get('notFor'))])
 

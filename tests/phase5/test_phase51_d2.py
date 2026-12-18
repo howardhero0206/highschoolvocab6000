@@ -531,8 +531,9 @@ class GeneralRuleTests(unittest.TestCase):
         for q in QS.values():
             n[q['questionType']] = n.get(q['questionType'], 0) + 1
         self.assertEqual(n['meaning-choice'], 8943)
-        self.assertEqual(n['listening'], 3272)
-        self.assertEqual(n['listen-spell'], 7835)
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：combine 列入同形異音字，聽音辨義、聽音拼字各 −1 (tests/phase5/test_phase51_d345.py 逐題核對)
+        self.assertEqual(n['listening'], 3271)
+        self.assertEqual(n['listen-spell'], 7834)
         self.assertEqual(n['pos-choice'], 8182)
         self.assertEqual(n['matching'], 853)
 

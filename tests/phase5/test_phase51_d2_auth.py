@@ -27,6 +27,7 @@ import v6klib as L  # noqa: E402
 import derived_review_pack as P  # noqa: E402
 
 FX = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2auth_expected.json')
+FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
 D2DIR = ROOT / 'content' / 'review' / 'phase5-1-d2'
 HA_PATH = D2DIR / 'HOWARD_D2_AUTHORIZATION.json'
 REC_PATH = D2DIR / 'D2_RB6_review_record.json'
@@ -158,6 +159,9 @@ class AuthorizationScope(unittest.TestCase):
         self.assertFalse([q for q in new if ctx.pilot_related(ctx.questions[q])])
         for b in ('D1', 'D3', 'D4', 'D5'):                                  # 其他批次的待審母體與授權前相同 (沒有任何題目被授權)
             pop = P.population(ctx, b)
+            if b == 'D5':   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：combine 聽力 2 題不再產生 (不是授權)；補回後與授權前相同
+                self.assertFalse(set(FE['removed']) & set(pop))
+                pop = sorted(pop + list(FE['removed']))
             self.assertEqual((len(pop), canon(pop)), tuple(FX['otherBatchPopulations'][b]), b)
             self.assertFalse(new & set(pop), b)
         holds = L.load_json(ROOT / 'content' / 'derived-holds.json')['holds']

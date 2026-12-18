@@ -29,6 +29,7 @@ PINS_ALL = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-
 # 內容＝目前規則組題結果)；本檔以 PINS 區分「舊版固定題」與「目前規則題目」，D2 授權題仍屬目前規則題目，照常受各項規則檢查 (不因授權而略過)
 PINS = {q: p for q, p in PINS_ALL.items() if q not in D2_AUTH}
 BASE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2a_baseline.json')
+FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
 CIX = L.content_index(L.active_content_docs(ROOT / 'content'))
 REVIEW = ROOT / 'content' / 'review' / 'phase5-1-d2'
 FOLLOWUP = REVIEW / 'D4_COMPETITOR_FOLLOWUP.json'
@@ -345,6 +346,9 @@ class NonDestructiveTests(unittest.TestCase):
         by = {}
         for k, q in QS.items():
             by.setdefault(q['questionType'], {})[k] = L.question_hash(q)
+        # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18 19:40 台北)：移除 2 題、excellent 換誘答 1 題；以 d345 fixture 記錄的 44fcb2e 完整雜湊 (與 519debc 相同) 補回，其他題目仍逐題實際計算
+        for k, sha in FE['baseFullSha256'].items():
+            by[FE['baseTypes'][k]][k] = sha
         for t in ('meaning-choice', 'matching', 'cloze-typing', 'pos-choice', 'listening', 'listen-spell'):
             self.assertEqual({'count': len(by[t]), 'aggSha256': agg(by[t])}, BASE['byType'][t], t)
 
