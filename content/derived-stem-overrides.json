@@ -1,0 +1,53 @@
+{
+ "format": "vocab6000-lab/derived-stem-overrides",
+ "formatVersion": 1,
+ "version": "5.1-D4-A",
+ "description": "Derived 例句填空 (R-cloze-typing)、詞性辨識 (R-pos-choice) 的題幹改寫登錄 (引擎 1.6.0，規則不改版)：審查指出某一題的例句無法保證答案唯一或直接提示答案時，只替換該題 (questionId 指定) 的題幹句子及中文翻譯；教材例句 (content/batches，Phase 4 結案凍結) 不變，同一例句的其他題型照舊使用教材例句。baseEn 必須逐字等於目前教材例句，教材修訂或題目不再產生時停止建置，須重新審查此登錄。改寫句子仍經組題引擎全部檢查 (目標字只出現一次、答案同字族外洩、已知字義表競爭字)。題目 dependsOn 仍記錄原例句 (教材修訂時自動標示需重驗)，review.changeNote 註明登錄代碼。登錄的英文句子依 Howard 指示由 Claude 起草，須經 ChatGPT 語言複審 (以題目重新審查進行) 及 Howard 逐題授權才可啟用；授權前與其他 Derived 候選題一樣不進學生端。",
+ "overrides": [
+  {
+   "overrideId": "DSO-0001",
+   "questionId": "Q-CEEC108-L4-0036-S002-CTD01",
+   "questionType": "cloze-typing",
+   "exampleId": "CEEC108-L4-0036-S002-EX01",
+   "baseEn": "The school launched an ambitious project that aimed to replace all single-use plastic products with reusable alternatives within three years.",
+   "en": "The plan to repaint all forty classrooms in one weekend was too ambitious for five volunteers, so they spread the work over a month.",
+   "zh": "只靠五名志工在一個週末內重新粉刷全部四十間教室，這個計畫難度太高，所以他們把工作分散到一個月完成。",
+   "target": { "text": "ambitious", "occurrence": 1 },
+   "reasonZh": "原句 an _____ project 填 audacious (同為 a 開頭 9 個字母) 也合理。改寫為「計畫對五名志工來說工作量太大，因此延長到一個月」：too _____ for five volunteers 及延長工期的結果只對應「規模大、難度高」，audacious (大膽、敢冒險) 不能說明人手不足，也不會因延長工期解決。",
+   "source": "Vocabulary6000_Phase5_1_Review_PART04.zip D4_PART04_backfill.csv rule-fix (ChatGPT)",
+   "requestedBy": "Howard",
+   "requestedAt": "2026-12-18T21:52:12+08:00",
+   "draftedBy": "Claude"
+  },
+  {
+   "overrideId": "DSO-0002",
+   "questionId": "Q-CEEC108-L6-0043-S003-CTD01",
+   "questionType": "cloze-typing",
+   "exampleId": "CEEC108-L6-0043-S003-EX01",
+   "baseEn": "The designers used heavy supports to anchor the temporary structure securely, ensuring that strong winds would not endanger people attending the outdoor exhibition.",
+   "en": "The campers piled heavy sandbags along the edges of the tent to anchor it, so the strong wind could not lift it off the ground.",
+   "zh": "露營者沿著帳篷邊緣堆放沉重的沙袋來固定帳篷，讓強風無法把它從地面掀起。",
+   "target": { "text": "anchor", "occurrence": 1 },
+   "reasonZh": "原句 to _____ the temporary structure securely 填 attach (同為 a 開頭 6 個字母) 也合理。改寫為「沙袋壓在帳篷邊緣，靠重量讓帳篷留在原地」：本題語境沒有接合動作，也沒有可從場景推知的附著對象，attach 不成立 (附著對象明確時 attach 可省略 to 片語，排除依據是語境而非句法)。",
+   "source": "Vocabulary6000_Phase5_1_Review_PART04.zip D4_PART04_backfill.csv rule-fix (ChatGPT)",
+   "requestedBy": "Howard",
+   "requestedAt": "2026-12-18T21:52:12+08:00",
+   "draftedBy": "Claude"
+  },
+  {
+   "overrideId": "DSO-0003",
+   "questionId": "Q-CEEC108-L6-0021-S003-POD01",
+   "questionType": "pos-choice",
+   "exampleId": "CEEC108-L6-0021-S003-EX01",
+   "baseEn": "The foundation hired additional staff to administrate its expanding scholarship scheme, although most official documents used the more common verb administer instead for clarity.",
+   "en": "The foundation hired two more staff members to administrate its growing scholarship scheme, from reviewing applications to tracking every payment.",
+   "zh": "基金會多聘請兩名職員來管理日益擴大的獎學金計畫，從審查申請到追蹤每一筆撥款都包括在內。",
+   "target": { "text": "administrate", "occurrence": 1 },
+   "reasonZh": "原句後半 the more common verb administer 直接告知詞性。改寫刪去 verb 及可替代動詞，以基金會審查申請、追蹤撥款的語境呈現；學生須從「to＋畫線字＋受詞 its growing scholarship scheme」判斷是動詞。",
+   "source": "Vocabulary6000_Phase5_1_Review_PART04.zip D4_PART04_backfill.csv rule-fix (ChatGPT)",
+   "requestedBy": "Howard",
+   "requestedAt": "2026-12-18T21:52:12+08:00",
+   "draftedBy": "Claude"
+  }
+ ]
+}

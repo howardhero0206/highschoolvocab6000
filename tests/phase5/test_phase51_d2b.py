@@ -27,6 +27,7 @@ FC = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2c_expected.js
 # D2 Main Sync (Howard 2026-12-17 04:58 台北核准)：再移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)
 FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
+F4 = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd4_stem_expected.json')   # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：ambitious、anchor 例句填空及 administrate 詞性辨識改寫題幹
 RULES = {r['ruleId']: r for r in L.load_json(ROOT / 'content' / 'quiz-rules.json')['rules']}
 D2_AUTH = {x['questionId']: x['sha256'] for x in L.load_json(ROOT / 'content' / 'review' / 'phase5-1-d2' / 'HOWARD_D2_AUTHORIZATION.json')['questions']}   # Phase 5.1 D2 正式授權 (Howard 2026-12-17 06:22:30 台北) 12 單位整級授權 16,531 題
 PINS_ALL = {q['questionId']: q for q in L.load_json(ROOT / 'content' / 'derived-pinned.json')['questions']}
@@ -110,11 +111,13 @@ class RemediationBPopulation(unittest.TestCase):
         for q in FE['removed']:
             self.assertNotIn(q, QS)
         gone.update(FE['baseContentSha256'])
-        rows = {q: strip(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed']}
+        # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：3 題改寫題幹；以 d4_stem fixture 記錄的 8a99f03 內容雜湊 (與 ad35f00 相同) 補回，其他 53,981 題仍實際計算
+        gone.update(F4['baseContentSha256'])
+        rows = {q: strip(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed'] and q not in F4['changed']}
         rows.update(gone)
         same = sorted(rows)
         self.assertEqual(len(same), FX['unchanged']['count'])
-        self.assertEqual(len(same) - len(gone), 53984)
+        self.assertEqual(len(same) - len(gone), 53981)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in same).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 

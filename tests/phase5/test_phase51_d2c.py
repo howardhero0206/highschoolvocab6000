@@ -31,6 +31,7 @@ MINI = 'Q-CEEC108-L5-0539-S001-SPD01'
 # 其後只移除 overturn 拼字 1 題 (見 test_phase51_d2d.py＋fixtures/d2d_expected.json)，下列測試以 d2d fixture 明確補回，其他斷言不變
 FD = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd2d_expected.json')
 FE = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd345_expected.json')   # Phase 5.1 D3～D5 rule-fix (Howard 2026-12-18)：combine 聽力 2 題移除、excellent 聽音辨義 1 題換誘答
+F4 = L.load_json(Path(__file__).resolve().parent / 'fixtures' / 'd4_stem_expected.json')   # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：ambitious、anchor 例句填空及 administrate 詞性辨識改寫題幹
 
 
 def base_json(path):
@@ -59,7 +60,7 @@ class FinalClosureScope(unittest.TestCase):
         for q in FX['removed']:
             self.assertNotIn(q, QS)
         # overturn 拼字在 28a2cff 與 93e5c71 完整 SHA 相同 (屬 54,369 題)；以 d2d fixture 記錄的完整雜湊補回，其他 54,368 題仍實際計算
-        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed']}
+        rows = {q: L.question_hash(QS[q]) for q in QS if q not in FX['changed'] and q not in FE['changed'] and q not in F4['changed']}
         for q, sha in FD['removed'].items():
             self.assertNotIn(q, QS)
             self.assertNotIn(q, rows)
@@ -68,9 +69,13 @@ class FinalClosureScope(unittest.TestCase):
         for q, sha in FE['baseFullSha256'].items():
             self.assertNotIn(q, rows)
             rows[q] = sha
+        # Phase 5.1 D4 PART04 rule-fix (Howard 2026-12-18 21:52 台北)：3 題改寫題幹；以 d4_stem fixture 記錄的 8a99f03 完整雜湊 (與 93e5c71 相同) 補回
+        for q, h in F4['changed'].items():
+            self.assertNotIn(q, rows)
+            rows[q] = h['from']
         keep = sorted(rows)
         self.assertEqual(len(keep), FX['unchanged']['count'])
-        self.assertEqual(len(keep) - len(FD['removed']) - len(FE['baseFullSha256']), 54365)
+        self.assertEqual(len(keep) - len(FD['removed']) - len(FE['baseFullSha256']) - len(F4['changed']), 54362)
         agg = hashlib.sha256(''.join(f'{q}\t{rows[q]}\n' for q in keep).encode()).hexdigest()
         self.assertEqual(agg, FX['unchanged']['aggregateSha256'])
 
