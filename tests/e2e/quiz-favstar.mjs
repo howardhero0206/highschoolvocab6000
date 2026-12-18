@@ -12,6 +12,8 @@
        只有 IndexedDB 失敗而 localStorage 備援成功時視為已收藏
      E 版面：320／390／768／1280px × 淺色／深色，星星 44×44、在選項卡片內、不遮住代號／文字／對錯標記、沒有水平溢出；
        axe-core (critical／serious 0)；沒有頁面錯誤、沒有新增儲存鍵
+     F 撰寫題誘答 (學測詞彙模擬，Howard 2026-12-18)：沒有字義 ID、拼字對應唯一官方詞條的誘答在作答後有詞條星星
+       (收藏整個詞條，entryStates.fav) 並顯示字庫字義、保留誘答解析；點星星只收藏；不列入字義的「新增收藏」
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -59,6 +61,8 @@ async function startQuiz(p, cfg) {
   await ev(p, async ({ M, c }) => (await import(M + 'quiz/qsettings.js')).setQz('lastConfig', c), { M, c: { mode: 'custom', style: 'practice', timing: 'none', typesAuto: false, ...cfg } });
   await p.goto(BASE + '#/'); await p.goto(BASE + '#/quiz');
   const start = p.locator('[data-qa="start"]'); await start.waitFor({ timeout: 30000 });
+  // 學測模擬題等需另外載入的題庫：載入完成前開始按鈕暫時停用
+  await p.waitForFunction(() => { const b = document.querySelector('[data-qa="start"]'); return b && !b.disabled; }, null, { timeout: 20000 }).catch(() => null);
   if (await start.isDisabled()) return false;
   await start.click(); await p.waitForSelector('.qz-card', { timeout: 30000 });
   return true;
@@ -76,6 +80,17 @@ const idbRec = (p, sid) => ev(p, async ({ M, sid }) => {
   return new Promise(res => { const r = db.transaction('senseStates', 'readonly').objectStore('senseStates').get(sid); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
 }, { M, sid });
 const lsKeys = p => ev(p, () => Object.keys(localStorage).sort());
+const isEntryFav = (p, eid) => ev(p, async ({ M, eid }) => (await import(M + 'store.js')).isEntryFav(eid), { M, eid });
+const idbEntry = (p, eid) => ev(p, async ({ M, eid }) => {
+  const db = (await import(M + 'store.js')).getDB();
+  return new Promise(res => { const r = db.transaction('entryStates', 'readonly').objectStore('entryStates').get(eid); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
+}, { M, eid });
+/* 題目快照中每個選項應有的星星 (與畫面相同的規則：字義 ID 有效 → 字義；沒有字義 ID、拼字對應唯一官方詞條 → 詞條) */
+const expectStars = (p, qs) => ev(p, async ({ M, qs }) => {
+  const D = (await import(M + 'data.js')).getData();
+  const V = await import(M + 'quiz/qview.js');
+  return qs.map(q => q.options.map(o => (o.senseId ? (D.senseById.has(o.senseId) ? 's:' + o.senseId : null) : (V.optionEntryId(D, q, o) ? 'e:' + V.optionEntryId(D, q, o) : null))));
+}, { M, qs });
 async function toastText(p, re, timeout = 4000) {
   try { await p.waitForFunction(r => [...document.querySelectorAll('.toast-stack, .toast')].some(t => new RegExp(r).test(t.textContent)), re, { timeout }); return true; } catch (e) { return false; }
 }
@@ -184,7 +199,8 @@ try {
     const ks = p.locator(`.qz-opt-star[data-fav-sid="${dsid}"]`);
     await ks.focus();
     await p.keyboard.press('Enter');
-    await p.waitForFunction(s => document.querySelector(`.fav-star[data-fav-sid="${s}"]`)?.getAttribute('aria-pressed') === 'false', dsid);
+    // 寫入確認完成 (aria-busy 移除) 前，第二次切換會被忽略：等確認完成再按空白鍵
+    await p.waitForFunction(s => { const b = document.querySelector(`.fav-star[data-fav-sid="${s}"]`); return b && b.getAttribute('aria-pressed') === 'false' && !b.hasAttribute('aria-busy'); }, dsid);
     const k1 = await cur(p);
     await p.keyboard.press(' ');
     await p.waitForFunction(s => document.querySelector(`.fav-star[data-fav-sid="${s}"]`)?.getAttribute('aria-pressed') === 'true', dsid);
@@ -220,13 +236,14 @@ try {
       if (k < 4) { await p.click('[data-qz="next"]'); await p.waitForTimeout(120); }
     }
     ok('[B01] 考試作答期間完全沒有星星', none);
-    const qs = await ev(p, async M => (await import(M + 'quiz/qstore.js')).peekDraft().questions.map(q => ({ qid: q.questionId, sid: q.senseId, opts: q.options.map(o => o.senseId || null) })), M);
+    const qs = await ev(p, async M => (await import(M + 'quiz/qstore.js')).peekDraft().questions.map(q => ({ questionId: q.questionId, type: q.type, sid: q.senseId, options: q.options.map(o => ({ text: o.text, senseId: o.senseId || null })) })), M);
     await p.click('[data-qz="submit"]');
     await p.click('.modal-actions .btn.primary');
     await p.waitForSelector('.qz-item', { timeout: 20000 });
-    const valid = await ev(p, async ({ M, qs }) => { const D = (await import(M + 'data.js')).getData(); return qs.map(q => q.opts.filter(s => s && D.senseById.has(s)).length); }, { M, qs });
-    const shown = await ev(p, () => [...document.querySelectorAll('.qz-item')].map(it => it.querySelectorAll('.qz-options .fav-star').length));
-    ok('[B02] 交卷後結果回顧：只有記錄了字庫字義的選項有星星 (自寫誘答沒有)', JSON.stringify(shown) === JSON.stringify(valid) && valid.every(n => n >= 1), `${JSON.stringify(shown)} / ${JSON.stringify(valid)}`);
+    const exp = await expectStars(p, qs);
+    const valid = exp.map(a => a.filter(Boolean).length);
+    const shown = await ev(p, () => [...document.querySelectorAll('.qz-item')].map(it => [...it.querySelectorAll('.qz-options .qz-opt-wrap')].map(w => { const s = w.querySelector('.fav-star'); return s ? (s.dataset.favEntry ? 'e:' + s.dataset.favEntry : 's:' + s.dataset.favSid) : null; })));
+    ok('[B02] 交卷後結果回顧：字義星星＝記錄的字庫字義；詞條星星＝拼字對應唯一官方詞條的誘答；其他沒有', JSON.stringify(shown) === JSON.stringify(exp) && valid.every(n => n >= 1), `${JSON.stringify(shown)} / ${JSON.stringify(exp)}`);
     const sid0 = qs[0].sid;
     const main = p.locator(`.qz-item[data-i="0"] [data-res="fav"]`);
     await p.click(`.qz-item[data-i="0"] .qz-opt-star[data-fav-sid="${sid0}"]`);
@@ -238,9 +255,11 @@ try {
     ok('[B03] 結果回顧按主要按鈕取消：星星同步', !(await isFav(p, sid0)));
     if (await p.locator('[data-res="paper"]').count()) {
       await p.click('[data-res="paper"]');
-      await p.waitForFunction(n => document.querySelectorAll('.qz-item').length === n, qs.length, { timeout: 10000 }).catch(() => null);
+      const total = valid.reduce((a, b) => a + b, 0);
+      // 完整試卷重繪完成後再計數
+      await p.waitForFunction(({ n, total }) => document.querySelectorAll('.qz-item').length === n && document.querySelectorAll('.qz-options .fav-star').length === total, { n: qs.length, total }, { timeout: 10000 }).catch(() => null);
       const paper = await p.locator('.qz-options .fav-star').count();
-      ok('[B04] 完整試卷同樣有選項星星', paper === valid.reduce((a, b) => a + b, 0), `${paper}`);
+      ok('[B04] 完整試卷同樣有選項星星', paper === total, `${paper}`);
     }
     ok('[B05] 沒有頁面錯誤', !p.errs.length, p.errs.join(' | '));
     await p.context().close();
@@ -297,6 +316,99 @@ try {
     const snap = await ev(p, ({ sid }) => { const s = JSON.parse(localStorage.getItem('vocab6000Lab.progressBackup.v1') || '{}'); return s.s && s.s[sid] ? s.s[sid][1] : null; }, { sid: sid2 });
     ok('[D03] 只有 IndexedDB 失敗、localStorage 備援成功：視為已收藏', t3 && await isFav(p, sid2) && snap === 1, `snap=${snap}`);
     await ev(p, () => { IDBObjectStore.prototype.put = window.__orig2; });
+    await p.context().close();
+  }
+
+  /* ------------------------------ F 撰寫題誘答：詞條星星 ------------------------------ */
+  for (const [width, dark] of [[1280, false], [320, true]]) {
+    const mobile = width < 700;
+    const p = await newPage({ width, height: mobile ? 760 : 900, dark, mobile });
+    const started = await startQuiz(p, { types: ['gsat-mock'], size: 5 });
+    ok(`[F00] ${width}px 學測詞彙模擬練習開始`, started);
+    // 找一題有詞條誘答的題目 (最多 5 題)
+    let found = null, preShown = false;
+    for (let k = 0; k < 5 && !found; k++) {
+      const q = await ev(p, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); const q = d.questions[d.cur]; return { cur: d.cur, questionId: q.questionId, type: q.type, ci: q.correctIndex, options: q.options.map(o => ({ text: o.text, senseId: o.senseId || null, rationaleZh: o.rationaleZh || '' })) }; }, M);
+      const [exp] = await expectStars(p, [q]);
+      const di = exp.findIndex((x, i) => i !== q.ci && x && x.startsWith('e:'));
+      if (await p.locator('.fav-star, [data-fav-entry], .qz-entry-gloss').count()) preShown = true;
+      const wrong = di >= 0 ? di : (q.ci + 1) % 4;
+      await p.click(`[data-opt="${wrong}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]');
+      if (di >= 0) found = { q, exp, di, wrong };
+      else { await p.click('[data-qz="next"]'); await p.waitForTimeout(150); }
+    }
+    if (!found) { ok(`[F01] ${width}px 找得到有詞條誘答的題目`, false); await p.context().close(); continue; }
+    ok(`[F01] ${width}px 作答前沒有星星或字庫字義`, !preShown);
+    const { q, exp, di } = found;
+    const eid = exp[di].slice(2);
+    const shown = await ev(p, () => [...document.querySelectorAll('.qz-options .qz-opt-wrap')].map(w => { const s = w.querySelector('.fav-star'); return s ? (s.dataset.favEntry ? 'e:' + s.dataset.favEntry : 's:' + s.dataset.favSid) : null; }));
+    ok(`[F01] ${width}px 作答後：誘答的星星與規則相同 (字義／詞條／沒有)`, JSON.stringify(shown) === JSON.stringify(exp), `${JSON.stringify(shown)} / ${JSON.stringify(exp)}`);
+    const wrap = p.locator('.qz-options .qz-opt-wrap').nth(di);
+    const gloss = await wrap.locator('.qz-entry-gloss').innerText().catch(() => '');
+    const text = await wrap.locator('.qz-opt-text').innerText();
+    const rat = q.options[di].rationaleZh;
+    ok(`[F02] ${width}px 誘答「${q.options[di].text}」下方顯示字庫字義，誘答解析保留`, gloss.length > 1 && (!rat || text.includes(rat.slice(0, 8))) && text.indexOf(gloss) < (rat ? text.indexOf(rat.slice(0, 8)) : Infinity), `${gloss} | ${rat.slice(0, 20)}`);
+    const star = wrap.locator('.fav-star');
+    ok(`[F02] ${width}px 詞條星星名稱「收藏詞條：…」、提示「加入單字本(整個詞条)」`.replace('条', '條'), /^收藏詞條：.+/.test(await star.getAttribute('aria-label')) && (await star.getAttribute('title')) === '加入單字本(整個詞條)' && (await star.getAttribute('aria-pressed')) === 'false', await star.getAttribute('aria-label'));
+    const st0 = await cur(p);
+    const senseBefore = await ev(p, async ({ M, eid }) => { const st = await import(M + 'store.js'); const D = (await import(M + 'data.js')).getData(); return D.byId.get(eid).senses.map(s => st.isSenseFav(s.senseId)); }, { M, eid });
+    await star.click();
+    const t1 = await toastText(p, '已加入單字本');
+    await p.waitForFunction(e => { const b = document.querySelector(`.fav-star[data-fav-entry="${e}"]`); return b && b.getAttribute('aria-pressed') === 'true' && !b.hasAttribute('aria-busy'); }, eid);
+    const st1 = await cur(p);
+    const idb = await idbEntry(p, eid);
+    const senseAfter = await ev(p, async ({ M, eid }) => { const st = await import(M + 'store.js'); const D = (await import(M + 'data.js')).getData(); return D.byId.get(eid).senses.map(s => st.isSenseFav(s.senseId)); }, { M, eid });
+    ok(`[F03] ${width}px 點詞條星星：收藏整個詞條 (entryStates.fav)、提示「已加入單字本」`, t1 && await isEntryFav(p, eid) && idb && idb.fav === true && idb.id === eid, JSON.stringify(idb));
+    ok(`[F03] ${width}px 點星星不選取、不改答案、不換題、不暫停；字義收藏與「新增收藏」不變`, st1.cur === st0.cur && st1.value === st0.value && st1.checked && !st1.paused && JSON.stringify(st1.favAdded) === JSON.stringify(st0.favAdded) && JSON.stringify(senseAfter) === JSON.stringify(senseBefore), JSON.stringify({ st1, senseAfter }));
+    if (width === 1280) {
+      // 分級字庫的詞條收藏是同一筆紀錄：我的單字本看得到
+      const er = await ev(p, async ({ M, eid }) => ({ ...(await import(M + 'store.js')).getEntryRec(eid) }), { M, eid });
+      ok('[F04] 詞條收藏與分級字庫／單字本的詞條收藏是同一筆紀錄 (entryStates，以 entryId 為鍵)', er.fav === true && er.favAt > 0, JSON.stringify(er));
+      // 再點一次取消
+      await star.click(); await toastText(p, '已取消收藏');
+      await p.waitForFunction(e => { const b = document.querySelector(`.fav-star[data-fav-entry="${e}"]`); return b && b.getAttribute('aria-pressed') === 'false' && !b.hasAttribute('aria-busy'); }, eid);
+      ok('[F05] 再點一次取消詞條收藏', !(await isEntryFav(p, eid)) && (await idbEntry(p, eid)).fav === false);
+      // 鍵盤
+      await star.focus(); await p.keyboard.press('Enter');
+      await p.waitForFunction(e => { const b = document.querySelector(`.fav-star[data-fav-entry="${e}"]`); return b && b.getAttribute('aria-pressed') === 'true' && !b.hasAttribute('aria-busy'); }, eid);
+      ok('[F05] 鍵盤 Enter 切換詞條收藏，焦點留在星星、不換題', await isEntryFav(p, eid) && (await cur(p)).cur === st0.cur && await ev(p, () => document.activeElement && document.activeElement.classList.contains('fav-star')));
+      if (AXE) { const v = await axeRun(p, '.qz-card'); ok('[F06] axe：學測詞彙模擬作答後 (含詞條星星) 沒有 critical／serious', v && v.length === 0, (v || []).join(' ;; ')); }
+      // 重新整理後保留
+      await p.reload(); await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 90000 });
+      ok('[F07] 重新整理後詞條收藏保留', await isEntryFav(p, eid));
+    } else {
+      await p.mouse.move(0, 0);
+      const L = await starLayout(p);
+      ok(`[F06] ${width}px ${dark ? '深色' : '淺色'}：詞條星星 44×44、在卡片內、不遮住文字、沒有水平溢出`, L.n === exp.filter(Boolean).length && !L.bad.length && L.overflowX <= 0, JSON.stringify(L));
+      if (AXE) { const v = await axeRun(p, '.qz-card'); ok(`[F06] axe：${width}px 深色學測詞彙模擬作答後沒有 critical／serious`, v && v.length === 0, (v || []).join(' ;; ')); }
+      if (SHOTS) {
+        await p.evaluate(() => document.querySelectorAll('.toast-stack .toast, .toast').forEach(t => t.remove()));
+        await wrap.scrollIntoViewIfNeeded();
+        await p.screenshot({ path: join(SHOTS, `phone-${width}-dark-gsat-mock-entry-star.png`) });
+      }
+    }
+    ok(`[F08] ${width}px 沒有頁面錯誤`, !p.errs.length, p.errs.join(' | '));
+    await p.context().close();
+  }
+  if (SHOTS) {
+    const p = await newPage({ width: 390, height: 844, mobile: true });
+    await startQuiz(p, { types: ['gsat-mock'], size: 5 });
+    for (let k = 0; k < 5; k++) {
+      const q = await ev(p, async M => { const d = (await import(M + 'quiz/qstore.js')).peekDraft(); const q = d.questions[d.cur]; return { questionId: q.questionId, type: q.type, ci: q.correctIndex, options: q.options.map(o => ({ text: o.text, senseId: o.senseId || null })) }; }, M);
+      const [exp] = await expectStars(p, [q]);
+      const di = exp.findIndex((x, i) => i !== q.ci && x && x.startsWith('e:'));
+      await p.click(`[data-opt="${di >= 0 ? di : (q.ci + 1) % 4}"]`); await p.click('[data-qz="check"]'); await p.waitForSelector('[data-qz="next"]');
+      if (di >= 0) {
+        await p.locator('.qz-options .fav-star[data-fav-entry]').first().click(); await toastText(p, '已加入單字本');
+        await p.evaluate(() => document.querySelectorAll('.toast-stack .toast, .toast').forEach(t => t.remove()));
+        await p.mouse.move(0, 0);
+        await p.locator('.qz-options').scrollIntoViewIfNeeded();
+        await p.screenshot({ path: join(SHOTS, 'phone-390-light-gsat-mock-entry-star.png'), fullPage: false });
+        await p.screenshot({ path: join(SHOTS, 'phone-390-light-gsat-mock-entry-star-full.png'), fullPage: true });
+        break;
+      }
+      await p.click('[data-qz="next"]'); await p.waitForTimeout(150);
+    }
     await p.context().close();
   }
 

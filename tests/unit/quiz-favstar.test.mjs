@@ -5,7 +5,9 @@
    FS04 沒有開啟 favStars 的呼叫端 (其他頁面) 輸出不變；配對題正確配對、同詞條其他字義各有星星
    FS05 無效／已停止使用的字義 ID 不顯示星星；字義說明用半形括號
    FS06 靜態保證：收藏沿用 senseStates.fav (store.applyChange)、不新增儲存鍵；事件名稱屬於本站命名空間；
-        學習紀錄程式 (store／backup／qstore／srs／ids／namespace) 不修改 (Phase 5 基準保存檢查) */
+        學習紀錄程式 (store／backup／qstore／srs／ids／namespace) 不修改 (Phase 5 基準保存檢查)
+   FS07 撰寫題誘答 (Howard 2026-12-18)：沒有字義 ID 的英文誘答只在拼字與「一個」官方詞條完全相同時有詞條星星
+        (收藏整個詞條，entryStates.fav) 與字庫字義；變化形、對應多個詞條、中文選項、詞性標籤不顯示；作答中不輸出 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,6 +45,9 @@ const starCount = html => (html.match(/class="fav-star/g) || []).length;
 const ans = (q, value) => ({ value, checked: true, result: { correct: value === q.correctIndex, outcome: value === q.correctIndex ? 'correct' : 'wrong' } });
 
 const ALL = Object.fromEntries(TYPES.map(t => [t, bankOf(t)]));
+const Qv = await import('../../js/quiz/qview.js');
+/* 每個選項應有的星星：有效字義 ID → 's:<senseId>'；拼字對應唯一官方詞條的誘答 → 'e:<entryId>'；其他 → null */
+const expectStar = (q, o) => (o.senseId ? (data.senseById.has(o.senseId) ? 's:' + o.senseId : null) : (Qv.optionEntryId(data, q, o) ? 'e:' + Qv.optionEntryId(data, q, o) : null));
 const MATCH = bank.matchingSets();
 
 test('FS01 題庫稽核：選項與配對記錄的字義 ID 都存在於字庫，正解選項的字義 ID＝題目字義', t => {
@@ -87,20 +92,20 @@ test('FS02 作答中 (run) 完全不輸出星星：開啟 favStars 與否輸出�
   assert.ok(n > 0);
 });
 
-test('FS03 答案公布後：只有記錄了有效字義 ID 的選項有星星，星星與選項按鈕並列 (不巢狀)，順序跟著選項', () => {
+test('FS03 答案公布後：有效字義 ID 的選項有字義星星、對應官方詞條的誘答有詞條星星，星星與選項按鈕並列 (不巢狀)，順序跟著選項', () => {
   for (const qs of Object.values(ALL)) for (const q0 of qs) {
     if (!q0.options || !q0.options.length) continue;
     const q = runtime(q0, (q0.questionId.length + 1) % 4);
-    const sids = q.options.map(o => (o.senseId && data.senseById.has(o.senseId) ? o.senseId : null));
+    const exp = q.options.map(o => expectStar(q, o));
     for (const mode of ['feedback', 'review']) {
       const html = R.optionsHTML(q, ans(q, (q.correctIndex + 1) % 4), mode, ON);
-      assert.equal(starCount(html), sids.filter(Boolean).length, q.questionId);
-      assert.equal(/class="qz-options has-stars"/.test(html), sids.some(Boolean), q.questionId);
+      assert.equal(starCount(html), exp.filter(Boolean).length, q.questionId);
+      assert.equal(/class="qz-options has-stars"/.test(html), exp.some(Boolean), q.questionId);
       // 每顆星星緊接在對應選項按鈕之後 (兩個並列的按鈕；選項按鈕內沒有星星)
-      const opts = [...html.matchAll(/<button type="button" class="qz-opt[^"]*"[^>]*data-opt="(\d)"[\s\S]*?<\/button>(<button type="button" class="fav-star qz-opt-star" data-fav-sid="([^"]*)")?/g)];
+      const opts = [...html.matchAll(/<button type="button" class="qz-opt[^"]*"[^>]*data-opt="(\d)"[\s\S]*?<\/button>(<button type="button" class="fav-star qz-opt-star" data-fav-(sid|entry)="([^"]*)")?/g)];
       assert.equal(opts.length, q.options.length, q.questionId);
       opts.forEach(m => {
-        assert.equal(m[3] || null, sids[Number(m[1])], `${q.questionId} 選項 ${m[1]}`);
+        assert.equal(m[2] ? (m[3] === 'entry' ? 'e:' : 's:') + m[4] : null, exp[Number(m[1])], `${q.questionId} 選項 ${m[1]}`);
         assert.ok(!/fav-star/.test(m[0].slice(0, m[0].indexOf('</button>'))), '星星不在選項按鈕裡面');
       });
     }
@@ -152,8 +157,10 @@ test('FS05 無效或已停止使用的字義 ID 不顯示星星；字義說明�
 
 test('FS06 靜態保證：收藏沿用 senseStates.fav、不新增儲存鍵；主要按鈕與星星共用 favstar.toggle', () => {
   const fav = read('js/favstar.js');
-  assert.match(fav, /store\.applyChange\(\[\{ kind: 'sense', id: sid, entryId: eid \|\| undefined, fav: on \}\]/);
-  assert.match(fav, /await confirmSaved\(sid, on\)/, '確認寫入後才顯示成功');
+  assert.match(fav, /\{ kind: 'sense', id: sid, entryId: eid \|\| undefined, fav: on \}/);
+  assert.match(fav, /\{ kind: 'entry', id: eid, fav: on \}/, '詞條星星沿用 entryStates.fav');
+  assert.match(fav, /store\.applyChange\(\[op\], label\)/);
+  assert.match(fav, /await confirmSaved\(kind, id, on\)/, '確認寫入後才顯示成功');
   assert.match(fav, /store\.restore\(res\.before/);
   const favCode = fav.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(favCode, /localStorage|indexedDB|lsSet|caches|BroadcastChannel|'readwrite'|\.put\(/, '只讀回確認，不自行寫入儲存');
@@ -162,7 +169,7 @@ test('FS06 靜態保證：收藏沿用 senseStates.fav、不新增儲存鍵；�
     const src = read(f);
     assert.match(src, /favstar\.toggle\(/, f);
     assert.match(src, /favStars: true/, f);
-    assert.match(src, /closest\('\[data-fav-sid\]'\)\) return;/, f + '：點星星不觸發作答或其他按鈕');
+    assert.match(src, /closest\('\[data-fav-sid\], \[data-fav-entry\]'\)\) return;/, f + '：點星星不觸發作答或其他按鈕');
     assert.doesNotMatch(src, /fav: on \}\], on \? '收藏字義'/, f + '：不再另外寫收藏');
   }
   assert.match(read('js/app.js'), /favstar\.install\(\)/);
@@ -171,4 +178,65 @@ test('FS06 靜態保證：收藏沿用 senseStates.fav、不新增儲存鍵；�
   assert.match(css, /@media print \{[\s\S]*\.fav-star \{ display: none !important; \}/, '列印時隱藏');
   // 學習紀錄程式完全不修改：收藏只經由 store 既有介面
   for (const f of ['js/store.js', 'js/backup.js', 'js/quiz/qstore.js', 'js/ids.js', 'js/namespace.js']) assert.doesNotMatch(read(f), /favstar/, f);
+});
+
+test('FS07 撰寫題誘答：只有拼字與唯一官方詞條完全相同的英文誘答有詞條星星與字庫字義', t => {
+  const byWord = w => [...data.byId.values()].find(e => e.headword === w);
+  const q0 = ALL['gsat-mock'].find(q => q.options.some((o, i) => i !== q.correctIndex && !o.senseId && Qv.optionEntryId(data, q, o)));
+  assert.ok(q0, '找得到有詞條誘答的學測模擬題');
+  const q = runtime(q0, 0);
+  const i = q.options.findIndex((o, k) => k !== q.correctIndex && !o.senseId && Qv.optionEntryId(data, q, o));
+  const eid = Qv.optionEntryId(data, q, q.options[i]);
+  // 作答中：沒有字庫字義、沒有星星 (FS02 已逐題比對)；答案公布後才有
+  assert.ok(!/qz-entry-gloss|data-fav-entry/.test(R.optionsHTML(q, null, 'run', ON)));
+  const html = R.optionsHTML(q, ans(q, i), 'feedback', ON);
+  const wrap = html.split('<div class="qz-opt-wrap">')[i + 1];
+  assert.match(wrap, new RegExp(`data-fav-entry="${eid}"`));
+  assert.match(wrap, /class="d qz-entry-gloss"/, '誘答下方顯示字庫字義');
+  if (q.options[i].rationaleZh) assert.ok(wrap.includes(q.options[i].rationaleZh.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').slice(0, 6)), '原本的誘答解析保留');
+  assert.match(wrap, /aria-label="收藏詞條：[^"]+"/);
+  assert.match(wrap, /title="加入單字本\(整個詞條\)"|title="已收藏\(再點一下取消\)"/);
+  // 沒有開啟 favStars 的頁面：字庫字義照樣顯示，但沒有星星
+  const off = R.optionsHTML(q, ans(q, i), 'review', OFF);
+  assert.match(off, /qz-entry-gloss/);
+  assert.ok(!/fav-star|data-fav-entry/.test(off));
+  // 對應規則：完全相同拼字才算；變化形、對應兩個以上詞條、中文、詞性標籤、有效字義 ID 都不對應
+  const remind = byWord('remind');
+  assert.equal(Qv.optionEntryId(data, q, { text: 'remind' }), remind.entryId);
+  assert.equal(Qv.optionEntryId(data, q, { text: ' Remind ' }), remind.entryId, '不分大小寫、前後空白');
+  assert.equal(Qv.optionEntryId(data, q, { text: 'reminded' }), null, '不猜變化形');
+  assert.equal(Qv.optionEntryId(data, q, { text: '提醒' }), null);
+  assert.equal(Qv.optionEntryId(data, q, { text: 'v.' }), null);
+  assert.equal(Qv.optionEntryId(data, q, { text: 'remind', senseId: remind.senses[0].senseId }), null, '有字義 ID 時用字義星星');
+  assert.equal(Qv.optionEntryId(data, q, { text: 'remind', senseId: 'CEEC108-L1-9999-S001' }), null, '失效的字義 ID 不改猜詞條');
+  // 詞頭是組合寫法 (argue(argument)) 時用詞形對應，字庫字義只列這個詞形的字義
+  const argue = Qv.optionEntryId(data, q, { text: 'argue' });
+  if (argue) {
+    const g = Qv.entryGlossText(data, argue, 9, 'argue');
+    assert.ok(g && !/論點/.test(g), g);
+  }
+  // 對應到兩個以上詞條的拼字不顯示
+  const idx = new Map();
+  for (const e of data.byId.values()) for (const w of [e.headword, ...(e.forms || []).map(f => f.text)]) {
+    const k = String(w || '').trim().toLowerCase(); if (!/^[a-z][a-z'.\- ]*$/.test(k)) continue;
+    (idx.get(k) || idx.set(k, new Set()).get(k)).add(e.entryId);
+  }
+  const amb = [...idx].find(([, v]) => v.size > 1);
+  assert.ok(amb, '有對應多個詞條的拼字');
+  assert.equal(Qv.optionEntryId(data, q, { text: amb[0] }), null, amb[0]);
+  // 涵蓋：詞性辨識、多義字、熟字僻義沒有詞條星星
+  const cover = {};
+  for (const [type, qs] of Object.entries(ALL)) cover[type] = qs.reduce((n, x) => n + (x.options || []).filter(o => Qv.optionEntryId(data, x, o)).length, 0);
+  for (const type of ['pos-choice', 'polysemy', 'rare-sense', 'meaning-choice', 'word-choice', 'listening']) assert.equal(cover[type] || 0, 0, type);
+  t.diagnostic(JSON.stringify(cover));
+});
+
+test('FS08 favstar 詞條星星：只接受官方詞條，狀態來自 entryStates (isEntryFav)', () => {
+  const e = [...data.byId.values()].find(x => x.senses && x.senses.length);
+  const h = F.entryStarHTML(data, e.entryId, e.headword, 'qz-opt-star');
+  assert.match(h, new RegExp(`^<button type="button" class="fav-star qz-opt-star" data-fav-entry="${e.entryId}" aria-pressed="(true|false)"`));
+  assert.ok(!/data-fav-sid/.test(h));
+  assert.equal(F.entryStarHTML(data, 'CEEC108-L1-9999', 'x'), '');
+  assert.equal(F.entryStarHTML(data, '', 'x'), '');
+  assert.equal(typeof F.toggleEntry, 'function');
 });
