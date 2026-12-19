@@ -1003,7 +1003,11 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
 .say-btn { width: 32px; height: 32px; margin: -6px 8px -6px -4px; vertical-align: middle; color: var(--accent); }
 .say-btn.speaking { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .say-btn[aria-disabled="true"] { color: var(--text-3); opacity: .7; }
-.entry-detail { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+/* 詳細教材與上方字義同一條左右內距 (卡片 18px、手機 14px)；在詞條面板內 (.in-sheet) 由面板提供內距 */
+.entry-detail { margin-top: 10px; border-top: 1px solid var(--border); padding: 8px 18px 14px; }
+.entry.in-sheet .entry-detail { padding-left: 0; padding-right: 0; }
+.entry-detail > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .entry-detail { padding-left: 14px; padding-right: 14px; } }
 .entry-detail.open h4 { margin: 10px 0 4px; font-size: calc(14px * var(--fs)); }
 .detail-label { margin: 8px 0 2px; font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--text-3); }
 .detail-ex, .detail-col { margin: 4px 0; padding-left: 18px; }
