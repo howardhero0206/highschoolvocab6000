@@ -1,10 +1,16 @@
 /* ==========================================================================
    學測對照(#/gsat?tab=freq|poly|rare|relations)
-   - 歷屆學測對照：與 GSAT Vocabulary Lab 的對照資料建置中(詞頭／詞性／字義三層)，未完成前只顯示狀態。
+   - 歷屆學測對照：GSAT Vocabulary Lab 111～115 學測字庫與本站官方詞條的對照 (詞頭／詞性／字義三層)。
+     經 Howard 抽查核准的層級才會由建置工具輸出 (data/gsat/crosswalk.json)；沒有資料時只顯示「建置中」狀態。
+     目前上線詞頭及詞性層：列出出現年度、大題及題號位置；考題用的是哪一個字義，經人工確認後 (字義層) 才標示。
+     統計數字全部依資料動態計算；「歷屆高頻」＝出現在 2 個以上學年度 (與測驗、計畫、複習、單字本相同)。
    - 多義字及多詞性、熟字僻義、衍生字與搭配詞：只使用已核准教材，不推測。
    本頁只讀取紀錄，不寫入任何學習紀錄。
    ========================================================================== */
 import { getData, splitPos, KIND_LABELS } from '../data.js';
+import { entryLevel } from '../progress.js';
+import { toCSV, downloadText, stampName } from '../tools/csv.js';
+import { GSAT_SCOPE } from '../gsatx.js';
 import * as store from '../store.js';
 import { levelLabel } from '../levels.js';
 import { esc, icon, fmtNum, toast } from '../ui.js';
@@ -22,6 +28,7 @@ const TABS = [
   { key: 'relations', label: '衍生字與搭配詞', icon: 'tag' },
 ];
 const PAGE = 40;
+const PARTS_FALLBACK = [['vocab', '詞彙題'], ['cloze', '綜合測驗'], ['wordbank', '文意選填'], ['structure', '篇章結構'], ['reading', '閱讀測驗'], ['mixed', '混合題']];
 function qp() { return new URLSearchParams((location.hash.split('?')[1] || '')); }
 function setHash(h) { try { history.replaceState(null, '', h); } catch (e) { /* noop */ } }
 const go = h => { if (location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = h; };
@@ -29,18 +36,86 @@ const go = h => { if (location.hash === h) window.dispatchEvent(new HashChangeEv
 export function createGsatView(root) {
   const data = getData();
   let tab = TABS.some(t => t.key === qp().get('tab')) ? qp().get('tab') : 'freq';
-  const st = { polyKind: 'multi', polyWeakExt: false, polyShown: PAGE };
+  const st = { minYears: 1, year: 0, part: '', onlyWeak: false, sort: 'years', shown: PAGE, polyKind: 'multi', polyWeakExt: false, polyShown: PAGE };
+  const XW = data.crosswalk || { available: false };
   let destroyed = false;
 
   /* ------------------------------ 學測對照 ------------------------------ */
   function idsOf(entries) { return entries.flatMap(e => (e.senses || []).map(s => s.senseId)); }
-  function freqHTML() {
+  /* 歷屆學測對照：對照資料未上線 → 只顯示建置狀態 */
+  function freqPendingHTML() {
     return `<div class="notice">${icon('info')}<span>歷屆學測對照資料建置中。對照會分三層判定：詞頭相符、詞性相符，以及經人工確認的字義相符；不會只因拼字相同就標示「學測考過此字義」。</span></div>
       <dl class="kv gs-kv" data-gs-crosswalk>
         <dt>已建立對照的詞條</dt><dd data-k="linked">${fmtNum(data.entries.filter(e => e._.freq > 0).length)} 個</dd>
         <dt>對照資料來源</dt><dd>GSAT Vocabulary Lab 111～115 學測字庫 (唯讀引用 ID，不複製原內容)</dd>
       </dl>
       <p class="section-note">對照完成並經 Howard 抽查確認後，這裡會列出歷屆學測出現的詞條及字義，並開放「歷屆高頻」篩選、智慧清單與練習。</p>`;
+  }
+  const linked = () => data.entries.filter(e => e._.years.length);
+  function recsOf(e) {
+    return (e._.gsat || []).filter(r => (!st.year || r.year === st.year) && (!st.part || (r.part && r.part.code === st.part)));
+  }
+  function freqItems() {
+    let list = linked().filter(e => e._.years.length >= st.minYears);
+    if (st.year || st.part) list = list.filter(e => recsOf(e).length);
+    if (st.onlyWeak) list = list.filter(e => entryLevel(e) < 4);
+    const by = {
+      years: (a, b) => (b._.years.length - a._.years.length) || (b._.freq - a._.freq) || (a._.alphaRank - b._.alphaRank),
+      count: (a, b) => (b._.freq - a._.freq) || (b._.years.length - a._.years.length) || (a._.alphaRank - b._.alphaRank),
+      level: (a, b) => (entryLevel(a) - entryLevel(b)) || (b._.years.length - a._.years.length) || (a._.alphaRank - b._.alphaRank),
+      ceec: (a, b) => (a.ceecLevel - b.ceecLevel) || (b._.years.length - a._.years.length) || (a._.alphaRank - b._.alphaRank),
+      alpha: (a, b) => a._.alphaRank - b._.alphaRank,
+    }[st.sort] || ((a, b) => a._.alphaRank - b._.alphaRank);
+    return list.slice().sort(by);
+  }
+  function srcLine(r) {
+    return `<span class="gs-src"><b>${r.year}</b> ${esc(r.part ? r.part.label : '')}${r.where ? `・${esc(r.where)}` : ''}・${esc(r.originLabel)}${r.level === 'headword' ? '<span class="gs-src-note">詞頭相符 (詞性不同)</span>' : ''}</span>`;
+  }
+  function freqLabel() {
+    return `歷屆學測字彙${st.minYears > 1 ? ` (${st.minYears} 個學年度以上)` : ''}${st.year ? ` ${st.year} 學年度` : ''}${st.part ? ` ${(PARTS_FALLBACK.find(p => p[0] === st.part) || ['', ''])[1]}` : ''}${st.onlyWeak ? '・尚未熟練' : ''}`;
+  }
+  function freqHTML() {
+    if (!XW.available) return freqPendingHTML();
+    const all = linked();
+    const items = freqItems();
+    const ids = idsOf(items);
+    const maxY = Math.max(5, (XW.years || []).length);
+    const dist = Array.from({ length: maxY }, (_, i) => all.filter(e => e._.years.length === i + 1).length);
+    const parts = PARTS_FALLBACK.filter(([k]) => all.some(e => (e._.gsat || []).some(r => r.part && r.part.code === k)));
+    return `<div class="notice">${icon('info')}<span>對照範圍是 GSAT Vocabulary Lab ${esc(GSAT_SCOPE)}整理的重點字詞 (共 ${fmtNum(XW.sourceRecords)} 筆出處)，對照到本站 <strong>${fmtNum(all.length)}</strong> 個官方詞條；<strong>不代表學測全文的完整出現頻率</strong>。選項字詞 (含誘答選項) 也算出現。目前對照到詞頭及詞性，考題用的是哪一個字義，經人工確認後才會標示。</span></div>
+      <div class="gs-dist card" role="table" aria-label="依出現學年度數分布">
+        ${dist.map((n, i) => `<div class="gs-dist-cell" role="row"><span role="rowheader">${i + 1} 個學年度</span><b role="cell">${fmtNum(n)}</b><span role="cell">個詞條</span></div>`).join('')}
+      </div>
+      <div class="gs-tools">
+        <div class="toggle-group sm" role="group" aria-label="最少出現學年度數">${[[1, '全部'], [2, '≥ 2 個學年度'], [3, '≥ 3 個學年度']].map(([n, l]) => `<button type="button" data-gs="minYears" data-v="${n}" aria-pressed="${st.minYears === n}">${l}</button>`).join('')}</div>
+        <label class="sr-only" for="gs-year">學年度</label>
+        <select class="select sm" id="gs-year" data-gs="year"><option value="0">全部學年度</option>${(XW.years || []).map(y => `<option value="${y}" ${st.year === y ? 'selected' : ''}>${y} 學年度</option>`).join('')}</select>
+        <label class="sr-only" for="gs-part">大題</label>
+        <select class="select sm" id="gs-part" data-gs="part"><option value="">全部大題</option>${parts.map(([k, l]) => `<option value="${k}" ${st.part === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+        <label class="sr-only" for="gs-sort">排序</label>
+        <select class="select sm" id="gs-sort" data-gs="sort">${[['years', '出現學年度數 多 → 少'], ['count', '出現次數 多 → 少'], ['level', '熟悉度 低 → 高'], ['ceec', '官方級別 1 → 6'], ['alpha', '字母 A → Z']].map(([k, l]) => `<option value="${k}" ${st.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <label class="opt"><input type="checkbox" data-gs="onlyWeak" ${st.onlyWeak ? 'checked' : ''}>只看尚未熟練</label>
+      </div>
+      <p class="gs-count" aria-live="polite">符合 <strong>${fmtNum(items.length)}</strong> 個詞條、${fmtNum(ids.length)} 個字義${st.minYears >= 2 ? ' (歷屆高頻)' : ''}</p>
+      <div class="gs-acts" role="group" aria-label="用這些字彙學習">
+        <button type="button" class="btn sm" data-gsa="flashcards" ${ids.length ? '' : 'disabled'}>${icon('cards')}單字卡</button>
+        <button type="button" class="btn sm" data-gsa="quiz" ${ids.length ? '' : 'disabled'}>${icon('target')}自我測驗</button>
+        <button type="button" class="btn sm" data-gsa="review" ${ids.length ? '' : 'disabled'}>${icon('refresh')}智慧複習</button>
+        <button type="button" class="btn sm" data-gsa="save" ${ids.length ? '' : 'disabled'}>${icon('star')}存成單字本</button>
+        <button type="button" class="btn sm" data-gsa="csv" ${ids.length ? '' : 'disabled'}>${icon('download')}CSV</button>
+      </div>
+      <ol class="gs-list" data-gs-list>${items.slice(0, st.shown).map((e, i) => {
+        const lv = entryLevel(e);
+        return `<li class="card gs-item" data-eid="${e.entryId}">
+          <div class="gs-item-head"><span class="gs-rank">${i + 1}</span><a class="gs-word" lang="en" href="#/library" data-open="${e.entryId}">${esc(e.headword)}</a>
+            <span class="gs-nums"><span class="ceec-badge">${esc('Level ' + e.ceecLevel)}</span><span><b>${fmtNum(e._.years.length)}</b> 個學年度</span><span><b>${fmtNum(e._.freq)}</b> 次</span></span>
+            <span class="gs-level"><span class="lv-dot lv-${lv}"></span>${esc(levelLabel(lv))}</span></div>
+          <div class="gs-years">${e._.years.map(y => `<span class="badge">${y}</span>`).join('')}</div>
+          <div class="gs-srcs">${(st.year || st.part ? recsOf(e) : e._.gsat || []).map(srcLine).join('')}</div>
+        </li>`;
+      }).join('')}</ol>
+      ${items.length > st.shown ? `<button type="button" class="btn sm ghost gs-more" data-gs="more">已顯示 ${fmtNum(st.shown)} / ${fmtNum(items.length)}，載入更多</button>` : ''}
+      <p class="section-note">資料來源：${esc(XW.title || 'GSAT Vocabulary Lab 111～115 學測字庫')} (只引用 ID、年度、大題及題號位置，不複製原內容)。</p>`;
   }
   function polyItems() {
     let list = data.entries.filter(e => {
@@ -122,7 +197,7 @@ export function createGsatView(root) {
     const y = window.scrollY;
     root.innerHTML = `<div class="view">
       <header class="page-head"><h1 class="page-title">學測對照</h1>
-        <p class="page-desc">多義字與多詞性、熟字僻義、衍生字與搭配詞，以及歷屆學測對照 (建置中)。只讀取紀錄，不會改變妳的熟悉度。</p></header>
+        <p class="page-desc">歷屆學測對照${XW.available ? '' : ' (建置中)'}、多義字與多詞性、熟字僻義、衍生字與搭配詞。只讀取紀錄，不會改變妳的熟悉度。</p></header>
       <nav class="rv-tabs" aria-label="學測對照" role="tablist">${TABS.map(t => `<button type="button" class="rv-tab" role="tab" data-gtab="${t.key}" aria-selected="${tab === t.key}" ${tab === t.key ? 'aria-current="page"' : ''}>${icon(t.icon)}<span>${esc(t.label)}</span></button>`).join('')}</nav>
       <section class="section gs-body" aria-label="${esc(TABS.find(t => t.key === tab).label)}">
         ${tab === 'freq' ? freqHTML() : tab === 'poly' ? polyHTML() : tab === 'rare' ? rareHTML() : relationsHTML()}
@@ -157,12 +232,29 @@ export function createGsatView(root) {
     const g = e.target.closest('[data-gs]');
     if (g && g.tagName === 'BUTTON') {
       const k = g.dataset.gs;
+      if (k === 'minYears') { st.minYears = Number(g.dataset.v); st.shown = PAGE; render(); return; }
+      if (k === 'more') { st.shown += PAGE; render(); return; }
       if (k === 'polyKind') { st.polyKind = g.dataset.v; st.polyShown = PAGE; render(); return; }
       if (k === 'polyMore') { st.polyShown += PAGE; render(); return; }
     }
     const a = e.target.closest('[data-gsa]');
     if (!a || a.disabled) return;
     const k = a.dataset.gsa;
+    if (tab === 'freq' && XW.available) {
+      const items = freqItems();
+      const ids = idsOf(items);
+      const label = freqLabel().slice(0, 40);
+      if (k === 'save') { saveList(ids, label); return; }
+      if (k === 'csv') {
+        const rows = items.map(x => [x.entryId, x.headword, 'Level ' + x.ceecLevel, x._.years.length, x._.freq, x._.years.join('、'),
+          (x._.gsat || []).map(r => `${r.year} ${r.part ? r.part.label : ''} ${r.where} ${r.originLabel}${r.level === 'headword' ? ' (詞頭相符、詞性不同)' : ''}`.replace(/\s+/g, ' ').trim()).join('；'), levelLabel(entryLevel(x))]);
+        downloadText(toCSV(['詞條ID', '單字', '官方級別', '出現學年度數', '出現次數', '出現學年度', '出處 (學年度 大題 位置 來源)', '詞條熟悉度'], rows), `vocab6000-gsat-crosswalk-${stampName()}.csv`);
+        toast('已匯出歷屆學測對照 CSV (GSAT Vocabulary Lab 111～115 學測字庫)');
+        return;
+      }
+      practice(k, ids, label);
+      return;
+    }
     if (tab === 'poly') {
       const items = polyItems();
       const weakExt = items.flatMap(x => (x.senses || []).filter(s => s.kind !== 'original' && store.getSenseLevel(s.senseId) < 4).map(s => s.senseId));
@@ -174,6 +266,11 @@ export function createGsatView(root) {
   function onChange(e) {
     const g = e.target.closest('[data-gs]');
     if (g && g.dataset.gs === 'polyWeakExt') { st.polyWeakExt = g.checked; st.polyShown = PAGE; render(); return; }
+    if (g && g.dataset.gs === 'onlyWeak') { st.onlyWeak = g.checked; st.shown = PAGE; render(); return; }
+    const refocus = id => { const el = root.querySelector('#' + id); if (el) el.focus(); };
+    if (g && g.dataset.gs === 'year') { st.year = Number(g.value) || 0; st.shown = PAGE; render(); refocus('gs-year'); return; }
+    if (g && g.dataset.gs === 'part') { st.part = g.value || ''; st.shown = PAGE; render(); refocus('gs-part'); return; }
+    if (g && g.dataset.gs === 'sort') { st.sort = g.value; st.shown = PAGE; render(); refocus('gs-sort'); return; }
   }
   function onKey(e) {
     const t = e.target.closest('[data-gtab]');
@@ -186,7 +283,7 @@ export function createGsatView(root) {
   root.addEventListener('click', onClick);
   root.addEventListener('change', onChange);
   root.addEventListener('keydown', onKey);
-  const unsub = store.subscribe(evt => { if (evt.type !== 'saved' && evt.type !== 'error' && tab === 'poly') { clearTimeout(rt); rt = setTimeout(() => { if (!destroyed) render(); }, 200); } });
+  const unsub = store.subscribe(evt => { if (evt.type !== 'saved' && evt.type !== 'error' && (tab === 'poly' || (tab === 'freq' && XW.available))) { clearTimeout(rt); rt = setTimeout(() => { if (!destroyed) render(); }, 200); } });
   let rt = null;
   render();
   return { destroy() { destroyed = true; unsub(); clearTimeout(rt); root.removeEventListener('click', onClick); root.removeEventListener('change', onChange); root.removeEventListener('keydown', onKey); } };

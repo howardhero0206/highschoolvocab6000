@@ -1004,6 +1004,9 @@ kbd { font-family: var(--font-mono); font-size: calc(12px * var(--fs)); backgrou
 .pending-note p { margin: 0; display: flex; gap: 6px; align-items: flex-start; }
 .pending-note p + p { margin-top: 4px; }
 .entry-meta .ceec-badge + .content-pending, .entry-meta .content-pending + .phon, .entry-meta .ceec-badge + .phon { margin-left: 6px; }
+/* 歷屆學測對照：字庫詞條的學測學年度標籤 */
+.gsat-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px; font-size: calc(11.5px * var(--fs)); font-weight: 600; color: var(--accent-ink); background: transparent; border: 1px solid var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry-meta .ceec-badge + .gsat-badge, .entry-meta .content-pending + .gsat-badge, .entry-meta .gsat-badge + .phon { margin-left: 6px; }
 .phon { font-family: var(--font-sans); font-size: calc(13px * var(--fs)); color: var(--text-2); margin-right: 8px; }
 .phon-ipa { color: var(--text-3); }
 /* Phase 5.2 (U-05)：詞條詳細的英文發音按鈕 (每個詞形一個)；播放中以底色＋外框標示，不支援語音時淡化並以文字說明 */

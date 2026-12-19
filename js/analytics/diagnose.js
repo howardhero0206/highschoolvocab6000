@@ -38,7 +38,7 @@ export const DIAG = Object.freeze([
     rule: `最近 ${RULE.relapseDays} 天內在單字卡評「不會」或智慧複習評 Again，而評價前熟悉度為「已熟練」或記憶穩定度已達 ${RULE.relapseStability} 天。`,
     actions: ['review', 'flashcards', 'plan'] },
   { key: 'highfreq', title: '歷屆高頻但尚未掌握', icon: 'chart',
-    rule: `依歷屆學測對照資料 (建置中)，詞條出現在 ${RULE.highFreqYears} 個以上學年度，但這個字義的熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」。範圍內已學習 ${RULE.highFreqMinLearned} 個以上字義後才會判斷。`,
+    rule: `依歷屆學測對照資料 (111～115 學年度學測字庫)，詞條出現在 ${RULE.highFreqYears} 個以上學年度，但這個字義的熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」。範圍內已學習 ${RULE.highFreqMinLearned} 個以上字義後才會判斷。`,
     actions: ['flashcards', 'quiz', 'plan'] },
   { key: 'polyWeak', title: '多義字中的弱勢字義', icon: 'layers',
     rule: '同一個詞條已有字義達「大致熟悉」以上，但這個字義仍是「不熟悉」「模糊印象」，或最近一次測驗答錯。(尚未學習的字義不列入)',

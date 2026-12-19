@@ -709,12 +709,18 @@ export function createLibraryView(root, { mode, listKey }) {
     const txt = d < 0 ? '複習已逾期' : d === 0 ? '今天複習' : `下次複習 ${fmtTwDate(st.due)}`;
     return `<span class="sense-srs${d <= 0 ? ' due' : ''}" title="智慧複習：已複習 ${st.reviews} 次，下次複習 ${fmtFull(st.due)}">${icon('refresh', 'icon-sm')}${txt}</span>`;
   }
+  /* 歷屆學測對照：出現的學測學年度 (詞頭／詞性相符；考題用的是哪一個字義另經人工確認) */
+  function gsatBadge(e) {
+    const ys = (e._ && e._.years) || [];
+    if (!ys.length) return '';
+    return `<span class="gsat-badge" title="出現在 ${ys.join('、')} 學年度學測 (GSAT Vocabulary Lab 111～115 學測字庫，共 ${e._.freq} 筆出處)">學測 ${esc(ys.join('・'))}</span>`;
+  }
   function headerHTML(e, opts = {}) {
     const id = e.entryId;
     const fav = store.isEntryFav(id);
     const posLine = e.officialPos ? masked(id + ':pp', `<span class="badge outline" title="官方詞性">${esc(e.officialPos)}</span>`, '詞性', S.showPos, 'mask-pos') : '';
     const pending = !(e.senses || []).length;
-    const srcBadges = `<div class="entry-meta">${S.showSource ? `<span class="ceec-badge" title="大考中心高中英文參考詞彙表 官方級別">${esc(ceecLabel(e.ceecLevel))}</span>` : ''}${pending ? '<span class="content-pending" title="教材尚未完成審查核准，暫不開放學習">教材建置中</span>' : ''}${phoneticsHTML(e)}</div>`;
+    const srcBadges = `<div class="entry-meta">${S.showSource ? `<span class="ceec-badge" title="大考中心高中英文參考詞彙表 官方級別">${esc(ceecLabel(e.ceecLevel))}</span>` : ''}${pending ? '<span class="content-pending" title="教材尚未完成審查核准，暫不開放學習">教材建置中</span>' : ''}${S.showSource ? gsatBadge(e) : ''}${phoneticsHTML(e)}</div>`;
     return `<div class="entry-head">
         ${selectMode && !opts.inSheet ? `<input type="checkbox" class="entry-check" aria-label="選取 ${esc(e.headword)}" ${selected.has(id) ? 'checked' : ''}>` : ''}
         <div class="entry-title">

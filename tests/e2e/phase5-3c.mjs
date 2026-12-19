@@ -222,8 +222,9 @@ try {
   await p.click('[data-in-sense] > summary');
   const det = await p.evaluate(() => { const d = document.querySelector('[data-in-sense]'); return { open: d.open, text: d.innerText }; });
   ok('[B07] 字義證據可展開：自評 S、FSRS 可提取率 R、測驗證據 Q、證據量、信心分級、使用訊號、下一步', det.open && ['自評熟悉度 S', 'FSRS 可提取率 R', '測驗證據 Q', '證據量', '信心分級', '使用訊號', '下一步'].every(k => det.text.includes(k)), det.text.slice(0, 160).replace(/\s+/g, ' '));
-  const legacy = await p.evaluate(() => ({ keys: [...document.querySelectorAll('[data-in-legacy] [data-weak]')].map(x => x.dataset.weak), hf: (document.querySelector('[data-weak="highfreq"]') || {}).textContent || '' }));
-  ok('[I20／I21] 弱點視圖保留原 8 類弱點，highfreq 顯示「歷屆對照資料尚未建置」', legacy.keys.join() === 'frequent,recent,leech,mismatch,pos,polysemy,relapse,highfreq' && /歷屆對照資料尚未建置/.test(legacy.hf), JSON.stringify(legacy));
+  const legacy = await p.evaluate(async () => ({ keys: [...document.querySelectorAll('[data-in-legacy] [data-weak]')].map(x => x.dataset.weak), hf: (document.querySelector('[data-weak="highfreq"]') || {}).textContent || '', hfAvail: (await import('/highschoolvocab6000/js/data.js')).getData().entries.some(e => e._.years.length >= 2) }));
+  // highfreq 依歷屆學測對照：沒有對照時「尚未建置 (不可用)」，Howard 核准上線後顯示字義數
+  ok('[I20／I21] 弱點視圖保留原 8 類弱點，highfreq 依歷屆學測對照顯示字義數或「尚未建置」', legacy.keys.join() === 'frequent,recent,leech,mismatch,pos,polysemy,relapse,highfreq' && (legacy.hfAvail ? /個字義/.test(legacy.hf) && !/尚未建置/.test(legacy.hf) : /歷屆對照資料尚未建置/.test(legacy.hf)), JSON.stringify(legacy));
 
   /* B13：單題字義 → 證據不足 */
   const lone = await p.evaluate(async sid => {

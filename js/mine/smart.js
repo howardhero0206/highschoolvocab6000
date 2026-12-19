@@ -14,6 +14,7 @@ import * as qstore from '../quiz/qstore.js';
 import { bySense, activeErrorSet } from '../quiz/notebook.js';
 import * as mine from './mstore.js';
 import { baseFromSenseIds } from './model.js';
+import { hfRule } from '../gsatx.js';
 
 export const HIGH_FREQ_YEARS = 2;   // 與學習計畫、測驗的「歷屆高頻」相同：出現在 2 個以上學年度
 export const MULTI_SENSE_MIN = 3;   // 與單字卡、學習計畫的「多義字」相同：3 個以上字義
@@ -25,7 +26,7 @@ export const SMART = Object.freeze([
   { key: 'vague', label: '模糊印象的字義', icon: 'refresh', desc: '熟悉度標記為「模糊印象」的字義。' },
   { key: 'leech', label: '反覆遺忘的字義', icon: 'undo', desc: '反覆忘記(智慧複習評 Again 或單字卡評「不會」，以日數計)的字義，與智慧複習「反覆忘記」清單相同的規則。' },
   { key: 'mastered', label: '已熟練字彙', icon: 'check', desc: '熟悉度為「已熟練」的字義。' },
-  { key: 'highfreq', label: '歷屆高頻字彙', icon: 'layers', desc: `依歷屆學測對照資料，出現在 ${HIGH_FREQ_YEARS} 個以上學年度的詞條 (全部字義)。對照資料建置中，目前沒有符合的詞條。` },
+  { key: 'highfreq', label: '歷屆高頻字彙', icon: 'layers', get desc() { return hfRule(); } },   // 對照資料是否已上線由 gsatx.js 判斷
   { key: 'poly', label: '多義字加強', icon: 'layers', desc: `${MULTI_SENSE_MIN} 個以上字義、妳已開始學習(至少一個字義有熟悉度)的詞條中，尚未熟練的字義。` },
   { key: 'exam', label: '考前必背字彙', icon: 'flag', desc: '妳標記「考前必背」標籤的字彙，以及尚未熟練、且為歷屆高頻／曾答錯未改善／反覆遺忘的學測一般字義。' },
   { key: 'due', label: '今日待複習字義', icon: 'clock', desc: '智慧複習排程今天到期(含逾期)的字義。' },

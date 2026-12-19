@@ -14,7 +14,7 @@ export const WEAK_LISTS = Object.freeze([
   { key: 'leech', title: '反覆遺忘的字義', rule: '累計在 3 個不同的日子忘記(智慧複習 Again、單字卡「不會」)，或最近 14 天內有 2 天忘記；同一天多次只算一次。' },
   { key: 'decline', title: '已熟練但近期表現下降', rule: `熟悉度是「已熟練」，但最近 ${WEAK_RULE.declineDays} 天內在智慧複習評為 Again／Hard、單字卡評為「不會／不確定」，或在測驗答錯。` },
   { key: 'mismatch', title: '熟悉度與測驗表現不一致', rule: `自評為「大致熟悉」或「已熟練」，但測驗正確率低於 ${Math.round(WEAK_RULE.mismatchAccuracy * 100)}%(至少作答 2 次)，或最近一次測驗答錯。自評與測驗結果分開保存，不會互相覆蓋。` },
-  { key: 'highfreq', title: '尚未掌握的學測高頻字彙', rule: `出現在 ${HIGH_FREQ_YEARS} 個以上官方級別的詞條中，熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」的字義。` },
+  { key: 'highfreq', title: '尚未掌握的學測高頻字彙', rule: `出現在 ${HIGH_FREQ_YEARS} 個以上學測學年度 (歷屆學測對照) 的詞條中，熟悉度仍是「尚未學習」「不熟悉」或「模糊印象」的字義。` },
   { key: 'weak-original', title: '一般字義的弱項', rule: '學測一般字義中，熟悉度為「不熟悉」「模糊印象」，或最近一次測驗答錯的字義。' },
   { key: 'weak-extended', title: '熟字僻義的弱項', rule: '熟字僻義中，熟悉度為「不熟悉」「模糊印象」，或最近一次測驗答錯的字義。' },
 ]);

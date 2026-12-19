@@ -36,6 +36,7 @@ jobs:
       - name: 檢查資料與離線清單
         run: |
           python3 tools/build_data.py --check
+          python3 tools/gsat_crosswalk.py verify
           node tools/build_derived.mjs --check
           node tools/build_offline.mjs --check
       - name: 靜態檢查與單元測試
