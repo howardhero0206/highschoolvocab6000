@@ -202,6 +202,29 @@ jobs:
           path: e2e-field-zoom.json
           if-no-files-found: ignore
 
+  # 字庫詞條「詳細教材」左右內距 (卡片／清單／詞條面板 × 320／390／1280px)。約 1 分鐘；另開工作。
+  e2e-entry-detail:
+    name: e2e-entry-detail
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 詳細教材內距 E2E (與字義對齊、左右內距相同、無水平溢位)
+        run: node tests/e2e/entry-detail-inset.mjs --out e2e-entry-detail.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-entry-detail
+          path: e2e-entry-detail.json
+          if-no-files-found: ignore
+
   # Phase 5.4C：學生端智慧選題整合及 H-2 一次性確認 E2E。e2e 工作已接近 60 分鐘上限，另開工作 (不改既有三個 Required 檢查的名稱)。
   e2e-54c:
     name: e2e-5.4c

@@ -174,6 +174,9 @@ try {
 
     /* S07 題型說明 */
     await p.click('[data-qa="types-help"]'); await p.waitForSelector('.modal .qz-th');
+    /* 對話框開啟時焦點先移到底部「知道了」(會把內容捲到底)，showTypesHelp 在下一個畫格才捲回頂端；等兩個畫格再量，
+       否則 CI 機器忙碌時會量到捲回前的位置 (曾量到 top 872) */
+    await ev(p, () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const s7 = await ev(p, () => { const m = document.querySelector('.modal'); return { n: m.querySelectorAll('.qz-th-list > div').length, title: m.querySelector('h2').textContent, top: m.scrollTop, hasDesc: m.textContent.includes('看英文字詞，從四個中文字義中選出正確答案') }; });
     ok('[S07] 題型說明列出 13 種題型與說明，從頂端開始顯示', s7.n === 13 && s7.title === '題型說明' && s7.hasDesc && s7.top === 0, JSON.stringify(s7));
     await shot(p, 'phone-light-types-help');
