@@ -81,7 +81,7 @@
 /* 對話框表單 */
 .modal.wide { width: min(640px, 100%); }
 .my-field { display: grid; gap: 4px; margin: 0 0 10px; font-size: calc(13px * var(--fs)); color: var(--text-2); }
-.my-field .input, .my-field textarea { width: 100%; font: inherit; color: var(--text); }
+.my-field .input, .my-field textarea { width: 100%; font: inherit; font-size: max(var(--field-min), 1em); color: var(--text); }
 .my-field textarea { resize: vertical; min-height: 2.6em; }
 .my-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 560px) { .my-fields { grid-template-columns: 1fr; } }
