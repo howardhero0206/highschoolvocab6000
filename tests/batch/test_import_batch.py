@@ -88,7 +88,8 @@ def empty_lists(path):
 def make_fixture_content(root, official):
     """沙箱專用的獨立教材 (不依賴正式教材的完成進度)。"""
     c = root / 'content'
-    for d in ('batches', 'questions', 'derived', 'staging', 'drafts'):
+    # crosswalk/ (歷屆學測對照) 逐筆對應正式已核准字義，對不上即停止建置；模擬教材不適用，整個移除 (沒有對照檔＝學生端「建置中」)
+    for d in ('batches', 'questions', 'derived', 'staging', 'drafts', 'crosswalk'):
         shutil.rmtree(c / d, ignore_errors=True)
     rules = L.load_json(c / 'quiz-rules.json')
     rules['authorized'] = []          # 正式授權引用的題目不在模擬教材中
