@@ -112,7 +112,8 @@ def cmd_approve(a):
         'source': {'commit': doc['source']['commit'], 'lexiconSha256': doc['source']['lexicon']['sha256']},
         'approvedBy': a.by, 'approvedAt': a.at,
         'spotCheck': {'sheet': spot.get('sheet'), 'sheetSha256': spot.get('sheetSha256'), 'items': len(items),
-                      'passed': len(items) - len(fails), 'issues': fails, 'decidedBy': a.by},
+                      'passed': sum(x.get('result') == 'pass' for x in items), 'dropped': sum(x.get('result') == 'dropped' for x in items),
+                      'issues': fails, 'decidedBy': a.by},
         'noteZh': a.note or 'Howard 抽查詞頭／詞性層通過，核准學生端顯示 (方案 A 第一段)。字義層另經 ChatGPT 判定及 Howard 抽查後才加入。',
     }
     p = Path(a.out).parent / X.APPROVAL_NAME

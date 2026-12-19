@@ -2,7 +2,7 @@
 
 Howard 2026-12-19 決定方案 A (兩段上線) 及 X-2～X-7。本文件說明資料流程、核准方式及工具。
 
-核准紀錄：Howard 2026-12-19 09:55 (臺北) 抽查 58 筆全部通過，詞頭／詞性層 648 筆核准上線 (`content/crosswalk/HOWARD_GSAT_CROSSWALK_APPROVAL.json`)。字義層待 ChatGPT 判定 (G2) 及 Howard 抽查 (G3)。
+核准紀錄：Howard 2026-12-19 (臺北) 抽查 58 筆，55 筆通過；bound、ground (grind／bind 的過去分詞) 及 content→content(ment) 3 筆決定不對照 (`content/crosswalk/HOWARD_GSAT_CROSSWALK_OVERRIDES.json`)。詞頭／詞性層 646 筆、本站 580 詞條核准上線 (`content/crosswalk/HOWARD_GSAT_CROSSWALK_APPROVAL.json`)。字義層待 ChatGPT 判定 (G2) 及 Howard 抽查 (G3)。
 
 ## 資料流程
 
