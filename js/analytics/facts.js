@@ -9,7 +9,7 @@
 import { dayIndex, dayStartOfIndex } from '../srs/time.js';
 
 export const TIME_CAP_MS = 120000;   // 單筆活動最多計入 2 分鐘(與 Phase 6 學習計畫相同)：超過視為離開或未操作
-export const HIGH_FREQ_YEARS = 2;    // 歷屆高頻：詞條出現在 2 個以上官方級別
+export const HIGH_FREQ_YEARS = 2;    // 歷屆高頻：詞條出現在 2 個以上學測學年度 (歷屆學測對照，e._.years)
 export const MULTI_SENSE_MIN = 3;    // 多義字：詞條有 3 個以上字義(與 Phase 4～6 相同)
 export const capMs = ms => (Number.isFinite(ms) && ms > 0 ? Math.min(ms, TIME_CAP_MS) : 0);
 

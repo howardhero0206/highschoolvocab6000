@@ -25,6 +25,9 @@ import { DATASETS, downloadDataset, exportListJSON } from '../tools/export.js';
 import { doExport } from '../backup.js';
 import { lsGet, lsSet, LS_PREFIX } from '../store.js';
 import { SITE } from '../site.js';
+import { hfTag } from '../gsatx.js';
+/* 列印：官方級別＋出現的學測學年度 (歷屆學測對照) */
+const yrsOf = e => [`Level ${e.ceecLevel}`, (e._.years || []).length ? `學測 ${e._.years.join('・')}` : ''].filter(Boolean).join('・');
 
 const TABS = [
   { key: 'print', label: '列印講義', icon: 'printer' },
@@ -74,7 +77,7 @@ function sourceOptions(cur) {
   const lists = mine.isReady() ? mine.allLists({ archived: false }) : [];
   const tags = mine.isReady() ? mine.allTags() : [];
   const o = (v, l) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<optgroup label="字庫">${o('all', '全部字庫')}${o('filter', '字庫目前的篩選結果')}${o('highfreq', '歷屆高頻字彙 (對照資料建置中)')}${o('poly', `多義字(${MULTI_SENSE_MIN} 個以上字義)`)}</optgroup>
+  return `<optgroup label="字庫">${o('all', '全部字庫')}${o('filter', '字庫目前的篩選結果')}${o('highfreq', '歷屆高頻字彙' + hfTag())}${o('poly', `多義字(${MULTI_SENSE_MIN} 個以上字義)`)}</optgroup>
     <optgroup label="智慧單字本">${SMART.map(s => o('smart:' + s.key, s.label)).join('')}</optgroup>
     ${lists.length ? `<optgroup label="自訂單字本">${lists.map(l => o(l.id, l.name)).join('')}</optgroup>` : ''}
     ${tags.length ? `<optgroup label="我的標籤">${tags.map(t => o('tag:' + t.id, '標籤：' + t.name)).join('')}</optgroup>` : ''}`;
@@ -162,7 +165,7 @@ export function createToolsView(root) {
     const cap = list => { if (list.length > MAX_PRINT) { truncated = true; return list.slice(0, MAX_PRINT); } return list; };
     if (f.key === 'full') {
       const gs = cap(groups); count = gs.length;
-      body = gs.map((g, i) => `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${P.show.en ? esc(g.e.headword) : '＿＿＿＿'}</span>${P.show.pos && (g.e.pos || []).length ? ` <span class="pr-pos">${esc(g.e.pos.map(p => p + '.').join(' '))}</span>` : ''}<span class="pr-yrs">${g.e._.years.join('・')}</span></h3>
+      body = gs.map((g, i) => `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${P.show.en ? esc(g.e.headword) : '＿＿＿＿'}</span>${P.show.pos && (g.e.pos || []).length ? ` <span class="pr-pos">${esc(g.e.pos.map(p => p + '.').join(' '))}</span>` : ''}<span class="pr-yrs">${esc(yrsOf(g.e))}</span></h3>
         <ol class="pr-senses">${g.senses.map(s => `<li>${s.kind !== 'original' ? '<span class="pr-kind">延伸</span>' : ''}${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${P.show.zh ? esc(meanOf(s)) : '＿＿＿＿＿＿'}
           ${P.show.ex && s.example && s.example.en ? `<div class="pr-ex" lang="en">${esc(s.example.en)}</div>` : ''}${P.show.exZh && s.example && s.example.zh ? `<div class="pr-ex-zh">${esc(s.example.zh)}</div>` : ''}
           ${P.show.src ? `<div class="pr-src">${esc(srcText(s))}</div>` : ''}${P.show.notes ? noteHTML('s:' + s.senseId) : ''}</li>`).join('')}</ol>
@@ -170,14 +173,14 @@ export function createToolsView(root) {
     } else if (f.key === 'compact' || f.key === 'exam') {
       const gs = cap(groups); count = gs.length;
       const exam = f.key === 'exam';
-      body = `<table class="pr-table"><thead><tr>${exam ? '<th class="pr-c-chk">✓</th>' : '<th class="pr-c-no">#</th>'}${P.show.en ? '<th>單字</th>' : ''}${P.show.pos ? '<th>詞性</th>' : ''}${P.show.zh ? '<th>中文意思</th>' : ''}${exam ? '<th>年度數</th><th>熟悉度</th>' : P.show.src ? '<th>年度</th>' : ''}</tr></thead><tbody>
-        ${gs.map((g, i) => `<tr>${exam ? '<td class="pr-c-chk">□</td>' : `<td class="pr-c-no">${i + 1}</td>`}${P.show.en ? `<td lang="en" class="pr-w">${esc(g.e.headword)}</td>` : ''}${P.show.pos ? `<td class="pr-pos">${esc([...new Set(g.senses.map(posOf).filter(Boolean))].join(' '))}</td>` : ''}${P.show.zh ? `<td>${esc(g.senses.map(meanOf).join('；'))}${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</td>` : ''}${exam ? `<td class="pr-c-num">${g.e._.years.length}</td><td>${esc(levelLabel(entryLevel(g.e)))}</td>` : P.show.src ? `<td class="pr-c-yr">${g.e._.years.join('・')}</td>` : ''}</tr>${P.perPage && (i + 1) % P.perPage === 0 && i + 1 < gs.length ? '</tbody></table><div class="pr-break" aria-hidden="true"></div><table class="pr-table"><tbody>' : ''}`).join('')}</tbody></table>`;
+      body = `<table class="pr-table"><thead><tr>${exam ? '<th class="pr-c-chk">✓</th>' : '<th class="pr-c-no">#</th>'}${P.show.en ? '<th>單字</th>' : ''}${P.show.pos ? '<th>詞性</th>' : ''}${P.show.zh ? '<th>中文意思</th>' : ''}${exam ? '<th>學測年度數</th><th>熟悉度</th>' : P.show.src ? '<th>級別／學測</th>' : ''}</tr></thead><tbody>
+        ${gs.map((g, i) => `<tr>${exam ? '<td class="pr-c-chk">□</td>' : `<td class="pr-c-no">${i + 1}</td>`}${P.show.en ? `<td lang="en" class="pr-w">${esc(g.e.headword)}</td>` : ''}${P.show.pos ? `<td class="pr-pos">${esc([...new Set(g.senses.map(posOf).filter(Boolean))].join(' '))}</td>` : ''}${P.show.zh ? `<td>${esc(g.senses.map(meanOf).join('；'))}${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</td>` : ''}${exam ? `<td class="pr-c-num">${g.e._.years.length || ''}</td><td>${esc(levelLabel(entryLevel(g.e)))}</td>` : P.show.src ? `<td class="pr-c-yr">${esc(yrsOf(g.e))}</td>` : ''}</tr>${P.perPage && (i + 1) % P.perPage === 0 && i + 1 < gs.length ? '</tbody></table><div class="pr-break" aria-hidden="true"></div><table class="pr-table"><tbody>' : ''}`).join('')}</tbody></table>`;
     } else if (f.key === 'poly') {
       const gs = cap(groups.filter(g => g.senses.length >= 2)); count = gs.length; skipped = groups.length - gs.length;
       body = gs.map((g, i) => {
         const o = g.senses.filter(s => s.kind === 'original'), x = g.senses.filter(s => s.kind !== 'original');
         const li = s => `<li>${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}${P.show.src && s.kind === 'original' ? ` <span class="pr-src-i">${esc(srcText(s))}</span>` : ''}${P.show.ex && s.example && s.example.en ? `<div class="pr-ex" lang="en">${esc(s.example.en)}</div>` : ''}${P.show.exZh && s.example && s.example.zh ? `<div class="pr-ex-zh">${esc(s.example.zh)}</div>` : ''}</li>`;
-        return `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${esc(g.e.headword)}</span><span class="pr-yrs">${g.senses.length} 個字義・${g.e._.years.join('・')}</span></h3>
+        return `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${esc(g.e.headword)}</span><span class="pr-yrs">${g.senses.length} 個字義・${esc(yrsOf(g.e))}</span></h3>
           <div class="pr-cmp"><div><h4>一般字義</h4><ol>${o.map(li).join('') || '<li>—</li>'}</ol></div><div><h4>熟字僻義</h4><ol>${x.map(li).join('') || '<li>—</li>'}</ol></div></div>
           ${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</article>${brk(i, gs.length)}`;
       }).join('');

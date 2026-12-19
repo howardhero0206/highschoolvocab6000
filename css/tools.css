@@ -26,6 +26,7 @@
 .gs-years { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .gs-srcs { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
 .gs-src b { color: var(--text); font-variant-numeric: tabular-nums; }
+.gs-src-note { margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: calc(11px * var(--fs)); color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
 .gs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 640px) { .gs-cols { grid-template-columns: 1fr; } }
 .gs-h { margin: 0 0 4px; font-size: calc(12.5px * var(--fs)); color: var(--text-3); font-weight: 600; }
@@ -76,7 +77,7 @@
 .pr-head { margin: 0; font-size: 1em; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .pr-w { font-family: var(--font-serif); font-size: 1.18em; font-weight: 700; color: #1A2433; overflow-wrap: anywhere; }
 .pr-pos { color: #203D63; font-style: italic; font-size: .9em; }
-.pr-yrs { margin-left: auto; color: #888; font-size: .78em; font-weight: 400; }
+.pr-yrs { margin-left: auto; color: #666; font-size: .78em; font-weight: 400; } /* 學測對照：文字變長 (Level・學測年度)，#888 → #666 5.74:1 */
 .pr-senses { margin: 2px 0 0; padding-left: 1.4em; }
 .pr-senses li { margin: 1px 0; }
 .pr-kind { font-size: .72em; border: 1px solid #bbb; color: #666; border-radius: 3px; padding: 0 3px; margin-right: 4px; vertical-align: 1px; }
@@ -90,7 +91,7 @@
 .pr-table th { font-size: .8em; color: #666; font-weight: 600; border-bottom: 1.5px solid #bbb; }
 .pr-table tr { break-inside: avoid; }
 .pr-c-no, .pr-c-chk, .pr-c-num { width: 2.2em; color: #888; text-align: center !important; font-variant-numeric: tabular-nums; }
-.pr-c-yr { white-space: nowrap; color: #888; font-size: .85em; }
+.pr-c-yr { white-space: nowrap; color: #666; font-size: .85em; }
 .pr-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pr-cmp h4 { margin: 4px 0 0; font-size: .8em; color: #666; }
 .pr-cmp ol { margin: 0; padding-left: 1.3em; }

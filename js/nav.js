@@ -24,7 +24,7 @@ export const ROUTES = [
   { path: '/quiz',       key: 'quiz',       label: '自我測驗',     en: 'Quiz',               icon: 'target',  ready: true,  tab: '測驗', desc: '多種題型的自我測驗，並自動整理錯題。' },
   { path: '/planner',    key: 'planner',    label: '學習計畫',     en: 'Study Planner',      icon: 'calendar',ready: true,  desc: '依考試日期與每日時間安排個人化學習計畫。' },
   { path: '/my',         key: 'my',         label: '我的單字本',   en: 'My Vocabulary',      icon: 'star',    ready: true },
-  { path: '/gsat',       key: 'gsat',       label: '學測對照',     en: 'GSAT Insights',      icon: 'layers',  ready: true,  desc: '多義字與多詞性、熟字僻義、衍生字與搭配詞；歷屆學測對照資料建置中。' },
+  { path: '/gsat',       key: 'gsat',       label: '學測對照',     en: 'GSAT Insights',      icon: 'layers',  ready: true,  desc: '歷屆學測對照 (111～115 學年度)、多義字與多詞性、熟字僻義、衍生字與搭配詞。' },
   { path: '/analytics',  key: 'analytics',  label: '學習分析',     en: 'Analytics',          icon: 'chart',   ready: true,  desc: '學習進度、熟悉度變化、測驗表現、弱點診斷與學習報告。' },
   { path: '/tools',      key: 'tools',      label: '學習工具',     en: 'Tools',              icon: 'printer', ready: true,  desc: '列印單字講義、自動朗讀清單、CSV／JSON 資料匯出。' },
   { path: '/settings',   key: 'settings',   label: '個人設定',     en: 'Settings',           icon: 'sliders', ready: true },

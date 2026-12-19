@@ -10,6 +10,7 @@ import * as M from '../srs/model.js';
 import * as bank from '../quiz/bank.js';
 import * as qstore from '../quiz/qstore.js';
 import { getData } from '../data.js';
+import { hfTag } from '../gsatx.js';
 import { LEVELS } from '../levels.js';
 import { getViewState, getSettings } from '../settings.js';
 import { defaultState, sanitizeState, filterAndSort } from '../search.js';
@@ -524,7 +525,7 @@ export function createQuizView(root) {
                 ${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, cfg.wordTypes.includes(w.key))).join('')}
                 ${chip('multiSense', 1, `多義字(${MULTI_SENSE_MIN} 個以上字義)`, cfg.multiSense)}
                 ${chip('multiPos', 1, '多詞性字彙', cfg.multiPos)}
-                ${chip('highFreq', 1, `歷屆高頻 (對照資料建置中)`, cfg.highFreq)}
+                ${chip('highFreq', 1, `歷屆高頻${hfTag()}`, cfg.highFreq)}
               </div></div>
             <div class="fc-field"><div class="fc-label">熟悉度 <span class="fc-label-note">依個別字義，可多選</span></div>
               <div class="chips">${LEVELS.map(l => chip('levels', l.value, l.label, cfg.levels.includes(l.value), sc.levels[l.value], `<span class="lv-dot lv-${l.value}"></span>`)).join('')}</div></div>

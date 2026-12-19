@@ -22,6 +22,9 @@ import { noteBlockHTML } from '../mine/organize.js';
 import { clozeFor } from '../flashcards/deck.js';
 import { attachSwipe } from '../flashcards/gesture.js';
 import { getData, splitPos } from '../data.js';
+import { hfPrioNote, hfRule } from '../gsatx.js';
+/* js/srs/model.js 屬學習紀錄程式 (Phase 5 基準凍結不得修改)，其「歷屆高頻」規則文字寫於對照資料上線前，顯示時改用目前狀態的說明 */
+const listRule = l => (l.key === 'highfreq' ? hfRule() : l.rule);
 import { LEVELS } from '../levels.js';
 import { esc, icon, fmtNum, fmtPct, toast, modal, createDrawer } from '../ui.js';
 
@@ -351,7 +354,7 @@ export function createReviewView(root) {
       return `<article class="card rv-list" data-list-card="${l.key}">
         <div class="rv-list-head"><span class="rv-list-icon">${icon(l.icon)}</span><h3 class="rv-list-title">${esc(l.title)}</h3></div>
         <div class="rv-list-num"><strong data-k="senses">${fmtNum(ids.length)}</strong><span>個字義</span><span class="rv-list-sub">${fmtNum(entries)} 個詞條${due ? `・可複習 ${fmtNum(due)}` : ''}</span></div>
-        <p class="rv-list-rule">${esc(l.rule)}</p>
+        <p class="rv-list-rule">${esc(listRule(l))}</p>
         <button type="button" class="btn sm${ids.length ? '' : ' ghost'}" data-list="${l.key}" ${ids.length ? '' : 'disabled'}>${ids.length ? `開始複習(${fmtNum(Math.min(ids.length, s.roundSize))} 張)` : '目前沒有字義'}</button>
       </article>`;
     }).join('');
@@ -538,7 +541,7 @@ export function createReviewView(root) {
         ${data.parts.length ? `<div class="rv-field"><span class="fc-label">六大題範圍</span><div class="chips" role="group" aria-label="衝刺大題">${data.parts.map(p => `<button type="button" class="chip" data-spr="parts" data-v="${esc(p.code)}" aria-pressed="${cfg.parts.includes(p.code)}">${esc(p.label)}</button>`).join('')}</div><span class="fc-label-note">不選＝全部大題</span></div>` : ''}
         <div class="rv-field"><span class="fc-label">每日可使用時間</span>${segHTML('data-spr', 'minutes', [[10, '10 分'], [20, '20 分'], [30, '30 分'], [45, '45 分'], [60, '60 分'], [90, '90 分']], cfg.minutes, '每日可使用時間')}</div>
         <div class="rv-field"><span class="fc-label">字義範圍</span>${segHTML('data-spr', 'kinds', [['original', '一般字義'], ['all', '全部字義']], cfg.kinds, '字義範圍')}</div>
-        <label class="switch-row"><span class="switch-text"><span class="t">優先複習高頻字彙</span><span class="d">依歷屆學測對照資料 (建置中)，多次出現的詞條優先。</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioHighFreq" ${cfg.prioHighFreq ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
+        <label class="switch-row"><span class="switch-text"><span class="t">優先複習高頻字彙</span><span class="d">${esc(hfPrioNote('出現在 2 個以上學年度的詞條優先。'))}</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioHighFreq" ${cfg.prioHighFreq ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
         <label class="switch-row"><span class="switch-text"><span class="t">優先複習不熟悉及反覆忘記的字義</span><span class="d">不熟悉、模糊印象、反覆忘記與曾熟練又忘記的字義排在前面。</span></span><span class="switch"><input type="checkbox" data-spr-sw="prioWeak" ${cfg.prioWeak ? 'checked' : ''} ${plan ? 'disabled' : ''}><span class="track"></span></span></label>
       </div>`;
     const rules = `<details class="rv-details"><summary>衝刺模式如何記錄評價？</summary>
@@ -606,7 +609,7 @@ export function createReviewView(root) {
         <h2 class="rv-set-title" id="h-rv-prio">優先順序與範圍</h2>
         ${sw('prioOriginal', '優先複習一般字義', '一般字義 (不含熟字僻義) 排在前面。')}
         ${sw('prioWeak', '優先複習不熟悉字彙', '不熟悉、模糊印象與反覆忘記的字義排在前面。')}
-        ${sw('prioHighFreq', '優先複習歷屆高頻單字', '依歷屆學測對照資料 (建置中)，多次出現的詞條排在前面。')}
+        ${sw('prioHighFreq', '優先複習歷屆高頻單字', hfPrioNote('出現在 2 個以上學年度的詞條排在前面。'))}
         ${sw('includeExtended', '納入熟字僻義', '關閉後，每日任務只安排一般字義；已排程的熟字僻義仍保留排程，可從智慧清單複習。')}
         ${sw('autoNew', '自動加入新字義', '關閉後，今日任務只有到期的複習。')}
         <div class="rv-field"><span class="fc-label">官方級別範圍</span><div class="chips" role="group" aria-label="官方級別範圍">${data.years.map(y => `<button type="button" class="chip" data-set-arr="years" data-v="${y}" aria-pressed="${s.years.includes(y)}">Level ${y}</button>`).join('')}</div><span class="fc-label-note">不選＝全部年度</span></div>
@@ -637,7 +640,7 @@ export function createReviewView(root) {
       </dl>
       <details class="rv-details"><summary>熟悉度與排程如何連動？</summary><ul>${M.LEVEL_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
       <details class="rv-details"><summary>一般單字卡的評價會影響排程嗎？</summary><ul>${M.SEED_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
-      <details class="rv-details"><summary>智慧清單的判定規則</summary><ul>${M.LISTS.map(l => `<li><b>${esc(l.title)}</b>：${esc(l.rule)}</li>`).join('')}</ul></details>
+      <details class="rv-details"><summary>智慧清單的判定規則</summary><ul>${M.LISTS.map(l => `<li><b>${esc(l.title)}</b>：${esc(listRule(l))}</li>`).join('')}</ul></details>
       <details class="rv-details"><summary>每日任務的排列順序</summary><ol>
         <li>已逾期及今天到期的複習(受每日複習量上限限制)。</li><li>正在重新學習的字義。</li><li>其他符合排程的學習中字義。</li><li>尚未學習的新字義(依每日新字義量)。</li></ol>
         <p>同一層中依逾期程度、FSRS 估計的遺忘風險、一般字義、個人弱點與高頻字調整順序，並避免同一個詞條的字義連續出現。</p></details>

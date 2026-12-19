@@ -179,6 +179,48 @@ jobs:
           path: e2e-home-version.json
           if-no-files-found: ignore
 
+  # 歷屆學測對照 (GSAT 111～115)：以對照檔固定的 commit 唯讀取得 GSAT Vocabulary Lab (不修改、不推送)，核對對照檔可逐位元組重現，
+  # 再執行分頁 E2E (未核准的建置中狀態＋暫存測試資料的上線狀態)。約 2 分鐘；另開工作，不改既有 Required 檢查的名稱。
+  e2e-gsat:
+    name: e2e-gsat
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 讀取對照檔固定的 GSAT commit
+        id: pin
+        run: echo "commit=$(python3 -c "import json; print(json.load(open('content/crosswalk/gsat-111-115.json'))['source']['commit'])")" >> "$GITHUB_OUTPUT"
+      - name: 取得 GSAT Vocabulary Lab (唯讀，固定 commit)
+        id: gsat
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          repository: howardhero0206/gsatvocabulary
+          ref: ${{ steps.pin.outputs.commit }}
+          path: _gsat
+          persist-credentials: false
+      - name: 對照檔可由固定的 GSAT 快照及本站 data/ 逐位元組重現
+        if: steps.gsat.outcome == 'success'
+        run: python3 tools/gsat_crosswalk.py check --gsat _gsat/lab
+      - name: 重現檢查未執行
+        if: steps.gsat.outcome != 'success'
+        run: echo "::warning::無法唯讀取得 gsatvocabulary，略過對照檔重現檢查 (結構與核准檢查仍在 Pages 工作流程執行)。"
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 歷屆學測對照 E2E (建置中狀態、說明與統計、篩選與焦點、單字卡／測驗／複習／單字本／CSV、字庫標籤、各入口高頻、320～1280px 深淺色、axe)
+        run: node tests/e2e/gsat-crosswalk.mjs --out e2e-gsat-crosswalk.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-gsat
+          path: e2e-gsat-crosswalk.json
+          if-no-files-found: ignore
+
   # Phase 5.4C：學生端智慧選題整合及 H-2 一次性確認 E2E。e2e 工作已接近 60 分鐘上限，另開工作 (不改既有三個 Required 檢查的名稱)。
   e2e-54c:
     name: e2e-5.4c
