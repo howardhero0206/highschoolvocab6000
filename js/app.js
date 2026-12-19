@@ -116,11 +116,13 @@ function renderNav() {
 
 function renderMoreSheet() {
   /* Phase 5.2 (U-04)：底部導覽已有的 5 個功能不重複列出；「更多」只放其餘功能 (單字本、學習計畫、學習分析、學測對照、工具、設定)，
-     另列錯題本捷徑 (#/my?tab=errors，與我的單字本同一份資料，不另建錯題資料庫) */
+     另列錯題本捷徑 (#/my?tab=errors，與我的單字本同一份資料，不另建錯題資料庫)。
+     個人設定固定排在最後 (錯題本下面)，其餘依 ROUTES 順序 */
   const more = ROUTES.filter(r => !r.tab);
   const errorsCur = currentKey === 'my' && currentTab() === 'errors';
-  moreSheet.body.innerHTML = `<nav class="more-nav" aria-label="更多功能">${more.map(r => navItem(r, errorsCur ? null : currentKey, 'nav-item' + (r.ready ? '' : ' not-ready'))).join('')}
-      ${errorsNavItem(errorsCur)}</nav>
+  const item = r => navItem(r, errorsCur ? null : currentKey, 'nav-item' + (r.ready ? '' : ' not-ready'));
+  moreSheet.body.innerHTML = `<nav class="more-nav" aria-label="更多功能">${more.filter(r => r.key !== 'settings').map(item).join('')}
+      ${errorsNavItem(errorsCur)}${more.filter(r => r.key === 'settings').map(item).join('')}</nav>
     <div class="side-section"><div class="side-label" id="more-theme-label">主題</div><div class="theme-switch" role="group" aria-labelledby="more-theme-label">${themeButtons()}</div></div>
     ${creditLink()}`;
 }

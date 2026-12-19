@@ -116,6 +116,8 @@ try {
     const more = await p.evaluate(() => [...document.querySelectorAll('#more-sheet a[href]')].map(a => a.getAttribute('href') + '=' + a.innerText.trim()));
     const need = ['#/my', '#/planner', '#/analytics', '#/gsat', '#/tools', '#/settings', '#/my?tab=errors'];
     ok('[導覽] 「更多」含單字本、學習計畫、學習分析、學測對照、工具、設定及錯題本', need.every(h => more.some(x => x.startsWith(h + '='))), more.join(' | '));
+    const moreOrder = await p.evaluate(() => [...document.querySelectorAll('#more-sheet .more-nav a[href]')].map(a => a.getAttribute('href')));
+    ok('[導覽] 「更多」個人設定排在錯題本下面 (最後一項)', moreOrder.slice(-2).join() === '#/my?tab=errors,#/settings', moreOrder.join(' '));
     const sheetAxe = await axeRun(p);
     axeOk('[導覽] 「更多」面板 axe critical／serious 0', sheetAxe);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
