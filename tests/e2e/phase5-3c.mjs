@@ -660,7 +660,8 @@ try {
     const appFrame = () => ph.frames().find(f => /\/highschoolvocab6000\/index\.html/.test(f.url()));
     const fileParse = await appFrame().evaluate(async t => { const B = await import('/highschoolvocab6000/js/backup.js'); const p = await B.parseBackup(JSON.parse(t)); return { ok: p.ok, integrity: p.integrity }; }, text);
     await ph.setInputFiles('#verifyFile', dl.fp);
-    await ph.waitForFunction(() => window.__v6kPerfHarness.fileCheck, null, { timeout: 15000 });
+    /* fileCheck 在核對過程中就設定，按鈕要等 busy() 結束後的 refresh() 才更新；等「核對檔案」重新可用 (refresh 已跑完) 再讀按鈕狀態 */
+    await ph.waitForFunction(() => window.__v6kPerfHarness.fileCheck && !document.querySelector('#verifyFile').disabled, null, { timeout: 15000 });
     const fc = await ph.evaluate(() => window.__v6kPerfHarness.fileCheck);
     const u2 = await ui(ph);
     ok('[H-01] 可下載的備份檔＝保存的備份 (SHA-256 相同)，App 匯入驗證通過、檢查碼相符；下載後才可量測', fileSha === u2.rec.sha256 && fc.same && fileParse.ok && fileParse.integrity === 'ok' && /before-perf/.test(dl.name) && u2.rec.downloaded && !u2.dis.run, JSON.stringify({ name: dl.name, fileSha: fileSha.slice(0, 16), fc, fileParse, run: !u2.dis.run }));

@@ -202,6 +202,29 @@ jobs:
           path: e2e-field-zoom.json
           if-no-files-found: ignore
 
+  # 字庫詞條「詳細教材」左右內距 (卡片／清單／詞條面板 × 320／390／1280px)。約 1 分鐘；另開工作。
+  e2e-entry-detail:
+    name: e2e-entry-detail
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 詳細教材內距 E2E (與字義對齊、左右內距相同、無水平溢位)
+        run: node tests/e2e/entry-detail-inset.mjs --out e2e-entry-detail.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-entry-detail
+          path: e2e-entry-detail.json
+          if-no-files-found: ignore
+
   # 歷屆學測對照 (GSAT 111～115)：以對照檔固定的 commit 唯讀取得 GSAT Vocabulary Lab (不修改、不推送)，核對對照檔可逐位元組重現，
   # 再執行分頁 E2E (未核准的建置中狀態＋暫存測試資料的上線狀態)。約 2 分鐘；另開工作，不改既有 Required 檢查的名稱。
   e2e-gsat:
