@@ -50,8 +50,13 @@
   --tabbar-h: 62px;
   --content-max: 1120px;
   --fs: 1;
+  --field-min: 0px;
   color-scheme: light;
 }
+/* 手機／平板：輸入框與下拉選單字級至少 16px。iPhone／iPad 遇到小於 16px 的欄位，叫出鍵盤時會自動放大畫面，
+   收起鍵盤後也不會縮回，要手動滑動才能看到完整畫面 (字庫查字)。電腦版字級不變。 */
+@media (hover: none), (pointer: coarse) { :root { --field-min: 16px; } }
+@supports (-webkit-touch-callout: none) { :root { --field-min: 16px; } }
 
 :root[data-theme="dark"] {
   --bg: #101827;
@@ -275,13 +280,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .input {
   width: 100%; border: 1px solid var(--control-border); background: var(--surface); border-radius: 10px;
-  padding: 9px 12px; font-size: calc(15px * var(--fs)); outline: none; transition: border-color .15s, box-shadow .15s;
+  padding: 9px 12px; font-size: max(var(--field-min), calc(15px * var(--fs))); outline: none; transition: border-color .15s, box-shadow .15s;
 }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .select {
   appearance: none; -webkit-appearance: none;
   border: 1px solid var(--control-border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9092' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
-  border-radius: 9px; padding: 6px 30px 6px 11px; font-size: calc(13.5px * var(--fs)); color: var(--text);
+  border-radius: 9px; padding: 6px 30px 6px 11px; font-size: max(var(--field-min), calc(13.5px * var(--fs))); color: var(--text);
 }
 .select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 

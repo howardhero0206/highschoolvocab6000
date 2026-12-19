@@ -34,7 +34,7 @@
 .an-range-chips .chip { white-space: nowrap; }
 .an-custom { display: flex; gap: 10px; flex-wrap: wrap; font-size: calc(13.5px * var(--fs)); color: var(--text-2); }
 .an-custom label { display: inline-flex; align-items: center; gap: 6px; }
-.input.sm, .select.sm { padding: 5px 8px; font-size: calc(13.5px * var(--fs)); }
+.input.sm, .select.sm { padding: 5px 8px; font-size: max(var(--field-min), calc(13.5px * var(--fs))); }
 /* 日期欄位：planner.css 的 .input.sm 固定 78px，日期會被截斷 */
 .an-view input[type="date"].input.sm { width: auto; min-width: 9.5em; height: 32px; }
 .an-filterbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
