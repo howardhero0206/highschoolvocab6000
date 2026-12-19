@@ -179,6 +179,29 @@ jobs:
           path: e2e-home-version.json
           if-no-files-found: ignore
 
+  # 手機輸入欄位至少 16px (iPhone 叫出鍵盤時不自動放大畫面)。約 1 分鐘；另開工作。
+  e2e-field-zoom:
+    name: e2e-field-zoom
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 手機輸入欄位字級 E2E (字庫搜尋框與排序選單、各頁欄位、小字級、電腦版不變、320／390px 沒有水平溢位)
+        run: node tests/e2e/field-zoom.mjs --out e2e-field-zoom.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-field-zoom
+          path: e2e-field-zoom.json
+          if-no-files-found: ignore
+
   # 字庫詞條「詳細教材」左右內距 (卡片／清單／詞條面板 × 320／390／1280px)。約 1 分鐘；另開工作。
   e2e-entry-detail:
     name: e2e-entry-detail

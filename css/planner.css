@@ -324,7 +324,7 @@
 .pl-fieldset .radio-list { display: flex; flex-direction: column; gap: 8px; }
 .pl-src { display: block; font-size: calc(12px * var(--fs)); color: var(--text-3); margin-top: 3px; line-height: 1.5; }
 .pl-num-inline { display: inline-flex; align-items: center; gap: 6px; font-size: calc(13px * var(--fs)); color: var(--text-2); }
-.input.sm { width: 78px; padding: 5px 8px; height: 32px; font-size: calc(13.5px * var(--fs)); }
+.input.sm { width: 78px; padding: 5px 8px; height: 32px; font-size: max(var(--field-min), calc(13.5px * var(--fs))); }
 .pl-modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 900px) { .pl-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 300px) { .pl-modes { grid-template-columns: 1fr; } }
