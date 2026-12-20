@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '466d8f9f160b';
+const BUILD = '656b328b854b';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -29,7 +29,7 @@ const CORE = [
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
   ["css/quiz.css","c35155fa8f29a532f02c494a55039b0604879c3d7b5ce2a48ba14645af8fbbb9",52348],
   ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
-  ["css/tools.css","432c2e9c16af128420af1310c9e4a5c42284e5129af2dfe69580f2bd163790d5",12434],
+  ["css/tools.css","709f5f23a79426858314c1e97785a4c21757e745ac675d372618954c123cfa4f",13290],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
   ["data/gsat/crosswalk.json","781aea4eb935900e83ad74ab378744f35d4f817e086cfc2cb27a028fa53b5d94",46294],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
@@ -153,7 +153,7 @@ const CORE = [
   ["js/views/quiz.js","be6aecd6248c20e0d82c0681e38bed095c7230b759938add49b0670d3387832a",126487],
   ["js/views/review.js","f7e97f47483cca068facde3eed539857577b4f86ffdf148577c234c9d79a37e1",108394],
   ["js/views/settings.js","2c8cb10f897bf3db77fe5a20fc44fff8024cf948bff8c6acee70efaa24e0e706",61538],
-  ["js/views/tools.js","282c8bb8b61bd499752d7531c892238c5dc2ca41782a5e2e722711a9c5a8da50",42133],
+  ["js/views/tools.js","90133a54906d2f37db8842842c5117a793c6bc410af1d238933dbcd3e65fd42d",44012],
   ["js/voice.js","332be068b9fb341d54979aa8020999167f225fe8026ff5e4746b90dc7ef5b0d0",2640],
   ["manifest.webmanifest","2321abf555cb965bd70b59a6fea7e20501a2c6ff9f10ad39a4b5c160a035a941",1051],
   ["vendor/ts-fsrs-5.4.2/index.mjs","ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19",61245],

@@ -248,6 +248,29 @@ jobs:
           path: e2e-quiz-end-early.json
           if-no-files-found: ignore
 
+  # 列印講義：精簡單字表／考前重點清單單字欄寬 (依收錄最寬的字，單字不跳行) 及「級別」欄。約 2 分鐘；另開工作。
+  e2e-print-word-col:
+    name: e2e-print-word-col
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 列印單字欄寬 E2E (Level 1～6 不拆字、分頁欄寬一致、字級、A4 列印、級別欄)
+        run: node tests/e2e/print-word-col.mjs --out e2e-print-word-col.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-print-word-col
+          path: e2e-print-word-col.json
+          if-no-files-found: ignore
+
   # 歷屆學測對照 (GSAT 111～115)：以對照檔固定的 commit 唯讀取得 GSAT Vocabulary Lab (不修改、不推送)，核對對照檔可逐位元組重現，
   # 再執行分頁 E2E (未核准的建置中狀態＋暫存測試資料的上線狀態)。約 2 分鐘；另開工作，不改既有 Required 檢查的名稱。
   e2e-gsat:
