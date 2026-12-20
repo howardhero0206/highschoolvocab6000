@@ -1,11 +1,13 @@
 # 歷屆學測對照 (GSAT 111～115) 維護說明
 
-Howard 2026-12-19 決定方案 A (兩段上線) 及 X-2～X-7；2026-12-21 授權 G1 修正 (G1-01～13)。本文件說明資料流程、核准方式及工具。
+Howard 2026-12-19 決定方案 A (兩段上線) 及 X-2～X-7；2026-12-21 授權 G1 修正 (G1-01～13)，並決定 4 筆收錄邊界。本文件說明資料流程、核准方式及工具。
 
 目前狀態 (2026-12-21)：G1 修正後對照內容已變更，**尚未重新核准**，學生端維持「建置中」。
 2026-12-19 的抽查及核准 (58 筆：55 通過＋bound、ground、content→content(ment) 3 筆剔除，646 筆／580 詞條) 已移到
 `content/crosswalk/history/2026-12-19/` 保留追溯；Howard 剔除決定仍在 `HOWARD_GSAT_CROSSWALK_OVERRIDES.json` 生效。
-cast、decay、swell 3 筆標為待 Howard 決定 (pending)，決定前不能核准上線。字義層待 ChatGPT 判定 (G2) 及 Howard 抽查 (G3)。
+Howard 2026-12-21 04:19 決策卡選「照建議」：decay (decayed teeth)、swell (swollen faces) 分詞形容詞字形與詞頭不同，排除
+(Howard 決定 drop)；cast (cast iron)、fare (fare well) 保留只有詞頭相符 (記在 GSAT_SOURCE_REVIEW.json 的 hold)。目前沒有待決出處，
+對照 642 筆 (詞性相符 630＋只有詞頭 12)、本站 578 詞條、歷屆高頻 49 (數字以 `verify` 輸出為準)。字義層待 ChatGPT 判定 (G2) 及 Howard 抽查 (G3)。
 
 ## 資料流程
 
@@ -49,7 +51,8 @@ gsatvocabulary (唯讀，固定 commit)          本站 data/ (官方詞表＋�
 
 逐筆記錄 key (G1-xx)、id、field (occurrence／pos／where／origin／hold)、from (須與 GSAT 快照相同，快照改變時 generate 停止)、to、
 status (applied／pending-howard)、reasonZh、evidence (原卷頁碼、印出的字形)、reviewedBy、reviewedAt；`examSources` 記錄大考中心原卷網址及雜湊。
-`hold`＝待 Howard 決定 (不改資料，只標示 pending)。
+`hold`：status pending-howard＝待 Howard 決定 (不改資料，只標示 pending，不能核准)；status applied＝Howard 已決定，to 只能是
+`keep-headword` (須為只有詞頭相符) 或 `howard-excluded` (須在 Howard 決定紀錄有對應的 drop)，並記 decidedBy＝Howard Chang、decidedAt、decisionZh。
 
 ## 核准與承接 (G1-01)
 

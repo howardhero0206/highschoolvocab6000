@@ -63,6 +63,8 @@ EXCLUDE_REASONS = {
 }
 REVIEW_FIELDS = ('occurrence', 'pos', 'where', 'origin', 'hold')
 REVIEW_STATUS = ('applied', 'pending-howard')
+# hold：pending-howard＝待 Howard 決定 (標示 pending，不能核准)；applied＝Howard 已決定 (to 記決定，須 decidedBy/decidedAt/decisionZh)
+HOLD_DECISIONS = ('keep-headword', 'howard-excluded')
 GSAT_RECORD_RE = re.compile(r'^R1\d{2}-\d{4}$')
 GSAT_SENSE_RE = re.compile(r'^R1\d{2}-\d{4}-(O|X\d+)$')
 ENTRY_RE = re.compile(r'^CEEC108-L([1-6])-(\d{4})$')
@@ -386,8 +388,13 @@ def review_problems(rv):
             probs.append(f'{tag}：須有 key、reasonZh、evidence、reviewedBy、reviewedAt')
         f = x.get('field')
         if f == 'hold':
-            if x.get('status') != 'pending-howard' or 'to' in x:
-                probs.append(f'{tag}：hold 只用來標示待 Howard 決定 (pending-howard，不改資料)')
+            if x.get('status') == 'pending-howard':
+                if 'to' in x:
+                    probs.append(f'{tag}：待 Howard 決定的 hold 不能有 to')
+            elif x.get('to') not in HOLD_DECISIONS:
+                probs.append(f'{tag}：Howard 已決定的 hold，to 只能是 {HOLD_DECISIONS}')
+            elif x.get('decidedBy') not in APPROVERS or not x.get('decidedAt') or not x.get('decisionZh'):
+                probs.append(f'{tag}：Howard 已決定的 hold 須有 decidedBy＝Howard Chang、decidedAt、decisionZh')
         else:
             if 'from' not in x or 'to' not in x or x.get('from') == x.get('to'):
                 probs.append(f'{tag}：須有不同的原值 from 及新值 to')
@@ -435,8 +442,8 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
         if not x:
             return current
         rv_used.add((rid, field))
-        if field == 'hold':
-            return x['key']
+        if field == 'hold':     # 只有待決才標 pending；已決定的 hold 只是紀錄 (排除經 Howard 決定紀錄 drop 套用)
+            return x['key'] if x['status'] == 'pending-howard' else None
         if x['from'] != current:
             rv_err.append(f'出處覆核 {x["key"]} {rid} {field}：原值 {x["from"]!r} 與 GSAT 快照 {current!r} 不同')
             return current
@@ -733,10 +740,20 @@ def source_file_problems(doc, content_dir):
             'pendingHoward': sum(1 for x in items if x.get('status') == 'pending-howard')} if rv else None
     if doc.get('sourceReview') != want:
         probs.append('對照檔與出處覆核紀錄不一致 (請重新產生)')
-    holds = {x['id']: x['key'] for x in items if x.get('field') == 'hold'}
+    holds = {x['id']: x['key'] for x in items if x.get('field') == 'hold' and x.get('status') == 'pending-howard'}
     got = {r['id']: r['pending'] for r in doc.get('records') or [] if r.get('pending')}
     if holds != got:
         probs.append(f'待決標記與出處覆核紀錄不一致：{sorted(set(holds.items()) ^ set(got.items()))[:5]}')
+    rec_by = {r['id']: r for r in doc.get('records') or []}
+    ex_by = {x['id']: x for x in doc.get('excluded') or []}
+    for x in items:
+        if x.get('field') != 'hold' or x.get('status') != 'applied':
+            continue
+        r, e = rec_by.get(x.get('id')), ex_by.get(x.get('id'))
+        if x.get('to') == 'keep-headword' and not (r and r['links'] and all(l['level'] == 'headword' for l in r['links'])):
+            probs.append(f'{x.get("id")}：Howard 決定保留只有詞頭，對照檔卻不是只有詞頭')
+        if x.get('to') == 'howard-excluded' and not (e and e.get('reason') == 'howard-excluded'):
+            probs.append(f'{x.get("id")}：Howard 決定排除，對照檔卻沒有排除 (Howard 決定紀錄須有對應的 drop)')
     ans = {x['id'] for x in items if x.get('field') == 'occurrence' and x.get('status') == 'applied'}
     got_ans = {x['id'] for x in doc.get('excluded') or [] if x.get('reason') == 'answer-key'}
     if ans != got_ans:

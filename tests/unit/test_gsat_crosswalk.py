@@ -135,11 +135,17 @@ class RealCrosswalk(unittest.TestCase):
         f = rec['R114-0085']
         self.assertEqual((f['gsatPos'], f['origin'], f['where'].get('opt')), (['n'], 'options', 'E'))
         self.assertTrue(all(l['level'] == 'headword' for l in f['links']))
-        # G1-05：分詞不算動詞；cast、decay、swell 待 Howard 決定
-        self.assertEqual({r['id'] for r in doc['records'] if r.get('pending')}, {'R115-0188', 'R115-0148', 'R112-0110'})
+        # G1-05：分詞不算動詞；Howard 2026-12-21 決定 decay、swell 排除，cast 保留只有詞頭；沒有待決出處
+        self.assertFalse([r['id'] for r in doc['records'] if r.get('pending')])
+        self.assertEqual(doc['counts']['pendingRecords'], 0)
         self.assertFalse([r['id'] for r in doc['records'] if 'v' in r['gsatPos'] and 'pp' in r['gsatPos']])
+        self.assertEqual((ex['R115-0148']['reason'], ex['R112-0110']['reason']), ('howard-excluded', 'howard-excluded'))
+        self.assertTrue(all(l['level'] == 'headword' for l in rec['R115-0188']['links']))
         # G1-06：fare 維持 Howard 抽查決定 (只有詞頭)
         self.assertTrue(all(l['level'] == 'headword' for l in rec['R113-0146']['links']))
+        dec = {(x['id'], x['entryId']): x['restore'] for x in doc['howardDecisions']}
+        self.assertEqual(dec[('R115-0148', 'CEEC108-L5-0257')]['effect'], 'applied')
+        self.assertIn('record', dec[('R112-0110', 'CEEC108-L3-0879')], '整筆排除：保留原紀錄供承接驗證重建')
         # G1-08
         self.assertEqual((rec['R115-0099']['where'], rec['R115-0099']['origin']), ({'q': [42, 42], 'opt': 'B'}, 'options'))
         self.assertEqual((rec['R115-0100']['where'], rec['R115-0100']['origin']), ({'q': [43, 43], 'opt': 'C'}, 'options'))
@@ -278,6 +284,28 @@ class Generate(unittest.TestCase):
             X.generate(self.lab, self.data, COMMIT, None, review_doc([{'key': 'G1-04', 'id': 'R111-0009', 'field': 'pos', 'from': ['n'], 'to': ['adj'], 'status': 'applied'}]))
         with self.assertRaises(ValueError):    # 缺少證據
             X.generate(self.lab, self.data, COMMIT, None, {**rv, 'items': [{**rv['items'][0], 'evidence': None}]})
+        # Howard 已決定的 hold：不標 pending；排除要有對應的 drop，保留要是只有詞頭
+        hold = {'key': 'G1-05', 'id': 'R114-0002', 'field': 'hold', 'status': 'applied', 'decidedBy': 'Howard Chang', 'decidedAt': '2026-12-21T04:19:44+08:00', 'decisionZh': '測試'}
+        rv2 = review_doc([rv['items'][1], {**hold, 'id': 'R111-0001', 'to': 'keep-headword'}])
+        d2 = X.generate(self.lab, self.data, COMMIT, None, rv2)
+        self.assertNotIn('pending', self.rec('R111-0001', d2))
+        self.assertEqual(d2['counts']['pendingRecords'], 0)
+        self.assertEqual(d2['sourceReview']['pendingHoward'], 0)
+        for bad in ({**hold, 'to': 'maybe'}, {**hold, 'to': 'keep-headword', 'decidedBy': 'Claude'}, {**hold, 'to': 'keep-headword', 'decisionZh': ''},
+                    {**hold, 'status': 'pending-howard', 'to': 'keep-headword'}):
+            with self.assertRaises(ValueError):
+                X.generate(self.lab, self.data, COMMIT, None, review_doc([bad]))
+        with tempfile.TemporaryDirectory() as td:
+            cdir = Path(td) / 'content' / 'crosswalk'
+            cdir.mkdir(parents=True)
+            dropped = {**hold, 'to': 'howard-excluded'}
+            (cdir / X.REVIEW_NAME).write_text(json.dumps(review_doc([dropped])), encoding='utf-8')
+            d3 = X.generate(self.lab, self.data, COMMIT, None, review_doc([dropped]))
+            self.assertTrue(any('沒有排除' in p for p in X.source_file_problems(d3, Path(td) / 'content')), '決定排除卻沒有 drop')
+            keep = review_doc([{**hold, 'id': 'R111-0001', 'to': 'keep-headword'}])
+            (cdir / X.REVIEW_NAME).write_text(json.dumps(keep), encoding='utf-8')
+            d4 = X.generate(self.lab, self.data, COMMIT, None, keep)
+            self.assertTrue(any('不是只有詞頭' in p for p in X.source_file_problems(d4, Path(td) / 'content')), 'R111-0001 詞性相符，不是只有詞頭')
         with self.assertRaises(ValueError):    # 出現校正只允許 answer-key
             X.generate(self.lab, self.data, COMMIT, None, review_doc([{'key': 'x', 'id': 'R113-0001', 'field': 'occurrence', 'from': 'R113-0001-src', 'to': 'other', 'status': 'applied'}]))
 
