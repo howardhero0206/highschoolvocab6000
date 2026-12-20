@@ -6,7 +6,7 @@
      node tools/build_offline.mjs --check  只檢查 sw.js 是否與目前檔案一致(不一致時結束代碼 1)
    規則：
    - 核心：index.html、manifest、css、js、vendor、圖示、data/official.json、data/manifest.json、
-     data/changelog.json、data/quiz/index.json、data/levels/L{n}/summary.json。
+     data/changelog.json、data/quiz/index.json、data/levels/L{n}/summary.json、data/gsat/crosswalk.json (歷屆學測對照，核准後才存在)。
    - 分級(選用，第 4 欄為級別)：data/levels/L{n}/detail-NN.json、data/quiz/L{n}/*.json。
    - 不列入 tests/、tools/、docs/、content/、schema/、*.md 與 sw.js 本身。
    - 版本號只來自 js/site.js 的 SITE.version，且必須與 data/changelog.json 的最新版本一致。
@@ -33,7 +33,7 @@ const INCLUDE = [
   /^index\.html$/, /^manifest\.webmanifest$/,
   /^css\/[\w.-]+\.css$/, /^js\/.+\.js$/, /^vendor\/[\w.-]+\/[\w.-]+\.(m?js)$/,
   /^data\/official\.json$/, /^data\/manifest\.json$/, /^data\/changelog\.json$/,
-  /^data\/quiz\/index\.json$/, /^data\/levels\/L[1-6]\/summary\.json$/,
+  /^data\/quiz\/index\.json$/, /^data\/levels\/L[1-6]\/summary\.json$/, /^data\/gsat\/crosswalk\.json$/,
   /^assets\/.+\.(svg|png)$/,
 ];
 const EXTRA_RE = /^data\/(?:levels\/L([1-6])\/(?:detail-\d+|text)|quiz\/L([1-6])\/[\w-]+)\.json$/;

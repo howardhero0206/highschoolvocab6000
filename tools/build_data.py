@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
+import crosswalk_lib as XW  # noqa: E402
 
 DETAIL_CHUNK = 100
 DATA_VERSION = '0.19.0'
@@ -606,6 +607,28 @@ def main():
     quiz_index['fingerprints'] = dict(sorted(quiz_index['fingerprints'].items()))
     files['quiz/index.json'] = dumps(quiz_index).encode()
 
+    # ---- 歷屆學測對照 (GSAT 111～115)：只有 Howard 抽查核准、且雜湊一致的層級才輸出到學生端 ----
+    crosswalk = None
+    xw_path = content_dir / 'crosswalk' / XW.CROSSWALK_PATH.name
+    if xw_path.exists():
+        xdoc = L.load_json(xw_path)
+        # 與 generate／verify 相同的詞形範圍：官方 searchForms＋已核准詞形；詞性只查命中詞形所屬的已核准字義 (G1-10)
+        approved_map = {e['entryId']: {'forms': [(f['formId'], f['text']) for f in forms], 'senses': {s['senseId']: (s.get('pos'), s.get('formId')) for s in senses}}
+                        for n in by_level for e, forms, senses, _ok in by_level[n]}
+        xerrs = XW.validate(xdoc, XW.target_from_build(ents, approved_map), content_dir)
+        xlayers, xprobs = XW.approval_status(xdoc, XW.load_approval(content_dir))
+        if xerrs or xprobs:
+            print(*(xerrs[:20] + xprobs), sep='\n')
+            sys.exit('歷屆學測對照驗證失敗，停止建置 (python3 tools/gsat_crosswalk.py verify)。')
+        c = xdoc['counts']
+        crosswalk = {'crosswalkId': xdoc['crosswalkId'], 'rulesVersion': xdoc['rulesVersion'], 'layers': xlayers,
+                     'linkedEntries': c['linkedEntries'], 'linkedRecords': c['linkedRecords'], 'highFrequencyEntries': c['highFrequencyEntries'],
+                     'pendingRecords': c['pendingRecords'], 'path': None, 'version': None}
+        if xlayers:
+            rt = XW.runtime_doc(xdoc, xlayers)
+            files[XW.RUNTIME_REL] = dumps(rt).encode()
+            crosswalk.update(path=XW.RUNTIME_REL, version=rt['version'])
+
     # ---- manifest ----
     counts = {
         'official': len(ents),
@@ -625,6 +648,8 @@ def main():
         'levels': {str(n): levels[n] for n in levels},
         'files': [{'path': k, 'bytes': len(v), 'sha256': sha(v)} for k, v in sorted(files.items())],
     }
+    if crosswalk:
+        manifest['crosswalk'] = crosswalk
     files['manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=1).encode()
 
     if a.check:
@@ -640,7 +665,7 @@ def main():
         print(f'✓ data/ 與 content/ 一致：官方 {counts["official"]} 詞條、可學習 {counts["contentEntries"]} 詞條、核准字義 {counts["approvedSenses"]}')
         return
     # 清除舊的級別及題庫檔 (只在輸出資料夾內)
-    for sub in ('levels', 'quiz'):
+    for sub in ('levels', 'quiz', 'gsat'):
         d = out_dir / sub
         if d.exists():
             for p in sorted(d.rglob('*'), reverse=True):

@@ -238,7 +238,7 @@ test('錯題本隱藏：既有規則 (hiddenAt 晚於最近答錯才隱藏) 原�
   assert.deepEqual(notes[sid], { reasons: [], note: '', improvedAt: null, hidden: true, hiddenAt: NOW - 5 * DAY, updatedAt: NOW - 5 * DAY }, '不改寫錯題本附註');
 });
 
-test('原 8 類弱點：診斷前後既有 weakLists 結果相同、8 類順序不變；highfreq 沒有歷屆對照時不可用', () => {
+test('原 8 類弱點：診斷前後既有 weakLists 結果相同、8 類順序不變；highfreq 依歷屆學測對照 (沒有對照時不可用)', () => {
   const list = [submit(build(TYPES, 60, 'weak8'), NOW - 2 * DAY, (q, i) => ['c', 'w', 'u'][i % 3]), submit(build(['pos-choice', 'polysemy'], 20, 'weak8b'), NOW - DAY, 'w')];
   const results = list.flatMap(x => x.results).sort((a, b) => a.at - b.at);
   const allSenses = scopeAll.map(({ s, e }) => ({ s, e }));
@@ -249,8 +249,11 @@ test('原 8 類弱點：診斷前後既有 weakLists 結果相同、8 類順序�
   assert.equal(JSON.stringify(after), before);
   assert.deepEqual(after.map(l => l.key), ['frequent', 'recent', 'leech', 'mismatch', 'pos', 'polysemy', 'relapse', 'highfreq']);
   assert.ok(after.find(l => l.key === 'frequent').senseIds.length >= 0 && after.find(l => l.key === 'pos').senseIds.length > 0);
-  assert.equal(after.find(l => l.key === 'highfreq').senseIds.length, 0);
-  assert.ok(!data.entries.some(e => e._ && Array.isArray(e._.years) && e._.years.length >= 2), '目前沒有歷屆對照資料 → 5.3C 顯示「不可用」');
+  // 歷屆高頻＝2 個以上學測學年度 (歷屆學測對照，Howard 核准後才有資料)；不寫死有無
+  const hfSids = new Set(scopeAll.filter(({ e }) => e._.years.length >= 2).map(({ s }) => s.senseId));
+  const hf = after.find(l => l.key === 'highfreq').senseIds;
+  if (!hfSids.size) assert.equal(hf.length, 0, '沒有歷屆對照資料 → highfreq 為空，5.3C 顯示「不可用」');
+  else assert.ok(hf.length > 0 && hf.every(sid => hfSids.has(sid)), '歷屆對照上線：highfreq 只含 2 個以上學年度詞條的字義');
 });
 
 test('下一步行動：只回傳排序與分組，不含題目；首屏最多 3 張；同優先級依訊號組合分組', () => {

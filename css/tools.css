@@ -26,6 +26,7 @@
 .gs-years { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .gs-srcs { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
 .gs-src b { color: var(--text); font-variant-numeric: tabular-nums; }
+.gs-src-note { margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: calc(11px * var(--fs)); color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
 .gs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 640px) { .gs-cols { grid-template-columns: 1fr; } }
 .gs-h { margin: 0 0 4px; font-size: calc(12.5px * var(--fs)); color: var(--text-3); font-weight: 600; }
@@ -91,6 +92,9 @@
 .pr-table tr { break-inside: avoid; }
 .pr-c-no, .pr-c-chk, .pr-c-num { width: 2.2em; color: #666; text-align: center !important; font-variant-numeric: tabular-nums; }
 .pr-c-yr { white-space: nowrap; color: #666; font-size: .85em; }
+/* 歷屆學測對照：出現的學測學年度 (標題列在 Level N 之後、表格「學測」欄) */
+.pr-gx { color: #666; font-size: .78em; font-weight: 400; }
+.pr-c-gx { white-space: nowrap; color: #666; font-size: .85em; font-variant-numeric: tabular-nums; }
 /* 單字欄：寬度至少為收錄單字中最寬的一個字 (--pr-wcol 由 tools.js 量測，單位 em 跟著字級縮放)；
    單字本身不跳行，多種拼法只在「/」後 (<wbr>) 或空白處換行；表頭文字不拆字 */
 .pr-table th { white-space: nowrap; }

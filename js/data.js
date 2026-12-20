@@ -12,6 +12,10 @@
    - 引擎原本的「年度」維度在執行期對應官方級別：sense.year = entry.ceecLevel、data.years = [1..6]，
      介面一律以 levelLabel() 顯示「Level N」。新程式請使用 ceecLevel / data.levels。
    - sense.kind：original = 一般字義、extended = 熟字僻義 (isRareSense)。
+   - 歷屆學測對照 (data/gsat/crosswalk.json，Howard 抽查核准後才由建置工具輸出)：
+     詞條 e._.years = 出現的學測學年度 (111～115)、e._.freq = 出處筆數、e._.repeated = 2 個以上學年度、e._.gsat = 出處清單。
+     沿用 GSAT 引擎「年度數」的原意，所以測驗、計畫、複習、單字本、錯題本、分析的「歷屆高頻」(2 個以上學年度) 都依此判斷；
+     沒有對照資料時 e._.years 為空陣列 (Level 維度一律用 ceecLevel／sense._.year)。
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
 import { LEVELS, ceecLabel, entryOf } from './ids.js';
@@ -21,6 +25,7 @@ export const MANIFEST_URL = 'data/manifest.json';
 export const OFFICIAL_URL = 'data/official.json';
 export const summaryUrl = n => `data/levels/L${n}/summary.json`;
 export const textUrl = n => `data/levels/L${n}/text.json`;
+export const CROSSWALK_FORMAT = 'vocab6000-lab/gsat-crosswalk-runtime';
 export const detailUrl = (n, chunk) => `data/levels/L${n}/detail-${String(chunk).padStart(2, '0')}.json`;
 export const DETAIL_CHUNK = 100;   // 每個詳細教材檔涵蓋官方編號連續的 100 個詞條 (切分固定，避免小修改牽動大量檔案)
 /* 相容舊程式：字庫主要檔案 */
@@ -77,8 +82,13 @@ export async function loadData() {
   const official = await verifyRaw(offRaw);
   const levels = (manifest && manifest.levels) || {};
   const ready = LEVELS.filter(n => levels[n] && levels[n].approvedSenses > 0 && levels[n].summary);
-  const summaries = await Promise.all(ready.map(n => getJSON(summaryUrl(n))));
-  DATA = build(official, summaries.map(expandSummary), manifest);
+  const xw = manifest && manifest.crosswalk && manifest.crosswalk.path ? manifest.crosswalk.path : null;
+  /* 歷屆學測對照：開機核心檔 (離線快取)；讀取失敗時照常開啟網站，只是不顯示對照 */
+  const [summaries, crosswalk] = await Promise.all([
+    Promise.all(ready.map(n => getJSON(summaryUrl(n)))),
+    xw ? getJSON('data/' + xw).catch(() => null) : Promise.resolve(null),
+  ]);
+  DATA = build(official, summaries.map(expandSummary), manifest, crosswalk);
   textState.clear();
   // v1 摘要已含例句及搭配詞 (測試資料)：視為文字已載入
   summaries.forEach((sum, i) => { if (!sum || sum.formatVersion !== 2) { const p = Promise.resolve(true); p.done = true; textState.set(ready[i], p); } });
@@ -216,7 +226,85 @@ function runtimeSense(e, x, formById) {
   };
 }
 
-function build(official, summaries, manifest) {
+/* 歷屆學測對照：執行期格式 2 的出處列
+   [年度, 大題序, 來源序, 層級序, 紀錄 ID, 題號起, 題號迄, 選項, 段落, 篇別, 範圍序] (只有數字及代號，不含 GSAT 中文字義、例句或自由文字) */
+const XW_ENTRY_RE = /^CEEC108-L[1-6]-\d{4}$/;
+const XW_RECORD_RE = /^R1\d{2}-\d{4}$/;
+const XW_OPT_RE = /^([A-L])(?:～([A-L]))?$/;
+const isInt = x => Number.isInteger(x);
+/* 位置文字 (與 tools/crosswalk_lib.py where_text 相同規則)：例「第 8 題 (選項 B)」「第 35～38 題・第 3 段」 */
+export function whereText(row, scopes = []) {
+  const [, , , , , q1, q2, opt, para, passage, si] = row;
+  const bits = [];
+  if (q1) bits.push(q1 === q2 ? `第 ${q1} 題` : `第 ${q1}～${q2} 題`);
+  if (opt) { const last = bits.length ? bits.pop() : ''; bits.push(`${last} (選項 ${opt})`.trim()); }
+  if (para) bits.push(`第 ${para} 段`);
+  if (passage) bits.push(`${passage} 篇`);
+  if (si >= 0 && scopes[si]) bits.push(scopes[si]);
+  return bits.join('・');
+}
+/* 整份驗證通過才套用 (G1-12)：任何一列格式不符 → 整份忽略 (學生端顯示建置中)，一般字庫照常載入。回傳問題說明 (空字串＝通過)。 */
+export function crosswalkProblem(xw, byId) {
+  if (!xw || typeof xw !== 'object') return 'missing';
+  if (xw.format !== CROSSWALK_FORMAT || xw.formatVersion !== 2) return 'format';
+  const parts = xw.parts, origins = xw.origins, levels = xw.levels, scopes = xw.scopes, years = xw.years, qr = xw.questionRanges || {};
+  if (![parts, origins, levels, scopes, years, xw.entries, xw.layers].every(Array.isArray)) return 'header';
+  if (!parts.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string')) return 'header-parts';
+  if (!origins.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string')) return 'header-origins';
+  if (!levels.every(x => x === 'headword' || x === 'pos') || !xw.layers.every(x => levels.includes(x))) return 'header-levels';
+  if (!scopes.every(x => typeof x === 'string') || !years.every(isInt)) return 'header-values';
+  const seen = new Set();
+  for (const ent of xw.entries) {
+    if (!Array.isArray(ent) || ent.length !== 2) return 'entry';
+    const [eid, rows] = ent;
+    if (typeof eid !== 'string' || !XW_ENTRY_RE.test(eid) || seen.has(eid) || (byId && !byId.has(eid))) return 'entry-id';
+    seen.add(eid);
+    if (!Array.isArray(rows) || !rows.length) return 'entry-rows';
+    for (const row of rows) {
+      if (!Array.isArray(row) || row.length !== 11) return 'row';
+      const [year, pi, oi, li, id, q1, q2, opt, para, passage, si] = row;
+      if (!years.includes(year) || !isInt(pi) || !parts[pi] || !isInt(oi) || !origins[oi] || !isInt(li) || !levels[li] || !xw.layers.includes(levels[li])) return 'row-codes';
+      if (typeof id !== 'string' || !XW_RECORD_RE.test(id) || !id.startsWith(`R${year}-`)) return 'row-id';
+      const rg = qr[parts[pi][0]];
+      if (!isInt(q1) || !isInt(q2) || q1 < 1 || q1 > q2 || (Array.isArray(rg) && (q1 < rg[0] || q2 > rg[1]))) return 'row-question';
+      const m = typeof opt === 'string' ? (opt === '' ? [] : XW_OPT_RE.exec(opt)) : null;
+      if (!m || (m[2] && m[2] <= m[1])) return 'row-option';
+      if ((origins[oi][0] === 'options') !== (opt !== '')) return 'row-origin';
+      if (!isInt(para) || para < 0 || para > 9 || typeof passage !== 'string' || !/^[A-F]?$/.test(passage)) return 'row-place';
+      if (!isInt(si) || si < -1 || si >= scopes.length) return 'row-scope';
+    }
+  }
+  return '';
+}
+/* 歷屆學測對照 → 詞條的出處清單 (只含核准層級：headword＝詞頭相符、pos＝詞頭及詞性相符) */
+function applyCrosswalk(byId, xw) {
+  const info = { available: false, layers: [], years: [], linkedEntries: 0, records: 0, highFreq: 0, version: null, title: '', commit: '', sourceRecords: 0, problem: '' };
+  if (!xw) return info;
+  const problem = crosswalkProblem(xw, byId);
+  if (problem) { info.problem = problem; return info; }
+  const parts = xw.parts, origins = xw.origins, levels = xw.levels, scopes = xw.scopes;
+  xw.entries.forEach(([eid, rows]) => {
+    const e = byId.get(eid);
+    const recs = rows.map(row => ({
+      id: row[4], year: row[0], where: whereText(row, scopes), level: levels[row[3]],
+      part: { code: parts[row[1]][0], label: parts[row[1]][1] },
+      origin: origins[row[2]][0], originLabel: origins[row[2]][1],
+    }));
+    e._.gsat = recs;
+    e._.years = [...new Set(recs.map(r => r.year))].sort((a, b) => a - b);
+    e._.freq = recs.length;
+    e._.repeated = e._.years.length >= 2;
+    info.linkedEntries++;
+    info.records += recs.length;
+    if (e._.repeated) info.highFreq++;
+  });
+  return Object.assign(info, {
+    available: info.linkedEntries > 0, layers: xw.layers.slice(), years: xw.years.slice(), version: xw.version || null,
+    title: (xw.source && xw.source.title) || '', commit: (xw.source && xw.source.commit) || '', sourceRecords: (xw.source && xw.source.records) || 0,
+  });
+}
+
+function build(official, summaries, manifest, crosswalk = null) {
   if (!official || !Array.isArray(official.entries) || !Array.isArray(official.fields)) throw new Error('invalid-official');
   const fields = official.fields;
   const allEntries = official.entries.map(r => officialEntry(r, fields));
@@ -276,13 +364,14 @@ function build(official, summaries, manifest) {
       index: i,
       groups: e.senses.length ? [{ source: null, senses: e.senses }] : [],
       sources: [],
-      years: [e.ceecLevel],
+      years: [],                              // 歷屆學測學年度 (applyCrosswalk 填入)；級別請用 e.ceecLevel
       minYear: e.ceecLevel, maxYear: e.ceecLevel,
       orderOld: order, orderNew: order,
       orderQ: [e.ceecLevel, 0, e.officialNo, 0],
       freq: e.examLinks || 0,
       multiPos: posForCount.size >= 2,
-      repeated: false,                        // 歷屆學測對照資料 (crosswalk) 尚未建立
+      repeated: false,                        // 出現在 2 個以上學測學年度 (applyCrosswalk 填入)
+      gsat: null,
       alpha,
       letter: /^[a-z]/.test(alpha) ? alpha[0] : '#',
       hayWord: normalizeForMatch([e.headword, ...e.variants, ...e.forms.map(f => f.text)].join(' \u0001 ')),
@@ -290,6 +379,7 @@ function build(official, summaries, manifest) {
     };
   });
 
+  const crosswalkInfo = applyCrosswalk(byId, crosswalk);
   const alphaOrder = allEntries.slice().sort(cmpAlpha);
   alphaOrder.forEach((e, i) => { e._.alphaRank = i; });
   const entries = allEntries.filter(e => e._.ready);
@@ -328,6 +418,7 @@ function build(official, summaries, manifest) {
     senseToEntry,
     senseIdsByEntry,
     formById,
+    crosswalk: crosswalkInfo,
     years: LEVELS.slice(),          // 相容：舊引擎的年度清單 = 官方級別
     levels: LEVELS.slice(),
     readyLevels,

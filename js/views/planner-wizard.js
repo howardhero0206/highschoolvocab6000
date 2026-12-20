@@ -12,6 +12,7 @@ import * as P from '../planner/pstore.js';
 import { getViewState } from '../settings.js';
 import { defaultState, sanitizeState, filterAndSort } from '../search.js';
 import { LEVELS } from '../levels.js';
+import { hfTag } from '../gsatx.js';
 import { esc, icon, fmtNum, toast, modal } from '../ui.js';
 import { dayIndex } from '../srs/time.js';
 import { computeStatus } from '../planner/calc.js';
@@ -249,7 +250,7 @@ export function createWizard(root, opts) {
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">字義種類</span></div>
           ${seg('kinds', [['all', '全部字義'], ['original', '一般字義'], ['extended', '熟字僻義']], c.kinds, '字義種類')}</div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">詞條類型</span></div>
-          <div class="chips">${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, c.wordTypes.includes(w.key))).join('')}${chip('highFreq', 1, '歷屆高頻 (對照資料建置中)', c.highFreq)}</div></div>
+          <div class="chips">${WORD_TYPES.map(w => chip('wordTypes', w.key, w.label, c.wordTypes.includes(w.key))).join('')}${chip('highFreq', 1, '歷屆高頻' + hfTag(), c.highFreq)}</div></div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">個人熟悉度</span></div>
           <div class="chips">${LEVELS.map(l => chip('levels', l.value, l.label, c.levels.includes(l.value), counts.levels[l.value])).join('')}</div></div>
         <div class="fgroup"><div class="fgroup-head"><span class="fgroup-title">個人清單</span><span class="fgroup-hint">選多個時符合任一個即可</span></div>

@@ -140,6 +140,7 @@ const diagAll = (p, asOf) => p.evaluate(async asOf => {
     runs, versionSame: v0 === E.getVersion(), schedule: EV.SCHEDULE_FROM_QUIZ, summary: all.diag.summary, eligibility: all.diag.eligibility, audio: all.diag.audio,
     types: all.diag.types.map(t => [t.type, t.obs.n, t.obs.state]), levels: all.diag.levels, poly: { entries: all.diag.polysemy.entries, uneven: all.diag.polysemy.uneven },
     firstScreen: all.actions.firstScreen.length, groups: all.actions.groups.length, intents: all.intents, weak: w.lists.map(l => [l.key, l.count, l.available]), notebook: w.notebook,
+    hfAvail: (await import('/highschoolvocab6000/js/data.js')).getData().entries.some(e => e._.years.length >= 2),
     cat, reconcile: rec.pass, quality: all.quality,
   };
 }, asOf);
@@ -172,7 +173,8 @@ try {
   ok('[FSRS] 唯讀整合：已排程字義＝排程紀錄數，可提取率只取長期複習，到期數一致', r.cat.reviewed === sd.srs && r.summary.recall === r.cat.recall && r.summary.due === r.cat.due && r.summary.marked === r.cat.level, JSON.stringify({ cat: r.cat, sum: { recall: r.summary.recall, due: r.summary.due, marked: r.summary.marked } }));
   ok('[診斷] 分母＝目前字庫字義數；各級別加總一致；有足夠證據的字義', r.summary.total === r.cat.total && r.levels.reduce((s, l) => s + l.senses, 0) === r.summary.total && r.summary.enough >= 6 && r.summary.stable >= 3 && r.summary.weak >= 3 && r.summary.indexed > 0, JSON.stringify({ total: r.summary.total, enough: r.summary.enough, weak: r.summary.weak, stable: r.summary.stable, indexed: r.summary.indexed }));
   ok('[診斷] 13 題型獨立觀察；聽力不入字義證據 (另列聽力能力)，語音狀態未記錄', r.types.length === 13 && r.eligibility.reasons.listening > 0 && r.audio.unrecorded === r.audio.listeningRows && r.types.filter(t => t[0] === 'listening' || t[0] === 'listen-spell').every(t => t[1] > 0), JSON.stringify({ reasons: r.eligibility.reasons, audio: r.audio }));
-  ok('[相容] 原 8 類弱點完整 (順序、規則不變)，highfreq 沒有歷屆對照時標示不可用', r.weak.map(x => x[0]).join() === 'frequent,recent,leech,mismatch,pos,polysemy,relapse,highfreq' && r.weak.find(x => x[0] === 'highfreq')[2] === false && r.notebook.improved >= 1, JSON.stringify({ weak: r.weak, nb: r.notebook }));
+  // highfreq 是否可用依歷屆學測對照 (Howard 核准後 data/ 才有 2 個以上學年度的詞條)，不寫死
+  ok('[相容] 原 8 類弱點完整 (順序、規則不變)，highfreq 依歷屆學測對照標示可用／不可用', r.weak.map(x => x[0]).join() === 'frequent,recent,leech,mismatch,pos,polysemy,relapse,highfreq' && r.weak.find(x => x[0] === 'highfreq')[2] === r.hfAvail && r.notebook.improved >= 1, JSON.stringify({ weak: r.weak, hfAvail: r.hfAvail, nb: r.notebook }));
   ok('[行動] 首屏最多 3 張、依優先級分組', r.firstScreen <= 3 && r.groups > 0, `${r.firstScreen} 張／${r.groups} 組`);
   ok('[情境] D-5 只依既有欄位：自選＝custom、重做標示 retake，混合／計畫無法區分時為 unknown', r.intents.custom > 0, JSON.stringify(r.intents));
 

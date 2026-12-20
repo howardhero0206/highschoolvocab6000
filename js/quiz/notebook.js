@@ -118,7 +118,7 @@ export const WEAK_LISTS = [
   { key: 'pos', title: '容易混淆詞性的字義', rule: '詞性辨識題答錯，或錯題本中標記為「混淆詞性」。' },
   { key: 'polysemy', title: '容易混淆多重字義的字義', rule: '答錯時選了同一個字的其他字義、多義字或熟字僻義題答錯，或錯題本中標記為「混淆多重字義」。' },
   { key: 'relapse', title: '曾答對但近期再次答錯', rule: `以前答對過，但在最近 ${WEAK_RULE.relapseDays} 天內又答錯。` },
-  { key: 'highfreq', title: '歷屆高頻但尚未掌握', rule: `出現在 ${WEAK_RULE.highFreqYears} 個以上官方級別的字詞，熟悉度為「不熟悉」「模糊印象」，或測驗最近一次答錯(尚未學習的字義不列入)。` },
+  { key: 'highfreq', title: '歷屆高頻但尚未掌握', rule: `出現在 ${WEAK_RULE.highFreqYears} 個以上學測學年度 (歷屆學測對照) 的字詞，熟悉度為「不熟悉」「模糊印象」，或測驗最近一次答錯(尚未學習的字義不列入)。` },
 ];
 export function weakLists(stats, notes, ctx) {
   const now = ctx.now || Date.now();
