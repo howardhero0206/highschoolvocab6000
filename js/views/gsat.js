@@ -28,6 +28,8 @@ const TABS = [
   { key: 'relations', label: '衍生字與搭配詞', icon: 'tag' },
 ];
 const PAGE = 40;
+/* 練習交接的實際範圍 (與 practice() 相同)：單字卡、智慧複習最多 500 個字義；自我測驗從最多 200 個字義隨機出題 */
+const HANDOFF_MAX = 500, QUIZ_POOL = 200, QUIZ_SIZE = 20;
 const PARTS_FALLBACK = [['vocab', '詞彙題'], ['cloze', '綜合測驗'], ['wordbank', '文意選填'], ['structure', '篇章結構'], ['reading', '閱讀測驗'], ['mixed', '混合題']];
 function qp() { return new URLSearchParams((location.hash.split('?')[1] || '')); }
 function setHash(h) { try { history.replaceState(null, '', h); } catch (e) { /* noop */ } }
@@ -71,6 +73,14 @@ export function createGsatView(root) {
   function srcLine(r) {
     return `<span class="gs-src"><b>${r.year}</b> ${esc(r.part ? r.part.label : '')}${r.where ? `・${esc(r.where)}` : ''}・${esc(r.originLabel)}${r.level === 'headword' ? '<span class="gs-src-note">詞頭相符 (詞性不同)</span>' : ''}</span>`;
   }
+  /* CSV 匯出範圍：目前的出處篩選 (學年度、大題) 及詞條篩選 */
+  function filterScope() {
+    const part = st.part ? (PARTS_FALLBACK.find(p => p[0] === st.part) || ['', st.part])[1] : '';
+    const bits = [st.year ? `${st.year} 學年度` : '全部學年度', part || '全部大題'];
+    if (st.minYears > 1) bits.push(`${st.minYears} 個學年度以上`);
+    if (st.onlyWeak) bits.push('只看尚未熟練');
+    return { label: bits.join('・'), slug: [st.year || 'all', st.part || 'all', `y${st.minYears}`, st.onlyWeak ? 'weak' : ''].filter(Boolean).join('-') };
+  }
   function freqLabel() {
     return `歷屆學測字彙${st.minYears > 1 ? ` (${st.minYears} 個學年度以上)` : ''}${st.year ? ` ${st.year} 學年度` : ''}${st.part ? ` ${(PARTS_FALLBACK.find(p => p[0] === st.part) || ['', ''])[1]}` : ''}${st.onlyWeak ? '・尚未熟練' : ''}`;
   }
@@ -82,7 +92,7 @@ export function createGsatView(root) {
     const maxY = Math.max(5, (XW.years || []).length);
     const dist = Array.from({ length: maxY }, (_, i) => all.filter(e => e._.years.length === i + 1).length);
     const parts = PARTS_FALLBACK.filter(([k]) => all.some(e => (e._.gsat || []).some(r => r.part && r.part.code === k)));
-    return `<div class="notice">${icon('info')}<span>對照範圍是 GSAT Vocabulary Lab ${esc(GSAT_SCOPE)}整理的重點字詞 (共 ${fmtNum(XW.sourceRecords)} 筆出處)，對照到本站 <strong>${fmtNum(all.length)}</strong> 個官方詞條；<strong>不代表學測全文的完整出現頻率</strong>。選項字詞 (含誘答選項) 也算出現。目前對照到詞頭及詞性，考題用的是哪一個字義，經人工確認後才會標示。</span></div>
+    return `<div class="notice">${icon('info')}<span>對照範圍是 GSAT Vocabulary Lab ${esc(GSAT_SCOPE)}整理的重點字詞 (共 ${fmtNum(XW.sourceRecords)} 筆出處)，對照到本站 <strong>${fmtNum(all.length)}</strong> 個官方詞條；<strong>不代表學測全文的完整出現頻率</strong>。「出現」只計印在試卷上的題幹、文章與選項 (含誘答選項)，填充題的參考答案不算。目前對照到詞頭及詞性，考題用的是哪一個字義，經人工確認後才會標示。</span></div>
       <div class="gs-dist card" role="table" aria-label="依出現學年度數分布">
         ${dist.map((n, i) => `<div class="gs-dist-cell" role="row"><span role="rowheader">${i + 1} 個學年度</span><b role="cell">${fmtNum(n)}</b><span role="cell">個詞條</span></div>`).join('')}
       </div>
@@ -96,13 +106,14 @@ export function createGsatView(root) {
         <select class="select sm" id="gs-sort" data-gs="sort">${[['years', '出現學年度數 多 → 少'], ['count', '出現次數 多 → 少'], ['level', '熟悉度 低 → 高'], ['ceec', '官方級別 1 → 6'], ['alpha', '字母 A → Z']].map(([k, l]) => `<option value="${k}" ${st.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <label class="opt"><input type="checkbox" data-gs="onlyWeak" ${st.onlyWeak ? 'checked' : ''}>只看尚未熟練</label>
       </div>
-      <p class="gs-count" aria-live="polite">符合 <strong>${fmtNum(items.length)}</strong> 個詞條、${fmtNum(ids.length)} 個字義${st.minYears >= 2 ? ' (歷屆高頻)' : ''}</p>
+      <p class="gs-count" aria-live="polite">符合 <strong>${fmtNum(items.length)}</strong> 個詞條${st.minYears >= 2 ? ' (歷屆高頻)' : ''}；所列詞條在本站的字義共 <strong data-gs-senses>${fmtNum(ids.length)}</strong> 個</p>
+      ${ids.length ? `<p class="section-note gs-scope" data-gs-scope>單字卡、智慧複習會帶入${ids.length > HANDOFF_MAX ? `前 ${fmtNum(HANDOFF_MAX)} 個 (依目前排序)` : `全部 ${fmtNum(ids.length)} 個`}字義；自我測驗從${ids.length > QUIZ_POOL ? `其中隨機 ${fmtNum(QUIZ_POOL)} 個` : '這些'}字義出題 (最多 ${QUIZ_SIZE} 題)；存成單字本收錄全部 ${fmtNum(ids.length)} 個。這些是所列詞條在本站的全部字義，考題用的是哪一個字義，經人工確認後才會標示。</p>` : ''}
       <div class="gs-acts" role="group" aria-label="用這些字彙學習">
         <button type="button" class="btn sm" data-gsa="flashcards" ${ids.length ? '' : 'disabled'}>${icon('cards')}單字卡</button>
         <button type="button" class="btn sm" data-gsa="quiz" ${ids.length ? '' : 'disabled'}>${icon('target')}自我測驗</button>
         <button type="button" class="btn sm" data-gsa="review" ${ids.length ? '' : 'disabled'}>${icon('refresh')}智慧複習</button>
         <button type="button" class="btn sm" data-gsa="save" ${ids.length ? '' : 'disabled'}>${icon('star')}存成單字本</button>
-        <button type="button" class="btn sm" data-gsa="csv" ${ids.length ? '' : 'disabled'}>${icon('download')}CSV</button>
+        <button type="button" class="btn sm" data-gsa="csv" ${items.length ? '' : 'disabled'} title="匯出目前篩選的詞條及出處">${icon('download')}CSV (目前篩選)</button>
       </div>
       <ol class="gs-list" data-gs-list>${items.slice(0, st.shown).map((e, i) => {
         const lv = entryLevel(e);
@@ -246,10 +257,14 @@ export function createGsatView(root) {
       const label = freqLabel().slice(0, 40);
       if (k === 'save') { saveList(ids, label); return; }
       if (k === 'csv') {
+        /* 與畫面相同的篩選 (學年度數、學年度、大題、只看尚未熟練、排序)；出處欄只列篩選範圍內的出處，全部出處的統計另欄標明 */
+        const scope = filterScope();
+        const src = r => `${r.year} ${r.part ? r.part.label : ''} ${r.where} ${r.originLabel}${r.level === 'headword' ? ' (詞頭相符、詞性不同)' : ''}`.replace(/\s+/g, ' ').trim();
         const rows = items.map(x => [x.entryId, x.headword, 'Level ' + x.ceecLevel, x._.years.length, x._.freq, x._.years.join('、'),
-          (x._.gsat || []).map(r => `${r.year} ${r.part ? r.part.label : ''} ${r.where} ${r.originLabel}${r.level === 'headword' ? ' (詞頭相符、詞性不同)' : ''}`.replace(/\s+/g, ' ').trim()).join('；'), levelLabel(entryLevel(x))]);
-        downloadText(toCSV(['詞條ID', '單字', '官方級別', '出現學年度數', '出現次數', '出現學年度', '出處 (學年度 大題 位置 來源)', '詞條熟悉度'], rows), `vocab6000-gsat-crosswalk-${stampName()}.csv`);
-        toast('已匯出歷屆學測對照 CSV (GSAT Vocabulary Lab 111～115 學測字庫)');
+          scope.label, recsOf(x).length, recsOf(x).map(src).join('；'), (x.senses || []).length, levelLabel(entryLevel(x))]);
+        downloadText(toCSV(['詞條ID', '單字', '官方級別', '出現學年度數 (全部出處)', '出現次數 (全部出處)', '出現學年度 (全部出處)', '匯出範圍',
+          '範圍內出處數', '範圍內出處 (學年度 大題 位置 來源)', '本站字義數', '詞條熟悉度'], rows), `vocab6000-gsat-crosswalk-${scope.slug}-${stampName()}.csv`);
+        toast(`已匯出 ${fmtNum(items.length)} 個詞條的歷屆學測對照 CSV (${scope.label})`);
         return;
       }
       practice(k, ids, label);

@@ -13,12 +13,17 @@
      G05 字庫詞條「學測 113・114・115」標籤；沒有對照的詞條沒有標籤；只有詞頭相符的出處另外標示
      G06 其他入口：測驗設定、學習計畫、智慧複習設定不再顯示建置中；智慧單字本「歷屆高頻」字義數＝高頻詞條的全部字義
      G07 版面：320／390／768／1280px × 淺色／深色無水平溢位、唯一 h1；axe (critical／serious 0)；沒有頁面錯誤
+     G08 (G1-13) 字義數標示為所列詞條的本站字義；單字卡、智慧複習、自我測驗、單字本的實際帶入範圍；
+         CSV 與目前學年度／大題篩選一致 (出處欄只列篩選範圍內、全部出處的統計另欄標明)；學生端文字用「妳」及半形括號
+     G09 列印講義：精簡單字表、考前重點清單的「學測」欄＝出現學年度；完整講義標題列標示學測學年度；未上線時沒有學測欄
+     G10 (G1-12) 錯誤資料降級：執行期對照檔標頭正確但含空值列 (manifest 雜湊也一致) → 學測對照顯示建置中、字庫照常載入、沒有頁面錯誤
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -155,7 +160,7 @@ try {
     await p.click('[data-gs="minYears"][data-v="2"]'); await p.waitForTimeout(200);
     const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-gsa="csv"]')]);
     const csv = readFileSync(await dl.path(), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
-    ok('[G04] CSV：列數＝高頻詞條數＋標題列，含出處欄', csv.length === T.hf + 1 && /出處/.test(csv[0]), csv.length);
+    ok('[G04] CSV：列數＝高頻詞條數＋標題列，含出處欄及匯出範圍', csv.length === T.hf + 1 && /範圍內出處/.test(csv[0]) && /匯出範圍/.test(csv[0]), csv.length);
     const before = await ev(p, async M => (await import(M + 'mine/mstore.js')).allLists({ archived: false }).length, M);
     await p.click('[data-gsa="save"]'); await p.waitForTimeout(500);
     const lists = await ev(p, async M => (await import(M + 'mine/mstore.js')).allLists({ archived: false }).map(l => ({ name: l.name, n: l.items.length })), M);
@@ -202,6 +207,116 @@ try {
     ok('[G06] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
   }
   await p.context().close();
+
+  /* ---------------- G08 (G1-13) 字義範圍標示、CSV 篩選 ---------------- */
+  {
+    const p = await newPage(PORT2);
+    await go(p, '#/gsat?tab=freq', '[data-gs-list]');
+    await p.click('[data-gs="minYears"][data-v="2"]'); await p.waitForTimeout(200);
+    const T2 = await truth(p);
+    const g = await ev(p, () => ({ count: document.querySelector('.gs-count').innerText, senses: Number((document.querySelector('[data-gs-senses]')?.textContent || '').replace(/,/g, '')),
+      scope: document.querySelector('[data-gs-scope]')?.innerText || '', body: document.querySelector('.gs-body').innerText }));
+    ok('[G08] 字義數標示為「所列詞條在本站的字義」，數字＝高頻詞條的全部本站字義', /所列詞條在本站的字義共/.test(g.count) && g.senses === T2.hfSenses, `${g.senses}／${T2.hfSenses}`);
+    const take = Math.min(T2.hfSenses, 500);
+    ok('[G08] 標示單字卡、智慧複習、自我測驗、單字本實際帶入範圍', new RegExp(`單字卡、智慧複習會帶入(全部|前) ${take.toLocaleString('en-US')} 個`).test(g.scope) && /自我測驗/.test(g.scope) && /存成單字本收錄全部/.test(g.scope) && /考題用的是哪一個字義/.test(g.scope), g.scope.slice(0, 90));
+    ok('[G08] 學生端文字使用半形括號、不用「你」', !/[（）]/.test(g.body) && !/你/.test(g.body));
+    await go(p, '#/gsat?tab=freq', '[data-gs-list]');
+    await p.selectOption('#gs-year', '115'); await p.waitForTimeout(150); await p.selectOption('#gs-part', 'reading'); await p.waitForTimeout(250);
+    const want = await ev(p, async M => {
+      const d = (await import(M + 'data.js')).getData();
+      const L = d.entries.filter(e => e._.years.length && e._.gsat.some(r => r.year === 115 && r.part.code === 'reading'));
+      return { n: L.length, recs: L.reduce((a, e) => a + e._.gsat.filter(r => r.year === 115 && r.part.code === 'reading').length, 0) };
+    }, M);
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-gsa="csv"]')]);
+    const name = dl.suggestedFilename();
+    const lines = readFileSync(await dl.path(), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+    const head = lines[0].split(',');
+    const iScope = head.indexOf('匯出範圍'), iN = head.indexOf('範圍內出處數'), iSrc = head.findIndex(h => /範圍內出處 \(/.test(h));
+    const rows = lines.slice(1).map(l => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')));
+    const nSum = rows.reduce((a, r) => a + Number(r[iN]), 0);
+    const srcOk = rows.every(r => r[iSrc].split('；').every(x => /^115 閱讀測驗/.test(x)));
+    ok('[G08] CSV 與目前篩選一致：詞條數、範圍內出處數、出處都是 115 閱讀測驗', rows.length === want.n && nSum === want.recs && srcOk && rows.every(r => r[iScope] === '115 學年度・閱讀測驗'), `${rows.length}/${want.n} 詞條、${nSum}/${want.recs} 出處；${name}`);
+    ok('[G08] CSV 欄位明示全部出處的統計與篩選範圍', head.includes('出現學年度數 (全部出處)') && head.includes('出現次數 (全部出處)') && /115-reading/.test(name), head.join('|').slice(0, 120));
+    ok('[G08] CSV 按鈕標示「目前篩選」', /目前篩選/.test(await p.locator('[data-gsa="csv"]').innerText()));
+    ok('[G08] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    await p.context().close();
+  }
+  /* ---------------- G09 列印講義 ---------------- */
+  async function openPrint(p, opt) {
+    await p.evaluate(async ({ M, opt }) => {
+      const { LS_PREFIX } = await import(M + 'store.js');
+      const key = LS_PREFIX + 'tools.v1';
+      const cur = JSON.parse(localStorage.getItem(key) || '{}');
+      const print = { src: 'highfreq', years: [], parts: [], pos: [], kinds: [], levels: [], format: 'compact', teacherOf: 'zh2en', order: 'alpha', seed: 1,
+        show: { en: true, zh: true, pos: true, ex: true, exZh: true, src: true, ext: true, notes: false, answers: true }, perPage: 0, font: 'md', cols: 1, title: '', ...opt };
+      localStorage.setItem(key, JSON.stringify({ ...cur, print }));
+    }, { M, opt });
+    await p.goto(base(p.port) + '#/tools?tab=print');
+    await p.reload();
+    await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 90000 });
+    await p.waitForSelector('.pr-preview .pr-sheet', { timeout: 60000 });
+    await p.waitForTimeout(300);
+  }
+  const sheetInfo = p => ev(p, () => {
+    const sh = document.querySelector('.pr-preview .pr-sheet');
+    return { th: [...sh.querySelectorAll('th')].map(t => t.textContent), gx: [...sh.querySelectorAll('td.pr-c-gx')].map(t => t.textContent),
+      rows: sh.querySelectorAll('tbody tr').length, spans: [...sh.querySelectorAll('.pr-gx')].map(t => t.textContent), heads: sh.querySelectorAll('.pr-entry').length };
+  });
+  {
+    const p = await newPage(PORT2, { width: 1280, height: 900, mobile: false });
+    const T3 = await truth(p);
+    await openPrint(p, { format: 'compact' });
+    let s1 = await sheetInfo(p);
+    const yrsOk = xs => xs.length > 0 && xs.every(t => t.split('・').length >= 2 && t.split('・').every(y => /^11[1-5]$/.test(y)));
+    ok('[G09] 精簡單字表 (歷屆高頻)：「學測」欄＝出現學年度 (2 個以上)', s1.th.includes('學測') && s1.rows === T3.hf && yrsOk(s1.gx), `${s1.rows}／${T3.hf}；${s1.gx.slice(0, 3).join(' | ')}`);
+    await openPrint(p, { format: 'exam' });
+    s1 = await sheetInfo(p);
+    ok('[G09] 考前重點清單：「學測」欄', s1.th.includes('學測') && s1.rows === T3.hf && yrsOk(s1.gx), `${s1.rows}`);
+    await openPrint(p, { format: 'full' });
+    s1 = await sheetInfo(p);
+    ok('[G09] 完整講義：標題列標示「學測 111・…」', s1.heads === T3.hf && s1.spans.length === T3.hf && s1.spans.every(t => /^學測 11[1-5](・11[1-5])+$/.test(t)), `${s1.spans.length}／${T3.hf} ${s1.spans[0] || ''}`);
+    const ax = await axeRun(p);
+    axeOk('[G09] axe：列印預覽 (學測欄)', ax);
+    ok('[G09] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    await p.context().close();
+    const q = await newPage(PORT, { width: 1280, height: 900, mobile: false });
+    if (!officialHasCrosswalk) {
+      await openPrint(q, { format: 'compact', src: 'poly' });
+      const s2 = await sheetInfo(q);
+      ok('[G09] 未上線：精簡單字表沒有「學測」欄、沒有學測標示', s2.rows > 0 && !s2.th.includes('學測') && !s2.gx.length && !s2.spans.length, `${s2.rows} 列`);
+    }
+    await q.context().close();
+  }
+  /* ---------------- G10 (G1-12) 錯誤資料降級 ---------------- */
+  {
+    const good = JSON.parse(readFileSync(join(FIX, 'gsat', 'crosswalk.json'), 'utf8'));
+    const bad = JSON.parse(JSON.stringify(good));
+    bad.entries[0][1].push(null);
+    const body = JSON.stringify(bad);
+    const mf = JSON.parse(readFileSync(join(FIX, 'manifest.json'), 'utf8'));
+    mf.files = mf.files.map(f => f.path === 'gsat/crosswalk.json' ? { ...f, bytes: Buffer.byteLength(body), sha256: createHash('sha256').update(body).digest('hex') } : f);
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    await ctx.route(/\/data\/gsat\/crosswalk\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body }));
+    await ctx.route(/\/data\/manifest\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mf) }));
+    const p = await ctx.newPage();
+    p.errs = [];
+    p.on('pageerror', e => p.errs.push('pageerror ' + e.message));
+    p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push('console ' + m.text().slice(0, 200)); });
+    p.port = PORT2;
+    await p.goto(base(PORT2));
+    await p.waitForFunction(() => window.__v6kBooted === true, null, { timeout: 90000 });
+    const st = await ev(p, async M => { const d = (await import(M + 'data.js')).getData(); return { avail: d.crosswalk.available, problem: d.crosswalk.problem, entries: d.entries.length, marked: d.entries.filter(e => e._.years.length).length }; }, M);
+    ok('[G10] 含空值列的對照檔整份忽略 (結構驗證)、字庫照常載入', !st.avail && st.problem === 'row' && st.entries > 0 && st.marked === 0, JSON.stringify(st));
+    await go(p, '#/gsat?tab=freq', '.gs-body');
+    const txt = await p.locator('main').innerText();
+    ok('[G10] 學測對照顯示建置中', /建置中/.test(txt) && /已建立對照的詞條\s*0 個/.test(txt), txt.slice(0, 60));
+    await go(p, '#/library', 'input[type="search"]');
+    await p.fill('input[type="search"]', 'emerge'); await p.waitForTimeout(700);
+    const lib = await ev(p, () => ({ n: document.querySelectorAll('article').length, badge: document.querySelectorAll('.gsat-badge').length }));
+    ok('[G10] 字庫照常搜尋、沒有學測標籤', lib.n > 0 && lib.badge === 0, JSON.stringify(lib));
+    ok('[G10] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
 
   /* ---------------- G07 版面與無障礙 ---------------- */
   {

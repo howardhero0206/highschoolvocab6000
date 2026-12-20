@@ -612,9 +612,10 @@ def main():
     xw_path = content_dir / 'crosswalk' / XW.CROSSWALK_PATH.name
     if xw_path.exists():
         xdoc = L.load_json(xw_path)
-        approved_map = {e['entryId']: {'forms': [f['text'] for f in forms], 'senses': {s['senseId']: s.get('pos') for s in senses}}
+        # 與 generate／verify 相同的詞形範圍：官方 searchForms＋已核准詞形；詞性只查命中詞形所屬的已核准字義 (G1-10)
+        approved_map = {e['entryId']: {'forms': [(f['formId'], f['text']) for f in forms], 'senses': {s['senseId']: (s.get('pos'), s.get('formId')) for s in senses}}
                         for n in by_level for e, forms, senses, _ok in by_level[n]}
-        xerrs = XW.validate(xdoc, XW.target_from_build(ents, approved_map))
+        xerrs = XW.validate(xdoc, XW.target_from_build(ents, approved_map), content_dir)
         xlayers, xprobs = XW.approval_status(xdoc, XW.load_approval(content_dir))
         if xerrs or xprobs:
             print(*(xerrs[:20] + xprobs), sep='\n')
@@ -622,7 +623,7 @@ def main():
         c = xdoc['counts']
         crosswalk = {'crosswalkId': xdoc['crosswalkId'], 'rulesVersion': xdoc['rulesVersion'], 'layers': xlayers,
                      'linkedEntries': c['linkedEntries'], 'linkedRecords': c['linkedRecords'], 'highFrequencyEntries': c['highFrequencyEntries'],
-                     'path': None, 'version': None}
+                     'pendingRecords': c['pendingRecords'], 'path': None, 'version': None}
         if xlayers:
             rt = XW.runtime_doc(xdoc, xlayers)
             files[XW.RUNTIME_REL] = dumps(rt).encode()

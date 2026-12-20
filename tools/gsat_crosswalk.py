@@ -8,10 +8,16 @@
       重新產生並與對照檔逐位元組比對 (CI 以固定 commit 唯讀取得 GSAT)
   python3 tools/gsat_crosswalk.py verify
       不需要 GSAT：結構、ID、詞頭、候選字義及詞性與本站 data/ 一致、核准紀錄雜湊
-  python3 tools/gsat_crosswalk.py approve --by "Howard Chang" --at <ISO 時間> --spot-check <抽查結果 JSON>
+  python3 tools/gsat_crosswalk.py approve --by "Howard Chang" --at <ISO 時間> --items <抽查項目 JSON> --spot-check <抽查結果 JSON> [--base <送審原版>] [--dry-run]
       依 Howard 抽查核准寫入 content/crosswalk/HOWARD_GSAT_CROSSWALK_APPROVAL.json (只能由 Claude 依 Howard 明確指示執行)
-      抽查結果 JSON：{"sheet", "sheetSha256", "items": [{"id", "entryId", "result": "pass"｜"dropped"｜"fail"}]}；
-      dropped＝Howard 判定不對照，須先記錄在 content/crosswalk/HOWARD_GSAT_CROSSWALK_OVERRIDES.json 並重新 generate
+      抽查項目 JSON：pack 產生 (sheet、sheetSha256、recordsHash、items[no,id,entryId])；抽查結果 JSON：同一份清單加上 result：pass｜dropped｜fail。
+      會拒絕：判定空白、重複、缺漏或多出、題號存在但詞條 ID 錯誤、抽查版本不符、仍有待 Howard 決定的出處。
+      dropped＝Howard 判定不對照，須先記錄在 content/crosswalk/HOWARD_GSAT_CROSSWALK_OVERRIDES.json 並重新 generate；
+      承接剔除前的抽查時加 --base：把剔除加回目前版本重建原版，雜湊須與抽查表相同 (其他變更須另行複審)
+  python3 tools/gsat_crosswalk.py spot --items <抽查項目> --spot-check <抽查結果> [--base <送審原版>] --out <對照檔>
+      只核對抽查結果能否用於指定版本 (含承接)，不寫入；歷史紀錄見 content/crosswalk/history/
+  python3 tools/gsat_crosswalk.py diff --base <舊版對照檔> [--csv <輸出>]
+      兩版對照檔逐筆差異 (複審用)
   python3 tools/gsat_crosswalk.py pack --gsat <gsatvocabulary/lab> --out <資料夾>
       產生 Howard 抽查表 (詞頭／詞性層) 及 ChatGPT 字義層審查包 (輸出到 repo 以外)
 本工具只讀 GSAT Vocabulary Lab，絕不修改或推送該 repo。
@@ -46,8 +52,12 @@ def cmd_generate(a, write=True):
     commit = a.commit or git_commit(a.gsat)
     if not commit or len(commit) != 40:
         sys.exit('需要 GSAT 快照的完整 commit (--commit 或 git 資料夾)。')
-    doc = X.generate(a.gsat, a.data, commit, X.load_overrides(Path(a.out).parent.parent))
-    errs = X.validate(doc, X.load_target(a.data))
+    content = Path(a.out).parent.parent
+    try:
+        doc = X.generate(a.gsat, a.data, commit, X.load_overrides(content), X.load_review(content))
+    except ValueError as e:
+        sys.exit(f'✗ 無法產生對照檔：{e}')
+    errs = X.validate(doc, X.load_target(a.data), content)
     if errs:
         print(*errs[:30], sep='\n')
         sys.exit(f'✗ 對照檔驗證失敗 {len(errs)} 項')
@@ -56,8 +66,8 @@ def cmd_generate(a, write=True):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_bytes(b)
         c = doc['counts']
-        print(f"已產生 {a.out}：GSAT {c['records']} 筆出處 → 對照 {c['linkedRecords']} 筆 (詞性相符 {c['posRecords']}、只有詞頭 {c['headwordOnlyRecords']})，"
-              f"本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；排除 {c['excluded']}")
+        print(f"已產生 {a.out}：GSAT {c['records']} 筆出處 → 對照 {c['linkedRecords']} 筆 (詞性相符 {c['posRecords']}、只有詞頭 {c['headwordOnlyRecords']}、"
+              f"待 Howard 決定 {c['pendingRecords']})，本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；排除 {c['excluded']}")
     return doc, b
 
 
@@ -76,49 +86,87 @@ def cmd_check(a):
 
 def cmd_verify(a):
     doc = load_doc(a.out)
-    errs = X.validate(doc, X.load_target(a.data))
-    layers, probs = X.approval_status(doc, X.load_approval(Path(a.out).parent.parent))
+    content = Path(a.out).parent.parent
+    errs = X.validate(doc, X.load_target(a.data), content)
+    layers, probs = X.approval_status(doc, X.load_approval(content))
     if errs or probs:
         print(*(errs[:30] + probs), sep='\n')
         sys.exit(f'✗ 對照檔驗證失敗 {len(errs) + len(probs)} 項')
     c = doc['counts']
     state = f'已核准 {"、".join(layers)} 層 (學生端顯示)' if layers else '尚未核准 (學生端維持「建置中」)'
-    print(f"✓ 對照檔驗證通過：對照 {c['linkedRecords']} 筆、本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；{state}")
+    pend = f"、待 Howard 決定 {c['pendingRecords']} 筆" if c['pendingRecords'] else ''
+    print(f"✓ 對照檔驗證通過：對照 {c['linkedRecords']} 筆{pend}、本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；"
+          f"出處 ID {c['records']} 筆全數覆蓋；雜湊 {X.records_hash(doc)[:12]}；{state}")
+
+
+def _load_json(p):
+    return json.loads(Path(p).read_text(encoding='utf-8'))
 
 
 def cmd_approve(a):
+    """依 Howard 抽查核准 (G1-01)：核對抽查結果與送審版本、抽查項目清單及每筆 recordId＋entryId；承接舊抽查時重建原版比對。"""
     if a.by not in X.APPROVERS:
         sys.exit('核准者必須是 Howard Chang。')
     doc = load_doc(a.out)
-    errs = X.validate(doc, X.load_target(a.data))
+    content = Path(a.out).parent.parent
+    errs = X.validate(doc, X.load_target(a.data), content)
     if errs:
         sys.exit(f'✗ 對照檔驗證失敗，不能核准：{errs[:5]}')
-    spot = json.loads(Path(a.spot_check).read_text(encoding='utf-8'))
-    items = spot.get('items') or []
-    known = {r['id'] for r in doc['records']} | {x['id'] for x in doc['excluded']}
-    bad = [x for x in items if x.get('id') not in known]
-    if bad:
-        sys.exit(f'✗ 抽查項目不在對照檔：{[x.get("id") for x in bad[:5]]}')
-    decided = {(x['id'], x['entryId']) for x in doc.get('howardDecisions') or []}
-    bad_drop = [x for x in items if x.get('result') == 'dropped' and (x.get('id'), x.get('entryId')) not in decided]
-    if bad_drop:
-        sys.exit(f'✗ 標為 dropped 的項目沒有 Howard 決定紀錄 ({X.OVERRIDES_NAME})：{[x.get("id") for x in bad_drop[:5]]}')
-    fails = [x for x in items if x.get('result') not in ('pass', 'dropped')]
+    sheet, spot = _load_json(a.items), _load_json(a.spot_check)
+    base = _load_json(a.base) if a.base else None
+    r = X.check_spot(doc, sheet, spot, base)
+    fails = [x for x in spot.get('items') or [] if x.get('result') == 'fail']
+    probs = list(r['problems'])
     if fails and not a.allow_issues:
-        sys.exit(f'✗ 抽查有 {len(fails)} 筆未通過，先修正後重新抽查 (或依 Howard 指示加 --allow-issues 並在 noteZh 說明)。')
+        probs.append(f'抽查有 {len(fails)} 筆未通過，先修正後重新抽查 (或依 Howard 指示加 --allow-issues 並在 noteZh 說明)。')
+    for c in r['changes'][:40]:
+        print('  變更', *c)
+    if probs:
+        print(*probs, sep='\n')
+        sys.exit(f'✗ 不能核准：{len(probs)} 項問題' + (f' (另有 {len(r["changes"])} 項跨版本變更需複審)' if r['changes'] else ''))
     rec = {
-        'format': 'vocab6000-lab/gsat-crosswalk-approval', 'formatVersion': 1, 'crosswalkId': doc['crosswalkId'],
-        'rulesVersion': doc['rulesVersion'], 'layers': list(X.LAYERS), 'recordsHash': X.records_hash(doc), 'recordCount': len(doc['records']),
-        'source': {'commit': doc['source']['commit'], 'lexiconSha256': doc['source']['lexicon']['sha256']},
+        'format': 'vocab6000-lab/gsat-crosswalk-approval', 'formatVersion': 2, 'crosswalkId': doc['crosswalkId'],
+        'rulesVersion': doc['rulesVersion'], 'layers': list(X.LAYERS), 'hashVersion': X.HASH_VERSION,
+        'recordsHash': X.records_hash(doc), 'recordCount': len(doc['records']),
+        'source': {'commit': doc['source']['commit'], 'lexiconSha256': doc['source']['lexicon']['sha256'],
+                   'recordIds': doc['source']['lexicon']['recordIds']},
         'approvedBy': a.by, 'approvedAt': a.at,
-        'spotCheck': {'sheet': spot.get('sheet'), 'sheetSha256': spot.get('sheetSha256'), 'items': len(items),
-                      'passed': sum(x.get('result') == 'pass' for x in items), 'dropped': sum(x.get('result') == 'dropped' for x in items),
+        'spotCheck': {'sheet': sheet.get('sheet'), 'sheetSha256': sheet.get('sheetSha256'), 'sheetRecordsHash': sheet.get('recordsHash'),
+                      'sheetHashVersion': sheet.get('hashVersion', 1), 'mode': r['mode'],
+                      'baseRecordsHash': X.records_hash(base, sheet.get('hashVersion', 1)) if base else None,
+                      'items': len(spot.get('items') or []), 'passed': r['counts']['pass'], 'dropped': r['counts']['dropped'],
                       'issues': fails, 'decidedBy': a.by},
         'noteZh': a.note or 'Howard 抽查詞頭／詞性層通過，核准學生端顯示 (方案 A 第一段)。字義層另經 ChatGPT 判定及 Howard 抽查後才加入。',
     }
+    if a.dry_run:
+        print(f'✓ 檢查通過 (未寫入)：{r["mode"]}，{rec["recordCount"]} 筆、雜湊 {rec["recordsHash"][:12]}')
+        return
     p = Path(a.out).parent / X.APPROVAL_NAME
     p.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'已寫入 {p}：{rec["recordCount"]} 筆、雜湊 {rec["recordsHash"][:12]}')
+
+
+def cmd_spot(a):
+    """只核對抽查結果能否用於指定版本 (含承接)；不驗證對照檔規則、不寫入。用於歷史紀錄 (history/) 及複審。"""
+    r = X.check_spot(load_doc(a.out), _load_json(a.items), _load_json(a.spot_check), _load_json(a.base) if a.base else None)
+    for c in r['changes'][:60]:
+        print('  變更', *c)
+    print(*r['problems'], sep='\n')
+    print(f"{'✓ 可承接／可用' if not r['problems'] else '✗ 不能用於核准'}：模式 {r['mode']}，判定 {r['counts']}，跨版本變更 {len(r['changes'])} 項")
+    if r['problems']:
+        sys.exit(1)
+
+
+def cmd_diff(a):
+    """兩版對照檔的逐筆差異 (複審用)：輸出 CSV。"""
+    old, new = _load_json(a.base), load_doc(a.out)
+    rows = X.diff_docs(old, new)
+    w = csv.writer(sys.stdout if not a.csv else open(a.csv, 'w', newline='', encoding='utf-8-sig'))
+    w.writerow(['GSAT 紀錄', '類別', '欄位', '原值', '新值'])
+    for rid, kind, field, va, vb in rows:
+        w.writerow([rid, kind, field, json.dumps(va, ensure_ascii=False), json.dumps(vb, ensure_ascii=False)])
+    if a.csv:
+        print(f'{len(rows)} 項差異 → {a.csv}')
 
 
 # ---------------- 審查包 ----------------
@@ -263,13 +311,13 @@ def cmd_pack(a):
     sheet = out / 'Howard_抽查表_詞頭詞性層.xlsx'
     _write_xlsx(sheet, [('抽查', header, rows, [6, 16, 12, 7, 10, 18, 10, 14, 8, 22, 18, 14, 8, 10, 12, 40, 36, 12, 24], ('R', ['通過', '不通過']))])
     (out / 'Howard_抽查表_項目.json').write_text(json.dumps({'sheet': sheet.name, 'sheetSha256': X.file_sha256(sheet), 'seed': a.seed,
-                                                        'recordsHash': X.records_hash(doc), 'items': items}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+                                                        'hashVersion': X.HASH_VERSION, 'recordsHash': X.records_hash(doc), 'items': items}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'Howard 抽查表：{n} 列 (詞性不符 {len(hw)}、同形詞頭 {len(multi)}、隨機 {len(picked)} 詞條、詞形排除 {len(infl)}) → {sheet}')
 
     # ---- ChatGPT 字義層審查包：詞性相符的紀錄，以 canonical 原題義為審查單位，依年度分包 ----
     units = {}
     for r in doc['records']:
-        if not any(l['level'] == 'pos' for l in r['links']):
+        if r.get('pending') or not any(l['level'] == 'pos' for l in r['links']):    # 待 Howard 決定的出處不送字義審查
             continue
         units.setdefault(r['canonical'], []).append(r)
     parts = {}
@@ -340,7 +388,7 @@ def cmd_pack(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for name in ('generate', 'check', 'verify', 'approve', 'pack'):
+    for name in ('generate', 'check', 'verify', 'approve', 'pack', 'diff', 'spot'):
         p = sub.add_parser(name)
         p.add_argument('--data', default=str(ROOT / 'data'))
         p.add_argument('--out' if name not in ('pack',) else '--out-file', dest='out' if name != 'pack' else 'out_file', default=str(X.CROSSWALK_PATH))
@@ -350,16 +398,26 @@ def main():
         if name == 'approve':
             p.add_argument('--by', required=True)
             p.add_argument('--at', required=True)
-            p.add_argument('--spot-check', required=True)
+            p.add_argument('--items', required=True, help='抽查項目清單 (pack 產生的 Howard_抽查表_項目.json)')
+            p.add_argument('--spot-check', required=True, help='Howard 抽查結果 (同一份清單加上 result)')
+            p.add_argument('--base', help='承接舊抽查：抽查當時送審的原版對照檔')
             p.add_argument('--note')
             p.add_argument('--allow-issues', action='store_true')
+            p.add_argument('--dry-run', action='store_true', help='只檢查，不寫入核准紀錄')
+        if name == 'spot':
+            p.add_argument('--items', required=True)
+            p.add_argument('--spot-check', required=True)
+            p.add_argument('--base')
+        if name == 'diff':
+            p.add_argument('--base', required=True, help='舊版對照檔')
+            p.add_argument('--csv')
         if name == 'pack':
             p.add_argument('--out', required=True)
             p.add_argument('--seed', type=int, default=20261219)
             p.add_argument('--sample-entries', type=int, default=30)
             p.add_argument('--max-per-part', type=int, default=130)
     a = ap.parse_args()
-    {'generate': cmd_generate, 'check': cmd_check, 'verify': cmd_verify, 'approve': cmd_approve, 'pack': cmd_pack}[a.cmd](a)
+    {'generate': cmd_generate, 'check': cmd_check, 'verify': cmd_verify, 'approve': cmd_approve, 'pack': cmd_pack, 'diff': cmd_diff, 'spot': cmd_spot}[a.cmd](a)
 
 
 if __name__ == '__main__':

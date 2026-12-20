@@ -3,19 +3,22 @@
    - 對照資料上線 (tests/fixtures/make_crosswalk_data.py 在暫存資料夾產生，與建置工具同一個 runtime_doc)：
      e._.years＝學年度、e._.freq＝出處筆數、e._.repeated；詞條數、高頻數與對照檔 counts 一致 (動態計算，不寫死)；
      測驗、學習計畫、智慧複習清單、錯題本弱點、學習分析都依「2 個以上學年度」判斷 (A-07)；Level 維度不受影響。
-   - 格式不符的對照檔一律忽略，網站照常開啟。 */
+   - 格式不符的對照檔一律忽略，網站照常開啟；整份驗證通過才套用 (G1-12：標頭正確但含空值列也整份忽略)。
+   - 位置文字由執行期的結構化欄位產生，與建置工具 (where_text) 逐筆相同；執行期不含 GSAT 中文字義、例句或自由文字 (G1-11)。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
 import { installDiskFetch, ROOT } from './helpers/disk-fetch.mjs';
 
 const TMP = mkdtempSync(join(tmpdir(), 'v6k-xw-unit-'));
 execFileSync('python3', [join(ROOT, 'tests/fixtures/make_crosswalk_data.py'), TMP], { stdio: 'pipe' });
 const DOC = JSON.parse(readFileSync(join(ROOT, 'content/crosswalk/gsat-111-115.json'), 'utf8'));
 const RT = JSON.parse(readFileSync(join(TMP, 'gsat/crosswalk.json'), 'utf8'));
+const WHERE = JSON.parse(execFileSync('python3', ['-c', 'import json,sys; sys.path.insert(0, "tools"); import crosswalk_lib as X; d = json.load(open(X.CROSSWALK_PATH, encoding="utf-8")); print(json.dumps({r["id"]: X.where_text(r["where"]) for r in d["records"]}, ensure_ascii=False))'], { cwd: ROOT }).toString('utf8'));
 
 installDiskFetch();
 const Dm = await import('../../js/data.js');
@@ -77,7 +80,11 @@ test('X03 每個詞條的學年度、出處、層級與對照檔逐筆相同；�
     if (!w.length) { assert.equal(e._.gsat, null); continue; }
     const got = e._.gsat.map(r => ({ id: r.id, year: r.year, part: r.part.code, origin: r.origin, level: r.level })).sort((a, b) => a.id.localeCompare(b.id));
     assert.deepEqual(got, w.slice().sort((a, b) => a.id.localeCompare(b.id)), e.entryId);
-    e._.gsat.forEach(r => { assert.ok(r.where && !/[（）]/.test(r.where), '位置文字使用半形括號'); assert.ok(r.part.label && r.originLabel); });
+    e._.gsat.forEach(r => {
+      assert.ok(r.where && !/[（）]/.test(r.where), '位置文字使用半形括號');
+      assert.equal(r.where, WHERE[r.id], `${r.id} 位置文字與建置工具相同`);
+      assert.ok(r.part.label && r.originLabel);
+    });
   }
   assert.ok(d.entries.every(e => e.senses.every(s => s._.year === e.ceecLevel)), 'Level 維度 (sense._.year) 不受對照影響');
   assert.deepEqual(d.years, [1, 2, 3, 4, 5, 6]);
@@ -106,11 +113,57 @@ test('X04 A-07：測驗、學習計畫、智慧複習、錯題本、學習分析
 test('X05 格式不符或讀取失敗的對照檔一律忽略，網站照常開啟', () => {
   const d0 = Dm.getData();
   const official = JSON.parse(readFileSync(join(ROOT, 'data/official.json'), 'utf8'));
-  for (const bad of [null, {}, { ...RT, format: 'other' }, { ...RT, formatVersion: 2 }, { ...RT, entries: 'x' }]) {
+  const row0 = RT.entries[0][1][0];
+  const withRow = row => ({ ...RT, entries: [[RT.entries[0][0], [row]], ...RT.entries.slice(1)] });
+  const bads = {
+    null: null, empty: {}, format: { ...RT, format: 'other' }, v1: { ...RT, formatVersion: 1 }, entries: { ...RT, entries: 'x' },
+    nullEntry: { ...RT, entries: [null, ...RT.entries] }, nullRow: withRow(null), nullRows: { ...RT, entries: [[RT.entries[0][0], null], ...RT.entries.slice(1)] },
+    unknownEntry: { ...RT, entries: [['CEEC108-L9-9999', [row0]], ...RT.entries] }, dupEntry: { ...RT, entries: [RT.entries[0], ...RT.entries] },
+    shortRow: withRow(row0.slice(0, 6)), badPart: withRow([...row0.slice(0, 1), 99, ...row0.slice(2)]),
+    badQuestion: withRow([...row0.slice(0, 5), 30, 20, ...row0.slice(7)]), outOfRange: withRow([...row0.slice(0, 1), 0, ...row0.slice(2, 5), 40, 40, ...row0.slice(7)]),
+    freeText: withRow([...row0.slice(0, 7), '原題文字', ...row0.slice(8)]), badId: withRow([...row0.slice(0, 4), 'R999-0001', ...row0.slice(5)]),
+    badScope: withRow([...row0.slice(0, 10), 99]), noHeader: { ...RT, parts: null },
+  };
+  for (const [k, bad] of Object.entries(bads)) {
     const d = Dm.buildData(official, [], d0.manifest, bad);
-    assert.equal(d.crosswalk.available, false);
-    assert.ok(d.allEntries.every(e => e._.years.length === 0));
+    assert.equal(d.crosswalk.available, false, k);
+    assert.ok(d.allEntries.every(e => e._.years.length === 0 && !e._.gsat), `${k}：整份忽略，不套用任何一列`);
+    assert.equal(d.allEntries.length, official.entries.length, `${k}：一般字庫照常建立`);
   }
-  const d = Dm.buildData(official, [], d0.manifest, { ...RT, entries: [['CEEC108-L9-9999', [[115, 0, 0, '', 0, 'R115-0001']]], ...RT.entries.slice(0, 1)] });
-  assert.equal(d.crosswalk.linkedEntries, 1, '不在官方詞表的詞條忽略');
+  assert.equal(Dm.crosswalkProblem(RT), '', '正常的執行期對照檔通過驗證');
+  const d = Dm.buildData(official, [], d0.manifest, RT);
+  assert.equal(d.crosswalk.available, true);
+});
+
+test('X06 G1-12：標頭正確但含空值列 → 學測對照顯示建置中，一般字庫照常載入', async () => {
+  const bad = JSON.parse(JSON.stringify(RT));
+  bad.entries[1][1].push(null);
+  const p = join(TMP, 'gsat', 'crosswalk-bad.json');
+  const body = JSON.stringify(bad);
+  writeFileSync(p, body);
+  /* manifest 的雜湊也一致 (只測結構驗證，不是下載完整性檢查) */
+  const mf = JSON.parse(readFileSync(join(TMP, 'manifest.json'), 'utf8'));
+  mf.files = mf.files.map(f => f.path === 'gsat/crosswalk.json' ? { ...f, bytes: Buffer.byteLength(body), sha256: createHash('sha256').update(body).digest('hex') } : f);
+  const mp = join(TMP, 'manifest-bad.json');
+  writeFileSync(mp, JSON.stringify(mf));
+  installDiskFetch(ROOT, { 'data/manifest.json': mp, 'data/gsat/crosswalk.json': p });
+  await Dm.loadData();
+  const d = Dm.getData();
+  assert.equal(d.crosswalk.available, false);
+  assert.equal(d.crosswalk.problem, 'row');
+  assert.ok(d.entries.length > 0 && d.entries.every(e => e._.years.length === 0), '字庫照常載入、沒有任何學測標記');
+  assert.equal(GX.crosswalkReady(), false);
+  assert.match(GX.hfTag(), /建置中/);
+});
+
+test('X07 G1-11：執行期出處列只有數字及代號 (不含 GSAT 中文字義、例句或自由文字)', () => {
+  assert.equal(RT.formatVersion, 2);
+  for (const [eid, rows] of RT.entries) {
+    assert.match(eid, /^CEEC108-L[1-6]-\d{4}$/);
+    for (const row of rows) {
+      assert.equal(row.length, 11);
+      assert.ok(row.every(v => Number.isInteger(v) || (typeof v === 'string' && /^[\x20-\x7e～]*$/.test(v))), JSON.stringify(row));
+    }
+  }
+  assert.ok(RT.scopes.every(s => ['題組', '引言', '題幹', '題幹及填空'].includes(s)), '範圍標示只有允許值');
 });

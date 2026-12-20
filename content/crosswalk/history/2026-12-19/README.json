@@ -1,0 +1,46 @@
+{
+ "format": "vocab6000-lab/gsat-crosswalk-history",
+ "formatVersion": 1,
+ "statusZh": "已失效：2026-12-21 依 Howard 授權進行 G1 修正 (出處口徑、原題詞性、詞形範圍等)，對照內容變更，須複審後重新抽查核准。本資料夾只供追溯及承接驗證，建置不會讀取。",
+ "spotCheck": {
+  "sheet": "Howard_抽查表_詞頭詞性層.xlsx",
+  "sheetSha256": "3a14836527b33600ddcdd1c2c0d2ae0a47e86f9054b5cb1199dac062e7c6e989",
+  "items": "Howard_抽查表_項目.json",
+  "results": "Howard_抽查結果.json",
+  "itemCount": 58,
+  "passed": 55,
+  "dropped": 3,
+  "decisions": [
+   {
+    "by": "Howard Chang",
+    "at": "2026-12-19T09:55:51+08:00",
+    "messageZh": "全部通過"
+   },
+   {
+    "by": "Howard Chang",
+    "at": "2026-12-19T11:09:26+08:00",
+    "messageZh": "我要拿掉 (bound、ground、content(ment) 3 筆)"
+   }
+  ]
+ },
+ "reviewedVersion": {
+  "commit": "c6aa1d8",
+  "path": "content/crosswalk/gsat-111-115.json",
+  "hashVersion": 1,
+  "recordsHash": "e3754ca6ca5a11af16d48374656ce55b97113e5183cce2bf2e41662559a053ee",
+  "linkedRecords": 648,
+  "noteZh": "抽查表依此版本產生 (f581167 內容相同)",
+  "file": "gsat-111-115.reviewed.json"
+ },
+ "approvedVersion": {
+  "commit": "3657a42",
+  "path": "content/crosswalk/gsat-111-115.json",
+  "hashVersion": 1,
+  "recordsHash": "cd4aeb5a80f298ab6669024994dbcc5d0ba8299ee630f26680db76865fd917be",
+  "linkedRecords": 646,
+  "approval": "HOWARD_GSAT_CROSSWALK_APPROVAL.json",
+  "noteZh": "剔除 3 筆後的核准版本 (55 通過＋3 剔除)",
+  "file": "gsat-111-115.approved.json"
+ },
+ "verifyZh": "python3 tools/gsat_crosswalk.py spot --items Howard_抽查表_項目.json --spot-check Howard_抽查結果.json --base gsat-111-115.reviewed.json --out gsat-111-115.approved.json (本資料夾)：承接成功 (把 3 筆剔除加回 approved 版後，雜湊與抽查表 e3754ca6ca5a 相同)。tests/unit/test_gsat_crosswalk.py 也會驗證。"
+}

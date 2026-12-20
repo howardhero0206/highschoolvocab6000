@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '656b328b854b';
+const BUILD = 'a81b5451fd83';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -31,14 +31,13 @@ const CORE = [
   ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
   ["css/tools.css","709f5f23a79426858314c1e97785a4c21757e745ac675d372618954c123cfa4f",13290],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
-  ["data/gsat/crosswalk.json","781aea4eb935900e83ad74ab378744f35d4f817e086cfc2cb27a028fa53b5d94",46294],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
   ["data/levels/L2/summary.json","92bd9506da4972abb8f32cb8e9e0a9bb09677736377de18208802157a95c7318",211387],
   ["data/levels/L3/summary.json","0f0edf9efcddb51a5b34df71ebaaa8cf20ae96bd973b6143b9f5acebd0c644d1",197165],
   ["data/levels/L4/summary.json","67d6e5c1ee961e50062327c78daeecb723346978589ca60cf5a5a331dfbad534",200528],
   ["data/levels/L5/summary.json","f776a234d03503393edd9536e69be45579512c1841e3a0c366bb4bec594300c4",199359],
   ["data/levels/L6/summary.json","cd1f23d82aa619554590456bc53852f48e9f2eaf9472886758017f462d1ce230",196214],
-  ["data/manifest.json","1210ef992daeb827eeb484c7e2f9c3378ba2b5cf33cf36ed9f41b7ba376533f5",32943],
+  ["data/manifest.json","a5c96c1866c2e743b1c8e7244eb3d0e31340e89c948becae85e3ae8f0eecc667",32770],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","184e92e1369e81e4dda1c0e8d2e096775d95faf170ca25b4f3178d6ffa9f9ece",1161930],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
@@ -60,7 +59,7 @@ const CORE = [
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
   ["js/app.js","2d0751fa8b08021246ad96ad13d52c7daad8b26a2932f078272dbb9e27af01e1",20724],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
-  ["js/data.js","7576f2d55217acd417871ff02d480df43c67fa52c7870ab94df53466f3ef57f9",20260],
+  ["js/data.js","72613f6dae4f03584f1fb91475a98e3bc78f91d91bf78ca226af72c35aef8189",23709],
   ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
   ["js/favstar.js","33b0c96fde7d3c9d60981c0a78c9ce8cf8230665f7c7073a377a2a7f0c1d5fca",11154],
   ["js/flashcards/cloze.js","28316c59d5ccbe652df692e763cf0b86abcead821a353079e953b22316962e40",14042],
@@ -142,7 +141,7 @@ const CORE = [
   ["js/views/analytics.js","7be0581d96ac232dbbb03c63f21ae13d2992ca2b29a6df990ddae149ac91b0cf",99363],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
-  ["js/views/gsat.js","24aa789dc11339f145bdbcacf57bf35b84cb66536fe52abe6b7d908f4e37a2f5",24539],
+  ["js/views/gsat.js","8680ff4807b4ca05e65c135e42a6a2c94fba005dda783a4d432017310c9e8a3c",26519],
   ["js/views/home.js","938d516910a05b6bddf123e8aa3d71534327625b6fe46eaa5580f1d5fc6d773e",26722],
   ["js/views/library.js","7f9f6c5965e4a2943d0a0e39b2376605b65d8fe21469b8b7ca7be7e82fb3b276",79387],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],

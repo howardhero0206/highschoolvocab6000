@@ -226,18 +226,69 @@ function runtimeSense(e, x, formById) {
   };
 }
 
+/* 歷屆學測對照：執行期格式 2 的出處列
+   [年度, 大題序, 來源序, 層級序, 紀錄 ID, 題號起, 題號迄, 選項, 段落, 篇別, 範圍序] (只有數字及代號，不含 GSAT 中文字義、例句或自由文字) */
+const XW_ENTRY_RE = /^CEEC108-L[1-6]-\d{4}$/;
+const XW_RECORD_RE = /^R1\d{2}-\d{4}$/;
+const XW_OPT_RE = /^([A-L])(?:～([A-L]))?$/;
+const isInt = x => Number.isInteger(x);
+/* 位置文字 (與 tools/crosswalk_lib.py where_text 相同規則)：例「第 8 題 (選項 B)」「第 35～38 題・第 3 段」 */
+export function whereText(row, scopes = []) {
+  const [, , , , , q1, q2, opt, para, passage, si] = row;
+  const bits = [];
+  if (q1) bits.push(q1 === q2 ? `第 ${q1} 題` : `第 ${q1}～${q2} 題`);
+  if (opt) { const last = bits.length ? bits.pop() : ''; bits.push(`${last} (選項 ${opt})`.trim()); }
+  if (para) bits.push(`第 ${para} 段`);
+  if (passage) bits.push(`${passage} 篇`);
+  if (si >= 0 && scopes[si]) bits.push(scopes[si]);
+  return bits.join('・');
+}
+/* 整份驗證通過才套用 (G1-12)：任何一列格式不符 → 整份忽略 (學生端顯示建置中)，一般字庫照常載入。回傳問題說明 (空字串＝通過)。 */
+export function crosswalkProblem(xw, byId) {
+  if (!xw || typeof xw !== 'object') return 'missing';
+  if (xw.format !== CROSSWALK_FORMAT || xw.formatVersion !== 2) return 'format';
+  const parts = xw.parts, origins = xw.origins, levels = xw.levels, scopes = xw.scopes, years = xw.years, qr = xw.questionRanges || {};
+  if (![parts, origins, levels, scopes, years, xw.entries, xw.layers].every(Array.isArray)) return 'header';
+  if (!parts.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string')) return 'header-parts';
+  if (!origins.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string')) return 'header-origins';
+  if (!levels.every(x => x === 'headword' || x === 'pos') || !xw.layers.every(x => levels.includes(x))) return 'header-levels';
+  if (!scopes.every(x => typeof x === 'string') || !years.every(isInt)) return 'header-values';
+  const seen = new Set();
+  for (const ent of xw.entries) {
+    if (!Array.isArray(ent) || ent.length !== 2) return 'entry';
+    const [eid, rows] = ent;
+    if (typeof eid !== 'string' || !XW_ENTRY_RE.test(eid) || seen.has(eid) || (byId && !byId.has(eid))) return 'entry-id';
+    seen.add(eid);
+    if (!Array.isArray(rows) || !rows.length) return 'entry-rows';
+    for (const row of rows) {
+      if (!Array.isArray(row) || row.length !== 11) return 'row';
+      const [year, pi, oi, li, id, q1, q2, opt, para, passage, si] = row;
+      if (!years.includes(year) || !isInt(pi) || !parts[pi] || !isInt(oi) || !origins[oi] || !isInt(li) || !levels[li] || !xw.layers.includes(levels[li])) return 'row-codes';
+      if (typeof id !== 'string' || !XW_RECORD_RE.test(id) || !id.startsWith(`R${year}-`)) return 'row-id';
+      const rg = qr[parts[pi][0]];
+      if (!isInt(q1) || !isInt(q2) || q1 < 1 || q1 > q2 || (Array.isArray(rg) && (q1 < rg[0] || q2 > rg[1]))) return 'row-question';
+      const m = typeof opt === 'string' ? (opt === '' ? [] : XW_OPT_RE.exec(opt)) : null;
+      if (!m || (m[2] && m[2] <= m[1])) return 'row-option';
+      if ((origins[oi][0] === 'options') !== (opt !== '')) return 'row-origin';
+      if (!isInt(para) || para < 0 || para > 9 || typeof passage !== 'string' || !/^[A-F]?$/.test(passage)) return 'row-place';
+      if (!isInt(si) || si < -1 || si >= scopes.length) return 'row-scope';
+    }
+  }
+  return '';
+}
 /* 歷屆學測對照 → 詞條的出處清單 (只含核准層級：headword＝詞頭相符、pos＝詞頭及詞性相符) */
 function applyCrosswalk(byId, xw) {
-  const info = { available: false, layers: [], years: [], linkedEntries: 0, records: 0, highFreq: 0, version: null, title: '', commit: '', sourceRecords: 0 };
-  if (!xw || xw.format !== CROSSWALK_FORMAT || xw.formatVersion !== 1 || !Array.isArray(xw.entries)) return info;
-  const parts = xw.parts || [], origins = xw.origins || [], levels = xw.levels || [];
+  const info = { available: false, layers: [], years: [], linkedEntries: 0, records: 0, highFreq: 0, version: null, title: '', commit: '', sourceRecords: 0, problem: '' };
+  if (!xw) return info;
+  const problem = crosswalkProblem(xw, byId);
+  if (problem) { info.problem = problem; return info; }
+  const parts = xw.parts, origins = xw.origins, levels = xw.levels, scopes = xw.scopes;
   xw.entries.forEach(([eid, rows]) => {
     const e = byId.get(eid);
-    if (!e || !Array.isArray(rows) || !rows.length) return;
-    const recs = rows.map(([year, pi, oi, where, li, id]) => ({
-      id, year, where: where || '', level: levels[li] || 'headword',
-      part: parts[pi] ? { code: parts[pi][0], label: parts[pi][1] } : null,
-      origin: origins[oi] ? origins[oi][0] : null, originLabel: origins[oi] ? origins[oi][1] : '',
+    const recs = rows.map(row => ({
+      id: row[4], year: row[0], where: whereText(row, scopes), level: levels[row[3]],
+      part: { code: parts[row[1]][0], label: parts[row[1]][1] },
+      origin: origins[row[2]][0], originLabel: origins[row[2]][1],
     }));
     e._.gsat = recs;
     e._.years = [...new Set(recs.map(r => r.year))].sort((a, b) => a - b);
@@ -248,7 +299,7 @@ function applyCrosswalk(byId, xw) {
     if (e._.repeated) info.highFreq++;
   });
   return Object.assign(info, {
-    available: info.linkedEntries > 0, layers: (xw.layers || []).slice(), years: (xw.years || []).slice(), version: xw.version || null,
+    available: info.linkedEntries > 0, layers: xw.layers.slice(), years: xw.years.slice(), version: xw.version || null,
     title: (xw.source && xw.source.title) || '', commit: (xw.source && xw.source.commit) || '', sourceRecords: (xw.source && xw.source.records) || 0,
   });
 }
