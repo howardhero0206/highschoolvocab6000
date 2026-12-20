@@ -171,7 +171,30 @@ class RealCrosswalk(unittest.TestCase):
         self.assertTrue(r['problems'] and r['changes'], '新版的其他變更須另行複審')
         changed = {c[0] for c in r['changes']}
         self.assertTrue({'R115-0232', 'R115-0233', 'R114-0085', 'R114-0157'} <= changed)
-        self.assertIsNone(X.load_approval(ROOT / 'content'), '舊核准已移到 history/，複審及重新核准前不上線')
+        appr = X.load_approval(ROOT / 'content')
+        if appr:     # 舊核准 (2026-12-19) 不能沿用：目前的核准必須是新版直接抽查
+            self.assertNotEqual(appr['recordsHash'], load(HIST / 'HOWARD_GSAT_CROSSWALK_APPROVAL.json')['recordsHash'])
+            self.assertEqual(appr['spotCheck']['mode'], 'direct')
+
+    def test_current_approval_matches_spot_check(self):
+        """目前的核准紀錄須對應 content/crosswalk/spot-check/ 保存的抽查表、項目清單及 Howard 判定 (逐檔雜湊、逐筆重新核對)。"""
+        appr = X.load_approval(ROOT / 'content')
+        if not appr:
+            self.skipTest('尚未核准')
+        sc = appr['spotCheck']
+        dirs = [p.parent for p in sorted((ROOT / 'content' / 'crosswalk' / 'spot-check').glob('*/Howard_抽查表_項目.json'))
+                if load(p).get('sheet') == sc['sheet']]
+        self.assertEqual(len(dirs), 1, '找不到核准紀錄對應的抽查檔')
+        d = dirs[0]
+        sheet, res = load(d / 'Howard_抽查表_項目.json'), load(d / 'Howard_抽查結果.json')
+        self.assertEqual(X.file_sha256(d / sc['sheet']), sc['sheetSha256'])
+        self.assertEqual((sheet['sheetSha256'], sheet['recordsHash']), (sc['sheetSha256'], sc['sheetRecordsHash']))
+        self.assertEqual(sc['sheetRecordsHash'], appr['recordsHash'])
+        self.assertEqual(appr['recordsHash'], X.records_hash(self.doc))
+        r = X.check_spot(self.doc, sheet, res)
+        self.assertEqual((r['problems'], r['mode']), ([], 'direct'))
+        self.assertEqual((r['counts']['pass'], r['counts']['dropped'], len(res['items'])), (sc['passed'], sc['dropped'], sc['items']))
+        self.assertTrue(all(x.get('by') == 'Howard Chang' for x in res.get('decision') or [None]), '判定須為 Howard')
 
 
 class Generate(unittest.TestCase):

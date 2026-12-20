@@ -2,7 +2,9 @@
 
 Howard 2026-12-19 決定方案 A (兩段上線) 及 X-2～X-7；2026-12-21 授權 G1 修正 (G1-01～13)，並決定 4 筆收錄邊界。本文件說明資料流程、核准方式及工具。
 
-目前狀態 (2026-12-21)：G1 修正後對照內容已變更，**尚未重新核准**，學生端維持「建置中」。
+目前狀態 (2026-12-21)：**G1 新版已核准** (Howard 06:49 抽查 17 列「全部通過」、06:50「核准」；雜湊 v2 60f2bffd8c74，direct 模式)。
+抽查表、項目清單及判定保存在 `content/crosswalk/spot-check/2026-12-21/` (相對舊核准版變動 13 筆＋補充 4 筆)；
+`data/gsat/crosswalk.json` 輸出 headword、pos 兩層，PR #50 合併部署後學生端才會顯示。
 2026-12-19 的抽查及核准 (58 筆：55 通過＋bound、ground、content→content(ment) 3 筆剔除，646 筆／580 詞條) 已移到
 `content/crosswalk/history/2026-12-19/` 保留追溯；Howard 剔除決定仍在 `HOWARD_GSAT_CROSSWALK_OVERRIDES.json` 生效。
 Howard 2026-12-21 04:19 決策卡選「照建議」：decay (decayed teeth)、swell (swollen faces) 分詞形容詞字形與詞頭不同，排除
