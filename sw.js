@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = 'ecf4faac4697';
+const BUILD = '13e62a3a781d';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -27,7 +27,7 @@ const CORE = [
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
   ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
-  ["css/quiz.css","b8e877db70e24e368e7d4e5ab3a7626f0a5e0af7912a6aa43f589289f606aa7c",51735],
+  ["css/quiz.css","238ebd8d1a8bd3939d3f75feac013fb5eb0335af0b705a73a4a5242f1892ca4b",52173],
   ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
   ["css/tools.css","432c2e9c16af128420af1310c9e4a5c42284e5129af2dfe69580f2bd163790d5",12434],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
@@ -114,7 +114,7 @@ const CORE = [
   ["js/quiz/render.js","8e7bb3c3a99993aa047ce1ee8ff80fa0892200e623f63d9f7dca36784189a2f0",15570],
   ["js/quiz/results.js","11c0e65f29dcd34f32223a635c77b4b693229008e02ad8b6fef6d65089579553",21999],
   ["js/quiz/retest-prefer.js","d61ba72c11fc034dce5d75eef9d8715909dd519988d36dc7744dd06a682ca094",4926],
-  ["js/quiz/runner.js","a50b4466e2ed5dc54c321002b9df7632564cf1b9f4d114bf03078972ffae2783",35258],
+  ["js/quiz/runner.js","e2bdb9ac6f746551c06070edd4e7b12fa5d0fb4abb3deb92e1c489c5a22ec807",36993],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
   ["js/quiz/scoring.js","00d15e19d43c0f39ddf60da775ba789abd64f7972428a5317582f165547068d3",7821],
   ["js/quiz/smart54.js","7053c7b7893ca0db268386006418e71cbf00413ea698cda51313ec106572406b",14341],

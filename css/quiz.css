@@ -199,6 +199,9 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 .qz-top-stats { display: flex; gap: 8px; }
 .qz-stat { display: inline-flex; align-items: center; gap: 5px; font-size: calc(13.5px * var(--fs)); color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qz-clock [data-clock].low, .qz-clock .low { color: var(--qz-bad); font-weight: 650; }
+/* 提早交卷／結束：與計時並排，隨時可按 (手機在第二列靠右) */
+.qz-end { border-radius: 999px; padding: 4px 12px; gap: 5px; min-height: 32px; }
+.qz-time-left { display: flex; align-items: center; gap: 6px; }
 .qz-top-actions { display: flex; gap: 2px; }
 .qz-top-actions .btn[aria-pressed="true"], .qz-top-actions .btn[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent-ink); }
 .qz-progress { height: 5px; background: var(--surface-3); border-radius: 999px; margin-top: 10px; overflow: hidden; }
@@ -370,13 +373,15 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
   .qz-card { padding: 16px 14px 18px; }
   .qz-word { font-size: calc(28px * var(--fs) * var(--qz-scale, 1)); }
   .qz-sent.big { font-size: calc(17.5px * var(--fs) * var(--qz-scale, 1)); }
-  .qz-top-stats { order: 3; width: 100%; }
+  .qz-top-stats { order: 3; width: 100%; align-items: center; }
+  .qz-top-stats .qz-end { margin-left: auto; }
   .qz-top-actions { margin-left: auto; }
   .hide-sm { display: none; }
   .qz-actions { position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--bg) 94%, transparent); padding: 10px 0; margin-top: 8px; z-index: 5; }
   body.qz-focus .qz-actions { bottom: 0; }
   .qz-actions .btn span { display: none; }
   .qz-actions .btn.primary span, .qz-actions [data-qz="submit"] span { display: inline; }
+  .qz-actions [data-qz="next"]:disabled { display: none; }   /* 考試模式最後一題：只留「交卷」，作答列維持一列 */
 }
 
 /* ------------------------------ 結果頁 ------------------------------ */
