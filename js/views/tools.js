@@ -25,6 +25,7 @@ import { DATASETS, downloadDataset, exportListJSON } from '../tools/export.js';
 import { doExport } from '../backup.js';
 import { lsGet, lsSet, LS_PREFIX } from '../store.js';
 import { SITE } from '../site.js';
+import { printWithHelp } from '../printhelp.js';
 
 const TABS = [
   { key: 'print', label: '列印講義', icon: 'printer' },
@@ -415,6 +416,7 @@ export function createToolsView(root) {
       <nav class="rv-tabs" aria-label="學習工具" role="tablist">${TABS.map(t => `<button type="button" class="rv-tab" role="tab" data-ttab="${t.key}" aria-selected="${tab === t.key}">${icon(t.icon)}<span>${esc(t.label)}</span></button>`).join('')}</nav>
       <section class="section tools-body" data-tools-body>${body()}</section>
     </div>`;
+    document.body.classList.toggle('pr-printing', tab === 'print');
     if (keepScroll) window.scrollTo(0, y);
   }
   function rerenderBody() {
@@ -434,12 +436,12 @@ export function createToolsView(root) {
     }
     return null;
   }
+  /* 列印版面(body.pr-printing，只在 @media print 生效)在「列印講義」分頁一直套用，不在按鈕後計時移除：
+     手機的列印視窗不會讓 print() 等待，選紙張等設定時會重新排版，提早移除會印出整個畫面；
+     用瀏覽器選單「列印」／「分享 → 列印」也一樣只印講義。列印視窗沒有出現時(iPhone 主畫面 App 等)顯示說明。 */
   function doPrint() {
     document.body.classList.add('pr-printing');
-    const done = () => { document.body.classList.remove('pr-printing'); window.removeEventListener('afterprint', done); };
-    window.addEventListener('afterprint', done);
-    try { window.print(); } catch (e) { /* noop */ }
-    setTimeout(() => { if (!window.matchMedia || !window.matchMedia('print').matches) done(); }, 1500);
+    printWithHelp();
   }
   function onClick(e) {
     const t = e.target.closest('[data-ttab]');

@@ -20,6 +20,7 @@ import { reasonText } from './draft-void.js';
 import { retestEligibility, blockedText } from '../views/practice-entry.js';
 import * as bank from './bank.js';
 import * as favstar from '../favstar.js';
+import { printWithHelp } from '../printhelp.js';
 
 let LOOKUPS = null;
 const VIEW_FILTERS = [['all', '全部'], ['wrong', '答錯'], ['unanswered', '未作答'], ['correct', '答對'], ['flagged', '曾標記']];
@@ -227,7 +228,7 @@ export function createResultView(root, attempt, hooks) {
     else if (act === 'retake') hooks.retake(attempt);
     else if (act === 'paper') hooks.openPaper(attempt);
     else if (act === 'back-result') hooks.openResult(attempt);
-    else if (act === 'print') window.print();
+    else if (act === 'print') printWithHelp();
     else if (act === 'list') makeList();
     else if (act === 'fav') {
       // 與星星共用同一個收藏流程 (favstar.toggle)；按鈕文字由 favstar.sync() 同步
