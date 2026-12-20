@@ -84,6 +84,8 @@ details[open] > summary .qz-tgroup-icon { transform: rotate(180deg); }
 /* 分組「全選／清除」：放在 details 內 (不在 summary 裡，避免巢狀互動元素)，畫面上對齊在分組標題右側 */
 .qz-tgroup { position: relative; }
 .qz-tgroup > summary { position: relative; flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding-right: 36px; }
+/* 題型分組標題底色加深一階 (淺色 #EAF0F7、深色 #223249)，與下方題型卡片 (--surface) 區隔 */
+.qz-tgroup > summary { background: var(--surface-2); }
 .qz-tgroup[open] > summary.has-all { padding-right: 96px; }
 .qz-tgroup > summary .qz-tgroup-icon { position: absolute; right: 10px; top: 14px; margin: 0; }
 .qz-tgroup-title { white-space: nowrap; }
