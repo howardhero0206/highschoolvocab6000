@@ -36,6 +36,7 @@ import { QUIZ_TYPES, TYPE_BY_KEY, REASON_LABEL } from '../quiz/types.js';
 import { senseInfo } from '../quiz/qview.js';
 import { dayIndex, dayKeyOfIndex, indexOfDayKey, DAY } from '../srs/time.js';
 import { esc, icon, fmtNum, toast, modal, createDrawer, downloadJSON } from '../ui.js';
+import { printWithHelp } from '../printhelp.js';
 
 export const TABS = Object.freeze([
   { key: 'overview', label: '總覽', icon: 'home' },
@@ -921,7 +922,7 @@ export function createAnalyticsView(root) {
       document.body.classList.add('an-printing');
       const done = () => { document.body.classList.remove('an-printing'); window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done);
-      try { window.print(); } catch (e) { /* noop */ }
+      printWithHelp();
       setTimeout(done, 1500);
     }
   }

@@ -304,13 +304,36 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
           npx playwright install --with-deps chromium
-      - name: 歷屆學測對照 E2E (建置中狀態、說明與統計、篩選與焦點、單字卡／測驗／複習／單字本／CSV、字庫標籤、各入口高頻、320～1280px 深淺色、axe)
+      - name: 歷屆學測對照 E2E (建置中狀態、說明與統計、篩選與焦點、單字卡／測驗／複習／單字本／CSV 篩選、字庫標籤、各入口高頻、列印學測欄、錯誤資料降級、320～1280px 深淺色、axe)
         run: node tests/e2e/gsat-crosswalk.mjs --out e2e-gsat-crosswalk.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-results-gsat
           path: e2e-gsat-crosswalk.json
+          if-no-files-found: ignore
+
+  # 列印按鈕沒反應 (iPhone 主畫面 App 忽略 window.print())：列印視窗沒出現時顯示說明、講義列印版面不再計時移除。約 1 分鐘；另開工作。
+  e2e-print-help:
+    name: e2e-print-help
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 列印說明 E2E (正常列印、沒反應、較慢、iPhone 主畫面 App、學習報告、axe)
+        run: node tests/e2e/print-help.mjs --out e2e-print-help.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-print-help
+          path: e2e-print-help.json
           if-no-files-found: ignore
 
   # Phase 5.4C：學生端智慧選題整合及 H-2 一次性確認 E2E。e2e 工作已接近 60 分鐘上限，另開工作 (不改既有三個 Required 檢查的名稱)。

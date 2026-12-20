@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = 'a81b5451fd83';
+const BUILD = '113a5d9a12bd';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -23,7 +23,7 @@ const CORE = [
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
   ["css/analytics.css","357697c411c376454444205b8d04f184bbf5b5f910cc87d05ad12daae75f7f8c",28603],
-  ["css/app.css","93af631cfc958dc2993b46d623cc226603d16c2d5e098d6eba65226b45d1dc3f",72452],
+  ["css/app.css","e6d2e75cb2201a7034221a34fe545b71fc5036342536f8cd5a5b8ad9bfc42eaf",72671],
   ["css/flashcards.css","b1ab43ecc8b16220ad67ccc4fa0afc1676fac994aaa427139b7f460785286499",31860],
   ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
@@ -90,6 +90,7 @@ const CORE = [
   ["js/planner/model.js","36b33eeb1086c7fb7e9fcccc6f3b41b8fa670ea337a1e6915f89acf34ee76435",22389],
   ["js/planner/priority55.js","1090f37c56444033bbfd0031dbddf13c57e0bf8c956abe88bbf94f99a0a442c5",3514],
   ["js/planner/pstore.js","9279926fdf774c3a0b2d1c6356aff229dbd1573ac01f1c6f3e03914e4fd1580c",20188],
+  ["js/printhelp.js","b059d51de12c9573765f3cd6738d3e8d6713b3004958e2899a69ba019da5246e",5473],
   ["js/progress.js","33bc52b915a7da69ea98f2743749f723c6e518279dbe72a5ed966d5b00fc93e9",4095],
   ["js/pwa.js","8f1256afa0385d211268cd0ad73c2487841fcf300742a8961ab1f0bdfd0d8663",18197],
   ["js/quiz/adapter54.js","20473bcb094025e2d95e7873acbcf9e739ed64601ba92f06bf61f0cd29b19ddf",6576],
@@ -111,7 +112,7 @@ const CORE = [
   ["js/quiz/qstore.js","25e65e999223bfa346dfb1e430c74cc81525336981b6092e900df2104f7eadb4",29055],
   ["js/quiz/qview.js","5ff0431a0014e9b6268840ee488077e1e04e4cb73ac14d9883644eb15ce48a1c",9244],
   ["js/quiz/render.js","8e7bb3c3a99993aa047ce1ee8ff80fa0892200e623f63d9f7dca36784189a2f0",15570],
-  ["js/quiz/results.js","11c0e65f29dcd34f32223a635c77b4b693229008e02ad8b6fef6d65089579553",21999],
+  ["js/quiz/results.js","056713b022094f2b174e41e183d1bb37a380a62a1fc71f8f3e47a8d551bf606d",22049],
   ["js/quiz/retest-prefer.js","d61ba72c11fc034dce5d75eef9d8715909dd519988d36dc7744dd06a682ca094",4926],
   ["js/quiz/runner.js","e2bdb9ac6f746551c06070edd4e7b12fa5d0fb4abb3deb92e1c489c5a22ec807",36993],
   ["js/quiz/runtime-format.js","1153e136eeebc49f887dd4d698f4c6988ec5c1b369dc342e2559519d707d7cd2",2096],
@@ -138,7 +139,7 @@ const CORE = [
   ["js/tools/export.js","07434f94fb283120906a3f2ede686b25b176b145fa2ab7bacf95b824ccd204b8",8812],
   ["js/ui.js","a930252a6b173ab7edf84c5cc3f4a9c685e2a691040e9d70ec3d3ae7fac12229",8105],
   ["js/views/analytics-insight.js","447c6e4866c7d11ffe9bf93af4ebf06fc325d96c8b87176b8f0fbba87bd3dd2a",34861],
-  ["js/views/analytics.js","7be0581d96ac232dbbb03c63f21ae13d2992ca2b29a6df990ddae149ac91b0cf",99363],
+  ["js/views/analytics.js","5b69867e41cb8b5d75aa5e26bcbea318206100a67bec391b6bdb6080a7ce4d5d",99380],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
   ["js/views/gsat.js","8680ff4807b4ca05e65c135e42a6a2c94fba005dda783a4d432017310c9e8a3c",26519],
@@ -152,7 +153,7 @@ const CORE = [
   ["js/views/quiz.js","be6aecd6248c20e0d82c0681e38bed095c7230b759938add49b0670d3387832a",126487],
   ["js/views/review.js","f7e97f47483cca068facde3eed539857577b4f86ffdf148577c234c9d79a37e1",108394],
   ["js/views/settings.js","2c8cb10f897bf3db77fe5a20fc44fff8024cf948bff8c6acee70efaa24e0e706",61538],
-  ["js/views/tools.js","90133a54906d2f37db8842842c5117a793c6bc410af1d238933dbcd3e65fd42d",44012],
+  ["js/views/tools.js","10dcad7ed3f24e07a0e878d5a5331c7639c6fb7710b8ca0b6af7cf3d3cda0bef",44244],
   ["js/voice.js","332be068b9fb341d54979aa8020999167f225fe8026ff5e4746b90dc7ef5b0d0",2640],
   ["manifest.webmanifest","2321abf555cb965bd70b59a6fea7e20501a2c6ff9f10ad39a4b5c160a035a941",1051],
   ["vendor/ts-fsrs-5.4.2/index.mjs","ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19",61245],
