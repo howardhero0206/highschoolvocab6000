@@ -245,6 +245,81 @@ class Generate(unittest.TestCase):
         with self.assertRaises(ValueError):     # 剔除的詞條根本不是這筆出處的詞頭 → 錯誤
             X.generate(self.lab, self.data, COMMIT, {**ov, 'items': [{**ov['items'][0], 'id': 'R113-0001', 'entryId': 'CEEC108-L1-0002'}]})
 
+    def build_ents(self):
+        """build_data.py 的目標 (target_from_build，formId 字串) — 由迷你 data/ 轉成建置時的輸入格式。"""
+        off = load(self.data / 'official.json')
+        rows = [dict(zip(off['fields'], r)) for r in off['entries']]
+        offs = [{'entryId': e['entryId'], 'officialHeadword': e['headword'], 'level': e['level'], 'officialPos': e['pos'], 'searchForms': e['forms']} for e in rows]
+        appr = {}
+        for no, _c, forms, senses in load(self.data / 'levels' / 'L1' / 'summary.json')['entries']:
+            eid = f'CEEC108-L1-{no:04d}'
+            appr[eid] = {'forms': [(f'{eid}-F{fn:02d}', t) for fn, t, *_ in forms],
+                         'senses': {f'{eid}-S{sn:03d}': (pos, f'{eid}-F{fn:02d}') for sn, fn, pos, *_ in senses}}
+        return X.target_from_build(offs, appr)
+
+    def test_g1_10_single_headword_rule(self):
+        """G1-10：generate、verify、build 用同一個正規化 GSAT 詞頭判定；GSAT 的 key／variants 只有命中時不對照。"""
+        lex_p = self.lab / 'data' / 'lexicon.json'
+        lex = load(lex_p)
+
+        def add(eid, hw, key, variants, rid, pos):
+            lex['entries'].append({'entryId': eid, 'headword': hw, 'key': key, 'type': 'word', 'subtype': 'single', 'variants': variants,
+                                   'sources': [{'recordId': rid, 'year': 113, 'part': {'code': 'reading'}, 'origin': 'passage', 'src': f'{rid}-src',
+                                                'srcParsed': {'pattern': 'group-paragraph', 'questionRange': [39, 42], 'paragraph': 1}, 'senseIds': [f'{rid}-O']}],
+                                   'senses': [{'senseId': f'{rid}-O', 'kind': 'original', 'pos': pos, 'posRaw': pos[0] + '.', 'meaning': '測試',
+                                               'example': {'en': 'x', 'zh': 'x'}}]})
+        add('E00011', 'aple', 'apple', ['aple'], 'R113-0002', ['n'])               # 只有 key 命中
+        add('E00012', 'pomme', 'pomme', ['pomme', 'apple'], 'R113-0003', ['n'])     # 只有 variants 命中
+        add('E00013', 'Apple', 'apple', ['APPLE'], 'R113-0004', ['n'])             # 詞頭本身正規化後命中
+        add('E00014', 'runs', 'run', ['run'], 'R113-0005', ['vi'])                 # key／variants 是原形 → 仍只當詞形不同排除
+        lex['counts']['records'] = 15
+        lex_p.write_text(json.dumps(lex), encoding='utf-8')
+        d = X.generate(self.lab, self.data, COMMIT)
+        ex = self.ex(d)
+        self.assertEqual((ex['R113-0002']['reason'], ex['R113-0002'].get('near')), ('not-official', None), '只有 key 命中：不對照')
+        self.assertEqual((ex['R113-0003']['reason'], ex['R113-0003'].get('near')), ('not-official', None), '只有 variants 命中：不對照')
+        self.assertEqual(self.rec('R113-0004', d)['links'], [{'entryId': 'CEEC108-L1-0001', 'level': 'pos', 'senses': ['CEEC108-L1-0001-S001', 'CEEC108-L1-0001-S002']}])
+        self.assertEqual((ex['R113-0005']['reason'], ex['R113-0005']['near']), ('inflection', ['CEEC108-L1-0002']))
+        build = self.build_ents()
+        self.assertEqual(X.validate(d, self.ents), [], 'verify (load_target) 通過')
+        self.assertEqual(X.validate(d, build), [], 'build (target_from_build) 通過')
+        self.assertEqual(X.key_index(build), X.key_index(self.ents), 'build 與 verify 的詞頭索引相同')
+
+        def recount(doc):
+            doc['counts'] = X.summarize(doc['records'], doc['excluded'])
+            return doc
+
+        # 把只有 key 命中的出處改成對照 → verify、build 都拒絕
+        bad = copy.deepcopy(d)
+        x = next(x for x in bad['excluded'] if x['id'] == 'R113-0002')
+        bad['excluded'].remove(x)
+        base = self.rec('R113-0004', bad)
+        bad['records'].append({**base, 'id': 'R113-0002', 'headword': 'aple', 'senseId': 'R113-0002-O', 'canonical': 'R113-0002-O', 'gsatEntryId': 'E00011'})
+        recount(bad)
+        for ents in (self.ents, build):
+            errs = X.validate(bad, ents)
+            self.assertTrue(any('aple 與 CEEC108-L1-0001 不相符' in e for e in errs), errs)
+            self.assertTrue(any("'aple' 重算" in e for e in errs), errs)
+        # 只有 variants 命中的排除紀錄填上 near → 拒絕
+        bad = copy.deepcopy(d)
+        next(x for x in bad['excluded'] if x['id'] == 'R113-0003')['near'] = ['CEEC108-L1-0001']
+        self.assertTrue(any('R113-0003：near 應為' in e for e in X.validate(bad, build)))
+        # 詞形不同改標 6,000 以外 → 拒絕；正規化詞頭有命中卻標排除 → 拒絕
+        bad = copy.deepcopy(d)
+        y = next(x for x in bad['excluded'] if x['id'] == 'R113-0005')
+        y['reason'] = 'not-official'
+        y.pop('near')
+        self.assertTrue(any('R113-0005' in e for e in X.validate(recount(bad), self.ents)))
+        bad = copy.deepcopy(d)
+        r = self.rec('R113-0004', bad)
+        bad['records'].remove(r)
+        bad['excluded'].append({'id': 'R113-0004', 'year': 113, 'headword': 'Apple', 'reason': 'not-official'})
+        self.assertTrue(any("'apple' 命中本站詞條" in e for e in X.validate(recount(bad), build)))
+        # 少對照或多對照一個命中詞條 (例 content 多加 content(ment) 詞頭層) → 依同一判定重算後拒絕
+        bad = copy.deepcopy(d)
+        self.rec('R115-0003', bad)['links'].append({'entryId': 'CEEC108-L1-0003', 'level': 'headword'})
+        self.assertTrue(any("R115-0003：依正規化 GSAT 詞頭 'content' 重算" in e for e in X.validate(recount(bad), build)))
+
     def test_howard_overrides(self):
         doc = X.generate(self.lab, self.data, COMMIT, OVERRIDE)
         self.assertNotIn('R112-0001', {r['id'] for r in doc['records']})

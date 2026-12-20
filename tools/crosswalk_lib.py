@@ -65,6 +65,7 @@ REVIEW_FIELDS = ('occurrence', 'pos', 'where', 'origin', 'hold')
 REVIEW_STATUS = ('applied', 'pending-howard')
 # hold：pending-howard＝待 Howard 決定 (標示 pending，不能核准)；applied＝Howard 已決定 (to 記決定，須 decidedBy/decidedAt/decisionZh)
 HOLD_DECISIONS = ('keep-headword', 'howard-excluded')
+NO_HIT_REASONS = ('phrase', 'contraction', 'hyphenated', 'inflection', 'not-official')    # 正規化詞頭沒有命中本站詞條才會有的原因
 GSAT_RECORD_RE = re.compile(r'^R1\d{2}-\d{4}$')
 GSAT_SENSE_RE = re.compile(r'^R1\d{2}-\d{4}-(O|X\d+)$')
 ENTRY_RE = re.compile(r'^CEEC108-L([1-6])-(\d{4})$')
@@ -293,12 +294,46 @@ def target_from_build(official_entries, approved):
     return ents
 
 
+# ---------------- 詞頭判定 (G1-10：generate、verify、build 共用同一套) ----------------
+def gsat_key(headword):
+    """GSAT 詞頭的唯一比對鍵：GSAT headword 正規化 (NFKC、小寫、彎引號及破折號、空白)。
+    依 X-5 既定規則，不使用 GSAT 的 key／variants，也不做詞形還原；key／variants 只有命中時不對照。"""
+    return norm(headword)
+
+
+def entry_keys(e):
+    """本站詞條可被比對的文字：官方詞頭＋官方 forms＋已核准詞形 (正規化)。"""
+    return {norm(e['headword']), *(norm(f) for f in e['forms'] if f)}
+
+
 def key_index(ents):
     idx = {}
     for eid, e in ents.items():
-        for k in {norm(e['headword']), *(norm(f) for f in e['forms'] if f)}:
-            idx.setdefault(k, set()).add(eid)
+        for k in entry_keys(e):
+            if k:
+                idx.setdefault(k, set()).add(eid)
     return idx
+
+
+def inflection_hits(idx, hk):
+    """只用來判斷排除原因 (詞形不同)，不對照。"""
+    out = set()
+    for c in _inflection_bases(hk) if hk else ():
+        out |= idx.get(c, set())
+    return out
+
+
+def plan_links(ents, idx, hk, gpos):
+    """同一個正規化 GSAT 詞頭 → (命中詞條, Howard 決定之前的對照)。有詞性相符字義的詞條為 pos 層 (只留這些)，否則全部為 headword 層。"""
+    hits = sorted(idx.get(hk) or ())
+    matched = {}
+    for eid in hits:
+        sids = form_scoped_senses(ents[eid], {hk}, gpos)
+        if sids:
+            matched[eid] = sids
+    if matched:
+        return hits, [{'entryId': eid, 'level': 'pos', 'senses': sids} for eid, sids in matched.items()]
+    return hits, [{'entryId': eid, 'level': 'headword'} for eid in hits]
 
 
 def form_scoped_senses(e, keys, gpos):
@@ -450,16 +485,9 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
         return x['to']
 
     for ge in lex['entries']:
-        keys = {norm(ge['headword']), norm(ge.get('key'))} | {norm(v) for v in ge.get('variants') or []}
-        keys.discard('')
-        hits = set()
-        for k in keys:
-            hits |= idx.get(k, set())
-        infl = set()
-        if not hits:
-            for k in keys:
-                for c in _inflection_bases(k):
-                    infl |= idx.get(c, set())
+        hk = gsat_key(ge['headword'])
+        hits = set(idx.get(hk) or ())
+        infl = set() if hits else inflection_hits(idx, hk)
         origs = {s['senseId']: s for s in ge['senses'] if s['kind'] == 'original'}
         for src in ge['sources']:
             rid = src['recordId']
@@ -492,15 +520,7 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
             where = corr(rid, 'where', where_of(src.get('srcParsed') or {}))
             origin = corr(rid, 'origin', src['origin'])
             hold = corr(rid, 'hold', None)
-            matched = {}
-            for eid in sorted(hits):
-                sids = form_scoped_senses(ents[eid], keys, gpos)
-                if sids:
-                    matched[eid] = sids
-            if matched:
-                links = [{'entryId': eid, 'level': 'pos', 'senses': sids} for eid, sids in matched.items()]
-            else:
-                links = [{'entryId': eid, 'level': 'headword'} for eid in sorted(hits)]
+            _hits, links = plan_links(ents, idx, hk, gpos)
             rec = {**base, 'senseId': osid, 'canonical': alias.get(osid, osid), 'gsatEntryId': ge['entryId'],
                    'part': src['part']['code'], 'origin': origin, 'where': where, 'gsatPos': gpos, 'links': links}
             if hold:
@@ -635,6 +655,10 @@ def validate(doc, ents, content_dir=None):
         errs.append(f'rulesVersion 應為 {RULES_VERSION} (請重新產生)')
     seen, ex_seen, dup_ex = set(), set(), set()
     canon_links = {}
+    idx = key_index(ents)
+    hd_drops = {}
+    for x in doc.get('howardDecisions') or []:
+        hd_drops.setdefault(x.get('id'), set()).add(x.get('entryId'))
     for r in doc.get('records') or []:
         rid = r.get('id')
         if not GSAT_RECORD_RE.match(str(rid)):
@@ -659,14 +683,19 @@ def validate(doc, ents, content_dir=None):
             errs.append(f'{rid}：沒有對照詞條')
         if len({l.get('entryId') for l in r.get('links') or []}) != len(r.get('links') or []):
             errs.append(f'{rid}：同一詞條重複對照')
-        hk = norm(r.get('headword'))
+        hk = gsat_key(r.get('headword'))
+        if all(l.get('entryId') in ents for l in r.get('links') or []):
+            _hits, plan = plan_links(ents, idx, hk, r.get('gsatPos') or [])
+            want = [l for l in plan if l['entryId'] not in hd_drops.get(rid, set())]
+            if canonical_json(want) != canonical_json(r.get('links') or []):
+                errs.append(f'{rid}：依正規化 GSAT 詞頭 {hk!r} 重算，對照應為 {[(l["entryId"], l["level"]) for l in want]}')
         for l in r.get('links') or []:
             eid = l.get('entryId')
             e = ents.get(eid)
             if not e:
                 errs.append(f'{rid}：詞條 {eid} 不在官方詞表')
                 continue
-            if hk not in {norm(e['headword']), *(norm(f) for f in e['forms'] if f)}:
+            if hk not in entry_keys(e):
                 errs.append(f'{rid}：詞頭 {r.get("headword")} 與 {eid} 不相符')
             scoped = form_scoped_senses(e, {hk}, r.get('gsatPos') or [])
             if l.get('level') == 'pos':
@@ -705,6 +734,23 @@ def validate(doc, ents, content_dir=None):
         for eid in x.get('near') or []:
             if eid not in ents:
                 errs.append(f'{xid}：near {eid} 不在官方詞表')
+        # 排除原因須與同一套詞頭判定一致
+        xk = gsat_key(x.get('headword'))
+        hits = idx.get(xk) or set()
+        near = set(x.get('near') or [])
+        reason = x.get('reason')
+        if reason in NO_HIT_REASONS:
+            infl = inflection_hits(idx, xk)
+            if hits:
+                errs.append(f'{xid}：正規化 GSAT 詞頭 {xk!r} 命中本站詞條，不能標 {reason}')
+            elif near != infl:
+                errs.append(f'{xid}：near 應為詞形相近的詞條 {sorted(infl)}')
+            elif (reason == 'inflection') != bool(infl) and reason in ('inflection', 'not-official'):
+                errs.append(f'{xid}：{reason} 與詞形判定不符')
+        elif reason == 'answer-key' and near != hits:
+            errs.append(f'{xid}：near 應為命中的詞條 {sorted(hits)}')
+        elif reason == 'howard-excluded' and not (near and near <= hits and near <= hd_drops.get(xid, set())):
+            errs.append(f'{xid}：Howard 排除的詞條須是命中詞條且有 Howard 決定')
     errs += [f'{x}：排除清單重複' for x in sorted(dup_ex)]
     # 來源 ID 覆蓋 (G1-02)：對照＋排除＝固定快照的全部唯一出處 ID
     dig = ((doc.get('source') or {}).get('lexicon') or {}).get('recordIds') or {}

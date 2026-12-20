@@ -40,6 +40,9 @@ gsatvocabulary (唯讀，固定 commit)          本站 data/ (官方詞表＋�
 - 只以原題義 (GSAT senseId 結尾 `-O`) 判定；延伸義、補充義不算。
 - 詞形範圍 (G1-10)：generate、verify、build_data 都用「官方 searchForms＋已核准詞形」比對詞頭；詞性只查命中詞形 (formId) 底下的已核准字義。
   括號詞頭 (例 content(ment)) 的 content 只命中詞形 1 (vt.)，不會因詞形 2 contentment 的 n. 而算詞性相符。
+- 詞頭判定 (G1-10)：三處共用 `crosswalk_lib.gsat_key` (GSAT headword 正規化：NFKC、小寫、彎引號及破折號、空白) 及 `plan_links`。
+  GSAT 的 key、variants 不參與比對：只有 key 或 variants 命中本站詞條時不對照 (依其他條件排除，例 6,000 以外)。
+  verify 及 build_data 依同一判定重算每筆對照 (含層級、候選字義、Howard 決定) 及排除原因，不一致即停止。
 - 排除原因：片語 `phrase`、連字號字 `hyphenated`、縮約形式 `contraction`、詞形不同 `inflection` (含不規則詞形，例 sprang→spring；只用來辨認原因)、
   6,000 以外 `not-official`、參考答案 `answer-key`、Howard 決定 `howard-excluded`。
 - 跨年度合併為同一個 canonical 原題義的出處，必須對照到相同的詞條及層級。
