@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '5265ced54537';
+const BUILD = 'a22ee97a8115';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -29,7 +29,7 @@ const CORE = [
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
   ["css/quiz.css","c35155fa8f29a532f02c494a55039b0604879c3d7b5ce2a48ba14645af8fbbb9",52348],
   ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
-  ["css/tools.css","965cb9bbeecec889205f38c7cb0756524102cae1d675ba36db6d9444bb61ddb2",12763],
+  ["css/tools.css","2d665926b6b6610f76ab57216fbf9ffcc5c156bfd0412ea51a4ba8a0a9ca8f4d",12842],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
   ["data/levels/L2/summary.json","92bd9506da4972abb8f32cb8e9e0a9bb09677736377de18208802157a95c7318",211387],
