@@ -6,6 +6,8 @@
    - 每題限時：每題各自倒數，只在該題顯示時計時；時間到該題鎖定(已作答內容保留，未作答計為未作答)。
      練習模式會立即公布答案，考試模式自動前往下一題；全部題目都鎖定時自動交卷。
    - 整份限時：時間到自動交卷(練習、考試模式相同)。
+   - 提早交卷：頂端計時旁的「交卷」(考試模式)／「結束」(練習模式) 隨時可按，確認視窗列出剩餘時間及未作答題號；
+     考試模式最後一題的下方另有「交卷」主要按鈕。
    進度(作答、標記、剩餘時間、目前題號)每次操作後自動儲存，重新整理或關閉後可接續。
    ========================================================================== */
 import * as store from '../store.js';
@@ -241,16 +243,19 @@ export function createRunner(root, draft, hooks) {
   }
 
   /* ------------------------------ 交卷 ------------------------------ */
+  const unansweredIdx = () => draft.questions.map((q, i) => (isAnswered(q, A(i)) ? -1 : i)).filter(i => i >= 0);
+  const idxList = arr => arr.slice(0, 20).map(i => i + 1).join('、') + (arr.length > 20 ? '…' : '');
+  /* 整份限時：確認視窗告知還剩多少時間 (視窗開著時仍照常計時，時間到照常自動交卷) */
+  const timeLeftHTML = () => (draft.timing.kind === 'whole' ? `<p class="qz-time-left">${icon('clock', 'icon-sm')}<span>剩餘時間還有 <strong>${fmtClock(draft.remainingMs)}</strong>。</span></p>` : '');
   function confirmSubmit() {
-    if (submitting || submitted) return;
-    const unanswered = draft.questions.map((q, i) => (isAnswered(q, A(i)) ? -1 : i)).filter(i => i >= 0);
+    if (submitting || submitted || lockedByOther) return;
+    const unanswered = unansweredIdx();
     const flagged = draft.answers.map((a, i) => (a.flagged ? i : -1)).filter(i => i >= 0);
-    const list = arr => arr.slice(0, 20).map(i => i + 1).join('、') + (arr.length > 20 ? '…' : '');
     modal({
       title: '確定要交卷嗎？',
-      html: `<p>交卷後就不能再修改答案，系統會公布答案與解析。</p>
-        ${unanswered.length ? `<p class="qz-warn">${icon('info', 'icon-sm')}還有 <strong>${unanswered.length}</strong> 題未作答(第 ${list(unanswered)} 題)，未作答會計為答錯。</p>` : '<p>所有題目都已作答。</p>'}
-        ${flagged.length ? `<p>妳標記了 ${flagged.length} 題待檢查(第 ${list(flagged)} 題)。</p>` : ''}`,
+      html: `${timeLeftHTML()}<p>交卷後就不能再修改答案，系統會公布答案與解析。</p>
+        ${unanswered.length ? `<p class="qz-warn">${icon('info', 'icon-sm')}還有 <strong>${unanswered.length}</strong> 題未作答(第 ${idxList(unanswered)} 題)，未作答會計為答錯。</p>` : '<p>所有題目都已作答。</p>'}
+        ${flagged.length ? `<p>妳標記了 ${flagged.length} 題待檢查(第 ${idxList(flagged)} 題)。</p>` : ''}`,
       actions: [
         { label: unanswered.length ? '回去作答' : '再檢查一下', value: 'back' },
         { label: '確定交卷', value: 'ok', kind: 'primary' },
@@ -260,6 +265,21 @@ export function createRunner(root, draft, hooks) {
       else if (v === 'back' && unanswered.length) go(unanswered[0]);
     });
   }
+  /* 頂端「交卷／結束」(提早交卷)：考試模式＝交卷確認；練習模式＝提早結束並查看結果。
+     練習模式每一題都已確認答案時直接結束 (與最後一題「完成並查看結果」相同)；
+     否則先確認，已選答案但還沒按「確認答案」的題目依目前的選擇計分，沒有作答的計為未作答 (答錯)。 */
+  function confirmEnd() {
+    if (submitting || submitted || lockedByOther) return;
+    if (exam) { confirmSubmit(); return; }
+    if (draft.answers.every(a => a.checked)) { submit('finish'); return; }
+    const unanswered = unansweredIdx();
+    modal({
+      title: '提早結束這次練習？',
+      html: `${timeLeftHTML()}${unanswered.length ? `<p class="qz-warn">${icon('info', 'icon-sm')}還有 <strong>${unanswered.length}</strong> 題沒有作答(第 ${idxList(unanswered)} 題)，結束後會計為未作答(答錯)。</p>` : '<p>所有題目都已作答，還沒按「確認答案」的題目會依目前的選擇計分。</p>'}`,
+      actions: [{ label: '繼續練習', value: 'no' }, { label: '結束並查看結果', value: 'ok', kind: 'primary' }],
+    }).then(v => { if (v === 'ok') submit('early'); });
+  }
+
   async function submit(reason) {
     if (submitting || submitted || lockedByOther) return;
     submitting = true;
@@ -318,6 +338,7 @@ export function createRunner(root, draft, hooks) {
         <div class="qz-top-stats">
           ${!exam ? `<span class="qz-stat" title="目前得分(已作答題目)">${icon('check', 'icon-sm')}<span>${ps.pts} / ${ps.done}</span></span>` : `<span class="qz-stat" title="已作答題數">${icon('check-square', 'icon-sm')}<span>${answeredCount()} / ${n}</span></span>`}
           ${showClock ? `<span class="qz-stat qz-clock" title="${draft.timing.kind === 'whole' ? '整份測驗剩餘時間' : perMs ? '本題剩餘時間' : '已作答時間'}">${icon('clock', 'icon-sm')}<span data-clock>${clockText()}</span></span>` : ''}
+          <button type="button" class="btn sm qz-end" data-qz="submit-early" aria-label="${exam ? '提早交卷' : '提早結束並查看結果'}" ${submitting || lockedByOther ? 'disabled' : ''}>${icon(exam ? 'send' : 'chart', 'icon-sm')}<span>${exam ? '交卷' : '結束'}</span></button>
         </div>
         <div class="qz-top-actions">
           <button type="button" class="btn ghost sm" data-qz="nav" aria-label="題號" aria-expanded="${!!draft.navOpen}" aria-controls="qz-nav">${icon('grid')}<span class="hide-sm">題號</span></button>
@@ -385,9 +406,9 @@ export function createRunner(root, draft, hooks) {
       ${!exam && !a.checked ? `<button type="button" class="btn primary" data-qz="check" ${canCheck ? '' : 'disabled'}>${icon('check')}確認答案</button>` : ''}
       ${!exam && a.checked ? `<button type="button" class="btn primary" data-qz="next">${last && draft.answers.every(x => x.checked) ? `${icon('chart')}完成並查看結果` : `下一題${icon('arrow-right')}`}</button>` : ''}
       ${exam ? `<button type="button" class="btn ${last ? '' : 'primary'}" data-qz="next" ${last ? 'disabled' : ''}>下一題${icon('arrow-right')}</button>
-        <button type="button" class="btn ${last ? 'primary' : ''}" data-qz="submit" ${submitting ? 'disabled' : ''}>${icon('send')}交卷</button>` : ''}
+        ${last ? `<button type="button" class="btn primary" data-qz="submit" ${submitting ? 'disabled' : ''}>${icon('send')}交卷</button>` : ''}` : ''}
     </div>
-    ${!exam ? `<p class="qz-foot-note">${g ? '' : '練習模式：作答後立即公布答案與解析。'}${draft.timing.kind !== 'none' ? '' : ''}<button type="button" class="link-btn" data-qz="submit-early">提早結束並查看結果</button></p>` : `<p class="qz-foot-note">考試模式：交卷後才公布答案與解析，作答期間不提供答案、解析或會洩漏答案的發音。</p>`}`;
+    ${!exam ? (g ? '' : '<p class="qz-foot-note">練習模式：作答後立即公布答案與解析。隨時可按上方「結束」提早查看結果。</p>') : `<p class="qz-foot-note">考試模式：交卷後才公布答案與解析，作答期間不提供答案、解析或會洩漏答案的發音。隨時可按上方「交卷」提早交卷。</p>`}`;
   }
   function feedbackHTML(q, a, fav) {
     const g = a.result || {};
@@ -461,11 +482,7 @@ export function createRunner(root, draft, hooks) {
     else if (act === 'prev') prev();
     else if (act === 'flag') toggleFlag();
     else if (act === 'submit') confirmSubmit();
-    else if (act === 'submit-early') {
-      const left = draft.answers.filter(a => !a.checked).length;
-      modal({ title: '提早結束這次練習？', html: `<p>還有 ${left} 題沒有作答，結束後會計為未作答(答錯)。</p>`, actions: [{ label: '繼續練習', value: 'no' }, { label: '結束並查看結果', value: 'ok', kind: 'primary' }] })
-        .then(v => { if (v === 'ok') submit('early'); });
-    }
+    else if (act === 'submit-early') confirmEnd();
     else if (act === 'play') play();
     else if (act === 'play-ex') { const s = data.senseById.get(Q().senseId); if (s && s.example && s.example.en) speech.speak(s.example.en, { accent: qz.accent, voiceURI: qz.voiceURI, rate: qz.rate }); else toast('這個字義沒有例句'); }
     else if (act === 'fav') toggleFav();
