@@ -91,6 +91,12 @@
 .pr-table tr { break-inside: avoid; }
 .pr-c-no, .pr-c-chk, .pr-c-num { width: 2.2em; color: #888; text-align: center !important; font-variant-numeric: tabular-nums; }
 .pr-c-yr { white-space: nowrap; color: #888; font-size: .85em; }
+/* 單字欄：寬度至少為收錄單字中最寬的一個字 (--pr-wcol 由 tools.js 量測，單位 em 跟著字級縮放)；
+   單字本身不跳行，多種拼法只在「/」後 (<wbr>) 或空白處換行；表頭文字不拆字 */
+.pr-table th { white-space: nowrap; }
+.pr-table td.pr-w { overflow-wrap: normal; word-break: normal; hyphens: manual; width: calc(var(--pr-wcol, 0em) + 10px); }
+/* 手機預覽放不下整張表時，紙張跟著表格加寬 (預覽區可左右捲動)，不讓表格超出紙張 */
+.pr-sheet.pr-compact, .pr-sheet.pr-exam { min-width: min-content; }
 .pr-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pr-cmp h4 { margin: 4px 0 0; font-size: .8em; color: #666; }
 .pr-cmp ol { margin: 0; padding-left: 1.3em; }

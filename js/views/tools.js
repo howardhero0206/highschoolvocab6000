@@ -33,6 +33,25 @@ const TABS = [
 ];
 const LS_TOOLS = LS_PREFIX + 'tools.v1';   // 列印與朗讀的選項(不含學習紀錄)
 const MAX_PRINT = 1200;
+
+/* 列印表格 (精簡單字表／考前重點清單) 的單字欄：
+   欄寬＝收錄的全部單字中「最寬的一個字」(依資料及裝置字型量測，不寫死)，單字本身不跳行；
+   多種拼法 (subway/underground/metro) 只在「/」後換行，帶括號的人稱代名詞只在空白處換行。 */
+export const wordTokens = h => String(h || '').replace(/\//g, '/ ').split(/\s+/).filter(Boolean);
+export const wordCellHTML = h => esc(h).replace(/\//g, '/<wbr>');
+let wcolCache = null;
+export function wordColEm(entries) {
+  const fam = (getComputedStyle(document.documentElement).getPropertyValue('--font-serif') || '').trim() || 'serif';
+  if (wcolCache && wcolCache.fam === fam && wcolCache.list === entries) return wcolCache;
+  let em = 0, word = '';
+  try {
+    const cx = document.createElement('canvas').getContext('2d');
+    cx.font = `700 100px ${fam}`;   // 與 .pr-w 相同：粗體襯線字
+    for (const e of entries || []) for (const t of wordTokens(e.headword)) { const w = cx.measureText(t).width / 100; if (w > em) { em = w; word = t; } }
+  } catch (err) { em = 0; }
+  wcolCache = { fam, list: entries, em: em ? Math.ceil(em * 100) / 100 + 0.1 : 0, word };
+  return wcolCache;
+}
 export const FORMATS = Object.freeze([
   { key: 'full', label: '完整講義', unit: 'entry', desc: '單字、詞性、全部所選字義、例句與出處。' },
   { key: 'compact', label: '精簡單字表', unit: 'entry', desc: '一行一個單字的表格，適合快速瀏覽。' },
@@ -160,9 +179,10 @@ export function createToolsView(root) {
     let body = '', count = 0, skipped = 0, truncated = false;
     const groups = sel.groups;
     const cap = list => { if (list.length > MAX_PRINT) { truncated = true; return list.slice(0, MAX_PRINT); } return list; };
+    const wcol = (f.key === 'compact' || f.key === 'exam') && P.show.en ? wordColEm(getData().allEntries).em : 0;
     if (f.key === 'full') {
       const gs = cap(groups); count = gs.length;
-      body = gs.map((g, i) => `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${P.show.en ? esc(g.e.headword) : '＿＿＿＿'}</span>${P.show.pos && (g.e.pos || []).length ? ` <span class="pr-pos">${esc(g.e.pos.map(p => p + '.').join(' '))}</span>` : ''}<span class="pr-yrs">${g.e._.years.join('・')}</span></h3>
+      body = gs.map((g, i) => `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${P.show.en ? esc(g.e.headword) : '＿＿＿＿'}</span>${P.show.pos && (g.e.pos || []).length ? ` <span class="pr-pos">${esc(g.e.pos.map(p => p + '.').join(' '))}</span>` : ''}<span class="pr-yrs">Level ${g.e.ceecLevel}</span></h3>
         <ol class="pr-senses">${g.senses.map(s => `<li>${s.kind !== 'original' ? '<span class="pr-kind">延伸</span>' : ''}${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${P.show.zh ? esc(meanOf(s)) : '＿＿＿＿＿＿'}
           ${P.show.ex && s.example && s.example.en ? `<div class="pr-ex" lang="en">${esc(s.example.en)}</div>` : ''}${P.show.exZh && s.example && s.example.zh ? `<div class="pr-ex-zh">${esc(s.example.zh)}</div>` : ''}
           ${P.show.src ? `<div class="pr-src">${esc(srcText(s))}</div>` : ''}${P.show.notes ? noteHTML('s:' + s.senseId) : ''}</li>`).join('')}</ol>
@@ -170,14 +190,14 @@ export function createToolsView(root) {
     } else if (f.key === 'compact' || f.key === 'exam') {
       const gs = cap(groups); count = gs.length;
       const exam = f.key === 'exam';
-      body = `<table class="pr-table"><thead><tr>${exam ? '<th class="pr-c-chk">✓</th>' : '<th class="pr-c-no">#</th>'}${P.show.en ? '<th>單字</th>' : ''}${P.show.pos ? '<th>詞性</th>' : ''}${P.show.zh ? '<th>中文意思</th>' : ''}${exam ? '<th>年度數</th><th>熟悉度</th>' : P.show.src ? '<th>年度</th>' : ''}</tr></thead><tbody>
-        ${gs.map((g, i) => `<tr>${exam ? '<td class="pr-c-chk">□</td>' : `<td class="pr-c-no">${i + 1}</td>`}${P.show.en ? `<td lang="en" class="pr-w">${esc(g.e.headword)}</td>` : ''}${P.show.pos ? `<td class="pr-pos">${esc([...new Set(g.senses.map(posOf).filter(Boolean))].join(' '))}</td>` : ''}${P.show.zh ? `<td>${esc(g.senses.map(meanOf).join('；'))}${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</td>` : ''}${exam ? `<td class="pr-c-num">${g.e._.years.length}</td><td>${esc(levelLabel(entryLevel(g.e)))}</td>` : P.show.src ? `<td class="pr-c-yr">${g.e._.years.join('・')}</td>` : ''}</tr>${P.perPage && (i + 1) % P.perPage === 0 && i + 1 < gs.length ? '</tbody></table><div class="pr-break" aria-hidden="true"></div><table class="pr-table"><tbody>' : ''}`).join('')}</tbody></table>`;
+      body = `<table class="pr-table"><thead><tr>${exam ? '<th class="pr-c-chk">✓</th>' : '<th class="pr-c-no">#</th>'}${P.show.en ? '<th>單字</th>' : ''}${P.show.pos ? '<th>詞性</th>' : ''}${P.show.zh ? '<th>中文意思</th>' : ''}${exam ? '<th class="pr-c-yr">級別</th><th>熟悉度</th>' : P.show.src ? '<th class="pr-c-yr">級別</th>' : ''}</tr></thead><tbody>
+        ${gs.map((g, i) => `<tr>${exam ? '<td class="pr-c-chk">□</td>' : `<td class="pr-c-no">${i + 1}</td>`}${P.show.en ? `<td lang="en" class="pr-w">${wordCellHTML(g.e.headword)}</td>` : ''}${P.show.pos ? `<td class="pr-pos">${esc([...new Set(g.senses.map(posOf).filter(Boolean))].join(' '))}</td>` : ''}${P.show.zh ? `<td>${esc(g.senses.map(meanOf).join('；'))}${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</td>` : ''}${exam ? `<td class="pr-c-yr">Level ${g.e.ceecLevel}</td><td>${esc(levelLabel(entryLevel(g.e)))}</td>` : P.show.src ? `<td class="pr-c-yr">Level ${g.e.ceecLevel}</td>` : ''}</tr>${P.perPage && (i + 1) % P.perPage === 0 && i + 1 < gs.length ? '</tbody></table><div class="pr-break" aria-hidden="true"></div><table class="pr-table"><tbody>' : ''}`).join('')}</tbody></table>`;
     } else if (f.key === 'poly') {
       const gs = cap(groups.filter(g => g.senses.length >= 2)); count = gs.length; skipped = groups.length - gs.length;
       body = gs.map((g, i) => {
         const o = g.senses.filter(s => s.kind === 'original'), x = g.senses.filter(s => s.kind !== 'original');
         const li = s => `<li>${P.show.pos && posOf(s) ? `<span class="pr-pos">${esc(posOf(s))}</span> ` : ''}${esc(meanOf(s))}${P.show.src && s.kind === 'original' ? ` <span class="pr-src-i">${esc(srcText(s))}</span>` : ''}${P.show.ex && s.example && s.example.en ? `<div class="pr-ex" lang="en">${esc(s.example.en)}</div>` : ''}${P.show.exZh && s.example && s.example.zh ? `<div class="pr-ex-zh">${esc(s.example.zh)}</div>` : ''}</li>`;
-        return `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${esc(g.e.headword)}</span><span class="pr-yrs">${g.senses.length} 個字義・${g.e._.years.join('・')}</span></h3>
+        return `<article class="pr-entry"><h3 class="pr-head"><span lang="en" class="pr-w">${esc(g.e.headword)}</span><span class="pr-yrs">${g.senses.length} 個字義・Level ${g.e.ceecLevel}</span></h3>
           <div class="pr-cmp"><div><h4>一般字義</h4><ol>${o.map(li).join('') || '<li>—</li>'}</ol></div><div><h4>熟字僻義</h4><ol>${x.map(li).join('') || '<li>—</li>'}</ol></div></div>
           ${P.show.notes ? noteHTML('e:' + g.e.entryId) : ''}</article>${brk(i, gs.length)}`;
       }).join('');
@@ -200,7 +220,7 @@ export function createToolsView(root) {
         <ol class="pr-practice ${kind}">${items.map((it, i) => `<li><div class="pr-q">${it.q}</div><div class="pr-a">${showA ? `<span class="pr-ans">${it.a}</span>` : '<span class="pr-line"></span>'}</div></li>${brk(i, items.length)}`).join('')}</ol>
         ${!showA && P.show.answers && items.length ? `<section class="pr-key"><h3>解答(${esc(label)})</h3><ol>${items.map(it => `<li>${it.a}</li>`).join('')}</ol></section>` : ''}`;
     }
-    return { count, skipped, truncated, html: `<div class="pr-sheet pr-${f.key} pr-f-${P.font} pr-cols-${P.cols}" lang="zh-Hant">
+    return { count, skipped, truncated, html: `<div class="pr-sheet pr-${f.key} pr-f-${P.font} pr-cols-${P.cols}" lang="zh-Hant"${wcol ? ` style="--pr-wcol:${wcol}em"` : ''}>
       <header class="pr-title"><h2>${esc(title)}${f.key === 'teacher' ? '<span class="pr-badge">教師答案版</span>' : ''}</h2><p>${esc(meta)}・${fmtNum(count)} 項</p></header>
       ${body || '<p>這個範圍沒有可列印的內容。</p>'}
       <footer class="pr-foot">${esc(SITE.name)}・大考中心高中英文參考詞彙表 Level 1～6</footer></div>` };
