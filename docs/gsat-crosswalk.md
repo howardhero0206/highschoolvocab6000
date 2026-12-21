@@ -3,8 +3,9 @@
 Howard 2026-12-19 決定方案 A (兩段上線) 及 X-2～X-7；2026-12-21 授權 G1 修正 (G1-01～13)，並決定 4 筆收錄邊界；
 同日 08:58 授權 G3 字義層匯入。本文件說明資料流程、核准方式及工具。
 
-目前狀態 (2026-12-21)：**G3 字義層已匯入，待 Howard 重新抽查核准**。對照檔規則 1.2.0、雜湊版本 3；沒有核准紀錄，
-`data/gsat/crosswalk.json` 不輸出 (本分支學生端顯示「建置中」；正式站仍是 G1 版直到合併)。
+目前狀態 (2026-12-21)：**G3 字義層已由 Howard 抽查核准** (09:46 抽查表 32 列「全部通過」，direct，雜湊 v3 6bd9bbb1deb5)。
+對照檔規則 1.2.0、雜湊版本 3；核准 headword、pos、sense 三層，`data/gsat/crosswalk.json` 為執行期格式 3
+(正式站在合併部署前仍是 G1 版)。抽查檔在 `content/crosswalk/spot-check/2026-12-21-g3/`。
 G1 新版的核准 (Howard 06:50，雜湊 v2 60f2bffd8c74，642 筆／578 詞條／高頻 49，PR #50 合併為 main 773289f) 已移到
 `content/crosswalk/history/2026-12-21/` (含核准版對照檔，也是 G2 字義審查包的送審版本)；抽查檔仍在 `content/crosswalk/spot-check/2026-12-21/`。
 Howard 2026-12-21 08:57 G2 待決項目回覆「howard全部通過」：note (R114-0089，原卷 be noted for) 比照 decay、swell 移出 (Howard 決定 drop)；
@@ -44,7 +45,7 @@ gsatvocabulary (唯讀，固定 commit)          本站 data/ (官方詞表＋�
 |---|---|---|
 | headword | GSAT 詞頭正規化後與官方 forms 完全相同 (不做詞形還原) | Howard 抽查核准後上線 |
 | pos | 再加上原題義詞性與**命中詞形所屬**的本站已核准字義詞性有交集 (vt／vi 歸為 v；分詞 pp 不算動詞) | Howard 抽查核准後上線 |
-| sense | 每個詞性層對照再判定考題用的本站字義：`review`＝match (`sense`＝senseId，須為候選之一) 或 no-match (本站未收錄) | G3：Howard 重新抽查核准後上線 |
+| sense | 每個詞性層對照再判定考題用的本站字義：`review`＝match (`sense`＝senseId，須為候選之一) 或 no-match (本站未收錄) | G3：Howard 2026-12-21 09:46 抽查核准 |
 
 - 只以原題義 (GSAT senseId 結尾 `-O`) 判定；延伸義、補充義不算。
 - 詞形範圍 (G1-10)：generate、verify、build_data 都用「官方 searchForms＋已核准詞形」比對詞頭；詞性只查命中詞形 (formId) 底下的已核准字義。

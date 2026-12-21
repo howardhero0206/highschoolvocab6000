@@ -349,6 +349,11 @@
  },
  "files": [
   {
+   "path": "gsat/crosswalk.json",
+   "bytes": 53507,
+   "sha256": "10f998c3cd72a7e14aad8ba73bdbce58dba949ed1c1152983bad746a390b9843"
+  },
+  {
    "path": "levels/L1/detail-01.json",
    "bytes": 188316,
    "sha256": "fb03c75555f5778060910358191c83c4fbfd62d85ad6fab9f2fa9f673f59357a"
@@ -1162,13 +1167,17 @@
  "crosswalk": {
   "crosswalkId": "gsat-111-115",
   "rulesVersion": "1.2.0",
-  "layers": [],
+  "layers": [
+   "headword",
+   "pos",
+   "sense"
+  ],
   "linkedEntries": 577,
   "linkedRecords": 641,
   "highFrequencyEntries": 49,
   "pendingRecords": 0,
-  "path": null,
-  "version": null,
+  "path": "gsat/crosswalk.json",
+  "version": "6bd9bbb1deb5",
   "sense": {
    "matchLinks": 594,
    "noMatchLinks": 35,
