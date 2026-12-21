@@ -255,6 +255,9 @@ body.fc-studying { overscroll-behavior-y: contain; }
 /* 背面 */
 .fc-back-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
 .fc-back-title { flex: 1; min-width: 0; }
+/* 學測年度 (樣式沿用字庫的 .gsat-badge／.sense-gsat) */
+.fc-back-gsat { margin-top: 4px; }
+.fc-sense-top .sense-gsat { margin-left: 0; }
 .fc-back-word { font-family: var(--font-serif); font-weight: 600; font-size: calc(30px * var(--fs) * var(--cf)); line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .fc-result { display: flex; gap: 8px; align-items: flex-start; border-radius: 12px; padding: 9px 12px; font-size: calc(14px * var(--fs)); margin: 6px 0 10px; }
 .fc-result.ok { background: var(--fc-good-soft); color: var(--accent-ink); font-weight: 600; }

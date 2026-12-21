@@ -19,6 +19,7 @@
      G10 (G1-12) 錯誤資料降級：執行期對照檔標頭正確但含空值列 (manifest 雜湊也一致) → 學測對照顯示建置中、字庫照常載入、沒有頁面錯誤
      G11 (G3) 字義層：每筆詞性相符的出處標示考題字義 (與資料逐筆相同) 或「本站未收錄」；只有詞頭相符不標；
          字庫字義旁「學測 年度」標籤＝該字義經確認的學年度；CSV 有考題字義欄
+     G12 單字卡 (與智慧複習共用卡面)：正面標示詞條出現的學測年度、背面另標考題字義的年度 (只標學年度)；7 種模式；設定可關閉
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
@@ -236,6 +237,94 @@ try {
     ok('[G11] 字庫 emerge：考題字義旁的「學測 年度」標籤與資料相同，其他字義沒有', hw.want.length > 0 && JSON.stringify(chips) === JSON.stringify(hw.want), JSON.stringify(chips));
     await shot(p, 'phone-library-sense-chip');
     ok('[G11] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  }
+  /* G12 單字卡 (智慧複習共用卡面)：學測年度，只標學年度 */
+  {
+    /* 從歷屆高頻交接到單字卡；已有未完成的一輪時選「放棄並開始新的一輪」 */
+    const startCards = async () => {
+      await go(p, '#/gsat?tab=freq', '[data-gs-list]');
+      await p.click('[data-gs="minYears"][data-v="2"]'); await p.waitForTimeout(200);
+      await p.click('[data-gsa="flashcards"]');
+      await p.waitForSelector('.fc-front .fc-word, .modal .modal-actions .btn.primary', { timeout: 30000 });
+      if (await p.locator('.modal .modal-actions .btn.primary').count()) await p.click('.modal .modal-actions .btn.primary');
+    };
+    await startCards();
+    await p.waitForSelector('.fc-front .fc-word', { timeout: 30000 });
+    /* 目前這張卡：正面＝詞條學年度；背面＝詞條學年度＋各字義經確認的學年度 (兩面都在 DOM，背面 inert) */
+    const cardChk = () => ev(p, async M => {
+      const d = (await import(M + 'data.js')).getData();
+      const yrs = ys => (ys && ys.length ? `學測 ${ys.join('・')}` : '');
+      const sn = [...document.querySelectorAll('.fc-back .fc-sense[data-sid]')];
+      const e = d.byId.get(sn[0].dataset.sid.replace(/-S\d{3}$/, ''));
+      const front = [...document.querySelectorAll('.fc-front .fc-gsat')].map(n => n.textContent);
+      const head = [...document.querySelectorAll('.fc-back .fc-back-gsat .gsat-badge')].map(n => n.textContent);
+      const senses = sn.map(n => ({ want: yrs(d.senseById.get(n.dataset.sid)._.gsatYears), got: [...n.querySelectorAll('.fc-sense-gsat')].map(x => x.textContent).join('|') }));
+      const want = yrs(e._.years);
+      return { w: e.headword, want, ok: JSON.stringify(front) === JSON.stringify(want ? [want] : []) && JSON.stringify(head) === JSON.stringify(want ? [want] : []) && senses.every(x => x.want === x.got),
+        sense: senses.filter(x => x.got).length, plain: senses.filter(x => !x.got).length, front: front.join('|') };
+    }, M);
+    const seen = [];
+    for (let i = 0; i < 8; i++) {
+      seen.push(await cardChk());
+      if (!(await p.locator('[data-fc="skip"]').count())) break;
+      await p.click('[data-fc="skip"]'); await p.waitForTimeout(250);
+      if (!(await p.locator('.fc-front .fc-word').count())) break;
+    }
+    ok('[G12] 單字卡正面標示詞條出現的學測年度、背面另標考題字義的年度，與資料逐張相同', seen.length >= 5 && seen.every(x => x.ok && x.want) && seen.some(x => x.sense),
+      seen.map(x => `${x.w} ${x.front}${x.ok ? '' : ' ✗'}`).slice(0, 6).join('；'));
+    /* 卡面模組：每種學習模式、有／沒有學測出處、設定開／關 */
+    const R = await ev(p, async M => {
+      const d = (await import(M + 'data.js')).getData();
+      const F = await import(M + 'flashcards/render.js');
+      const yes = d.entries.find(e => e._.years.length >= 2 && e.senses.length >= 2 && e.senses.some(s => s._.gsatYears.length) && e.senses.some(s => !s._.gsatYears.length));
+      const no = d.entries.find(e => !e._.years.length && e.senses.length);
+      const FC = { frontPos: true, frontSource: false, frontGsat: true, showPos: true, showExEn: true, showExZh: true, showSource: true, showGsat: true, showExtended: true };
+      const ctx = fc => ({ fc, state: {}, speechOK: true, level: () => 0, cloze: () => ({ ok: true, parts: [{ t: 'text', s: 'It is ' }, { t: 'ans', s: 'x' }] }), note: null });
+      const dom = h => { const el = document.createElement('div'); el.innerHTML = h; return el; };
+      const out = [];
+      for (const m of ['en-zh', 'zh-en', 'cloze', 'listen-meaning', 'listen-spell', 'original', 'multi']) {
+        for (const [tag, e] of [['yes', yes], ['no', no]]) {
+          for (const on of [true, false]) {
+            const card = { e: e.entryId, s: (m === 'multi' || m === 'original' ? e.senses : [e.senses[0]]).map(s => s.senseId), u: m === 'multi' || m === 'original' ? 'e' : 's', m, x: m === 'cloze' ? e.senses[0].senseId : undefined };
+            const model = F.cardModel(card, d);
+            const fc = { ...FC, frontGsat: on, showGsat: on };
+            const f = dom(F.frontHTML(card, model, ctx(fc))), b = dom(F.backHTML(card, model, ctx(fc)));
+            const want = on && e._.years.length ? `學測 ${e._.years.join('・')}` : '';
+            const fr = [...f.querySelectorAll('.fc-gsat')].map(n => n.textContent).join('|');
+            const hd = [...b.querySelectorAll('.fc-back-gsat .gsat-badge')].map(n => n.textContent).join('|');
+            const sOk = [...b.querySelectorAll('.fc-sense[data-sid]')].every(n => [...n.querySelectorAll('.fc-sense-gsat')].map(x => x.textContent).join('|') === (on && d.senseById.get(n.dataset.sid)._.gsatYears.length ? `學測 ${d.senseById.get(n.dataset.sid)._.gsatYears.join('・')}` : ''));
+            const noType = !/題|閱讀|詞彙|綜合|混合|篇章/.test(fr + hd + [...b.querySelectorAll('.fc-sense-gsat')].map(n => n.textContent).join(''));
+            out.push({ k: `${m}/${tag}/${on ? 'on' : 'off'}`, ok: fr === want && hd === want && sOk && noType });
+          }
+        }
+      }
+      return { yes: yes.headword, no: no.headword, bad: out.filter(x => !x.ok).map(x => x.k), n: out.length };
+    }, M);
+    ok('[G12] 卡面 7 種模式：有學測出處才標年度 (只標學年度，不標題型)；設定關閉後不顯示', R.n === 28 && !R.bad.length, `${R.yes}／${R.no}；${R.bad.join(',') || '28 種組合全部相同'}`);
+    /* 設定：正面、背面各有「顯示學測年度」開關 (預設開啟)，關閉後卡面立即不顯示 */
+    await startCards();
+    await p.waitForSelector('.fc-front .fc-gsat', { timeout: 30000 });
+    await shot(p, 'phone-flashcard-gsat-front');
+    await p.keyboard.press('Space'); await p.waitForTimeout(700);
+    await shot(p, 'phone-flashcard-gsat-back');
+    await p.keyboard.press('Space'); await p.waitForTimeout(500);
+    await p.click('[data-fc="open-settings"]'); await p.waitForSelector('[data-fcset="frontGsat"]');
+    const sw = await ev(p, () => ['frontGsat', 'showGsat'].map(k => { const i = document.querySelector(`[data-fcset="${k}"]`); return { k, on: i.checked, t: i.closest('.switch-row').querySelector('.t').textContent, g: i.closest('.fgroup').querySelector('.fgroup-title').textContent }; }));
+    ok('[G12] 單字卡設定：卡片正面、卡片背面各有「顯示學測年度」(預設開啟)', sw[0].on && sw[1].on && sw.every(x => x.t === '顯示學測年度') && sw[0].g === '卡片正面' && sw[1].g === '卡片背面', JSON.stringify(sw));
+    await p.locator('[data-fcset="frontGsat"]').evaluate(i => i.click()); await p.locator('[data-fcset="showGsat"]').evaluate(i => i.click()); await p.waitForTimeout(400);
+    const off = await ev(p, () => document.querySelectorAll('.fc-gsat, .fc-back-gsat, .fc-sense-gsat').length);
+    await p.locator('[data-fcset="frontGsat"]').evaluate(i => i.click()); await p.locator('[data-fcset="showGsat"]').evaluate(i => i.click()); await p.waitForTimeout(400);
+    const back = await ev(p, () => document.querySelectorAll('.fc-front .fc-gsat').length);
+    ok('[G12] 關閉後卡面不顯示學測年度，重新開啟後恢復', off === 0 && back === 1, `${off}／${back}`);
+    await p.click('[data-fcset-act="close"]').catch(() => {}); await p.waitForTimeout(300);
+    /* axe 只檢查卡面 (正面、翻面後的背面)；卡片下方評價按鈕的對比是既有問題，不在本項範圍 */
+    const axeFace = async sel => (AXE ? ev(p, async sel => { const r = await window.axe.run({ include: [[sel]] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }); return r.violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => `${v.id}(${v.nodes.length}) ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' / ')}`); }, sel) : null);
+    if (AXE && !(await ev(p, () => !!window.axe))) await p.addScriptTag({ content: AXE });
+    const a1 = await axeFace('.fc-front');
+    await p.keyboard.press('Space'); await p.waitForTimeout(700);
+    const a2 = await axeFace('.fc-back');
+    axeOk('[G12] axe：單字卡卡面 (正面、背面的學測年度)', a1 === null ? null : [...a1, ...a2]);
+    ok('[G12] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
   }
   /* G06 其他入口 */
   {

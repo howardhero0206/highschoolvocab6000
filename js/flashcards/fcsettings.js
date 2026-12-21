@@ -26,16 +26,18 @@ export const REPEATS = [1, 2, 3];
 export const FC_DISPLAY = [
   { key: 'frontPos', side: 'front', label: '詞性', desc: '在正面顯示詞性提示。' },
   { key: 'frontSource', side: 'front', label: '官方級別', desc: '在正面顯示官方級別 (Level 1～6)。' },
+  { key: 'frontGsat', side: 'front', label: '學測年度', desc: '在正面顯示這個單字出現過的學測學年度 (111～115，只標年度)。' },
   { key: 'showPos', side: 'back', label: '詞性', desc: '背面字義前的詞性標示。' },
   { key: 'showExEn', side: 'back', label: '英文例句', desc: '背面每個字義的英文例句。' },
   { key: 'showExZh', side: 'back', label: '中文翻譯', desc: '例句的中文翻譯；例句挖空的正面提示也會依此設定。' },
   { key: 'showSource', side: 'back', label: '官方級別', desc: '在背面顯示官方級別 (Level 1～6)。' },
+  { key: 'showGsat', side: 'back', label: '學測年度', desc: '在背面顯示單字出現過的學測學年度；考題用的字義另外標示是哪幾個學年度 (經人工確認)。' },
   { key: 'showExtended', side: 'back', label: '熟字僻義', desc: '「全部詞條」卡片背面的熟字僻義；關閉後可在卡片上個別展開，未展開的字義不會被評價。「一般字義」模式一律只評價學測考過的字義，其他字義展開後僅供查看。' },
 ];
 
 const DEFAULTS = {
-  frontPos: true, frontSource: false,
-  showPos: true, showExEn: true, showExZh: true, showSource: true, showExtended: true,
+  frontPos: true, frontSource: false, frontGsat: true,
+  showPos: true, showExEn: true, showExZh: true, showSource: true, showGsat: true, showExtended: true,
   autoFlip: false, autoFlipSec: 5,
   cardFont: 'md',
   reduceMotion: false,
@@ -45,7 +47,7 @@ const DEFAULTS = {
   gestureHintSeen: false,
   mergeGroups: true,      // 同義不同詞形合併成一張卡 (預設)
 };
-const BOOL = ['mergeGroups', 'frontPos', 'frontSource', 'showPos', 'showExEn', 'showExZh', 'showSource', 'showExtended', 'autoFlip', 'reduceMotion', 'autoSpeak', 'autoSpeakExample', 'gestureHintSeen'];
+const BOOL = ['mergeGroups', 'frontPos', 'frontSource', 'frontGsat', 'showPos', 'showExEn', 'showExZh', 'showSource', 'showGsat', 'showExtended', 'autoFlip', 'reduceMotion', 'autoSpeak', 'autoSpeakExample', 'gestureHintSeen'];
 
 function sanitize(s) {
   const out = {};
