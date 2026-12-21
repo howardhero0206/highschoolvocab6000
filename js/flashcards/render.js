@@ -93,6 +93,17 @@ export function maskedHTML(text, targets) {
 }
 
 /* ------------------------------ 共用片段 ------------------------------ */
+/* 學測年度 (只標學年度，不標題型)。詞條＝出現在哪幾個學年度的學測；字義＝經人工確認為考題用字義的學年度。
+   沒有對照資料 (或未出現) 時不顯示。與字庫的「學測」標籤相同 */
+function gsatEntryChip(e) {
+  const ys = (e && e._ && e._.years) || [];
+  return ys.length ? `<span class="gsat-badge fc-gsat" title="這個單字出現在 ${ys.join('、')} 學年度學測">學測 ${esc(ys.join('・'))}</span>` : '';
+}
+function gsatSenseChip(s) {
+  const ys = (s && s._ && s._.gsatYears) || [];
+  return ys.length ? `<span class="sense-gsat fc-sense-gsat" title="這個字義是 ${ys.join('、')} 學年度學測考題用的字義 (經人工確認)">學測 ${esc(ys.join('・'))}</span>` : '';
+}
+function frontGsat(model, fc) { return fc.frontGsat ? gsatEntryChip(model.e) : ''; }
 function kindChip(s) {
   const orig = s.kind === 'original';
   return `<span class="fc-kind${orig ? ' orig' : ''}">${esc(s.slotLabel || KIND_LABELS[s.kind] || '')}</span>`;
@@ -140,7 +151,8 @@ export function frontHTML(card, model, ctx) {
       return `<div class="fc-front-main fc-zh-front">
         <p class="fc-prompt">${model.single ? '這個字義的英文是？' : '這些字義屬於哪個英文詞條？'}</p>
         <ul class="fc-zh-list${model.single ? ' single' : ''}">${lines}</ul>
-        ${model.single ? `<div class="fc-front-meta">${kindChip(s0)}${fc.frontSource ? `<span class="fc-src-line">${esc(srcText(s0))}</span>` : ''}</div>` : (fc.frontSource ? `<div class="fc-front-meta"><span class="fc-src-line">${esc(model.e._.years.join('、'))} 學測</span></div>` : '')}
+        ${model.single ? `<div class="fc-front-meta">${kindChip(s0)}${fc.frontSource ? `<span class="fc-src-line">${esc(srcText(s0))}</span>` : ''}${frontGsat(model, fc)}</div>`
+          : (fc.frontSource || frontGsat(model, fc) ? `<div class="fc-front-meta">${fc.frontSource ? `<span class="fc-src-line">Level ${esc(model.e.ceecLevel)}</span>` : ''}${frontGsat(model, fc)}</div>` : '')}
       </div>`;
     }
     case 'cloze': {
@@ -151,7 +163,7 @@ export function frontHTML(card, model, ctx) {
         <p class="fc-prompt">依照例句上下文，填入適當的字詞</p>
         <p class="fc-cloze" lang="en">${clozeHTML(r.parts, false, st.hint)}</p>
         ${fc.showExZh && cs.example && cs.example.zh ? `<p class="fc-cloze-zh">${esc(cs.example.zh)}</p>` : ''}
-        <div class="fc-front-meta">${fc.frontPos && cs.posRaw ? `<span class="fc-pos-tag" lang="en">${esc(cs.posRaw)}</span>` : ''}${kindChip(cs)}${fc.frontSource ? `<span class="fc-src-line">${esc(srcText(cs))}</span>` : ''}
+        <div class="fc-front-meta">${fc.frontPos && cs.posRaw ? `<span class="fc-pos-tag" lang="en">${esc(cs.posRaw)}</span>` : ''}${kindChip(cs)}${fc.frontSource ? `<span class="fc-src-line">${esc(srcText(cs))}</span>` : ''}${frontGsat(model, fc)}
           ${st.hint ? '' : `<button type="button" class="link-btn fc-hint-btn" data-fc="hint">提示首字母</button>`}</div>
       </div>`;
     }
@@ -169,7 +181,7 @@ export function frontHTML(card, model, ctx) {
             <button type="submit" class="btn primary">檢查</button>
           </form>
           <p class="fc-spell-meta">共 ${len} 個字元${st.hint ? `・首字母 <b lang="en">${esc(model.target[0])}</b>` : `・<button type="button" class="link-btn" data-fc="hint">提示首字母</button>`}</p>` : ''}
-        ${fc.frontPos && pos ? `<div class="fc-front-meta"><span class="fc-pos-tag" lang="en">${esc(pos)}</span></div>` : ''}
+        ${(fc.frontPos && pos) || frontGsat(model, fc) ? `<div class="fc-front-meta">${fc.frontPos && pos ? `<span class="fc-pos-tag" lang="en">${esc(pos)}</span>` : ''}${frontGsat(model, fc)}</div>` : ''}
       </div>`;
     }
     default: { // en-zh、original、multi
@@ -187,7 +199,7 @@ export function frontHTML(card, model, ctx) {
           ? `<div class="fc-count">只評價一般字義 ${origCount} 個${origCount > 1 ? '(可分別評價)' : ''}・其他 ${model.senses.length - origCount} 個字義可展開查看</div>`
           : card.m === 'multi' || (!model.single && model.senses.length > 1) ? `<div class="fc-count">共 ${model.senses.length} 個字義・翻面後可分別評價</div>` : ''}
         ${showSrc ? `<div class="fc-src-line">${esc(model.single || isOrig ? srcText(srcFor) : 'Level ' + model.e.ceecLevel)}</div>` : ''}
-        ${model.single && !isOrig ? `<div class="fc-front-meta">${kindChip(s0)}</div>` : ''}
+        ${(model.single && !isOrig) || frontGsat(model, fc) ? `<div class="fc-front-meta">${model.single && !isOrig ? kindChip(s0) : ''}${frontGsat(model, fc)}</div>` : ''}
       </div>`;
     }
   }
@@ -215,7 +227,7 @@ export function backHTML(card, model, ctx) {
       <p class="fc-view-note">${icon('info', 'icon-sm')}以下字義僅供查看，不會評價，也不會改變熟悉度。</p>
       <ul class="fc-senses view">${vis.view.map(s => senseItem(s, card, ctx, false)).join('')}</ul></div>` : '';
   return `<div class="fc-back-head">
-      <div class="fc-back-title"><div class="fc-back-word" lang="en">${esc(model.target)}</div>${fromLine(model)}</div>
+      <div class="fc-back-title"><div class="fc-back-word" lang="en">${esc(model.target)}</div>${fromLine(model)}${fc.showGsat && gsatEntryChip(model.e) ? `<div class="fc-back-gsat">${gsatEntryChip(model.e)}</div>` : ''}</div>
       ${speakBtn('播放單字發音', 'speak', '', 'fc-speak')}
     </div>
     ${top}
@@ -233,7 +245,7 @@ function senseItem(s, card, ctx, perSense) {
   const ex = s.example || {};
   const pr = (st.ps && st.ps[s.senseId]) || '';
   return `<li class="fc-sense${s.kind === 'original' ? ' orig' : ''}" data-sid="${esc(s.senseId)}">
-    <div class="fc-sense-top">${kindChip(s)}${fc.showSource ? `<span class="fc-src">${esc(srcText(s))}</span>` : ''}${levelTag(ctx.level(s.senseId))}</div>
+    <div class="fc-sense-top">${kindChip(s)}${fc.showGsat ? gsatSenseChip(s) : ''}${fc.showSource ? `<span class="fc-src">${esc(srcText(s))}</span>` : ''}${levelTag(ctx.level(s.senseId))}</div>
     <p class="fc-def">${fc.showPos && sp.pos ? `<span class="sense-pos" lang="en">${esc(sp.pos)}</span>${esc(sp.gap)}` : ''}${esc(sp.rest)}</p>
     ${fc.showExEn && ex.en ? `<p class="fc-ex-en" lang="en">${esc(ex.en)}${speakBtn('播放例句', 'speak-ex', `data-sid="${esc(s.senseId)}"`, 'fc-ex-speak')}</p>` : ''}
     ${fc.showExZh && ex.zh ? `<p class="fc-ex-zh">${esc(ex.zh)}</p>` : ''}
