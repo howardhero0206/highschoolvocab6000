@@ -20,6 +20,10 @@
       兩版對照檔逐筆差異 (複審用)
   python3 tools/gsat_crosswalk.py pack --gsat <gsatvocabulary/lab> --out <資料夾>
       產生 Howard 抽查表 (詞頭／詞性層) 及 ChatGPT 字義層審查包 (輸出到 repo 以外)
+  python3 tools/gsat_crosswalk.py import-senses --base <送審版對照檔> --review <G2 審查結果資料夾> [--rereview <定向複核 CSV>] [--howard <Howard 判定 JSON>]
+      匯入字義層審查 (G3)：ChatGPT 逐筆判定 (6 個 PART CSV)＋定向複核改判＋Howard 判定 → content/crosswalk/GSAT_SENSE_REVIEW.json
+      會拒絕：前 14 欄 (出處、候選字義等) 與送審版不符、判定或 senseId 不合法 (MATCH 必須是候選之一)、單位重複或缺漏、仍有 NEED-HOWARD。
+      匯入後執行 generate 套用 (POS-WRONG 須先由 Howard 決定移出詞性層)。
 本工具只讀 GSAT Vocabulary Lab，絕不修改或推送該 repo。
 """
 import argparse
@@ -54,7 +58,7 @@ def cmd_generate(a, write=True):
         sys.exit('需要 GSAT 快照的完整 commit (--commit 或 git 資料夾)。')
     content = Path(a.out).parent.parent
     try:
-        doc = X.generate(a.gsat, a.data, commit, X.load_overrides(content), X.load_review(content))
+        doc = X.generate(a.gsat, a.data, commit, X.load_overrides(content), X.load_review(content), X.load_sense_review(content))
     except ValueError as e:
         sys.exit(f'✗ 無法產生對照檔：{e}')
     errs = X.validate(doc, X.load_target(a.data), content)
@@ -66,8 +70,10 @@ def cmd_generate(a, write=True):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_bytes(b)
         c = doc['counts']
+        sn = c.get('sense')
+        sx = f"；字義判定 match {sn['matchLinks']}、no-match {sn['noMatchLinks']} (考題字義 {sn['confirmedSenses']} 個)" if sn else ''
         print(f"已產生 {a.out}：GSAT {c['records']} 筆出處 → 對照 {c['linkedRecords']} 筆 (詞性相符 {c['posRecords']}、只有詞頭 {c['headwordOnlyRecords']}、"
-              f"待 Howard 決定 {c['pendingRecords']})，本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；排除 {c['excluded']}")
+              f"待 Howard 決定 {c['pendingRecords']})，本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；排除 {c['excluded']}{sx}")
     return doc, b
 
 
@@ -95,6 +101,8 @@ def cmd_verify(a):
     c = doc['counts']
     state = f'已核准 {"、".join(layers)} 層 (學生端顯示)' if layers else '尚未核准 (學生端維持「建置中」)'
     pend = f"、待 Howard 決定 {c['pendingRecords']} 筆" if c['pendingRecords'] else ''
+    sn = c.get('sense')
+    pend += f"、字義 match {sn['matchLinks']}／no-match {sn['noMatchLinks']}" if sn else ''
     print(f"✓ 對照檔驗證通過：對照 {c['linkedRecords']} 筆{pend}、本站 {c['linkedEntries']} 詞條、歷屆高頻 {c['highFrequencyEntries']}；"
           f"出處 ID {c['records']} 筆全數覆蓋；雜湊 {X.records_hash(doc)[:12]}；{state}")
 
@@ -126,7 +134,7 @@ def cmd_approve(a):
         sys.exit(f'✗ 不能核准：{len(probs)} 項問題' + (f' (另有 {len(r["changes"])} 項跨版本變更需複審)' if r['changes'] else ''))
     rec = {
         'format': 'vocab6000-lab/gsat-crosswalk-approval', 'formatVersion': 2, 'crosswalkId': doc['crosswalkId'],
-        'rulesVersion': doc['rulesVersion'], 'layers': list(X.LAYERS), 'hashVersion': X.HASH_VERSION,
+        'rulesVersion': doc['rulesVersion'], 'layers': list(X.doc_layers(doc)), 'hashVersion': X.HASH_VERSION,
         'recordsHash': X.records_hash(doc), 'recordCount': len(doc['records']),
         'source': {'commit': doc['source']['commit'], 'lexiconSha256': doc['source']['lexicon']['sha256'],
                    'recordIds': doc['source']['lexicon']['recordIds']},
@@ -136,7 +144,8 @@ def cmd_approve(a):
                       'baseRecordsHash': X.records_hash(base, sheet.get('hashVersion', 1)) if base else None,
                       'items': len(spot.get('items') or []), 'passed': r['counts']['pass'], 'dropped': r['counts']['dropped'],
                       'issues': fails, 'decidedBy': a.by},
-        'noteZh': a.note or 'Howard 抽查詞頭／詞性層通過，核准學生端顯示 (方案 A 第一段)。字義層另經 ChatGPT 判定及 Howard 抽查後才加入。',
+        'noteZh': a.note or ('Howard 抽查詞頭／詞性／字義層通過，核准學生端顯示 (方案 A 第二段)。' if doc.get('senseReview') else
+                             'Howard 抽查詞頭／詞性層通過，核准學生端顯示 (方案 A 第一段)。字義層另經 ChatGPT 判定及 Howard 抽查後才加入。'),
     }
     if a.dry_run:
         print(f'✓ 檢查通過 (未寫入)：{r["mode"]}，{rec["recordCount"]} 筆、雜湊 {rec["recordsHash"][:12]}')
@@ -167,6 +176,150 @@ def cmd_diff(a):
         w.writerow([rid, kind, field, json.dumps(va, ensure_ascii=False), json.dumps(vb, ensure_ascii=False)])
     if a.csv:
         print(f'{len(rows)} 項差異 → {a.csv}')
+
+
+# ---------------- 字義層匯入 (G3) ----------------
+G2_JUDGE = {'MATCH': 'match', 'NO-MATCH': 'no-match', 'POS-WRONG': 'pos-wrong', 'NEED-HOWARD': 'need-howard'}
+G2_COLS = 17        # 送審包欄位數；前 14 欄是送審內容 (不得修改)，後 3 欄是判定、senseId、理由
+
+
+def _read_csv(p):
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return list(csv.reader(f))
+
+
+def _cands(text):
+    return [ln.split('｜')[0].strip() for ln in (text or '').split('\n') if ln.strip()]
+
+
+def import_senses(base, review_dir, rereview=None, howard=None):
+    """G2 審查結果 → 字義審查紀錄 (純函式)。base：送審版對照檔；review_dir：6 個 PART CSV；
+    rereview：定向複核 CSV (只改判列出的單位)；howard：Howard 判定 JSON (NEED-HOWARD 及其他 Howard 決定)。回傳 (紀錄, 問題清單)。"""
+    probs, inputs = [], []
+    links = {}
+    for r in base['records']:
+        for l in r['links']:
+            if l['level'] == 'pos':
+                links.setdefault((r['canonical'], l['entryId']), []).append(l['senses'])
+    files = sorted(Path(review_dir).glob('GSAT字義審查_PART*.csv'))
+    if not files:
+        probs.append(f'{review_dir} 沒有 GSAT字義審查_PART*.csv')
+    items, order = {}, []
+    for f in files:
+        rows = _read_csv(f)
+        inputs.append({'role': 'chatgpt-g2', 'file': f.name, 'sha256': X.file_sha256(f), 'rows': len(rows) - 1})
+        if not rows or len(rows[0]) != G2_COLS:
+            probs.append(f'{f.name}：欄位數應為 {G2_COLS}')
+            continue
+        for i, row in enumerate(rows[1:], 2):
+            tag = f'{f.name} 第 {i} 列'
+            if len(row) != G2_COLS:
+                probs.append(f'{tag}：欄位數錯誤')
+                continue
+            unit, eid, cands = row[0], row[8], _cands(row[11])
+            j, sid, why = G2_JUDGE.get(row[14].strip()), row[15].strip(), row[16].strip()
+            k = (unit, eid)
+            if k in items:
+                probs.append(f'{tag}：{unit} 重複')
+                continue
+            got = links.get(k)
+            if not got:
+                probs.append(f'{tag}：{unit}→{eid} 不是送審版的詞性層對照')
+            elif any(c != cands for c in got) or int(row[10] or -1) != len(cands):
+                probs.append(f'{tag}：{unit} 的候選字義與送審版不同')
+            if j is None:
+                probs.append(f'{tag}：判定 {row[14]!r} 不合法')
+            if j == 'match' and sid not in cands:
+                probs.append(f'{tag}：MATCH 的 senseId {sid!r} 不是候選之一')
+            if j in ('no-match', 'pos-wrong') and sid:
+                probs.append(f'{tag}：{row[14]} 不能填 senseId')
+            if not why:
+                probs.append(f'{tag}：缺少理由')
+            x = {'unit': unit, 'entryId': eid, 'judgment': j, 'source': 'chatgpt-g2', 'reasonZh': why, '_cands': cands}
+            if j == 'match':
+                x['senseId'] = sid
+            items[k] = x
+            order.append(k)
+    missing = sorted(set(links) - set(items))
+    if missing:
+        probs.append(f'送審版有 {len(missing)} 個詞性層審查單位沒有判定：{missing[:5]}')
+    by_unit = {}
+    for k in items:
+        by_unit.setdefault(k[0], []).append(k)
+
+    def change(unit, j, sid, why, src, tag):
+        ks = by_unit.get(unit) or []
+        if len(ks) != 1:
+            probs.append(f'{tag}：{unit} 找不到唯一的審查單位')
+            return
+        x = items[ks[0]]
+        if j not in ('match', 'no-match', 'pos-wrong'):
+            probs.append(f'{tag}：{unit} 判定 {j!r} 不合法')
+            return
+        if j == 'match' and sid not in x['_cands']:
+            probs.append(f'{tag}：{unit} 的 senseId {sid!r} 不是候選之一')
+            return
+        if j != 'match' and sid:
+            probs.append(f'{tag}：{unit} {j} 不能有 senseId')
+            return
+        prev = {k: x[k] for k in ('judgment', 'senseId', 'source') if k in x}
+        x.pop('senseId', None)
+        x.update(judgment=j, source=src, reasonZh=why, previous=prev)
+        if j == 'match':
+            x['senseId'] = sid
+    if rereview:
+        rows = _read_csv(rereview)
+        inputs.append({'role': 'chatgpt-rereview', 'file': Path(rereview).name, 'sha256': X.file_sha256(rereview), 'rows': len(rows) - 1})
+        for i, row in enumerate(rows[1:], 2):
+            if len(row) < 16 or not row[13].strip():
+                probs.append(f'定向複核第 {i} 列：判定空白')
+                continue
+            change(row[2], G2_JUDGE.get(row[13].strip()), row[14].strip(), row[15].strip(), 'chatgpt-rereview', f'定向複核第 {i} 列')
+    hw = None
+    if howard:
+        h = json.loads(Path(howard).read_text(encoding='utf-8'))
+        inputs.append({'role': 'howard', 'file': Path(howard).name, 'sha256': X.file_sha256(howard), 'rows': len(h.get('items') or [])})
+        if h.get('decidedBy') not in X.APPROVERS or not h.get('decidedAt') or not h.get('decisionZh'):
+            probs.append('Howard 判定須有 decidedBy＝Howard Chang、decidedAt、decisionZh')
+        hw = {k: h.get(k) for k in ('decidedBy', 'decidedAt', 'decisionZh')}
+        for i, x in enumerate(h.get('items') or [], 1):
+            change(x.get('unit'), G2_JUDGE.get(str(x.get('judgment')), x.get('judgment')), x.get('senseId') or '', x.get('reasonZh') or '', 'howard', f'Howard 判定第 {i} 項')
+    left = [k[0] for k, x in items.items() if x['judgment'] == 'need-howard']
+    if left:
+        probs.append(f'仍有 {len(left)} 個 NEED-HOWARD 未經 Howard 判定：{left[:5]}')
+    out = []
+    for k in sorted(items):
+        x = {kk: v for kk, v in items[k].items() if kk != '_cands'}
+        out.append({kk: x[kk] for kk in ('unit', 'entryId', 'judgment', 'senseId', 'source', 'reasonZh', 'previous') if kk in x})
+    rec = {'format': 'vocab6000-lab/gsat-sense-review', 'formatVersion': 1, 'crosswalkId': X.CROSSWALK_ID,
+           'basedOn': {'hashVersion': 2, 'recordsHash': X.records_hash(base, 2), 'posLinks': len(links)},
+           'ruleZh': '每個詞性層對照以 GSAT canonical 原題義為審查單位：match＝考題用的本站字義 (須為候選之一)、no-match＝本站未收錄考題用的字義、'
+                     'pos-wrong＝原題詞性有誤 (須由 Howard 決定移出詞性層)。ChatGPT 逐筆判定，定向複核及 Howard 判定保留原判定 (previous)。',
+           'reviewedBy': 'ChatGPT', 'inputs': inputs}
+    if hw:
+        rec['howard'] = hw
+    rec['counts'] = {'units': len(out), **{j: sum(1 for x in out if x['judgment'] == j) for j in X.SENSE_JUDGMENTS}}
+    rec['items'] = out
+    return rec, probs
+
+
+def dumps_sense_review(rec):
+    head = json.dumps({k: v for k, v in rec.items() if k != 'items'}, ensure_ascii=False, indent=1)
+    body = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in rec['items'])
+    return (head[:-2] + ',\n "items": [\n' + body + '\n ]\n}\n').encode()
+
+
+def cmd_import_senses(a):
+    base = _load_json(a.base)
+    rec, probs = import_senses(base, a.review, a.rereview, a.howard)
+    rec['basedOn']['path'] = Path(a.base).resolve().relative_to(ROOT).as_posix() if Path(a.base).resolve().is_relative_to(ROOT) else Path(a.base).name
+    probs += X.sense_review_problems(rec)
+    if probs:
+        print(*probs[:40], sep='\n')
+        sys.exit(f'✗ 不能匯入：{len(probs)} 項問題')
+    out = Path(a.out).parent / X.SENSE_REVIEW_NAME
+    out.write_bytes(dumps_sense_review(rec))
+    print(f"已寫入 {out}：{rec['counts']} (送審版 {rec['basedOn']['recordsHash'][:12]})")
 
 
 # ---------------- 審查包 ----------------
@@ -388,7 +541,7 @@ def cmd_pack(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for name in ('generate', 'check', 'verify', 'approve', 'pack', 'diff', 'spot'):
+    for name in ('generate', 'check', 'verify', 'approve', 'pack', 'diff', 'spot', 'import-senses'):
         p = sub.add_parser(name)
         p.add_argument('--data', default=str(ROOT / 'data'))
         p.add_argument('--out' if name not in ('pack',) else '--out-file', dest='out' if name != 'pack' else 'out_file', default=str(X.CROSSWALK_PATH))
@@ -408,6 +561,11 @@ def main():
             p.add_argument('--items', required=True)
             p.add_argument('--spot-check', required=True)
             p.add_argument('--base')
+        if name == 'import-senses':
+            p.add_argument('--base', required=True, help='送審版對照檔 (G2 審查包依此產生)')
+            p.add_argument('--review', required=True, help='G2 審查結果資料夾 (GSAT字義審查_PART*.csv)')
+            p.add_argument('--rereview', help='定向複核 CSV')
+            p.add_argument('--howard', help='Howard 判定 JSON')
         if name == 'diff':
             p.add_argument('--base', required=True, help='舊版對照檔')
             p.add_argument('--csv')
@@ -417,7 +575,8 @@ def main():
             p.add_argument('--sample-entries', type=int, default=30)
             p.add_argument('--max-per-part', type=int, default=130)
     a = ap.parse_args()
-    {'generate': cmd_generate, 'check': cmd_check, 'verify': cmd_verify, 'approve': cmd_approve, 'pack': cmd_pack, 'diff': cmd_diff, 'spot': cmd_spot}[a.cmd](a)
+    {'generate': cmd_generate, 'check': cmd_check, 'verify': cmd_verify, 'approve': cmd_approve, 'pack': cmd_pack, 'diff': cmd_diff, 'spot': cmd_spot,
+     'import-senses': cmd_import_senses}[a.cmd](a)
 
 
 if __name__ == '__main__':

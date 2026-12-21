@@ -7,7 +7,7 @@
      暫存測試資料 (/tmp)  ：tests/fixtures/make_crosswalk_data.py 以建置工具同一個 runtime_doc 產生 (只供測試)
    測試：
      G01 未核准：分頁顯示建置中與 0 個、字庫沒有學測標籤、測驗／計畫／複習的歷屆高頻標示建置中
-     G02 上線：說明 (範圍、不代表完整頻率、字義另經人工確認)、學年度分布總和＝對照詞條數、高頻數＝資料計算
+     G02 上線：說明 (範圍、不代表完整頻率、考題字義經 ChatGPT 判定及 Howard 確認)、學年度分布總和＝對照詞條數、高頻數＝資料計算
      G03 篩選：全部／≥2／≥3、學年度、大題、只看尚未熟練、排序、載入更多；變更選單後焦點留在原選單
      G04 練習：單字卡、自我測驗、智慧複習交接、存成單字本、CSV (列數＝詞條數＋1)
      G05 字庫詞條「學測 113・114・115」標籤；沒有對照的詞條沒有標籤；只有詞頭相符的出處另外標示
@@ -17,6 +17,8 @@
          CSV 與目前學年度／大題篩選一致 (出處欄只列篩選範圍內、全部出處的統計另欄標明)；學生端文字用「妳」及半形括號
      G09 列印講義：精簡單字表、考前重點清單的「學測」欄＝出現學年度；完整講義標題列標示學測學年度；未上線時沒有學測欄
      G10 (G1-12) 錯誤資料降級：執行期對照檔標頭正確但含空值列 (manifest 雜湊也一致) → 學測對照顯示建置中、字庫照常載入、沒有頁面錯誤
+     G11 (G3) 字義層：每筆詞性相符的出處標示考題字義 (與資料逐筆相同) 或「本站未收錄」；只有詞頭相符不標；
+         字庫字義旁「學測 年度」標籤＝該字義經確認的學年度；CSV 有考題字義欄
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
@@ -122,7 +124,7 @@ try {
   await shot(p, 'phone-freq-top');
   {
     const txt = await p.locator('main').innerText();
-    ok('[G02] 說明：範圍 111～115、不代表完整頻率、選項算出現、字義另經人工確認', /111～115/.test(txt) && /不代表學測全文的完整出現頻率/.test(txt) && /誘答選項/.test(txt) && /經人工確認後才會標示/.test(txt));
+    ok('[G02] 說明：範圍 111～115、不代表完整頻率、選項算出現、考題字義經人工確認', /111～115/.test(txt) && /不代表學測全文的完整出現頻率/.test(txt) && /誘答選項/.test(txt) && /每筆出處標示考題用的本站字義 \(經 ChatGPT 逐筆判定、Howard 確認\)/.test(txt) && /本站未收錄/.test(txt));
     ok('[G02] 頁首不再標示建置中', !/建置中/.test(await p.locator('.page-head').innerText()));
     const dist = await ev(p, () => [...document.querySelectorAll('.gs-dist-cell b')].map(b => Number(b.textContent.replace(/,/g, ''))));
     ok('[G02] 學年度分布總和＝對照詞條數；≥2 合計＝高頻數', dist.reduce((a, b) => a + b, 0) === T.linked && dist.slice(1).reduce((a, b) => a + b, 0) === T.hf, dist.join('/'));
@@ -194,6 +196,47 @@ try {
     }
     ok('[G05] 只有詞頭相符 (詞性不同) 的出處另外標示', hwOnly > 0 && notes > 0, `${notes} 筆 (對照檔 ${hwOnly} 筆)`);
   }
+  /* G11 (G3) 字義層 */
+  {
+    await go(p, '#/gsat?tab=freq', '[data-gs-list]');
+    await p.selectOption('#gs-sort', 'alpha'); await p.waitForTimeout(200);
+    for (let i = 0; i < 4 && await p.locator('[data-gs="more"]').count(); i++) { await p.click('[data-gs="more"]'); await p.waitForTimeout(150); }
+    const chk = await ev(p, async M => {
+      const { getData, splitPos } = await import(M + 'data.js');
+      const d = getData();
+      let items = 0, match = 0, none = 0, bad = [];
+      for (const li of document.querySelectorAll('[data-gs-list] > li')) {
+        const e = d.byId.get(li.dataset.eid);
+        const want = (e._.gsat || []).map(r => (r.level !== 'pos' ? '' : r.sense ? r.sense : r.senseReview === 'no-match' ? '-' : '?'));
+        const got = [...li.querySelectorAll('.gs-src')].map(x => { const n = x.querySelector('.gs-src-sense'); return !n ? '' : n.classList.contains('none') ? '-' : n.dataset.sense; });
+        const txtOk = [...li.querySelectorAll('.gs-src-sense[data-sense]')].every(n => { const s = d.senseById.get(n.dataset.sense); const q = splitPos(s); return n.textContent === `考題字義${q.pos ? q.pos + ' ' : ''}${q.rest}`; });
+        if (JSON.stringify(want) !== JSON.stringify(got) || !txtOk) bad.push(e.headword);
+        items++; match += got.filter(x => x && x !== '-').length; none += got.filter(x => x === '-').length;
+      }
+      return { items, match, none, bad: bad.slice(0, 5), info: d.crosswalk };
+    }, M);
+    ok('[G11] 出處的考題字義與資料逐筆相同 (只有詞頭相符不標)', chk.items >= 160 && chk.match > 0 && !chk.bad.length, `${chk.items} 詞條、考題字義 ${chk.match}、本站未收錄 ${chk.none}；不符 ${chk.bad.join(',')}`);
+    const pl = DOC.records.flatMap(r => r.links).filter(l => l.level === 'pos');
+    ok('[G11] 資料層：考題字義與本站未收錄的出處數＝對照檔', chk.info.senseLayer && chk.info.senseMatched === pl.filter(l => l.review === 'match').length && chk.info.senseNoMatch === pl.filter(l => l.review === 'no-match').length && chk.info.testedSenses === DOC.counts.sense.confirmedSenses,
+      JSON.stringify({ m: chk.info.senseMatched, n: chk.info.senseNoMatch, t: chk.info.testedSenses }));
+    await p.selectOption('#gs-year', '0'); await p.waitForTimeout(100);
+    let none = await p.locator('.gs-src-sense.none').count();
+    for (let i = 0; i < 20 && !none && await p.locator('[data-gs="more"]').count(); i++) { await p.click('[data-gs="more"]'); await p.waitForTimeout(120); none = await p.locator('.gs-src-sense.none').count(); }
+    ok('[G11] 本站未收錄的出處標示「考題字義 本站未收錄」', none > 0 && /^考題字義本站未收錄$/.test(await p.locator('.gs-src-sense.none').first().textContent()), none);
+    await shot(p, 'phone-freq-sense');
+    /* 字庫：字義旁的學測標籤 */
+    const hw = await ev(p, async M => {
+      const d = (await import(M + 'data.js')).getData();
+      const e = d.entries.find(x => x.headword === 'emerge');
+      return { eid: e.entryId, want: e.senses.filter(s => s._.gsatYears.length).map(s => ({ sid: s.senseId, t: `學測 ${s._.gsatYears.join('・')}` })) };
+    }, M);
+    await go(p, '#/library', 'input[type="search"]');
+    await p.fill('input[type="search"]', 'emerge'); await p.waitForTimeout(700);
+    const chips = await ev(p, eid => [...document.querySelectorAll('.sense[data-sid]')].filter(n => n.dataset.sid.startsWith(eid + '-')).map(n => ({ sid: n.dataset.sid, t: n.querySelector('.sense-gsat')?.textContent || '' })).filter(x => x.t), hw.eid);
+    ok('[G11] 字庫 emerge：考題字義旁的「學測 年度」標籤與資料相同，其他字義沒有', hw.want.length > 0 && JSON.stringify(chips) === JSON.stringify(hw.want), JSON.stringify(chips));
+    await shot(p, 'phone-library-sense-chip');
+    ok('[G11] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  }
   /* G06 其他入口 */
   {
     await go(p, '#/quiz', '[data-qa="start"]');
@@ -218,7 +261,9 @@ try {
       scope: document.querySelector('[data-gs-scope]')?.innerText || '', body: document.querySelector('.gs-body').innerText }));
     ok('[G08] 字義數標示為「所列詞條在本站的字義」，數字＝高頻詞條的全部本站字義', /所列詞條在本站的字義共/.test(g.count) && g.senses === T2.hfSenses, `${g.senses}／${T2.hfSenses}`);
     const take = Math.min(T2.hfSenses, 500);
-    ok('[G08] 標示單字卡、智慧複習、自我測驗、單字本實際帶入範圍', new RegExp(`單字卡、智慧複習會帶入(全部|前) ${take.toLocaleString('en-US')} 個`).test(g.scope) && /自我測驗/.test(g.scope) && /存成單字本收錄全部/.test(g.scope) && /考題用的是哪一個字義/.test(g.scope), g.scope.slice(0, 90));
+    ok('[G08] 標示單字卡、智慧複習、自我測驗、單字本實際帶入範圍', new RegExp(`單字卡、智慧複習會帶入(全部|前) ${take.toLocaleString('en-US')} 個`).test(g.scope) && /自我測驗/.test(g.scope) && /存成單字本收錄全部/.test(g.scope), g.scope.slice(0, 90));
+    const tested = await ev(p, async M => { const d = (await import(M + 'data.js')).getData(); return d.entries.filter(e => e._.years.length >= 2).flatMap(e => e.senses).filter(s => s._.gsatYears.length).length; }, M);
+    ok('[G08] (G3) 標示其中考題字義的數量 (資料計算)', new RegExp(`其中考題字義 ${tested.toLocaleString('en-US')} 個`).test(g.scope) && tested > 0, `${tested}；${g.scope.slice(-40)}`);
     ok('[G08] 學生端文字使用半形括號、不用「你」', !/[（）]/.test(g.body) && !/你/.test(g.body));
     await go(p, '#/gsat?tab=freq', '[data-gs-list]');
     await p.selectOption('#gs-year', '115'); await p.waitForTimeout(150); await p.selectOption('#gs-part', 'reading'); await p.waitForTimeout(250);
@@ -237,6 +282,8 @@ try {
     const srcOk = rows.every(r => r[iSrc].split('；').every(x => /^115 閱讀測驗/.test(x)));
     ok('[G08] CSV 與目前篩選一致：詞條數、範圍內出處數、出處都是 115 閱讀測驗', rows.length === want.n && nSum === want.recs && srcOk && rows.every(r => r[iScope] === '115 學年度・閱讀測驗'), `${rows.length}/${want.n} 詞條、${nSum}/${want.recs} 出處；${name}`);
     ok('[G08] CSV 欄位明示全部出處的統計與篩選範圍', head.includes('出現學年度數 (全部出處)') && head.includes('出現次數 (全部出處)') && /115-reading/.test(name), head.join('|').slice(0, 120));
+    const iT = head.indexOf('範圍內考題字義 (本站)');
+    ok('[G11] CSV 有「範圍內考題字義 (本站)」欄，內容為本站字義 (senseId) 或本站未收錄', iT > 0 && rows.some(r => /\(CEEC108-L\d-\d{4}-S\d{3}\)/.test(r[iT])) && rows.every(r => r[iT].split('｜').every(x => x === '' || x === '本站未收錄' || /\(CEEC108-L\d-\d{4}-S\d{3}\)$/.test(x))), rows.slice(0, 2).map(r => r[iT]).join(' | '));
     ok('[G08] CSV 按鈕標示「目前篩選」', /目前篩選/.test(await p.locator('[data-gsa="csv"]').innerText()));
     ok('[G08] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
     await p.context().close();

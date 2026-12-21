@@ -1,0 +1,26 @@
+{
+ "format": "vocab6000-lab/gsat-crosswalk-history",
+ "formatVersion": 1,
+ "statusZh": "已由 G3 取代：G1 新版 (詞頭／詞性層) 2026-12-21 06:50 經 Howard 核准並上線 (main 773289f，08:02 部署完成)。2026-12-21 08:58 Howard 授權 G3 字義層匯入，對照檔加入字義判定並移出 note (R114-0089)，內容雜湊改變，須依新版重新抽查核准。本資料夾只供追溯，建置不會讀取。",
+ "spotCheck": {
+  "folder": "content/crosswalk/spot-check/2026-12-21/",
+  "sheet": "Howard_抽查表_G1新版_e992861.xlsx",
+  "sheetSha256": "182d6d56a9306b87f5a8578ef6143b975d09a6c2204f057fad29a198a2de36e8",
+  "itemCount": 17,
+  "passed": 17,
+  "dropped": 0
+ },
+ "approvedVersion": {
+  "commit": "5f4cbb2 (合併為 main 773289f)",
+  "path": "content/crosswalk/gsat-111-115.json",
+  "hashVersion": 2,
+  "recordsHash": "60f2bffd8c74be589430fbce8b6659d2f7c7d923e496627ac14170b090c0a2ec",
+  "linkedRecords": 642,
+  "linkedEntries": 578,
+  "highFrequencyEntries": 49,
+  "approval": "HOWARD_GSAT_CROSSWALK_APPROVAL.json",
+  "file": "gsat-111-115.approved.json",
+  "noteZh": "也是 G2 字義審查包的送審版本 (GSAT_SENSE_REVIEW.json basedOn)"
+ },
+ "verifyZh": "python3 tools/gsat_crosswalk.py spot --items ../../spot-check/2026-12-21/Howard_抽查表_項目.json --spot-check ../../spot-check/2026-12-21/Howard_抽查結果.json --out gsat-111-115.approved.json (本資料夾)：direct 模式通過。tests/unit/test_gsat_crosswalk.py 也會驗證。"
+}
