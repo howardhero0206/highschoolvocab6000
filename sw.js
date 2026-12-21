@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '8d4f0c14ed5f';
+const BUILD = '9fd63cb139dd';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -29,7 +29,7 @@ const CORE = [
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
   ["css/quiz.css","c35155fa8f29a532f02c494a55039b0604879c3d7b5ce2a48ba14645af8fbbb9",52348],
   ["css/review.css","d15d2c80166b55c18e4b979ad32bb3dba2190984648e105c726cb132c7ce1f6c",23188],
-  ["css/tools.css","cbfad99b3ef4002bd25f40d33b07347884eab6f4009cd8ffe742f1d498edfb52",13796],
+  ["css/tools.css","a4fb5ccb1165edf7c9fc121c96dedea28bd46765b8b7f6a1b1625d46285552db",18478],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
   ["data/gsat/crosswalk.json","10f998c3cd72a7e14aad8ba73bdbce58dba949ed1c1152983bad746a390b9843",53507],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
@@ -143,7 +143,7 @@ const CORE = [
   ["js/views/analytics.js","5b69867e41cb8b5d75aa5e26bcbea318206100a67bec391b6bdb6080a7ce4d5d",99380],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
-  ["js/views/gsat.js","e0ffbccbbae4a2b7e2c6d51a5d48301f5a44530fb09f1f7b68d155c0cf666c64",28523],
+  ["js/views/gsat.js","a512fed4c197e931b6ea2f8fd98452b8f2957ab85617d64d2a3f92908939defa",31038],
   ["js/views/home.js","938d516910a05b6bddf123e8aa3d71534327625b6fe46eaa5580f1d5fc6d773e",26722],
   ["js/views/library.js","c33681de5d375b09c0fd65e36aa3c589f267676e590c0abcffab42a56cec6eb9",79832],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],

@@ -20,6 +20,8 @@
      G11 (G3) 字義層：每筆詞性相符的出處標示考題字義 (與資料逐筆相同) 或「本站未收錄」；只有詞頭相符不標；
          字庫字義旁「學測 年度」標籤＝該字義經確認的學年度；CSV 有考題字義欄
      G12 單字卡 (與智慧複習共用卡面)：正面標示詞條出現的學測年度、背面另標考題字義的年度 (只標學年度)；7 種模式；設定可關閉
+     G13 版面方案 B：說明預設收合、點開看全文與分布且篩選後保持展開；計數按鈕＝目前篩選下的詞條數；三個下拉 390px 同一列、320px 兩列；
+         練習方塊寫明帶入範圍；切換計數按鈕及開關後焦點留在原處；說明展開時 axe
    ========================================================================== */
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
@@ -124,6 +126,7 @@ try {
   await go(p, '#/gsat?tab=freq', '[data-gs-list]');
   await shot(p, 'phone-freq-top');
   {
+    await p.click('.gs-info > summary'); await p.waitForTimeout(150);
     const txt = await p.locator('main').innerText();
     ok('[G02] 說明：範圍 111～115、不代表完整頻率、選項算出現、考題字義經人工確認', /111～115/.test(txt) && /不代表學測全文的完整出現頻率/.test(txt) && /誘答選項/.test(txt) && /每筆出處標示考題用的本站字義 \(經 ChatGPT 逐筆判定、Howard 確認\)/.test(txt) && /本站未收錄/.test(txt));
     ok('[G02] 頁首不再標示建置中', !/建置中/.test(await p.locator('.page-head').innerText()));
@@ -154,9 +157,9 @@ try {
     const n0 = await p.locator('[data-gs-list] > li').count();
     await p.click('[data-gs="more"]'); await p.waitForTimeout(200);
     ok('[G03] 載入更多 (每次 40 個)', n0 === 40 && (await p.locator('[data-gs-list] > li').count()) === 80, `${n0}→${await p.locator('[data-gs-list] > li').count()}`);
-    await p.check('[data-gs="onlyWeak"]'); await p.waitForTimeout(200);
-    ok('[G03] 只看尚未熟練 (新使用者＝全部)', (await count(p)) === T.linked);
-    await p.uncheck('[data-gs="onlyWeak"]'); await p.selectOption('#gs-sort', 'years');
+    await p.click('.gs-weak'); await p.waitForTimeout(200);
+    ok('[G03] 只看尚未熟練 (新使用者＝全部)', (await count(p)) === T.linked && await p.isChecked('[data-gs="onlyWeak"]'));
+    await p.click('.gs-weak'); await p.waitForTimeout(200); await p.selectOption('#gs-sort', 'years');
   }
   /* G04 練習 */
   {
@@ -348,9 +351,11 @@ try {
     const T2 = await truth(p);
     const g = await ev(p, () => ({ count: document.querySelector('.gs-count').innerText, senses: Number((document.querySelector('[data-gs-senses]')?.textContent || '').replace(/,/g, '')),
       scope: document.querySelector('[data-gs-scope]')?.innerText || '', body: document.querySelector('.gs-body').innerText }));
-    ok('[G08] 字義數標示為「所列詞條在本站的字義」，數字＝高頻詞條的全部本站字義', /所列詞條在本站的字義共/.test(g.count) && g.senses === T2.hfSenses, `${g.senses}／${T2.hfSenses}`);
+    ok('[G08] 字義數標示為「所列詞條在本站的字義」，數字＝高頻詞條的全部本站字義', /所列詞條在本站的字義 /.test(g.scope) && g.senses === T2.hfSenses, `${g.senses}／${T2.hfSenses}`);
     const take = Math.min(T2.hfSenses, 500);
-    ok('[G08] 標示單字卡、智慧複習、自我測驗、單字本實際帶入範圍', new RegExp(`單字卡、智慧複習會帶入(全部|前) ${take.toLocaleString('en-US')} 個`).test(g.scope) && /自我測驗/.test(g.scope) && /存成單字本收錄全部/.test(g.scope), g.scope.slice(0, 90));
+    const cap = await ev(p, () => Object.fromEntries([...document.querySelectorAll('[data-gsa]')].map(b => [b.dataset.gsa, b.innerText.replace(/\s+/g, ' ').trim()])));
+    const wantCap = `${T2.hfSenses > 500 ? '前' : '全部'} ${take.toLocaleString('en-US')} 個字義`;
+    ok('[G08] 練習方塊標示單字卡、智慧複習、自我測驗、單字本實際帶入範圍', cap.flashcards.endsWith(wantCap) && cap.review.endsWith(wantCap) && /隨機・最多 20 題$/.test(cap.quiz) && /存成單字本 ?\(全部字義\)/.test(cap.save), JSON.stringify(cap));
     const tested = await ev(p, async M => { const d = (await import(M + 'data.js')).getData(); return d.entries.filter(e => e._.years.length >= 2).flatMap(e => e.senses).filter(s => s._.gsatYears.length).length; }, M);
     ok('[G08] (G3) 標示其中考題字義的數量 (資料計算)', new RegExp(`其中考題字義 ${tested.toLocaleString('en-US')} 個`).test(g.scope) && tested > 0, `${tested}；${g.scope.slice(-40)}`);
     ok('[G08] 學生端文字使用半形括號、不用「你」', !/[（）]/.test(g.body) && !/你/.test(g.body));
@@ -452,6 +457,39 @@ try {
     ok('[G10] 字庫照常搜尋、沒有學測標籤', lib.n > 0 && lib.badge === 0, JSON.stringify(lib));
     ok('[G10] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
     await ctx.close();
+  }
+
+  /* ---------------- G13 版面方案 B ---------------- */
+  {
+    const p = await newPage(PORT2);
+    const T4 = await truth(p);
+    await go(p, '#/gsat?tab=freq', '[data-gs-list]');
+    const segs = () => ev(p, () => [...document.querySelectorAll('.gs-seg [data-gs="minYears"]')].map(b => Number(b.querySelector('.v').textContent.replace(/[^\d]/g, ''))));
+    ok('[G13] 說明預設收合', await ev(p, () => !document.querySelector('[data-gs-info]').open));
+    ok('[G13] 計數按鈕 (全部／≥2／≥3)＝對照詞條／高頻／3 個學年度以上', JSON.stringify(await segs()) === JSON.stringify([T4.linked, T4.hf, T4.hf3]), (await segs()).join('/'));
+    await p.click('.gs-info > summary'); await p.waitForTimeout(150);
+    await p.click('[data-gs="minYears"][data-v="2"]'); await p.waitForTimeout(200);
+    ok('[G13] 篩選後說明保持展開、全文與分布可見', await ev(p, () => document.querySelector('[data-gs-info]').open) && await p.locator('.gs-dist').isVisible() && /不代表學測全文的完整出現頻率/.test(await p.locator('.gs-info').innerText()));
+    ok('[G13] 點計數按鈕後焦點留在該按鈕', await ev(p, () => { const a = document.activeElement; return !!a && a.dataset.gs === 'minYears' && a.dataset.v === '2'; }));
+    await p.click('.gs-weak'); await p.waitForTimeout(200);
+    ok('[G13] 切換「只看尚未熟練」後焦點留在開關', await ev(p, () => document.activeElement && document.activeElement.dataset.gs === 'onlyWeak'));
+    await p.click('.gs-weak'); await p.click('[data-gs="minYears"][data-v="1"]'); await p.waitForTimeout(150);
+    await p.selectOption('#gs-year', '115'); await p.waitForTimeout(200);
+    const facet = await ev(p, async M => { const d = (await import(M + 'data.js')).getData(); const L = d.entries.filter(e => e._.years.length && e._.gsat.some(r => r.year === 115)); return [1, 2, 3].map(k => L.filter(e => e._.years.length >= k).length); }, M);
+    ok('[G13] 選學年度 115 後計數按鈕＝目前篩選下的詞條數', JSON.stringify(await segs()) === JSON.stringify(facet) && facet[0] === (await count(p)), `${(await segs()).join('/')}／${facet.join('/')}`);
+    const row = await ev(p, () => [...document.querySelectorAll('.gs-sel .select')].map(s => Math.round(s.getBoundingClientRect().top)));
+    ok('[G13] 390px：學年度、大題、排序三個下拉同一列', row.length === 3 && new Set(row).size === 1, row.join(','));
+    await p.selectOption('#gs-year', '0'); await p.waitForTimeout(150);
+    const fit = await ev(p, () => [...document.querySelectorAll('.gs-sel .select')].map(s => { const cs = getComputedStyle(s); const cx = document.createElement('canvas').getContext('2d'); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return [Math.ceil(cx.measureText(s.selectedOptions[0].textContent).width), Math.floor(s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))]; }));
+    ok('[G13] 390px：三個下拉的文字 (全部學年度／全部大題／依學年度數) 不被截斷 (字級 16px)', fit.every(([t, r]) => t <= r), JSON.stringify(fit));
+    if (AXE) axeOk('[G13] axe：說明展開 (390px 淺色)', await axeRun(p));
+    ok('[G13] 沒有頁面錯誤', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    await p.context().close();
+    const q = await newPage(PORT2, { width: 320, height: 640 });
+    await go(q, '#/gsat?tab=freq', '[data-gs-list]');
+    const r2 = await ev(q, () => [...document.querySelectorAll('.gs-sel .select')].map(s => { const b = s.getBoundingClientRect(); const cs = getComputedStyle(s); const cx = document.createElement('canvas').getContext('2d'); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const text = Math.ceil(cx.measureText(s.selectedOptions[0].textContent).width); const room = Math.floor(s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); return { top: Math.round(b.top), text, room, over: text > room }; }));
+    ok('[G13] 320px：學年度、大題同一列、排序在下一列，文字不被截斷', r2[0].top === r2[1].top && r2[2].top > r2[0].top && r2.every(x => !x.over), JSON.stringify(r2));
+    await q.context().close();
   }
 
   /* ---------------- G07 版面與無障礙 ---------------- */
