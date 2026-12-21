@@ -53,7 +53,13 @@ test('X02 對照上線：詞條數、出處筆數、高頻數與對照檔一致 
   const d = await loadWith(true);
   const c = DOC.counts;
   assert.equal(d.crosswalk.available, true);
-  assert.deepEqual(d.crosswalk.layers, ['headword', 'pos']);
+  assert.deepEqual(d.crosswalk.layers, ['headword', 'pos', 'sense']);
+  /* G3 字義層：考題字義、本站未收錄的出處數與對照檔相同 */
+  const pl = DOC.records.flatMap(r => r.links).filter(l => l.level === 'pos');
+  assert.equal(d.crosswalk.senseLayer, true);
+  assert.equal(d.crosswalk.senseMatched, pl.filter(l => l.review === 'match').length);
+  assert.equal(d.crosswalk.senseNoMatch, pl.filter(l => l.review === 'no-match').length);
+  assert.equal(d.crosswalk.testedSenses, c.sense.confirmedSenses);
   assert.equal(d.crosswalk.linkedEntries, c.linkedEntries);
   assert.equal(d.crosswalk.records, DOC.records.reduce((n, r) => n + r.links.length, 0));
   assert.equal(d.crosswalk.highFreq, c.highFrequencyEntries);
@@ -71,14 +77,19 @@ test('X02 對照上線：詞條數、出處筆數、高頻數與對照檔一致 
 test('X03 每個詞條的學年度、出處、層級與對照檔逐筆相同；沒有對照的詞條為空', async () => {
   const d = await loadWith(true);
   const want = new Map();
-  DOC.records.forEach(r => r.links.forEach(l => { if (!want.has(l.entryId)) want.set(l.entryId, []); want.get(l.entryId).push({ id: r.id, year: r.year, part: r.part, origin: r.origin, level: l.level }); }));
+  const sy = new Map();
+  DOC.records.forEach(r => r.links.forEach(l => {
+    if (!want.has(l.entryId)) want.set(l.entryId, []);
+    want.get(l.entryId).push({ id: r.id, year: r.year, part: r.part, origin: r.origin, level: l.level, sense: l.sense || null, senseReview: l.review || null });
+    if (l.sense) { if (!sy.has(l.sense)) sy.set(l.sense, new Set()); sy.get(l.sense).add(r.year); }
+  }));
   for (const e of d.allEntries) {
     const w = want.get(e.entryId) || [];
     assert.deepEqual(e._.years, [...new Set(w.map(x => x.year))].sort((a, b) => a - b), e.entryId);
     assert.equal(e._.freq, w.length, e.entryId);
     assert.equal(e._.repeated, e._.years.length >= 2);
     if (!w.length) { assert.equal(e._.gsat, null); continue; }
-    const got = e._.gsat.map(r => ({ id: r.id, year: r.year, part: r.part.code, origin: r.origin, level: r.level })).sort((a, b) => a.id.localeCompare(b.id));
+    const got = e._.gsat.map(r => ({ id: r.id, year: r.year, part: r.part.code, origin: r.origin, level: r.level, sense: r.sense, senseReview: r.senseReview })).sort((a, b) => a.id.localeCompare(b.id));
     assert.deepEqual(got, w.slice().sort((a, b) => a.id.localeCompare(b.id)), e.entryId);
     e._.gsat.forEach(r => {
       assert.ok(r.where && !/[（）]/.test(r.where), '位置文字使用半形括號');
@@ -87,6 +98,9 @@ test('X03 每個詞條的學年度、出處、層級與對照檔逐筆相同；�
     });
   }
   assert.ok(d.entries.every(e => e.senses.every(s => s._.year === e.ceecLevel)), 'Level 維度 (sense._.year) 不受對照影響');
+  /* 考題字義：每個字義的學測學年度與對照檔相同；其他字義為空 */
+  for (const e of d.entries) for (const s of e.senses) assert.deepEqual(s._.gsatYears, [...(sy.get(s.senseId) || [])].sort((a, b) => a - b), s.senseId);
+  assert.ok(sy.size > 0);
   assert.deepEqual(d.years, [1, 2, 3, 4, 5, 6]);
 });
 
@@ -122,7 +136,12 @@ test('X05 格式不符或讀取失敗的對照檔一律忽略，網站照常開�
     shortRow: withRow(row0.slice(0, 6)), badPart: withRow([...row0.slice(0, 1), 99, ...row0.slice(2)]),
     badQuestion: withRow([...row0.slice(0, 5), 30, 20, ...row0.slice(7)]), outOfRange: withRow([...row0.slice(0, 1), 0, ...row0.slice(2, 5), 40, 40, ...row0.slice(7)]),
     freeText: withRow([...row0.slice(0, 7), '原題文字', ...row0.slice(8)]), badId: withRow([...row0.slice(0, 4), 'R999-0001', ...row0.slice(5)]),
-    badScope: withRow([...row0.slice(0, 10), 99]), noHeader: { ...RT, parts: null },
+    badScope: withRow([...row0.slice(0, 10), 99, row0[11]]), noHeader: { ...RT, parts: null },
+    /* G3 字義欄：別的詞條的字義、不存在的格式、只有詞頭相符卻有字義、未核准字義層卻有字義、少一欄 */
+    otherSense: withRow([...row0.slice(0, 11), 'CEEC108-L1-0001-S001']), freeSense: withRow([...row0.slice(0, 11), '原題字義']),
+    noSenseCol: withRow(row0.slice(0, 11)), v2With12: { ...RT, formatVersion: 2 },
+    senseOnHeadword: withRow([...row0.slice(0, 3), 0, ...row0.slice(4, 11), `${RT.entries[0][0]}-S001`]),
+    senseWithoutLayer: { ...RT, layers: ['headword', 'pos'] },
   };
   for (const [k, bad] of Object.entries(bads)) {
     const d = Dm.buildData(official, [], d0.manifest, bad);
@@ -157,11 +176,12 @@ test('X06 G1-12：標頭正確但含空值列 → 學測對照顯示建置中，
 });
 
 test('X07 G1-11：執行期出處列只有數字及代號 (不含 GSAT 中文字義、例句或自由文字)', () => {
-  assert.equal(RT.formatVersion, 2);
+  assert.equal(RT.formatVersion, 3);
   for (const [eid, rows] of RT.entries) {
     assert.match(eid, /^CEEC108-L[1-6]-\d{4}$/);
     for (const row of rows) {
-      assert.equal(row.length, 11);
+      assert.equal(row.length, 12);
+      assert.ok(row[11] === '' || row[11] === '-' || row[11].startsWith(`${eid}-S`), `考題字義欄只有本詞條的 senseId、- 或空白：${JSON.stringify(row)}`);
       assert.ok(row.every(v => Number.isInteger(v) || (typeof v === 'string' && /^[\x20-\x7e～]*$/.test(v))), JSON.stringify(row));
     }
   }

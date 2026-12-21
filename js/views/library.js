@@ -688,7 +688,7 @@ export function createLibraryView(root, { mode, listKey }) {
     const srsChip = srsChipHTML(s.senseId);
     return `<div class="sense${orig ? ' orig' : ''}" data-sid="${esc(s.senseId)}" tabindex="-1">
       <div class="sense-main">
-        <div class="sense-kind"><span class="k${orig ? ' orig' : ''}">${esc(s.slotLabel || (orig ? '一般字義' : '熟字僻義'))}</span>${time}${srsChip}${tagChipsHTML(mine.isReady() ? mine.tagsOf('s:' + s.senseId) : [])}</div>
+        <div class="sense-kind"><span class="k${orig ? ' orig' : ''}">${esc(s.slotLabel || (orig ? '一般字義' : '熟字僻義'))}</span>${S.showSource ? gsatSenseChip(s) : ''}${time}${srsChip}${tagChipsHTML(mine.isReady() ? mine.tagsOf('s:' + s.senseId) : [])}</div>
         <p class="sense-def">${posHTML}${restHTML}</p>
       </div>
       <div class="sense-ctrl">
@@ -709,7 +709,13 @@ export function createLibraryView(root, { mode, listKey }) {
     const txt = d < 0 ? '複習已逾期' : d === 0 ? '今天複習' : `下次複習 ${fmtTwDate(st.due)}`;
     return `<span class="sense-srs${d <= 0 ? ' due' : ''}" title="智慧複習：已複習 ${st.reviews} 次，下次複習 ${fmtFull(st.due)}">${icon('refresh', 'icon-sm')}${txt}</span>`;
   }
-  /* 歷屆學測對照：出現的學測學年度 (詞頭／詞性相符；考題用的是哪一個字義另經人工確認) */
+  /* 歷屆學測對照 (字義層)：這個字義是哪幾個學年度學測考題用的字義 (ChatGPT 逐筆判定、Howard 確認) */
+  function gsatSenseChip(s) {
+    const ys = (s._ && s._.gsatYears) || [];
+    if (!ys.length) return '';
+    return `<span class="sense-gsat" title="這個字義是 ${ys.join('、')} 學年度學測考題用的字義 (經人工確認)">學測 ${esc(ys.join('・'))}</span>`;
+  }
+  /* 歷屆學測對照：出現的學測學年度 (詞頭／詞性相符；考題用的字義標在各字義旁) */
   function gsatBadge(e) {
     const ys = (e._ && e._.years) || [];
     if (!ys.length) return '';

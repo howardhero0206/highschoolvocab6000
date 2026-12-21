@@ -14,7 +14,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '09f3ef1f1e6e';
+const BUILD = '1c97bfe87fb3';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -28,17 +28,16 @@ const CORE = [
   ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
   ["css/quiz.css","c35155fa8f29a532f02c494a55039b0604879c3d7b5ce2a48ba14645af8fbbb9",52348],
-  ["css/review.css","371d69abf2c6c64f16cad102dc86aed6de17c51ad5b16b7aacff0807c4bea037",22904],
-  ["css/tools.css","709f5f23a79426858314c1e97785a4c21757e745ac675d372618954c123cfa4f",13290],
+  ["css/review.css","d15d2c80166b55c18e4b979ad32bb3dba2190984648e105c726cb132c7ce1f6c",23188],
+  ["css/tools.css","cbfad99b3ef4002bd25f40d33b07347884eab6f4009cd8ffe742f1d498edfb52",13796],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
-  ["data/gsat/crosswalk.json","3b9366a90c9ac12c43ec787142c3f66f88f83f2d1742fb89cccff0c28bfef5b9",39725],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
   ["data/levels/L2/summary.json","92bd9506da4972abb8f32cb8e9e0a9bb09677736377de18208802157a95c7318",211387],
   ["data/levels/L3/summary.json","0f0edf9efcddb51a5b34df71ebaaa8cf20ae96bd973b6143b9f5acebd0c644d1",197165],
   ["data/levels/L4/summary.json","67d6e5c1ee961e50062327c78daeecb723346978589ca60cf5a5a331dfbad534",200528],
   ["data/levels/L5/summary.json","f776a234d03503393edd9536e69be45579512c1841e3a0c366bb4bec594300c4",199359],
   ["data/levels/L6/summary.json","cd1f23d82aa619554590456bc53852f48e9f2eaf9472886758017f462d1ce230",196214],
-  ["data/manifest.json","33cc2d4a592ecc9af1cec674fb2dbf7de9850e74b87bf45e9491d92409f489d9",32966],
+  ["data/manifest.json","680de9aff3bd1b6a00fc5b28202956b7dd7c9d5ab6d277c0f708898590b7743a",32887],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
   ["data/quiz/index.json","184e92e1369e81e4dda1c0e8d2e096775d95faf170ca25b4f3178d6ffa9f9ece",1161930],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
@@ -60,7 +59,7 @@ const CORE = [
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
   ["js/app.js","2d0751fa8b08021246ad96ad13d52c7daad8b26a2932f078272dbb9e27af01e1",20724],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
-  ["js/data.js","72613f6dae4f03584f1fb91475a98e3bc78f91d91bf78ca226af72c35aef8189",23709],
+  ["js/data.js","ca1623ce477e492d09ebee5a563d855065c0235c284c02e2f1ea87245af45c37",25910],
   ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
   ["js/favstar.js","33b0c96fde7d3c9d60981c0a78c9ce8cf8230665f7c7073a377a2a7f0c1d5fca",11154],
   ["js/flashcards/cloze.js","28316c59d5ccbe652df692e763cf0b86abcead821a353079e953b22316962e40",14042],
@@ -143,9 +142,9 @@ const CORE = [
   ["js/views/analytics.js","5b69867e41cb8b5d75aa5e26bcbea318206100a67bec391b6bdb6080a7ce4d5d",99380],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
-  ["js/views/gsat.js","8680ff4807b4ca05e65c135e42a6a2c94fba005dda783a4d432017310c9e8a3c",26519],
+  ["js/views/gsat.js","e0ffbccbbae4a2b7e2c6d51a5d48301f5a44530fb09f1f7b68d155c0cf666c64",28523],
   ["js/views/home.js","938d516910a05b6bddf123e8aa3d71534327625b6fe46eaa5580f1d5fc6d773e",26722],
-  ["js/views/library.js","7f9f6c5965e4a2943d0a0e39b2376605b65d8fe21469b8b7ca7be7e82fb3b276",79387],
+  ["js/views/library.js","c33681de5d375b09c0fd65e36aa3c589f267676e590c0abcffab42a56cec6eb9",79832],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","12a6de061193877f6bbdc14ae14bd71edae33ef8fdfdf3fd291c2f08c4a108df",11482],
   ["js/views/planner-wizard.js","8b0bf1527bd60f2422334dc03a56c90756a90196a6e0e0a63ad13bd06c3cdf7a",47829],

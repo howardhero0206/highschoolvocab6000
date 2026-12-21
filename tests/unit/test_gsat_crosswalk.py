@@ -11,6 +11,10 @@
   G1-09 不規則詞形只用來辨認排除原因；連字號字與縮約形式分開
   G1-10 詞性只查命中詞形所屬的已核准字義 (括號詞頭)；Howard 剔除在新版由規則涵蓋時仍保留紀錄
   G1-11 位置欄位：題號順序、大題範圍、允許值；執行期只有結構化欄位
+- G3 字義層 (2026-12-21)：
+  匯入 G2 審查結果 (前 14 欄須與送審版相同、MATCH 須為候選、NEED-HOWARD 須經 Howard 判定、改判保留原判定)；
+  generate 套用到每個詞性層對照 (缺審查、未用到的審查、POS-WRONG 未經 Howard 移出都拒絕)；驗證擋下竄改；雜湊 3 涵蓋字義判定；
+  核准須三層一起；執行期第 12 欄＝考題字義 (senseId／-／空白)；G1 核准 (2026-12-21 06:50) 移到 history 仍可驗證。
 """
 import copy
 import json
@@ -25,6 +29,9 @@ import crosswalk_lib as X  # noqa: E402
 
 COMMIT = 'a' * 40
 HIST = ROOT / 'content' / 'crosswalk' / 'history' / '2026-12-19'
+HIST2 = ROOT / 'content' / 'crosswalk' / 'history' / '2026-12-21'
+SPOT2 = ROOT / 'content' / 'crosswalk' / 'spot-check' / '2026-12-21'
+import gsat_crosswalk as G  # noqa: E402
 
 
 def load(p):
@@ -373,7 +380,7 @@ class Generate(unittest.TestCase):
         self.assertEqual(self.rec('R114-0002', d)['pending'], 'G1-05')
         self.assertEqual(d['counts']['pendingRecords'], 1)
         self.assertNotEqual(X.records_hash(d), X.records_hash(self.doc))
-        ok = {'format': 'vocab6000-lab/gsat-crosswalk-approval', 'crosswalkId': X.CROSSWALK_ID, 'layers': ['headword', 'pos'], 'hashVersion': 2,
+        ok = {'format': 'vocab6000-lab/gsat-crosswalk-approval', 'crosswalkId': X.CROSSWALK_ID, 'layers': ['headword', 'pos'], 'hashVersion': X.HASH_VERSION,
               'recordsHash': X.records_hash(d), 'recordCount': len(d['records']), 'approvedBy': 'Howard Chang', 'approvedAt': '2026-12-21T00:00:00+08:00'}
         self.assertTrue(any('pending' in p for p in X.approval_status(d, ok)[1]), '有待決出處不能上線')
         with self.assertRaises(ValueError):    # 原值與快照不同
@@ -475,7 +482,7 @@ class Generate(unittest.TestCase):
         doc = X.generate(self.lab, self.data, COMMIT, OVERRIDE)
         items = [{'no': i + 1, 'id': r['id'], 'entryId': l['entryId']} for i, (r, l) in enumerate((r, l) for r in self.doc['records'] for l in r['links'])]
         items.append({'no': len(items) + 1, 'id': 'R114-0001', 'entryId': None})
-        sheet = {'sheet': 's.xlsx', 'sheetSha256': 'x' * 64, 'hashVersion': 2, 'recordsHash': X.records_hash(self.doc), 'items': items}
+        sheet = {'sheet': 's.xlsx', 'sheetSha256': 'x' * 64, 'hashVersion': X.HASH_VERSION, 'recordsHash': X.records_hash(self.doc), 'items': items}
 
         def results(**over):
             rs = [{**x, 'result': 'dropped' if (x['id'], x['entryId']) == ('R112-0001', 'CEEC108-L1-0002') else 'pass'} for x in items]
@@ -516,12 +523,14 @@ class Generate(unittest.TestCase):
 
     def test_approval_and_runtime(self):
         self.assertEqual(X.approval_status(self.doc, None), ([], []))
-        ok = {'format': 'vocab6000-lab/gsat-crosswalk-approval', 'crosswalkId': X.CROSSWALK_ID, 'layers': ['headword', 'pos'], 'hashVersion': 2,
+        ok = {'format': 'vocab6000-lab/gsat-crosswalk-approval', 'crosswalkId': X.CROSSWALK_ID, 'layers': ['headword', 'pos'], 'hashVersion': X.HASH_VERSION,
               'recordsHash': X.records_hash(self.doc), 'recordCount': len(self.doc['records']), 'approvedBy': 'Howard Chang', 'approvedAt': '2026-12-19T00:00:00+08:00'}
         self.assertEqual(X.approval_status(self.doc, ok), (['headword', 'pos'], []))
         self.assertTrue(X.approval_status(self.doc, {**ok, 'approvedBy': 'Claude'})[1])
         self.assertTrue(X.approval_status(self.doc, {**ok, 'layers': ['headword']})[1])
         self.assertTrue(X.approval_status(self.doc, {**ok, 'hashVersion': 1, 'recordsHash': X.records_hash(self.doc, 1)})[1], '舊版雜湊的核准不能用')
+        self.assertTrue(X.approval_status(self.doc, {**ok, 'hashVersion': 2, 'recordsHash': X.records_hash(self.doc, 2)})[1], 'G1 版雜湊 (2) 的核准不能用')
+        self.assertTrue(X.approval_status(self.doc, {**ok, 'layers': ['headword', 'pos', 'sense']})[1], '沒有字義審查不能核准字義層')
         d = copy.deepcopy(self.doc)
         d['records'][0]['where']['q'] = [4, 4]
         self.assertTrue(X.approval_status(d, ok)[1], '內容變更後核准失效')
@@ -529,18 +538,236 @@ class Generate(unittest.TestCase):
         d['excluded'][0]['reason'] = 'phrase' if d['excluded'][0]['reason'] != 'phrase' else 'not-official'
         self.assertTrue(X.approval_status(d, ok)[1], '排除清單變更後核准失效')
         rt = X.runtime_doc(self.doc, ['headword', 'pos'])
-        self.assertEqual((rt['format'], rt['formatVersion']), ('vocab6000-lab/gsat-crosswalk-runtime', 2))
+        self.assertEqual((rt['format'], rt['formatVersion']), ('vocab6000-lab/gsat-crosswalk-runtime', 3))
+        self.assertEqual(rt['levels'], ['headword', 'pos'])
         self.assertEqual([e[0] for e in rt['entries']], ['CEEC108-L1-0001', 'CEEC108-L1-0002', 'CEEC108-L1-0004'])
-        self.assertEqual(rt['entries'][0][1][0], [111, 0, 0, 1, 'R111-0001', 3, 3, 'B', 0, '', -1])
-        self.assertEqual(rt['entries'][0][1][1], [113, 4, 1, 1, 'R113-0001', 35, 38, '', 2, '', -1])
+        self.assertEqual(rt['entries'][0][1][0], [111, 0, 0, 1, 'R111-0001', 3, 3, 'B', 0, '', -1, ''])
+        self.assertEqual(rt['entries'][0][1][1], [113, 4, 1, 1, 'R113-0001', 35, 38, '', 2, '', -1, ''])
+        with self.assertRaises(ValueError):
+            X.runtime_doc(self.doc, ['headword', 'pos', 'sense'])
         for _eid, rows in rt['entries']:
             for row in rows:
-                self.assertEqual(len(row), 11)
+                self.assertEqual(len(row), 12)
                 self.assertTrue(all(isinstance(v, int) or (isinstance(v, str) and v.isascii()) for v in row), f'執行期出處列只有數字及代號：{row}')
         txt = json.dumps(rt, ensure_ascii=False)
         for s in ('蘋果', '一段時間', 'GSAT example', 'GSAT 例句', '第 3 題'):
             self.assertNotIn(s, txt, '執行期不複製 GSAT 中文字義、例句或位置自由文字')
         self.assertEqual(X.runtime_doc(self.doc, [])['entries'], [])
+
+
+def sense_doc(items, howard=None):
+    """迷你字義審查紀錄 (只供測試)。"""
+    base = {'source': 'chatgpt-g2', 'reasonZh': '測試'}
+    its = [{**base, **x} for x in items]
+    d = {'format': 'vocab6000-lab/gsat-sense-review', 'formatVersion': 1, 'crosswalkId': X.CROSSWALK_ID, 'items': its,
+         'counts': {'units': len(its), **{j: sum(1 for x in its if x['judgment'] == j) for j in X.SENSE_JUDGMENTS}}}
+    if howard:
+        d['howard'] = howard
+    return d
+
+
+G2_HEAD = ['審查單位', '包', '出處紀錄', 'GSAT 詞頭', '原題詞性', '原題義', 'GSAT 例句', 'GSAT 例句中文', '本站詞條 ID', '本站詞頭', '候選數', '候選字義',
+           '機器建議', '建議分數', '判定', '對應 senseId', '理由']
+
+
+def g2_row(unit, eid, cands, judge, sid='', why='測試理由'):
+    return [unit, '111', 'src', 'w', 'n.', '義', 'ex', '例', eid, 'w', str(len(cands)), '\n'.join(f'{c}｜n.｜義｜一般字義｜ex' for c in cands), cands[0], '0.5', judge, sid, why]
+
+
+def write_g2(d, rows, name='GSAT字義審查_PART01_111.csv'):
+    import csv as _csv
+    Path(d).mkdir(parents=True, exist_ok=True)
+    with open(Path(d) / name, 'w', newline='', encoding='utf-8-sig') as f:
+        w = _csv.writer(f)
+        w.writerow(G2_HEAD)
+        w.writerows(rows)
+    return d
+
+
+class SenseLayer(unittest.TestCase):
+    """G3：字義層匯入、套用、驗證、雜湊、核准及執行期。"""
+    A, C = 'CEEC108-L1-0001', 'CEEC108-L1-0004'
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.lab, self.data = mini_gsat(self.tmp.name)
+        self.base = X.generate(self.lab, self.data, COMMIT)
+        self.ents = X.load_target(self.data)
+        self.sr = sense_doc([{'unit': 'R111-0001-O', 'entryId': self.A, 'judgment': 'match', 'senseId': f'{self.A}-S002'},
+                             {'unit': 'R115-0003-O', 'entryId': self.C, 'judgment': 'no-match'}])
+        self.doc = X.generate(self.lab, self.data, COMMIT, None, None, self.sr)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def links(self, rid, doc=None):
+        return next(r for r in (doc or self.doc)['records'] if r['id'] == rid)['links']
+
+    def test_generate_applies_to_every_pos_link(self):
+        cand = [f'{self.A}-S001', f'{self.A}-S002']
+        for rid in ('R111-0001', 'R113-0001'):     # 同一個 canonical 原題義 (跨年度) 套用同一個判定
+            self.assertEqual(self.links(rid), [{'entryId': self.A, 'level': 'pos', 'senses': cand, 'review': 'match', 'sense': f'{self.A}-S002'}])
+        self.assertEqual(self.links('R115-0003'), [{'entryId': self.C, 'level': 'pos', 'senses': [f'{self.C}-S001'], 'review': 'no-match'}])
+        self.assertEqual(self.links('R112-0001'), [{'entryId': 'CEEC108-L1-0002', 'level': 'headword'}], '只有詞頭相符不判定字義')
+        self.assertEqual(self.doc['counts']['sense'], {'matchLinks': 2, 'noMatchLinks': 1, 'confirmedSenses': 1, 'confirmedEntries': 1})
+        self.assertNotIn('sense', self.base['counts'], '沒有字義審查時統計不變')
+        self.assertEqual(self.doc['senseReview']['units'], 2)
+        self.assertEqual(X.validate(self.doc, self.ents), [])
+        self.assertEqual(X.doc_layers(self.doc), X.LAYERS)
+        self.assertEqual(X.doc_layers(self.base), X.LINK_LEVELS)
+
+    def test_generate_rejects(self):
+        def bad(items, ov=None):
+            with self.assertRaises(ValueError) as cm:
+                X.generate(self.lab, self.data, COMMIT, ov, None, sense_doc(items))
+            return str(cm.exception)
+        m = {'unit': 'R111-0001-O', 'entryId': self.A, 'judgment': 'match', 'senseId': f'{self.A}-S001'}
+        n = {'unit': 'R115-0003-O', 'entryId': self.C, 'judgment': 'no-match'}
+        self.assertIn('沒有字義審查', bad([m]), '詞性層對照缺少審查')
+        self.assertIn('不是詞性層候選字義', bad([{**m, 'senseId': f'{self.A}-S003'}, n]))
+        self.assertIn('沒有對應的詞性層對照', bad([m, n, {'unit': 'R112-0001-O', 'entryId': 'CEEC108-L1-0002', 'judgment': 'no-match'}]), '只有詞頭相符不能有審查')
+        pw = {'unit': 'R115-0003-O', 'entryId': self.C, 'judgment': 'pos-wrong'}
+        self.assertIn('須先由 Howard 決定移出詞性層', bad([m, pw]))
+        self.assertTrue(bad([{**m, 'judgment': 'MATCH'}, n]), '判定值不合法')
+        self.assertTrue(bad([{**n, 'senseId': f'{self.C}-S001'}, m]), 'no-match 不能有 senseId')
+        self.assertTrue(bad([m, {**n, 'source': 'howard', 'previous': {'judgment': 'need-howard'}}]), 'Howard 判定須有 howard 決定紀錄')
+        # POS-WRONG 經 Howard 移出 (drop) 後可以產生：該出處排除，審查紀錄保留
+        ov = {'format': 'vocab6000-lab/gsat-crosswalk-overrides', 'items': [
+            {'id': 'R115-0003', 'entryId': self.C, 'action': 'drop', 'decidedBy': 'Howard Chang', 'decidedAt': '2026-12-21T08:57:15+08:00', 'reasonZh': '原題詞性有誤'}]}
+        d = X.generate(self.lab, self.data, COMMIT, ov, None, sense_doc([m, pw]))
+        self.assertEqual({x['id']: x['reason'] for x in d['excluded']}['R115-0003'], 'howard-excluded')
+        self.assertEqual((d['senseReview']['pos-wrong'], d['counts']['sense']['matchLinks']), (1, 2))
+        self.assertEqual(X.validate(d, self.ents), [])
+
+    def test_validate_rejects_tampering(self):
+        def bad(fn):
+            d = copy.deepcopy(self.doc)
+            fn(d)
+            d['counts'] = X.summarize(d['records'], d['excluded'])
+            return X.validate(d, self.ents)
+        lk = lambda d, rid: next(r for r in d['records'] if r['id'] == rid)['links'][0]   # noqa: E731
+        self.assertTrue(bad(lambda d: lk(d, 'R111-0001').update(sense=f'{self.A}-S003')), '判定不是候選字義')
+        self.assertTrue(bad(lambda d: lk(d, 'R111-0001').update(sense=f'{self.A}-S001')), '同一 canonical 判定不一致')
+        self.assertTrue(bad(lambda d: lk(d, 'R115-0003').pop('review')), '詞性層缺少判定')
+        self.assertTrue(bad(lambda d: lk(d, 'R115-0003').update(sense=f'{self.C}-S001')), 'no-match 不能有 sense')
+        self.assertTrue(bad(lambda d: lk(d, 'R112-0001').update(review='no-match')), '只有詞頭相符不能判定字義')
+        self.assertTrue(bad(lambda d: d.pop('senseReview')), '沒有字義審查摘要卻有判定')
+        self.assertTrue(bad(lambda d: lk(d, 'R111-0001').update(level='sense')), '層級只能是 headword／pos')
+
+    def test_hash_v3_and_approval(self):
+        h = X.records_hash(self.doc)
+        d = copy.deepcopy(self.doc)
+        for r in d['records']:
+            if r['canonical'] == 'R111-0001-O':
+                r['links'][0]['sense'] = f'{self.A}-S001'
+        self.assertNotEqual(X.records_hash(d), h, '字義判定變更 → 雜湊改變')
+        self.assertNotEqual(X.records_hash(self.doc), X.records_hash(self.base), '加入字義層 → 雜湊改變')
+        ok = {'format': 'vocab6000-lab/gsat-crosswalk-approval', 'crosswalkId': X.CROSSWALK_ID, 'layers': list(X.LAYERS), 'hashVersion': 3,
+              'recordsHash': h, 'recordCount': len(self.doc['records']), 'approvedBy': 'Howard Chang', 'approvedAt': '2026-12-21T12:00:00+08:00'}
+        self.assertEqual(X.approval_status(self.doc, ok), (list(X.LAYERS), []))
+        self.assertTrue(X.approval_status(self.doc, {**ok, 'layers': ['headword', 'pos']})[1], '有字義審查須三層一起核准')
+        rt = X.runtime_doc(self.doc, list(X.LAYERS))
+        rows = dict(rt['entries'])
+        self.assertEqual([row[11] for row in rows[self.A]], [f'{self.A}-S002'] * 2)
+        self.assertEqual([row[11] for row in rows[self.C]], ['-'], '本站未收錄')
+        self.assertEqual([row[11] for row in rows['CEEC108-L1-0002']], ['', ''], '只有詞頭相符＝空白')
+        self.assertEqual([row[11] for row in dict(X.runtime_doc(self.doc, ['headword', 'pos'])['entries'])[self.A]], ['', ''], '未核准字義層不輸出')
+
+    def test_import_senses(self):
+        d = Path(self.tmp.name) / 'g2'
+        cand_a, cand_c = [f'{self.A}-S001', f'{self.A}-S002'], [f'{self.C}-S001']
+        good = [g2_row('R111-0001-O', self.A, cand_a, 'MATCH', f'{self.A}-S002'), g2_row('R115-0003-O', self.C, cand_c, 'NEED-HOWARD')]
+        write_g2(d, good)
+        rec, probs = G.import_senses(self.base, d)
+        self.assertTrue(any('NEED-HOWARD' in p for p in probs), 'NEED-HOWARD 須經 Howard 判定')
+        hj = Path(self.tmp.name) / 'howard.json'
+        hj.write_text(json.dumps({'decidedBy': 'Howard Chang', 'decidedAt': '2026-12-21T08:57:15+08:00', 'decisionZh': '全部通過',
+                                  'items': [{'unit': 'R115-0003-O', 'judgment': 'NO-MATCH', 'senseId': None, 'reasonZh': 'Howard 判定'}]}), encoding='utf-8')
+        rr = Path(self.tmp.name) / 'rr.csv'
+        import csv as _csv
+        with open(rr, 'w', newline='', encoding='utf-8-sig') as f:
+            w = _csv.writer(f)
+            w.writerow(['序號'] * 16)
+            w.writerow(['1', '及物性', 'R111-0001-O'] + [''] * 10 + ['MATCH', f'{self.A}-S001', '複核改判'])
+        rec, probs = G.import_senses(self.base, d, rr, hj)
+        self.assertEqual(probs, [])
+        self.assertEqual(X.sense_review_problems(rec), [])
+        it = {x['unit']: x for x in rec['items']}
+        self.assertEqual(it['R111-0001-O'], {'unit': 'R111-0001-O', 'entryId': self.A, 'judgment': 'match', 'senseId': f'{self.A}-S001', 'source': 'chatgpt-rereview',
+                                             'reasonZh': '複核改判', 'previous': {'judgment': 'match', 'senseId': f'{self.A}-S002', 'source': 'chatgpt-g2'}})
+        self.assertEqual((it['R115-0003-O']['judgment'], it['R115-0003-O']['source'], it['R115-0003-O']['previous']['judgment']), ('no-match', 'howard', 'need-howard'))
+        self.assertEqual(rec['basedOn']['recordsHash'], X.records_hash(self.base, 2))
+        self.assertEqual(rec['counts'], {'units': 2, 'match': 1, 'no-match': 1, 'pos-wrong': 0})
+        doc = X.generate(self.lab, self.data, COMMIT, None, None, rec)
+        self.assertEqual(X.validate(doc, self.ents), [])
+        # 拒絕：候選字義與送審版不同、MATCH 不是候選、重複、缺漏、判定不合法、NO-MATCH 填 senseId
+        def probs_of(rows):
+            dd = Path(self.tmp.name) / f'g2-{len(list(Path(self.tmp.name).glob("g2-*")))}'
+            write_g2(dd, rows)
+            return G.import_senses(self.base, dd, None, hj)[1]
+        self.assertTrue(any('候選字義與送審版不同' in p for p in probs_of([g2_row('R111-0001-O', self.A, cand_a[:1], 'MATCH', cand_a[0]), good[1]])))
+        self.assertTrue(any('不是候選之一' in p for p in probs_of([g2_row('R111-0001-O', self.A, cand_a, 'MATCH', f'{self.A}-S003'), good[1]])))
+        self.assertTrue(any('重複' in p for p in probs_of([good[0], good[0], good[1]])))
+        self.assertTrue(any('沒有判定' in p for p in probs_of([good[0]])))
+        self.assertTrue(any('不合法' in p for p in probs_of([g2_row('R111-0001-O', self.A, cand_a, 'OK'), good[1]])))
+        self.assertTrue(any('不能填 senseId' in p for p in probs_of([g2_row('R111-0001-O', self.A, cand_a, 'NO-MATCH', cand_a[0]), good[1]])))
+        self.assertTrue(any('缺少理由' in p for p in probs_of([g2_row('R111-0001-O', self.A, cand_a, 'MATCH', cand_a[0], ''), good[1]])))
+
+
+class RealSenseLayer(unittest.TestCase):
+    """正式資料：字義審查紀錄、note 移出、G1 核准 (2026-12-21) 移到 history 後仍可驗證。"""
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load(X.CROSSWALK_PATH)
+        cls.sr = X.load_sense_review(ROOT / 'content')
+
+    def test_sense_review_record(self):
+        sr = self.sr
+        self.assertEqual(X.sense_review_problems(sr), [])
+        self.assertEqual(sr['counts'], {'units': 597, 'match': 562, 'no-match': 34, 'pos-wrong': 1})
+        self.assertEqual(sr['howard']['decidedBy'], 'Howard Chang')
+        approved = load(HIST2 / 'gsat-111-115.approved.json')
+        self.assertEqual(sr['basedOn']['recordsHash'], X.records_hash(approved, 2), '依 G1 核准版 (送審版) 審查')
+        units = {(r['canonical'], l['entryId']) for r in approved['records'] for l in r['links'] if l['level'] == 'pos'}
+        self.assertEqual((sr['basedOn']['posLinks'], len(units)), (597, 597), '送審版 597 個詞性層審查單位')
+        self.assertEqual({(x['unit'], x['entryId']) for x in sr['items']}, units, '每個審查單位都有判定，沒有多出')
+        it = {x['unit']: x for x in sr['items']}
+        src = {x['unit'] for x in sr['items'] if x['source'] == 'chatgpt-rereview'}
+        self.assertEqual(len(src), 10, '定向複核 10 列')
+        self.assertEqual({k for k in src if it[k]['previous']['judgment'] != it[k]['judgment']},
+                         {'R114-0105-O', 'R112-0109-O', 'R113-0136-O', 'R112-0141-O', 'R111-0040-O', 'R113-0018-O', 'R114-0113-O'}, '改判 7 列')
+        hw = {x['unit']: (x['judgment'], x.get('senseId')) for x in sr['items'] if x['source'] == 'howard'}
+        self.assertEqual(hw, {'R112-0123-O': ('match', 'CEEC108-L2-0186-S003'), 'R113-0153-O': ('no-match', None), 'R115-0143-O': ('match', 'CEEC108-L3-0356-S001'),
+                              'R115-0192-O': ('match', 'CEEC108-L6-0615-S002'), 'R115-0216-O': ('match', 'CEEC108-L2-0511-S002'), 'R114-0089-O': ('pos-wrong', None)})
+        self.assertEqual(it['R113-0133-O']['judgment'], 'no-match', 'speed 複核維持 NO-MATCH')
+
+    def test_real_doc_sense_layer(self):
+        doc = self.doc
+        self.assertEqual((doc['rulesVersion'], doc['formatVersion']), (X.RULES_VERSION, X.FORMAT_VERSION))
+        pos = [(r, l) for r in doc['records'] for l in r['links'] if l['level'] == 'pos']
+        self.assertTrue(pos and all(l.get('review') in ('match', 'no-match') for _r, l in pos), '每個詞性層對照都有字義判定')
+        self.assertTrue(all(l['sense'] in l['senses'] for _r, l in pos if l['review'] == 'match'))
+        c = doc['counts']
+        self.assertEqual((c['linkedRecords'], c['linkedEntries'], c['highFrequencyEntries'], c['excluded']['howard-excluded']), (641, 577, 49, 5))
+        self.assertEqual(c['sense']['matchLinks'] + c['sense']['noMatchLinks'], c['posRecords'])
+        ex = {x['id']: x for x in doc['excluded']}
+        self.assertEqual((ex['R114-0089']['reason'], ex['R114-0089']['near']), ('howard-excluded', ['CEEC108-L1-0591']), 'note 移出詞性層 (Howard 2026-12-21 08:57)')
+        self.assertEqual(doc['senseReview'], X.sense_review_summary(self.sr))
+        self.assertEqual(X.validate(doc, X.load_target(ROOT / 'data'), ROOT / 'content'), [])
+
+    def test_g1_approval_history(self):
+        """G1 核准 (2026-12-21 06:50，雜湊 2) 移到 history：仍可由抽查檔直接驗證，但不能用於目前版本。"""
+        appr, approved = load(HIST2 / 'HOWARD_GSAT_CROSSWALK_APPROVAL.json'), load(HIST2 / 'gsat-111-115.approved.json')
+        self.assertEqual((appr['hashVersion'], appr['recordsHash']), (2, X.records_hash(approved, 2)))
+        sheet, res = load(SPOT2 / 'Howard_抽查表_項目.json'), load(SPOT2 / 'Howard_抽查結果.json')
+        r = X.check_spot(approved, sheet, res)
+        self.assertEqual((r['problems'], r['mode'], r['counts']['pass']), ([], 'direct', 17))
+        self.assertTrue(X.approval_status(self.doc, appr)[1], 'G1 核准不能沿用到加入字義層的版本')
+        self.assertTrue(X.check_spot(self.doc, sheet, res)['problems'])
+        cur = X.load_approval(ROOT / 'content')
+        if cur:
+            self.assertEqual((cur['hashVersion'], sorted(cur['layers'])), (X.HASH_VERSION, sorted(X.LAYERS)))
+            self.assertNotEqual(cur['recordsHash'], appr['recordsHash'])
 
 
 if __name__ == '__main__':

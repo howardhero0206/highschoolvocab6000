@@ -3,14 +3,16 @@
 對照檔：content/crosswalk/gsat-111-115.json (tools/gsat_crosswalk.py generate 產生，逐位元組可重現)
 出處覆核：content/crosswalk/GSAT_SOURCE_REVIEW.json (逐筆校正 GSAT 快照的出處欄位：原值、新值、證據、理由；generate 時套用)
 Howard 決定：content/crosswalk/HOWARD_GSAT_CROSSWALK_OVERRIDES.json (抽查剔除)
+字義審查：content/crosswalk/GSAT_SENSE_REVIEW.json (G2 ChatGPT 逐筆判定＋定向複核＋Howard 決定；tools/gsat_crosswalk.py import-senses 匯入，generate 時套用)
 核准紀錄：content/crosswalk/HOWARD_GSAT_CROSSWALK_APPROVAL.json (tools/gsat_crosswalk.py approve，依 Howard 指示寫入)
 歷史紀錄：content/crosswalk/history/ (已失效的核准及抽查結果，只供追溯與承接驗證)
 執行期：data/gsat/crosswalk.json (tools/build_data.py 輸出；只有 Howard 核准、且雜湊一致的層級才會輸出)
 
-三層對照 (規則 1.1.0；Howard 2026-12-19 決定方案 A 及 X-2～X-7，2026-12-21 授權 G1 修正)：
+三層對照 (規則 1.2.0；Howard 2026-12-19 決定方案 A 及 X-2～X-7，2026-12-21 授權 G1 修正及 G3 字義層)：
   headword ＝ GSAT 詞頭正規化後與官方 forms 完全相同 (不做詞形還原)
   pos      ＝ 再加上原題義詞性與「命中詞形」所屬的本站已核准字義詞性有交集 (vt／vi 歸為 v；分詞 pp 不算動詞)
-  sense    ＝ ChatGPT 逐筆判定＋Howard 抽查核准 (G2～G3 才加入；本版不輸出)
+  sense    ＝ 詞性層的每個對照再經 ChatGPT 逐筆判定 (G2) 及 Howard 決定：review＝match (sense＝考題用的本站字義，必須是候選之一)
+             或 no-match (本站未收錄考題用的字義)；只有詞頭相符的對照不判定字義。整份經 Howard 抽查核准後才輸出。
 - 「出現」只計實際印在試卷上的題幹、文章與選項 (選項含誘答)；填充題參考答案不算出現 (answer-key，保留紀錄供追溯)。
 - 只以原題義 (GSAT senseId 結尾 -O) 判定；延伸義、補充義不算。學生端只標示來源 (選項／題幹及文章)，不標正答。
 - 片語、句型、慣用語、連字號字、縮約形式、6,000 以外的單字、詞形不同的字 (concerned→concern、sprang→spring) 都不納入，記錄在 excluded。
@@ -34,12 +36,17 @@ OVERRIDES_NAME = 'HOWARD_GSAT_CROSSWALK_OVERRIDES.json'   # Howard 抽查決定�
 REVIEW_NAME = 'GSAT_SOURCE_REVIEW.json'                   # 出處覆核：逐筆校正 GSAT 快照的出處欄位
 HISTORY_DIR = 'history'
 RUNTIME_REL = 'gsat/crosswalk.json'
-FORMAT_VERSION = 2
-RULES_VERSION = '1.1.0'
-HASH_VERSION = 2                        # 核准雜湊版本：2＝含排除清單、統計、待決標記及詞性 (1＝2026-12-19 舊版，只供歷史驗證)
-RUNTIME_VERSION = 2
+SENSE_REVIEW_NAME = 'GSAT_SENSE_REVIEW.json'             # 字義層審查 (G2 判定＋定向複核＋Howard 決定)
+FORMAT_VERSION = 3                      # 3＝詞性層對照加上字義判定 (review、sense)
+RULES_VERSION = '1.2.0'
+HASH_VERSION = 3                        # 核准雜湊版本：3＝再涵蓋字義判定 (2＝2026-12-21 G1 版、1＝2026-12-19 舊版，只供歷史驗證)
+RUNTIME_VERSION = 3                     # 3＝出處列多一欄考題字義 (senseId／- 本站未收錄／空白 未判定)
 APPROVERS = {'Howard Chang'}
-LAYERS = ('headword', 'pos')            # 本版可核准的層級；sense 層在 G3 加入
+LINK_LEVELS = ('headword', 'pos')       # 對照的層級 (link.level)
+LAYERS = ('headword', 'pos', 'sense')   # 可核准的層級：有字義審查的對照檔三層一起核准
+SENSE_JUDGMENTS = ('match', 'no-match', 'pos-wrong')     # pos-wrong 須先由 Howard 決定移出詞性層，不能留在對照中
+SENSE_SOURCES = ('chatgpt-g2', 'chatgpt-rereview', 'howard')
+LINK_REVIEW_KEYS = ('review', 'sense')
 YEARS = (111, 112, 113, 114, 115)
 GSAT_REPOSITORY = 'howardhero0206/gsatvocabulary'
 PARTS = [('vocab', '詞彙題'), ('cloze', '綜合測驗'), ('wordbank', '文意選填'), ('structure', '篇章結構'), ('reading', '閱讀測驗'), ('mixed', '混合題')]
@@ -380,6 +387,62 @@ def load_review(content_dir):
     return _load(content_dir, REVIEW_NAME)
 
 
+def load_sense_review(content_dir):
+    return _load(content_dir, SENSE_REVIEW_NAME)
+
+
+def sense_review_problems(sr):
+    """字義審查紀錄的結構檢查 (是否對應到對照檔的詞性層在 generate 時檢查)。"""
+    probs = []
+    if not sr:
+        return probs
+    if sr.get('format') != 'vocab6000-lab/gsat-sense-review' or sr.get('formatVersion') != 1:
+        probs.append('字義審查紀錄格式錯誤')
+    if sr.get('crosswalkId') != CROSSWALK_ID:
+        probs.append('字義審查紀錄 crosswalkId 不符')
+    hw = sr.get('howard') or {}
+    items = sr.get('items') or []
+    if not items:
+        probs.append('字義審查紀錄沒有項目')
+    if any(x.get('source') == 'howard' for x in items) and (hw.get('decidedBy') not in APPROVERS or not hw.get('decidedAt') or not hw.get('decisionZh')):
+        probs.append('有 Howard 判定的項目，howard 須有 decidedBy＝Howard Chang、decidedAt、decisionZh')
+    seen = set()
+    for x in items:
+        tag = f'字義審查 {x.get("unit")} {x.get("entryId")}'
+        if not GSAT_SENSE_RE.match(str(x.get('unit'))) or not ENTRY_RE.match(str(x.get('entryId'))):
+            probs.append(f'{tag}：unit 須為 GSAT 原題義 ID、entryId 須為官方詞條 ID')
+        if (x.get('unit'), x.get('entryId')) in seen:
+            probs.append(f'{tag}：重複')
+        seen.add((x.get('unit'), x.get('entryId')))
+        j = x.get('judgment')
+        if j not in SENSE_JUDGMENTS:
+            probs.append(f'{tag}：判定只能是 {"／".join(SENSE_JUDGMENTS)}')
+        if j == 'match':
+            m = SENSE_RE.match(str(x.get('senseId')))
+            if not m or m.group(1) != x.get('entryId'):
+                probs.append(f'{tag}：match 須有同一詞條的 senseId')
+        elif 'senseId' in x:
+            probs.append(f'{tag}：{j} 不能有 senseId')
+        if x.get('source') not in SENSE_SOURCES:
+            probs.append(f'{tag}：來源只能是 {"／".join(SENSE_SOURCES)}')
+        if not x.get('reasonZh'):
+            probs.append(f'{tag}：須有判定理由 reasonZh')
+        if x.get('source') != 'chatgpt-g2' and not isinstance(x.get('previous'), dict):
+            probs.append(f'{tag}：複核或 Howard 改判須保留原判定 previous')
+    c = sr.get('counts') or {}
+    want = {j: sum(1 for x in items if x.get('judgment') == j) for j in SENSE_JUDGMENTS}
+    if c != {'units': len(items), **want}:
+        probs.append('字義審查紀錄的 counts 與項目不一致')
+    return probs
+
+
+def sense_review_summary(sr):
+    items = sr.get('items') or []
+    return {'path': f'content/crosswalk/{SENSE_REVIEW_NAME}', 'units': len(items),
+            **{j: sum(1 for x in items if x.get('judgment') == j) for j in SENSE_JUDGMENTS},
+            'itemsSha256': sha256(canonical_json([{k: x.get(k) for k in ('unit', 'entryId', 'judgment', 'senseId', 'source')} for x in items]).encode())}
+
+
 def override_problems(ov):
     probs = []
     if not ov:
@@ -447,12 +510,16 @@ def record_ids_digest(ids):
     return {'count': len(ids), 'sha256': sha256('\n'.join(ids).encode())}
 
 
-def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
-    """GSAT lab 資料夾 (lab/) ＋本站 data/ (＋出處覆核＋Howard 抽查決定) → 對照檔物件 (純函式，結果可重現)。"""
+def generate(gsat_lab, data_dir, commit, overrides=None, review=None, senses=None):
+    """GSAT lab 資料夾 (lab/) ＋本站 data/ (＋出處覆核＋Howard 抽查決定＋字義審查) → 對照檔物件 (純函式，結果可重現)。"""
     if override_problems(overrides):
         raise ValueError(override_problems(overrides))
     if review_problems(review):
         raise ValueError(review_problems(review))
+    if sense_review_problems(senses):
+        raise ValueError(sense_review_problems(senses))
+    smap = {(x['unit'], x['entryId']): x for x in (senses or {}).get('items') or []}
+    s_used, s_err = set(), []
     drops = {(x['id'], x['entryId']): x for x in (overrides or {}).get('items') or []}
     rv = {}
     for x in (review or {}).get('items') or []:
@@ -539,6 +606,24 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
                     restore[(rid, l['entryId'])]['record'] = {k: v for k, v in rec.items() if k not in ('links',)}
                 excluded.append({**base, 'reason': 'howard-excluded', 'near': sorted(l['entryId'] for l in links)})
                 continue
+            if senses:      # 字義層：每個詞性層對照都要有判定 (以 canonical 原題義為審查單位)
+                kept = [dict(l) for l in kept]
+                for l in kept:
+                    if l['level'] != 'pos':
+                        continue
+                    x = smap.get((rec['canonical'], l['entryId']))
+                    if not x:
+                        s_err.append(f'{rid}：{rec["canonical"]}→{l["entryId"]} 沒有字義審查')
+                        continue
+                    s_used.add((x['unit'], x['entryId']))
+                    if x['judgment'] == 'pos-wrong':
+                        s_err.append(f'{rid}：{x["unit"]} 判定詞性有誤，須先由 Howard 決定移出詞性層 ({OVERRIDES_NAME})')
+                    elif x['judgment'] == 'match':
+                        if x['senseId'] not in l['senses']:
+                            s_err.append(f'{rid}：{x["unit"]} 的 {x["senseId"]} 不是詞性層候選字義 {l["senses"]}')
+                        l.update(review='match', sense=x['senseId'])
+                    else:
+                        l['review'] = 'no-match'
             rec['links'] = kept
             records.append(rec)
     unused = sorted(set(drops) - used)
@@ -549,6 +634,17 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
         rv_err.append(f'出處覆核沒有對應的出處 (或該出處已因其他原因排除)：{rv_unused[:5]}')
     if rv_err:
         raise ValueError(rv_err)
+    if senses:
+        hx = {(x['id'], e) for x in excluded if x['reason'] == 'howard-excluded' for e in x.get('near') or []}
+        for k, x in sorted(smap.items()):
+            if k in s_used:
+                continue
+            if x['judgment'] != 'pos-wrong':
+                s_err.append(f'字義審查 {k[0]}→{k[1]} 沒有對應的詞性層對照')
+            elif (k[0][:9], k[1]) not in hx:
+                s_err.append(f'字義審查 {k[0]} 判定詞性有誤，但 Howard 尚未決定移出 ({k[0][:9]}→{k[1]} 須為 howard-excluded)')
+    if s_err:
+        raise ValueError(s_err)
     records.sort(key=lambda r: (r['year'], r['id']))
     excluded.sort(key=lambda r: (r['year'], r['id']))
     doc = {
@@ -561,9 +657,9 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
         'notes': ['只引用 GSAT Vocabulary Lab 的 ID、年度、大題及題號位置，不複製中文字義或例句。',
                   '「出現」只計實際印在試卷上的題幹、文章與選項 (選項含誘答，不標正答)；填充題參考答案不算出現 (answer-key)。',
                   '只以原題義判定；詞性只查命中詞形所屬的本站已核准字義，分詞 (pp) 不算動詞。',
-                  'headword＝詞頭相符；pos＝詞頭及詞性相符 (senses 為詞性相符的本站已核准字義，只是候選，不代表考過該字義)。',
+                  'headword＝詞頭相符；pos＝詞頭及詞性相符 (senses 為詞性相符的本站已核准字義，只是候選)。',
                   'pending＝有疑義、待 Howard 決定的出處 (不能核准上線)。',
-                  '字義層 (sense) 須 ChatGPT 逐筆判定並經 Howard 抽查核准後才加入。'],
+                  '字義層：詞性層對照的 review＝match 時 sense 為考題用的本站字義、no-match＝本站未收錄考題用的字義 (ChatGPT 逐筆判定、Howard 決定待決項目，見 senseReview)。'],
         'counts': summarize(records, excluded),
         'records': records, 'excluded': excluded,
     }
@@ -572,6 +668,8 @@ def generate(gsat_lab, data_dir, commit, overrides=None, review=None):
         doc['sourceReview'] = {'path': f'content/crosswalk/{REVIEW_NAME}', 'items': len(items),
                                'applied': sum(1 for x in items if x['status'] == 'applied'),
                                'pendingHoward': sum(1 for x in items if x['status'] == 'pending-howard')}
+    if senses:
+        doc['senseReview'] = sense_review_summary(senses)
     if drops:
         doc['howardDecisions'] = [{**{k: x[k] for k in ('id', 'entryId', 'action', 'decidedBy', 'decidedAt', 'reasonZh')}, 'restore': restore[(x['id'], x['entryId'])]}
                                   for x in sorted(drops.values(), key=lambda x: (x['id'], x['entryId']))]
@@ -593,7 +691,7 @@ def summarize(records, excluded):
     ex = {}
     for x in excluded:
         ex[x['reason']] = ex.get(x['reason'], 0) + 1
-    return {
+    out = {
         'records': len(records) + len(excluded), 'linkedRecords': len(records),
         'posRecords': sum(1 for r in records if any(l['level'] == 'pos' for l in r['links'])),
         'headwordOnlyRecords': sum(1 for r in records if all(l['level'] == 'headword' for l in r['links'])),
@@ -602,6 +700,12 @@ def summarize(records, excluded):
         'highFrequencyEntries': sum(1 for ys in ents.values() if len(ys) >= 2),
         'excluded': dict(sorted(ex.items())),
     }
+    rl = [l for r in records for l in r['links'] if 'review' in l]
+    if rl:      # 字義層 (有字義審查才有這些欄位；舊版對照檔的統計不變)
+        out['sense'] = {'matchLinks': sum(1 for l in rl if l['review'] == 'match'), 'noMatchLinks': sum(1 for l in rl if l['review'] == 'no-match'),
+                        'confirmedSenses': len({l['sense'] for l in rl if l.get('sense')}),
+                        'confirmedEntries': len({l['entryId'] for l in rl if l.get('sense')})}
+    return out
 
 
 def high_frequency(doc, min_years=2):
@@ -622,6 +726,8 @@ def layer_payload(doc):
 
 
 def hash_payload(doc, version=HASH_VERSION):
+    if version == 3:    # 2 的全部欄位 (對照 links 已含字義判定 review／sense)＋字義審查摘要
+        return {**hash_payload(doc, 2), 'hashVersion': 3, 'senseReview': doc.get('senseReview')}
     if version == 1:
         return {'crosswalkId': doc['crosswalkId'], 'rulesVersion': doc['rulesVersion'],
                 'source': {'commit': doc['source']['commit'], 'lexicon': doc['source']['lexicon']['sha256']},
@@ -649,6 +755,7 @@ def validate(doc, ents, content_dir=None):
     errs = []
     if doc.get('format') != 'vocab6000-lab/gsat-crosswalk' or doc.get('formatVersion') != FORMAT_VERSION:
         errs.append(f'format：不是對照檔格式 {FORMAT_VERSION}')
+    has_sense = bool(doc.get('senseReview'))
     if doc.get('crosswalkId') != CROSSWALK_ID:
         errs.append(f'crosswalkId 應為 {CROSSWALK_ID}')
     if doc.get('rulesVersion') != RULES_VERSION:
@@ -687,7 +794,8 @@ def validate(doc, ents, content_dir=None):
         if all(l.get('entryId') in ents for l in r.get('links') or []):
             _hits, plan = plan_links(ents, idx, hk, r.get('gsatPos') or [])
             want = [l for l in plan if l['entryId'] not in hd_drops.get(rid, set())]
-            if canonical_json(want) != canonical_json(r.get('links') or []):
+            got = [{k: v for k, v in l.items() if k not in LINK_REVIEW_KEYS} for l in r.get('links') or []]
+            if canonical_json(want) != canonical_json(got):
                 errs.append(f'{rid}：依正規化 GSAT 詞頭 {hk!r} 重算，對照應為 {[(l["entryId"], l["level"]) for l in want]}')
         for l in r.get('links') or []:
             eid = l.get('entryId')
@@ -711,15 +819,29 @@ def validate(doc, ents, content_dir=None):
                         errs.append(f'{rid}：候選字義 {sid} 詞性與原題義不符')
                 if l.get('senses') and sorted(l['senses']) != scoped:
                     errs.append(f'{rid}：{eid} 候選字義應為 {scoped}')
+                rv_ = l.get('review')
+                if not has_sense:
+                    if rv_ is not None or 'sense' in l:
+                        errs.append(f'{rid}：{eid} 沒有字義審查紀錄，不能有字義判定')
+                elif rv_ == 'match':
+                    if l.get('sense') not in (l.get('senses') or []):
+                        errs.append(f'{rid}：{eid} 字義判定 {l.get("sense")} 不是候選字義')
+                elif rv_ == 'no-match':
+                    if 'sense' in l:
+                        errs.append(f'{rid}：{eid} 判定本站未收錄，不能有 sense')
+                else:
+                    errs.append(f'{rid}：{eid} 缺少字義判定 (match／no-match)')
             elif l.get('level') == 'headword':
                 if scoped:
                     errs.append(f'{rid}：{eid} 有詞性相符的字義，應為 pos 層')
+                if any(k in l for k in LINK_REVIEW_KEYS):
+                    errs.append(f'{rid}：{eid} 只有詞頭相符，不判定字義')
             else:
-                errs.append(f'{rid}：層級 {l.get("level")} 本版不允許 (sense 層須經 G3 核准)')
-        canon_links.setdefault(r.get('canonical'), set()).add(canonical_json(sorted((l['entryId'], l['level']) for l in r.get('links') or [])))
+                errs.append(f'{rid}：層級 {l.get("level")} 不允許 (只能是 {"／".join(LINK_LEVELS)})')
+        canon_links.setdefault(r.get('canonical'), set()).add(canonical_json(sorted((l['entryId'], l['level'], l.get('review'), l.get('sense')) for l in r.get('links') or [])))
     for c, v in canon_links.items():
         if len(v) > 1:
-            errs.append(f'{c}：同一個 canonical 原題義對照到不同詞條或層級')
+            errs.append(f'{c}：同一個 canonical 原題義對照到不同詞條、層級或字義')
     for x in doc.get('excluded') or []:
         xid = x.get('id')
         if not GSAT_RECORD_RE.match(str(xid)) or x.get('year') not in YEARS or not str(xid).startswith(f"R{x.get('year')}-"):
@@ -807,7 +929,25 @@ def source_file_problems(doc, content_dir):
     dec = {(x['id'], x['entryId']) for x in (ov or {}).get('items') or []}
     if dec != {(x['id'], x['entryId']) for x in doc.get('howardDecisions') or []}:
         probs.append('對照檔與 Howard 決定紀錄不一致 (請重新產生)')
+    sr = load_sense_review(content_dir)
+    probs += sense_review_problems(sr)
+    if (doc.get('senseReview') or None) != (sense_review_summary(sr) if sr else None):
+        probs.append('對照檔與字義審查紀錄不一致 (請重新產生)')
+    if sr:
+        sm = {(x['unit'], x['entryId']): x for x in sr.get('items') or []}
+        for r in doc.get('records') or []:
+            for l in r['links']:
+                if l['level'] != 'pos':
+                    continue
+                x = sm.get((r.get('canonical'), l['entryId'])) or {}
+                if (l.get('review'), l.get('sense')) != (x.get('judgment'), x.get('senseId')):
+                    probs.append(f'{r["id"]}：字義判定與字義審查紀錄不一致 ({l.get("review")}／{l.get("sense")} vs {x.get("judgment")}／{x.get("senseId")})')
     return probs
+
+
+def doc_layers(doc):
+    """對照檔可核准的層級：有字義審查＝三層一起，沒有＝詞頭及詞性。"""
+    return LAYERS if doc.get('senseReview') else LINK_LEVELS
 
 
 def load_approval(content_dir):
@@ -837,8 +977,9 @@ def approval_status(doc, appr):
     if any(r.get('pending') for r in doc.get('records') or []):
         probs.append('仍有待 Howard 決定的出處 (pending)，不能上線')
     layers = appr.get('layers') or []
-    if sorted(layers) != sorted(LAYERS):
-        probs.append(f'本版只能一起核准 {"、".join(LAYERS)} 層')
+    need = doc_layers(doc)
+    if sorted(layers) != sorted(need):
+        probs.append(f'本版只能一起核准 {"、".join(need)} 層')
     return (layers if not probs else []), probs
 
 
@@ -899,28 +1040,34 @@ def restore_drops(doc, base=None):
 
 
 # ---------------- 執行期 ----------------
-def runtime_row(r, level):
-    """執行期一筆出處：[年度, 大題序, 來源序, 層級序, 紀錄 ID, 題號起, 題號迄, 選項, 段落, 篇別, 範圍序]
-    只有結構化欄位 (數字、代號)；位置文字由網站依同一規則產生，不含 GSAT 中文字義、例句或自由文字。"""
+def runtime_row(r, link, layers=LINK_LEVELS):
+    """執行期一筆出處：[年度, 大題序, 來源序, 層級序, 紀錄 ID, 題號起, 題號迄, 選項, 段落, 篇別, 範圍序, 考題字義]
+    考題字義：字義層核准時＝本站 senseId (match)、「-」(本站未收錄)；只有詞頭相符或未核准字義層＝空白。
+    只有結構化欄位 (數字、代號、ID)；位置文字由網站依同一規則產生，不含 GSAT 中文字義、例句或自由文字。"""
     w = r['where']
     q = w.get('q') or [0, 0]
-    return [r['year'], PART_CODES.index(r['part']), ORIGIN_CODES.index(r['origin']), LAYERS.index(level), r['id'],
-            int(q[0]), int(q[-1]), w.get('opt', ''), int(w.get('para', 0)), w.get('passage', ''), SCOPES.index(w['scope']) if w.get('scope') else -1]
+    sense = ''
+    if 'sense' in layers and link['level'] == 'pos':
+        sense = link['sense'] if link.get('review') == 'match' else '-'
+    return [r['year'], PART_CODES.index(r['part']), ORIGIN_CODES.index(r['origin']), LINK_LEVELS.index(link['level']), r['id'],
+            int(q[0]), int(q[-1]), w.get('opt', ''), int(w.get('para', 0)), w.get('passage', ''), SCOPES.index(w['scope']) if w.get('scope') else -1, sense]
 
 
 def runtime_doc(doc, layers):
     """執行期精簡格式：只含核准層級；詞條 → [出處列]。"""
+    if 'sense' in layers and not doc.get('senseReview'):
+        raise ValueError('沒有字義審查，不能輸出字義層')
     by_entry = {}
     for r in doc['records']:
         for l in r['links']:
             if l['level'] not in layers:
                 continue
-            by_entry.setdefault(l['entryId'], []).append(runtime_row(r, l['level']))
+            by_entry.setdefault(l['entryId'], []).append(runtime_row(r, l, layers))
     rows = [[eid, sorted(v, key=lambda x: (x[0], x[4]))] for eid, v in sorted(by_entry.items())]
     return {
         'format': 'vocab6000-lab/gsat-crosswalk-runtime', 'formatVersion': RUNTIME_VERSION, 'crosswalkId': doc['crosswalkId'],
         'version': records_hash(doc)[:12], 'rulesVersion': doc['rulesVersion'], 'layers': list(layers), 'years': list(YEARS),
-        'levels': list(LAYERS), 'parts': [list(p) for p in PARTS], 'origins': [list(o) for o in ORIGINS], 'scopes': list(SCOPES),
+        'levels': list(LINK_LEVELS), 'parts': [list(p) for p in PARTS], 'origins': [list(o) for o in ORIGINS], 'scopes': list(SCOPES),
         'questionRanges': {k: list(v) for k, v in PART_QUESTIONS.items()},
         'source': {'title': 'GSAT Vocabulary Lab 111～115 學測字庫', 'commit': doc['source']['commit'][:7],
                    'records': doc['counts']['records']},

@@ -624,6 +624,8 @@ def main():
         crosswalk = {'crosswalkId': xdoc['crosswalkId'], 'rulesVersion': xdoc['rulesVersion'], 'layers': xlayers,
                      'linkedEntries': c['linkedEntries'], 'linkedRecords': c['linkedRecords'], 'highFrequencyEntries': c['highFrequencyEntries'],
                      'pendingRecords': c['pendingRecords'], 'path': None, 'version': None}
+        if c.get('sense'):      # 字義層 (G3)：判定為考題字義的對照數、本站未收錄的對照數、考題字義數
+            crosswalk['sense'] = c['sense']
         if xlayers:
             rt = XW.runtime_doc(xdoc, xlayers)
             files[XW.RUNTIME_REL] = dumps(rt).encode()
