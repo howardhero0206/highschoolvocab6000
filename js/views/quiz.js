@@ -8,6 +8,9 @@ import * as speech from '../flashcards/speech.js';
 import * as srs from '../srs/engine.js';
 import * as M from '../srs/model.js';
 import * as bank from '../quiz/bank.js';
+import { syncOffline, isOffline } from '../quiz/offline-bank.js';
+import { isNetworkError } from '../datafetch.js';
+import { levelOf } from '../ids.js';
 import * as qstore from '../quiz/qstore.js';
 import { getData } from '../data.js';
 import { hfTag } from '../gsatx.js';
@@ -158,7 +161,8 @@ export function createQuizView(root) {
   let mockView = 'ready';      // 目前設定畫面範圍的狀態：ready｜loading｜offline｜failed
   const mockKey = lvls => [...new Set(lvls)].sort((x, y) => x - y).join(',');
   function ensureMock(lvls) {
-    if (bank.mockReady(lvls)) { mockView = 'ready'; return; }
+    /* 離線模式：只等待已下載的級別；整個範圍都沒有下載時顯示「未下載」 */
+    if (bank.mockReady(lvls)) { const miss = bank.missingLevels('gsat-mock', lvls); mockView = miss.length && lvls.every(n => miss.includes(n)) ? 'offline' : 'ready'; return; }
     const key = mockKey(lvls);
     if (mockLoading) { mockView = 'loading'; return; }
     if (mockFailed && mockFailed.key === key) { mockView = mockFailed.offline ? 'offline' : 'failed'; return; }
@@ -178,6 +182,13 @@ export function createQuizView(root) {
     mockFailed = null;
     refreshSetup();
     return true;
+  }
+  /* 「重新載入學測模擬題」「重新連線」：離線時說明原因 (不會沒有反應)；有網路時解除離線模式並重新載入 */
+  async function retryNetwork() {
+    if (isOffline()) { toast('目前離線，還不能載入新的題庫。恢復連線後會自動載入。'); return; }
+    await syncOffline();
+    if (destroyed) return;
+    if (!retryMock()) refreshSetup();
   }
   function preview(c, typeContext = null) {
     const scope = scopeSenses(data, c, scopeCtx(c));
@@ -283,7 +294,8 @@ export function createQuizView(root) {
     if (policyOff) return { k: 'policy', label: '此測驗方式不適用', reason: UNAVAILABLE_REASON['policy-custom'] };
     if (a && a.questions) return { k: 'ok', label: '可用', reason: `${t.key === 'matching' ? `可出 ${fmtNum(a.questions)} 題(每題 4 組)` : `可出 ${fmtNum(a.questions)} 題`}` };
     const r = a && a.reason;
-    if (r === 'loading' && mockView === 'offline') return { k: 'offline', label: '未下載', reason: '這個範圍的學測模擬題尚未下載。恢復連線後會自動載入。' };
+    if (r === 'offline' && t.key !== 'gsat-mock') return { k: 'offline', label: '未下載', reason: UNAVAILABLE_REASON.offline };
+    if (r === 'offline' || (r === 'loading' && mockView === 'offline')) return { k: 'offline', label: '未下載', reason: '這個範圍的學測模擬題尚未下載。恢復連線後會自動載入。' };
     if (r === 'loading' && mockView === 'failed') return { k: 'failed', label: '資料載入失敗', reason: '無法載入學測模擬題，請按本組下方的「重新載入學測模擬題」。' };
     if (r === 'loading') return { k: 'loading', label: '載入中', reason: UNAVAILABLE_REASON.loading };
     if (r === 'no-speech') return { k: 'no-speech', label: '語音不可用', reason: UNAVAILABLE_REASON['no-speech'] };
@@ -324,6 +336,11 @@ export function createQuizView(root) {
     }).join('');
     const rest = QUIZ_TYPES.filter(t => !used.has(t.key));
     return groups + (rest.length ? `<div class="fc-modes qz-types" role="group" aria-label="其他題型">${rest.map(t => typeCard(t, avail, true)).join('')}</div>` : '');
+  }
+  /* 離線模式說明：哪些題目可用、怎麼先下載 */
+  function offlineHTML() {
+    if (!bank.isLimited()) return '';
+    return `<div class="notice qz-offline" data-qz-offline>${icon('wifi-off')}<span><strong>${isOffline() ? '目前離線' : '目前連不上網路'}：</strong>只能用這台裝置已下載的題目測驗。想在離線時練習更多題目，請先在有網路時到<a href="#/settings?section=offline">「個人設定」的「離線與 App」</a>下載各級別。${isOffline() ? '' : `<br><button type="button" class="btn sm" data-qa="net-retry">${icon('refresh', 'icon-sm')}重新連線</button>`}</span></div>`;
   }
   function mockRetryHTML() {
     return `<div class="qz-mock-retry" data-mock-retry="${mockView}"><button type="button" class="btn sm" data-qa="mock-retry">${icon('refresh', 'icon-sm')}重新載入學測模擬題</button>${mockView === 'offline' ? '<span class="qz-mock-retry-note">目前離線；恢復連線後也會自動重試。</span>' : ''}</div>`;
@@ -496,6 +513,7 @@ export function createQuizView(root) {
     const timeText = timingLabel({ kind: cfg.timing, perSec: cfg.perSec, wholeSec: cfg.wholeMin * 60 });
     const panel = `
       ${resumeHTML()}
+      ${offlineHTML()}
       <div class="fc-setup qz-setup">
         <div class="fc-setup-main">
           <section class="card fc-sec" aria-labelledby="qz-h-scope">
@@ -684,7 +702,9 @@ export function createQuizView(root) {
   }
   async function exactStop(plan, r) {
     const names = (r.lost || []).map(t => (TYPE_BY_KEY[t] ? TYPE_BY_KEY[t].label : t)).join('、');
-    const why = names ? `${names} 目前不能在妳確認的字義範圍出題` : '妳確認的字義範圍或題目已改變';
+    const lvls = [...new Set((plan.senseOrder || []).map(levelOf).filter(Boolean))];
+    const offline = (r.lost || []).some(t => bank.missingLevels(t, lvls).length);
+    const why = names ? `${names} 目前不能在妳確認的字義範圍出題${offline ? ' (目前離線，題庫尚未下載到這台裝置)' : ''}` : '妳確認的字義範圍或題目已改變';
     const html = `<p>確認後題目狀態已改變：${esc(why)}，所以沒有開始測驗，也不會只用其他題型開始。請重新選擇並確認。</p>`;
     if (plan.recover) { const x = plan.recover; await h2Recover(x.h, x.ids, x.ty, x.size, 'exact-' + (names ? 'type-lost' : 'scope'), { html }); return; }
     modal({ title: '沒有開始測驗', html, actions: [{ label: '知道了', kind: 'primary', value: true }] });
@@ -704,14 +724,22 @@ export function createQuizView(root) {
     /* F54C-01：開始前先在已確認字義範圍核對 (不是整個設定範圍) */
     if (exact) { const bad = exactProblem(c, p, ordered, exact, plan.typeContext); if (bad) { renderTab(); exactStop(plan, bad); return; } }
     const types = p.types;
-    if (!types.length || !p.n) { toast('目前範圍沒有可用題目'); return; }
+    if (!types.length || !p.n) { toast(bank.isLimited() ? '這個範圍的題目尚未下載到這台裝置，連上網路後再試。' : '目前範圍沒有可用題目'); return; }
     showLoading('正在準備題目…');
     perfMark('v6k-quiz-start');
     /* Phase 5.3 FINAL (F-AUD-03)：只出指定字義 (onlyOrdered) 時只載入這些字義所在級別的題庫，與入口確認時的可用題型一致
        (離線時只下載了部分級別也能開始；其他級別本來就不會出題) */
     const loadLv = [...new Set((ordered ? p.scope.filter(x => ordered.has(x.s.senseId)) : p.scope).map(x => x.s.ceecLevel))];
     try { await bank.loadTypes(types, loadLv); }
-    catch (e) { console.error(e); if (!alive()) return; toast('題庫載入失敗，請確認網路連線後再試一次。'); renderTab(); return; }
+    catch (e) {
+      console.error(e);
+      if (!alive()) return;
+      /* 連不上網路 (包含瀏覽器回報有網路、實際沒有回應)：改為只列出已下載的題目，由學生確認題型後再開始，不自動換題 */
+      let limited = false;
+      if (isNetworkError(e) && !bank.isLimited()) { limited = await syncOffline({ assume: true }); if (!alive()) return; }
+      toast(limited ? '目前連不上網路，部分題庫尚未下載。再次開始時，只會使用這台裝置已下載的題目。' : '題庫載入失敗，請確認網路連線後再試一次。', { duration: 6000 });
+      renderTab(); return;
+    }
     if (!alive()) return;
     /* F54C-01：等待期間狀態可能改變 (本機審查決定、題庫、語音) → 以目前狀態重新計算範圍與可用題數，在已確認字義範圍再核對一次才組卷
        (確認的題型全部失效、確認範圍變成 0 題時也說明是哪個題型，並請學生重新選擇) */
@@ -867,7 +895,7 @@ export function createQuizView(root) {
     const scope = only ? full.filter(x => only.has(x.s.senseId)) : full;
     const avail = availability(scope, opts);
     return { data, cfg: s.c, scope, avail, entry: s.entry, onlySenseIds, seed: s.seed, asOf, speech: speechOK,
-      offline: typeof navigator !== 'undefined' && navigator.onLine === false, strategy: S54, stateVersion: version };
+      offline: bank.isLimited() || isOffline(), strategy: S54, stateVersion: version };
   }
   /* R-1 複驗 (a415d5d HOLD)：一次有效的預覽計算。選定分析時間當下的學習紀錄版本 v0 到計算完成都沒有改變，結果才有效；
      等待題庫載入或計算期間有新紀錄 (交卷、其他分頁同步等) → 舊的時間與版本一起失效，以新的快照及現在時間重新計算
@@ -911,7 +939,7 @@ export function createQuizView(root) {
   function envStamp() {
     const ix = bank.indexInfo() || {};
     const rv = Object.values(qstore.getReviews() || {});
-    return stamp([speechOK, typeof navigator !== 'undefined' && navigator.onLine === false, bank.typePolicy(), ix.generator || null, ix.lexiconSha256 || null,
+    return stamp([speechOK, bank.isLimited() || (typeof navigator !== 'undefined' && navigator.onLine === false), bank.typePolicy(), ix.generator || null, ix.lexiconSha256 || null,
       (qstore.getBanks() || []).map(b => [b.bankId, b.updatedAt || 0]), rv.length, rv.reduce((m, r) => Math.max(m, (r && r.reviewedAt) || 0), 0), dataRev]);
   }
   /* 即時重驗結果是否仍代表「現在」：重算期間學習紀錄版本、環境／資料、日期都沒有改變 */
@@ -1430,7 +1458,7 @@ export function createQuizView(root) {
     else if (act === 'h-again') { const a = qstore.getAttempt(b.dataset.id); if (a) again(a); }
     else if (act === 'h-delete') deleteAttempt(b.dataset.id);
     else if (act === 'reload') location.reload();
-    else if (act === 'mock-retry') { if (!retryMock()) refreshSetup(); }
+    else if (act === 'mock-retry' || act === 'net-retry') retryNetwork();
   }
   let inputTimer = null;
   function onInput(e) {
@@ -1496,9 +1524,12 @@ export function createQuizView(root) {
   root.addEventListener('change', onInput);
   root.addEventListener('keydown', onTabKey);
   /* Phase 5.2 補修 (Q01／DF05)：恢復連線時依目前測驗範圍重新載入學測模擬題並更新題型狀態 (不必切換範圍) */
-  const onOnline = () => { if (!destroyed) retryMock(); };
+  const onOnline = () => { if (!destroyed && !retryMock()) refreshSetup(); };
+  /* 作答中離線不影響已載入的試卷；停在設定頁時改為只列出已下載的題目 */
+  const onOffline = async () => { await syncOffline(); if (!destroyed) refreshSetup(); };
   window.addEventListener('online', onOnline);
-  cleanups.push(() => window.removeEventListener('online', onOnline));
+  window.addEventListener('offline', onOffline);
+  cleanups.push(() => { window.removeEventListener('online', onOnline); window.removeEventListener('offline', onOffline); });
   cleanups.push(onQz((k, cur) => { qz = cur; if (settingsDrawer && settingsDrawer.isOpen) renderSettingsDrawer(); }));
   cleanups.push(speech.onVoices(() => { if (settingsDrawer && settingsDrawer.isOpen) renderSettingsDrawer(); }));
   /* Final Hardening (F54C-03)：資料事件計數 (開始前最後邊界比對；草稿與回報事件不算) */
@@ -1516,7 +1547,7 @@ export function createQuizView(root) {
   /* ------------------------------ 初始化 ------------------------------ */
   (async () => {
     showLoading('正在載入題庫…');
-    try { await bank.loadBase(); }
+    try { await bank.loadBase(); await syncOffline(); }
     catch (e) { console.error(e); loadError = e; }
     if (destroyed) return;
     draft = await qstore.loadDraft();

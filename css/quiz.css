@@ -568,6 +568,9 @@ body.qz-focus .main { margin-left: 0; padding-bottom: 24px; }
 .qz-voided-note { margin: 8px 0 0; }
 
 /* Phase 5.2 補修 (Q01／DF05)：學測模擬題載入失敗或離線未下載時的重新載入 */
+/* 離線時只用已下載題目出題的說明 */
+.qz-offline { margin-bottom: 16px; }
+.qz-offline .btn { margin-top: 8px; }
 .qz-mock-retry { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
 .qz-mock-retry .btn { min-height: 44px; }
 .qz-mock-retry-note { color: var(--text-3); font-size: calc(13px * var(--fs)); }

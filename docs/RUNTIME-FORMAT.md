@@ -10,7 +10,7 @@
 | 驗證層 | `tools/v6klib.py`、`tools/validate_content.py`、`tools/build_derived.mjs --check` | Schema、官方詞條、ID、revision、dependsOn、授權雜湊檢查 |
 | 執行期層 | `data/` | 只含已核准教材及已授權題目；壓縮格式；每個檔案的 SHA-256 記在 `data/manifest.json` |
 | 搜尋索引 | 執行時由 `js/data.js` 從摘要建立 | 不另存檔案，避免與資料不同步 |
-| 離線層 | `sw.js` (CORE／EXTRA 清單由 `tools/build_offline.mjs` 產生) | 核心檔案自動快取；各級別教材及題庫由學生依級別下載 |
+| 離線層 | `sw.js` (CORE／EXTRA 清單由 `tools/build_offline.mjs` 產生) | 核心檔案 (含六級例句 `text.json` 及題庫共用表 `lex.json`) 自動快取；各級別詳細教材及題庫用到時快取，或由學生依級別下載 |
 
 ## 開機時下載 (核心)
 
@@ -23,7 +23,7 @@
 
 ## 依需要載入 (分級檔案)
 
-- `data/levels/L{n}/text.json`：每個字義的第一個例句及搭配詞 `{senseId: [[exNo, en, zh, target] 或 [], collocations[]]}`。進入字庫、單字卡、複習、測驗等頁面時，只載入目前需要的級別。
+- `data/levels/L{n}/text.json`：每個字義的第一個例句及搭配詞 `{senseId: [[exNo, en, zh, target] 或 [], collocations[]]}`。進入字庫、單字卡、複習、測驗等頁面時，只載入目前需要的級別；檔案屬於離線核心，離線時也有。
 - `data/levels/L{n}/detail-NN.json`：完整教材 (全部例句、衍生字等)，打開詞條詳細內容時載入。
 - `data/quiz/L{n}/{type}.json`：依「級別 × 題型」分檔；組卷時只載入所選級別及題型，同一檔案不重複請求。
 

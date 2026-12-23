@@ -81,9 +81,11 @@ export async function previewEntry({ entry, scope = [], opts = {}, types = [], s
   const rows = typeCounts(avail, ctx, entry === 'custom' ? types : TYPE_KEYS).map(x => ({ ...x, usable: usable.includes(x.type) }));
   /* 離線且題庫檔未下載的題型不能開始 (核心索引只能算題數) */
   const levels = [...new Set(sc.map(x => x.s.ceecLevel))];
-  const needsDownload = usable.filter(t => t !== 'gsat-mock' && !levels.every(l => bank.typeLoaded(t, l)));
+  /* 已知這台裝置下載了哪些題庫 (bank.isLimited) 時，題數已只計已下載的級別；不知道時沿用「本次已載入」判斷 */
+  const needsDownload = bank.isLimited() ? rows.filter(x => x.allowed && x.reason === 'offline').map(x => x.type)
+    : usable.filter(t => t !== 'gsat-mock' && !levels.every(l => bank.typeLoaded(t, l)));
   const startable = opts.offline ? usable.filter(t => !needsDownload.includes(t)) : usable;
   const count = rows.filter(x => startable.includes(x.type)).reduce((s, x) => s + x.questions, 0);
-  const status = !usable.length || !count ? (usable.length && opts.offline ? 'offline-not-downloaded' : 'no-eligible-questions') : confirmed ? 'ready-for-existing-builder' : 'confirm-required';
+  const status = !usable.length || !count ? ((usable.length || needsDownload.length) && opts.offline ? 'offline-not-downloaded' : 'no-eligible-questions') : confirmed ? 'ready-for-existing-builder' : 'confirm-required';
   return { ...base, status, count, types: rows.map(x => ({ ...x, startable: startable.includes(x.type) })), usable, startable, needsDownload };
 }

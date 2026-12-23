@@ -5,16 +5,17 @@
      絕不刪除 IndexedDB、localStorage 或其他網站的快取(不使用 caches.keys() 後全部刪除)。
    - 檔案清單與 SHA-256 由 tools/build_offline.mjs 產生(下方 GENERATED 區塊)，安裝時逐一驗證，
      任何核心檔案驗證失敗就放棄這次安裝、繼續使用目前版本。
-   - 核心檔案：網站程式、官方詞條清單、manifest、題庫索引、已核准級別的摘要。
+   - 核心檔案：網站程式、官方詞條清單、manifest、題庫索引及引用表、已核准級別的摘要與例句 (text.json)。
      分級檔案(各級詳細教材與題庫，EXTRA 第 4 欄為級別)：第一次使用時自動快取，或在「離線與 App」依級別下載／移除。
    - 新版安裝完成後會等待(waiting)，直到學生按「立即更新」才啟用；不會在練習中強制重新整理。
+     等待期間舊版仍在使用，這段時間才下載的分級檔案在啟用時一併搬到新版快取 (carryOver)，更新後不會遺失。
    ========================================================================== */
 'use strict';
 
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = '9fd63cb139dd';
+const BUILD = 'e066ddb9cde5';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -27,19 +28,31 @@ const CORE = [
   ["css/flashcards.css","5b6ba4c42ce6d8f44615bbb616778a97a22ee724f07a9511cd6f2d5dec105615",32010],
   ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
-  ["css/quiz.css","c35155fa8f29a532f02c494a55039b0604879c3d7b5ce2a48ba14645af8fbbb9",52348],
+  ["css/quiz.css","d14aa36ac605205bf15cd6c4728582921d73d8d7065a0ce2e03726bf0f93db1c",52475],
   ["css/review.css","d15d2c80166b55c18e4b979ad32bb3dba2190984648e105c726cb132c7ce1f6c",23188],
   ["css/tools.css","a4fb5ccb1165edf7c9fc121c96dedea28bd46765b8b7f6a1b1625d46285552db",18478],
   ["data/changelog.json","10e1bbaf91728d6cb1d8c48c35439c87c838da26ccd4d3101609e71fd1d83d6f",28389],
   ["data/gsat/crosswalk.json","10f998c3cd72a7e14aad8ba73bdbce58dba949ed1c1152983bad746a390b9843",53507],
   ["data/levels/L1/summary.json","ba151b0c3d47488fb2fe727535f97acdb393ca0f5d1c673cc0efc6c8b12a4216",221518],
+  ["data/levels/L1/text.json","402f4d5e8d6490bbfe16e5eaabca2dc29a00c670b9769d966bfe6b8009b692cb",383245],
   ["data/levels/L2/summary.json","92bd9506da4972abb8f32cb8e9e0a9bb09677736377de18208802157a95c7318",211387],
+  ["data/levels/L2/text.json","59aafb7dd020835cf9fb3f654f0bac16ceabaacb48155f16a46c3e666ac75dcc",394845],
   ["data/levels/L3/summary.json","0f0edf9efcddb51a5b34df71ebaaa8cf20ae96bd973b6143b9f5acebd0c644d1",197165],
+  ["data/levels/L3/text.json","49ae38ad6f12d0aaebf76970a5aef67c2c5e9a42b38c8c13eed776c8826f67bb",419239],
   ["data/levels/L4/summary.json","67d6e5c1ee961e50062327c78daeecb723346978589ca60cf5a5a331dfbad534",200528],
+  ["data/levels/L4/text.json","a07be2bd42ed6e53577046cb19b7a0398ff6b4b8f6c0a418a4848254f7b56126",458092],
   ["data/levels/L5/summary.json","f776a234d03503393edd9536e69be45579512c1841e3a0c366bb4bec594300c4",199359],
+  ["data/levels/L5/text.json","6e8fc600e9739982a2fa494d2ade498a8d78de508d5624856e7335d7041c11ac",531955],
   ["data/levels/L6/summary.json","cd1f23d82aa619554590456bc53852f48e9f2eaf9472886758017f462d1ce230",196214],
+  ["data/levels/L6/text.json","cddb66642844f2564d3f1b298f7eb80da02b2c98d32bde39ad09429481220a17",524218],
   ["data/manifest.json","e952b006a26685748a8973981acbfdc041af393257b364b9843b851c0c8ae73d",33095],
   ["data/official.json","063cb9d41a77f6074f335feadf28205fcce37402885ea0bbfa56da8dbb161868",342806],
+  ["data/quiz/L1/lex.json","11fcd2e09a6f095cfccfecd00d3b3255f08ce6dc3a600db6d0eff7daccca949f",1241],
+  ["data/quiz/L2/lex.json","6b892efae736e66f57bc97214f7657685dd61e4fa5eccbe2db03a4af61167049",104],
+  ["data/quiz/L3/lex.json","8a7ecf496e109de4cfc0a8f108918a6c6ef5ec3a99922b8fec69d81c2f2cf831",920],
+  ["data/quiz/L4/lex.json","7dd29314404b7dc64713f830a3de46542a2ecf1f5702f72ae8e3cc11cc7aca4f",2062],
+  ["data/quiz/L5/lex.json","63812300cb1dea52bc33c6a54ec053330d929ed03ddc96606bb0e856b93d0608",939],
+  ["data/quiz/L6/lex.json","a299fb42a8d6cfd1abf0c59bc237602b24346989d42cc241cbeab1938cd7d2c8",1356],
   ["data/quiz/index.json","184e92e1369e81e4dda1c0e8d2e096775d95faf170ca25b4f3178d6ffa9f9ece",1161930],
   ["index.html","a3738d0d157bec94bbf1364d3d3948138b5351852baa6b9ec895a2709eff8f05",14597],
   ["js/analytics/adapter53.js","b04f70611d3c3b1efaf312dbdcbc5fac14626da930266a6178bb953e48f190dc",21514],
@@ -49,7 +62,7 @@ const CORE = [
   ["js/analytics/diagnose.js","8233d4ff7034023d40a61c5e3e70c2015006066cad9d46d0d7dd24879007034e",11611],
   ["js/analytics/diagnose53.js","565028c16c08de0ae6dea7ba51d84aedcbdcef5fc6bcf7728d6a38e854e29efa",18944],
   ["js/analytics/engine.js","b484e50fb2b4bf707a5018e222b24f9006df90e0c6a18d29236cac39164210f6",6631],
-  ["js/analytics/entry53.js","74bec45e5b01f2439e5b23a747d97119ea0a0b381825ce7c4aa9c937ccaa55ba",7226],
+  ["js/analytics/entry53.js","3f84f18eccaa968c282b2190661dd48c7658730bfcd5df55e1e807cd8b2021a5",7501],
   ["js/analytics/facts.js","35dab752b2fd74370571e165cada57be36df75237d6a2c3be9b81ac55e1d2114",11562],
   ["js/analytics/live53.js","6d052ecbd9c4dbe20d95fb921725e9e67191663264f5a8aff4d625732726b2e9",11251],
   ["js/analytics/metrics.js","ae645cf5cb36a08aa37a2460f3f7da7444f5ad4390bbdb010e166030c7ed938a",26996],
@@ -58,13 +71,13 @@ const CORE = [
   ["js/analytics/report.js","e46742a80bd17eaef915f819cc038a20eb2b9838e7cbff2cd5680d80f4a5ea6f",11686],
   ["js/analytics/stats53.js","69fb474a0883d119e00c267ad0970d362458b6207066c09f2df8502cb4505c9b",9632],
   ["js/analytics/summary.js","7c0b56fb54d968d33f593f4f323e6e31e64bc05fc5a94a047dcce12aa54d3c07",3375],
-  ["js/app.js","2d0751fa8b08021246ad96ad13d52c7daad8b26a2932f078272dbb9e27af01e1",20724],
+  ["js/app.js","3884ac9b75a9133032c117b18b835a1e3309f668c52ced4dc5cb9420d91afedd",21445],
   ["js/backup.js","4971a87a69ffaf7938f2c9f97b7bd1d7199fc198bf196fe59e916eab7f4101e9",31380],
-  ["js/data.js","ca1623ce477e492d09ebee5a563d855065c0235c284c02e2f1ea87245af45c37",25910],
-  ["js/datafetch.js","eec514104d8f07d7eaeb45b95928a93103931537857bba76422f8235056f9e1f",3344],
+  ["js/data.js","aef8bb2e6f5579352bc3c99d56c95055eb6acda75ef65d7444522382a10b7fa0",26063],
+  ["js/datafetch.js","f4b59876e1f8b85e9c24b64eb60d60d155ca78b0830752df4beda3586ccd8cba",5489],
   ["js/favstar.js","33b0c96fde7d3c9d60981c0a78c9ce8cf8230665f7c7073a377a2a7f0c1d5fca",11154],
   ["js/flashcards/cloze.js","28316c59d5ccbe652df692e763cf0b86abcead821a353079e953b22316962e40",14042],
-  ["js/flashcards/deck.js","5bda0e8e71f7f5f3df5bae6efd19c529d0b3f0677cfea0916576baf29c227e6e",12238],
+  ["js/flashcards/deck.js","d93c6b7f5cdb1ee0ba3063a313d5e6c89fba4e8ad7aae4617b0873feab39d93d",12354],
   ["js/flashcards/fcsettings.js","db490e9beeac97a23e75eb9c4f27c8d07add896182bc49d970a2dd898e7f5a38",5344],
   ["js/flashcards/gesture.js","a61bd869c4252a4ffbed3bc942bf22bebcce5cf178f990556b6a2eacca65151c",4561],
   ["js/flashcards/render.js","1e26410b7776d1c03cf0efbf5132ccaf03477619a0fad587fbe52267332e3c9b",15611],
@@ -93,13 +106,13 @@ const CORE = [
   ["js/planner/pstore.js","9279926fdf774c3a0b2d1c6356aff229dbd1573ac01f1c6f3e03914e4fd1580c",20188],
   ["js/printhelp.js","b059d51de12c9573765f3cd6738d3e8d6713b3004958e2899a69ba019da5246e",5473],
   ["js/progress.js","33bc52b915a7da69ea98f2743749f723c6e518279dbe72a5ed966d5b00fc93e9",4095],
-  ["js/pwa.js","8f1256afa0385d211268cd0ad73c2487841fcf300742a8961ab1f0bdfd0d8663",18197],
+  ["js/pwa.js","181a0bff53d51c21887459da9b66dc106aa963a73611a86283aafd931955667e",19043],
   ["js/quiz/adapter54.js","20473bcb094025e2d95e7873acbcf9e739ed64601ba92f06bf61f0cd29b19ddf",6576],
   ["js/quiz/adaptive54.js","c27e99ca932e8f5ed599da37f95cf555ef13475d363547bf9f9f236ef1d388b2",14010],
   ["js/quiz/answer.js","cf4da91babffe48d56ad001816e3b1a6b1d1558045a05383c1f07c682a160b82",13692],
   ["js/quiz/availability.js","6da976c5dda2803e8bf8c9e8f416fa88d996ae7b3dae248ca91b59db654094e0",5979],
-  ["js/quiz/bank.js","0f65e76af4fd509a663cbbdd59b1c44cda312e4bdf98b272bc1fd7a380769fa8",21102],
-  ["js/quiz/builder.js","d191e485eaac1b490ce06928624e362b93332ca50953dec1a95fe03dd2ab0662",40683],
+  ["js/quiz/bank.js","e642b57cf285df47d95e81ae4baf8eb46b0c5e68fa6c84f0f8950e3671945948",22574],
+  ["js/quiz/builder.js","858e0697bbf04ac694a5db18946f704c6217c73fe2ed837ab8770efa2ab7de54",41116],
   ["js/quiz/derived-ref.js","43bb2c6750e5373010be0d03fa100dd41b6ac2202ca580ec21fb0a108c961b70",17972],
   ["js/quiz/draft-void.js","062deaac589c9a012a6b7bba81aa5d278a81205eee6d924d80abf9fa853260f6",5918],
   ["js/quiz/fingerprint.js","ee93e82fb62019b93bf0f0f524b0d44543dd24d7899f1c31852fbb354de14c46",4166],
@@ -109,6 +122,7 @@ const CORE = [
   ["js/quiz/lang.js","8d979bdfe385ae7718f91ce674719da5b9f9d8925a23ea6f583e6e41d6599e3d",15159],
   ["js/quiz/matching.js","15086df983bfa905c5ccdc72bbdbf412f38a2c31dbcb86cbc2eb32031e4b0042",2201],
   ["js/quiz/notebook.js","bd164e2c35f687708872d76cba8f7abbe40b72a5ff2615466f4bb85b04e6fe64",11308],
+  ["js/quiz/offline-bank.js","d7cca65e9ee1fa9294a571b4d43ff7e3bd494bb39b762ea3c853cd517e0159be",1860],
   ["js/quiz/qsettings.js","fb6c2acca6cd15c3d1875c3b6a6eec17aea04e1a017c4afaa01502c8ff0ddb0a",3465],
   ["js/quiz/qstore.js","25e65e999223bfa346dfb1e430c74cc81525336981b6092e900df2104f7eadb4",29055],
   ["js/quiz/qview.js","5ff0431a0014e9b6268840ee488077e1e04e4cb73ac14d9883644eb15ce48a1c",9244],
@@ -150,10 +164,10 @@ const CORE = [
   ["js/views/planner-ui.js","12a6de061193877f6bbdc14ae14bd71edae33ef8fdfdf3fd291c2f08c4a108df",11482],
   ["js/views/planner-wizard.js","8b0bf1527bd60f2422334dc03a56c90756a90196a6e0e0a63ad13bd06c3cdf7a",47829],
   ["js/views/planner.js","b04f26221b1c0be31e7af0a372965df058674ffe9d9aa2282de86313b6922520",64747],
-  ["js/views/practice-entry.js","159595fbe8cfbb36eab74f24490c2cab31fb3f45eb5046f1d537eba3d3fb44fb",18169],
-  ["js/views/quiz.js","be6aecd6248c20e0d82c0681e38bed095c7230b759938add49b0670d3387832a",126487],
+  ["js/views/practice-entry.js","e03c6d7932256136bf6bb258518617aa528662369ff7dbc15bf1ca9ca5049f49",18315],
+  ["js/views/quiz.js","4a8382175f05aa58d7dca8e8e9547c5d1bc6e095093303a320a4c3eaa217dbc1",129261],
   ["js/views/review.js","f7e97f47483cca068facde3eed539857577b4f86ffdf148577c234c9d79a37e1",108394],
-  ["js/views/settings.js","2c8cb10f897bf3db77fe5a20fc44fff8024cf948bff8c6acee70efaa24e0e706",61538],
+  ["js/views/settings.js","eedb5f939e2b8a3fef9d34a53bb893b08eb95568f227244ff767b422ca5d86d4",61595],
   ["js/views/tools.js","10dcad7ed3f24e07a0e878d5a5331c7639c6fb7710b8ca0b6af7cf3d3cda0bef",44244],
   ["js/voice.js","332be068b9fb341d54979aa8020999167f225fe8026ff5e4746b90dc7ef5b0d0",2640],
   ["manifest.webmanifest","2321abf555cb965bd70b59a6fea7e20501a2c6ff9f10ad39a4b5c160a035a941",1051],
@@ -171,7 +185,6 @@ const EXTRA = [
   ["data/levels/L1/detail-09.json","80c999a2cf2c4fb965efa03452d906d05d17c9e1bc454e0e528925d4cab34b82",168740,1],
   ["data/levels/L1/detail-10.json","a3f54f12294c07cc8c7cdc4a7581d4d11c5af55203c5aad440f493cb3eb6c253",177228,1],
   ["data/levels/L1/detail-11.json","4431ca8489f7190d254acef72742b9105f0741eea57c40cefc93953948cfaa23",2029,1],
-  ["data/levels/L1/text.json","402f4d5e8d6490bbfe16e5eaabca2dc29a00c670b9769d966bfe6b8009b692cb",383245,1],
   ["data/levels/L2/detail-01.json","445b4c886f11ab90180a7d717c275fa9b2ad565eadedfaff4d9fb1786e7529ce",196864,2],
   ["data/levels/L2/detail-02.json","80cf52a6b00ccbac63978f7003429ae28712433fb2b3e49b1fc143563c22d75b",184044,2],
   ["data/levels/L2/detail-03.json","73d7b88287fe119bb14d76dc6c8202e1ac8e5b3b76ac24c7b8a28594d1075b78",159592,2],
@@ -183,7 +196,6 @@ const EXTRA = [
   ["data/levels/L2/detail-09.json","ee10952df20b67f0fa121f235f2ae975f23bc58eec1202e718a3c1abfbd1ca6d",166931,2],
   ["data/levels/L2/detail-10.json","3c3e6e5902d388812a70929a8119fcd6ffb0c860ee3ddf9b19742995aff4a1a5",155675,2],
   ["data/levels/L2/detail-11.json","33a0115fefaf5e1d04a9b981178ed6c33fa9ec1bd87da9a2e506a24fdb6eb71b",2792,2],
-  ["data/levels/L2/text.json","59aafb7dd020835cf9fb3f654f0bac16ceabaacb48155f16a46c3e666ac75dcc",394845,2],
   ["data/levels/L3/detail-01.json","0ab024f6eb0ad31ed0a3a469fcabfa0432e68a8248a42ed67529b13e969b7782",184957,3],
   ["data/levels/L3/detail-02.json","e11f6a9a68b1f1071ccf0555752fb71fa7ff60e0234083b7dc7c2db209dd6b36",179123,3],
   ["data/levels/L3/detail-03.json","745d785537be70609ea414b3d12855f906cbaa9e70ae1d9641dc082771d5cd5b",164984,3],
@@ -195,7 +207,6 @@ const EXTRA = [
   ["data/levels/L3/detail-09.json","7825d123e0fef49d0c5a2b079f4f62cd837793207e8eeaaaa6848e92e8408ab6",150686,3],
   ["data/levels/L3/detail-10.json","b1112746a45fa382010a6de09448e71045a42c7e4fab3243b74372e7725014b2",148499,3],
   ["data/levels/L3/detail-11.json","971c5b61d7d104b1b6927664564f689b3b0d82fe2ec0e460b4d213a81d1175b1",3790,3],
-  ["data/levels/L3/text.json","49ae38ad6f12d0aaebf76970a5aef67c2c5e9a42b38c8c13eed776c8826f67bb",419239,3],
   ["data/levels/L4/detail-01.json","476c8c7905bbc82558d0e0b35c5871c02e9e8c82a3cce374bc0a7a4c1add747b",188722,4],
   ["data/levels/L4/detail-02.json","5aab1014ce1e35e74aea2cd4e7bd1a7e9bf4a82b39b472100b65dd5946bdc155",164569,4],
   ["data/levels/L4/detail-03.json","c460d345de5408c59e50ad70fb47c436819b862967d17b9e3b6020cb20c6a978",176993,4],
@@ -207,7 +218,6 @@ const EXTRA = [
   ["data/levels/L4/detail-09.json","b4ad9dbfd9ac9406ca421e8530705630fc63c9cd4f567579b0739410763d4fd5",166979,4],
   ["data/levels/L4/detail-10.json","18470b8b29329c1a52900f8d4c9d6ab17bc1003d475fcb53a00f2983db43044a",160164,4],
   ["data/levels/L4/detail-11.json","f8c9e005571c9a2ab518676057b64d8e512e442f5c327e4b7702eca2e68b3176",3231,4],
-  ["data/levels/L4/text.json","a07be2bd42ed6e53577046cb19b7a0398ff6b4b8f6c0a418a4848254f7b56126",458092,4],
   ["data/levels/L5/detail-01.json","f3c73471d96a088db06fd00e69dea965b8335f2a4c03d2a32b1cb6943084dde2",178646,5],
   ["data/levels/L5/detail-02.json","f9273b179004c8bb793ce12c734e38f4dcf17554eed7e6688ece19d91341b48b",162977,5],
   ["data/levels/L5/detail-03.json","0e365a9de088ae7c7a48eb40a77fdc4eb6a266b56ac1e17c785fff1011503294",165374,5],
@@ -219,7 +229,6 @@ const EXTRA = [
   ["data/levels/L5/detail-09.json","86952009f89062344b8e80a0647c4714d1664fcf7dd51995b61949e28fbe0e4e",164204,5],
   ["data/levels/L5/detail-10.json","78f857410594b72f8b1fb4c1153b113e19d8bb61472b71d441da925b2ac821fa",162213,5],
   ["data/levels/L5/detail-11.json","73f73663b5d78396d6676230ad63407daf08bcb84ff32d6a410139fc126061bb",5108,5],
-  ["data/levels/L5/text.json","6e8fc600e9739982a2fa494d2ade498a8d78de508d5624856e7335d7041c11ac",531955,5],
   ["data/levels/L6/detail-01.json","ea5e2187caa559e41c6ed4af8998146dbd34a7fa9228f29e9f856000cd7a89a7",170588,6],
   ["data/levels/L6/detail-02.json","fa89d1555a6484cfad2c3e9e68578b3a2dd5bf3203e7d4f47adabea4fb46da2b",163863,6],
   ["data/levels/L6/detail-03.json","13f555a9d34617db8c323d78970b5da123d50b2343330edcd4f0871f1a66e028",163565,6],
@@ -231,11 +240,9 @@ const EXTRA = [
   ["data/levels/L6/detail-09.json","bfc7de4e6c4dc0d0440cb1213cb2833a47f89b1048e7767975a77ade60ee8fbd",170035,6],
   ["data/levels/L6/detail-10.json","d4862d0180aad981085cc39e2c5755bb16613965a789da1e4e056f040c3d28dd",166456,6],
   ["data/levels/L6/detail-11.json","b9b668cc4bf05b48a8ce3c3e389caa851ba8a7c80ec84430cb1bd3dbe9ec357f",3049,6],
-  ["data/levels/L6/text.json","cddb66642844f2564d3f1b298f7eb80da02b2c98d32bde39ad09429481220a17",524218,6],
   ["data/quiz/L1/cloze-choice.json","6999b34812ce851a22bf49ed0964e04dd8ae37f2f2b1fad07f3cf82ef72a1566",452413,1],
   ["data/quiz/L1/cloze-typing.json","2199845faff7e5044f668ea2d777b4fe4e3114d864f7fc84090201ad3356eee0",82724,1],
   ["data/quiz/L1/gsat-mock.json","3600ff7b305efe603a967ef5e2ea04b75f031709f4c1c532fc3cd1374033eac9",186748,1],
-  ["data/quiz/L1/lex.json","11fcd2e09a6f095cfccfecd00d3b3255f08ce6dc3a600db6d0eff7daccca949f",1241,1],
   ["data/quiz/L1/listen-spell.json","844affb2109185b4ebc5cda4bbdd9f020f371a90ab1520121ed32e5500cf0c16",72122,1],
   ["data/quiz/L1/listening.json","f3959db62b5059891ec4bf9b3788d5f386ba82624b10c25bbd8aa0075faba914",8994,1],
   ["data/quiz/L1/matching.json","5efab5891bc4bb7cf6240003428226a16e40ad66b96262bfcc72f654b93088de",248,1],
@@ -249,7 +256,6 @@ const EXTRA = [
   ["data/quiz/L2/cloze-choice.json","5480983b5a27d460a07dfc8dfd3d3cd565d1c5d1eee0fdef35bd95ba66773941",513905,2],
   ["data/quiz/L2/cloze-typing.json","d465ffc35fe8bf649e87a9456d990df8f70aa4f78e3df93e5447450f068e490d",80054,2],
   ["data/quiz/L2/gsat-mock.json","bb11948e809b8348f0999ff4476887c649e745031c9875f324dafee9f43f5ae6",233537,2],
-  ["data/quiz/L2/lex.json","6b892efae736e66f57bc97214f7657685dd61e4fa5eccbe2db03a4af61167049",104,2],
   ["data/quiz/L2/listen-spell.json","cef88c8ae7fec0625a6066dc9dc592c1e63795ef38d80051e1c66486a08bb008",53288,2],
   ["data/quiz/L2/meaning-choice.json","96c2802e9ca5270a67c05dc280cc4d59077380c4ecd9b1f688787131afed9ca2",174417,2],
   ["data/quiz/L2/polysemy.json","09bd6be34d39d0b83c49414fbdeb3dc4635bcce094b7c3e8fef8d05fa1e0fa6a",900788,2],
@@ -261,7 +267,6 @@ const EXTRA = [
   ["data/quiz/L3/cloze-choice.json","5b4228a4b7fc88a7a5d85ed6355ca059bc022deaa309e6b12c964078b17a96ac",510620,3],
   ["data/quiz/L3/cloze-typing.json","fd670a1d4d9dce53411e213c4e2a576649cbec85b418a588149363be34e14d0b",64857,3],
   ["data/quiz/L3/gsat-mock.json","9f96194a24e71029b6a59d5b9116c98ea96b511fc9565d0a4d1fb9cead527463",257050,3],
-  ["data/quiz/L3/lex.json","8a7ecf496e109de4cfc0a8f108918a6c6ef5ec3a99922b8fec69d81c2f2cf831",920,3],
   ["data/quiz/L3/listen-spell.json","bd9df2efbb6db28c841d55f6cc3e20f133d7242b0d1f9c67d06fe43fb2dcd9ee",49258,3],
   ["data/quiz/L3/listening.json","81724c4d2d02183fe57732a6837616cd4fb64dcd4f8c0480019eeaa5135ce0bf",15969,3],
   ["data/quiz/L3/matching.json","e7404c98911c7d433a63ebb41247447701a7bdb6715e58b4430681c94c558f6d",236,3],
@@ -275,7 +280,6 @@ const EXTRA = [
   ["data/quiz/L4/cloze-choice.json","534e872fee8df66c0f21244462d8f3dc8bad64896b3a0c40e159a41804d29034",509371,4],
   ["data/quiz/L4/cloze-typing.json","1536f5ffcd4cb1ab2035365523069778e7a810860f12fab0afd061c8aff66e55",47392,4],
   ["data/quiz/L4/gsat-mock.json","78360e209e4cb11dabca65362b969d39aa82d8e1cd80771602b5aebeb586dfa0",299807,4],
-  ["data/quiz/L4/lex.json","7dd29314404b7dc64713f830a3de46542a2ecf1f5702f72ae8e3cc11cc7aca4f",2062,4],
   ["data/quiz/L4/listen-spell.json","c8efb96832499c8ca6543c621a73ff7dca348959ceb8b0aa5cfdf5ccf85a38f6",26378,4],
   ["data/quiz/L4/listening.json","4fd1d6e8dc712e557e3920b2ac30958e45a02d713d86ae1433114eeb70a5a03b",15430,4],
   ["data/quiz/L4/matching.json","401fc4925e25401c63601f38c855d3a321e1dcf231a74371e819a425753908b8",276,4],
@@ -289,7 +293,6 @@ const EXTRA = [
   ["data/quiz/L5/cloze-choice.json","fab74ff1c0a854c6b507bdad9a0d64e72b193a894a1f3a3b6588bf2f15fd875b",533433,5],
   ["data/quiz/L5/cloze-typing.json","bd649db0b0e44ec62de8837041b4b26826aee735d8dda0416671ea40dde74f39",63032,5],
   ["data/quiz/L5/gsat-mock.json","ee05f6133a747277d67bcf60302a054da51f8a3657db4d1f37ed384feb3d77d0",336223,5],
-  ["data/quiz/L5/lex.json","63812300cb1dea52bc33c6a54ec053330d929ed03ddc96606bb0e856b93d0608",939,5],
   ["data/quiz/L5/listen-spell.json","badd3d8257fc1fd303b0f9b2ebc3f2c7d7e2181531b19c402e6962a6ad40869d",26644,5],
   ["data/quiz/L5/listening.json","4f8afcb763af9ebcb16b43ad7df9f1dc60341d8016b1a06a66c28c150931f319",15407,5],
   ["data/quiz/L5/matching.json","2db4989b2034f8b626b2f7268d9d18dd78b2f118059efaaafc92b4dd3cfa36ba",236,5],
@@ -303,7 +306,6 @@ const EXTRA = [
   ["data/quiz/L6/cloze-choice.json","28dea3b597709404399e432402e1c3452144244b2962429bb740adffb021d0ce",561929,6],
   ["data/quiz/L6/cloze-typing.json","bdb17486df0ae1a8eea5c2fc95beff7a65c7222e4c0f64e3b2483277d9a5913c",39028,6],
   ["data/quiz/L6/gsat-mock.json","f2af12a081871c4cbeefbdff9ec80fcc54fea5b72c3ffde8f6edc2442ea6f82a",337018,6],
-  ["data/quiz/L6/lex.json","a299fb42a8d6cfd1abf0c59bc237602b24346989d42cc241cbeab1938cd7d2c8",1356,6],
   ["data/quiz/L6/listen-spell.json","b64269eaab8776f2fe8f89f1682716eee6f3c27950e4c4138be656751d881aff",23435,6],
   ["data/quiz/L6/listening.json","9fcc9d7ec836d44d3beee2abd304c0f11cf6049a95245b4851a3733d1c9f423b",31225,6],
   ["data/quiz/L6/matching.json","0e1abfa6833e8fe9584cff4442b23c455321b27c03a1221c4a5f47272d48cee7",248,6],
@@ -438,9 +440,31 @@ async function markedLevels(olds) {
 }
 self.addEventListener('install', e => { e.waitUntil(install()); });
 
+/* 啟用新版時，把舊快取中「安裝之後才下載」的分級檔案搬過來 (只搬雜湊與新版相同的)；級別標記在該級檔案齊全時一併保留。
+   已改版的檔案不搬，之後使用時再下載。任何錯誤 (例如空間不足) 都不影響啟用。 */
+async function carryOver(olds) {
+  const cache = await caches.open(CACHE);
+  for (const name of olds) {
+    const old = await caches.open(name);
+    for (const { url } of await old.keys()) {
+      const it = ITEMS.get(url);
+      if (!it || it.core || await cache.match(url)) continue;
+      const r = await old.match(url);
+      if (r && r.headers.get('X-V6k-Hash') === it.h) await cache.put(url, r);
+    }
+  }
+  const have = await readMarks(cache);
+  for (const [lv, info] of await markedLevels(olds)) {
+    if (have.has(lv)) continue;
+    let all = true;
+    for (const [url, it] of ITEMS) if (!it.core && it.lv === lv && !(await cache.match(url))) { all = false; break; }
+    if (all) await setMark(cache, lv, info);
+  }
+}
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const olds = await ownOldCaches();
+    if (olds.length) { try { await carryOver(olds); } catch (err) { console.warn('[sw] carry-over', err); } }
     await Promise.all(olds.map(k => caches.delete(k)));
     await self.clients.claim();
   })());

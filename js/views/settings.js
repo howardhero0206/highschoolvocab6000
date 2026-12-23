@@ -68,7 +68,7 @@ const PRIVACY_POINTS = [
   '本站沒有廣告、沒有第三方追蹤或分析工具；所有匯出、列印與分享都只在妳按下按鈕時於本機進行。',
   '建議定期匯出備份，並把備份檔存在自己的雲端硬碟或電腦。',
 ];
-const OFFLINE_OK = ['瀏覽分級字庫、搜尋與篩選', '標記熟悉度、收藏、單字本、筆記與標籤', '單字卡與智慧複習(含 FSRS 排程)', '使用已下載題庫的自我測驗、錯題重測', '學習計畫、學習分析與學習報告', '列印講義、CSV／JSON 匯出與完整備份'];
+const OFFLINE_OK = ['瀏覽分級字庫 (含例句)、搜尋與篩選', '標記熟悉度、收藏、單字本、筆記與標籤', '單字卡與智慧複習(含 FSRS 排程)', '使用已下載題庫的自我測驗、錯題重測', '學習計畫、學習分析與學習報告', '列印講義、CSV／JSON 匯出與完整備份'];
 const ONLINE_ONLY = ['第一次開啟網站與下載新版', '尚未下載級別的詳細教材與題庫(第一次使用時自動下載，也可依級別先下載)', '意見回饋表單(若已開放)', '語音朗讀：依裝置而定，部分裝置的語音需要網路'];
 
 export function createSettingsView(root) {
@@ -190,7 +190,7 @@ export function createSettingsView(root) {
         <div class="setting-actions wrap">${busy ? `<button type="button" class="btn sm ghost" data-act="cancel-level" data-lv="${lv}">取消</button>` : ''}${!busy && x.its.length && x.state !== 'done' ? `<button type="button" class="btn sm" data-act="dl-level" data-lv="${lv}" ${busyOffline || !st.online ? 'disabled' : ''}>${icon('download')}${x.state === 'update' ? '更新' : x.state === 'partial' && dlFailed[lv] ? '重試' : '下載'}</button>` : ''}${!busy && x.got.length ? `<button type="button" class="btn sm ghost" data-act="rm-level" data-lv="${lv}" ${busyOffline ? 'disabled' : ''}>${icon('trash')}移除</button>` : ''}</div></div>`;
     }).join('');
     const free = ov && ov.quota && ov.usage != null ? ov.quota - ov.usage : null;
-    return `<h3 class="about-subhead">分級離線檔案</h3><p class="section-note">核心檔案(網站程式、官方詞條清單、字義摘要)會自動下載；各級別的例句、詳細教材與題庫可依需要先下載或移除。下載中斷或取消時，已驗證的檔案會保留，可再按「下載」繼續。移除只會刪除本站該級別的離線檔案，不會刪除學習紀錄。</p>
+    return `<h3 class="about-subhead">分級離線檔案</h3><p class="section-note">核心檔案(網站程式、官方詞條清單、字義摘要、例句)會自動下載；各級別的詳細教材與題庫可依需要先下載或移除，離線時只能用已下載的題目測驗。下載中斷或取消時，已驗證的檔案會保留，可再按「下載」繼續。移除只會刪除本站該級別的離線檔案，不會刪除學習紀錄。</p>
       <p class="section-note" data-k="site-offline-bytes">本站已下載的分級離線檔案約 ${fmtBytes(siteBytes)}${free != null ? `；瀏覽器回報此網域剩餘空間約 ${fmtBytes(free)}(與同網域其他網站共用，僅供參考)` : ''}。</p>${rows}`;
   }
   function safetyHTML() {

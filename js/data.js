@@ -21,7 +21,7 @@
    ========================================================================== */
 import { normalizeForMatch } from './ui.js';
 import { LEVELS, ceecLabel, entryOf } from './ids.js';
-import { fetchDataJSON, fetchRaw, verifyRaw, setDataManifest } from './datafetch.js';
+import { fetchDataJSON, fetchRaw, verifyRaw, setDataManifest, STALL_MS } from './datafetch.js';
 
 export const MANIFEST_URL = 'data/manifest.json';
 export const OFFICIAL_URL = 'data/official.json';
@@ -77,6 +77,7 @@ let DATA = null;
 export function getData() { return DATA; }
 
 const getJSON = url => fetchDataJSON(url);
+const getLazy = url => fetchDataJSON(url, undefined, { stallMs: STALL_MS });   // 延遲載入：連線沒有回應時放棄，不會一直等
 
 export async function loadData() {
   const [manifest, offRaw] = await Promise.all([fetchDataJSON(MANIFEST_URL, null), fetchRaw(OFFICIAL_URL)]);
@@ -144,7 +145,7 @@ export async function ensureLevelText(levels = null) {
   await Promise.all(want.map(async n => {
     if (!textState.has(n)) {
       const lv = (d.manifest && d.manifest.levels && d.manifest.levels[n]) || {};
-      const p = getJSON(lv.text ? 'data/' + lv.text : textUrl(n)).then(pack => { applyText(d, pack); p.done = true; return true; })
+      const p = getLazy(lv.text ? 'data/' + lv.text : textUrl(n)).then(pack => { applyText(d, pack); p.done = true; return true; })
         .catch(err => { textState.delete(n); throw err; });
       textState.set(n, p);
     }
@@ -482,7 +483,7 @@ export async function loadDetail(entryIds) {
   const urls = new Map();
   list.forEach(e => { const u = detailUrl(e.ceecLevel, detailChunkOf(e.entryId)); if (!urls.has(u)) urls.set(u, []); urls.get(u).push(e); });
   await Promise.all([...urls.keys()].map(async u => {
-    if (!detailCache.has(u)) detailCache.set(u, getJSON(u).catch(err => { detailCache.delete(u); throw err; }));
+    if (!detailCache.has(u)) detailCache.set(u, getLazy(u).catch(err => { detailCache.delete(u); throw err; }));
     const j = await detailCache.get(u);
     (urls.get(u) || []).forEach(e => { e.detail = (j.entries && j.entries[e.entryId]) || null; });
   }));
