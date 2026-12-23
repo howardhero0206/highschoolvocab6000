@@ -194,16 +194,28 @@ function createPlaceholderView(root, r) {
 
 /* Phase 3.2：需要顯示例句、搭配詞的頁面在第一次進入前載入各級文字包 (開機只載入摘要核心) */
 const TEXT_ROUTES = new Set(['library', 'my', 'flashcards', 'review', 'quiz', 'tools']);
+/* 例句最多等 TEXT_WAIT_MS：連線很慢或沒有回應時先開啟頁面 (暫時沒有例句)，例句在背景載入完成後，之後顯示的內容就會有例句 */
+const TEXT_WAIT_MS = 5000;
+let textLate = false;       // 上一次等待已逾時且仍在背景載入 → 換頁時不再重複等待
 let mountSeq = 0;
 function mount() {
   const path = currentPath();
   const r = routeFor(path);
   const seq = ++mountSeq;
-  if (r.ready && TEXT_ROUTES.has(r.key) && !allTextLoaded()) {
+  if (r.ready && TEXT_ROUTES.has(r.key) && !allTextLoaded() && !textLate) {
     main.innerHTML = '<div class="loading" role="status"><div class="spinner"></div><p>正在載入例句…</p></div>';
+    let opened = false;
+    const proceed = () => { if (opened) return; opened = true; if (seq === mountSeq) mountNow(path, r); };
+    const timer = setTimeout(() => {
+      textLate = true;
+      if (seq === mountSeq) toast('網路連線較慢，例句稍後才會顯示，其他功能照常使用。', { duration: 5000 });
+      proceed();
+    }, TEXT_WAIT_MS);
     ensureLevelText().then(res => {
-      if (!res.ok) toast('部分級別的例句暫時無法載入(離線且尚未下載)，其他功能照常使用。', { duration: 5000 });
-      if (seq === mountSeq) mountNow(path, r);
+      clearTimeout(timer);
+      textLate = false;
+      if (!res.ok && !opened) toast('部分級別的例句暫時無法載入(離線且尚未下載)，其他功能照常使用。', { duration: 5000 });
+      proceed();
     });
     return;
   }

@@ -4,7 +4,7 @@
    用法：node tests/e2e/phase3.mjs [--port 8775]
      1. v0.2.0 (main 51949b7) → 目前版本升級：學習紀錄、ID、備份格式、manifest ID、快取前綴保留
      2. 分級離線下載：進度、取消、移除、級別標記與檔案一致
-     3. 離線重新開啟：已下載級別可用，未下載級別提示
+     3. 離線重新開啟：六級例句及已下載級別可用，未下載級別的詳細教材回報失敗
      4. 版本更新原子性：新版有檔案驗證失敗 → 放棄安裝、舊版及已下載級別完整保留；正確新版 → 已下載級別完整更新
      5. 多分頁：一個分頁套用更新，另一個分頁仍正常
      6. 題庫依級別／題型載入：同時重複請求只下載一次；載入失敗後可重試
@@ -165,9 +165,16 @@ async function levelConsistent(p, lv) {
     /* ---------- 3. 離線重新開啟 ---------- */
     await ctx.setOffline(true);
     await p.goto(BASE + '#/'); await booted(p);
-    const off = await ev(p, async M => { const D = await import(M + 'data.js'); const r2 = await D.ensureLevelText([2]); const r5 = await D.ensureLevelText([5]); return { r2, r5 }; }, M);
-    ok('[離線] 離線重新開啟可啟動，已下載 Level 2 教材可用', off.r2.ok, JSON.stringify(off.r2));
-    ok('[離線] 未下載的 Level 5 回報失敗 (不會假裝可用)', !off.r5.ok, JSON.stringify(off.r5));
+    /* 2026-12-24 測試調整：例句 (text.json) 改為核心自動下載，六級離線都有；「未下載」改以詳細教材檢查 */
+    const off = await ev(p, async M => {
+      const D = await import(M + 'data.js'); const text = await D.ensureLevelText();
+      const first = lv => D.getData().entries.find(e => e.ceecLevel === lv && e.hasDetail).entryId;
+      const det = lv => D.loadDetail([first(lv)]).then(l => l.length === 1 && !!l[0].detail, e => 'failed:' + e.message);
+      return { text, d2: await det(2), d5: await det(5) };
+    }, M);
+    ok('[離線] 離線重新開啟可啟動，六級例句都可用', off.text.ok, JSON.stringify(off.text));
+    ok('[離線] 已下載 Level 2 詳細教材可用', off.d2 === true, String(off.d2));
+    ok('[離線] 未下載的 Level 5 詳細教材回報失敗 (不會假裝可用)', String(off.d5).startsWith('failed'), String(off.d5));
     await ctx.setOffline(false);
 
     /* ---------- 4. 版本更新原子性 ---------- */

@@ -179,6 +179,29 @@ jobs:
           path: e2e-home-version.json
           if-no-files-found: ignore
 
+  # 離線時測驗與單字卡 (第一次開啟、只開過首頁、只下載一級、新版等待期間、網路沒有回應)。約 1 分鐘；另開工作，不影響既有檢查名稱。
+  e2e-offline-quiz:
+    name: e2e-offline-quiz
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 離線測驗與單字卡 E2E (用過的題庫會保留、只用已下載題目出題、未下載標示、例句挖空、更新後保留、網路沒有回應、axe)
+        run: node tests/e2e/offline-quiz.mjs --out e2e-offline-quiz.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-offline-quiz
+          path: e2e-offline-quiz.json
+          if-no-files-found: ignore
+
   # 手機輸入欄位至少 16px (iPhone 叫出鍵盤時不自動放大畫面)。約 1 分鐘；另開工作。
   e2e-field-zoom:
     name: e2e-field-zoom

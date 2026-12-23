@@ -748,7 +748,7 @@ try {
     const o01d = await outcome(pf);
     await ctxF.setOffline(false); await ev(pf, () => window.dispatchEvent(new Event('online')));
     await closeModals(pf);
-    ok('[F54C-01／I33] 確認後離線且題庫尚未下載：不開始 (說明題庫載入失敗)，不改用其他題型', !o01d.card && !o01d.slot.id && /題庫載入失敗/.test(o01d.toast + o01d.modal), JSON.stringify({ toast: o01d.toast.slice(0, 80), modal: o01d.modal.slice(0, 80) }));
+    ok('[F54C-01／I33] 確認後離線且題庫尚未下載：不開始 (說明題庫尚未下載)，不改用其他題型', !o01d.card && !o01d.slot.id && /題庫尚未下載/.test(o01d.toast + o01d.modal), JSON.stringify({ toast: o01d.toast.slice(0, 80), modal: o01d.modal.slice(0, 120) }));
 
     /* ---------- F54C-02：舊草稿交易安全 (CUI-25／26／31／32／51、H2-N5) ---------- */
     /* (a) 智慧選題：同意放棄後、開始完成前離開頁面 (IndexedDB 刪除延遲 2.5 秒) */

@@ -9,6 +9,38 @@
 let FILES = null;           // 'levels/L1/text.json' → sha256
 let mismatchNotified = false;
 
+/* 直接由網路取得 (沒有經過 Service Worker) 的資料檔：第一次開啟網站時離線功能還沒準備好，這段時間用到的檔案不會自動存下來。
+   記下路徑，等 Service Worker 可用後由 pwa.js 請它補存 (keepUsed)，下次離線才有。 */
+const direct = new Set();
+let directListener = null;
+export function takeDirect() { const l = [...direct]; direct.clear(); return l; }
+export function putDirect(list) { (list || []).forEach(p => direct.add(p)); }
+export function onDirect(fn) { directListener = fn; }
+function noteDirect(url) {
+  direct.add(String(url).replace(/^\.?\//, '').split('?')[0]);
+  if (directListener) { try { directListener(); } catch (e) { /* noop */ } }
+}
+
+/* 連著網路但一直沒有回應 (例如 Wi-Fi 沒有對外連線)：STALL_MS 內所有延遲載入都沒有任何進展就放棄，當作連線失敗處理，
+   不讓畫面一直停在載入中。只要任何一個檔案有進展就重新計時，慢速網路仍可載入完成。 */
+export const STALL_MS = 20000;
+let lastProgress = 0;
+const progress = () => { lastProgress = Date.now(); };
+async function fetchWithStall(url, init, stallMs) {
+  if (!stallMs || typeof AbortController !== 'function') return fetch(url, init);
+  const ctl = new AbortController(), start = Date.now();
+  let timer = null;
+  const check = () => {
+    const idle = Date.now() - Math.max(start, lastProgress);
+    if (idle >= stallMs) ctl.abort(); else timer = setTimeout(check, stallMs - idle);
+  };
+  timer = setTimeout(check, stallMs);
+  try { const res = await fetch(url, { ...init, signal: ctl.signal }); progress(); return res; }
+  finally { clearTimeout(timer); }
+}
+/* 連線問題 (離線、沒有回應；503＝Service Worker 回報離線且沒有快取)，不含資料版本不一致或檔案不存在 */
+export function isNetworkError(e) { return !!e && (e.message === 'fetch-failed' || e.status === 503); }
+
 export function setDataManifest(mf) {
   FILES = mf && Array.isArray(mf.files) ? new Map(mf.files.map(f => [f.path, f.sha256])) : null;
 }
@@ -30,10 +62,11 @@ function mismatch(url) {
   }
   return e;
 }
-/* 取得 JSON；want 未指定時依 manifest 查詢預期雜湊 (查不到＝不檢查，例如 manifest 本身) */
-export async function fetchDataJSON(url, want = undefined) {
+/* 取得 JSON；want 未指定時依 manifest 查詢預期雜湊 (查不到＝不檢查，例如 manifest 本身)。
+   stallMs：延遲載入的檔案指定，連線沒有回應時放棄 (開機必載的檔案不指定，由 index.html 的救援提示處理) */
+export async function fetchDataJSON(url, want = undefined, { stallMs = 0 } = {}) {
   let res;
-  try { res = await fetch(url, { cache: 'no-cache' }); }
+  try { res = await fetchWithStall(url, { cache: 'no-cache' }, stallMs); }
   catch (err) { const e = new Error('fetch-failed'); e.detail = err && err.message; e.url = url; throw e; }
   if (!res.ok) { const e = new Error('http-' + res.status); e.status = res.status; e.url = url; throw e; }
   const h = want === undefined ? expectedHash(url) : want;
@@ -44,8 +77,10 @@ export async function fetchDataJSON(url, want = undefined) {
     return res.json();
   }
   const buf = await res.arrayBuffer();
+  progress();
   const got = await sha256(buf);
   if (got && got !== h) throw mismatch(url);
+  noteDirect(url);
   return JSON.parse(new TextDecoder().decode(buf));
 }
 /* 開機：manifest 與官方詞表平行下載，manifest 到達後再驗證官方詞表 */

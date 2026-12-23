@@ -17,6 +17,7 @@ import { peek as peekReview, flush as flushReview } from './srs/session.js';
 import * as qstore from './quiz/qstore.js';
 import * as mine from './mine/mstore.js';
 import { flush as flushAnalytics } from './analytics/engine.js';
+import { takeDirect, putDirect, onDirect } from './datafetch.js';
 
 const LS_PWA = LS_PREFIX + 'pwa.v1';           // { installedAt, lastInstallError, lastCheck, dismissedBuild }
 const SS_UPDATING = 'vocab6000Lab.pwa.updating';
@@ -114,6 +115,18 @@ export function resetOffline() {
   location.reload();
   return Promise.resolve();
 }
+/* 離線功能準備好之前 (第一次開啟網站) 直接由網路載入的例句、題庫等檔案，請 Service Worker 補存一份，下次離線才有。
+   伺服器回 304 時沿用瀏覽器剛下載的內容，不會重複下載；失敗時保留清單，下次有檔案載入時再試。 */
+let keeping = false;
+async function keepUsed() {
+  if (keeping || !reg || !reg.active || !navigator.onLine) return;
+  const list = takeDirect();
+  if (!list.length) return;
+  keeping = true;
+  try { const r = await downloadExtras(list); if (!r || !r.ok) putDirect(list); }
+  catch (e) { putDirect(list); }
+  finally { keeping = false; }
+}
 export async function ownCacheNames() {
   if (!window.caches) return [];
   return (await caches.keys()).filter(k => k.startsWith(CACHE_PREFIX));
@@ -176,7 +189,7 @@ export async function applyUpdate() {
   return true;
 }
 function onControllerChange() {
-  if (!hadController) { hadController = true; emit(); return; }   // 第一次安裝後開始接管：不需要重新載入
+  if (!hadController) { hadController = true; emit(); keepUsed(); return; }   // 第一次安裝後開始接管：不需要重新載入
   const started = Number(ss.get(SS_UPDATING) || 0);
   if (started && Date.now() - started < 60000) {
     const last = Number(ss.get(SS_RELOADED) || 0);
@@ -335,5 +348,8 @@ export async function afterBoot() {
   const tick = () => { if (document.visibilityState === 'visible' && navigator.onLine && Date.now() - (meta().lastCheck || 0) > 30 * 60 * 1000) checkUpdate(); };
   document.addEventListener('visibilitychange', tick);
   setInterval(tick, 10 * 60 * 1000);
+  let keepTimer = null;
+  onDirect(() => { clearTimeout(keepTimer); keepTimer = setTimeout(keepUsed, 1500); });
+  keepUsed();
   emit();
 }

@@ -16,6 +16,7 @@
    - 學習計畫交接 (queueQuiz 的指定字義出題) 不支援學測模擬題 (HANDOFF_UNSUPPORTED)：確認視窗不列入，交接時若出現就拒絕開始。
    ========================================================================== */
 import * as bank from '../quiz/bank.js';
+import { syncOffline } from '../quiz/offline-bank.js';
 import * as speech from '../flashcards/speech.js';
 import { previewEntry } from '../analytics/entry53.js';
 import { TYPE_BY_KEY } from '../quiz/types.js';
@@ -62,6 +63,7 @@ export function envNow() {
 /* 預覽前載入題庫索引；學測模擬題需要題目內容才能計數 (離線失敗時以 0 計，不高估) */
 async function prepare(scope, types) {
   await bank.loadBase();
+  await syncOffline();
   const levels = [...new Set(scope.map(x => x.s.ceecLevel))];
   if (levels.length && (!types || types.includes('gsat-mock'))) { try { await bank.loadTypes(['gsat-mock'], levels); } catch (e) { /* 離線：學測模擬題以已下載部分計 */ } }
 }
@@ -76,6 +78,7 @@ export async function previewFor(entry, { senseIds = null, types = [], questions
 function typeWhy(p, x) {
   if (!x.allowed) return '這個情境不開放';
   if (x.reason === 'no-speech') return '需要語音 (這個瀏覽器不支援)';
+  if (x.reason === 'offline') return '離線且題庫尚未下載';
   if (!(x.questions > 0)) return '這個範圍沒有可出的題目';
   if (!x.startable) return (p.needsDownload || []).includes(x.type) ? '離線且題庫尚未下載' : '目前不能開始';
   return null;

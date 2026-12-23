@@ -14,7 +14,8 @@ import { TYPE_BY_KEY, AUTO_TYPES, DEFAULT_TYPE_POLICY } from './types.js';
 import { isUsable } from './validate.js';
 import * as qstore from './qstore.js';
 import { decodeQuizFileLazy } from './runtime-format.js';
-import { fetchDataJSON } from '../datafetch.js';
+import { fetchDataJSON, STALL_MS } from '../datafetch.js';
+import { levelOf } from '../ids.js';
 
 export const INDEX_URL = 'data/quiz/index.json';
 export const MANIFEST_URL = 'data/manifest.json';
@@ -32,7 +33,20 @@ const fileCache = new Map();    // url → Promise<題目陣列>：同一檔案�
 const lexCache = new Map();     // derived 引用表 url → Promise<lex>
 const mockByLevel = new Map();  // 級別 → 學測詞彙模擬題 (依檔案順序)
 
-const getJSON = url => fetchDataJSON(url, url === MANIFEST_URL ? null : undefined);
+const getJSON = url => fetchDataJSON(url, url === MANIFEST_URL ? null : undefined, { stallMs: STALL_MS });
+
+/* 離線模式 (js/quiz/offline-bank.js 設定)：null＝不限制 (連線中)；Set＝只能使用這些已下載的檔案 ('L1/meaning-choice') 及本次已載入的檔案。
+   只縮小可出題範圍，不影響授權、審查與指紋判斷 (hasAuto、fingerprintOf 語意不變)。 */
+let localFiles = null;
+export function setLocalFiles(list) { localFiles = list ? new Set(list) : null; }
+export function isLimited() { return localFiles !== null; }
+export function fileReady(t, n) { return !localFiles || localFiles.has(`L${n}/${t}`) || !!(typeLevels.get(t) && typeLevels.get(t).has(n)); }
+/* 目前真的能出題：有可用題目，而且離線時該級題庫已下載 */
+export function canUse(senseId, type) { return hasAuto(senseId, type) && (!localFiles || fileReady(type, levelOf(senseId))); }
+/* 指定級別中有這個題型、但離線且尚未下載的級別 */
+export function missingLevels(t, levels) { return localFiles ? levelsOf(t).filter(n => (levels || []).includes(n) && !fileReady(t, n)) : []; }
+/* 固定配對題 (4 組字義同一級別) 的題庫是否可用 */
+export function matchingReady(qid) { const s = index && index.matching && index.matching[qid]; return !localFiles || !!(s && fileReady('matching', levelOf(s[0]))); }
 
 /* 讀取題庫索引 (各級別、各題型已核准題數；建置工具依資料計算) */
 export function loadBase() {
@@ -74,7 +88,7 @@ function fetchFile(n, t) {
 }
 /* 載入一種題型在指定級別 (未指定＝全部有題目的級別) 的題庫並合併到查詢表 */
 async function fetchType(t, levels = null) {
-  const want = levelsOf(t).filter(n => !levels || levels.includes(n));
+  const want = levelsOf(t).filter(n => (!levels || levels.includes(n)) && fileReady(t, n));     // 離線時只載入已下載的級別
   const have = typeLevels.get(t) || new Set();
   const need = want.filter(n => !have.has(n));
   if (!need.length) { if (!typeCache.has(t)) typeCache.set(t, new Map()); return; }
@@ -116,7 +130,7 @@ export async function loadTypes(types, levels = null) {
 export function mockReady(levels) {
   const have = typeLevels.get('gsat-mock') || new Set();
   const withMock = new Set(levelsOf('gsat-mock'));
-  return [...new Set(levels || [])].every(n => !withMock.has(n) || have.has(n));
+  return [...new Set(levels || [])].every(n => !withMock.has(n) || have.has(n) || !fileReady('gsat-mock', n));    // 離線且未下載的級別不等待
 }
 export function typeLoaded(t, level = null) { return level ? !!(typeLevels.get(t) && typeLevels.get(t).has(level)) : typeCache.has(t); }
 /* 測試及效能報告用：已請求過的題庫檔案 */

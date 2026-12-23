@@ -15,7 +15,13 @@
 >
 > 規則：不得使用 `localStorage.clear()`、`sessionStorage.clear()`、`indexedDB.deleteDatabase()` 刪除他站資料、未篩選前綴的 `caches.delete()`，或 unregister 其他 scope 的 Service Worker。`tests/check-isolation.mjs` 會檢查程式碼。瀏覽器的儲存配額 (`navigator.storage.estimate()`) 以整個網域計算，兩站共用。
 
-> 分級離線 (Phase 1)：核心快取 = 網站程式＋`data/official.json`＋`data/manifest.json`＋`data/quiz/index.json`＋已核准級別的 `summary.json`。各級 `detail-NN.json` 與 `data/quiz/L{n}/*.json` 為分級檔案 (sw.js `EXTRA` 第 4 欄為級別)，第一次使用時自動快取；設定頁可依級別下載 (`CACHE_EXTRA {level}`) 或移除 (`UNCACHE_LEVEL {level}`，只刪除本站目前快取中的該級檔案)。
+> 分級離線 (Phase 1)：核心快取 = 網站程式＋`data/official.json`＋`data/manifest.json`＋`data/quiz/index.json`＋各級別的 `summary.json`、例句 `text.json` 及題庫共用表 `data/quiz/L{n}/lex.json` (2026-12-24 起例句與共用表改列核心，自動下載)。各級 `detail-NN.json` 與其他 `data/quiz/L{n}/*.json` 為分級檔案 (sw.js `EXTRA` 第 4 欄為級別)，第一次使用時自動快取；設定頁可依級別下載 (`CACHE_EXTRA {level}`) 或移除 (`UNCACHE_LEVEL {level}`，只刪除本站目前快取中的該級檔案)。
+>
+> 分級檔案的保留 (2026-12-24)：
+> - 第一次開啟網站、Service Worker 接管之前直接由網路載入的分級檔案，頁面會請 Service Worker 補存 (`js/datafetch.js` `takeDirect()`、`js/pwa.js` `keepUsed()`)。
+> - 新版在等待期間才放入舊快取的分級檔案，`activate` 刪除舊快取前先搬到新快取 (`sw.js` `carryOver()`；只搬雜湊與新版清單相同的檔案，整級都在時保留該級「已下載」標記)。
+> - 離線時測驗只用已下載的題庫出題 (`js/quiz/offline-bank.js` → `bank.setLocalFiles()`)：沒有下載的題型標示「未下載」，恢復連線後自動解除。授權與撤銷判斷 (`hasAuto`、指紋) 不受影響。
+> - 例句、詳細教材、題庫連續 20 秒沒有收到資料就放棄 (`STALL_MS`)；頁面最多等例句 5 秒就先開啟 (`js/app.js` `TEXT_WAIT_MS`)。
 
 Vocabulary 6000 Lab 從 v8.0.0 起是可安裝的 PWA（Progressive Web App）。本文件說明架構、快取策略、離線範圍、更新與修復流程，以及維護時必須遵守的步驟。
 
@@ -106,7 +112,7 @@ Vocabulary 6000 Lab 從 v8.0.0 起是可安裝的 PWA（Progressive Web App）�
 | 離線可以使用 | 需要網路 |
 |---|---|
 | 字庫瀏覽、搜尋、篩選、熟悉度標記、收藏 | 第一次開啟網站（下載離線檔案） |
-| 單字卡、智慧複習、我的單字本、筆記、標籤 | 尚未下載的測驗題型（第一次使用時下載） |
+| 單字卡 (含例句挖空)、智慧複習、我的單字本、筆記、標籤 | 尚未下載的測驗題型與級別 (離線時標示「未下載」) |
 | 已下載題型的自我測驗、錯題本 | 檢查與下載新版本 |
 | 學習計畫、學習分析、學測專區、列印講義 | 開啟 111～115 原始網頁 |
 | 匯出備份、CSV（下載到本機） | 意見回饋表單（若有設定） |

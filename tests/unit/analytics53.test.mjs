@@ -303,7 +303,7 @@ test('靜態檢查：入口預覽只使用既有授權閘門的讀取函式，�
   const imps = [...src('js/analytics/entry53.js').matchAll(/^import .* from '([^']+)';$/gm)].map(m => m[1]);
   assert.deepEqual(imps.sort(), ['../quiz/availability.js', '../quiz/bank.js', '../quiz/builder.js', '../quiz/types.js']);
   const used = [...s.matchAll(/\bbank\.(\w+)/g)].map(m => m[1]);
-  used.forEach(fn => assert.ok(['typeAllowed', 'questionAllowed', 'typeLoaded'].includes(fn), `entry53 呼叫 bank.${fn}`));
+  used.forEach(fn => assert.ok(['typeAllowed', 'questionAllowed', 'typeLoaded', 'isLimited'].includes(fn), `entry53 呼叫 bank.${fn}`));
   assert.ok(!/buildQuiz|newDraft|startFrom|begin\(|submitAttempt|saveDraft|indexedDB|localStorage|sessionStorage|caches\.|qstore|store\./.test(s));
 });
 test('靜態檢查：受基準保護的學習紀錄程式沒有被 5.3A 修改 (由 phase5_baseline_check 另行比對雜湊)', () => {

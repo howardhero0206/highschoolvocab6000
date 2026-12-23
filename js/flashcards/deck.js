@@ -107,13 +107,14 @@ export function selectScope(data, cfg, ctx) {
 /* 單一字義卡片的「英文目標」：熟字僻義若標示了其他字形(例：take precedence over 的 precedence)，以該字形為準 */
 export function targetOf(e, s) { return (s && s.form) || e.headword; }
 
-/* 例句挖空結果快取(字庫不會變動) */
+/* 例句挖空結果快取(例句載入後不會變動) */
 const clozeCache = new Map();
 export function clozeFor(e, s) {
   const key = s.senseId;
   if (clozeCache.has(key)) return clozeCache.get(key);
   const en = s.example && s.example.en;
-  const r = en ? makeCloze(en, targetOf(e, s), s.pos) : { ok: false, reason: 'no-example' };
+  if (!en) return { ok: false, reason: 'no-example' };     // 不記住：例句可能還沒載入 (離線或載入中)，載入後要能重新挖空
+  const r = makeCloze(en, targetOf(e, s), s.pos);
   clozeCache.set(key, r);
   return r;
 }

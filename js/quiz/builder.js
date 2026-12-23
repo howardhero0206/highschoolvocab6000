@@ -128,23 +128,25 @@ export function availability(scope, opts = {}) {
     } else if (t.key === 'gsat-mock') {
       const pool = bank.mockPool(diff).filter(q => ids.has(q.senseId));
       questions = pool.length; senses = new Set(pool.map(q => q.senseId)).size;
-      if (!questions) reason = bank.mockAll().length && !bank.mockPool('mixed').length ? 'not-reviewed' : 'none';
+      if (!questions) reason = bank.missingLevels('gsat-mock', scope.map(x => x.s.ceecLevel)).length ? 'offline' : bank.mockAll().length && !bank.mockPool('mixed').length ? 'not-reviewed' : 'none';
     } else if (diff !== 'mixed') {
       reason = 'no-difficulty';
     } else if (t.key === 'matching' && bank.hasMatchingIndex()) {
       // 固定 4 組的配對題：4 組字義都在範圍內才可出題 (題數依題庫索引計算)
-      const sets = bank.matchingIndex(ids);
+      const all = bank.matchingIndex(ids);
+      const sets = all.filter(q => bank.matchingReady(q));        // 離線時只計已下載的級別
       questions = sets.length; senses = sets.length * 4;
-      if (!questions) reason = 'matching-scope';
+      if (!questions) reason = all.length ? 'offline' : 'matching-scope';
       const legacy = bank.legacyAllContexts('matching');      // G0-R05：混合／學習計畫只能用原 4 題
       byType[t.key] = { senses, questions, reason, legacyQuestions: sets.filter(q => legacy.has(q)).length };
       if (t.speech && !speech) { byType[t.key].reason = 'no-speech'; byType[t.key].questions = 0; byType[t.key].legacyQuestions = 0; }
       return;
     } else {
-      scope.forEach(({ s }) => { if (bank.hasAuto(s.senseId, t.key)) senses++; });
+      scope.forEach(({ s }) => { if (bank.canUse(s.senseId, t.key)) senses++; });
+      const missing = !senses && bank.isLimited() && scope.some(({ s }) => bank.hasAuto(s.senseId, t.key));
       senses += bank.teacherPool(t.key).filter(q => ids.has(q.senseId)).length;
       questions = t.key === 'matching' ? Math.floor(senses / 4) : senses;
-      if (!questions) reason = bank.pendingAuto().some(x => x.type === t.key) ? 'auto-not-reviewed' : 'none';
+      if (!questions) reason = missing ? 'offline' : bank.pendingAuto().some(x => x.type === t.key) ? 'auto-not-reviewed' : 'none';
     }
     if (!questions && !bank.isTypeOpen(t.key)) reason = 'not-open';
     else if (t.speech && !speech) { reason = 'no-speech'; questions = 0; }
@@ -155,6 +157,7 @@ export function availability(scope, opts = {}) {
 export const UNAVAILABLE_REASON = {
   'none': '目前範圍內沒有可用題目',
   'loading': '題庫載入中…',
+  'offline': '這個範圍的題目尚未下載到這台裝置。恢復連線後就能使用。',
   'no-speech': '這台裝置沒有英文語音，暫不開放',
   'no-difficulty': '自動練習題沒有可靠的 CEFR 分級，選擇特定難度時只出學測模擬題',
   'not-reviewed': '學測模擬題尚未通過教師審查，暫不開放',
@@ -203,7 +206,7 @@ export function capacity(cfg, avail, scope, typeContext = null) {
   if (!types.length) return 0;
   const nonMatch = types.filter(t => t !== 'matching' && t !== 'gsat-mock');
   const ids = new Set();
-  if (nonMatch.length) scope.forEach(({ s }) => { if (nonMatch.some(t => bank.hasAuto(s.senseId, t))) ids.add(s.senseId); });
+  if (nonMatch.length) scope.forEach(({ s }) => { if (nonMatch.some(t => bank.canUse(s.senseId, t))) ids.add(s.senseId); });
   nonMatch.forEach(t => bank.teacherPool(t).forEach(q => ids.add('T:' + q.questionId)));
   let n = ids.size;
   if (types.includes('gsat-mock')) n += avail.byType['gsat-mock'].questions;
@@ -563,7 +566,7 @@ export function buildQuiz(plan) {
     if (type === 'matching') {
       if (!bank.typeOpenIn('matching', ctx)) return got;     // 動態組合的配對題不屬於沿用全部情境的原 4 題
       if (admit) { if (!rejected.has('matching|dynamic')) rejected.set('matching|dynamic', 'dynamic-matching'); return got; }   // F54B-01：動態組合不是策略候選
-      const items = order.filter(sid => !used.has(sid) && bank.hasAuto(sid, 'matching')).map(sid => bank.autoQuestion('matching', sid)).filter(q => q && bank.usable(q));
+      const items = order.filter(sid => !used.has(sid) && bank.canUse(sid, 'matching')).map(sid => bank.autoQuestion('matching', sid)).filter(q => q && bank.usable(q));
       const ix = ixFor(data);
       let pool = items.filter(q => !usedEntries.has(q.entryId)).concat(items.filter(q => usedEntries.has(q.entryId)));
       while (got < n && pool.length >= 4) {
@@ -590,8 +593,8 @@ export function buildQuiz(plan) {
         if (got >= n) return got;
         if (used.has(sid)) continue;
         if (pass === 0 && usedEntries.has(entryOf(sid))) continue;
-        if (plan.preferType && plan.preferType.get(sid) && plan.preferType.get(sid) !== type && pass === 0 && types.includes(plan.preferType.get(sid)) && bank.hasAuto(sid, plan.preferType.get(sid))) continue;
-        if (!bank.hasAuto(sid, type)) continue;
+        if (plan.preferType && plan.preferType.get(sid) && plan.preferType.get(sid) !== type && pass === 0 && types.includes(plan.preferType.get(sid)) && bank.canUse(sid, plan.preferType.get(sid))) continue;
+        if (!bank.canUse(sid, type)) continue;
         const pick = pickCandidate(type, sid);
         if (!pick) continue;
         make(type, pick.q, pick); got++;
@@ -613,7 +616,7 @@ export function buildQuiz(plan) {
       if (out.length >= target) break;
       const t = plan.preferType.get(sid);
       if (!t || used.has(sid) || !types.includes(t) || t === 'matching' || t === 'gsat-mock' || quota[t] <= 0) continue;
-      if (!bank.hasAuto(sid, t)) continue;
+      if (!bank.canUse(sid, t)) continue;
       const pick = pickCandidate(t, sid);
       if (!pick) continue;
       make(t, pick.q, pick); quota[t]--;
