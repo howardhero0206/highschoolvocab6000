@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   字庫搜尋：輸入動詞變化形找到原形 E2E (Playwright Chromium，正式 data/)
+   字庫搜尋：輸入變化形 (時態、複數、比較級) 找到原形 E2E (Playwright Chromium，正式 data/)
    用法：node tests/e2e/library-lemma.mjs [--port 8862] [--out e2e-library-lemma.json] [--axe <axe.min.js>] [--shots <截圖資料夾>]
-   背景：Howard 2026-12-31：輸入 stepping 要找得到 step (且在最上面)，輸入 struck 要找得到 strike。
+   背景：Howard 2026-12-31：輸入 stepping 要找得到 step (且在最上面)，輸入 struck 要找得到 strike；同日追加名詞及形容詞。
    測試：
      L01 stepping → step、struck → strike 都是第一筆，並說明是哪一種變化形 (卡片／清單／精簡)
      L02 輸入的字本身也是收錄詞條 (found) 時先列該詞條，再列原形 (find)，說明寫「也是」
+     L07 名詞複數 (children)、比較級 (bigger)、多個原形 (better → good、well)、手機最長的說明文字不溢位
      L03 輸入原形或找不到變化形時沒有說明文字
      L04 從字庫開啟單字卡，範圍與字庫結果相同 (包含原形)
      L05 顯示選項隱藏英文時不顯示說明 (避免先看到答案)
@@ -84,6 +85,11 @@ for (const w of [320, 390, 1280]) {
   const c = await search(p, 'found');
   ok(`L02 ${w}px found：先列 found，再列 find，說明寫「也是」`, c.heads[0] === 'found' && c.heads[1] === 'find' && c.note === '「found」也是 find 的過去式／過去分詞' && !c.overflow, `${c.heads.join('、')}｜${c.note}`);
   if (SHOTS) await p.screenshot({ path: join(SHOTS, `found-${w}.png`) });
+  const n = await search(p, 'children'), g = await search(p, 'bigger'), t = await search(p, 'better'), l = await search(p, 'leaves');
+  ok(`L07 ${w}px 名詞複數與比較級`, n.heads[0] === 'child' && n.note === '「children」是 child 的複數' && g.heads[0] === 'big' && g.note === '「bigger」是 big 的比較級'
+    && t.heads.slice(0, 3).join() === 'better,good,well' && t.note === '「better」也是 good、well 的比較級' && l.heads.slice(0, 2).join() === 'leaf,leave' && l.note === '「leaves」是 leaf 的複數，也是 leave 的第三人稱單數'
+    && ![n, g, t, l].some(x => x.overflow), [n, g, t, l].map(x => `${x.heads.slice(0, 3).join('、')}｜${x.note}`).join('｜'));
+  if (SHOTS) { for (const q of ['children', 'better']) { await search(p, q); await p.screenshot({ path: join(SHOTS, `${q}-${w}.png`) }); } }
   const d = await search(p, 'strike'), e = await search(p, 'seed');
   ok(`L03 ${w}px 輸入原形 (strike、seed) 沒有說明文字`, d.heads[0] === 'strike' && !d.note && e.heads[0] === 'seed' && !e.note, `${d.heads[0]}／${e.heads[0]}`);
   await ctx.close();

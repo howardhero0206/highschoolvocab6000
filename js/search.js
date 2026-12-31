@@ -127,9 +127,9 @@ function senseMatchesQuery(s, nq, sc, pq) {
   opts.exactFirst：Phase 5.2 (分級字庫預設搜尋流程)：排序為「字母 A → Z」且搜尋範圍含「英文單字」時，
     在篩選完成後把與完整查詢相符的詞頭置頂，其次是完整相符的詞形或搜尋形式，其餘維持 A → Z。
     只改順序，不改變符合的詞條、字義與計數；未指定時 (其他頁面、其他排序) 行為不變。
-  動詞變化形 (stepping、struck)：搜尋範圍含「英文單字」時，原形 (step、strike) 視同命中英文單字，
+  變化形 (struck、children、bigger)：搜尋範圍含「英文單字」時，原形 (strike、child、big) 視同命中英文單字，
     所有使用同一組條件的頁面 (單字卡、測驗、複習計畫…) 結果一致；exactFirst 時排在完整相符之後、其他命中之前。
-    回傳的 lemmas 為結果中因此命中的詞條 [{ e, base, label }]，供畫面說明原因。
+    回傳的 lemmas 為結果中因此命中的詞條 [{ e, base, tags }]，供畫面說明原因。
 */
 export function filterAndSort(data, state, opts = {}) {
   const nq = normalizeForMatch(state.q.trim());
@@ -212,7 +212,7 @@ export function exactMatchTier(e, nq) {
   if (forms.some(f => f != null && normalizeForMatch(String(f).trim()) === nq)) return 1;
   return 2;
 }
-/* 順序：詞頭完整相符 → 詞形／搜尋形式完整相符 → 查詢為其動詞變化形的原形 → 其他命中 */
+/* 順序：詞頭完整相符 → 詞形／搜尋形式完整相符 → 查詢為其變化形的原形 → 其他命中 */
 function exactFirst(list, nq, lemma) {
   const tiers = [[], [], [], []];
   list.forEach(it => { const t = exactMatchTier(it.e, nq); tiers[t === 2 && !lemma.has(it.e.entryId) ? 3 : t].push(it); });

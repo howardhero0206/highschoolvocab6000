@@ -8,6 +8,7 @@ import { LEVELS, levelLabel } from '../levels.js';
 import { getData, splitPos, POS_GROUPS, TYPE_FILTERS, KIND_LABELS, CONTENT_FILTERS, loadDetail } from '../data.js';
 import { ceecLabel } from '../ids.js';
 import { SCOPES, SORTS, SENSE_THRESHOLDS, defaultState, sanitizeState, activeFilterCount, hasSenseFilters, filterAndSort, exactMatchTier } from '../search.js';
+import { describeLemmas } from '../lemma.js';
 import { getSettings, setSetting, onSettings, getViewState, saveViewState, saveLastView, VIEW_MODES, DISPLAY_OPTIONS, FONT_SCALES } from '../settings.js';
 import { entryLevel, entryMarkedCount, isLearned, isFavAny } from '../progress.js';
 import { takePendingScroll } from '../nav.js';
@@ -396,11 +397,13 @@ export function createLibraryView(root, { mode, listKey }) {
     u.disabled = !store.canUndo();
     u.title = store.canUndo() ? `復原：${store.undoLabel()}(Ctrl／⌘＋Z)` : '目前沒有可復原的動作';
   }
-  /* 輸入的是動詞變化形時，說明為什麼會出現原形 (英文設為隱藏時不顯示，避免先看到答案) */
+  /* 輸入的是變化形時，說明為什麼會出現原形 (英文設為隱藏時不顯示，避免先看到答案) */
   function lemmaNoteHTML() {
     if (!S.showWord || !result.lemmas.length) return '';
-    const own = result.items.some(it => exactMatchTier(it.e, nq()) < 2);   // 本身也是收錄的字 (found、left)
-    return `<span class="lemma-note">「<span lang="en">${esc(state.q.trim())}</span>」${own ? '也' : ''}是 ${result.lemmas.map(x => `<strong lang="en">${esc(x.base)}</strong> 的${x.label}`).join('，也是 ')}</span>`;
+    const q = nq(), hit = new Set(result.lemmas.map(x => x.e));
+    const own = result.items.some(it => !hit.has(it.e) && exactMatchTier(it.e, q) < 2);   // 本身也是另一個收錄的字 (found、left、better)
+    const list = describeLemmas(result.lemmas).map(g => `${g.bases.map(b => `<strong lang="en">${esc(b)}</strong>`).join('、')} 的${g.label}`);
+    return `<span class="lemma-note">「<span lang="en">${esc(state.q.trim())}</span>」${own ? '也' : ''}是 ${list.join('，也是 ')}</span>`;
   }
   function renderCount() {
     const total = isList
@@ -1244,7 +1247,7 @@ export function createLibraryView(root, { mode, listKey }) {
   let lastQ = state.q;
   function update(opts = {}) {
     if (state.q !== lastQ) { exOverride.clear(); revealed.clear(); showAll.clear(); lastQ = state.q; }
-    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂，其次是輸入的動詞變化形的原形 */
+    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂，其次是輸入的變化形 (struck、children、bigger) 的原形 */
     result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList, exactFirst: !isMy && !isList });
     if (isList) renderListHead();
     stale = false;
