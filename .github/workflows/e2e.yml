@@ -225,6 +225,29 @@ jobs:
           path: e2e-field-zoom.json
           if-no-files-found: ignore
 
+  # 字庫搜尋：動詞變化形找到原形 (卡片／清單／精簡 × 320／390／1280px)。約 1 分鐘；另開工作。
+  e2e-library-lemma:
+    name: e2e-library-lemma
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: 安裝 Playwright Chromium 及 axe-core (僅測試用、不進入網站)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
+          npx playwright install --with-deps chromium
+      - name: 動詞變化形搜尋 E2E (原形置頂、說明文字、同形詞條、單字卡張數一致、隱藏英文、320～1280px、axe)
+        run: node tests/e2e/library-lemma.mjs --out e2e-library-lemma.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-library-lemma
+          path: e2e-library-lemma.json
+          if-no-files-found: ignore
+
   # 字庫詞條「詳細教材」左右內距 (卡片／清單／詞條面板 × 320／390／1280px)。約 1 分鐘；另開工作。
   e2e-entry-detail:
     name: e2e-entry-detail

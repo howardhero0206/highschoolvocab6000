@@ -11,6 +11,7 @@ import { cmpAlpha, getData, TYPE_FILTERS, POS_NAMES } from './data.js';
 import * as store from './store.js';
 import { entryLevel, meanLevel, isLearned, isFavAny } from './progress.js';
 import * as mine from './mine/mstore.js';
+import { lemmaHits } from './lemma.js';
 
 export const SCOPES = [
   { key: 'en',  label: '英文單字' },
@@ -126,11 +127,15 @@ function senseMatchesQuery(s, nq, sc, pq) {
   opts.exactFirst：Phase 5.2 (分級字庫預設搜尋流程)：排序為「字母 A → Z」且搜尋範圍含「英文單字」時，
     在篩選完成後把與完整查詢相符的詞頭置頂，其次是完整相符的詞形或搜尋形式，其餘維持 A → Z。
     只改順序，不改變符合的詞條、字義與計數；未指定時 (其他頁面、其他排序) 行為不變。
+  動詞變化形 (stepping、struck)：搜尋範圍含「英文單字」時，原形 (step、strike) 視同命中英文單字，
+    所有使用同一組條件的頁面 (單字卡、測驗、複習計畫…) 結果一致；exactFirst 時排在完整相符之後、其他命中之前。
+    回傳的 lemmas 為結果中因此命中的詞條 [{ e, base, label }]，供畫面說明原因。
 */
 export function filterAndSort(data, state, opts = {}) {
   const nq = normalizeForMatch(state.q.trim());
   const pq = nq ? posQuery(nq) : null;
   const sc = Object.fromEntries(state.scopes.map(k => [k, true]));
+  const lemma = lemmaHits(data, sc.en ? nq : '');
   const Y = state.years.length ? new Set(state.years) : null;
   const P = state.parts.length ? new Set(state.parts) : null;
   const O = state.origins.length ? new Set(state.origins) : null;
@@ -165,7 +170,7 @@ export function filterAndSort(data, state, opts = {}) {
     if (state.learned === 'learned' && !isLearned(e)) continue;
     if (state.learned === 'unlearned' && isLearned(e)) continue;
 
-    const wordHit = nq && sc.en && e._.hayWord.indexOf(nq) !== -1;
+    const wordHit = nq && sc.en && (e._.hayWord.indexOf(nq) !== -1 || lemma.has(e.entryId));
     let matched = null;
     if (!(e.senses || []).length) {
       // 教材建置中的官方詞條：只能以詞頭／搜尋形式 (或官方詞性) 找到，不受字義層條件影響時才列出
@@ -195,8 +200,9 @@ export function filterAndSort(data, state, opts = {}) {
     items.push({ e, matched });
   }
   let sorted = sortItems(items, state.sort, state.seed);
-  if (opts.exactFirst && nq && sc.en && state.sort === 'alpha') sorted = exactFirst(sorted, nq);
-  return { items: sorted, entryCount: items.length, senseCount };
+  if (opts.exactFirst && nq && sc.en && state.sort === 'alpha') sorted = exactFirst(sorted, nq, lemma);
+  const lemmas = lemma.size ? sorted.filter(it => lemma.has(it.e.entryId)).map(it => ({ e: it.e, ...lemma.get(it.e.entryId) })) : [];
+  return { items: sorted, entryCount: items.length, senseCount, lemmas };
 }
 
 /* 完整相符置頂 (穩定排序：同一層內維持原本的 A → Z)。比對沿用 normalizeForMatch (大小寫、全形空白等) 與查詢字串前後空白去除 */
@@ -206,10 +212,11 @@ export function exactMatchTier(e, nq) {
   if (forms.some(f => f != null && normalizeForMatch(String(f).trim()) === nq)) return 1;
   return 2;
 }
-function exactFirst(list, nq) {
-  const tiers = [[], [], []];
-  list.forEach(it => tiers[exactMatchTier(it.e, nq)].push(it));
-  return tiers[0].concat(tiers[1], tiers[2]);
+/* 順序：詞頭完整相符 → 詞形／搜尋形式完整相符 → 查詢為其動詞變化形的原形 → 其他命中 */
+function exactFirst(list, nq, lemma) {
+  const tiers = [[], [], [], []];
+  list.forEach(it => { const t = exactMatchTier(it.e, nq); tiers[t === 2 && !lemma.has(it.e.entryId) ? 3 : t].push(it); });
+  return tiers[0].concat(tiers[1], tiers[2], tiers[3]);
 }
 
 export function sortItems(list, sort, seed) {
