@@ -7,7 +7,8 @@ import * as store from '../store.js';
 import { LEVELS, levelLabel } from '../levels.js';
 import { getData, splitPos, POS_GROUPS, TYPE_FILTERS, KIND_LABELS, CONTENT_FILTERS, loadDetail } from '../data.js';
 import { ceecLabel } from '../ids.js';
-import { SCOPES, SORTS, SENSE_THRESHOLDS, defaultState, sanitizeState, activeFilterCount, hasSenseFilters, filterAndSort } from '../search.js';
+import { SCOPES, SORTS, SENSE_THRESHOLDS, defaultState, sanitizeState, activeFilterCount, hasSenseFilters, filterAndSort, exactMatchTier } from '../search.js';
+import { describeLemmas } from '../lemma.js';
 import { getSettings, setSetting, onSettings, getViewState, saveViewState, saveLastView, VIEW_MODES, DISPLAY_OPTIONS, FONT_SCALES } from '../settings.js';
 import { entryLevel, entryMarkedCount, isLearned, isFavAny } from '../progress.js';
 import { takePendingScroll } from '../nav.js';
@@ -37,7 +38,7 @@ export function createLibraryView(root, { mode, listKey }) {
   let state = sanitizeState(getViewState(mode) || defaultState());
   let S = getSettings();
 
-  let result = { items: [], entryCount: 0, senseCount: 0 };
+  let result = { items: [], entryCount: 0, senseCount: 0, lemmas: [] };
   let rendered = 0;
   let stale = false;
   let selectMode = false;
@@ -396,6 +397,14 @@ export function createLibraryView(root, { mode, listKey }) {
     u.disabled = !store.canUndo();
     u.title = store.canUndo() ? `復原：${store.undoLabel()}(Ctrl／⌘＋Z)` : '目前沒有可復原的動作';
   }
+  /* 輸入的是變化形時，說明為什麼會出現原形 (英文設為隱藏時不顯示，避免先看到答案) */
+  function lemmaNoteHTML() {
+    if (!S.showWord || !result.lemmas.length) return '';
+    const q = nq(), hit = new Set(result.lemmas.map(x => x.e));
+    const own = result.items.some(it => !hit.has(it.e) && exactMatchTier(it.e, q) < 2);   // 本身也是另一個收錄的字 (found、left、better)
+    const list = describeLemmas(result.lemmas).map(g => `${g.bases.map(b => `<strong lang="en">${esc(b)}</strong>`).join('、')} 的${g.label}`);
+    return `<span class="lemma-note">「<span lang="en">${esc(state.q.trim())}</span>」${own ? '也' : ''}是 ${list.join('，也是 ')}</span>`;
+  }
   function renderCount() {
     const total = isList
       ? `(單字本共 ${fmtNum(baseEntries().length)} 個詞條、${fmtNum(listInfo ? listInfo.ids.length : 0)} 個字義)`
@@ -404,6 +413,7 @@ export function createLibraryView(root, { mode, listKey }) {
       : `(官方 ${fmtNum(data.counts.official)} 個詞條；可學習 ${fmtNum(data.counts.entries)} 個詞條、${fmtNum(data.counts.senses)} 個字義)`;
     countEl.innerHTML = `符合 <strong data-count="entries">${fmtNum(result.entryCount)}</strong> 個詞條、<strong data-count="senses">${fmtNum(result.senseCount)}</strong> 個字義`
       + `<span class="count-total">${total}</span>`
+      + lemmaNoteHTML()
       + (stale ? ` <button type="button" class="link-btn" data-act="refresh">${icon('refresh', 'icon-sm')}紀錄已變更，更新結果</button>` : '');
     const close = filterDrawer.foot.querySelector('[data-act="close-drawer"]');
     if (close) close.textContent = `顯示 ${fmtNum(result.entryCount)} 個詞條`;
@@ -1237,7 +1247,7 @@ export function createLibraryView(root, { mode, listKey }) {
   let lastQ = state.q;
   function update(opts = {}) {
     if (state.q !== lastQ) { exOverride.clear(); revealed.clear(); showAll.clear(); lastQ = state.q; }
-    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂 */
+    /* Phase 5.2：分級字庫 (不含我的單字本、單字本清單) 的預設 A → Z 搜尋，完整相符的詞頭／詞形置頂，其次是輸入的變化形 (struck、children、bigger) 的原形 */
     result = filterAndSort(data, state, { forceFav: isMy, base: isList ? (listBase || new Map()) : null, all: !isMy && !isList, exactFirst: !isMy && !isList });
     if (isList) renderListHead();
     stale = false;
