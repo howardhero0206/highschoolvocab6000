@@ -9,6 +9,7 @@ import { getData, splitPos, POS_GROUPS, TYPE_FILTERS, KIND_LABELS, CONTENT_FILTE
 import { ceecLabel } from '../ids.js';
 import { SCOPES, SORTS, SENSE_THRESHOLDS, defaultState, sanitizeState, activeFilterCount, hasSenseFilters, filterAndSort, exactMatchTier } from '../search.js';
 import { describeLemmas } from '../lemma.js';
+import { verbForms } from '../verbforms.js';
 import { getSettings, setSetting, onSettings, getViewState, saveViewState, saveLastView, VIEW_MODES, DISPLAY_OPTIONS, FONT_SCALES } from '../settings.js';
 import { entryLevel, entryMarkedCount, isLearned, isFavAny } from '../progress.js';
 import { takePendingScroll } from '../nav.js';
@@ -747,7 +748,22 @@ export function createLibraryView(root, { mode, listKey }) {
         ${pending ? '' : `<button type="button" class="icon-btn org-btn" data-act="org" aria-label="整理詞條：加入單字本、標籤、筆記" title="整理：加入單字本、標籤、筆記">${icon('layers')}</button>
         <button type="button" class="icon-btn fav-btn" data-act="fav" aria-pressed="${fav}" aria-label="${fav ? '取消收藏詞條' : '收藏詞條'}" title="${fav ? '取消收藏詞條' : '收藏詞條'}">${icon('star')}</button>`}
       </div>
+      ${verbFormsHTML(e)}
       ${noteBlockHTML('e:' + id)}`;
+  }
+  /* 動詞三態：原形 – 過去式 – 過去分詞。英文隱藏時整列遮住 (中文隱藏時，帶有意思說明的 lie、hang 等也遮住)；詞性隱藏時不顯示，避免先看出是動詞 */
+  function verbFormsHTML(e) {
+    const sets = S.showPos ? verbForms(e) : [];
+    if (!sets.length) return '';
+    const q = state.scopes.includes('en') ? nq() : '';
+    const part = (label, list, base) => `<span class="sr-only">${label}：</span><span lang="en">${list.map(f =>
+      `<span class="vf-w">${f !== base && f.toLowerCase() === q ? `<mark>${esc(f)}</mark>` : esc(f)}</span>`).join('/<wbr>')}</span>`;   // 輸入的變化形 (struck) 在三態中標示
+    const html = `<span class="vf-sets">${sets.map(x => `<span class="vf-set">${[
+      `${part('原形', [x.base], x.base)}${x.now ? ` <span class="vf-note" lang="en">(${esc(x.now)})</span>` : ''}`,
+      ...(x.past.length ? [part('過去式', x.past, x.base)] : []),
+      ...(x.pp.length ? [part('過去分詞', x.pp, x.base)] : []),
+    ].join('<span class="vf-sep" aria-hidden="true"> – </span>')}${x.note ? ` <span class="vf-note">${esc(x.note)}</span>` : ''}</span>`).join('')}</span>`;
+    return `<div class="verb-forms" title="原形 – 過去式 – 過去分詞"><span class="vf-label">動詞三態</span>${masked(e.entryId + ':vf', html, '點擊顯示動詞三態', S.showWord && (S.showMeaning || !sets.some(x => x.note)), 'mask-vf')}</div>`;
   }
   function exFootHTML(e) {
     const exCount = (e.senses || []).filter(s => s.example && (s.example.en || s.example.zh)).length;
@@ -856,7 +872,7 @@ export function createLibraryView(root, { mode, listKey }) {
         ${!(e.senses || []).length ? '' : `<button type="button" class="icon-btn fav-btn${!efav && isFavAny(e) ? ' partial' : ''}" data-act="fav" aria-pressed="${efav}" aria-label="${efav ? '取消收藏詞條' : '收藏詞條'}" title="${efav ? '取消收藏詞條' : (isFavAny(e) ? '已收藏部分字義；點擊收藏整個詞條' : '收藏詞條')}">${icon('star')}</button>`}
         <span class="row-chev" aria-hidden="true">${icon('chevron')}</span>
       </div>
-      ${open ? ((e.senses || []).length ? `<div class="row-detail">${entryLevelHTML(e)}<div class="senses">${sensesHTML(e, it.matched)}</div>${exFootHTML(e)}${detailHTML(e)}</div>` : `<div class="row-detail">${pendingHTML(e)}</div>`) : ''}
+      ${open ? ((e.senses || []).length ? `<div class="row-detail">${verbFormsHTML(e)}${entryLevelHTML(e)}<div class="senses">${sensesHTML(e, it.matched)}</div>${exFootHTML(e)}${detailHTML(e)}</div>` : `<div class="row-detail">${pendingHTML(e)}</div>`) : ''}
     </article>`;
   }
   function tileHTML(it) {

@@ -10,6 +10,8 @@
      L03 輸入原形或找不到變化形時沒有說明文字
      L04 從字庫開啟單字卡，範圍與字庫結果相同 (包含原形)
      L05 顯示選項隱藏英文時不顯示說明 (避免先看到答案)
+     V01 動詞詞條顯示動詞三態 (卡片、清單展開、精簡開啟的面板)，輸入的變化形在三態中標示；名詞詞條沒有三態；最長的三態不溢位
+     V02 依意思不同的三態分行 (lie)；英文隱藏時三態遮住、點擊後顯示；詞性隱藏時不顯示三態
      L06 320／390／1280px 沒有水平溢位；axe-core critical／serious 0 (淺色／深色)；沒有頁面錯誤
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -92,6 +94,45 @@ for (const w of [320, 390, 1280]) {
   if (SHOTS) { for (const q of ['children', 'better']) { await search(p, q); await p.screenshot({ path: join(SHOTS, `${q}-${w}.png`) }); } }
   const d = await search(p, 'strike'), e = await search(p, 'seed');
   ok(`L03 ${w}px 輸入原形 (strike、seed) 沒有說明文字`, d.heads[0] === 'strike' && !d.note && e.heads[0] === 'seed' && !e.note, `${d.heads[0]}／${e.heads[0]}`);
+  await ctx.close();
+}
+/* 動詞三態 (js/verbforms.js) */
+const forms = (p, host = '.list-host [data-eid]') => p.evaluate(sel => {
+  const el = document.querySelector(sel), v = el && el.querySelector('.verb-forms');
+  if (!v) return { rows: [], mark: '', fit: true };
+  const clean = n => { const c = n.cloneNode(true); c.querySelectorAll('.sr-only').forEach(x => x.remove()); return c.textContent.trim(); };
+  const r = v.getBoundingClientRect(), box = el.getBoundingClientRect();
+  return { rows: [...v.querySelectorAll('.vf-set')].map(clean), mark: [...v.querySelectorAll('mark')].map(m => m.textContent).join(), masked: !!v.querySelector('.masked'),
+    fit: v.scrollWidth <= v.clientWidth + 1 && [...v.querySelectorAll('.vf-w')].every(x => x.getBoundingClientRect().right <= box.right + 1) && r.right <= box.right + 1 && document.documentElement.scrollWidth <= innerWidth + 1 };
+}, host);
+for (const w of [320, 390, 1280]) {
+  const { ctx, p } = await open(w);
+  const got = {};
+  for (const q of ['struck', 'lie', 'industrialize', 'child']) { await search(p, q); got[q] = await forms(p); if (SHOTS) await p.screenshot({ path: join(SHOTS, `forms-${q}-${w}.png`) }); }
+  ok(`V01 ${w}px 卡片：strike 三態並標示 struck；industrialize 不溢位；child 沒有三態`, got.struck.rows.join() === 'strike – struck – struck' && got.struck.mark === 'struck,struck'
+    && got.industrialize.rows.join() === 'industrialize – industrialized – industrialized' && !got.child.rows.length && Object.values(got).every(x => x.fit), JSON.stringify(got.struck));
+  ok(`V02 ${w}px lie 依意思分行`, got.lie.rows.join('|') === 'lie – lay – lain 躺；位於|lie – lied – lied 說謊', got.lie.rows.join('|'));
+  await p.click('[data-view="list"]'); await search(p, 'struck');
+  await p.click('.list-host [data-act="row"]'); await p.waitForTimeout(200);
+  const row = await forms(p);
+  await p.click('[data-view="compact"]'); await search(p, 'struck');
+  await p.click('.list-host [data-act="open"]'); await p.waitForSelector('.entry.in-sheet'); await p.waitForTimeout(400);
+  const sheet = await forms(p, '.entry.in-sheet');
+  ok(`V01 ${w}px 清單展開及精簡開啟的面板都有三態`, [row, sheet].every(x => x.rows.join() === 'strike – struck – struck' && x.fit), `${row.rows}｜${sheet.rows}`);
+  await ctx.close();
+}
+{
+  const { ctx, p } = await open(390);
+  const set = (k, v) => p.evaluate(async ([a, b]) => (await import('/highschoolvocab6000/js/settings.js')).setSetting(a, b), [k, v]);
+  await set('showWord', false); await search(p, 'strike');
+  const hid = await forms(p);
+  await p.click('.list-host .verb-forms .masked'); await p.waitForTimeout(150);
+  const shown = await forms(p);
+  await set('showWord', true); await set('showPos', false); await p.waitForTimeout(200);
+  const noPos = await forms(p);
+  await set('showPos', true); await set('showMeaning', false); await search(p, 'lie');
+  const noZh = await forms(p);
+  ok('V02 英文隱藏時遮住、點擊後顯示；詞性隱藏時不顯示；中文隱藏時遮住帶有意思的三態', hid.masked && !shown.masked && shown.rows.length === 1 && !noPos.rows.length && noZh.masked, JSON.stringify([hid.masked, shown, noPos.rows, noZh.masked]));
   await ctx.close();
 }
 {

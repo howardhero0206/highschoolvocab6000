@@ -26,7 +26,7 @@ const IRREGULAR = new Map();
 rows(IRREGULAR_VERB_SOURCE + '|' + MORE_IRREGULAR).forEach(([[base], past, pp]) => IRREGULAR.set(base, { past, pp }));
 
 /* 情態助動詞只有過去式，沒有 -s／-ed／-ing (can 另有動詞「裝罐」，規則變化照常產生) */
-const MODAL_PAST = { can: 'could', may: 'might', shall: 'should', will: 'would' };
+export const MODAL_PAST = { can: 'could', may: 'might', shall: 'should', will: 'would' };
 const BE_FORMS = [['am', 'now'], ['is', 'now'], ['are', 'now'], ['was', 'past'], ['were', 'past'], ['been', 'pp'], ['being', 'ing']];
 /* 沒有詞形變化，或詞頭本身已是變化形 */
 const NO_FORMS = words('beware underlying');
@@ -48,6 +48,13 @@ function stems(w) {
   return [doublesFinal(w) === true ? twice : w];
 }
 
+/* 過去式與過去分詞的全部寫法 (含與原形相同者，例：put、read)：{ past: [...], pp: [...] }；字庫的動詞三態也用這裡 (js/verbforms.js) */
+export function pastForms(w) {
+  if (IRREGULAR.has(w)) return IRREGULAR.get(w);
+  const eds = /e$/.test(w) ? [w + 'd'] : /[^aeiou]y$/.test(w) ? [w.slice(0, -1) + 'ied'] : stems(w).map(s => s + 'ed');
+  return { past: eds, pp: eds };
+}
+
 /* 單一動詞的全部變化形：Map<字形, Set<'now'｜'s'｜'past'｜'pp'｜'ing'>>；不含與原形相同的字形 (put、read) */
 export function verbInflections(base) {
   const w = String(base);
@@ -58,12 +65,8 @@ export function verbInflections(base) {
 
   add(w === 'photo' ? 'photos' : thirdPerson(w), 's');
 
-  const ir = IRREGULAR.get(w);
-  if (ir) { ir.past.forEach(f => add(f, 'past')); ir.pp.forEach(f => add(f, 'pp')); }
-  else {
-    const eds = /e$/.test(w) ? [w + 'd'] : /[^aeiou]y$/.test(w) ? [w.slice(0, -1) + 'ied'] : stems(w).map(s => s + 'ed');
-    eds.forEach(f => { add(f, 'past'); add(f, 'pp'); });
-  }
+  const ed = pastForms(w);
+  ed.past.forEach(f => add(f, 'past')); ed.pp.forEach(f => add(f, 'pp'));
 
   if (/ie$/.test(w)) add(w.slice(0, -2) + 'ying', 'ing');
   else if (/(ee|ye|oe)$/.test(w)) add(w + 'ing', 'ing');
@@ -148,7 +151,8 @@ const hasGroup = (e, codes, group) => (e.pos || []).some(p => codes.includes(p))
 const formsOf = e => (e.variants && e.variants.length ? e.variants : [e.headword]);
 const nounInParens = e => /\(n\.\)/.test(e.officialPos || '');   // agree(ment)：第一個詞形是動詞，其餘是名詞
 
-function verbBases(e) {
+/* 詞條中作動詞用的詞形；沒有動詞字義時為空陣列 */
+export function verbBases(e) {
   if (!hasGroup(e, ['v'], 'v')) return [];
   return nounInParens(e) ? formsOf(e).slice(0, 1) : formsOf(e);
 }
