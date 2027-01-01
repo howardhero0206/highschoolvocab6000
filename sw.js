@@ -15,7 +15,7 @@
 const PREFIX = 'vocab6000-lab-';
 /* ---- BEGIN GENERATED(node tools/build_offline.mjs；請勿手動修改) ---- */
 const VERSION = '0.19.0';
-const BUILD = 'e61e8524da8d';
+const BUILD = 'ae1ee912377c';
 const CORE = [
   ["assets/favicon.svg","b71a19e23851190ad7066a8132ec488f1912533352ccc3e87fb86e4e59cdfaf0",190],
   ["assets/icons/apple-touch-icon-180.png","a745aaee9d3aa77761cb4c12fbe9fcceb143984517ed485d3ce28c41cae7ed85",3060],
@@ -24,7 +24,7 @@ const CORE = [
   ["assets/icons/maskable-192.png","1f5318c050a6dd181aa5bb83a39065ae413ca4d8ac30ca68fd9981b9e1b34907",3045],
   ["assets/icons/maskable-512.png","09d60e422ae60cf42e64351eaa960bc8b49e64e03c5b7f6f75bda771d05f4640",10982],
   ["css/analytics.css","357697c411c376454444205b8d04f184bbf5b5f910cc87d05ad12daae75f7f8c",28603],
-  ["css/app.css","ba7368294bee6989b9d427d62e4e07ad75654d446b7fff09e066c6deafce785a",72720],
+  ["css/app.css","88b61407f02c4b1a8d547f3a1a468153eb0ff79ddbc5afe2d45289be9fadb13d",73456],
   ["css/flashcards.css","5b6ba4c42ce6d8f44615bbb616778a97a22ee724f07a9511cd6f2d5dec105615",32010],
   ["css/mine.css","b82ecb2f93a22712166aee015eb29c4eb9892e11a1cc3de80765ec2a74b781d7",19175],
   ["css/planner.css","77a8b9b332cf52d0405ec450fcbf4c26d25ba069e2820df61cca6e19951844e2",27554],
@@ -86,7 +86,7 @@ const CORE = [
   ["js/gsatx.js","95a54f20f5beef0a430708092acbf7b848750893a4c7a848a06794413f4e103e",1398],
   ["js/guide.js","82dd2e02ae19c86ba91c4d780d72d161d0fc6b93e067e9a483f2af6dae4fec6f",5966],
   ["js/ids.js","6145b56706838c6c1e86f87beca779949ef73f871916403683125c5357f25177",4128],
-  ["js/lemma.js","bc19b0322b9d4414d27093dc8dc673c91e4b596319502b3a39da283dce7d5e05",13821],
+  ["js/lemma.js","be34e1478ab9a16aaf520a9d7dd79d0d61abaa532f900602921bbdc510f0cbca",14108],
   ["js/levels.js","4d1a1e55d561ad7331b5adcaa0ab8792a0b29c9a2714d5f21e1808935247b102",766],
   ["js/mine/launch.js","5ce8920ea0eb0c7137e597cec9079ce02c91a669e6155f6abae7499fabb411cd",3957],
   ["js/mine/model.js","1e721aa56a72a797ce63520e2a13da60eaa82f675ebb0bfda57a9a97366de83b",13650],
@@ -154,13 +154,14 @@ const CORE = [
   ["js/tools/csv.js","10684a419576ecb8b475879186032cbf1dd0f16589684e9a0c40eedf1d732235",2079],
   ["js/tools/export.js","07434f94fb283120906a3f2ede686b25b176b145fa2ab7bacf95b824ccd204b8",8812],
   ["js/ui.js","a930252a6b173ab7edf84c5cc3f4a9c685e2a691040e9d70ec3d3ae7fac12229",8105],
+  ["js/verbforms.js","b973e4d67c23eff50ce1e956e5f96cea550cdf5ab2d2ea09947884005293c666",3167],
   ["js/views/analytics-insight.js","447c6e4866c7d11ffe9bf93af4ebf06fc325d96c8b87176b8f0fbba87bd3dd2a",34861],
   ["js/views/analytics.js","5b69867e41cb8b5d75aa5e26bcbea318206100a67bec391b6bdb6080a7ce4d5d",99380],
   ["js/views/errorbook.js","d08aa3cc11b3d5e415081665be07989914a7abefab86fe33dd14ca2398be01d0",25557],
   ["js/views/flashcards.js","3d55280f12d74ad3be243fe135dd60c1227c5c77dc31d740c632dfadeb026f9d",79103],
   ["js/views/gsat.js","a512fed4c197e931b6ea2f8fd98452b8f2957ab85617d64d2a3f92908939defa",31038],
   ["js/views/home.js","938d516910a05b6bddf123e8aa3d71534327625b6fe46eaa5580f1d5fc6d773e",26722],
-  ["js/views/library.js","cd04aa7219416cf584770d461d22eab529d69feab781ed946ea323c9699c3c91",80720],
+  ["js/views/library.js","1fe388f9879168193676678ca7db9d96567a68f6ef1553679eed774bff8b24a0",82251],
   ["js/views/mine.js","4513c4387cb25accadd62072f18e70f6aa8b23afacf8d5bca5f9c256a9341837",19415],
   ["js/views/planner-ui.js","12a6de061193877f6bbdc14ae14bd71edae33ef8fdfdf3fd291c2f08c4a108df",11482],
   ["js/views/planner-wizard.js","8b0bf1527bd60f2422334dc03a56c90756a90196a6e0e0a63ad13bd06c3cdf7a",47829],
