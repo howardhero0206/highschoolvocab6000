@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v6klib as L  # noqa: E402
 import crosswalk_lib as XW  # noqa: E402
+import word_hints as WH  # noqa: E402
 
 DETAIL_CHUNK = 100
 DATA_VERSION = '0.19.0'
@@ -631,6 +632,19 @@ def main():
             files[XW.RUNTIME_REL] = dumps(rt).encode()
             crosswalk.update(path=XW.RUNTIME_REL, version=rt['version'])
 
+    # ---- 查字時的衍生字提示：已核准教材的衍生字＋核對過的補充清單 ----
+    review = None
+    rv_path = content_dir / WH.REVIEW_REL
+    if rv_path.exists():
+        review = L.load_json(rv_path)
+        rprobs = WH.check_review(review, WH.official_forms([{'forms': e['searchForms']} for e in ents]))
+        if rprobs:
+            print(*rprobs[:20], sep='\n')
+            sys.exit('衍生字提示補充清單驗證失敗，停止建置 (python3 tools/word_hints.py verify)。')
+    hints_doc, hints_info = WH.runtime_doc([([f['text'] for f in forms], e.get('derivatives') or []) for n in by_level for e, forms, _s, _ok in by_level[n]],
+                                           [{'forms': e['searchForms']} for e in ents], review)
+    files[WH.RUNTIME_REL] = dumps(hints_doc).encode()
+
     # ---- manifest ----
     counts = {
         'official': len(ents),
@@ -652,6 +666,7 @@ def main():
     }
     if crosswalk:
         manifest['crosswalk'] = crosswalk
+    manifest['hints'] = {'path': WH.RUNTIME_REL, **hints_info}
     files['manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=1).encode()
 
     if a.check:
