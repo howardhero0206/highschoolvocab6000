@@ -18,16 +18,17 @@ const forms = new Set(data.allEntries.flatMap(e => [e.headword, ...e.variants].m
 test('讀取對照表；沒有收錄的衍生字提示同一詞族的收錄字', async () => {
   assert.equal(hintsFor(data, 'unhappy').length, 0, '還沒讀取時沒有提示');
   assert.equal(await loadHints(), true);
-  for (const [w, t] of Object.entries({ unhappy: ['happy'], unpredictable: ['predict'], recognizable: ['recognize'] })) assert.deepEqual(hintsFor(data, w), t, w);
+  for (const [w, t] of Object.entries({ unhappy: ['happy'], unpredictable: ['predict'], recognizable: ['recognize'], evolutionary: ['evolution'], colour: ['color'], colours: ['color'], economically: ['economic', 'economical'] })) assert.deepEqual(hintsFor(data, w), t, w);
 });
 
 test('每個提示都是收錄的字、每個輸入都不是收錄的字，最多兩個提示', () => {
   assert.equal(doc.format, HINTS_FORMAT);
-  assert.equal(TBL.size, data.manifest.hints.words);
+  assert.equal(TBL.size, data.manifest.hints.words + data.manifest.hints.none);
+  assert.equal(doc.none.length, data.manifest.hints.none);
   for (const [w, t] of TBL) {
     assert.match(w, /^[a-z]+(-[a-z]+)*$/, w);
     assert.ok(!forms.has(w), `${w} 本身就是收錄的字`);
-    assert.ok(t.length >= 1 && t.length <= 2 && new Set(t).size === t.length, w);
+    assert.ok((doc.none.includes(w) ? !t.length : t.length >= 1) && t.length <= 2 && new Set(t).size === t.length, w);
     t.forEach(x => assert.ok(forms.has(x.toLowerCase()), `${w} → ${x}`));
   }
 });
@@ -53,6 +54,18 @@ test('逐字輸入收錄的字時，中途很少出現提示 (低於 0.5%)', () 
   let n = 0, hit = 0;
   for (const w of forms) if (/^[a-z]{5,}$/.test(w)) for (let i = 4; i < w.length; i++) { n++; if (hintsFor(data, w.slice(0, i), TBL).length) hit++; }
   assert.ok(hit / n < 0.005, `${hit}/${n}`);
+});
+
+test('核對結果逐列生效：保留與改對應的列依核對結果提示；刪除的列不提示 (教材已有對應的字維持教材的對應)', () => {
+  const rev = JSON.parse(readFileSync(new URL('../../content/hints/word-hints.json', import.meta.url)));
+  for (const x of rev.items) {
+    const got = hintsFor(data, x.word, TBL);
+    if (x.verdict !== 'DROP') assert.deepEqual(got.map(t => t.toLowerCase()), x.to.map(t => t.toLowerCase()), x.word);
+    else assert.deepEqual(got, doc.words[x.word] ? doc.words[x.word].split('/') : [], x.word);
+  }
+  assert.deepEqual(hintsFor(data, 'checker', TBL), ['check']);
+  for (const w of ['checkers', 'streamlined', 'fallacy', 'moderators']) assert.deepEqual(hintsFor(data, w, TBL), [], w);
+  assert.deepEqual(hintsFor(data, 'postal', TBL), ['postage']);
 });
 
 test('提示不改變搜尋結果：變化形說明與提示不會同時出現', () => {

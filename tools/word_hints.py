@@ -123,8 +123,11 @@ def runtime_doc(approved, official_entries, review):
             words[x['word']] = [forms[t.lower()] for t in x['to']]
             used += 1
     table = {w: '/'.join(words[w]) for w in sorted(words)}
-    version = hashlib.sha256(json.dumps(table, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
-    return {'format': RUNTIME_FORMAT, 'formatVersion': 1, 'version': version, 'words': table}, {'words': len(table), 'content': base, 'reviewed': used, 'version': version}
+    # 核對時刪除的字也要列出：否則 checkers 會被當成 checker 的變化形而又提示 check。教材已有對應的字 (postal → postage) 維持教材的對應
+    none = sorted(x['word'] for x in (review or {}).get('items') or [] if x['verdict'] == 'DROP' and x['word'] not in table)
+    version = hashlib.sha256(json.dumps([table, none], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    return ({'format': RUNTIME_FORMAT, 'formatVersion': 1, 'version': version, 'none': none, 'words': table},
+            {'words': len(table), 'content': base, 'reviewed': used, 'none': len(none), 'version': version})
 
 
 def load_official_forms():

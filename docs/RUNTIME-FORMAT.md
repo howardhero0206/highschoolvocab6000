@@ -24,7 +24,7 @@
 ## 依需要載入 (分級檔案)
 
 - `data/levels/L{n}/text.json`：每個字義的第一個例句及搭配詞 `{senseId: [[exNo, en, zh, target] 或 [], collocations[]]}`。進入字庫、單字卡、複習、測驗等頁面時，只載入目前需要的級別；檔案屬於離線核心，離線時也有。
-- `data/hints.json`：查字時的衍生字提示 `{words: {"unhappy": "happy"}}` (兩個提示以 `/` 分隔)。由 `tools/build_data.py` 依已核准教材的衍生字及 `content/hints/word-hints.json` (ChatGPT 核對後以 `tools/word_hints.py import` 匯入) 產生；第一次進入分級字庫時載入，屬於離線核心。
+- `data/hints.json`：查字時的衍生字提示 `{words: {"unhappy": "happy"}}` (兩個提示以 `/` 分隔)；`none` 是核對時刪除的字，連同其規則變化都不提示。由 `tools/build_data.py` 依已核准教材的衍生字及 `content/hints/word-hints.json` (ChatGPT 核對後以 `tools/word_hints.py import` 匯入) 產生；第一次進入分級字庫時載入，屬於離線核心。
 - `data/levels/L{n}/detail-NN.json`：完整教材 (全部例句、衍生字等)，打開詞條詳細內容時載入。
 - `data/quiz/L{n}/{type}.json`：依「級別 × 題型」分檔；組卷時只載入所選級別及題型，同一檔案不重複請求。
 

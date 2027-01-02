@@ -21,8 +21,10 @@ export function loadHints() {
   if (!loading) loading = fetchDataJSON('data/' + info.path, undefined, { stallMs: STALL_MS }).then(j => { table = tableOf(j); return !!table; }).catch(() => false).finally(() => { loading = null; });
   return loading;
 }
+/* 核對時刪除的字 (none) 存成空陣列，才不會經由下面的規則變化又出現提示 (checkers 不提示 check) */
 export function tableOf(j) {
-  return j && j.format === HINTS_FORMAT && j.formatVersion === 1 && j.words ? new Map(Object.entries(j.words).map(([w, t]) => [w, t.split('/')])) : null;
+  return j && j.format === HINTS_FORMAT && j.formatVersion === 1 && j.words
+    ? new Map([...(j.none || []).map(w => [w, []]), ...Object.entries(j.words).map(([w, t]) => [w, t.split('/')])]) : null;
 }
 
 const formsCache = new WeakMap();

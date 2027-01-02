@@ -23,7 +23,10 @@ class WordHints(unittest.TestCase):
     def test_runtime(self):
         doc, info = WH.runtime_doc([(['happy'], [{'word': 'unhappy'}, {'word': 'Happy'}, {'word': 'evolve'}, {'word': 'happy hour'}])], OFF, DOC)
         self.assertEqual(doc['words'], {'centric': 'central/center', 'evolutionary': 'evolution', 'unhappy': 'happy'})
-        self.assertEqual((info['content'], info['reviewed'], info['words']), (1, 2, 3))
+        self.assertEqual((info['content'], info['reviewed'], info['words'], info['none'], doc['none']), (1, 2, 3, 1, ['verify']))
+        # 刪除的字在教材已有對應時，維持教材的對應
+        kept = WH.runtime_doc([(['very'], [{'word': 'verify'}])], OFF, DOC)[0]
+        self.assertEqual((kept['words']['verify'], kept['none']), ('very', []))
         self.assertEqual(WH.runtime_doc([], OFF, None)[1]['words'], 0)
 
     def test_check_review(self):

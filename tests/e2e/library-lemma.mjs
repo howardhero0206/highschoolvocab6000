@@ -12,8 +12,9 @@
      L05 顯示選項隱藏英文時不顯示說明 (避免先看到答案)
      V01 動詞詞條顯示動詞三態 (卡片、清單展開、精簡開啟的面板)，輸入的變化形在三態中標示；名詞詞條沒有三態；最長的三態不溢位
      V02 依意思不同的三態分行 (lie)；英文隱藏時三態遮住、點擊後顯示；詞性隱藏時不顯示三態
-     H01 輸入沒有收錄的衍生字 (unhappy) 時提示收錄字 (happy)，點了才改查並排第一筆，焦點移到該詞條；原本的結果不變
-     H02 收錄的字、變化形、字形相近但無關的字、沒勾「英文單字」、隱藏英文、篩選條件排除該字、我的單字本都不提示
+     H01 輸入沒有收錄的衍生字 (evolutionary、unhappy、colours) 時提示收錄字，點了才改查並排第一筆，焦點移到該詞條；原本的結果不變
+     H03 有兩個提示時兩個都能點
+     H02 收錄的字、變化形、核對時刪除的字、字形相近但無關的字、沒勾「英文單字」、隱藏英文、篩選條件排除該字、我的單字本都不提示
      L06 320／390／1280px 沒有水平溢位；axe-core critical／serious 0 (淺色／深色)；沒有頁面錯誤
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -103,20 +104,27 @@ const hint = p => p.evaluate(() => { const n = document.querySelector('.hint-not
 for (const w of [320, 390, 1280]) {
   const { ctx, p } = await open(w);
   await p.waitForFunction(async () => (await import('/highschoolvocab6000/js/hints.js')).hintsReady(), null, { timeout: 10000 });
-  const a = await search(p, 'unhappy'), h = await hint(p);
-  const same = await p.evaluate(async () => { const S = await import('/highschoolvocab6000/js/search.js'); return S.filterAndSort((await import('/highschoolvocab6000/js/data.js')).getData(), { ...S.defaultState(), q: 'unhappy' }, { all: true }).entryCount; });
-  if (SHOTS) await p.screenshot({ path: join(SHOTS, `hint-${w}.png`) });
-  await p.click('.hint-note [data-act="hint"]'); await p.waitForTimeout(300);
-  const after = await p.evaluate(() => ({ q: document.querySelector('input[type=search]').value, first: document.querySelector('.list-host [data-eid] .entry-word').textContent, focus: document.activeElement === document.querySelector('.list-host [data-eid]') }));
-  ok(`H01 ${w}px unhappy → 提示 happy，點了才改查`, h.text === '字庫沒有收錄「unhappy」。妳要找的是不是 happy？' && h.words.join() === 'happy' && h.h >= 24 && a.n === same && !a.overflow
-    && after.q === 'happy' && after.first === 'happy' && after.focus && !(await hint(p)).text, `${h.text}｜${a.n} 個詞條｜按鈕高 ${Math.round(h.h)}px｜${JSON.stringify(after)}`);
+  const r = {};
+  for (const [q, to] of [['evolutionary', 'evolution'], ['unhappy', 'happy'], ['colours', 'color']]) {
+    const a = await search(p, q), h = await hint(p);
+    const same = await p.evaluate(async x => { const S = await import('/highschoolvocab6000/js/search.js'); return S.filterAndSort((await import('/highschoolvocab6000/js/data.js')).getData(), { ...S.defaultState(), q: x }, { all: true }).entryCount; }, q);
+    if (SHOTS) await p.screenshot({ path: join(SHOTS, `hint-${q}-${w}.png`) });
+    await p.click('.hint-note [data-act="hint"]'); await p.waitForTimeout(300);
+    const after = await p.evaluate(() => ({ q: document.querySelector('input[type=search]').value, first: document.querySelector('.list-host [data-eid] .entry-word').textContent, focus: document.activeElement === document.querySelector('.list-host [data-eid]') }));
+    if (SHOTS) await p.screenshot({ path: join(SHOTS, `hint-${q}-${w}-after.png`) });
+    r[q] = { pass: h.text === `字庫沒有收錄「${q}」。妳要找的是不是 ${to}？` && h.words.join() === to && h.h >= 24 && a.n === same && !a.overflow && after.q === to && after.first === to && after.focus && !(await hint(p)).text,
+      info: `${h.text}｜${a.n} 個詞條｜按鈕高 ${Math.round(h.h)}px｜${JSON.stringify(after)}` };
+  }
+  ok(`H01 ${w}px evolutionary → evolution、unhappy → happy、colours → color，點了才改查`, Object.values(r).every(x => x.pass), Object.values(r).map(x => x.info).join('\n    '));
+  const two = await search(p, 'economically'), t = await hint(p); if (SHOTS) await p.screenshot({ path: join(SHOTS, `hint-two-${w}.png`) });
+  ok(`H03 ${w}px 兩個提示 (economically)`, t.text === '字庫沒有收錄「economically」。妳要找的是不是 economic 或 economical？' && t.words.join() === 'economic,economical' && !two.overflow, t.text);
   await ctx.close();
 }
 {
   const { ctx, p } = await open(390);
   await p.waitForFunction(async () => (await import('/highschoolvocab6000/js/hints.js')).hintsReady(), null, { timeout: 10000 });
   const none = [];
-  for (const q of ['happy', 'struck', 'children', 'unhapp', 'xyzzy', '快樂']) { await search(p, q); none.push((await hint(p)).text); }
+  for (const q of ['happy', 'struck', 'children', 'unhapp', 'xyzzy', '快樂', 'revolutionary', 'checkers']) { await search(p, q); none.push((await hint(p)).text); }
   await search(p, 'unhappy'); const on = (await hint(p)).words.length;
   await p.click('[data-scope="en"]'); await p.waitForTimeout(200); none.push((await hint(p)).text); await p.click('[data-scope="en"]'); await p.waitForTimeout(200);
   const set = v => p.evaluate(async x => (await import('/highschoolvocab6000/js/settings.js')).setSetting('showWord', x), v);
