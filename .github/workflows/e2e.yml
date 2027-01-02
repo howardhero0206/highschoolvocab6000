@@ -239,7 +239,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.11.4
           npx playwright install --with-deps chromium
-      - name: 變化形搜尋及動詞三態 E2E (原形置頂、說明文字、同形詞條、單字卡張數一致、三態顯示、隱藏英文、320～1280px、axe)
+      - name: 變化形搜尋、衍生字提示及動詞三態 E2E (原形置頂、說明文字、同形詞條、單字卡張數一致、三態顯示、隱藏英文、320～1280px、axe)
         run: node tests/e2e/library-lemma.mjs --out e2e-library-lemma.json
       - if: always()
         uses: actions/upload-artifact@v4

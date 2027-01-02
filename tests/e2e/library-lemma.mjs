@@ -12,6 +12,8 @@
      L05 顯示選項隱藏英文時不顯示說明 (避免先看到答案)
      V01 動詞詞條顯示動詞三態 (卡片、清單展開、精簡開啟的面板)，輸入的變化形在三態中標示；名詞詞條沒有三態；最長的三態不溢位
      V02 依意思不同的三態分行 (lie)；英文隱藏時三態遮住、點擊後顯示；詞性隱藏時不顯示三態
+     H01 輸入沒有收錄的衍生字 (unhappy) 時提示收錄字 (happy)，點了才改查並排第一筆，焦點移到該詞條；原本的結果不變
+     H02 收錄的字、變化形、字形相近但無關的字、沒勾「英文單字」、隱藏英文、篩選條件排除該字、我的單字本都不提示
      L06 320／390／1280px 沒有水平溢位；axe-core critical／serious 0 (淺色／深色)；沒有頁面錯誤
    ========================================================================== */
 import { createRequire } from 'node:module';
@@ -96,6 +98,35 @@ for (const w of [320, 390, 1280]) {
   ok(`L03 ${w}px 輸入原形 (strike、seed) 沒有說明文字`, d.heads[0] === 'strike' && !d.note && e.heads[0] === 'seed' && !e.note, `${d.heads[0]}／${e.heads[0]}`);
   await ctx.close();
 }
+/* 衍生字提示 (js/hints.js) */
+const hint = p => p.evaluate(() => { const n = document.querySelector('.hint-note'); return { text: n ? n.textContent : '', words: n ? [...n.querySelectorAll('[data-act="hint"]')].map(b => b.dataset.word) : [], h: n ? Math.min(...[...n.querySelectorAll('button')].map(b => b.getBoundingClientRect().height)) : 0 }; });
+for (const w of [320, 390, 1280]) {
+  const { ctx, p } = await open(w);
+  await p.waitForFunction(async () => (await import('/highschoolvocab6000/js/hints.js')).hintsReady(), null, { timeout: 10000 });
+  const a = await search(p, 'unhappy'), h = await hint(p);
+  const same = await p.evaluate(async () => { const S = await import('/highschoolvocab6000/js/search.js'); return S.filterAndSort((await import('/highschoolvocab6000/js/data.js')).getData(), { ...S.defaultState(), q: 'unhappy' }, { all: true }).entryCount; });
+  if (SHOTS) await p.screenshot({ path: join(SHOTS, `hint-${w}.png`) });
+  await p.click('.hint-note [data-act="hint"]'); await p.waitForTimeout(300);
+  const after = await p.evaluate(() => ({ q: document.querySelector('input[type=search]').value, first: document.querySelector('.list-host [data-eid] .entry-word').textContent, focus: document.activeElement === document.querySelector('.list-host [data-eid]') }));
+  ok(`H01 ${w}px unhappy → 提示 happy，點了才改查`, h.text === '字庫沒有收錄「unhappy」。妳要找的是不是 happy？' && h.words.join() === 'happy' && h.h >= 24 && a.n === same && !a.overflow
+    && after.q === 'happy' && after.first === 'happy' && after.focus && !(await hint(p)).text, `${h.text}｜${a.n} 個詞條｜按鈕高 ${Math.round(h.h)}px｜${JSON.stringify(after)}`);
+  await ctx.close();
+}
+{
+  const { ctx, p } = await open(390);
+  await p.waitForFunction(async () => (await import('/highschoolvocab6000/js/hints.js')).hintsReady(), null, { timeout: 10000 });
+  const none = [];
+  for (const q of ['happy', 'struck', 'children', 'unhapp', 'xyzzy', '快樂']) { await search(p, q); none.push((await hint(p)).text); }
+  await search(p, 'unhappy'); const on = (await hint(p)).words.length;
+  await p.click('[data-scope="en"]'); await p.waitForTimeout(200); none.push((await hint(p)).text); await p.click('[data-scope="en"]'); await p.waitForTimeout(200);
+  const set = v => p.evaluate(async x => (await import('/highschoolvocab6000/js/settings.js')).setSetting('showWord', x), v);
+  await set(false); await search(p, 'unhappy'); none.push((await hint(p)).text); await set(true); await search(p, 'unhappy');
+  await p.click('.letter-bar [data-letter="b"]'); await p.waitForTimeout(200); none.push((await hint(p)).text);
+  await p.goto(BASE + '#/my'); await p.waitForTimeout(500);
+  if (await p.locator('input[type=search]').count()) { await p.fill('input[type=search]', 'unhappy'); await p.waitForTimeout(400); none.push((await hint(p)).text); }
+  ok('H02 不需要提示的情況都沒有提示', on === 1 && none.every(x => !x), JSON.stringify(none));
+  await ctx.close();
+}
 /* 動詞三態 (js/verbforms.js) */
 const forms = (p, host = '.list-host [data-eid]') => p.evaluate(sel => {
   const el = document.querySelector(sel), v = el && el.querySelector('.verb-forms');
@@ -161,7 +192,10 @@ for (const [w, theme] of [[390, 'light'], [390, 'dark'], [1280, 'dark']]) {
   await search(p, 'struck');
   if (SHOTS) await p.screenshot({ path: join(SHOTS, `struck-${w}-${theme}.png`) });
   if (!AXE) console.log('- L06 略過：未安裝 axe-core');
-  else { const v = await axe(p); ok(`L06 axe critical／serious 0 (${w}px ${theme})`, !v.length, v.join(' | ')); }
+  else {
+    const v = await axe(p); ok(`L06 axe critical／serious 0 (${w}px ${theme})`, !v.length, v.join(' | '));
+    await search(p, 'unhappy'); const v2 = await axe(p); ok(`L06 axe 衍生字提示 (${w}px ${theme})`, (await hint(p)).words.length === 1 && !v2.length, v2.join(' | '));
+  }
   await ctx.close();
 }
 ok('L06 沒有頁面錯誤', !errors.length, errors.join(' | '));

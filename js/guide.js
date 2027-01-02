@@ -9,7 +9,7 @@ import { esc, icon } from './ui.js';
 
 export const LS_GUIDE = LS_PREFIX + 'guide.v1';
 export const GUIDE_STEPS = Object.freeze([
-  { title: '搜尋及篩選分級單字', href: '#/library', text: '在「分級字庫」輸入英文、中文、詞性或例句就能搜尋，輸入過去式、複數、比較級等變化形 (例如 struck、children、bigger) 也會找到原形；按「篩選」可依級別、詞性、熟悉度、標籤等條件交叉篩選。' },
+  { title: '搜尋及篩選分級單字', href: '#/library', text: '在「分級字庫」輸入英文、中文、詞性或例句就能搜尋，輸入過去式、複數、比較級等變化形 (例如 struck、children、bigger) 也會找到原形，輸入沒有收錄的衍生字 (例如 evolutionary) 會提示相關的收錄字；按「篩選」可依級別、詞性、熟悉度、標籤等條件交叉篩選。' },
   { title: '標記熟悉度', href: '#/library', text: '每個字義都可以分別標記「不熟悉、模糊印象、大致熟悉、已熟練」，也能一次標記整個單字。標記會自動儲存在這個瀏覽器。' },
   { title: '左右滑動單字卡', href: '#/flashcards', text: '點一下卡片翻面；向右滑＝會、向左滑＝不會、向上滑＝不確定。評價會直接更新妳每個字義的熟悉度。' },
   { title: '智慧間隔複習', href: '#/review', text: '網站依每個字義的記憶狀態(FSRS)安排複習日期；每天打開「智慧複習」完成今天到期的字義就好。' },

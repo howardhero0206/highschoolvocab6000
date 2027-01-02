@@ -10,6 +10,7 @@ import { ceecLabel } from '../ids.js';
 import { SCOPES, SORTS, SENSE_THRESHOLDS, defaultState, sanitizeState, activeFilterCount, hasSenseFilters, filterAndSort, exactMatchTier } from '../search.js';
 import { describeLemmas } from '../lemma.js';
 import { verbForms } from '../verbforms.js';
+import { hintsFor, hintsReady, loadHints } from '../hints.js';
 import { getSettings, setSetting, onSettings, getViewState, saveViewState, saveLastView, VIEW_MODES, DISPLAY_OPTIONS, FONT_SCALES } from '../settings.js';
 import { entryLevel, entryMarkedCount, isLearned, isFavAny } from '../progress.js';
 import { takePendingScroll } from '../nav.js';
@@ -406,6 +407,14 @@ export function createLibraryView(root, { mode, listKey }) {
     const list = describeLemmas(result.lemmas).map(g => `${g.bases.map(b => `<strong lang="en">${esc(b)}</strong>`).join('、')} 的${g.label}`);
     return `<span class="lemma-note">「<span lang="en">${esc(state.q.trim())}</span>」${own ? '也' : ''}是 ${list.join('，也是 ')}</span>`;
   }
+  /* 輸入的字沒有收錄時，提示同一詞族的收錄字 (evolutionary → evolution)；點了才改查那個字，不影響目前的結果。
+     只在分級字庫顯示；目前的篩選條件會排除的字不提示，避免點了之後沒有結果。英文設為隱藏時不顯示 */
+  function hintNoteHTML() {
+    if (isMy || isList || !S.showWord || !state.scopes.includes('en')) return '';
+    const words = hintsFor(data, nq()).filter(w => filterAndSort(data, { ...state, q: w }, { all: true }).items.some(it => exactMatchTier(it.e, normalizeForMatch(w)) < 2));
+    if (!words.length) return '';
+    return `<span class="hint-note">字庫沒有收錄「<span lang="en">${esc(state.q.trim())}</span>」。妳要找的是不是 ${words.map(w => `<button type="button" class="link-btn" data-act="hint" data-word="${esc(w)}"><span lang="en">${esc(w)}</span></button>`).join(' 或 ')}？</span>`;
+  }
   function renderCount() {
     const total = isList
       ? `(單字本共 ${fmtNum(baseEntries().length)} 個詞條、${fmtNum(listInfo ? listInfo.ids.length : 0)} 個字義)`
@@ -414,7 +423,7 @@ export function createLibraryView(root, { mode, listKey }) {
       : `(官方 ${fmtNum(data.counts.official)} 個詞條；可學習 ${fmtNum(data.counts.entries)} 個詞條、${fmtNum(data.counts.senses)} 個字義)`;
     countEl.innerHTML = `符合 <strong data-count="entries">${fmtNum(result.entryCount)}</strong> 個詞條、<strong data-count="senses">${fmtNum(result.senseCount)}</strong> 個字義`
       + `<span class="count-total">${total}</span>`
-      + lemmaNoteHTML()
+      + lemmaNoteHTML() + hintNoteHTML()
       + (stale ? ` <button type="button" class="link-btn" data-act="refresh">${icon('refresh', 'icon-sm')}紀錄已變更，更新結果</button>` : '');
     const close = filterDrawer.foot.querySelector('[data-act="close-drawer"]');
     if (close) close.textContent = `顯示 ${fmtNum(result.entryCount)} 個詞條`;
@@ -460,6 +469,13 @@ export function createLibraryView(root, { mode, listKey }) {
       case 'select-mode': setSelectMode(!selectMode); break;
       case 'expand-all': setSetting('expandAll', !S.expandAll); break;
       case 'refresh': update({ keepScroll: true }); break;
+      case 'hint': {
+        clearTimeout(qTimer);
+        qInput.value = a.dataset.word; state.q = a.dataset.word; update({ keepScroll: true });
+        const first = listEl.querySelector('[data-eid]');       // 按鈕已隨結果更新移除，焦點移到找到的詞條 (不叫出手機鍵盤)
+        if (first) first.focus({ preventScroll: true });
+        break;
+      }
       case 'undo': doUndo(); break;
       case 'save-list': saveResultAsList(); break;
       case 'flashcards':
@@ -473,6 +489,11 @@ export function createLibraryView(root, { mode, listKey }) {
     const label = store.undo();
     if (label) toast(`已復原：${label}`);
   }
+
+  /* 衍生字提示的對照表：第一次進入分級字庫才讀取，讀到後補上提示 */
+  let alive = true;
+  cleanups.push(() => { alive = false; });
+  if (!isMy && !isList && !hintsReady()) loadHints().then(ok => { if (ok && alive && state.q.trim()) renderCount(); });
 
   cleanups.push(onSettings(key => {
     S = getSettings();
